@@ -139,7 +139,25 @@
   overriding a generic method and not from generics; concatenation is a recipe in the constant
   pool; a `static final int` is inlined into every caller so recompiling its own class changes
   nothing; and the toolchain reference — seventeen programs held together by what each one reads*
-- ★ 50 Garbage Collection and Memory in Practice
+- ✅ 50 Garbage Collection and Memory in Practice — *`maxMemory` is a ceiling and it is
+  stable, `freeMemory` and `totalMemory` describe a moment and are not; `-Xmx1g` is
+  1073741824 bytes and the default ceiling is a quarter of the machine's RAM, so it is a
+  property of the machine rather than of the program; `-XX:+PrintFlagsFinal` prints the
+  collector's own table, and `G1HeapRegionSize` is *derived* from the heap (1 MiB at
+  `-Xmx256m`, 2 MiB at `-Xmx4g`); reachability is a path from a root, not the presence of a
+  variable, and a local that is never read again is not a root; a `WeakReference` reports
+  the last collection rather than the present; a `ReferenceQueue` turns "it has been
+  collected" into an event, which is what `Cleaner` is built on; `WeakHashMap` holds keys
+  weakly and values strongly, so a value that reaches its own key is immortal; a mebibyte
+  allocation is *humongous* — at or above half a region — so it is born in the old
+  generation and a young collection never clears a weak reference to it, while
+  `System.gc()` does; a weak reference is a statement about the object and never about the
+  reference, so a boxed integer inside `Integer`'s -128..127 cache is immortal; the stack
+  is a second memory sized by `-Xss` and per thread, its trace is capped by
+  `MaxJavaStackTraceDepth` so its length is not the depth of the recursion; `finalize` is
+  deprecated for removal because it runs when you cannot choose and swallows its own
+  exceptions; and an `OutOfMemoryError` handler must release memory before it allocates
+  any, or it throws a second one out of the catch block*
 - ★ 51 Class Loading, Reflection and the JIT
 
 ## Part IX · Architecture, Patterns and Design — 52–53 (2)
