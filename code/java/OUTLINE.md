@@ -101,7 +101,12 @@
 - ✅ 46 Tilemaps, Entities and Level Loading — *a tile is an id, not a boolean; the level is a document
   and loading is parsing; spawns lifted out of the picture; the ragged row that invents a tile; the
   camera as a rectangle; parallax that never wraps because a remainder can be negative; culling*
-- ★ 47 Pathfinding and Enemy AI
+- ✅ 47 Pathfinding and Enemy AI — *a grid is a graph and `neighbours` is the only
+  place adjacency lives; breadth-first as the baseline and the counter that catches
+  the mark-on-dequeue bug; A* as the same search with a priority queue; an exact
+  heuristic is worth nothing on an open map because every cell ties; admissibility
+  tested in one line; the comparator that is not a total order; re-planning only
+  when the target or the map changes*
 - ★ 48 **CAPSTONE B — Ironhold, the Complete Game**
 
 > Chapters dropped from the earlier, longer game plan and where their material went: cameras and
