@@ -158,7 +158,26 @@
   deprecated for removal because it runs when you cannot choose and swallows its own
   exceptions; and an `OutOfMemoryError` handler must release memory before it allocates
   any, or it throws a second one out of the catch block*
-- ★ 51 Class Loading, Reflection and the JIT
+- ✅ 51 Class Loading, Reflection and the JIT — *loading, linking and initializing are
+  three steps and only the third runs a static initializer, which is why `loadClass` stays
+  silent and `Class.forName` fires the detector; `Boot.class` is not an active use and a
+  `static final` constant is not either, so a class of constants may never be initialized;
+  three loaders -- bootstrap, platform, app -- with the bootstrap one represented by `null`
+  because it belongs to the VM; every loader delegates upward before looking at its own
+  path, which is why a JDK class cannot be shadowed from the class path; a class's identity
+  is (name, loader), so the same file loaded twice is two types, `instanceof` refuses one
+  where it wants the other, and the static state is not shared; `getMethod` walks the
+  superclass chain and `getDeclaredMethod` does not; the order of `getDeclaredMethods` is
+  specified by nothing, so sort before comparing; `setAccessible` reaches a private member
+  because `private` is a compiler rule, while strong encapsulation is a rule about
+  *packages* that only `--add-opens` from the command line can lift; `Method.invoke` wraps
+  the method's own exception but does not wrap a wrong receiver; `Class.newInstance` is
+  deprecated because it propagates the constructor's checked exceptions unwrapped; a class
+  whose initializer throws is broken for the life of the loader and reports it differently
+  the second time; and an interpreted frame is six times the size of a compiled one, so how
+  deep a stack goes is a measurement of the JIT -- 20590 frames under `-Xint` against
+  123558 under `-Xcomp`, with the default mode left out of the transcript because its
+  answer is not reproducible*
 
 ## Part IX · Architecture, Patterns and Design — 52–53 (2)
 
