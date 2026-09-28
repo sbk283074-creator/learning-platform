@@ -569,6 +569,33 @@ Clipping is the other half of the transcript. `rect(6, 3, 8, 8)` on an 8×4 canv
 the part that is on the canvas. The count goes up by exactly 2 and nothing throws. Negative coordinates
 and coordinates past the end behave the same way.
 
+:::scenario The colour you set is not the colour you get
+
+A test renders a half-transparent red square onto a `TYPE_INT_RGB` canvas, reads the pixel back, and
+expects `0x80FF0000`. It gets `0xFFFF0000`. Nothing threw, the square is in the right place, and the
+test fails on a value that looks like a typo in the test.
+
+Work out where the alpha went, and whether the test or the canvas is wrong.
+
+:::solution
+1. **The alpha was discarded on the way in, not lost on the way out.** `TYPE_INT_RGB` has no alpha
+   channel: a pixel is 24 bits in an `int`. `setRGB` keeps the low 24 bits and drops the top eight, so
+   `0x80FF0000` is stored as `0x00FF0000`.
+2. **The read is not lying, it is re-describing.** `getRGB` on an image with no alpha reports every
+   pixel as opaque, because that is what the image can represent — hence the `0xFF` in the top byte.
+   Write `0x80FF0000`, read `0xFFFF0000`: the round trip is lossy in exactly the byte you cared about.
+3. **The canvas is right and the test was wrong.** An opaque screen is what a game frame is; a frame
+   buffer with an alpha channel is four bytes per pixel spent on information the display throws away.
+   Ask for alpha when you need it — `TYPE_INT_ARGB` is the type that keeps it, which is why sprites use
+   it and the frame buffer does not. Choosing the type is choosing the contract.
+4. **The general rule: `getRGB` returns what the image can represent, not what you passed in.** Every
+   lossy step between the write and the read is invisible at the call site, so the only thing that finds
+   it is a round-trip test — and a round-trip test is two lines.
+5. **The same trap is everywhere a value is narrowed**: a colour into a channel with no room for it, a
+   `long` into an `int`, a `float` into a `double` and back. Write a value, read it, compare. If the
+   comparison can fail, it will, and it will fail on the one input you did not try.
+:::
+
 ## A frame you can keep
 
 ```sh run-project

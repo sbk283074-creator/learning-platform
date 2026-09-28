@@ -107,6 +107,24 @@ was reused, because `AtomicInteger.getAndIncrement()` is the one operation here 
 a lock. Compare that with `messages.size() + 1` as an id, which is the version of this code that loses
 messages under exactly the load you will not be able to reproduce.
 
+:::pitfall The id that is a size
+
+`messages.size() + 1` looks like an id and is a race. Two threads that add at the same moment both read
+`size() == 2`, both compute `3`, and both append a message with id `3`. Nothing throws, both messages
+are stored, and the store now holds two rows that the API, the log and the client all treat as the same
+object.
+
+The reason it is worth naming is that the *symptom* is not a lost message. The list is `synchronized`,
+so nothing is lost and the count is right -- what is wrong is that one id now refers to two messages,
+and the damage shows up much later, in whatever deletes or edits by id. That is the expensive shape of
+a concurrency bug: the write is where it happens, and the read is where it hurts.
+
+Chapter 31's rule applies exactly. The operation that has to be atomic is *produce the next id*;
+`AtomicInteger.getAndIncrement()` is that operation, and `size() + 1` is two operations wearing one
+expression.
+
+:::
+
 ## Seam three: two escapers, two contexts
 
 @@escape@@

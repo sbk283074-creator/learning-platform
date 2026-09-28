@@ -390,6 +390,37 @@ heap — the rest of the process (threads, metaspace, direct buffers, the code c
 against the limit you set. Set `-XX:MaxRAMPercentage` rather than `-Xmx` when you can, and leave
 headroom.
 
+:::scenario The container that dies without a Java exception
+
+A service runs inside a container limited to 512 MB, on a node with 64 GB of RAM. It is deployed with
+`-Xmx4g`, a number chosen on a developer's laptop and copied into the deployment script ever since. It
+serves traffic for about six hours, then the container restarts. There is no `OutOfMemoryError` in the
+log. The last line is an ordinary request, and then the process is simply gone.
+
+Work out what killed it, and what you would change.
+
+:::solution
+1. **Nothing threw because the kernel killed it.** An `OutOfMemoryError` is the JVM giving up on the
+   heap; this JVM never got that far. The cgroup's memory limit was exceeded and the kernel sent
+   `SIGKILL`, so the process died between two instructions with no chance to log. The exit code is the
+   evidence: `137` is `128 + 9` — a signal, not an exception, and the reason the log ends mid-sentence.
+2. **`-Xmx4g` is a promise the container cannot keep.** Four gigabytes of heap does not fit in a 512 MB
+   limit, and the heap is not the process. Thread stacks (a megabyte each on a 64-bit JVM), metaspace,
+   the code cache, direct buffers and the collector's own structures all live outside the heap and
+   inside the cgroup. Before Java 10 the JVM read the *host's* memory, so the default max heap on this
+   node would have been 16 GB — a quarter of 64 GB — which is why the number in the script looked
+   reasonable to whoever wrote it.
+3. **Size from the limit, not from a number.** `-XX:MaxRAMPercentage=50` reads the cgroup limit and
+   computes the heap from it, so one image behaves correctly at 512 MB and at 4 GB. Modern JVMs do
+   read the cgroup limit, but only for the heap; everything else still counts against the same number.
+4. **Budget the non-heap part explicitly.** A 512 MB container with a 256 MB heap leaves 256 MB for
+   everything else. If the service holds hundreds of threads, the stacks alone are hundreds of
+   megabytes, and no heap setting will save you.
+5. **The six hours are the other half of the bug.** A limit reached after six hours of traffic is a
+   *rate*, not a number: something grows, and the fix is to find out what. Watch RSS rather than the
+   heap — RSS is what the kernel counts, and the heap is what you have been watching.
+:::
+
 ## What a deployment has to be able to answer
 
 Packaging produces an artifact. A deployment is what happens to that artifact afterwards, and there are
