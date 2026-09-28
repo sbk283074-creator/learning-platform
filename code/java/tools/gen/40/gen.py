@@ -259,7 +259,7 @@ from any thread.
 :::solution Exercise 1
 @@sol1@@
 
-Two rectangles, 12 + 6 = 18 lit pixels, and the corner pixel is the colour of whichever rectangle owns
+Two rectangles, 12 + 9 = 21 lit pixels, and the corner pixel is the colour of whichever rectangle owns
 it. The overlapping case is worth trying on your own: the second `rect` overwrites the first, because
 `set` assigns rather than blends. Blending needs alpha, which is Chapter 41.
 :::

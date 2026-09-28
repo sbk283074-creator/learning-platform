@@ -98,7 +98,9 @@
 - ✅ 44 Vectors and Physics — *vectors, integration, gravity, restitution*
 - ✅ 45 Scenes, Game State and the State Machine — *n booleans describe 2ⁿ combinations; the
   transition table is the design, and sealing is what keeps it honest*
-- ★ 46 Tilemaps, Entities and Level Loading
+- ✅ 46 Tilemaps, Entities and Level Loading — *a tile is an id, not a boolean; the level is a document
+  and loading is parsing; spawns lifted out of the picture; the ragged row that invents a tile; the
+  camera as a rectangle; parallax that never wraps because a remainder can be negative; culling*
 - ★ 47 Pathfinding and Enemy AI
 - ★ 48 **CAPSTONE B — Ironhold, the Complete Game**
 

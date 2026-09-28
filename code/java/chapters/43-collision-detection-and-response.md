@@ -29,6 +29,9 @@ import java.util.List;
  * and asserted on -- and it never needs a window to exist.
  */
 public final class Canvas {
+    /** The colour of a cleared pixel. Anything else counts as drawn. */
+    private static final int CLEAR = 0x000000;
+
     private final BufferedImage image;
 
     public Canvas(int width, int height) {
@@ -70,11 +73,16 @@ public final class Canvas {
         }
     }
 
+    /**
+     * How many pixels differ from the clear colour. Not "how many are non-zero":
+     * TYPE_INT_RGB has no alpha channel, so getRGB hands back 0xff000000 for a pixel
+     * that was never drawn, and the raw int is therefore never zero.
+     */
     public int lit() {
         int n = 0;
         for (int y = 0; y < height(); y++) {
             for (int x = 0; x < width(); x++) {
-                if (image.getRGB(x, y) != 0) {
+                if ((image.getRGB(x, y) & 0xffffff) != CLEAR) {
                     n++;
                 }
             }
@@ -94,7 +102,7 @@ public final class Canvas {
         for (int y = 0; y < height(); y++) {
             StringBuilder row = new StringBuilder();
             for (int x = 0; x < width(); x++) {
-                row.append(image.getRGB(x, y) == 0 ? '.' : '#');
+                row.append((image.getRGB(x, y) & 0xffffff) != CLEAR ? '#' : '.');
             }
             out.add(row.toString());
         }
@@ -340,10 +348,10 @@ asked for 2, moved 0, now at (1,3), on ground true
 asked for 2, moved 0, now at (1,3), on ground true
 
 ########
-########
-########
-########
-########
+#..#...#
+#..#...#
+###....#
+###....#
 ########
 ```
 

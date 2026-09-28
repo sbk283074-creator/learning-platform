@@ -35,6 +35,9 @@ import java.util.List;
  * and asserted on -- and it never needs a window to exist.
  */
 public final class Canvas {
+    /** The colour of a cleared pixel. Anything else counts as drawn. */
+    private static final int CLEAR = 0x000000;
+
     private final BufferedImage image;
 
     public Canvas(int width, int height) {
@@ -76,11 +79,16 @@ public final class Canvas {
         }
     }
 
+    /**
+     * How many pixels differ from the clear colour. Not "how many are non-zero":
+     * TYPE_INT_RGB has no alpha channel, so getRGB hands back 0xff000000 for a pixel
+     * that was never drawn, and the raw int is therefore never zero.
+     */
     public int lit() {
         int n = 0;
         for (int y = 0; y < height(); y++) {
             for (int x = 0; x < width(); x++) {
-                if (image.getRGB(x, y) != 0) {
+                if ((image.getRGB(x, y) & 0xffffff) != CLEAR) {
                     n++;
                 }
             }
@@ -100,7 +108,7 @@ public final class Canvas {
         for (int y = 0; y < height(); y++) {
             StringBuilder row = new StringBuilder();
             for (int x = 0; x < width(); x++) {
-                row.append(image.getRGB(x, y) == 0 ? '.' : '#');
+                row.append((image.getRGB(x, y) & 0xffffff) != CLEAR ? '#' : '.');
             }
             out.add(row.toString());
         }
@@ -217,13 +225,13 @@ public final class Game {
 
 ```text
 --- one frame, as text ---
-########################
-########################
-########################
-########################
-########################
-########################
-lit pixels : 144
+........................
+..####..................
+..####...##.............
+..####...##.............
+..............#.........
+........................
+lit pixels : 17
 a lit one  : 0x3366cc
 a dark one : 0x000000
 
@@ -244,12 +252,12 @@ frame 5  steps 2  x 13
 frame 6  steps 2  x 15
 frame 7  steps 2  x 17
 total steps : 16
-########################
-########################
-########################
-########################
-########################
-########################
+........................
+........................
+........................
+.................#......
+........................
+........................
 ```
 
 Three things in that transcript are the foundation of this whole part of the book.
@@ -526,21 +534,21 @@ java -cp out Pixels
 ```
 
 ```text
-fresh canvas, lit : 32
+fresh canvas, lit : 0
 colour of (0,0)   : 0x000000
-after a rect      : 32
+after a rect      : 6
 colour inside     : 0x00ff00
 colour outside    : 0x000000
 
 --- drawing off the edge is not an error ---
-lit after         : 32
+lit after         : 8
 clipped, not wrapped
-still             : 32
+still             : 8
 
-########
-########
-########
-########
+........
+..###...
+..###...
+......##
 ```
 
 `BufferedImage.setRGB` and `getRGB` take and return one `int` per pixel: eight bits each of alpha, red,
@@ -752,16 +760,16 @@ java -cp out Draw
 ```
 
 ```text
-####################
-####################
-####################
-####################
-####################
-lit pixels : 100
+....................
+...######...........
+...######...###.....
+............###.....
+............###.....
+lit pixels : 21
 colour     : 0x0000ff
 ```
 
-Two rectangles, 12 + 6 = 18 lit pixels, and the corner pixel is the colour of whichever rectangle owns
+Two rectangles, 12 + 9 = 21 lit pixels, and the corner pixel is the colour of whichever rectangle owns
 it. The overlapping case is worth trying on your own: the second `rect` overwrites the first, because
 `set` assigns rather than blends. Blending needs alpha, which is Chapter 41.
 :::
@@ -835,12 +843,12 @@ java -cp out Clip
 
 ```text
 size          : 6x3
-lit, clipped  : 18
+lit, clipped  : 4
 expected      : 4
-######
-######
-######
-lit, still    : 18
+......
+....##
+....##
+lit, still    : 4
 ```
 
 `rect(4, 1, 10, 10)` on a 6×3 canvas draws 2×2 = 4 pixels. Everything else is clipped, and the two

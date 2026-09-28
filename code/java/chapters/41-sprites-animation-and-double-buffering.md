@@ -29,6 +29,9 @@ import java.util.List;
  * and asserted on -- and it never needs a window to exist.
  */
 public final class Canvas {
+    /** The colour of a cleared pixel. Anything else counts as drawn. */
+    private static final int CLEAR = 0x000000;
+
     private final BufferedImage image;
 
     public Canvas(int width, int height) {
@@ -70,11 +73,16 @@ public final class Canvas {
         }
     }
 
+    /**
+     * How many pixels differ from the clear colour. Not "how many are non-zero":
+     * TYPE_INT_RGB has no alpha channel, so getRGB hands back 0xff000000 for a pixel
+     * that was never drawn, and the raw int is therefore never zero.
+     */
     public int lit() {
         int n = 0;
         for (int y = 0; y < height(); y++) {
             for (int x = 0; x < width(); x++) {
-                if (image.getRGB(x, y) != 0) {
+                if ((image.getRGB(x, y) & 0xffffff) != CLEAR) {
                     n++;
                 }
             }
@@ -94,7 +102,7 @@ public final class Canvas {
         for (int y = 0; y < height(); y++) {
             StringBuilder row = new StringBuilder();
             for (int x = 0; x < width(); x++) {
-                row.append(image.getRGB(x, y) == 0 ? '.' : '#');
+                row.append((image.getRGB(x, y) & 0xffffff) != CLEAR ? '#' : '.');
             }
             out.add(row.toString());
         }
@@ -309,50 +317,50 @@ public final class Scene {
   opaque at (1,1)      : true
 
 --- frame 0 on the canvas ---
-############
-############
-############
-############
-############
-lit : 60
+............
+..#.........
+.###........
+..#.........
+............
+lit : 5
 
 --- a walk cycle, 100 ms per tick ---
 tick 0  frame 0
-  ############
-  ############
-  ############
-  ############
-  ############
+  ............
+  .....#......
+  ....###.....
+  .....#......
+  ............
 tick 1  frame 0
-  ############
-  ############
-  ############
-  ############
-  ############
+  ............
+  .....#......
+  ....###.....
+  .....#......
+  ............
 tick 2  frame 1
-  ############
-  ############
-  ############
-  ############
-  ############
+  ............
+  ....#.#.....
+  ....###.....
+  ....#.#.....
+  ............
 tick 3  frame 1
-  ############
-  ############
-  ############
-  ############
-  ############
+  ............
+  ....#.#.....
+  ....###.....
+  ....#.#.....
+  ............
 tick 4  frame 0
-  ############
-  ############
-  ############
-  ############
-  ############
+  ............
+  .....#......
+  ....###.....
+  .....#......
+  ............
 tick 5  frame 0
-  ############
-  ############
-  ############
-  ############
-  ############
+  ............
+  .....#......
+  ....###.....
+  .....#......
+  ............
 ```
 
 `Sprite.of` takes a text pattern and a palette, and `.` means *transparent*. Two decisions there are
@@ -659,18 +667,18 @@ java -cp out Buffering
 
 ```text
 --- drawing in three parts ---
-front after part 1 : 24
-front after part 2 : 24
-front after part 3 : 24
-back, unseen       : 24
-front after present: 24
+front after part 1 : 0
+front after part 2 : 0
+front after part 3 : 0
+back, unseen       : 14
+front after present: 14
 
 --- and the next frame starts from a clean back buffer ---
-back cleared       : 24
-front, still whole : 24
-########
-########
-########
+back cleared       : 0
+front, still whole : 14
+........
+..####..
+........
 ```
 
 Here is the problem, which has nothing to do with sprites. A frame is drawn in parts: background, then
@@ -758,16 +766,16 @@ java -cp out Flicker
 
 ```text
 --- frame 1, drawn straight to the front ---
-after the background : 12
-after the player     : 12
-after the hud        : 12
+after the background : 6
+after the player     : 8
+after the hud        : 9
 
 --- frame 2, drawn to a back buffer ---
-after the background : 12
-after the player     : 12
-after the hud        : 12
-front is unchanged   : 12
-after the swap       : 12
+after the background : 6
+after the player     : 8
+after the hud        : 9
+front is unchanged   : 9
+after the swap       : 9
 
 three visible states became one
 ```
@@ -882,12 +890,12 @@ java -cp out Make
 size        : 5x4
 opaque      : 11
 transparent : 9
-########
-########
-########
-########
-########
-lit on the canvas : 40
+...#....
+..###...
+.#####..
+.#...#..
+........
+lit on the canvas : 11
 ```
 
 The opaque count is the sprite; the difference from `width * height` is the holes. Notice that the
