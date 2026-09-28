@@ -76,9 +76,12 @@
 ## Part VI · Track A · Build, Test and the Capstone — 36–39 (4)
 
 - ✅ 36 Testing the Service End to End — *unit, integration, and a real client*
-- ★ 37 Build Tools — `javac`, `jar`, Maven and Gradle
-- ★ 38 Packaging and Deployment — `jlink`, `jpackage`, containers
-- ★ 39 **CAPSTONE A — Bulletin, the Complete Web Service**
+- ✅ 37 Build Tools — `javac`, `jar`, Maven and Gradle — *the classpath, `jar` by hand, and what
+  the two tools actually do for you*
+- ✅ 38 Packaging and Deployment — `jlink`, `jpackage`, containers — *a runtime image, an app
+  image, and what a container adds on top*
+- ✅ 39 **CAPSTONE A — Bulletin, the Complete Web Service** — *the whole Track A service, from
+  `main` to a client that talks to it*
 
 ## Part VII · Track B · Ironhold — 40–48 (9)
 
@@ -86,12 +89,15 @@
 > checkable as **pixels**. Per `STYLE.md`: never assert on a `JFrame`. Every chapter drives the game
 > headless and asserts on pixel values, so the whole track is deterministic and offline.
 
-- ★ 40 The Game Loop and Rendering into a `BufferedImage`
-- ★ 41 Sprites, Animation and Double Buffering
-- ★ 42 Input, and the Swing Event Thread
-- ★ 43 Collision Detection and Response
-- ★ 44 Vectors and Physics
-- ★ 45 Scenes, Game State and the State Machine
+- ✅ 40 The Game Loop and Rendering into a `BufferedImage` — *the loop, delta time, and a screen
+  you can assert on pixel by pixel*
+- ✅ 41 Sprites, Animation and Double Buffering — *frames, sheets, and why you never draw
+  straight to the window*
+- ✅ 42 Input, and the Swing Event Thread — *`KeyListener` vs key bindings, and input as state*
+- ✅ 43 Collision Detection and Response — *AABB, overlap resolution, and the order that matters*
+- ✅ 44 Vectors and Physics — *vectors, integration, gravity, restitution*
+- ✅ 45 Scenes, Game State and the State Machine — *n booleans describe 2ⁿ combinations; the
+  transition table is the design, and sealing is what keeps it honest*
 - ★ 46 Tilemaps, Entities and Level Loading
 - ★ 47 Pathfinding and Enemy AI
 - ★ 48 **CAPSTONE B — Ironhold, the Complete Game**
@@ -146,7 +152,7 @@
 1. **No Spring, and no Maven Central dependency in the web track.** The JDK's own
    `com.sun.net.httpserver` is used instead, so chapters 25–39 are gated exactly like the rest of
    the book. Spring is named in prose as the industry default, not taught as the foundation.
-2. **Kotlin gets one chapter, not two.** The extension is kept to a single chapter (67) so it does
+2. **Kotlin gets one chapter, not two.** The extension is kept to a single chapter (60) so it does
    not dilute the Java material, and it is placed last rather than as a second track.
 3. **The database chapters build the engine.** There is no JDBC driver in the JDK, and this track
    takes no third-party jars, so chapters 32–33 implement a small in-memory engine behind the JDBC
