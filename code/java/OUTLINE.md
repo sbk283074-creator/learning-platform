@@ -126,7 +126,19 @@
 
 ## Part VIII · Inside the JVM — How the Runtime Actually Works — 49–51 (3)
 
-- ★ 49 Bytecode, `javap` and the Toolchain Reference
+- ✅ 49 Bytecode, `javap` and the Toolchain Reference — *the source is a convenient fiction and
+  the class file is the contract; a method is a stack machine and javac deliberately does not
+  optimise it; parameter and local names are debug information that only `-g` writes, and a `long`
+  occupies two slots; the header carries a major version (65 for 21, 61 for 17) and `--release`
+  is what makes the promise true; a record's `toString`/`hashCode`/`equals` are three
+  `invokedynamic` call sites into `ObjectMethods.bootstrap`, built from the component list at
+  runtime; a switch over a sealed type is a runtime lookup by class with a compiled-in
+  `MatchException` arm; a lambda is a synthetic `lambda$…$n` static method plus a call site and
+  never a class file; a capture is an argument, which is why it must be effectively final; erasure
+  leaves the type argument as a `Signature` attribute and a `checkcast`; bridges come from
+  overriding a generic method and not from generics; concatenation is a recipe in the constant
+  pool; a `static final int` is inlined into every caller so recompiling its own class changes
+  nothing; and the toolchain reference — seventeen programs held together by what each one reads*
 - ★ 50 Garbage Collection and Memory in Practice
 - ★ 51 Class Loading, Reflection and the JIT
 
