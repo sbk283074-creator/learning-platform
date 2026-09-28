@@ -107,7 +107,17 @@
   heuristic is worth nothing on an open map because every cell ties; admissibility
   tested in one line; the comparator that is not a total order; re-planning only
   when the target or the map changes*
-- ★ 48 **CAPSTONE B — Ironhold, the Complete Game**
+- ✅ 48 **CAPSTONE B — Ironhold, the Complete Game** — *nine files that are a real game, and the
+  capstone is the seams: the clock against the frame (an accumulator that drains, and the cap is the
+  only decision — the leftover is the number that tells you which one you chose); the plan against the
+  body that has to execute it, because the graph belongs to the mover and not to the tiles; collision
+  resolved on one axis at a time in that order; the sound the game decided on against the sound that
+  came out, so the cue is a value and the speaker is a device at the edge nothing else imports; the
+  level as a document whose loader's job is to refuse, naming the line or the coordinate, and a glyph
+  listed twice is an invention rather than a preference; the cached route against a level that changed
+  underneath it, ended by a dirty flag at each mutation site; and the acceptance test — two scripts,
+  one of which must die, the exact cue list, pixels read back from the frame, one process, no window,
+  no speaker, no clock, under a second*
 
 > Chapters dropped from the earlier, longer game plan and where their material went: cameras and
 > parallax fold into 46, audio into 48, profiling and the JIT into Part X where it belongs, and the
