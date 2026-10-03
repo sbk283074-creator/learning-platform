@@ -38,13 +38,17 @@ tags: [primitives, references, boxing, equality]
 ---
 ```
 
-Part numbers:
+Part numbers (parts.json is the source of truth; the layer audit in
+`_build/check-standard.py` matches on the part *title*):
 
 ```
-0 = Start Here                    1 = I · Foundations
-2 = II · Leveling Up              3 = III · Project 1 · Quill, a Command-Line Vault
-4 = IV · Track A · Bulletin       5 = V · Track B · Ironhold
-6 = VI · Appendices & Kotlin
+0  = Start Here                                          1  = I · Foundations
+2  = II · Leveling Up                                    3  = III · Project 1 · Quill
+4  = IV · Track A · Bulletin                             5  = V · Track A · Sessions, Security
+6  = VI · Track A · Build, Test and the Capstone         7  = VII · Track B · Ironhold
+8  = VIII · Inside the JVM                               9  = IX · Architecture, Patterns and Design
+10 = X · Performance, Profiling and Scale                11 = XI · Algorithms, Complexity and Data
+12 = XII · Where Next — Kotlin and Beyond
 ```
 
 ## The fence contract

@@ -1,6 +1,6 @@
 # Java Mastery — the chapter outline
 
-> **61 chapters (ch00–60).** ✅ = written and machine-verified · ★ = to write.
+> **61 chapters (ch00–60), all written and machine-verified.** ✅ = written and machine-verified · ★ = to write.
 >
 > Held to the same standard as `code/cpp/OUTLINE.md`. The written chapters keep their numbers, so
 > nothing already published moves.
@@ -179,26 +179,73 @@
   123558 under `-Xcomp`, with the default mode left out of the transcript because its
   answer is not reproducible*
 
-## Part IX · Architecture, Patterns and Design — 52–53 (2)
+## Part IX · Architecture, Patterns and Design — 52–53 (2) ✅ complete
 
-- ★ 52 Design Patterns That Earn Their Keep in Java
-- ★ 53 Architecture — Layers, Ports and the Shape of a Service
+- ✅ 52 Design Patterns That Earn Their Keep in Java -- *the test is a change a shape must
+  absorb: a sealed strategy the compiler can count against its string-keyed twin, the
+  decorator as FilterWriter writes it (1 of 10 characters counted, close() not delegated
+  and the file at 0 bytes), a builder on a record with 2⁵ telescoping constructors, the
+  template method as AbstractList's two hooks and one bridge method, visitor against the
+  sealed switch with the edit-direction table, the singleton that serialization breaks and
+  the enum it cannot, and the `default` arm that throws exhaustiveness away*
+- ✅ 53 Architecture — Layers, Ports and the Shape of a Service -- *the dependency list made
+  enforced: two front-ends over one service and two adapters behind one port, the
+  composition root as the only `new`, per-layer compilation catching `package service does
+  not exist`, the port's own `StorageException` instead of a leaked `SQLException` quoted
+  by javac, the leaked internal list and the `List.copyOf` fix, and the third front-end
+  that costs one file*
 
-## Part X · Performance, Profiling and Scale — 54–55 (2)
+## Part X · Performance, Profiling and Scale — 54–55 (2) ✅ complete
 
-- ★ 54 Allocation, Escape Analysis and the Cost of Boxing
-- ★ 55 Concurrency at Scale — Virtual Threads, Backpressure and Load Shedding
+- ✅ 54 Allocation, Escape Analysis and the Cost of Boxing -- *counts, not clocks: JFR
+  outside-TLAB counts exact to the allocation with -XX:-UseTLAB and invisible with TLAB on,
+  the boxed sum's 99,984 Longs explained by the sixteen triangular sums that fit the cache,
+  escape analysis measured as 0 young collections against 129, a million boxed integers at
+  19,998,216 bytes -- 5× the int[] -- and the two ways to measure nothing (the optimiser
+  disabled, the result never read)*
+- ✅ 55 Concurrency at Scale — Virtual Threads, Backpressure and Load Shedding -- *100,000
+  virtual threads completing and carriers defaulting to the core count, the pin under
+  `synchronized` seen as one JFR event and gone under a ReentrantLock, the bounded queue's
+  contract checked without concurrency, the shedding gate printing only the invariants the
+  semaphore semantics guarantee, the deadline that stops the waiter and not the task, and
+  the outage that sheds 200 of 200 instead of dying*
 
-## Part XI · Algorithms, Complexity and Data Structures — 56–59 (4)
+## Part XI · Algorithms, Complexity and Data Structures — 56–59 (4) ✅ complete
 
-- ★ 56 Complexity as a Measurement, Not a Guess
-- ★ 57 The Collections You Already Use, Measured
-- ★ 58 Sorting, Searching and Hashing in the Real World
-- ★ 59 Graphs, Priority Queues and Pathfinding as Data Structures
+- ✅ 56 Complexity as a Measurement, Not a Guess -- *bounds need cases: one find() at 1,
+  1,000 and 1,000 comparisons, four growth shapes whose doubling ratios are arithmetic,
+  ArrayList's 1.5× growth counted to 213,413 copies against the 3n bound, naive Fibonacci
+  at 242,785 calls against 24 additions with the 2·F(n+1)−1 identity verified, the
+  benchmark that measured the wrong case (1.0 against 314.0), and the quadratic hiding in
+  a contains() loop*
+- ✅ 57 The Collections You Already Use, Measured -- *four iteration contracts over the same
+  five keys, HashMap's table opened through --add-opens and watched resizing 16→32→64→128,
+  the treeified TreeNode under twelve colliding keys, equals without hashCode losing a key
+  the List finds, the three mutability contracts and what each refuses, the LRU that is
+  nine lines because access order is a contract, and a LinkedList node at seven times an
+  ArrayList slot*
+- ✅ 58 Sorting, Searching and Hashing in the Real World -- *TimSort's stability verified
+  against the input order, the comparator chain whose secondary key is a choice shown in
+  two different tie orders, binarySearch's negative insertion point decoded and used,
+  String.hashCode recomputed from 31·h+c and collided on purpose ('Aa' and 'BB' are both
+  2112), the map key that mutates itself out of reach and back, and the roster whose tie
+  rule is the input order because the sort is stable*
+- ✅ 59 Graphs, Priority Queues and Pathfinding as Data Structures -- *the adjacency list
+  priced against the matrix (a trillion slots against 2.4 million at a million nodes), BFS
+  counted to one dequeue per cell, the binary heap laid out with seven comparisons for six
+  offers and six polls, iterating a PriorityQueue walking the heap array (1 3 2 5 9 8
+  against poll order 1 2 3 5 8 9), Dijkstra counted to the relaxation with its stale polls
+  counted too, and A* expanding 19 cells where Dijkstra expanded 100 for the same
+  18-step path*
 
-## Part XII · Where Next — Kotlin and Beyond — 60 (1)
+## Part XII · Where Next — Kotlin and Beyond — 60 (1) ✅ complete
 
-- ★ 60 Where Next — Kotlin for a Java Developer, and What to Read Afterwards
+- ✅ 60 Where Next — Kotlin for a Java Developer, and What to Read Afterwards -- *the
+  feature map one-to-one against what the reader owns, nullability as the one feature with
+  no Java twin, coroutines against virtual threads, the verified Java contract Kotlin
+  callers see, the reading list with reasons, three briefs that break the book's rules on
+  purpose, and the disclosure that nothing Kotlin here was compiled because kotlinc is not
+  on this machine and the book claims nothing it did not run*
 
 ---
 
