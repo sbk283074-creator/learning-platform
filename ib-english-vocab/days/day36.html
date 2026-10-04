@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 36</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 36 / 112 — Week 6, Day 1 — Descriptive Precision: Setting &amp; Character Adjectives</div>
+  <div class="date">Sunday, 4 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 6)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot today">36</div>
+      <div class="dot">37</div>
+      <div class="dot">38</div>
+      <div class="dot">39</div>
+      <div class="dot">40</div>
+      <div class="dot">41</div>
+      <div class="dot">42</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--gold);">Day 36:</strong></td><td><strong>Descriptive Precision — Setting &amp; Character Adjectives</strong> (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 37:</strong></td><td>Sensory &amp; Textural Adjectives — sight / touch / sound precision</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 38:</strong></td><td>Tone &amp; Register Adjectives — formal / colloquial / ironic</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 39:</strong></td><td>Precision Verbs for Description — evoke, render, conjure, register</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 40:</strong></td><td>Metaphorical &amp; Evaluative Adjectives — compressed judgement</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 41:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 42:</strong></td><td>Week 6 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 4 spaced review<br>(Writing-Method Verbs II)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Weeks 1–5 built the <em>argumentative and analytical spine</em> — the verbs of analysis, the device metalanguage, the stylistic / linguistic terms, and the application &amp; synthesis toolkit. Today opens <strong>Phase 2 — Descriptive Precision</strong>, the adjective-power phase the programme has not yet delivered: the words that give <em>colour</em> to character and setting analysis (setting / character adjectives, sensory &amp; tone adjectives). You already name <em>devices</em> (metaphor, caesura) and <em>moves</em> (foreground, juxtapose); now you learn the adjectives that let you describe <em>what a setting or a character is like</em> with surgical accuracy. A "sombre, languid" moor is worth more than "sad, slow" — and precision here is what lifts description to analysis.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 4 spaced review (the authorial-craft verbs — permeate, calibrate, distil…) &rarr; (2) 12 new setting &amp; character adjectives &rarr; (3) three distinction boxes (bucolic/desolate, claustrophobic/oppressive, enigmatic/taciturn) &rarr; (4) practice exercises. The craft-verb review is deliberate: you will soon <em>describe</em> a character with an adjective and <em>name</em> the device that produces the trait — precision feeds precision.
+  </div>
+
+  <!-- ============ DAY 4 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 4 Spaced Review — 12 Writing-Method Verbs II</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~30-day spaced pass on the authorial-craft toolkit from Day 4 — the verbs of <em>intensity, control, and construction</em> that let you explain <em>how</em> a text is built (Paper 1's central question). Read each, <strong>recall its precise mechanism before looking</strong>, then check. You will be <em>pairing</em> these with today's adjectives — a "desolate" setting the author <em>constructs</em>, an "enigmatic" figure they <em>inscribe</em>.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">permeate</div>
+      <div class="rdef"><em>To spread throughout every part of a text</em> — present everywhere, but not necessarily to capacity (lighter than <em>saturate</em>).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">saturate</div>
+      <div class="rdef"><em>To fill completely to capacity</em> — soaked so nothing else fits; overwhelming, inescapable (stronger than <em>permeate</em>).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">interlace</div>
+      <div class="rdef"><em>To interweave distinct elements so tightly they become mutually dependent</em> — e.g. narrative levels, fact and fiction.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">inscribe</div>
+      <div class="rdef"><em>To fix permanently into a text or surface</em>; mark indelibly — history or identity carved in, not merely present.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">construct</div>
+      <div class="rdef"><em>To build methodically and deliberately</em> — overall architecture: plot, argument, character development.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">arrange</div>
+      <div class="rdef"><em>To order or sequence elements deliberately for effect</em> — the disposition of the parts within the whole.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">calibrate</div>
+      <div class="rdef"><em>To adjust precisely toward a fixed target</em> — exact tuning of tone / irony to hit one effect.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">modulate</div>
+      <div class="rdef"><em>To vary or shift tone / pace / register across the text</em> — dynamic movement between states (not a fixed point).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">attenuate</div>
+      <div class="rdef"><em>To weaken or diminish gradually in intensity / force</em> — deliberate reduction or restraint.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">distil</div>
+      <div class="rdef"><em>To extract and concentrate the essence of something</em> — a complex feeling reduced to one potent image / phrase.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hone</div>
+      <div class="rdef"><em>To refine and perfect through repeated, patient effort</em> — precision achieved over time (cf. <em>sharpen</em>).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sharpen</div>
+      <div class="rdef"><em>To make more acute, precise, or intense</em> — bring into focus, often at a single moment (cf. <em>hone</em>).</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you still use each verb in a sentence about a set-text? e.g. "Morrison <em>inscribes</em> slavery into the body of the novel"; "Ishiguro <em>calibrates</em> the revelation of Kathy's fate." If 2–3 feel rusty, write one analytical sentence for each before moving on — these verbs are the engine of your Paper 1.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Setting &amp; Character Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: SETTING &amp; CHARACTER"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From device-naming to trait-painting.</strong> Analysis earns its top band when you can say exactly <em>what</em> a place or person is like. Six of today's adjectives paint <em>setting</em> (the physical / social world: desolate, stark, bucolic, dilapidated, oppressive, claustrophobic); six paint <em>character</em> (disposition and behaviour: enigmatic, taciturn, capricious, volatile, resilient, austere). Each is a precision upgrade on a vague word you already use — "sad" &rarr; <em>desolate</em>, "weird" &rarr; <em>enigmatic</em>, "quiet" &rarr; <em>taciturn</em>. Used well, they let a single adjective carry an argument about mood, class, power, or psychology.
+  </p>
+
+  <!-- Word 1: desolate -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">desolate</span>
+      <span class="ipa">/ˈdɛsələt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Empty of people and stripped of warmth or comfort; bleak, forlorn, and abandoned — a place or state that feels uninhabited in both body and spirit.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a desolate] [moor / landscape / interior]" · "[the desolate] [aftermath / silence]" · "[left desolate by]…"
+    </div>
+    <p class="example">
+      "The desolate Yorkshire moors of Wuthering Heights are not merely a backdrop but a moral weather-system — their exposure mirrors the characters' refusal to be consoled, so the landscape becomes the outward shape of inner isolation."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The precision upgrade on "sad" or "empty." Desolate carries <em>abandonment and bleakness</em>, not just low feeling — use it for settings that are emptied of life or comfort. Connects to Day 10's <em>elegiac</em> / <em>melancholic</em> (moods it can produce) and to Day 4's <em>construct</em> (the author <em>constructs</em> a desolate world). Distinguish from <em>stark</em> (bare/harsh by absence of softening) and <em>bucolic</em> (its opposite — pleasant rural). A desolate setting often symbolises psychological or social vacancy; name that function.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a desolate landscape · desolate moor · left desolate · a desolate silence · desolate interior</p>
+  </div>
+
+  <!-- Word 2: stark -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">stark</span>
+      <span class="ipa">/stɑːk/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Severe, bare, and unadorned; harsh in its plainness, often conveying blunt contrast or an absence of softening detail.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a stark] [contrast / contrast between]" · "[stark] [reality / prose / lighting]" · "[stark against]…"
+    </div>
+    <p class="example">
+      "The stark prose of The Road — no commas, no consolation — throws the father's love into relief; its bareness is not poverty of style but a deliberate withholding, so the reader feels the world stripped to survival alone."
+      <span class="source">— The Road analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "plain" or "harsh." Stark signals <em>severity through minimalism</em> — it is about what is <em>absent</em> (ornament, warmth, qualification). Powerful for discussing contrast ("a stark contrast between…") and unadorned style. Links to Day 4's <em>attenuate</em> (the author attenuates comfort to leave the prose stark). Distinct from <em>desolate</em> (emptiness/sadness) — stark is about bare severity, not abandonment. Use stark of both settings and stylistic choices.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a stark contrast · stark reality · stark prose · stark lighting · stark against</p>
+  </div>
+
+  <!-- Word 3: bucolic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">bucolic</span>
+      <span class="ipa">/bjuːˈkɒlɪk/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Relating to the pleasantness of rural life; pastoral, idyllic, and peacefully country-like — often carrying a trace of nostalgia or idealisation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a bucolic] [scene / idyll / opening]" · "[the bucolic] [tranquillity / setting]" · "[bucolic idealisation of]…"
+    </div>
+    <p class="example">
+      "Wordsworth's bucolic vision of the Lake District is never merely decorative; the calm of the pastures is the ground against which industrial modernity appears as violation, so the pastoral becomes a quiet political argument."
+      <span class="source">— Wordsworth / Romantic poetry analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The literary word for "rustic / countryside," but with the <em>pastoral tradition</em> behind it. Use bucolic when a rural setting is <em>idealised or peaceable</em> — and note when that ideal is undercut (cf. Day 18's <em>subtext</em>: a bucolic opening may mask threat). It is the direct opposite of <em>desolate</em> and a foil to <em>oppressive</em>. Links to Day 30's <em>correspondence</em> — a bucolic scene may correspond to a lost innocence. Name the tradition, not just the field.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a bucolic scene · bucolic idyll · bucolic tranquillity · bucolic setting · bucolic idealisation</p>
+  </div>
+
+  <!-- Word 4: dilapidated -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">dilapidated</span>
+      <span class="ipa">/dɪˈlæpɪdeɪtɪd/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">In a state of disrepair or decay; fallen into ruin through neglect, age, or abandonment.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a dilapidated] [mansion / cottage / estate]" · "[the dilapidated] [grandeur / shell of]" · "[dilapidated from]…"
+    </div>
+    <p class="example">
+      "Manderley in Rebecca is a dilapidated splendour — its cracked wings and overgrown drive signal that the great house no longer governs the present, and the decay becomes a metaphor for a memory the narrator cannot repair."
+      <span class="source">— Rebecca analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "old / broken-down." Dilapidated implies <em>former greatness now decayed</em> — use it for buildings that carry history in their ruin. Excellent for gothic and post-imperial texts where architecture mirrors psychological or national decline (cf. Day 1's <em>subvert</em>: the grand façade is subverted by dilapidation). Distinguish from <em>desolate</em> (emptiness) — a dilapidated house may be crowded and busy; it is the <em>decay</em> that matters. Pair with Day 4's <em>inscribe</em> (history inscribed in the crumbling walls).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a dilapidated mansion · dilapidated estate · dilapidated grandeur · a dilapidated shell · fallen into dilapidation</p>
+  </div>
+
+  <!-- BUCOLIC vs DESOLATE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: bucolic vs. desolate</h4>
+    <p>Both describe a setting, but they sit at opposite poles of the rural spectrum:</p>
+    <p style="margin-top:8px;">
+      <strong>bucolic</strong> — Pleasant, peaceful, idealised rural life — the pastoral idyll (green fields, calm).<br>
+      &rarr; Connotes <em>comfort or nostalgia</em>; often a value being defended.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>desolate</strong> — Empty, bleak, abandoned — a place stripped of life and warmth.<br>
+      &rarr; Connotes <em>loss or isolation</em>; often a value being mourned or threatened.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the rural space a <em>refuge</em> (bucolic) or a <em>void</em> (desolate)? A moor can be both depending on the lens — Wordsworth's is bucolic, Brontë's is desolate. In exams, naming which you mean, and why the author chose it, turns a setting description into an argument about values.
+    </p>
+  </div>
+
+  <!-- Word 5: oppressive -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">oppressive</span>
+      <span class="ipa">/əˈprɛsɪv/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Weighing heavily on the senses, spirit, or freedom; suggesting confinement, control, or stifling pressure — physical, social, or political.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an oppressive] [regime / atmosphere / heat]" · "[the oppressive] [silence / weight of]" · "[oppressive in its]…"
+    </div>
+    <p class="example">
+      "The oppressive surveillance of 1984 is not only literal but atmospheric — the very air of the flats feels watched, so that even private thought acquires the quality of a confined space."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "heavy" or "scary." Oppressive carries <em>power and constraint</em> — it is about a force pressing down (a regime, a heat, a silence). Use it for settings and atmospheres where freedom is diminished. Connects to Day 24's <em>hegemony</em> / <em>ideology</em> (oppressive systems naturalise control). Distinct from <em>claustrophobic</em> (which is specifically about feeling trapped in enclosed space) — oppressive is broader, often political or atmospheric. Pair with Day 4's <em>construct</em> (the author constructs an oppressive world).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an oppressive regime · oppressive atmosphere · oppressive silence · oppressive heat · oppressive weight</p>
+  </div>
+
+  <!-- Word 6: claustrophobic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">claustrophobic</span>
+      <span class="ipa">/klɔːstrəˈfəʊbɪk/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Inducing a sense of being trapped, enclosed, or unable to breathe — whether in a literally small space or in a socially/psychologically constricted situation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a claustrophobic] [interior / room / prose]" · "[the claustrophobic] [tension of]" · "[claustrophobic in its]…"
+    </div>
+    <p class="example">
+      "Plath's The Bell Jar renders the hospital ward claustrophobic — the narrowed perspective and short, gasping lines make the reader feel the bell jar descending, so confinement is not described but physically enacted on the reader."
+      <span class="source">— The Bell Jar analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "crowded" or "trapped." Claustrophobic is specifically about <em>enclosure and the loss of air/escape</em> — it can be literal (a small room) or psychological (a stifling relationship, a narrowing mind). Connects to Day 23's <em>fronting</em> / sentence compression (a claustrophobic prose often uses short, boxed-in syntax). Distinct from <em>oppressive</em> (political/heavy) — claustrophobic is about being <em>boxed in</em>. Use it to name how form produces feeling (cf. Day 3's <em>render</em>).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a claustrophobic room · claustrophobic prose · claustrophobic tension · claustrophobic atmosphere · claustrophobic in its</p>
+  </div>
+
+  <!-- CLAUSTROPHOBIC vs OPPRESSIVE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: claustrophobic vs. oppressive</h4>
+    <p>Both describe an unbearable atmosphere, but they name different mechanisms of discomfort:</p>
+    <p style="margin-top:8px;">
+      <strong>claustrophobic</strong> — The feeling of being <em>trapped in an enclosed space</em> (literal or psychological); loss of air and exit.<br>
+      &rarr; About <em>confinement and enclosure</em>.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>oppressive</strong> — A <em>weight pressing down</em> from above — a regime, heat, silence, or system of control.<br>
+      &rarr; About <em>power and constraint</em>, often political.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: am I boxed in (claustrophobic) or weighed down (oppressive)? A prison cell is both, but for different reasons — the cell is claustrophobic (no space), the regime is oppressive (no freedom). Naming the right one shows the examiner you can separate <em>spatial</em> from <em>political</em> pressure, a distinction that earns the top band.
+    </p>
+  </div>
+
+  <!-- Word 7: enigmatic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">enigmatic</span>
+      <span class="ipa">/ɛnɪɡˈmætɪk/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Difficult to interpret, explain, or understand; mysteriously puzzling, often in a way that draws fascination or withholds meaning.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an enigmatic] [figure / smile / ending]" · "[the enigmatic] [silence of]" · "[deliberately enigmatic]…"
+    </div>
+    <p class="example">
+      "The enigmatic figure of Hyde in Stevenson's novella is never fully explained — his very opacity is the point, a blank onto which Victorian anxiety about the self is projected, so the mystery structures the whole narrative."
+      <span class="source">— Dr Jekyll and Mr Hyde analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "mysterious" or "weird." Enigmatic specifically marks <em>puzzle and withheld meaning</em> — a character or moment that resists interpretation. Connects to Day 18's <em>unreliable narrator</em> and Day 4's <em>inscribe</em> (the author inscribes ambiguity into the figure). Distinct from <em>taciturn</em> (which is about <em>not speaking</em>, not about being puzzling) — an enigmatic character may talk a great deal. Use enigmatic to discuss deliberate ambiguity and readerly fascination.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an enigmatic figure · an enigmatic smile · an enigmatic ending · deliberately enigmatic · the enigmatic silence</p>
+  </div>
+
+  <!-- Word 8: taciturn -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">taciturn</span>
+      <span class="ipa">/ˈtæsɪtəːn/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Reserved or silent by habit; saying little, often because of temperament rather than circumstance.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a taciturn] [companion / servant / father]" · "[taciturn to the point of]" · "[rendered taciturn by]…"
+    </div>
+    <p class="example">
+      "The taciturn gamekeeper in Jane Eyre speaks in clipped sentences, and his silence is not emptiness but withheld interiority — the reader must read his restraint as a form of self-protection against a world that has punished openness."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "quiet" or "shy." Taciturn marks <em>habitual reserve of speech</em> — a disposition, not a mood. Use it for characters defined by what they <em>don't</em> say (cf. Day 18's <em>subtext</em> and <em>inference</em>: the taciturn character forces the reader to infer). Distinct from <em>enigmatic</em> (puzzling) — a taciturn person is simply silent, not necessarily mysterious. Pair with Day 31's <em>discern</em>: discern what the silence means. A taciturn character is a gift for showing-not-telling.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a taciturn man · taciturn by nature · a taciturn companion · rendered taciturn · taciturn silence</p>
+  </div>
+
+  <!-- ENIGMATIC vs TACITURN distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: enigmatic vs. taciturn</h4>
+    <p>Both describe a character who is "hard to read," but on different axes:</p>
+    <p style="margin-top:8px;">
+      <strong>enigmatic</strong> — <em>Mysterious in meaning</em>: the character or moment resists interpretation and fascinates.<br>
+      &rarr; About <em>withheld significance</em> (they may talk a lot).
+    </p>
+    <p style="margin-top:8px;">
+      <strong>taciturn</strong> — <em>Reserved in speech</em>: the character says little by habit.<br>
+      &rarr; About <em>withheld words</em> (they are quiet, not necessarily puzzling).
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the difficulty in <em>understanding them</em> (enigmatic) or in <em>hearing them</em> (taciturn)? A taciturn character can be perfectly clear once they speak; an enigmatic one remains unclear even when voluble. Confusing the two collapses a distinction examiners reward — one is a puzzle of meaning, the other a puzzle of voice.
+    </p>
+  </div>
+
+  <!-- Word 9: capricious -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">capricious</span>
+      <span class="ipa">/kəˈprɪʃəs/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Given to sudden, unpredictable changes of mood, behaviour, or decision; impulsive and whimsical, driven by momentary inclination rather than reason.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a capricious] [ruler / fate / weather]" · "[capricious in his]" · "[the capriciousness of]…"
+    </div>
+    <p class="example">
+      "The capricious weather of Wuthering Heights — gentle one hour, violent the next — is not mere scenery but an externalisation of the characters' untameable passions, so nature itself seems to share their instability."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "random" or "moody." Capricious implies <em>whim and unpredictability</em>, often about those with power (a ruler, fate, the elements). Use it to discuss characters or forces that cannot be reasoned with. Connects to Day 24's lenses (a Marxist reading may read a capricious employer as structural cruelty). Distinct from <em>volatile</em> (which stresses rapid, often dangerous <em>fluctuation of mood/state</em>) — capricious is whim-driven; volatile is instability-driven. Both are excellent for tyrants and storms.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a capricious ruler · capricious fate · capricious weather · capricious in his · the capriciousness of</p>
+  </div>
+
+  <!-- Word 10: volatile -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">volatile</span>
+      <span class="ipa">/ˈvɒlətʌɪl/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Liable to change rapidly and unpredictably, especially in mood, temper, or condition; unstable and potentially explosive.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a volatile] [temper / relationship / situation]" · "[emotionally volatile]" · "[the volatility of]…"
+    </div>
+    <p class="example">
+      "Othello's volatile temper is the hinge of the tragedy — Iago needs only a suggestion to tip a controlled man into violence, and the speed of that change is what makes the fall both sudden and inevitable."
+      <span class="source">— Othello analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "unstable" or "moody." Volatile carries <em>risk and rapid swing</em> — it is about a state that can detonate. Use it for tempers, relationships, and political situations on a knife-edge. Connects to Day 19's <em>parataxis</em> / <em>asyndeton</em> (a volatile scene often uses abrupt, unlinked syntax). Distinct from <em>capricious</em> (whim) — volatile is about <em>instability and danger</em>, not impulse. Pair with Day 4's <em>modulate</em>: a volatile character cannot modulate their feelings.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a volatile temper · emotionally volatile · a volatile situation · volatile relationship · the volatility of</p>
+  </div>
+
+  <!-- Word 11: resilient -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">resilient</span>
+      <span class="ipa">/rɪˈzɪliənt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Able to recover quickly from difficulties; buoyant and tough, springing back after pressure or trauma.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a resilient] [protagonist / spirit / community]" · "[remarkably resilient in the face of]" · "[resilience in]…"
+    </div>
+    <p class="example">
+      "Jane Eyre's resilient self-possession — she leaves Thornfield, endures the moors, and returns on her own terms — is the novel's quiet argument that dignity survives impoverishment, so her steadiness becomes the moral centre the chaos orbits."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "strong" or "brave." Resilient specifically means <em>recovery after setback</em> — it is about bounce-back, not mere toughness. Use it for protagonists and communities that endure (postcolonial and feminist readings love it — cf. Day 24's <em>hybridity</em>, the resilience of mixed identities). Distinct from <em>stoic</em> (enduring without feeling) — resilient characters <em>feel and recover</em>. A resilient figure is often the text's answer to an oppressive or volatile world (see words 5 and 10).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a resilient protagonist · remarkably resilient · resilient spirit · resilience in adversity · emotionally resilient</p>
+  </div>
+
+  <!-- Word 12: austere -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">austere</span>
+      <span class="ipa">/ɔːˈstɪə/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Severe or strict in manner, appearance, or lifestyle; plain, unadorned, and without comfort or indulgence.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an austere] [upbringing / style / interior]" · "[austere to the point of]" · "[the austerity of]…"
+    </div>
+    <p class="example">
+      "The austere Lowood school in Jane Eyre — bare walls, plain food, frozen mornings — is the novel's training ground for endurance, its severity a discipline that forges Jane's resilient conscience rather than merely punishing her."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "strict" or "plain." Austere carries <em>discipline and restraint by choice or system</em> — moral, religious, or aesthetic. Use it for characters, upbringings, and styles that reject ornament. Connects to Day 4's <em>attenuate</em> (an austere prose attenuates comfort) and to Day 22's <em>formality</em>. Distinct from <em>stark</em> (bare/harsh by absence) — austere is severe <em>with purpose</em>, often ethical. A character's austere manner can mask warmth (cf. taciturn, word 8) or embody principle.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an austere lifestyle · austere style · an austere interior · the austerity of · austere to the point of</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Paint with Precision</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 36 adjective (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> desolate · stark · bucolic · dilapidated · oppressive · claustrophobic · enigmatic · taciturn · capricious · volatile · resilient · austere
+    </div>
+    <ol>
+      <li>The ____________ opening of the pastoral elegy lulls the reader before the grief arrives.</li>
+      <li>Her ____________ employer fires staff without warning — no logic, only mood.</li>
+      <li>The ____________ cell, lit by a single bulb, makes the reader feel the walls closing in.</li>
+      <li>Though beaten by the regime, the ____________ villagers rebuild before the snow melts.</li>
+      <li>His ____________ manner — three words where others would offer twenty — is mistaken for coldness.</li>
+      <li>The ____________ contrast between the banquet and the famine outside sharpens the satire.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini descriptive paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing a setting from a text you know, using <strong>at least three</strong> Day 36 adjectives, and name the <em>mood</em> they produce.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The ____________ [adjective] mansion, with its ____________ [adjective] wings and ____________ [adjective] silence, produces a mood of ____________ [mood word]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right adjective for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise adjective and say why.</p>
+    <ol>
+      <li>A king who executes advisors on a whim whenever he is bored. → ____________ (whim-driven, not instability)</li>
+      <li>A servant who never speaks and is impossible to read. → ____________ (you must choose: reserved, or puzzling?)</li>
+      <li>A rural village of green fields and calm, used to symbolise lost innocence. → ____________</li>
+      <li>A character whose temper flips from calm to violent in seconds. → ____________ (rapid, dangerous swing)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>bucolic</strong> vs. <strong>desolate</strong> — use both to contrast two settings.</li>
+      <li><strong>claustrophobic</strong> vs. <strong>oppressive</strong> — explain which is spatial, which is political.</li>
+      <li><strong>enigmatic</strong> vs. <strong>taciturn</strong> — show one character who talks much but puzzles, one who says little.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Description as Argument</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Precision is the point, not decoration.</strong> "The house is sad" is description; "the dilapidated mansion enacts a post-imperial decline" is analysis. Each adjective today is a lever: it should carry an argument about mood, class, power, or psychology — not just paint a picture. Reach for the precise word; the vague one caps you at band 4.
+    </li>
+    <li>
+      <strong>One adjective can name a function.</strong> A "desolate" moor is rarely just cold — it is the outward shape of isolation (Wuthering Heights). A "resilient" heroine is the text's answer to an "oppressive" world. Train yourself to ask: <em>what is this adjective doing</em> in the argument, not merely what it means.
+    </li>
+    <li>
+      <strong>Adjective + device = top band.</strong> Description earns its marks when paired with the metalanguage of Weeks 3–4. "The claustrophobic prose — its short, fronted clauses (Day 23) — enacts enclosure" is stronger than either alone. Today's words and the device vocabulary are two halves of one move.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> Bucolic/desolate, claustrophobic/oppressive, enigmatic/taciturn — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a setting is claustrophobic rather than oppressive. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Show, don't tell — even in adjectives.</strong> Prefer the adjective that implies a scene over the one that labels a feeling. "Taciturn" shows a character's restraint through what they withhold; "sad" tells. The disciplined adjective lets the reader infer, which is exactly the IB preference (cf. Day 18's subtext / inference).
+    </li>
+    <li>
+      <strong>Phase 2 is the colour of your whole toolkit.</strong> Weeks 1–5 gave you the verbs of analysis and argument; Phase 2 gives you the adjectives that make a text <em>vivid and precise</em>. Master these twelve and the remaining Phase 2 days (sensory, tone, precision verbs) slot in cleanly — you will soon describe a "sombre, languid" setting <em>and</em> name the device producing that mood.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 37 (Next): Week 6, Day 2 — Descriptive Precision: Sensory &amp; Textural Adjectives</strong><br>
+    Today gave you the setting &amp; character adjectives. Day 37 sharpens the <em>senses</em> — the adjectives of sight, touch, and sound that let you describe a texture, a light, a timbre with surgeon's precision (e.g. <em>luminous, granular, muffled, brittle, lurid</em>). These pair with Week 4's sound &amp; metre terms and Day 10's mood adjectives, completing the descriptive palette before the tone &amp; register adjectives of Day 38.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 312 words learned (of ~1,300). Phase 2 — Descriptive Precision — has begun; the adjective-power phase that turns competent analysis into vivid, precise analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 6, Day 36<br>
+  312 words learned so far (+12 today) · 988 to go · Phase 2 begins 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
