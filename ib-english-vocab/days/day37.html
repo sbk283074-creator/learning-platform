@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 37</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 37 / 112 — Week 6, Day 2 — Descriptive Precision: Sensory &amp; Textural Adjectives</div>
+  <div class="date">Monday, 5 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 6)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">36</div>
+      <div class="dot today">37</div>
+      <div class="dot">38</div>
+      <div class="dot">39</div>
+      <div class="dot">40</div>
+      <div class="dot">41</div>
+      <div class="dot">42</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--gold);">Day 36:</strong></td><td><strong>Descriptive Precision — Setting &amp; Character Adjectives</strong> (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 37:</strong></td><td>Sensory &amp; Textural Adjectives — sight / touch / sound / smell / temperature (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 38:</strong></td><td>Tone &amp; Register Adjectives — formal / colloquial / ironic</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 39:</strong></td><td>Precision Verbs for Description — evoke, render, conjure, register</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 40:</strong></td><td>Metaphorical &amp; Evaluative Adjectives — compressed judgement</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 41:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 42:</strong></td><td>Week 6 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 5 spaced review<br>(Evaluative Adjectives)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Weeks 1–5 built the <em>argumentative and analytical spine</em>; Day 36 opened <strong>Phase 2 — Descriptive Precision</strong> with setting &amp; character adjectives. Today sharpens the <em>senses</em> — the adjectives of sight, touch, sound, smell, and temperature that let you describe a texture, a light, a timbre with surgeon's precision. These pair with Week 4's sound &amp; metre terms (Day 25) and Day 12's texture words (poignant, evocative, palpable…), completing the descriptive palette before the tone &amp; register adjectives of Day 38. You already name <em>devices</em> (caesura, enjambment); now you learn the adjectives that let you say exactly <em>what a sensation is like</em> — a "viscous, muffled" prose is worth more than "slow and quiet".
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 5 spaced review (the evaluative adjectives — nuanced, reductive, polemical…) &rarr; (2) 12 new sensory &amp; textural adjectives &rarr; (3) three distinction boxes (velvety/abrasive, resonant/muffled, pungent/acrid) &rarr; (4) practice exercises. The evaluative review is deliberate: you will soon describe a "viscous" prose <em>and</em> judge it "reductive" — precision feeds precision.
+  </div>
+
+  <!-- ============ DAY 5 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 5 Spaced Review — 12 Evaluative Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~30-day spaced pass on the words of <em>critical appraisal</em> from Day 5 — the adjectives you use to <em>judge</em> a text (polemical, nuanced, reductive…). Read each, <strong>recall its precise meaning before looking</strong>, then check. You will be <em>pairing</em> these with today's sensory words — a "viscous" prose you call "reductive", a "resonant" image you call "nuanced". These are the adjectives of Criterion A/D evaluation; they must stay sharp.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">polemical</div>
+      <div class="rdef"><em>Expressing strong, controversial opinions intended to provoke debate or attack opposing views</em>; combative in tone (wears its bias openly).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">subversive</div>
+      <div class="rdef"><em>Intending to undermine or overthrow established authority / norms</em>, often by indirect means — the aim of toppling power.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">satirical</div>
+      <div class="rdef"><em>Using humour, irony, exaggeration, or ridicule to expose and criticise folly or vice</em> — the method of mockery.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">allegorical</div>
+      <div class="rdef"><em>Operating as an allegory</em> — a narrative carrying a second, symbolic level of meaning beneath the literal.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">tendentious</div>
+      <div class="rdef"><em>Biased or partisan while appearing objective</em>; the bias is disguised behind a mask of neutrality.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">reductive</div>
+      <div class="rdef"><em>Oversimplifying; flattening complex reality into an overly simple account</em> that loses nuance — the opposite of nuanced.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">insidious</div>
+      <div class="rdef"><em>Proceeding harmfully in a subtle, stealthy, gradual way</em>; treacherous precisely because it is unnoticed.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">transgressive</div>
+      <div class="rdef"><em>Violating or crossing accepted boundaries, norms, or moral codes</em> — a desire or act that breaks a taboo.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">provocative</div>
+      <div class="rdef"><em>Deliberately stimulating strong reaction, thought, or controversy</em> — jolts without committing to a stance.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ambivalent</div>
+      <div class="rdef"><em>Holding mixed, contradictory feelings or attitudes at once</em>; attracted and repelled simultaneously — a sign of sophisticated reading.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">didactic</div>
+      <div class="rdef"><em>Intended to teach or instruct, especially morally</em>; can be neutral or slightly critical (preachy) when teaching overwhelms art.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">nuanced</div>
+      <div class="rdef"><em>Characterised by subtle distinction and sensitivity to complexity</em>; holding contradiction rather than resolving it — the IB gold-standard adjective.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you still use each adjective in a sentence <em>judging</em> a set-text? e.g. "The novel's ending is <em>nuanced</em>, refusing easy judgement"; "The <em>polemical</em> opener attacks the policy head-on." If 2–3 feel rusty, write one analytical sentence for each before moving on — these are the engine of your evaluative paragraphs (Paper 2 / IO).
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Sensory &amp; Textural Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: SENSORY &amp; TEXTURAL"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From naming a place to naming a sensation.</strong> Analysis earns its top band when you can say exactly <em>what something feels, looks, sounds, smells, or reads like</em>. Six clusters today: light &amp; colour (iridescent), touch &amp; texture (velvety, abrasive, granular, brittle, viscous), sound (resonant, muffled), smell &amp; taste (pungent, acrid), and temperature / figurative cold-warm (tepid, frigid). Each is a precision upgrade on a vague word you already use — "shiny" &rarr; <em>iridescent</em>, "rough" &rarr; <em>abrasive</em>, "quiet" &rarr; <em>muffled</em>, "cold" &rarr; <em>frigid</em>. Used well, a single sensory adjective carries an argument about mood, power, or psychology — and links straight back to the sound &amp; metre metalanguage of Day 25.
+  </p>
+
+  <!-- Word 1: iridescent -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">iridescent</span>
+      <span class="ipa">/ɪˈrɛdɛsənt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Showing luminous colours that shift and change as the angle of view or light changes — like a soap bubble, oil slick, or opal; shimmering with rainbow-like, unstable variation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an iridescent] [sheen / surface / image]" · "[iridescent with]…" · "[the iridescent] [quality of]"
+    </div>
+    <p class="example">
+      "In The Great Gatsby, the iridescent shimmer of Daisy's world — light bending across her white dresses and the green light beyond the bay — is never stable; Fitzgerald makes her allure shift with the angle of view, so desire itself becomes a trick of perspective."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "colourful" or "shiny." Iridescent specifically means <em>colour that changes with angle</em> (oil, soap bubble, beetle shell, opal) — it is about the <em>instability</em> of colour, not mere brightness. Connects to Day 12's <em>scintillating</em> (sparkling) but iridescent is about <em>shifting hue</em>, not sparkle. Excellent for surfaces, images, and moments whose meaning shifts with perspective — a metaphor for illusion or unreliable appearance (cf. Day 18's <em>subtext</em>). Distinct from <em>luminous</em> (Day 12 — steady glow) and <em>gaudy</em> (crudely bright). Use it to name how a text makes allure or truth flicker.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an iridescent sheen · iridescent surface · iridescent with colour · an iridescent quality · iridescent light</p>
+  </div>
+
+  <!-- Word 2: velvety -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">velvety</span>
+      <span class="ipa">/ˈvɛlvəti/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Smooth, soft, and rich to the touch — like velvet; often used of a voice, a darkness, or a texture that is pleasurably deep rather than merely smooth.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a velvety] [voice / darkness / prose]" · "[velvety in its]…" · "[the velvety] [texture of]"
+    </div>
+    <p class="example">
+      "The velvety darkness of the opening chapter in Beloved — Morrison writes the night as something you could sink into — lulls the reader before the historical horror surfaces, so comfort and threat share the same sentence."
+      <span class="source">— Beloved analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "soft" or "smooth." Velvety carries a <em>rich, deep softness</em> (touch or sound): a "velvety voice" (smooth, soothing), "velvety darkness" (deep, enclosing). Connects to Day 10's <em>languid</em> (slow, relaxed) and Day 12's <em>suffused</em> (permeated). Distinct from plain "silken / smooth" — velvety adds depth and warmth. Pair with Day 36's <em>desolate</em> as contrast: a velvety interior versus a desolate one makes the emotional weather explicit. Use velvety to mark a comfort that may be deceptive.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a velvety voice · velvety darkness · velvety prose · velvety texture · velvety in its</p>
+  </div>
+
+  <!-- Word 3: abrasive -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">abrasive</span>
+      <span class="ipa">/əˈbreɪsɪv/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Rough and harsh to the touch; grating. Also figurative — a manner, tone, or style that rubs against the reader, causing discomfort or friction.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an abrasive] [tone / surface / style]" · "[abrasive in its]…" · "[the abrasive] [quality of]"
+    </div>
+    <p class="example">
+      "The abrasive prose of American Psycho — its flat, repetitive branding of objects — is calculated to grate; Ellis makes the reader complicit in a consumerism so polished it becomes a kind of violence."
+      <span class="source">— American Psycho analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "harsh" or "rough." Abrasive works on two levels: physical roughness (a surface) and <em>figurative friction</em> (a tone, a character, a style that rubs wrong). Use for narrators or styles that deliberately unsettle (cf. Day 18's <em>sarcasm</em> and Day 11's <em>caustic</em>). Distinct from <em>claustrophobic</em> (enclosure) — abrasive is about <em>grating friction</em>. Pair with Day 36's <em>austere</em> (severity) but abrasive adds active discomfort rather than disciplined restraint.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an abrasive tone · abrasive prose · an abrasive surface · abrasive in its · the abrasive quality</p>
+  </div>
+
+  <!-- VELVETY vs ABRASIVE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: velvety vs. abrasive</h4>
+    <p>Both describe a <em>texture</em>, but they sit at opposite poles of touch:</p>
+    <p style="margin-top:8px;">
+      <strong>velvety</strong> — Smooth, soft, rich, pleasurable to the touch or ear; depth and warmth.<br>
+      &rarr; Connotes <em>comfort or seduction</em>; often a quality to sink into.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>abrasive</strong> — Rough, grating, causing friction; unsettles or rubs wrong.<br>
+      &rarr; Connotes <em>discomfort or resistance</em>; a surface or tone that fights back.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the texture soothe (velvety) or rub wrong (abrasive)? A velvety darkness enfolds the reader; an abrasive style repels them. Naming which you mean — and why the author chose it — turns a sensory note into an argument about comfort versus confrontation, a distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 4: granular -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">granular</span>
+      <span class="ipa">/ˈɡrænjələ/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Composed of small grains; gritty, with a rough particulate texture. Figuratively: detailed, particular, broken into discrete units rather than smoothed into abstraction.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a granular] [texture / account / detail]" · "[granular in its]…" · "[the granular] [quality of]"
+    </div>
+    <p class="example">
+      "The granular detail of City of God's street-level narration — every name, every gesture, every stray bullet named — refuses the smooth abstraction of 'violence', forcing the reader to meet poverty as a sequence of particulars."
+      <span class="source">— City of God analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "detailed" or "grainy." Granular literally means <em>made of grains</em> (gritty to touch); figuratively a "granular account" is one built from many small distinct units — particulars, not generalities. Excellent for discussing realist or documentary style (cf. Day 26's <em>lexical set</em> / <em>register</em>). Distinct from <em>viscous</em> (thick, slow) — granular is about <em>particulate grain</em>, not thickness. Use it to praise specificity: the top-band essay is granular, never vague.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a granular texture · a granular account · granular detail · granular in its · the granular quality</p>
+  </div>
+
+  <!-- Word 5: brittle -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">brittle</span>
+      <span class="ipa">/ˈbrɪtl/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Hard but easily broken; lacking flexibility. Of sound or manner: thin, strained, about to crack — a brittle laughter, a brittle silence.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a brittle] [laughter / silence / peace]" · "[brittle with]…" · "[the brittle] [surface of]"
+    </div>
+    <p class="example">
+      "The brittle laughter of Blanche in A Streetcar Named Desire — high, false, on the edge of breaking — is the sound of a self only barely held together, so every joke carries the threat of collapse."
+      <span class="source">— A Streetcar Named Desire analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "weak" or "fragile." Brittle means <em>hard yet breakable, with no give</em> — and audibly or visibly strained. A "brittle silence" is stretched to snapping; a "brittle peace" is unstable. Connects to Day 36's <em>volatile</em> (rapid swing) but brittle is about <em>fragility under pressure</em>, not mood-swing. Distinct from "fragile" — brittle adds the hardness that makes the break sudden. Pair with Day 10's <em>haunting</em> (a brittle moment can haunt). Use for characters, relationships, and moods at a breaking point.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a brittle laughter · a brittle silence · a brittle peace · brittle with tension · the brittle surface</p>
+  </div>
+
+  <!-- Word 6: viscous -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">viscous</span>
+      <span class="ipa">/ˈvɪskəs/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Thick, sticky, and slow to flow; resistant to movement. Figuratively: a prose, atmosphere, or time that is heavy, sluggish, and hard to move through.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a viscous] [silence / prose / heat]" · "[viscous with]…" · "[the viscous] [quality of]"
+    </div>
+    <p class="example">
+      "The viscous heat of The Road — McCarthy's sentences lengthen and slow as the world thickens — makes the reader feel time congealing, so survival reads as movement through treacle rather than air."
+      <span class="source">— The Road analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "slow" or "thick." Viscous means physically <em>thick and resistant to flow</em> (honey, tar); figuratively a prose or atmosphere that is heavy and hard to move through. Strong for gothic and dystopian texts (cf. Day 36's <em>oppressive</em> — both weigh, but viscous is about <em>resistance to movement</em>, oppressive about weight / power). Distinct from <em>visceral</em> (Day 10 — bodily felt) and <em>granular</em> (particulate). Pair with Day 4's <em>attenuate</em> (the author attenuates pace into something viscous). Use viscous of style as well as weather.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a viscous silence · viscous prose · a viscous heat · viscous with · the viscous quality</p>
+  </div>
+
+  <!-- Word 7: resonant -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">resonant</span>
+      <span class="ipa">/ˈrɛzənənt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Deep, full, and continuing to sound; echoing with sustained vibration. Figuratively: charged with meaning that reverberates beyond the literal.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a resonant] [image / line / silence]" · "[resonant with]…" · "[the resonant] [quality of]"
+    </div>
+    <p class="example">
+      "The resonant close of Disgrace — Coetzee's final image of the dog and the burning — continues to vibrate after the page ends, so a private death accrues the weight of a whole nation's reckoning."
+      <span class="source">— Disgrace analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "meaningful" or "echoing." Resonant means sound that <em>sustains and deepens</em> (a bell), and figuratively an image / line charged with <em>reverberating significance</em>. Use for endings, images, symbols that linger (cf. Day 12's <em>evocative</em> / <em>palpable</em>). Distinct from <em>muffled</em> (its opposite — damped, dull) and from merely "sonorous" (deep-voiced). Connects to Week 4's sound &amp; metre (Day 25): a resonant line exploits caesura / enjambment to ring. Pair with Day 15's <em>motif</em> (a resonant motif echoes).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a resonant image · a resonant line · resonant with meaning · a resonant silence · the resonant quality</p>
+  </div>
+
+  <!-- Word 8: muffled -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">muffled</span>
+      <span class="ipa">/ˈmʌfld/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Quietened, dulled, as if wrapped, blocked, or distant; sound that cannot fully reach the ear. Figuratively: feeling, meaning, or communication that is stifled or half-heard.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a muffled] [sound / cry / communication]" · "[muffled by]…" · "[the muffled] [quality of]"
+    </div>
+    <p class="example">
+      "The muffled cries behind the wall in 1984 — Winston hears but cannot reach — are the novel's image of isolation within surveillance, so even proximity becomes a kind of deafness."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "quiet" or "dull." Muffled means sound <em>damped by something between source and ear</em> (a door, snow, cloth) — and figuratively any feeling or voice <em>stifled</em> (a muffled grief, a muffled protest). Connects to Day 36's <em>claustrophobic</em> (enclosed) and Day 18's <em>understatement</em> (saying less). Distinct from <em>resonant</em> (its opposite — full and ringing). Pair with Day 23's <em>ellipsis</em> (a muffled sentence trails off). Use for oppression, grief, and withheld communication — three IB staples.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a muffled sound · a muffled cry · muffled by · muffled communication · the muffled quality</p>
+  </div>
+
+  <!-- RESONANT vs MUFFLED distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: resonant vs. muffled</h4>
+    <p>Both describe <em>sound</em>, but they name opposite acoustic fates:</p>
+    <p style="margin-top:8px;">
+      <strong>resonant</strong> — Deep, full, sustained, <em>reverberating</em>; an image or line charged with meaning that carries.<br>
+      &rarr; About <em>amplification and echo</em> — the word rings and stays.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>muffled</strong> — Damped, dulled, <em>half-heard</em>, stifled by something in the way.<br>
+      &rarr; About <em>blockage and distance</em> — the word is wrapped and faint.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does it ring and carry (resonant) or is it blocked and distant (muffled)? A resonant silence is charged, almost audible; a muffled silence is smothered. Confusing the two collapses a distinction examiners reward — one is a sound that reaches you, the other a sound kept from you.
+    </p>
+  </div>
+
+  <!-- Word 9: pungent -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">pungent</span>
+      <span class="ipa">/ˈpʌndʒənt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Sharp, strong, and penetrating in smell or taste; also figurative — a remark or piece of writing sharply pointed, biting, and memorable.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a pungent] [smell / remark / prose]" · "[pungent with]…" · "[the pungent] [quality of]"
+    </div>
+    <p class="example">
+      "The pungent satire of Swift's A Modest Proposal — its cold culinary precision — bites precisely because the style is so reasonable about so unreasonable a thing, so the reader is ambushed by their own laughter."
+      <span class="source">— A Modest Proposal analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "strong" or "sharp." Pungent means a smell / taste that is <em>sharply penetrating</em> (can be pleasant: pungent herbs, cheese) AND figuratively a remark / prose that is <em>biting and memorable</em>. Use for satire, wit, and sensory writing. Connects to Day 11's <em>caustic</em> / <em>sardonic</em> (biting tone) and Day 18's <em>satire</em>. Distinct from <em>acrid</em> (always unpleasant, burning) and from <em>poignant</em> (Day 12 — emotionally moving, not sharp-smelling). Pair with Day 16's <em>satire</em> (a pungent satire).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a pungent smell · a pungent remark · pungent prose · pungent with · the pungent quality</p>
+  </div>
+
+  <!-- Word 10: acrid -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">acrid</span>
+      <span class="ipa">/ˈækrɪd/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Bitter, sharp, and burning to the smell; unpleasant and irritating (usually smoke, chemicals, or a bitter tone).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an acrid] [smell / tone / atmosphere]" · "[acrid with]…" · "[the acrid] [quality of]"
+    </div>
+    <p class="example">
+      "The acrid smoke of the bombing in Slaughterhouse-Five — Vonnegut keeps returning to the chemical sting — is the novel's permanent aftertaste of war, so even the comic passages carry the scent of atrocity."
+      <span class="source">— Slaughterhouse-Five analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "bad smell" or "bitter." Acrid means specifically <em>harsh, bitter, burning</em> to the nose / throat (smoke, burnt things) — and figuratively a bitter, corrosive tone. Always <em>unpleasant</em> (unlike pungent, which can please). Use for war, trauma, decay, and corrosive relationships. Connects to Day 10's <em>visceral</em> (bodily) and Day 36's <em>oppressive</em> (weighing). Distinct from <em>pungent</em> (broader, can be pleasant). Pair with Day 4's <em>saturate</em> (the text saturates the air with acrid smoke).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an acrid smell · an acrid tone · acrid smoke · acrid with · the acrid quality</p>
+  </div>
+
+  <!-- PUNGENT vs ACRID distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: pungent vs. acrid</h4>
+    <p>Both describe a <em>sharp smell</em>, but they differ in valence:</p>
+    <p style="margin-top:8px;">
+      <strong>pungent</strong> — Sharply penetrating; can be <em>pleasant</em> (herbs, cheese) OR biting; figuratively a memorable, biting remark.<br>
+      &rarr; About <em>sharpness that may delight or sting</em>.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>acrid</strong> — Always <em>harsh, bitter, burning</em> (smoke, chemicals); figuratively a corrosive tone.<br>
+      &rarr; About <em>unpleasantness, never pleasurable</em>.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the sharpness possibly pleasurable (pungent) or merely caustic (acrid)? A pungent cheese is a compliment; acrid smoke is never one. Naming the right one shows you control sensory precision — and the figurative extension (a pungent wit vs an acrid tone) is exactly the kind of distinction that lifts a descriptive paragraph.
+    </p>
+  </div>
+
+  <!-- Word 11: tepid -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">tepid</span>
+      <span class="ipa">/ˈtɛpɪd/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Lukewarm — neither hot nor cold. Figuratively: half-hearted, lacking enthusiasm or conviction.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a tepid] [response / reception / prose]" · "[tepid about]…" · "[the tepid] [quality of]"
+    </div>
+    <p class="example">
+      "The tepid reception of the heroine's defiance in Wide Sargasso Sea — the colonial world shrugs rather than rages — is more damning than outrage, so indifference becomes the true instrument of control."
+      <span class="source">— Wide Sargasso Sea analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "half-hearted" or "unenthusiastic." Tepid means literally <em>lukewarm</em> (water, food) and figuratively a response or feeling <em>without heat or commitment</em>. Excellent for discussing indifference, conformity, and failed rebellion (cf. Day 24's <em>hegemony</em> — control that needs no enthusiasm). Distinct from <em>frigid</em> (its colder extreme — cold in manner) and from <em>muted</em> (Day 12 — softened sound). Pair with Day 31's <em>qualify</em> (a tepid argument qualifies its own force away). Use tepid of receptions, rulings, and half-measures.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a tepid response · a tepid reception · tepid prose · tepid about · the tepid quality</p>
+  </div>
+
+  <!-- Word 12: frigid -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">frigid</span>
+      <span class="ipa">/ˈfrɪdʒɪd/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Extremely cold; also figurative — cold, distant, or unfeeling in manner or tone.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a frigid] [manner / silence / climate]" · "[frigid towards]…" · "[the frigid] [quality of]"
+    </div>
+    <p class="example">
+      "The frigid manner of the grandmother in A Good Man Is Hard to Find — O'Connor's ice is moral as well as thermal — freezes the family before the violence comes, so the cold is a verdict as much as a temperature."
+      <span class="source">— A Good Man Is Hard to Find analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "cold" or "distant." Frigid means physiologically <em>freezing</em> AND figuratively <em>emotionally frozen, distant, unfeeling</em>. Use for characters, silences, and social climates that withhold warmth (cf. Day 36's <em>austere</em> — disciplined cold; but frigid is emotional cold). Distinct from <em>glacial</em> (Day 10 — slowly cold, menacing) and <em>tepid</em> (mild, half-hearted). Connects to Day 24's lenses (a feminist reading may read a frigid patriarch as the cold face of power). Pair with Day 36's <em>claustrophobic</em> (a frigid, enclosed room = doubly trapped).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a frigid manner · a frigid silence · a frigid climate · frigid towards · the frigid quality</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Paint with the Senses</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 37 adjective (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> iridescent · velvety · abrasive · granular · brittle · viscous · resonant · muffled · pungent · acrid · tepid · frigid
+    </div>
+    <ol>
+      <li>The ____________ silence of the recording studio made every breath audible yet distant.</li>
+      <li>Her ____________ remark cut through the polite conversation like vinegar.</li>
+      <li>The ____________ prose — long, honeyed sentences — slows the reader to a crawl.</li>
+      <li>The ____________ image of the empty swing at the close continues to echo after the book ends.</li>
+      <li>A ____________ reception from the court shows indifference is the real weapon of control.</li>
+      <li>The ____________ smoke of the factory hung in the air, bitter and burning.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini descriptive paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing a setting or moment from a text you know, using <strong>at least three</strong> Day 37 adjectives, and name the <em>mood</em> they produce.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The ____________ [adjective] darkness, broken only by a ____________ [adjective] cry and a ____________ [adjective] silence, produces a mood of ____________ [mood word]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right adjective for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise adjective and say why.</p>
+    <ol>
+      <li>A surface that shifts colour like oil on water. → ____________ (colour changes with angle)</li>
+      <li>A character whose laughter is high and about to crack. → ____________ (hard yet about to break)</li>
+      <li>A narrator whose style deliberately rubs the reader wrong. → ____________ (figurative friction)</li>
+      <li>A description made of many small, named particulars, not generalities. → ____________ (particulate, specific)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>velvety</strong> vs. <strong>abrasive</strong> — use both to contrast two textures or tones.</li>
+      <li><strong>resonant</strong> vs. <strong>muffled</strong> — explain which rings, which is blocked.</li>
+      <li><strong>pungent</strong> vs. <strong>acrid</strong> — show one can please, one cannot.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Sensation as Analysis</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>The senses are the raw material of imagery — name them.</strong> "The room was cold" is a note; "the frigid silence of the room" is analysis. Each sensory adjective today is a lever: it should carry an argument about mood, power, or psychology — not just record a sensation. Reach for the precise word; the vague one caps you at band 4.
+    </li>
+    <li>
+      <strong>One sensory adjective can carry a whole argument.</strong> A "viscous" prose is rarely just slow — it is a world resistant to movement (The Road). A "muffled" cry is the image of isolation within surveillance (1984). Train yourself to ask: <em>what is this adjective doing</em> in the argument, not merely what it means.
+    </li>
+    <li>
+      <strong>Adjective + device = top band.</strong> Sensory description earns its marks when paired with the metalanguage of Weeks 3–4. "The resonant line — its caesura holding the breath (Day 25) — reverberates" is stronger than either alone. Today's words and the sound &amp; metre vocabulary are two halves of one move.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> Velvety/abrasive, resonant/muffled, pungent/acrid — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a silence is muffled rather than merely quiet. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Sensory words bridge to tone.</strong> A "viscous, muffled" prose produces a different effect from a "resonant, iridescent" one — and that effect is a question of <em>tone and register</em>, which Day 38 takes up directly. Today's adjectives give you the sensory evidence; Day 38 gives you the attitudinal labels. They interlock.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Day 36 gave setting &amp; character; Day 37 gives the senses; Day 38 adds tone &amp; register; Day 39 the precision verbs; Day 40 the metaphorical / evaluative adjectives. Each layer slots into the others — by Day 42 you will describe and judge a text with one coherent, precise vocabulary.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 38 (Next): Week 6, Day 3 — Descriptive Precision: Tone &amp; Register Adjectives</strong><br>
+    Today gave you the sensory &amp; textural adjectives. Day 38 adds the adjectives that name a text's <em>attitude and social register</em> — the words that tell you how a writer stands toward the subject (e.g. <em>lyrical, sardonic, laconic, dispassionate, strident, colloquial</em>). These complete the descriptive palette: you will soon describe a "viscous, muffled" prose <em>and</em> call it "dispassionate" — sensation plus judgement.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 324 words learned (of ~1,300). Phase 2 — Descriptive Precision — continues; the adjective-power phase that turns competent analysis into vivid, precise analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 6, Day 37<br>
+  324 words learned so far (+12 today) · 976 to go · Phase 2 continues 🏆
+</footer>
+
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
