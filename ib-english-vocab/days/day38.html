@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 38</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 38 / 112 — Week 6, Day 3 — Descriptive Precision: Tone &amp; Register Adjectives</div>
+  <div class="date">Tuesday, 6 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 6)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">36</div>
+      <div class="dot done">37</div>
+      <div class="dot today">38</div>
+      <div class="dot">39</div>
+      <div class="dot">40</div>
+      <div class="dot">41</div>
+      <div class="dot">42</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--gold);">Day 36:</strong></td><td><strong>Descriptive Precision — Setting &amp; Character Adjectives</strong> (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 37:</strong></td><td>Sensory &amp; Textural Adjectives — sight / touch / sound / smell / temperature (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 38:</strong></td><td>Tone &amp; Register Adjectives — candid, guarded, effusive, wry, earnest, flippant (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 39:</strong></td><td>Precision Verbs for Description — evoke, render, conjure, register</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 40:</strong></td><td>Metaphorical &amp; Evaluative Adjectives — compressed judgement</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 41:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 42:</strong></td><td>Week 6 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 2 spaced review<br>(Analysis &amp; Effect Verbs)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Days 36–37 built the <em>outside</em> of description — the setting, the character, the sensation. Today you move to the <em>attitude behind</em> the description: the adjectives that name <em>how a writer stands toward the subject</em>. A "viscous, muffled" prose (Day 37) becomes fully analysed only when you also call it <em>guarded</em> or <em>dispassionate</em>; a "resonant" image (Day 37) paired with <em>flippant</em> reveals a narrator dodging feeling. Tone &amp; register adjectives are the bridge from <em>what is described</em> to <em>what is judged</em> — and they lock directly onto the register/dialect/jargon vocabulary of Day 26 and the discourse-stance terms of Day 32.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 2 spaced review (the analysis &amp; effect/causation verbs — underscore, destabilise, elicit, engender…) &rarr; (2) 12 new tone &amp; register adjectives &rarr; (3) three distinction boxes (candid/guarded, effusive/wry, earnest/flippant) &rarr; (4) practice. The Day 2 review is deliberate: you will soon pair a tone with the <em>verb</em> that produces it — a flippant tone <em>destabilises</em>, an earnest one <em>provokes</em> belief. Precision feeds precision.
+  </div>
+
+  <!-- ============ DAY 2 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 2 Spaced Review — 12 Analysis &amp; Effect/Causation Verbs</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~30-day spaced pass on the verbs of <em>emphasis, dismantling, causation, and exemplification</em> from Day 2 — the analytical machinery for <em>how an effect is produced</em>. Read each, <strong>recall its precise meaning before looking</strong>, then check. You will be <em>pairing</em> these with today's tone adjectives: a <em>flippant</em> tone <em>destabilises</em>; an <em>earnest</em> voice <em>engenders</em> conviction; an <em>unctuous</em> manner <em>obfuscates</em>. These are the engine of your Criterion A/B "how" claims; they must stay sharp.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">underscore</div>
+      <div class="rdef"><em>To emphasise or stress</em>; to mark something as significant by repetition or placement.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">illuminate</div>
+      <div class="rdef"><em>To shed light on or clarify</em>; to make an idea, motive, or theme intelligible.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dismantle</div>
+      <div class="rdef"><em>To take apart an argument or structure critically</em>; to expose its weakness by decomposition.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">deconstruct</div>
+      <div class="rdef"><em>To break a text into parts to reveal hidden assumptions</em>; to expose what the surface conceals.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">destabilise</div>
+      <div class="rdef"><em>To unsettle or undermine the stability of meaning or position</em>; to make truth/order wobble.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">engender</div>
+      <div class="rdef"><em>To give rise to or cause (a feeling or condition)</em>; to produce an effect in the reader or world.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">provoke</div>
+      <div class="rdef"><em>To deliberately stimulate reaction or thought</em>; to jolt the reader into engagement.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">elicit</div>
+      <div class="rdef"><em>To draw out (a response or feeling) from the reader</em>; to extract a reaction without stating it.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">exemplify</div>
+      <div class="rdef"><em>To serve as a clear example of</em>; to embody an abstract claim in a concrete moment.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">instantiate</div>
+      <div class="rdef"><em>To make an abstract idea concrete in a specific instance</em>; to give a concept a body.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">perpetuate</div>
+      <div class="rdef"><em>To cause (often harmfully) to continue or persist</em>; to keep a structure or stereotype alive.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">vindicate</div>
+      <div class="rdef"><em>To justify or prove right in hindsight</em>; to show an earlier ambiguity was purposeful.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you still use each verb in a sentence <em>naming an effect</em> on a set-text? e.g. "The refrain <em>underscores</em> the theme of isolation"; "The unreliable narrator <em>destabilises</em> our sense of truth." If 2–3 feel rusty, write one analytical sentence for each before moving on — these verbs are what turn "the author shows X" into "the author <em>engenders</em> X in the reader". They are the backbone of your effect paragraphs (Paper 2 / IO).
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Tone &amp; Register Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: TONE &amp; REGISTER"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From naming a sensation to naming an attitude.</strong> Analysis earns its top band when you can say exactly <em>how the writer stands toward the subject</em> — not just what is described but the <em>stance</em> carried by the language. Six spectrum-pairs today: openness (candid) vs. reserve (guarded); emotional overflow (effusive) vs. dry withholding (wry); sincere conviction (earnest) vs. dismissive levity (flippant); plus trenchant, acrimonious, conciliatory, portentous, unctuous, and forthright — the words that map a text's social and emotional position. Each is a precision upgrade on a vague word you already use — "honest" &rarr; <em>candid</em> vs. <em>guarded</em>, "serious" &rarr; <em>earnest</em> vs. <em>flippant</em>. Used well, a single tone adjective carries an argument about power, sincerity, or irony — and links straight back to the register metalanguage of Day 26 and the stance vocabulary of Day 32.
+  </p>
+
+  <!-- Word 1: candid -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">candid</span>
+      <span class="ipa">/ˈkændɪd/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Frank, honest, and straightforward in expression; saying what one really thinks without evasion, diplomacy, or protective polish.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a candid] [account / admission / tone]" · "[candid about]…" · "[candid in its]…"
+    </div>
+    <p class="example">
+      "The candid interior monologue of Holden in The Catcher in the Rye — Salinger refuses the smoothing veil of irony — lets the reader hear a teenage conscience in its raw, unguarded register, so intimacy and embarrassment share the same breath."
+      <span class="source">— The Catcher in the Rye analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "honest" or "frank." Candid means speaking without the protective polish of diplomacy — an <em>unguarded</em> honesty that shows unflattering truth. Use for narrators, confessions, and direct address (cf. Day 32's <em>stance</em> / <em>objectivity</em> — candid is the opposite of guarded or impersonal). Distinct from <em>forthright</em> (candid = honest about feeling/self; forthright = blunt about opinion/position) and from "sincere" (candid implies a willingness to show the awkward truth). Pair with Day 2's <em>elicit</em> (a candid voice elicits trust). Connects to Day 26's <em>register</em> (candid = a plain, low-formality register). The candid/guarded pair is a top exam distinction.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a candid account · a candid admission · candid about · candid in its · a candid tone</p>
+  </div>
+
+  <!-- Word 2: guarded -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">guarded</span>
+      <span class="ipa">/ˈɡɑːdɪd/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Cautious, reserved, and watchful in expression; saying only what is safe, holding back the full truth or feeling.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a guarded] [response / tone / silence]" · "[guarded about]…" · "[guarded in its]…"
+    </div>
+    <p class="example">
+      "The guarded testimony of the witness in Atonement — McEwan withholds as much as he tells — turns every sentence into a small act of self-protection, so the reader learns to read the silence between the words."
+      <span class="source">— Atonement analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "careful" or "cautious." Guarded means emotionally or verbally <em>held back</em> — a tone that protects the speaker (cf. Day 32's <em>hedge</em> / <em>tentative</em> — guarded is the attitudinal twin of hedging). Distinct from <em>candid</em> (its opposite — open) and from "evasive" (guarded may still answer; evasive dodges). Pair with Day 18's <em>subtext</em> (a guarded speaker creates subtext the reader must decode). Connects to Day 26's <em>register</em> (guarded = a restrained, diplomatic register). The candid/guarded pair is a top exam distinction — name which you mean and why.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a guarded response · a guarded tone · guarded about · guarded in its · a guarded silence</p>
+  </div>
+
+  <!-- CANDID vs GUARDED distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: candid vs. guarded</h4>
+    <p>Both describe <em>how much the speaker reveals</em>, but they sit at opposite ends of disclosure:</p>
+    <p style="margin-top:8px;">
+      <strong>candid</strong> — Open, frank, unguarded; says the awkward truth without polish.<br>
+      &rarr; Connotes <em>honest exposure</em>; the speaker drops the shield.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>guarded</strong> — Reserved, cautious, watchful; reveals only what is safe.<br>
+      &rarr; Connotes <em>self-protection</em>; the speaker keeps the shield up.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the language open the speaker (candid) or shield them (guarded)? A candid confession invites trust; a guarded reply withholds it and forces the reader to read the gaps. Naming which you mean — and what it reveals about power or vulnerability — turns a tone note into an argument, a distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 3: effusive -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">effusive</span>
+      <span class="ipa">/ɪˈfjuːsɪv/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Expressing feeling freely, openly, and often excessively; demonstrative to the point of overflowing.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an effusive] [praise / greeting / tone]" · "[effusive in its]…" · "[effusive about]…"
+    </div>
+    <p class="example">
+      "The effusive letters of the suitor in Pride and Prejudice — Austen renders feeling as flood rather than drip — are comic precisely because the overflow betrays more than decorum allows, so excess becomes exposure."
+      <span class="source">— Pride and Prejudice analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "enthusiastic" or "expressive." Effusive means emotion poured out <em>without restraint</em> — and often slightly too much (a note of excess). Use for rapture, gratitude, or love that spills past measure (cf. Day 36's <em>volatile</em> — both are high-emotion, but effusive is warm-expansive, volatile is swing-dangerous). Distinct from "lyrical" (Day 11 — elevated song-like feeling) and from <em>wry</em> (its opposite — dry, withheld). Pair with Day 2's <em>engender</em> (an effusive style engenders immediate warmth). Connects to Day 32's <em>formality</em> — effusive breaks formal restraint.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an effusive praise · an effusive greeting · effusive in its · effusive about · an effusive tone</p>
+  </div>
+
+  <!-- Word 4: wry -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">wry</span>
+      <span class="ipa">/raɪ/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Dry, ironic, and slightly askew in humour or tone; suggesting amusement at life's contradictions without open laughter.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a wry] [observation / humour / tone]" · "[wry about]…" · "[a wry] [smile / note]"
+    </div>
+    <p class="example">
+      "The wry narration of The Remains of the Day — Ishiguro's butler notices the absurdity of his own restraint — carries its irony in the gap between what is said and what is meant, so the comedy is never loud enough to break the decorum."
+      <span class="source">— The Remains of the Day analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "ironic" or "dry." Wry means a tilted, ironic humour that <em>withholds</em> — amusement expressed obliquely, never effusively. Use for understated, self-aware narrators (cf. Day 11's <em>sardonic</em> — wry is gentler and more amused; sardonic is sharper and more contemptuous). Distinct from <em>effusive</em> (its opposite — withheld vs. overflowing) and from "satirical" (Day 5 — wry is tonal, satire is a method). Pair with Day 18's <em>understatement</em> (wry often rides on understatement). Connects to Day 32's <em>register</em> (wry = an ironic, low-key register).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a wry observation · a wry humour · a wry smile · wry about · a wry note</p>
+  </div>
+
+  <!-- EFFUSIVE vs WRY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: effusive vs. wry</h4>
+    <p>Both describe <em>how feeling is displayed</em>, but they name opposite economies of emotion:</p>
+    <p style="margin-top:8px;">
+      <strong>effusive</strong> — Feeling poured out openly, often excessively; warm flood.<br>
+      &rarr; Connotes <em>overflow and exposure</em>; the speaker cannot contain it.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>wry</strong> — Feeling held back behind dry, ironic humour; oblique amusement.<br>
+      &rarr; Connotes <em>withholding and irony</em>; the speaker contains it behind a tilt.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the tone spill (effusive) or withhold behind irony (wry)? An effusive letter exposes the heart; a wry remark hides it in a smile. Confusing the two collapses a distinction examiners reward — one is emotional overflow, the other emotional control.
+    </p>
+  </div>
+
+  <!-- Word 5: earnest -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">earnest</span>
+      <span class="ipa">/ˈɜːnɪst/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Serious, sincere, and intent; marked by genuine conviction rather than play, irony, or levity.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an earnest] [tone / plea / speaker]" · "[earnest in its]…" · "[earnest about]…"
+    </div>
+    <p class="example">
+      "The earnest propaganda of the Party in 1984 — every slogan delivered with total conviction — is sinister precisely because sincerity has been weaponised, so the reader learns to distrust the most heartfelt voice."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "serious" or "sincere." Earnest means genuine, unmocking conviction — a speaker wholly committed to their own sincerity. Use for reformers, believers, and the dangerously sincere (cf. Day 24's <em>ideology</em> — earnest discourse is ideology's native tone). Distinct from <em>candid</em> (earnest = sincere in belief; candid = honest in disclosure — one is about conviction, the other about openness) and from <em>flippant</em> (its opposite — dismissive). Pair with Day 2's <em>provoke</em> (earnest conviction provokes either trust or unease). Connects to Day 32's <em>stance</em> (earnest = a committed stance).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an earnest tone · an earnest plea · earnest in its · earnest about · an earnest speaker</p>
+  </div>
+
+  <!-- Word 6: flippant -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">flippant</span>
+      <span class="ipa">/ˈflɪpənt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Treating serious matters with disrespectful levity or dismissiveness; glib and unconcerned where gravity is expected.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a flippant] [remark / tone / reply]" · "[flippant about]…" · "[flippant in its]…"
+    </div>
+    <p class="example">
+      "The flippant banter of the soldiers in The Things They Carried — O'Brien uses jokes to fence off horror — is a defence mechanism, so the lightness is the very measure of how much weight the men cannot bear to name."
+      <span class="source">— The Things They Carried analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "dismissive" or "cheeky." Flippant means waving away seriousness with a joke — and the levity is arguably <em>inappropriate</em>. Use for characters who deflect, and for narrators who refuse the solemn register a subject seems to demand (cf. Day 36's <em>capricious</em> — both resist gravity, but flippant is verbal deflection, capricious is behavioural volatility). Distinct from <em>wry</em> (wry is amused irony; flippant is dismissive levity) and from <em>earnest</em> (its opposite — committed vs. dismissive). Pair with Day 2's <em>destabilise</em> (flippant tone destabilises the reader's expectations of solemnity). Connects to Day 32's <em>register</em> (flippant = a deliberately inappropriate register).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a flippant remark · a flippant tone · flippant about · flippant in its · a flippant reply</p>
+  </div>
+
+  <!-- EARNEST vs FLIPPANT distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: earnest vs. flippant</h4>
+    <p>Both describe <em>seriousness of tone</em>, but they sit at opposite poles of how a subject is weighed:</p>
+    <p style="margin-top:8px;">
+      <strong>earnest</strong> — Genuinely serious and sincere; conviction without irony.<br>
+      &rarr; Connotes <em>commitment and belief</em>; the speaker means it fully.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>flippant</strong> — Dismissive and light where gravity is expected; levity as defence.<br>
+      &rarr; Connotes <em>refusal and deflection</em>; the speaker will not weigh it.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the tone commit (earnest) or wave it away (flippant)? Earnest conviction can be sinister (1984); flippant levity can be a shield (The Things They Carried). Naming which you mean — and what it reveals about the speaker's relationship to the subject — is exactly the kind of distinction that lifts a tonal paragraph.
+    </p>
+  </div>
+
+  <!-- Word 7: trenchant -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">trenchant</span>
+      <span class="ipa">/ˈtrɛnʧənt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Sharp, incisive, and penetrating, especially in criticism or analysis; cutting clearly to the heart of a matter.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a trenchant] [critique / analysis / remark]" · "[trenchant in its]…" · "[a trenchant] [attack on]…"
+    </div>
+    <p class="example">
+      "The trenchant essay on Empire in Heart of Darkness — Conrad's prose cuts past the civilising myth to its brutal core — names the contradiction other travel writing smoothed over, so the clarity itself becomes an accusation."
+      <span class="source">— Heart of Darkness analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "sharp" or "incisive." Trenchant means criticism that <em>slices precisely</em> — incisive, clear, and unflinching (cf. Day 5's <em>polemical</em> — both attack, but trenchant emphasises surgical precision, polemical emphasises combative openness). Distinct from "caustic" (Day 11 — caustic burns with ridicule; trenchant cuts with clarity) and from "strident" (Day 11 — strident is loud/aggressive; trenchant is quiet but lethal). Pair with Day 2's <em>dismantle</em> (a trenchant passage dismantles an argument cleanly). Connects to Day 31's <em>cogent</em> (trenchant + cogent = the ideal critical voice).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a trenchant critique · a trenchant analysis · trenchant in its · a trenchant remark · trenchant attack on</p>
+  </div>
+
+  <!-- Word 8: acrimonious -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">acrimonious</span>
+      <span class="ipa">/ˌækrɪˈməʊniəs/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Bitter, angry, and harsh in tone or feeling; marked by sharp, lingering resentment.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an acrimonious] [exchange / tone / dispute]" · "[acrimonious in its]…" · "[acrimonious towards]…"
+    </div>
+    <p class="example">
+      "The acrimonious dialogue of the married couple in Who's Afraid of Virginia Woolf? — Albee lets bitterness corrode every word — shows how intimacy, turned sour, becomes a weapon, so love and hatred use the same sentences."
+      <span class="source">— Who's Afraid of Virginia Woolf? analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "bitter" or "angry." Acrimonious means sustained, resentful harshness — a tone soaked in old grievance (cf. Day 10's <em>visceral</em> — both are intense, but acrimonious is interpersonal bitterness, visceral is bodily-felt). Distinct from "strident" (Day 11 — strident is aggressive-volume; acrimonious is aggressive-resentment) and from "caustic" (Day 11 — caustic is wit-that-burns; acrimonious is grievance-that-burns). Pair with Day 2's <em>perpetuate</em> (an acrimonious exchange perpetuates the wound). Connects to Day 24's lenses (a Marxist or feminist reading may read acrimony as the fracture of a power relation).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an acrimonious exchange · an acrimonious tone · acrimonious in its · acrimonious towards · an acrimonious dispute</p>
+  </div>
+
+  <!-- Word 9: conciliatory -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">conciliatory</span>
+      <span class="ipa">/kənˈsɪliətəri/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Intended to reconcile, appease, or reduce hostility; gentle and peace-making in tone.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a conciliatory] [tone / gesture / note]" · "[conciliatory towards]…" · "[conciliatory in its]…"
+    </div>
+    <p class="example">
+      "The conciliatory closing of A Room of One's Own — Woolf softens her polemic into invitation — pulls the reader across the threshold rather than barring the door, so the argument's edge is sheathed in hospitality."
+      <span class="source">— A Room of One's Own analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "appeasing" or "reconciliatory." Conciliatory means a tone deliberately lowered to soothe — the opposite of confrontational (cf. Day 11's "strident" — conciliatory is its antithesis; where strident confronts, conciliatory placates). Distinct from "benign" (conciliatory is active soothing; benign is merely harmless) and from <em>unctuous</em> (its shadow-twin — both smooth, but conciliatory is sincere, unctuous is oily). Pair with Day 2's effect of mitigation (a conciliatory move <em>mitigates</em> offence — cf. Day 29's <em>concede</em>). Connects to Day 29's <em>reconcile</em> (conciliatory tone enacts reconciliation).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a conciliatory tone · a conciliatory gesture · conciliatory towards · conciliatory in its · a conciliatory note</p>
+  </div>
+
+  <!-- Word 10: portentous -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">portentous</span>
+      <span class="ipa">/pɔːˈtɛntəs/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Self-importantly solemn, or ominously significant; grand in a way that signals something momentous (often mockingly so).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a portentous] [opening / tone / silence]" · "[portentous in its]…" · "[portentous of]…"
+    </div>
+    <p class="example">
+      "The portentous opening of Bleak House — Dickens fills the fog with the weight of destiny — is half-sublime, half-burlesque, so the grandeur already carries the novel's scepticism about authority that claims to be monumental."
+      <span class="source">— Bleak House analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "ominous" or "grand." Portentous means heavy with significance — and often a little <em>too</em> heavy, signalling importance with a straight face (cf. Day 10's <em>foreboding</em> — both signal something coming, but foreboding is anxious-dread, portentous is grand-solemn). Distinct from "solemn" (portentous adds self-importance / omen) and from "strident" (portentous is quiet-grand; strident is loud-aggressive). Pair with Day 2's <em>foreground</em> (a portentous opening foregrounds fate). Connects to Day 15's <em>motif</em> (a portentous motif recurs as omen). Use carefully — examiners reward noting when portentousness is sincere versus mocked.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a portentous opening · a portentous tone · portentous in its · portentous of · a portentous silence</p>
+  </div>
+
+  <!-- Word 11: unctuous -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">unctuous</span>
+      <span class="ipa">/ˈʌŋktʃuəs/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Excessively smooth, oily, or ingratiating in manner; flattering with a false warmth that repels.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an unctuous] [host / tone / prose]" · "[unctuous in its]…" · "[unctuous towards]…"
+    </div>
+    <p class="example">
+      "The unctuous salesman of Death of a Salesman — Miller coats the pitch in borrowed warmth — is repulsive exactly because the grease of his manner reveals the emptiness beneath, so sincerity becomes a technique."
+      <span class="source">— Death of a Salesman analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "smarmy" or "oily." Unctuous means smooth to the point of false — ingratiating warmth the reader distrusts (cf. Day 36's <em>austere</em> — unctuous is its fake-warm opposite). Distinct from <em>conciliatory</em> (unctuous is fake-smooth; conciliatory is sincere-soothing) and from <em>effusive</em> (effusive is genuine overflow; unctuous is performed warmth). Pair with Day 2's <em>obfuscate</em> (an unctuous tone obfuscates intent behind charm). Connects to Day 24's <em>ideology</em> / <em>hegemony</em> — unctuous discourse is how power flatters you into compliance. A sharp, high-band word for performed sincerity.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an unctuous host · an unctuous tone · unctuous in its · unctuous towards · unctuous prose</p>
+  </div>
+
+  <!-- Word 12: forthright -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">forthright</span>
+      <span class="ipa">/ˈfɔːθraɪt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Direct, blunt, and unambiguous in expression; saying exactly what one means without indirection or circumlocution.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a forthright] [critic / tone / answer]" · "[forthright in its]…" · "[forthright about]…"
+    </div>
+    <p class="example">
+      "The forthright speeches of Saint Joan in Shaw's play — every line meets the Inquisition head-on — refuse the evasive grammar of survival, so courage and rudeness become the same grammatical act."
+      <span class="source">— Saint Joan analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "direct" or "blunt." Forthright means straight to the point without wrapping the truth (cf. Day 2's <em>underscore</em> — a forthright voice underscores without hedging). Distinct from <em>candid</em> (candid = honest about self/feeling; forthright = blunt about position/opinion — candid confesses, forthright declares) and from "strident" (forthright is direct-not-loud; strident is direct-and-aggressive). Pair with Day 32's <em>assertive</em> (forthright = the tonal face of assertiveness). Connects to Day 26's <em>register</em> (forthright = a plain, unhedged register). The candid/forthright/guarded trio maps a full disclosure spectrum.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a forthright critic · a forthright tone · forthright in its · forthright about · a forthright answer</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Stance</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 38 adjective (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> candid · guarded · effusive · wry · earnest · flippant · trenchant · acrimonious · conciliatory · portentous · unctuous · forthright
+    </div>
+    <ol>
+      <li>His ____________ tone in the interview revealed nothing the committee could use against him.</li>
+      <li>The critic's ____________ dismantling of the theory left no assumption standing.</li>
+      <li>Her ____________ welcome — hugs and tears — overflowed the formal occasion.</li>
+      <li>A ____________ remark about the war deflected the grief the scene demanded.</li>
+      <li>The ending's ____________ silence, heavy with destiny, tips into self-parody.</li>
+      <li>The ____________ salesman's warmth repelled rather than reassured the buyer.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini tonal paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing the tone of a text or character you know, using <strong>at least three</strong> Day 38 adjectives, and name the <em>effect</em> the tone produces on the reader.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The narrator's ____________ [adjective] voice, strained against a ____________ [adjective] surface and a ____________ [adjective] undercurrent, produces a tone of ____________ [tone word]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right adjective for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise adjective and say why.</p>
+    <ol>
+      <li>A character who answers every question honestly, even about their own faults. → ____________ (open, unguarded)</li>
+      <li>A humorous observation that hints at absurdity without ever laughing outright. → ____________ (dry, ironic, withheld)</li>
+      <li>A speaker who lowers their voice to soothe an angry room. → ____________ (peace-making, sincere)</li>
+      <li>An opening chapter weighed down with grand, destiny-laden significance. → ____________ (self-important, ominous)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>candid</strong> vs. <strong>guarded</strong> — use both to contrast two disclosures.</li>
+      <li><strong>effusive</strong> vs. <strong>wry</strong> — show one overflows, one withholds.</li>
+      <li><strong>earnest</strong> vs. <strong>flippant</strong> — show one commits, one deflects.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Tone &amp; Register as Analysis</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Tone &amp; register name the writer's stance — the "how they stand" layer.</strong> "The prose is angry" is a note; "the acrimonious dialogue perpetuates the wound" is analysis. Each tone adjective today is a lever: it should carry an argument about sincerity, power, or irony — not just record a mood. Reach for the precise word; the vague one caps you at band 4.
+    </li>
+    <li>
+      <strong>Adjective + verb of effect = full analysis.</strong> A tone only earns its marks when paired with what it <em>does</em>: a flippant tone <em>destabilises</em> (Day 2), an earnest one <em>provokes</em> belief, an unctuous manner <em>obfuscates</em> intent. Train yourself to ask: what does this tone <em>produce</em> in the reader? — not merely what it is.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> Candid/guarded, effusive/wry, earnest/flippant — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a voice is guarded rather than merely quiet, or flippant rather than merely informal. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Register is the social position of language.</strong> These adjectives intersect with Day 26's register/dialect/jargon and Day 32's stance/hedge/formality. "Conciliatory" and "unctuous" are both smooth — but one is a sincere register-shift, the other a performed one. Mapping tone onto register vocabulary gives you a complete picture of a text's social posture.
+    </li>
+    <li>
+      <strong>Tone words bridge to critical lenses.</strong> An earnest voice can be the native tone of <em>ideology</em> (Day 24); an unctuous one the face of <em>hegemony</em>; an acrimonious exchange the fracture of a power relation. Naming tone is often the first step into a feminist, Marxist, or postcolonial reading — tone is where position becomes visible.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Day 36 gave setting &amp; character; Day 37 the senses; Day 38 the tone &amp; register; Day 39 the precision verbs; Day 40 the metaphorical / evaluative adjectives. Each layer slots into the others — by Day 42 you will describe, judge, and locate a text with one coherent, precise vocabulary.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 39 (Next): Week 6, Day 4 — Precision Verbs for Description</strong><br>
+    Today gave you the tone &amp; register adjectives. Day 39 adds the <em>verbs</em> that let you describe with the same precision — <em>evoke, render, conjure, register</em> and their kin — so you can say not just what a tone is but how the author <em>brings it into being</em>. These complete the descriptive toolkit: adjective (what) + verb (how).<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 336 words learned (of ~1,300). Phase 2 — Descriptive Precision — continues; the adjective-and-verb power phase that turns competent analysis into vivid, precise analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 6, Day 38<br>
+  336 words learned so far (+12 today) · 964 to go · Phase 2 continues 🏆
+</footer>
+
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
