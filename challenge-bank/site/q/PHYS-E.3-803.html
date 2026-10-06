@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-E.3-803 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>E.3 Radioactive decay</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-E.3-803</p>
+<button type="button" class="q-done-page" data-qid="PHYS-E.3-803" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-E.3-803">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme E: Nuclear and quantum physics</span><span class="chip chip-key">E.3 (Radioactive decay: the decay constant, activity, half-life, and the exponential decay law applied to mixed sources)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+
+<section id="q-print">
+<h2>Question</h2>
+<p>A sealed source contains atoms of two radioactive isotopes, labelled X and Y. Isotope X has a half-life of 8.0 days and isotope Y has a half-life of 32 days.</p>
+<p>A detector measures the *total* activity of the source, with no way to tell the two isotopes apart. Immediately after preparation the total activity is 1200 Bq. After 16 days the total activity is 437 Bq. Neither reading is large enough for random counting fluctuations to matter.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine the initial activity contributed by each of the two isotopes.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the activity of each isotope 32 days after preparation, and identify which one dominates the source at that time.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the time after preparation at which the two isotopes are contributing equally to the total activity.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why the isotope with the smaller initial activity nevertheless comes to dominate the source.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-E.3-803">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A sealed source contains atoms of two radioactive isotopes, labelled X and Y. Isotope X has a half-life of 8.0 days and isotope Y has a half-life of 32 days.
+
+A detector measures the *total* activity of the source, with no way to tell the two isotopes apart. Immediately after preparation the total activity is 1200 Bq. After 16 days the total activity is 437 Bq. Neither reading is large enough for random counting fluctuations to matter.
+
+(a) Determine the initial activity contributed by each of the two isotopes. [4 marks] (Determine)
+(b) Determine the activity of each isotope 32 days after preparation, and identify which one dominates the source at that time. [4 marks] (Determine)
+(c) Determine the time after preparation at which the two isotopes are contributing equally to the total activity. [4 marks] (Determine)
+(d) Explain why the isotope with the smaller initial activity nevertheless comes to dominate the source. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Sixteen days is exactly two half-lives of X and exactly half a half-life of Y, so the activity of X has fallen by a factor $2^{-2} = 0.25$ and that of Y by $2^{-1/2} = 0.707$ (M1). Let the initial activities be $A_X$ and $A_Y$. The two readings give $A_X + A_Y = 1200$ (M1) and $0.25A_X + 0.707A_Y = 437.1$ (M1). Substituting $A_X = 1200 - A_Y$ into the second equation gives $300 - 0.25A_Y + 0.707A_Y = 437.1$, so $0.457A_Y = 137$ and $A_Y = 300$ Bq (A1). Hence $A_X = 1200 - 300 = 900$ Bq (A1). Checking, $0.25 \times 900 + 0.707 \times 300 = 437$ Bq, as measured.</p>
+<p>(b) Thirty-two days is four half-lives of X and one of Y, so the activities are $A_X(32) = 900 \times 2^{-4} = 56.3$ Bq and $A_Y(32) = 300 \times 2^{-1} = 150$ Bq (M1)(A1), a total of 206 Bq (A1). Isotope Y now dominates, contributing roughly 72.7 percent of the total despite having started at only a quarter of the total activity (A1).</p>
+<p>(c) Write each activity as $A = A_0 2^{-t/T}$. Setting them equal, $A_X 2^{-t/8} = A_Y 2^{-t/32}$ (M1), so $\frac{A_X}{A_Y} = 2^{-t/32 + t/8} = 2^{t(1/8 - 1/32)} = 2^{3t/32}$ (M1). Since $\frac{A_X}{A_Y} = \frac{900}{300} = 3$, we need $2^{3t/32} = 3$, giving $t = \frac{32}{3}\log_2 3 = 16.9$ days (M1)(A1). At that instant each isotope contributes 208 Bq and the total activity is $2 \times 208$ Bq.</p>
+<p>(d) The decay constant is inversely proportional to the half-life, so Y decays four times more slowly than X: $\lambda_X = 0.08664$ per day against $\lambda_Y = 0.02166$ per day (M1). Every day that passes removes a larger fraction of X than of Y, so the ratio $A_Y/A_X$ grows by a factor of $2^{3/32}$ per day no matter how small $A_Y$ began (A1). Given enough time any advantage in half-life wins, however large the deficit in initial activity - which is why long-lived nuclides dominate the residual activity of nuclear waste even when they were trace components at first (A1).</p>
+<p>Putting numbers on the claim: each day multiplies the ratio $A_Y/A_X$ by $2^{3/32} = 1.067$, so the crossover happens after roughly seventeen days here, and it would happen after roughly thirty-four days if Y had started nine times smaller rather than three. Every halving of the starting share costs a fixed additional number of days, never more - the advantage of a longer half-life is inexorable rather than merely large.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) accept any correct simultaneous solution, including elimination in the other order or use of decay constants rather than half-life factors; candidates using $\lambda_X = 0.0866$ per day and $\lambda_Y = 0.0217$ per day should reach the same two figures. Require that the decay factors over sixteen days be shown, since recognising that the interval is a whole number of half-lives for one isotope and half of one for the other is the step that makes the algebra tractable. Allow answers within one percent throughout given that 437 Bq is quoted to four significant figures. In (b) insist activities be computed separately before comparison; a candidate who compares only the half-lives has not answered about day 32. In (c) allow numerical or graphical solutions, but a correct approach must set the ratio rather than attempt to halve the total. Watch for candidates who write $2^{-t/8} = 2^{-t/32}$ and conclude no solution exists; they have dropped the different initial activities. In (d) credit any argument resting on the ratio growing without limit, but do not credit 'Y lasts longer' on its own. When marking (a), note that candidates who reach $A_Y = 300$ Bq and $A_X = 900$ Bq by trial and improvement have found the unique solution to two linear equations and should be credited in full for the answer, though they earn nothing for method if nothing was written down - insist on seeing at least one equation so that the discrimination is visible.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A mixture does not have a half-life. The total activity is the sum of two exponentials with different decay constants, and the sum of two exponentials is not an exponential - it has a curved log-plot, a local half-life that drifts, and no single number that describes it. Everything a candidate might instinctively do with such a curve is therefore invalid, and the honest route is to stop treating the mixture as a thing and go back to its components. Once each part is modelled separately, two readings are enough to recover both starting values.</p>
+<p>The counterintuitive outcome in (b) is worth dwelling on, because it is the reason this topic matters outside the classroom. Give yourself enough time and the slow component always wins, whatever its starting share. Over thirty-two days here, X loses fifteen sixteenths of itself while Y loses only half, and a three-to-one starting deficit is erased and reversed. This is why short-lived medical isotopes are safe to administer in quantities that would be lethal from a long-lived source, and why the management problem of nuclear waste is defined almost entirely by the handful of nuclides with half-lives measured in millennia rather than by the intensely radioactive material present at first.</p>
+<p>One methodological point transfers well beyond radioactivity. When a signal is the sum of contributions with different time constants, the useful question is never 'what is its decay rate' but 'what are its components'. The same shape appears in a capacitor discharging through two parallel paths, in a drug cleared by two organs, and in the cooling of a body whose surface transfers heat by both conduction and radiation. Decompose first, then measure.</p>
+<p>Finally, notice the bookkeeping discipline the item enforces. Nothing was measured about either isotope directly - no spectrum, no chemical separation, no count rate that distinguishes them. Everything was recovered from two scalars by arithmetic, and the recovery was possible only because the half-lives were already known. That is how most real assay works: you never observe the components, you observe their sum and rely on knowing enough about each part to take the sum apart. When the components are known the method succeeds; when they are not, two data points can be fitted by infinitely many pairs, and the honest answer is that the source is under-determined.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme E: Nuclear and quantum physics — E.3 Radioactive decay</dd></div>
+  <div><dt>Challenge lever</dt><dd>A total-activity curve for two isotopes is not exponential and has no single half-life, so nothing about either component can be read off it directly. Both initial activities are unknown and have to be recovered from two readings by solving simultaneous equations - after which the component that started three times smaller turns out to be the one that wins.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>E.3 (Radioactive decay: the decay constant, activity, half-life, and the exponential decay law applied to mixed sources)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the E.3 bullets on the exponential decay law, with half-lives chosen so that sixteen days is simultaneously two half-lives of one isotope and half a half-life of the other, making the simultaneous equations exact rather than numerical.</dd></div>
+  <div><dt>Verification</dt><dd>The simultaneous equations are solved algebraically and then substituted back into both original measurements. Day-32 activities are computed from half-life count and independently from decay constants. The crossover time is verified by evaluating both activities at that instant and confirming they are equal, and the growth factor per day is checked against two to the power three thirty-seconds.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2004May_TZ2_OPT_D_q04 (similarity 0.01)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-E.3-001 (similarity 0.023)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-C.2-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>C.2 Wave model</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-C.2-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-C.2-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-C.2-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme C: Wave behaviour</span><span class="chip chip-key">C.2 (Wave model: the wave equation v = f lambda, reflection and transmission at a boundary between two media, superposition, and the amplitude and intensity of a travelling wave)</span><span class="chip">P2</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two string sections of different linear density joined at a boundary"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="40" y="78" width="250" height="6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" rx="2"/><rect x="290" y="66" width="300" height="30" fill="#94a3b8" stroke="#475569" stroke-width="0.8" rx="2"/><line x1="290" y1="40" x2="290" y2="130" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5 3"/><text x="290" y="30" text-anchor="middle" font-size="10.5" fill="#1e293b">boundary</text><text x="150" y="60" text-anchor="middle" font-size="10.5" fill="#334155">section 1: 0.040 kg per m</text><text x="470" y="52" text-anchor="middle" font-size="10.5" fill="#334155">section 2: 0.160 kg per m</text><line x1="80" y1="62" x2="250" y2="62" stroke="#2563eb" stroke-width="1.8"/><text x="165" y="52" text-anchor="middle" font-size="10" fill="#2563eb">incident</text><line x1="250" y1="100" x2="90" y2="100" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 3"/><text x="170" y="118" text-anchor="middle" font-size="10" fill="#dc2626">reflected (inverted)</text><line x1="330" y1="62" x2="560" y2="62" stroke="#059669" stroke-width="1.8"/><text x="445" y="100" text-anchor="middle" font-size="10" fill="#059669">transmitted</text></g></svg><figcaption>Two sections of string joined at a boundary and held at the same tension. A sinusoidal wave of amplitude 4.0 cm travels from the light section into the heavy one.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A long string is made by joining two sections end to end. The light section has a linear density of 0.040 kg per m and the heavy section has a linear density of 0.160 kg per m. The whole string is held at a tension of 64 N and the join is treated as a sharp boundary. A sinusoidal transverse wave of frequency 8.0 Hz and amplitude 4.0 cm travels along the light section towards the boundary. Both sections carry the same tension, and no energy is lost at the join.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the speed of the wave in each section and the wavelength of the wave in each section.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Show that the reflected wave has an amplitude of 1.33 cm, and state how its phase compares with the phase of the incident wave at the boundary.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the amplitude of the wave transmitted into the heavy section and the wavelength of that transmitted wave.</p> <em>(Determine)</em></li><li><span class="marks">[5 marks]</span><strong>(d)</strong> <p>Determine the fraction of the incident power that is transmitted across the boundary, and hence the transmitted power in W. Explain why this fraction is larger than the fraction of the amplitude that is transmitted.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="PHYS-C.2-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A long string is made by joining two sections end to end. The light section has a linear density of 0.040 kg per m and the heavy section has a linear density of 0.160 kg per m. The whole string is held at a tension of 64 N and the join is treated as a sharp boundary. A sinusoidal transverse wave of frequency 8.0 Hz and amplitude 4.0 cm travels along the light section towards the boundary. Both sections carry the same tension, and no energy is lost at the join.
+
+(a) Determine the speed of the wave in each section and the wavelength of the wave in each section. [3 marks] (Determine)
+(b) Show that the reflected wave has an amplitude of 1.33 cm, and state how its phase compares with the phase of the incident wave at the boundary. [3 marks] (Show that)
+(c) Determine the amplitude of the wave transmitted into the heavy section and the wavelength of that transmitted wave. [3 marks] (Determine)
+(d) Determine the fraction of the incident power that is transmitted across the boundary, and hence the transmitted power in W. Explain why this fraction is larger than the fraction of the amplitude that is transmitted. [5 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The speed of a transverse wave on a string is $v = \sqrt{T/\mu}$ (M1). For the light section, $v_1 = \sqrt{64/0.040} = \sqrt{1600} = 40$ m per s (A1), and for the heavy section $v_2 = \sqrt{64/0.160} = \sqrt{400} = 20$ m per s (A1). The frequency is fixed by the source and does not change at the boundary, so the wavelength follows from $\lambda = v/f$: $\lambda_1 = 40/8.0 = 5.0$ m and $\lambda_2 = 20/8.0 = 2.5$ m (A1). The wavelength halves, the speed halves, and the frequency is unchanged.</p>
+<p>(b) At the boundary the displacement of the string must be the same on both sides, so $A_i + A_r = A_t$, and the transverse component of the tension must be the same on both sides, so the slope is continuous: $k_1(A_i - A_r) = k_2 A_t$ (M1). Eliminating $A_t$ gives $k_1(A_i - A_r) = k_2(A_i + A_r)$, and since $k = \omega/v$ this rearranges to $A_r/A_i = (v_2 - v_1)/(v_2 + v_1)$ (M1). Substituting, $A_r/A_i = (20 - 40)/(20 + 40) = -1/3$, so $A_r = -\tfrac{1}{3} \times 4.0 = -1.33$ cm (A1). The negative sign means the reflected pulse is inverted: a crest returns as a trough, which is what reflection from a heavier medium does.</p>
+<p>(c) From $A_t = A_i + A_r$, $A_t = 4.0 - 1.33 = 2.67$ cm, or directly $A_t/A_i = 2v_2/(v_1 + v_2) = 40/60 = 2/3$ (M1)(A1). The transmitted wave travels in the heavy section at 20 m per s with the same 8.0 Hz frequency, so its wavelength is $\lambda_2 = 2.5$ m (A1).</p>
+<p>(d) The mean power carried by a sinusoidal string wave is $P = \tfrac{1}{2}\mu \omega^2 A^2 v$ (M1). Taking the ratio between the transmitted and incident waves, the common factors $\tfrac{1}{2}\omega^2$ cancel, leaving $P_t/P_i = (\mu_2 v_2/(\mu_1 v_1))(A_t/A_i)^2$ (M1). Now $\mu_2 v_2 = 0.160 \times 20 = 3.2$ and $\mu_1 v_1 = 0.040 \times 40 = 1.6$, a factor of 2, and $(A_t/A_i)^2 = (2/3)^2 = 4/9$ (M1). Hence $P_t/P_i = 2 \times 4/9 = 8/9 = 0.889$ (A1). The reflected fraction is $(A_r/A_i)^2 = 1/9$, and the two sum to 1, as they must (A1). The incident power itself is $P_i = \tfrac{1}{2}(0.040)(2\pi \times 8.0)^2(0.040)^2(40) = 3.23$ W, so $P_t = 0.889 \times 3.23 = 2.87$ W (A1). The fraction of the power transmitted exceeds the fraction of the amplitude transmitted because the heavy string needs a larger transverse force to drive it to the same amplitude: for equal amplitude and frequency it carries twice the power, which more than compensates for its smaller amplitude (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>Award (M1) in (a) for quoting $v = \sqrt{T/\mu}$; the two speeds are independent marks. In (b) the continuity of displacement alone is not sufficient - the mark is for the slope condition as well. Accept the equivalent impedance form $A_r/A_i = (Z_1 - Z_2)/(Z_1 + Z_2)$ with $Z = T/v$; with $Z_1 = 1.6$ N s per m and $Z_2 = 3.2$ N s per m this also gives $-1/3$. In (c) accept $A_t = 2.67$ cm to 3 s.f.; the wavelength 2.5 m is a separate mark and a candidate who quotes 5.0 m has carried the incident wavelength through the boundary and forfeits it. In (d) the ratio method is the intended route, but a candidate who computes both powers absolutely from $P = \tfrac{1}{2}\mu\omega^2 A^2 v$ and divides earns full credit. Credit the observation that the reflected and transmitted power fractions sum to unity as an energy-conservation check. Do not award the final explanatory mark for a bare restatement such as \u201cthe heavy string is heavier\u201d; the point is that power scales as $\mu v A^2$, so the same amplitude on the far side represents twice the power. A candidate who reports the transmitted power fraction as 2/3 has read the amplitude ratio as a power ratio and forfeits (A1) for the fraction but may still earn the absolute-power mark if the arithmetic is otherwise sound.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Two conditions hold at a join: the string cannot break, so the displacement is continuous, and there is no massless bead there to accelerate, so the transverse force $T \partial y/\partial x$ is continuous too. Those two conditions together fix both outgoing amplitudes in terms of the incoming one. Writing $k = \omega/v$ turns the slope condition into a statement about wave speeds, and the result $A_r/A_i = (v_2 - v_1)/(v_2 + v_1)$ falls out. The sign is the physics: going into a slower, heavier medium behaves like reflection from a fixed end and inverts the pulse; going into a lighter, faster medium would not.</p>
+<p>The part that catches people is the power. Amplitude is a displacement, and the energy in a wave is not proportional to displacement squared alone - it is proportional to $\mu \omega^2 A^2 v$, so it depends on how much mass is being moved and how fast the pattern travels. Here the heavy string has four times the linear density and half the speed, so $\mu v$ is twice as large. A wave of amplitude 2.67 cm there carries $2 \times (2.67/4.0)^2 = 0.889$ of the incident power. That is why the sum works: $1/9 + 8/9 = 1$.</p>
+<p>There is an equivalent language for this. Define the wave impedance $Z = T/v$; then the reflected power fraction is $((Z_1 - Z_2)/(Z_1 + Z_2))^2$, which is the same expression that governs reflection of light at a glass surface and of an electrical pulse at a mismatched cable. Every wave does this, and the general lesson is that matching matters more than size: a small mismatch in impedance can reflect almost nothing even when the amplitude looks badly mauled. This item is built to break the reflex that reads \u201cthe transmitted wave is smaller\u201d as \u201cmost of the energy bounced back\u201d.</p>
+<p>One more check is worth doing, because it catches sign errors immediately. Run the wave the other way, from the heavy section into the light one, and the same formula gives $A_r/A_i = (40 - 20)/(40 + 20) = +1/3$: the reflected pulse is now upright, as reflection from a lighter medium should be, while the transmitted amplitude rises to $4/3$ of the incident. The transmitted power fraction is unchanged at $8/9$, because reciprocity requires it - a passive join passes the same fraction of the power whichever way the wave arrives. An answer that gives different power fractions in the two directions contains an arithmetic slip, and the student who runs this check will find it before the examiner does.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme C: Wave behaviour — C.2 Wave model</dd></div>
+  <div><dt>Challenge lever</dt><dd>The transmitted amplitude is two thirds of the incident amplitude, which reads as though most of the wave has been turned back, while eight ninths of the power goes through. The student has to see that amplitude is not the quantity the energy is carried by, because the heavy section moves less but is harder to move.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>C.2 (Wave model: the wave equation v = f lambda, reflection and transmission at a boundary between two media, superposition, and the amplitude and intensity of a travelling wave)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the C.2 bullets on reflection and transmission at a boundary and the expression for the power of a travelling wave, with densities chosen in a 1:4 ratio so the speeds are exactly 40 and 20 m per s.</dd></div>
+  <div><dt>Verification</dt><dd>Wave speeds from v = sqrt(T/mu); the reflection and transmission coefficients from the two continuity conditions; the power fractions two ways, by ratio and by computing both powers absolutely; and energy conservation as an independent check.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2024Nov_HL_q12 (similarity 0.008)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-C.4-801 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

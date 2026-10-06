@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-D.4-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>D.4 Induction</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-D.4-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-D.4-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-D.4-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme D: Fields</span><span class="chip chip-key">D.4 (Induction AHL: magnetic flux, Faraday's law, Lenz's law, and emf induced in a rotating coil)</span><span class="chip">P2</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rectangular coil rotating in a uniform magnetic field"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="150" y="60" width="220" height="90" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.2" rx="2"/><polygon points="330,60 380,40 380,130 330,110" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/><text x="355" y="34" text-anchor="middle" font-size="10" fill="#2563eb">coil, N = 200 turns</text><line x1="470" y1="45" x2="470" y2="155" stroke="#94a3b8" stroke-width="1"/><text x="470" y="168" text-anchor="middle" font-size="9.5" fill="#334155">B</text><line x1="498" y1="45" x2="498" y2="155" stroke="#94a3b8" stroke-width="1"/><text x="498" y="168" text-anchor="middle" font-size="9.5" fill="#334155">B</text><line x1="526" y1="45" x2="526" y2="155" stroke="#94a3b8" stroke-width="1"/><text x="526" y="168" text-anchor="middle" font-size="9.5" fill="#334155">B</text><line x1="554" y1="45" x2="554" y2="155" stroke="#94a3b8" stroke-width="1"/><text x="554" y="168" text-anchor="middle" font-size="9.5" fill="#334155">B</text><line x1="582" y1="45" x2="582" y2="155" stroke="#94a3b8" stroke-width="1"/><text x="582" y="168" text-anchor="middle" font-size="9.5" fill="#334155">B</text><text x="560" y="100" text-anchor="middle" font-size="10" fill="#334155">uniform B = 80 mT</text><line x1="260" y1="40" x2="260" y2="170" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 3"/><text x="268" y="36" text-anchor="middle" font-size="9.5" fill="#334155">axis of rotation</text><path d="M 200 130 A 40 40 0 0 1 250 170" fill="none" stroke="#dc2626" stroke-width="1.6"/><text x="215" y="186" text-anchor="middle" font-size="11" fill="#dc2626">omega</text></g></svg><figcaption>A rectangular coil of 200 turns and area 0.015 m squared rotating at constant angular speed in a uniform magnetic field of 80 mT.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A rectangular coil of 200 turns and area 0.015 m squared rotates at a constant frequency of 50 Hz about an axis in its own plane, in a uniform magnetic field of flux density 80 mT. The axis of rotation is perpendicular to the field. The ends of the coil are connected to a resistor, and the total resistance of the circuit is 12 ohms. The flux linkage through the coil is taken to be $\Phi = NBA\cos(\omega t)$, so that at $t = 0$ the flux linkage is a maximum.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the peak value of the induced emf is 75.4 V.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the mean emf over the first quarter turn after $t = 0$, that is, over the interval in which the flux linkage falls from its maximum value to zero. Express your answer as a fraction of the peak emf.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the total charge that flows through the circuit during that quarter turn. Hence state, with a reason, how the charge would change if the coil rotated at 100 Hz instead of 50 Hz.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the mean power dissipated in the circuit. Explain why the quarter-turn mean emf found in part (b) is not the quantity to use when calculating this power.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="PHYS-D.4-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A rectangular coil of 200 turns and area 0.015 m squared rotates at a constant frequency of 50 Hz about an axis in its own plane, in a uniform magnetic field of flux density 80 mT. The axis of rotation is perpendicular to the field. The ends of the coil are connected to a resistor, and the total resistance of the circuit is 12 ohms. The flux linkage through the coil is taken to be $\Phi = NBA\cos(\omega t)$, so that at $t = 0$ the flux linkage is a maximum.
+
+(a) Show that the peak value of the induced emf is 75.4 V. [3 marks] (Show that)
+(b) Determine the mean emf over the first quarter turn after $t = 0$, that is, over the interval in which the flux linkage falls from its maximum value to zero. Express your answer as a fraction of the peak emf. [4 marks] (Determine)
+(c) Determine the total charge that flows through the circuit during that quarter turn. Hence state, with a reason, how the charge would change if the coil rotated at 100 Hz instead of 50 Hz. [4 marks] (Determine)
+(d) Determine the mean power dissipated in the circuit. Explain why the quarter-turn mean emf found in part (b) is not the quantity to use when calculating this power. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Flux linkage is the product of the number of turns and the flux through each, so $\Phi = NBA\cos(\omega t)$ as given. Faraday's law states that the induced emf equals the negative rate of change of flux linkage, so $\varepsilon = -d\Phi/dt = -(-NBA\omega\sin(\omega t)) = NBA\omega\sin(\omega t)$ (M1). Its peak value is therefore $\varepsilon_0 = NBA\omega$ (A1), and it occurs when the flux linkage is passing through zero - the emf and the flux are 90 degrees out of phase, which matters in part (b). With $NBA = 200 \times 0.080 \times 0.015 = 0.240$ Wb-turns and $\omega = 2\pi \times 50 = 314$ rad per s, $\varepsilon_0 = 0.240 \times 314 = 75.4$ V (A1).</p>
+<p>(b) Over the first quarter turn the flux linkage falls from $NBA = 0.240$ Wb-turns to zero, so $|\Delta\Phi| = 0.240$ Wb-turns (M1). The quarter turn takes $\Delta t = T/4 = 1/(4 \times 50) = 5.00$ ms (M1), so the mean emf is $\bar{\varepsilon} = |\Delta\Phi|/\Delta t = 0.240/0.00500 = 48.0$ V (A1). As a fraction of the peak this is $48.0/75.4 = 0.637 = 2/\pi$ (A1). This is not the same as the rms value, which would be $\varepsilon_0/\sqrt{2} = 0.707\varepsilon_0$; the two coincide only in the sense that both lie between zero and the peak.</p>
+<p>(c) The current is $I = \varepsilon/R$, so the charge is $q = \int I\\,dt = \frac{1}{R}\int \varepsilon\\,dt = \Delta\Phi/R$ (M1). Thus $q = 0.240/12 = 0.0200$ C (A1). The expression $\Delta\Phi/R$ contains no reference to the rotation rate, so at 100 Hz the charge over a quarter turn is still 0.0200 C (A1). The reason is that doubling the frequency doubles the emf at every instant but halves the time over which it acts, and the two effects cancel exactly (A1). What does change is the peak emf, which rises to $0.240 \times 2\pi \times 100 = 151$ V.</p>
+<p>(d) For a sinusoidal emf the rms value is $\varepsilon_{rms} = \varepsilon_0/\sqrt{2} = 75.4/1.414 = 53.3$ V (M1), so the mean power is $P = \varepsilon_{rms}^2/R = 53.3^2/12 = 237$ W (A1). The quarter-turn mean emf of 48.0 V is the wrong quantity for two separate reasons: it is an average over a particular quarter of a cycle rather than over a whole cycle, and power depends on the mean of $\varepsilon^2$ rather than on the square of the mean of $\varepsilon$ (M1). Using it anyway gives $48.0^2/12 = 192$ W, which understates the true dissipation by 19 percent (A1). The correct mean over a full cycle of $\varepsilon$ itself would be zero, because the emf alternates; the rms value is the square root of the mean of the square, which is why $0.707\varepsilon_0$ is the number that belongs in $P = \varepsilon^2/R$.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award (M1) for differentiating the flux linkage, whether the candidate writes Faraday's law with or without the minus sign; do not penalise the sign, but do penalise a candidate who writes $\varepsilon = NBA\omega \cos(\omega t)$, which has the emf and the flux in phase and is wrong. In (b) allow 47.9 to 48.1 V and accept the fraction expressed as 0.637, 0.64 or $2/\pi$; the candidate must identify the flux change as $NBA$ and the interval as $T/4$, and each of those earns its own mark. A candidate who averages the sinusoid over a quarter turn by integration and obtains $2\varepsilon_0/\pi$ should be credited fully - it is the same result by a longer route. In (c) the key mark is (M1) for recognising that $\int\varepsilon\\,dt$ is a flux change; a candidate who computes an average current and multiplies by the time is doing the same thing and earns it. The conclusion about 100 Hz must be justified, not merely asserted, for (A1). In (d) award (M1) for the rms value, (A1) for 237 W and (M1) for the explanation; the 192 W comparison is (A1). Note that a candidate who uses $\varepsilon_{rms}^2/R$ correctly but then quotes the quarter-turn mean emf in the explanation has not understood the distinction and forfeits the explanatory mark. It is worth recording that the ratio $192/237 = 0.81$ equals $(2/\pi)^2 \times 2 = 8/\pi^2$, so the underestimate is structural rather than numerical: any candidate who squares a mean instead of averaging a square loses 19 percent here regardless of the numbers used.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A rotating coil is the one place in the syllabus where three different \u201caverage\u201d voltages all appear in the same question and mean different things, and keeping them apart is most of the difficulty. There is the peak emf, $NBA\omega$, which is what the flux is changing fastest. There is the mean emf over a chosen interval, $\Delta\Phi/\Delta t$, which depends on which interval was chosen and is $2/\pi$ of the peak over a quarter turn. And there is the rms value, $\varepsilon_0/\sqrt{2}$, which is the only one of the three that belongs in a power calculation. They are ordered $0 &lt; 0.637\varepsilon_0 &lt; 0.707\varepsilon_0 &lt; \varepsilon_0$, and reaching for the wrong one is the standard error here.</p>
+<p>The charge result is the interesting one, because it is the only quantity in the whole item that does not care how fast the coil turns. Writing $q = \int I\\,dt$ and substituting $\varepsilon = -d\Phi/dt$ turns the integral into $\Delta\Phi/R$ immediately: the resistance is constant, the flux change over a quarter turn is $NBA$ whatever the speed, and the time never enters. Turn the coil twice as fast and every instantaneous emf doubles while the interval halves, exactly cancelling. This is why a ballistic galvanometer or a charge-sensitive amplifier can measure a flux change without any knowledge of how quickly it happened - a genuinely useful property, and the reason fluxmeters are built the way they are.</p>
+<p>The power part closes the trap. If you want the energy dissipated, you need the mean of $\varepsilon^2/R$, not the square of the mean emf divided by $R$, and the difference is not a rounding error: 192 W against 237 W is a 19 percent underestimate. The same distinction runs through every ac calculation in the course, and it is worth saying plainly - the mean of a square is not the square of a mean, and for quantities that change sign the gap between them is large. A student who internalises why rms exists, rather than memorising that it is \u201cthe peak divided by root two\u201d, will not make this mistake again.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme D: Fields — D.4 Induction</dd></div>
+  <div><dt>Challenge lever</dt><dd>Two quantities in the same machine behave in opposite ways when the rotation rate changes. The peak emf and the mean power both scale with the frequency, but the charge that circulates in a quarter turn does not depend on the frequency at all, because it is the flux change divided by the resistance and the time cancels.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>D.4 (Induction AHL: magnetic flux, Faraday's law, Lenz's law, and emf induced in a rotating coil)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the D.4 bullets on magnetic flux and Faraday&#x27;s law applied to a rotating coil, with the quarter-turn charge added so that the frequency-independent quantity is the one being asked for.</dd></div>
+  <div><dt>Verification</dt><dd>Peak emf from differentiating the flux linkage; quarter-turn mean from delta Phi / delta t and cross-checked by integrating the sinusoid over a quarter period; charge from delta Phi / R and shown independent of frequency by recomputing at 100 Hz; power from the rms value and compared with the value the quarter-turn mean would give.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P2_2003May_HL_q04 (similarity 0.014)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.4-101 (similarity 0.011)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

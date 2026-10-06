@@ -19,13 +19,14 @@ items that carry a self-authored graph to 75 of 301 = 25%; Batch 26 took it to 8
 to 89 of 315 = 28.3%; Batch 28 to 94 of 320 = 29.4%; Batch 29 to 98 of 325 = 30.2%; Batch 30 to
 104 of 331 = 31.4%; Batch 31 took it to 110 of 337 = 32.6% and raised the bank-wide ratchet
 `FIGURE_COVERAGE_FLOOR` from 0.31 to **0.32** — the floor may rise and may never fall, so a later batch
-cannot quietly spend the coverage. Batch 32 took it to 112 of 339 = 33.0% and Batch 33 to
-**114 of 341 = 33.4%**, and **the floor has been left at 0.32 through both waves, deliberately**: raising
-it to 0.33 would leave only four plain-text items of headroom, and a ratchet that tight would fail a wave
-whose items genuinely do not need a drawing — which is the failure §0.1 forbids ("don't generate a graph
-for generating a graph"). The floor is still nearly double where it started (0.17), so it binds; it just
-does not dictate. No subject prints a gap: CS 52%, Physics 40%, Maths 23%, BM 21%, against a 15% target,
-and fifteen plain-text items of headroom remain (114/356 = 32.02% passes, 114/357 = 31.93% fails). Every figure is drawn by hand as a plain-Python SVG
+cannot quietly spend the coverage. Batch 32 took it to 112 of 339 = 33.0%; Batch 33 to
+**114 of 341 = 33.4%**; and the waves after those carried it to **188 of 427 = 44.0%** while the floor sat
+unmoved at 0.32. That was the wrong call, and Batch 42 corrected it: **the floor is reset to 0.44**, the
+measured share at 192 of 435 = 44.1%. A floor that a wave of plain-text items clears by eleven points is
+not a ratchet; "the floor may rise and may never fall" only means something when the floor is near the
+share. At 0.44 an eight-item wave with no figures at all fails (192/443 = 43.34%), while a wave that
+carries figures in the bank's own proportion passes. No subject prints a gap: CS 57%, Physics 54%,
+Maths 35%, BM 21%, against a 15% target. Every figure is drawn by hand as a plain-Python SVG
 string builder,
 most of them inline in the batch generator that wrote the item and the named set in
 `tools/make_figures.py`: no charting library, no plotting package, no
@@ -1715,7 +1716,9 @@ similarity score, and no BM item ships containing HL-only content.
   - **The ratchet moved again.** Coverage went **104/331 = 31.4% → 110/337 = 32.6%**, so
     `FIGURE_COVERAGE_FLOOR` moves **0.31 → 0.32**. That leaves **6 non-figure items of headroom**
     (110/343 = 32.07% still passes, 110/344 = 31.98% fails). **Maths is still the thinnest at 30/136 =
-    22%** and the only subject under 25%, so the next figure wave has its target.
+    22%** and the only subject under 25%, so the next figure wave has its target. *(Superseded by
+    Batch 42, which reset the floor to 0.44 once coverage had climbed to 44% and the 0.32 value could no
+    longer be tripped by a plain-text wave.)*
   - **The generator's own self-check caught two mechanical defects before the gate did.** The first run
     passed the generator and then failed all six items twice under `validate.py`:
     `difficulty_evidence.lever_type` was absent (the field is required and the taxonomy is closed), and

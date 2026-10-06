@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.15-801 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 3.15 Two lines that are neither parallel nor intersecting, whose closest approach occurs at one of the given base points, and whose separation is far smaller than the distance between those base points</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.15-801</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.15-801" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.15-801">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">AHL 3.15 (Coincident, parallel, intersecting and skew lines, and the determination of which of these holds)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Show that</span></div>
+
+<figure><svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A two-dimensional projection of two skew lines in three dimensions, with the shortest segment between them drawn and the false crossing point marked"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><polyline points="149.2,171.2 155.4,167.8 161.7,164.5 167.9,161.1 174.2,157.8 180.4,154.4 186.6,151.0 192.9,147.7 199.1,144.3 205.4,141.0 211.6,137.6 217.8,134.2 224.1,130.9 230.3,127.5 236.6,124.2 242.8,120.8 249.0,117.4 255.3,114.1 261.5,110.7 267.8,107.4 274.0,104.0 280.2,100.6 286.5,97.3 292.7,93.9 299.0,90.6 305.2,87.2 311.4,83.8 317.7,80.5 323.9,77.1 330.2,73.8 336.4,70.4 342.6,67.0 348.9,63.7 355.1,60.3 361.4,57.0 367.6,53.6 373.8,50.2 380.1,46.9 386.3,43.5 392.6,40.2 398.8,36.8" fill="none" stroke="#2563eb" stroke-width="1.6"/><text x="422.2" y="14.2" text-anchor="middle" font-size="10" fill="#2563eb">line 1</text><polyline points="118.0,258.8 122.8,255.0 127.6,251.1 132.4,247.3 137.2,243.4 142.0,239.6 146.8,235.8 151.6,231.9 156.4,228.1 161.2,224.2 166.0,220.4 170.8,216.6 175.6,212.7 180.4,208.9 185.2,205.0 190.0,201.2 194.8,197.4 199.6,193.5 204.4,189.7 209.2,185.8 214.0,182.0 218.8,178.2 223.6,174.3 228.4,170.5 233.2,166.6 238.0,162.8 242.8,159.0 247.6,155.1 252.4,151.3 257.2,147.4 262.0,143.6 266.8,139.8 271.6,135.9 276.4,132.1 281.2,128.2 286.0,124.4 290.8,120.6 295.6,116.7 300.4,112.9 305.2,109.0 310.0,105.2" fill="none" stroke="#dc2626" stroke-width="1.6"/><text x="328" y="80.8" text-anchor="middle" font-size="10" fill="#dc2626">line 2</text><line x1="274" y1="104" x2="294" y2="118" stroke="#059669" stroke-width="2"/><circle cx="274" cy="104" r="3" fill="#059669" stroke="#059669" stroke-width="0"/><circle cx="294" cy="118" r="3" fill="#059669" stroke="#059669" stroke-width="0"/><text x="330" y="30" text-anchor="middle" font-size="10.5" fill="#059669">the green segment is the shortest: length 1/sqrt(3)</text><text x="330" y="236" text-anchor="middle" font-size="10" fill="#334155">the lines appear to cross in this projection</text></g></svg><figcaption>A projection of the two lines. The green segment is the shortest distance between them; the apparent crossing is an artefact of the projection.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Two lines are given by $\mathbf{r}_1 = \begin{pmatrix}1\\\\2\\\\3\end{pmatrix} + s\begin{pmatrix}2\\\\-1\\\\1\end{pmatrix}$ and $\mathbf{r}_2 = \begin{pmatrix}0\\\\1\\\\0\end{pmatrix} + t\begin{pmatrix}1\\\\1\\\\2\end{pmatrix}$, where $s$ and $t$ are real parameters.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the two lines are not parallel, and show that they do not intersect. State what kind of lines they are.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine a vector perpendicular to both lines, and hence determine the shortest distance between them.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the values of $s$ and $t$ at the points of closest approach, and hence the coordinates of those two points.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Show that the distance between the two given fixed points is 3.317, and explain why this is not the shortest distance between the lines.</p> <em>(Show that)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="MATH-AHL3.15-801">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Two lines are given by $\mathbf{r}_1 = \begin{pmatrix}1\\\\2\\\\3\end{pmatrix} + s\begin{pmatrix}2\\\\-1\\\\1\end{pmatrix}$ and $\mathbf{r}_2 = \begin{pmatrix}0\\\\1\\\\0\end{pmatrix} + t\begin{pmatrix}1\\\\1\\\\2\end{pmatrix}$, where $s$ and $t$ are real parameters.
+
+(a) Show that the two lines are not parallel, and show that they do not intersect. State what kind of lines they are. [4 marks] (Show that)
+(b) Determine a vector perpendicular to both lines, and hence determine the shortest distance between them. [4 marks] (Determine)
+(c) Determine the values of $s$ and $t$ at the points of closest approach, and hence the coordinates of those two points. [4 marks] (Determine)
+(d) Show that the distance between the two given fixed points is 3.317, and explain why this is not the shortest distance between the lines. [3 marks] (Show that)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The direction vectors are $\begin{pmatrix}2\\\\-1\\\\1\end{pmatrix}$ and $\begin{pmatrix}1\\\\1\\\\2\end{pmatrix}$, which are not scalar multiples of each other since $\frac{2}{1} \neq \frac{-1}{1}$ (M1)(A1), so the lines are not parallel. Setting the two expressions equal gives three component equations: $1 + 2s = t$, $2 - s = 1 + t$ and $3 + s = 2t$ (M1). The first gives $t = 1 + 2s$; substituting into the second gives $2 - s = 2 + 2s$, so $s = 0$ and $t = 1$; but the third then requires $3 = 2$, which is false (M1)(A1). No pair of parameters satisfies all three, so the lines do not intersect, and being neither parallel nor intersecting they are <strong>skew</strong> (A1).</p>
+<p>(b) A vector perpendicular to both directions is their vector product: $\begin{pmatrix}2\\\\-1\\\\1\end{pmatrix} \times \begin{pmatrix}1\\\\1\\\\2\end{pmatrix} = \begin{pmatrix}(-1)(2) - (1)(1)\\\\(1)(1) - (2)(2)\\\\(2)(1) - (-1)(1)\end{pmatrix} = \begin{pmatrix}-3\\\\-3\\\\3\end{pmatrix}$ (M1)(A1), with magnitude $\sqrt{9 + 9 + 9} = \sqrt{27} = 3\sqrt3$ (A1). Taking the vector between the two given points, $\begin{pmatrix}0 - 1\\\\1 - 2\\\\0 - 3\end{pmatrix} = \begin{pmatrix}-1\\\\-1\\\\-3\end{pmatrix}$, the shortest distance is the magnitude of its projection onto the common normal: $d = \frac{|(-1)(-3) + (-1)(-3) + (-3)(3)|}{3\sqrt3} = \frac{|3 + 3 - 9|}{3\sqrt3} = \frac{3}{3\sqrt3} = \frac{1}{\sqrt3} \approx 0.5774$ (M1)(A1).</p>
+<p>(c) At the closest approach the vector joining the two points is parallel to the common normal. With $P_1 = \begin{pmatrix}1 + 2s\\\\2 - s\\\\3 + s\end{pmatrix}$ and $P_2 = \begin{pmatrix}t\\\\1 + t\\\\2t\end{pmatrix}$, the condition is that $P_2 - P_1$ is perpendicular to both direction vectors (M1). This gives $3t - 6s = 4$ and $6t - 3s = 8$ (M1)(A1). Solving, $s = 0$ and $t = \frac43$ (A1). The points are therefore $P_1 = \begin{pmatrix}1\\\\2\\\\3\end{pmatrix}$ and $P_2 = \begin{pmatrix}\frac43\frac73\frac83\end{pmatrix}$ (A1). Note that the closest point on the first line is exactly the fixed point given in its equation.</p>
+<p>(d) The distance between $\begin{pmatrix}1\\\\2\\\\3\end{pmatrix}$ and $\begin{pmatrix}0\\\\1\\\\0\end{pmatrix}$ is $\sqrt{1 + 1 + 9} = \sqrt{11} \approx 3.317$ (M1)(A1). This is not the shortest distance because those two points are not the points of closest approach: the closest point on the second line is at $t = \frac43$, not $t = 0$ (M1). The segment joining the two given points is oblique to both lines, whereas the shortest segment must be perpendicular to both, and an oblique segment between two skew lines is always longer than the perpendicular one (A1). Here the difference is large - 3.317 against 0.5774, a factor of nearly six.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the non-parallel check should compare components rather than assert, and the intersection check must use all three equations: a candidate who solves two and stops has not shown there is no intersection and loses a mark. Candidates who report an intersection from two equations should be shown the contradiction in the third. The word skew is worth a mark and should be required, not assumed. In (b) accept any scalar multiple of the common normal; the magnitude must match whichever multiple is used. The projection formula should be stated or clearly used - a candidate who divides by the magnitude of the cross product without saying why has the right answer by a route that cannot be checked, and should be asked for the reasoning. In (c) the two simultaneous equations are the method marks; allow candidates to reach them by minimising the squared distance instead, which is equally valid and often cleaner. The observation that s = 0 is worth noticing but not worth a mark on its own. In (d) the explanation must identify that the given points are not the closest pair; 'the segment is not perpendicular to the lines' is the concise correct statement. Follow through a candidate's own numbers from (c) if they differ. A candidate who repeats the whole calculation of parts (b) and (c) has answered a different question and should not receive the reasoning mark, however accurate the arithmetic. Candidates who quote the ratio of the two distances should be credited for it as supporting evidence, since noticing how large the discrepancy is shows the distinction has been understood rather than merely stated.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Skew lines are the first genuinely three-dimensional idea in the vectors topic, and the reason they are hard is that two dimensions of intuition actively mislead. In a plane, two lines either meet or are parallel; there is no third option. In space there is, and it is the generic one - two randomly chosen lines in three dimensions are skew. So the habit of looking for an intersection, which is right in every two-dimensional problem a student has met, is wrong here by default.</p>
+<p>The construction that replaces it is worth understanding rather than memorising. Two skew lines determine exactly one direction perpendicular to both, namely the vector product of their directions. Projecting the vector between any point on one line and any point on the other onto that direction measures how far apart the lines are *in the direction in which they can be apart at all*. Every other component of the joining vector runs along one line or the other and can be removed by sliding along the lines, which is exactly why the projection does not depend on which two points were chosen.</p>
+<p>Part (d) is there to make a specific mistake visible. The two fixed points written in the equations are arbitrary points, one on each line - the equations do not single out any particular point as special, and there is no reason for those two to be the closest pair. Taking them as the closest pair gives $\sqrt{11} \approx 3.317$ against the true 0.5774, an overestimate by a factor of nearly six, so the error is not subtle. The check is simple: the shortest segment must meet both lines at right angles, and if the candidate's segment does not, it is not the shortest.</p>
+<p>One last remark, because it is why the item includes a figure at all. Any two-dimensional drawing of two skew lines will either hide them behind each other or show an apparent crossing, depending on the viewing direction. The crossing in the figure is not where the lines meet - it is where the projection happens to put them. Learning to distrust that is part of learning to work in three dimensions.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — AHL 3.15 Two lines that are neither parallel nor intersecting, whose closest approach occurs at one of the given base points, and whose separation is far smaller than the distance between those base points</dd></div>
+  <div><dt>Challenge lever</dt><dd>The two lines look as though they meet - in the projection given, and in the naive attempt to solve for an intersection - and they never do. The item asks for the separation, which requires a construction that has nothing to do with solving the pair of equations.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 3.15 (Coincident, parallel, intersecting and skew lines, and the determination of which of these holds)</dd></div>
+  <div><dt>Inspiration</dt><dd>the skew-line and shortest-distance treatment standard in A Level Further Mathematics vectors and in university linear algebra, cross-checked against IB Mathematics past-paper questions on AHL 3.15</dd></div>
+  <div><dt>Adaptation</dt><dd>The construction is standard in every vectors course; the item is not. The two lines, the coincidence that the closest point on the first line is exactly its given fixed point, the clean value 1/sqrt(3), the factor-of-six gap against the naive distance, and the figure&#x27;s deliberately misleading projection are original. No source text was reproduced.</dd></div>
+  <div><dt>Verification</dt><dd>The vector product, the projection and the two simultaneous equations were computed independently and the distance from part (b) was compared with the distance between the two points found in part (c), confirming agreement to machine precision. The squared distance between a general pair of points on the two lines was minimised numerically and confirmed to occur at s = 0 and t = 4/3.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2015May_TZ2_q13 (similarity 0.01)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.16-802 (similarity 0.126)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-01</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

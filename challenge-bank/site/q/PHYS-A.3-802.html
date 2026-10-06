@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.3-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A.3 Work, energy and power</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.3-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.3-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.3-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.3 (Work, energy and power: power as the rate of doing work, power as the product of a force and the velocity of the body on which it acts, and kinetic energy)</span><span class="chip">P2</span><span class="chip">13 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speed against time for constant power and for constant acceleration"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="70" y1="168" x2="70" y2="40" stroke="#1e293b" stroke-width="1.4"/><line x1="70" y1="40" x2="600" y2="40" stroke="#1e293b" stroke-width="1.4"/><text x="600" y="186" text-anchor="middle" font-size="10" fill="#334155">time / s</text><text x="46" y="40" text-anchor="middle" font-size="10" fill="#334155">speed</text><polyline points="70.0,168.0 83.2,184.9 96.5,191.9 109.8,197.2 123.0,201.7 136.2,205.7 149.5,209.3 162.8,212.6 176.0,215.7 189.2,218.6 202.5,221.3 215.8,223.9 229.0,226.4 242.2,228.8 255.5,231.1 268.8,233.3 282.0,235.5 295.2,237.5 308.5,239.6 321.8,241.5 335.0,243.4 348.2,245.3 361.5,247.1 374.8,248.9 388.0,250.6 401.2,252.3 414.5,254.0 427.8,255.6 441.0,257.2 454.2,258.8 467.5,260.4 480.8,261.9 494.0,263.4 507.2,264.9 520.5,266.3 533.8,267.8 547.0,269.2 560.2,270.6 573.5,272.0 586.8,273.3 600.0,274.7" fill="none" stroke="#2563eb" stroke-width="1.6"/><polyline points="70.0,168.0 600.0,274.7" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 3"/><text x="330" y="60" text-anchor="middle" font-size="10" fill="#2563eb">constant power: v proportional to sqrt(t)</text><text x="400" y="110" text-anchor="middle" font-size="10" fill="#dc2626">constant acceleration (the wrong model)</text><line x1="70" y1="61.3333" x2="600" y2="61.3333" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/><text x="90" y="55.3333" text-anchor="middle" font-size="9.5" fill="#334155">25 m per s</text></g></svg><figcaption>Speed against time for the car under constant power (solid), compared with the straight line the constant-acceleration model would predict (dashed).</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A car of mass 1200 kg starts from rest on a level road. Its engine delivers a constant output power of 45 kW to the road wheels, and all resistive forces are neglected. The car is driven in this way until it reaches a speed of 25 m per s.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the speed of the car after time $t$ is given by $v = \sqrt{2Pt/m}$, and hence determine the time taken to reach 25 m per s.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the distance the car travels in reaching 25 m per s. Compare your answer with the distance that the constant-acceleration model would predict, and state the difference.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the driving force exerted by the engine at speeds of 5.0 m per s and 25 m per s, and hence explain why the acceleration cannot be uniform.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the mean speed of the car over this interval and show that it is two thirds of the final speed, not one half of it.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 13 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="13" data-ai-ref="PHYS-A.3-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A car of mass 1200 kg starts from rest on a level road. Its engine delivers a constant output power of 45 kW to the road wheels, and all resistive forces are neglected. The car is driven in this way until it reaches a speed of 25 m per s.
+
+(a) Show that the speed of the car after time $t$ is given by $v = \sqrt{2Pt/m}$, and hence determine the time taken to reach 25 m per s. [3 marks] (Show that)
+(b) Determine the distance the car travels in reaching 25 m per s. Compare your answer with the distance that the constant-acceleration model would predict, and state the difference. [4 marks] (Determine)
+(c) Determine the driving force exerted by the engine at speeds of 5.0 m per s and 25 m per s, and hence explain why the acceleration cannot be uniform. [3 marks] (Determine)
+(d) Determine the mean speed of the car over this interval and show that it is two thirds of the final speed, not one half of it. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Power is the rate at which energy is transferred. With no resistive forces and no change in height, everything the engine delivers becomes kinetic energy, so $Pt = \tfrac{1}{2}mv^2$ for motion starting from rest (M1). Rearranging, $v^2 = 2Pt/m$ and $v = \sqrt{2Pt/m}$ (A1). This already shows the shape of the motion: the speed grows as the square root of time, not in proportion to it, so the acceleration is not constant. Reaching 25 m per s therefore takes $t = mv^2/(2P) = 1200 \times 25^2/(2 \times 45000) = 750000/90000 = 8.33$ s (A1). As a check, the kinetic energy at 25 m per s is $\tfrac{1}{2} \times 1200 \times 625 = 3.75 \times 10^5$ J, and $45$ kW supplies that in $3.75 \times 10^5/45000 = 8.33$ s, which agrees.</p>
+<p>(b) The distance is the integral of the speed, $s = \int_0^{t} \sqrt{2P/m}\\,t^{1/2}\\,dt = \sqrt{2P/m} \times \tfrac{2}{3}t^{3/2}$ (M1). With $\sqrt{2P/m} = \sqrt{75} = 8.66$ in SI units and $t = 8.33$ s, $s = 8.66 \times \tfrac{2}{3} \times 8.33^{3/2} = 139$ m (A1). Equivalently, since $v \propto t^{1/2}$, the mean speed over the interval is $\tfrac{2}{3}v_f$ and $s = \tfrac{2}{3} \times 25 \times 8.33 = 139$ m. The constant-acceleration model would take the mean speed to be $\tfrac{1}{2}v_f$ and give $s = \tfrac{1}{2} \times 25 \times 8.33 = 104$ m (M1), which is 35 m short - an underestimate of 25 percent (A1).</p>
+<p>(c) Power is also the product of the driving force and the velocity, $P = Fv$, so the force is $F = P/v$ (M1). At 5.0 m per s, $F = 45000/5.0 = 9000$ N, giving $a = F/m = 9000/1200 = 7.5$ m per s squared; at 25 m per s, $F = 45000/25 = 1800$ N, giving $a = 1800/1200 = 1.5$ m per s squared (A1). The acceleration therefore falls by a factor of five over the interval, so it is emphatically not uniform and the constant-acceleration equations - including $s = \tfrac{1}{2}(u+v)t$ - do not apply (A1). Notice that the speed at which the force is quoted matters enormously: quoting a single \u201cengine force\u201d for this car is meaningless without saying what speed it is moving at.</p>
+<p>(d) The mean speed is $s/t = 139/8.33 = 16.7$ m per s (M1). As a fraction of the final speed this is $16.7/25 = 0.667 = 2/3$ (A1). The reason is the shape of the speed-time graph: with constant power the speed rises steeply at first and then flattens, so the car spends the early part of the interval already moving fast, and the area under the curve is two thirds of the enclosing rectangle rather than one half of it (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award (M1) for $P = dE_k/dt$ or for the equivalent statement that the work done equals the gain in kinetic energy, $Pt = \tfrac{1}{2}mv^2$. A candidate who starts from $F = P/v$ and $F = ma$ and then integrates earns full credit but usually takes longer. In (b) the integration is (M1) and the value 139 m is (A1); accept 138 to 139 m. The comparison mark is for computing the constant-acceleration value explicitly and stating the difference, not merely for asserting that the two differ. Do not award (A1) for the difference if the candidate has compared against $\tfrac{1}{2}v_f t$ without evaluating it. In (c) allow the forces to 2 s.f.; the explanatory mark requires the link from the changing force to the changing acceleration. In (d) accept a derivation from $\bar{v} = \tfrac{1}{t}\int_0^t \sqrt{2Pt/m}\\,dt$ as well as from $s/t$; the factor 2/3 must be shown, not asserted. Watch for candidates who compute the mean speed as the mean of the initial and final speeds, which is the constant-acceleration result and earns nothing here. A candidate who obtains 139 m in (b) but then reports a mean speed of 12.5 m per s in (d) has contradicted themselves and should lose the (A1) in (d), since $s/t$ and the stated mean speed must agree. Allow 16.6 to 16.7 m per s. Finally, credit any candidate who notes that the distance can be found without finding the time at all, by writing $s = \tfrac{2}{3}v_f \times mv_f^2/(2P) = mv_f^3/(3P)$, which evaluates to the same 139 m and is a neat check on the two separate steps.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The single sentence that untangles this item is that constant power is not constant force. Because $P = Fv$, a source delivering fixed power must push five times harder at 5 m per s than it does at 25 m per s, and since the mass does not change the acceleration must fall by the same factor. Any model that assumes a fixed acceleration is assuming a fixed force, which is assuming a power that grows linearly with speed - a different car entirely.</p>
+<p>Once $v = \sqrt{2Pt/m}$ is established, everything else follows from the shape of that curve. The speed rises quickly at first and then bends over, so the average speed over the run is well above the midpoint value of 12.5 m per s: it is 16.7 m per s, two thirds of the top speed. The factor is not arbitrary. For any motion with $v \propto t^{n}$, the mean speed over $[0, t]$ is $v_f/(n+1)$; here $n = 1/2$, giving $2/3$. Constant acceleration is the case $n = 1$ and gives $1/2$. That single formula explains both numbers and tells you which to use.</p>
+<p>The 25 percent error is the point of the item, and it is the sort of error that matters in practice. Estimating overtaking distances, runway performance or the gap needed to merge onto a motorway from a constant-acceleration model will understate the distance by a quarter when the engine is power-limited, which is exactly the regime a real car occupies at speed. The same trap appears in electrical work: a source delivering constant power into a capacitor charges it with $V \propto \sqrt{t}$, not linearly, and the energy accounting has to follow the same square-root law. Recognising which quantity is held constant - force, power or something else - is the habit worth carrying away, because it determines the shape of the whole solution before any arithmetic starts.</p>
+<p>There is one more thing the numbers make visible. The car reaches 5.0 m per s in 0.333 s but needs another 8 s to reach 25 m per s, even though the second interval is only five times the speed. Kinetic energy grows as the square of speed, so the last 5 m per s of the run costs nearly as much energy as everything that went before it, and at constant power that means it costs nearly as much time. This is why the quoted acceleration figures for real cars fall away so sharply as the speed rises, and why the \u201czero to sixty\u201d time is dominated by the top end of the range rather than the bottom.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A.3 Work, energy and power</dd></div>
+  <div><dt>Challenge lever</dt><dd>Constant power is not constant force, so the acceleration falls throughout and the speed grows as the square root of time. Every constant-acceleration formula a student has is therefore the wrong model, and using it costs 25 percent of the distance.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.3 (Work, energy and power: power as the rate of doing work, power as the product of a force and the velocity of the body on which it acts, and kinetic energy)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the A.3 bullets on power as a rate of energy transfer and $P = Fv$, with the mass and power chosen so that the time to 25 m per s is the exact fraction 25/3 s.</dd></div>
+  <div><dt>Verification</dt><dd>Time from energy conservation Pt = (1/2)mv^2; distance by integrating v = sqrt(2Pt/m) and cross-checked against (2/3) v_f t; forces from P/v; and the mean speed checked against the general result v_f/(n+1) for v proportional to t^n with n = 1/2.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2006May_TZ2_OPT_G_q04 (similarity 0.008)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.4-102 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

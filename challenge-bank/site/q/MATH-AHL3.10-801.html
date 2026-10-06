@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.10-801 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 3.10 Compound angle identities and the R-alpha form</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.10-801</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.10-801" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.10-801">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">AHL 3.10 (Compound angle identities, and the expression of $a\cos x + b\sin x$ in the forms $R\cos(x \pm \alpha)$ and $R\sin(x \pm \alpha)$)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The curve five cos x plus twelve sin x on nought to ninety degrees, with the permitted interval nought to thirty shaded and the unconstrained maximum at sixty-seven degrees lying outside it"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="46" y="46" width="189.333" height="158" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" rx="2"/><line x1="46" y1="204" x2="614" y2="204" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="204" x2="46" y2="46" stroke="#1e293b" stroke-width="1.4"/><polyline points="46.0,147.6 47.9,146.9 49.8,146.2 51.7,145.5 53.6,144.7 55.5,144.0 57.4,143.3 59.3,142.6 61.1,141.9 63.0,141.3 64.9,140.6 66.8,139.9 68.7,139.2 70.6,138.5 72.5,137.8 74.4,137.1 76.3,136.4 78.2,135.8 80.1,135.1 82.0,134.4 83.9,133.7 85.8,133.1 87.7,132.4 89.5,131.7 91.4,131.0 93.3,130.4 95.2,129.7 97.1,129.1 99.0,128.4 100.9,127.7 102.8,127.1 104.7,126.4 106.6,125.8 108.5,125.1 110.4,124.5 112.3,123.8 114.2,123.2 116.1,122.6 117.9,121.9 119.8,121.3 121.7,120.6 123.6,120.0 125.5,119.4 127.4,118.8 129.3,118.1 131.2,117.5 133.1,116.9 135.0,116.3 136.9,115.7 138.8,115.1 140.7,114.4 142.6,113.8 144.5,113.2 146.3,112.6 148.2,112.0 150.1,111.4 152.0,110.8 153.9,110.2 155.8,109.7 157.7,109.1 159.6,108.5 161.5,107.9 163.4,107.3 165.3,106.7 167.2,106.2 169.1,105.6 171.0,105.0 172.9,104.5 174.7,103.9 176.6,103.3 178.5,102.8 180.4,102.2 182.3,101.7 184.2,101.1 186.1,100.6 188.0,100.0 189.9,99.5 191.8,99.0 193.7,98.4 195.6,97.9 197.5,97.4 199.4,96.8 201.3,96.3 203.1,95.8 205.0,95.3 206.9,94.8 208.8,94.3 210.7,93.7 212.6,93.2 214.5,92.7 216.4,92.2 218.3,91.7 220.2,91.2 222.1,90.8 224.0,90.3 225.9,89.8 227.8,89.3 229.7,88.8 231.5,88.4 233.4,87.9 235.3,87.4 237.2,87.0 239.1,86.5 241.0,86.0 242.9,85.6 244.8,85.1 246.7,84.7 248.6,84.2 250.5,83.8 252.4,83.4 254.3,82.9 256.2,82.5 258.1,82.1 259.9,81.6 261.8,81.2 263.7,80.8 265.6,80.4 267.5,80.0 269.4,79.6 271.3,79.1 273.2,78.7 275.1,78.3 277.0,78.0 278.9,77.6 280.8,77.2 282.7,76.8 284.6,76.4 286.5,76.0 288.3,75.7 290.2,75.3 292.1,74.9 294.0,74.6 295.9,74.2 297.8,73.8 299.7,73.5 301.6,73.1 303.5,72.8 305.4,72.5 307.3,72.1 309.2,71.8 311.1,71.4 313.0,71.1 314.9,70.8 316.7,70.5 318.6,70.2 320.5,69.8 322.4,69.5 324.3,69.2 326.2,68.9 328.1,68.6 330.0,68.3 331.9,68.0 333.8,67.8 335.7,67.5 337.6,67.2 339.5,66.9 341.4,66.6 343.3,66.4 345.1,66.1 347.0,65.9 348.9,65.6 350.8,65.3 352.7,65.1 354.6,64.9 356.5,64.6 358.4,64.4 360.3,64.1 362.2,63.9 364.1,63.7 366.0,63.5 367.9,63.2 369.8,63.0 371.7,62.8 373.5,62.6 375.4,62.4 377.3,62.2 379.2,62.0 381.1,61.8 383.0,61.6 384.9,61.4 386.8,61.3 388.7,61.1 390.6,60.9 392.5,60.8 394.4,60.6 396.3,60.4 398.2,60.3 400.1,60.1 401.9,60.0 403.8,59.8 405.7,59.7 407.6,59.6 409.5,59.4 411.4,59.3 413.3,59.2 415.2,59.0 417.1,58.9 419.0,58.8 420.9,58.7 422.8,58.6 424.7,58.5 426.6,58.4 428.5,58.3 430.3,58.2 432.2,58.1 434.1,58.1 436.0,58.0 437.9,57.9 439.8,57.8 441.7,57.8 443.6,57.7 445.5,57.7 447.4,57.6 449.3,57.6 451.2,57.5 453.1,57.5 455.0,57.4 456.9,57.4 458.7,57.4 460.6,57.3 462.5,57.3 464.4,57.3 466.3,57.3 468.2,57.3 470.1,57.3 472.0,57.3 473.9,57.3 475.8,57.3 477.7,57.3 479.6,57.3 481.5,57.3 483.4,57.4 485.3,57.4 487.1,57.4 489.0,57.5 490.9,57.5 492.8,57.5 494.7,57.6 496.6,57.6 498.5,57.7 500.4,57.8 502.3,57.8 504.2,57.9 506.1,58.0 508.0,58.0 509.9,58.1 511.8,58.2 513.7,58.3 515.5,58.4 517.4,58.5 519.3,58.6 521.2,58.7 523.1,58.8 525.0,58.9 526.9,59.0 528.8,59.1 530.7,59.3 532.6,59.4 534.5,59.5 536.4,59.7 538.3,59.8 540.2,59.9 542.1,60.1 543.9,60.2 545.8,60.4 547.7,60.6 549.6,60.7 551.5,60.9 553.4,61.1 555.3,61.2 557.2,61.4 559.1,61.6 561.0,61.8 562.9,62.0 564.8,62.2 566.7,62.4 568.6,62.6 570.5,62.8 572.3,63.0 574.2,63.2 576.1,63.4 578.0,63.6 579.9,63.9 581.8,64.1 583.7,64.3 585.6,64.6 587.5,64.8 589.4,65.0 591.3,65.3 593.2,65.5 595.1,65.8 597.0,66.1 598.9,66.3 600.7,66.6 602.6,66.9 604.5,67.1 606.4,67.4 608.3,67.7 610.2,68.0 612.1,68.3 614.0,68.6" fill="none" stroke="#2563eb" stroke-width="1.6"/><line x1="471.244" y1="204" x2="471.244" y2="57.2857" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="46" y1="57.2857" x2="471.244" y2="57.2857" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="471.244" cy="57.2857" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="477.244" y="49.2857" text-anchor="start" font-size="10" fill="#dc2626">13 at 67.4 degrees</text><circle cx="235.333" cy="87.4171" r="3.4" fill="#059669" stroke="#059669" stroke-width="0"/><text x="175.333" y="107.417" text-anchor="middle" font-size="10" fill="#059669">10.33 at 30 degrees</text><line x1="235.333" y1="204" x2="235.333" y2="46" stroke="#059669" stroke-width="1.2" stroke-dasharray="5 3"/><text x="235.333" y="244" text-anchor="middle" font-size="10" fill="#059669">30 degrees</text><text x="330" y="244" text-anchor="middle" font-size="10" fill="#334155">x</text><text x="16" y="125" text-anchor="middle" font-size="10" fill="#334155">y</text><text x="330" y="26" text-anchor="middle" font-size="10.5" fill="#1e293b">the peak is real, but it is not in the shaded region</text><text x="330" y="240" text-anchor="middle" font-size="10" fill="#334155">shaded: the permitted interval from 0 to 30 degrees</text></g></svg><figcaption>The curve on 0 to 90 degrees. The permitted interval 0 to 30 degrees is shaded; the unconstrained maximum at 67.4 degrees falls outside it.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Let $f(x) = 5\cos x + 12\sin x$, where $x$ is measured in degrees.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that $f(x)$ can be written in the form $R\cos(x - \alpha)$ with $R &gt; 0$ and $0 &lt; \alpha &lt; 90^{\circ}$, and determine the exact value of $R$ and the value of $\alpha$ correct to three significant figures.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the maximum value of $f$ over all real $x$, and the smallest positive value of $x$ at which it occurs.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Suppose now that $x$ is restricted to $0^{\circ} \le x \le 30^{\circ}$. Determine the maximum value of $f$ on this interval, explaining why the answer to part (b) cannot be used.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>A second function is $g(x) = 12\cos x + 5\sin x$. Determine the maximum value of $f(x) + g(x)$ on $0^{\circ} \le x \le 30^{\circ}$, and explain why this is not the sum of the two individual maxima.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="MATH-AHL3.10-801">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Let $f(x) = 5\cos x + 12\sin x$, where $x$ is measured in degrees.
+
+(a) Show that $f(x)$ can be written in the form $R\cos(x - \alpha)$ with $R &gt; 0$ and $0 &lt; \alpha &lt; 90^{\circ}$, and determine the exact value of $R$ and the value of $\alpha$ correct to three significant figures. [4 marks] (Show that)
+(b) Determine the maximum value of $f$ over all real $x$, and the smallest positive value of $x$ at which it occurs. [3 marks] (Determine)
+(c) Suppose now that $x$ is restricted to $0^{\circ} \le x \le 30^{\circ}$. Determine the maximum value of $f$ on this interval, explaining why the answer to part (b) cannot be used. [4 marks] (Determine)
+(d) A second function is $g(x) = 12\cos x + 5\sin x$. Determine the maximum value of $f(x) + g(x)$ on $0^{\circ} \le x \le 30^{\circ}$, and explain why this is not the sum of the two individual maxima. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Expand $R\cos(x - \alpha) = R\cos x\cos\alpha + R\sin x\sin\alpha$ using the compound angle identity (M1). Matching coefficients with $5\cos x + 12\sin x$ gives $R\cos\alpha = 5$ and $R\sin\alpha = 12$ (M1). Squaring and adding, $R^2 = 25 + 144 = 169$, so $R = 13$ exactly (A1). Dividing, $\tan\alpha = \frac{12}{5}$, so $\alpha = 67.38^{\circ}$, which is 67.4 to three significant figures and lies in the required range (A1).</p>
+<p>(b) Since $f(x) = 13\cos(x - \alpha)$ and the cosine never exceeds $1$, the maximum value is $13$ (M1)(A1). It occurs when $\cos(x - \alpha) = 1$, that is at $x = \alpha + 360k$, so the smallest positive such $x$ is 67.4$^{\circ}$ (A1).</p>
+<p>(c) The maximum in (b) is attained at $x \approx 67.4^{\circ}$, which lies outside the interval $[0^{\circ}, 30^{\circ}]$ (M1), so it is not available. On that interval, $x - \alpha$ runs from $-67.4^{\circ}$ to $-37.4^{\circ}$, over which the cosine is increasing throughout (M1), so $f$ is increasing on the whole interval and its largest value is at the right endpoint $x = 30^{\circ}$ (M1). Hence $f(30^{\circ}) = 5\cos 30^{\circ} + 12\sin 30^{\circ} = 5 \times \frac{\sqrt3}{2} + 12 \times \frac12 = \frac{5\sqrt3}{2} + 6 \approx 10.33$ (A1). Note that 5 at $x = 0^{\circ}$ is smaller, and that $13$ would be an overestimate of about twenty-one per cent.</p>
+<p>(d) $f(x) + g(x) = 17\cos x + 17\sin x = 17(\cos x + \sin x)$ (M1), and $\cos x + \sin x = \sqrt2\cos(x - 45^{\circ})$, so the sum is $17\sqrt2\cos(x - 45^{\circ})$ (M1). Its unconstrained maximum is $17\sqrt2 \approx 24.04$ at $x = 45^{\circ}$, again outside the interval, so the maximum on $[0^{\circ}, 30^{\circ}]$ is at $x = 30^{\circ}$ (M1): $17(\cos 30^{\circ} + \sin 30^{\circ}) = 17 \times \frac{\sqrt3 + 1}{2} \approx 23.22$ (A1). This is not $13 + 13 = 26$ because the two individual maxima occur at different angles - $67.4^{\circ}$ for $f$ and $22.6^{\circ}$ for $g$ - and no single $x$ can be both. Equivalently, $\cos(x - 67.4^{\circ})$ and $\cos(x - 22.6^{\circ})$ cannot both equal $1$, because that would need $67.4^{\circ}$ and $22.6^{\circ}$ to differ by a multiple of $360^{\circ}$.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the exact value of R is thirteen and should be given as such; candidates who write thirteen point zero have understood and should not be penalised, but a rounded value obtained from a calculator display rather than from squaring and adding loses the method mark. Alpha must be given in degrees and must be consistent with both coefficient equations, so watch for candidates who quote the arctan of five over twelve by mistake - that is the complementary angle and gives the sine form instead. In (b) accept the maximum without further working if (a) is correct. In (c) the mark that matters is the observation that the stationary point is outside the interval; a candidate who evaluates both endpoints and picks the larger without saying why earns the arithmetic but not the reasoning, and should be prompted. In (d) credit any correct route to the combined expression, including differentiating the sum directly. The explanation is the point of the part and should be marked on its own: the observation that the two maxima occur at different angles is what is being looked for, and it should be credited even if the numerical value is wrong. Allow candidates to reach the combined value numerically from a calculator table in this part alone, since the reasoning rather than the surd manipulation is what is being tested; but require them to state where the combined peak sits, because a maximum quoted without its location cannot be checked against the interval at all.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Every syllabus teaches the amplitude form and every candidate learns that the maximum of $a\cos x + b\sin x$ is $\sqrt{a^2 + b^2}$. What is taught far less carefully is that this is a statement about the whole real line. The moment a domain is attached, the amplitude becomes an upper bound rather than an attained value, and the actual maximum is decided by the boundary. Here the gap is not cosmetic: thirteen against 10.33 is a twenty-one per cent overestimate, and it is an overestimate that no amount of re-checking the trigonometry will reveal, because the trigonometry is entirely correct.</p>
+<p>The discipline worth forming is to treat the R-alpha form as producing two separate pieces of information - the amplitude, and the angle at which the amplitude is reached - and to check the second against the domain before reporting the first. On a closed interval a continuous function attains its bounds either at a stationary point inside or at an endpoint, and deciding which requires knowing where the stationary point is. If it is outside and the function is monotone across the interval, the endpoint wins.</p>
+<p>Part (d) is the same lesson in a second costume, and it is the one that bites in applications. The maximum of a sum is not the sum of the maxima unless the two are attained at the same point, and generically they are not. Here the two functions peak at $67.4^{\circ}$ and $22.6^{\circ}$ respectively, so the combined peak of 24.04 falls well short of the 26 that adding the separate maxima suggests. This is why a portfolio of assets is less risky than the sum of its parts, why two machines sharing a power supply never both draw their rated load at once, and why adding worst cases is always conservative: the worst case of each component happens at a different moment from the worst case of every other.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — AHL 3.10 Compound angle identities and the R-alpha form</dd></div>
+  <div><dt>Challenge lever</dt><dd>The standard method finds the maximum of the expression and the standard maximum is correct - for the whole real line. The interval then excludes it, so the extremum moves to an endpoint, and the closing part repeats the lesson one level up: the maxima of two functions occur at different points, so their sum cannot be maximal at either.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 3.10 (Compound angle identities, and the expression of $a\cos x + b\sin x$ in the forms $R\cos(x \pm \alpha)$ and $R\sin(x \pm \alpha)$)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 3.10 bullet on expressing a cos x + b sin x in R-alpha form, with the domain restricted to nought to thirty degrees so that the unconstrained maximum at about sixty-seven degrees is excluded, and with a closing part where two maxima fall at different angles.</dd></div>
+  <div><dt>Verification</dt><dd>The amplitude is checked against the square root of the sum of squares and the phase against both coefficient equations; the unconstrained maximum is confirmed at the phase angle and the constrained maximum is confirmed by evaluating the function at both endpoints of the interval and across a fine grid inside it; and the combined function is checked to peak short of the sum of the separate maxima.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2015May_TZ1_q06 (similarity 0.028)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.10-301 (similarity 0.016)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

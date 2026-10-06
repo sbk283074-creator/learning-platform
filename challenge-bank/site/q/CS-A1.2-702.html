@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A1.2-702 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A1.2 Three numbers added in two orders give two different answers, because the smaller addend is absorbed once the running total has grown past its last significant digit</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A1.2-702</p>
+<button type="button" class="q-done-page" data-qid="CS-A1.2-702" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A1.2-702">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A1.2 Data representation and computer logic (the consequences of finite precision for arithmetic, including rounding and truncation error)</span><span class="chip">P1</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Determine</span><span class="chip">Explain</span><span class="chip">Explain</span><span class="chip">Construct</span></div>
+
+<figure><svg viewBox="0 0 660 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two groupings of the same three additions giving two different answers"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="40" y="34" width="270" height="108" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="175" y="54" text-anchor="middle" font-size="11.5" fill="#1e293b">(a + b) + c</text><text x="175" y="76" text-anchor="middle" font-size="10" fill="#334155">1e16 plus minus 1e16 = 0 exactly</text><text x="175" y="94" text-anchor="middle" font-size="10" fill="#334155">0 plus 1 = 1</text><text x="175" y="122" text-anchor="middle" font-size="12" fill="#059669">answer 1</text><rect x="350" y="34" width="270" height="108" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="485" y="54" text-anchor="middle" font-size="11.5" fill="#1e293b">a + (b + c)</text><text x="485" y="76" text-anchor="middle" font-size="10" fill="#334155">minus 1e16 plus 1 rounds back</text><text x="485" y="94" text-anchor="middle" font-size="10" fill="#334155">1e16 plus that = 0</text><text x="485" y="122" text-anchor="middle" font-size="12" fill="#dc2626">answer 0</text><line x1="330" y1="88" x2="350" y2="88" stroke="#94a3b8" stroke-width="1.4"/><text x="340" y="176" text-anchor="middle" font-size="11" fill="#1e293b">same three numbers, same three additions</text><text x="330" y="208" text-anchor="middle" font-size="10" fill="#475569">the 1 is smaller than one unit in the last place</text><text x="330" y="226" text-anchor="middle" font-size="10" fill="#475569">of 1e16, so it vanishes when added first</text><rect x="40" y="246" width="580" height="34" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1" rx="2"/><text x="330" y="268" text-anchor="middle" font-size="10" fill="#1d4ed8">summing in ascending order of magnitude recovers the lost terms</text></g></svg><figcaption>The same three additions, grouped two ways. Only the left-hand grouping lets the small term survive.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A program stores floating-point values in IEEE 754 double precision, which carries approximately 16 significant decimal digits. Let $a = 1.0 \times 10^{16}$, $b = -1.0 \times 10^{16}$ and $c = 1.0$. The figure shows two ways of adding them.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine the value of $(a + b) + c$ and the value of $a + (b + c)$, and state whether the two are equal.</p> <em>(Determine)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>Explain, by reference to the representation rather than to the algebra, why the two groupings differ. Your answer must identify which single addition loses information and why.</p> <em>(Explain)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>A programmer avoids the problem by sorting the numbers into ascending order of magnitude before summing them. Explain why this helps, and state one situation in which it does not help.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Construct a test that would detect this class of error in a summation routine without inspecting its source code. State what the test compares and what result indicates a fault.</p> <em>(Construct)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="16" data-ai-ref="CS-A1.2-702">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A program stores floating-point values in IEEE 754 double precision, which carries approximately 16 significant decimal digits. Let $a = 1.0 \times 10^{16}$, $b = -1.0 \times 10^{16}$ and $c = 1.0$. The figure shows two ways of adding them.
+
+(a) Determine the value of $(a + b) + c$ and the value of $a + (b + c)$, and state whether the two are equal. [4 marks] (Determine)
+(b) Explain, by reference to the representation rather than to the algebra, why the two groupings differ. Your answer must identify which single addition loses information and why. [5 marks] (Explain)
+(c) A programmer avoids the problem by sorting the numbers into ascending order of magnitude before summing them. Explain why this helps, and state one situation in which it does not help. [4 marks] (Explain)
+(d) Construct a test that would detect this class of error in a summation routine without inspecting its source code. State what the test compares and what result indicates a fault. [3 marks] (Construct)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> $(a + b) + c$: $a + b = 0$ exactly, and $0 + 1 = 1$, so the value is $1$ (A1)(A1). $a + (b + c)$: $b + c = -10^{16} + 1$, which is not representable and rounds back to $-10^{16}$, so the result is $a + (-a) = 0$ (A1)(A1). The two groupings are <strong>not</strong> equal.</p>
+<p><strong>(b)</strong> Every addition rounds its exact result to the nearest representable value, and the spacing of representable values is set by the magnitude of the result (A1). At a magnitude of $10^{16}$ the gap between consecutive doubles is $2$, so any addend smaller than $1$ in magnitude rounds away entirely (A1). The single lossy addition is therefore $b + c$: the $1$ is absorbed into $-10^{16}$ and disappears (A1). In the other grouping the large values cancel first, leaving a small running total in which the $1$ is perfectly representable (A1). Associativity is a property of exact real arithmetic, and it is not inherited by an operation that rounds after every step (R1).</p>
+<p><strong>(c)</strong> Adding in ascending order of magnitude keeps the running total as small as possible for as long as possible, so each small term is added while it is still large relative to the current spacing, and fewer of them are absorbed (A1)(A1). It does not help when the terms are of comparable magnitude and cancellation is unavoidable — for instance summing a long alternating sequence whose true total is tiny compared with its individual terms, where every partial sum carries an absolute error inherited from the large terms (A1). Sorting is a mitigation for absorption, not for catastrophic cancellation (A1).</p>
+<p><strong>(d)</strong> Compute the same sum twice with the terms in two different orders — for example the given order and its reverse — and compare the two results (M1). If the order of summation changes the answer, the routine is accumulating rounding error that its caller has not accounted for (A1). A robust version compares the two against a higher-precision or compensated reference and reports the largest relative discrepancy observed, so the fault is quantified rather than merely detected (A1).</p>
+<p>It is worth pinning down exactly where the digit is lost, because the phrase rounding error suggests a gradual decay and what happens here is a single catastrophic event. A double in the binade from two to the fifty-three to two to the fifty-four has a spacing of two between consecutive representable values, and ten to the sixteen lies in that binade. Adding one to minus ten to the sixteen therefore lands exactly halfway between two representable numbers, and the round-to-nearest-even rule resolves the tie back to minus ten to the sixteen, whose mantissa is even. The addend does not become slightly wrong; it disappears. That is why the second grouping returns exactly zero rather than a value close to one, and why a candidate who describes the failure as the gradual accumulation of small errors has the wrong picture altogether.</p>
+<p>Sorting into ascending order of magnitude helps for a reason that deserves to be stated precisely rather than asserted. Summing the small magnitudes first lets them accumulate among themselves, where the spacing is fine, so that by the time the running total meets the large magnitudes it has grown enough to survive the encounter. It is not a guarantee: a single addend larger than everything else put together still absorbs the total. But it converts a loss that was certain into one that is unlikely, and it costs one sort. Compensated summation goes further and removes the failure rather than avoiding it, by carrying the discarded low-order bits in a second variable and feeding them back at the next step; the price is a handful of extra operations per element and, less obviously, code that an optimising compiler is entitled to rearrange unless it is explicitly told not to.</p>
+<p>The test asked for in part (d) has a property worth naming, which is that it is a property of the output and not of the implementation. It passes for any summation whose result does not depend on the order of the data and fails for any whose result does, so it survives a rewrite, a change of compiler, and a move to a machine with different arithmetic. That is what distinguishes a regression test from a unit test, and it is the reason the part is worth three marks rather than one.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) both values must be given; a candidate who reports only that the answers differ has not answered the question. Accept a written explanation in place of the intermediate step provided the final values are right. In (b) the mark-carrying point is the spacing of representable values at that magnitude — candidates who say only 'rounding error' or 'precision is lost' have named the phenomenon without explaining it and should get the first mark only. Credit any correct statement of the gap being 2 at 1e16, and credit the observation that the negative sign is irrelevant: the same failure occurs with two positive numbers of very different sizes. In (c) accept any genuine limitation of sorting; the commonest correct answer is alternating-sign cancellation, and a candidate who identifies that sorting cannot reduce the error already committed by the large terms should be credited. Do not accept 'it always works'. In (d) require the test to compare two computations of the same quantity; a test that merely checks the answer against a hand-calculated value is a test of correctness, not of this particular failure mode.</p>
+<p>In (b) a candidate who says only that doubles carry limited precision has not yet explained the asymmetry between the two groupings and should not receive the second mark; require them to say which addition absorbs which addend. Watch for the claim that the two results differ because subtracting nearly equal numbers is inaccurate, since that is a different failure and, applied here, predicts the opposite ordering. In (d) credit any test whose outcome depends on the grouping, including comparison against a value computed in higher precision or in exact rational arithmetic, and do not credit the suggestion of checking one case by hand, which tests whether the algorithm is right rather than whether it is stable under reordering.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The result to take away is that floating-point addition is a different operation from real addition, and the difference is not small. It is not that the answers are slightly off; it is that an algebraic law the candidate has used for years simply does not hold. A sum of n terms has n minus 1 additions, each of which rounds, and the order of those additions decides how much is lost.</p>
+<p>Two distinct failure modes get conflated under the name rounding error. Absorption happens when a small term is added to a much larger running total; sorting addresses it directly. Cancellation happens when two nearly equal quantities of the same magnitude are subtracted, and the absolute error carried by each survives into a result that is far smaller than either; sorting does nothing for it, and the remedy is to restructure the calculation or to carry compensation.</p>
+<p>The practical consequence is that any code summing many values of uncontrolled magnitude is making an unchecked accuracy claim. Testing the same sum in two orders costs almost nothing and turns that unchecked claim into a measured one.</p>
+<p>The general lesson is that floating-point addition is not associative, and any code that quietly assumes it is has a latent bug. The most common victim is the parallel reduction: if a sum over millions of values is split across threads and the partial results are combined in an order that depends on scheduling, the answer can differ between runs of the same program on the same data. The same absorption explains catastrophic cancellation, where subtracting two large nearly equal numbers destroys the significant digits they shared, and it explains why two algebraically equivalent rearrangements of a formula can give answers that differ in the first digit.</p>
+<p>Two habits follow and both transfer. Never test two floating-point values for equality; test whether their difference is small relative to the larger of them, and say what small means. And if a sum matters, control the order in which it is taken rather than inheriting whatever order the data arrived in, because the order is part of the algorithm whether or not anyone wrote it down.</p>
+<p>Both habits are cheap, and neither is a matter of style: they are the difference between code that is correct on the data it was tested with and code that is correct on the data it will be given.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A1.2 Three numbers added in two orders give two different answers, because the smaller addend is absorbed once the running total has grown past its last significant digit</dd></div>
+  <div><dt>Challenge lever</dt><dd>The operation being performed is addition, which is associative in every mathematics course the candidate has taken, so the natural response is that the two groupings must agree. They do not, and the item asks for the exact mechanism and then for a fix that cannot be verified by appealing to algebra.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A1.2 Data representation and computer logic (the consequences of finite precision for arithmetic, including rounding and truncation error)</dd></div>
+  <div><dt>Inspiration</dt><dd>the numerical-analysis treatment of non-associative floating-point addition in undergraduate computer science, and the A Level and AP Computer Science discussion of floating-point representation limits, cross-checked against IB computer science material on A1.2</dd></div>
+  <div><dt>Adaptation</dt><dd>The absorption example is a standard demonstration and is not claimed as original. The assembly is: choosing 1e16 so the unit in the last place is exactly 2 and the absorbed term is 1, asking which single addition is lossy, requiring a limitation of the sorting fix, and asking for a black-box test rather than a code review. No source text was reproduced.</dd></div>
+  <div><dt>Verification</dt><dd>Both groupings were evaluated in IEEE 754 double precision and the inequality confirmed; the spacing of representable values at 1e16 was checked by adding 1 and confirming no change.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2013Nov_TZ0_q04 (similarity 0.006)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL1.9-701 (similarity 0.004)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-05</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

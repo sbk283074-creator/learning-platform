@@ -386,16 +386,18 @@ Ships a **single 504 KB `index.html`**; `data-page-node-id` injected (52). Sourc
 - **Figures:** hand-authored inline SVG stored in the question JSON as
   `figure = {type:"svg", content, caption}`. `build.py::figure_html` handles **three** types, not one —
   `svg` (`<figure>` + optional `<figcaption>`), `table` (delegates to `table_html`) and `code`
-  (`<pre><code>`, content HTML-escaped) — and returns `""` for anything else. At 337 items: **110
-  figure-bearing (104 svg / 4 code / 2 table) = 33%**, with every subject above the 15% per-subject
-  target (Maths 22%, Physics 39%, CS 52%, BM 21%). No charting library is involved anywhere: every
+  (`<pre><code>`, content HTML-escaped) — and returns `""` for anything else. At 435 items: **192
+  figure-bearing (186 svg / 4 code / 2 table) = 44%**, with every subject above the 15% per-subject
+  target (Maths 35%, Physics 54%, CS 57%, BM 21%). No charting library is involved anywhere: every
   figure is a plain-Python SVG string builder — the named set in `tools/make_figures.py`, the rest
   inline in the batch generator that authored the item (which is `/tmp`-only, so the JSON copy is the
   only durable one — see the trap note below), and `validate.py` fails on the
   fingerprints of matplotlib / Chart.js / plotly / vega / bokeh / `<canvas` / `data:image/`, so the
   "without other tools" rule is gate-enforced. `FIGURE_COVERAGE_FLOOR` in `difficulty_audit.py` is a
-  **ratchet** (now 0.32): it may rise and may never fall, and it is now the binding constraint — six
-  non-figure items of headroom remain, so a new batch must carry figures. A stimulus table is separate
+  **ratchet** (now 0.44): it may rise and may never fall, and it is now the binding constraint — an
+  eight-item wave carrying no figure at all fails, so a new batch must carry figures. (It stood at 0.32
+  from Batch 31 until Batch 42, by which time coverage had climbed to 44% and the floor could no longer
+  be tripped by a plain-text wave at all; Batch 42 reset it to the measured share.) A stimulus table is separate
   from a figure: it
   lives in `stimulus.table` and is emitted by `stimulus_html`, so an item can carry a table with no
   `figure`.

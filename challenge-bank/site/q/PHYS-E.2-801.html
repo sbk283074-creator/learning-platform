@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-E.2-801 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>E.2 Quantum physics</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-E.2-801</p>
+<button type="button" class="q-done-page" data-qid="PHYS-E.2-801" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-E.2-801">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme E: Nuclear and quantum physics</span><span class="chip chip-key">E.2 (quantum physics: the photoelectric effect; photon energy; work function; threshold frequency)</span><span class="chip">P2</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An electron bound at minus three point two nine electron volts is offered photons of four point eight nine and three point one one electron volts. The first overshoots the vacuum level by one point six electron volts; the second falls short of it and cannot release the electron at all."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="70" y1="92" x2="400" y2="92" stroke="#1e293b" stroke-width="1.6"/><text x="408" y="96" text-anchor="start" font-size="10.5" fill="#334155">vacuum level</text><line x1="70" y1="178" x2="400" y2="178" stroke="#1e293b" stroke-width="1.6"/><text x="408" y="182" text-anchor="start" font-size="10.5" fill="#334155">bound state</text><line x1="52" y1="178" x2="52" y2="92" stroke="#334155" stroke-width="1.2"/><text x="46" y="135" text-anchor="end" font-size="10.5" fill="#334155">$\phi$</text><text x="40" y="149" text-anchor="end" font-size="10.5" fill="#334155">$3.29$ eV</text><rect x="137" y="50.2295" width="26" height="127.77" fill="#2563eb" stroke="#2563eb" stroke-width="0" rx="2"/><text x="150" y="42.2295" text-anchor="middle" font-size="10.5" fill="#2563eb">$254$ nm, $4.89$ eV</text><rect x="267" y="96.8657" width="26" height="81.1343" fill="#dc2626" stroke="#dc2626" stroke-width="0" rx="2"/><text x="280" y="88.8657" text-anchor="middle" font-size="10.5" fill="#dc2626">$400$ nm, $3.11$ eV</text><line x1="126" y1="92" x2="174" y2="92" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4 3"/><text x="150" y="82" text-anchor="middle" font-size="10.5" fill="#16a34a">$e V_s = 1.60$ eV</text><line x1="126" y1="50.2295" x2="174" y2="50.2295" stroke="#16a34a" stroke-width="1.2"/><text x="280" y="114" text-anchor="middle" font-size="10.5" fill="#dc2626">short by $0.19$ eV</text><line x1="280" y1="96.8657" x2="280" y2="92" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3"/></g></svg><figcaption>The energy bookkeeping at the surface. The $254$ nm photon clears the work function and leaves $1.60$ eV of kinetic energy; the $400$ nm photon falls $0.19$ eV short and releases nothing.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A photocell has a caesium-antimony surface. It is illuminated simultaneously by two monochromatic beams: $2.40$ mW at $\lambda_1 = 254$ nm and $3.60$ mW at $\lambda_2 = 400$ nm. The measured stopping potential is $V_s = 1.60$ V. Take $h = 6.63 \times 10^{-34}$ J s, $c = 3.00 \times 10^{8}$ m s$^{-1}$ and $e = 1.60 \times 10^{-19}$ C. A student argues that both beams must contribute to the current and that the photon energy to use in the photoelectric equation is the energy of the more intense beam.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the photon energies are $4.89$ eV and $3.11$ eV, and hence determine the work function of the surface, explaining which beam determines the stopping potential and why.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the threshold frequency and the corresponding threshold wavelength for this surface.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the maximum photocurrent the cell could deliver, stating the assumption you make, and explain what the $400$ nm beam contributes to it.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why the stopping potential would be unchanged if the $400$ nm beam were switched off, while the current would fall, and identify the error in the student's argument.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="PHYS-E.2-801">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A photocell has a caesium-antimony surface. It is illuminated simultaneously by two monochromatic beams: $2.40$ mW at $\lambda_1 = 254$ nm and $3.60$ mW at $\lambda_2 = 400$ nm. The measured stopping potential is $V_s = 1.60$ V. Take $h = 6.63 \times 10^{-34}$ J s, $c = 3.00 \times 10^{8}$ m s$^{-1}$ and $e = 1.60 \times 10^{-19}$ C. A student argues that both beams must contribute to the current and that the photon energy to use in the photoelectric equation is the energy of the more intense beam.
+
+(a) Show that the photon energies are $4.89$ eV and $3.11$ eV, and hence determine the work function of the surface, explaining which beam determines the stopping potential and why. [4 marks] (Show that)
+(b) Determine the threshold frequency and the corresponding threshold wavelength for this surface. [3 marks] (Determine)
+(c) Determine the maximum photocurrent the cell could deliver, stating the assumption you make, and explain what the $400$ nm beam contributes to it. [4 marks] (Determine)
+(d) Explain why the stopping potential would be unchanged if the $400$ nm beam were switched off, while the current would fall, and identify the error in the student&#x27;s argument. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) $E_1 = \frac{hc}{\lambda_1} = \frac{6.63 \times 10^{-34} \times 3.00 \times 10^{8}}{254 \times 10^{-9}} = 7.83 \times 10^{-19}$ J $= 4.89$ eV (A1).<br>$E_2 = \frac{hc}{\lambda_2} = 4.97 \times 10^{-19}$ J $= 3.11$ eV (A1).<br>One electron absorbs one photon, so the maximum kinetic energy is set by the single most energetic photon available, not by the sum and not by the brighter beam (M1). Einstein's equation therefore uses the $254$ nm photon:<br>$\phi = E_1 - eV_s = 4.89 - 1.60 = 3.29$ eV $= 5.27 \times 10^{-19}$ J (A1).</p>
+<p>(b) $\phi = hf_0$, so $f_0 = \frac{5.271e-19}{6.63 \times 10^{-34}} = 7.95 \times 10^{14}$ Hz (M1)(A1).<br>The threshold wavelength is $\lambda_0 = \frac{c}{f_0} = 3.77 \times 10^{-7}$ m $= 377$ nm (A1).</p>
+<p>(c) Only photons with $E \geq \phi$ can release electrons, and $3.11$ eV $&lt; 3.29$ eV, so the entire $400$ nm beam is below threshold and releases nothing however intense it is (M1).<br>The rate of usable photons is $\frac{P_1}{E_1} = \frac{2.40 \times 10^{-3}}{7.831e-19} = 3.06 \times 10^{15}$ s$^{-1}$ (A1). Assuming one electron per photon reaches the collector (M1),<br>$I_{\max} = 3.065e+15 \times 1.60 \times 10^{-19} = 4.9 \times 10^{-4}$ A $= 0.49$ mA (A1).<br>The $400$ nm beam contributes exactly zero, despite delivering $7.24e+15$ photons per second - more than twice the rate of the beam that does all the work.</p>
+<p>(d) The stopping potential is set by the largest electron kinetic energy, which comes from the $254$ nm photons alone, so removing the other beam leaves it at $1.60$ V (A1). The current is proportional to the rate of electron emission, and since the $400$ nm beam contributes no electrons the current is also unchanged - which is the sharper point: the beam is not merely redundant, it is inert (A1).<br>The student's error is to treat the photoelectric effect as a cumulative process in which photons pool their energy, when the whole of the evidence for photon quantisation is that they do not (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) Both photon energies must be shown, since part of the point is that the candidate has both in front of them before choosing. The (M1) is for the explicit statement that one electron absorbs one photon; without it, choosing the $254$ nm beam looks like a guess. Do not award the work function to a candidate who uses $3.11$ eV even if the arithmetic is clean.<br>(b) Follow through on their $\phi$ from (a). Accept a threshold wavelength in nm quoted to three significant figures. A candidate who checks their answer by noting that $400$ nm exceeds $377$ nm is going beyond the question and should not be penalised for it.<br>(c) The assumption mark is for 'one electron per photon', equivalently 'unit quantum efficiency'. Candidates who compute a current from both beams have not made the threshold comparison and should not receive the final mark, but award the photon-rate mark if their rate arithmetic is right. Note that the true current is below this maximum, since not every liberated electron is collected.<br>(d) Award one mark each for the stopping potential, the current, and the identification of the error. A candidate who says the current 'falls' should be pressed by the markscheme rather than credited: with the second beam inert, it does not. Allow the alternative reading in which the student meant the beam was above threshold, provided the candidate says so explicitly.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The decoy is the $400$ nm beam, and it is a good decoy because it is the brighter of the two: $3.60$ mW against $2.40$ mW, and $7.24e+15$ photons per second against $3.06e+15$. Everything about it says 'this is the one that matters' except its photon energy, which is the only thing that does matter.</p>
+<p>The item is built so that the candidate discovers the trap rather than being told about it. Part (a) is answered from the $254$ nm beam because that is the beam that can produce a stopping potential at all; the work function that comes out, $3.29$ eV, is not a number the candidate has any prior feeling about. Part (b) converts it into a threshold wavelength of $377$ nm, and only then does the comparison with $400$ nm become possible - and it fails, by $0.19$ eV. The threshold wavelength was also checked the other way round while authoring: $hf_0/e$ returns $3.29$ eV, recovering the work function it was derived from.</p>
+<p>Part (d) contains the sharpest version of the point. The intuitive answer is that switching off one of two beams must reduce the current. Here it does not, because the beam was never contributing. A candidate who writes 'the current would fall' has carried over the two-beam intuition without checking it against their own answer to (c), which is exactly the failure the item is designed to expose.</p>
+<p>The numbers were chosen for a narrow margin. A $400$ nm photon at $3.11$ eV is only $0.19$ eV short of the work function, so the beam is not absurdly below threshold - it is close enough that a candidate who has not done the comparison will genuinely expect it to contribute, and close enough that the figure in the stem is doing real work rather than decorating the page.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme E: Nuclear and quantum physics — E.2 Quantum physics</dd></div>
+  <div><dt>Challenge lever</dt><dd>Two beams illuminate one surface and only one of them can do anything. The stopping voltage is set entirely by the shorter wavelength, and the work function that follows from it then condemns the second beam: once $\phi$ is known, the $400$ nm photons are discovered to be below threshold, so the beam that delivers more photons per second delivers no electrons at all.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>E.2 (quantum physics: the photoelectric effect; photon energy; work function; threshold frequency)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the E.2 bullets on the photoelectric effect, work function and threshold frequency, with a second beam added whose intensity is high and whose photon energy is just below threshold.</dd></div>
+  <div><dt>Verification</dt><dd>The work function is recomputed from the threshold frequency obtained in part (b), closing the loop; both photon energies are recomputed from $hc/\lambda$ with the data-booklet constants; and the photon rates are checked by dividing the beam powers by those same energies.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>AI-PHY-X024 (similarity 0.01)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-E.1-802 (similarity 0.035)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

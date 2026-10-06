@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.11-701 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A sum of squares of reciprocals is bounded by splitting each term with partial fractions and letting the resulting series collapse, with the first term handled separately</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.11-701</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.11-701" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.11-701">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.11 (partial fractions) with SL 1.2 (arithmetic sequences and series)</span><span class="chip">P1 · Section A</span><span class="chip">6 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Hence</span><span class="chip">Find</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar chart. The horizontal axis is labelled k and runs from 1 to 8. Each bar has height 1 over k squared, so the bars fall away steeply: the first bar reaches 1, the second 0.25 and the rest are much shorter. A short red horizontal line is drawn across the top of every bar except the first, at a height slightly above the bar; these red lines mark the values 1 over k times k minus 1."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="30" y1="250" x2="376" y2="250" stroke="#1e293b" stroke-width="1.4"/><rect x="40" y="60" width="26" height="190" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="53" y="266" text-anchor="middle" font-size="10" fill="#334155">1</text><rect x="82" y="202.5" width="26" height="47.5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><line x1="77" y1="155" x2="113" y2="155" stroke="#dc2626" stroke-width="2"/><text x="95" y="266" text-anchor="middle" font-size="10" fill="#334155">2</text><rect x="124" y="228.889" width="26" height="21.1111" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><line x1="119" y1="218.333" x2="155" y2="218.333" stroke="#dc2626" stroke-width="2"/><text x="137" y="266" text-anchor="middle" font-size="10" fill="#334155">3</text><rect x="166" y="238.125" width="26" height="11.875" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><line x1="161" y1="234.167" x2="197" y2="234.167" stroke="#dc2626" stroke-width="2"/><text x="179" y="266" text-anchor="middle" font-size="10" fill="#334155">4</text><rect x="208" y="242.4" width="26" height="7.6" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><line x1="203" y1="240.5" x2="239" y2="240.5" stroke="#dc2626" stroke-width="2"/><text x="221" y="266" text-anchor="middle" font-size="10" fill="#334155">5</text><rect x="250" y="244.722" width="26" height="5.27778" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><line x1="245" y1="243.667" x2="281" y2="243.667" stroke="#dc2626" stroke-width="2"/><text x="263" y="266" text-anchor="middle" font-size="10" fill="#334155">6</text><rect x="292" y="246.122" width="26" height="3.87755" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><line x1="287" y1="245.476" x2="323" y2="245.476" stroke="#dc2626" stroke-width="2"/><text x="305" y="266" text-anchor="middle" font-size="10" fill="#334155">7</text><rect x="334" y="247.031" width="26" height="2.96875" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><line x1="329" y1="246.607" x2="365" y2="246.607" stroke="#dc2626" stroke-width="2"/><text x="347" y="266" text-anchor="middle" font-size="10" fill="#334155">8</text><text x="28" y="254" text-anchor="end" font-size="10" fill="#334155">0</text><text x="28" y="159" text-anchor="end" font-size="10" fill="#334155">0.5</text><text x="28" y="64" text-anchor="end" font-size="10" fill="#334155">1</text><rect x="300" y="58" width="14" height="10" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="322" y="67" text-anchor="start" font-size="9.5" fill="#334155">1 / k^2</text><line x1="300" y1="84" x2="314" y2="84" stroke="#dc2626" stroke-width="2"/><text x="322" y="88" text-anchor="start" font-size="9.5" fill="#334155">1 / (k (k - 1))</text></g></svg><figcaption>The terms $\frac{1}{k^2}$ for $k = 1$ to $8$, drawn as bars, with the values $\frac{1}{k(k-1)}$ marked as red lines. Every red line lies above its bar except at $k = 1$, where the comparison has no counterpart.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>In this question $n$ is an integer with $n \geq 2$. The figure shows the terms $\frac{1}{k^2}$ as bars, with the values $\frac{1}{k(k-1)}$ marked across them.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Show that $\frac{1}{k^2} &lt; \frac{1}{k-1} - \frac{1}{k}$ for every integer $k \geq 2$.</p> <em>(Show that)</em></li><li><span class="marks">[2 marks]</span><strong>(b)</strong> <p>Hence show that $\sum_{k=1}^{n} \frac{1}{k^2} &lt; 2 - \frac{1}{n}$ for every integer $n \geq 2$.</p> <em>(Hence)</em></li><li><span class="marks">[2 marks]</span><strong>(c)</strong> <p>Hence find the smallest value of $n$ for which $2 - \frac{1}{n}$ exceeds $1.99$.</p> <em>(Hence)</em></li></ol>
+<p class="reveal-note">Total: 6 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="6" data-ai-ref="MATH-AHL1.11-701">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>In this question $n$ is an integer with $n \geq 2$. The figure shows the terms $\frac{1}{k^2}$ as bars, with the values $\frac{1}{k(k-1)}$ marked across them.
+
+(a) Show that $\frac{1}{k^2} &lt; \frac{1}{k-1} - \frac{1}{k}$ for every integer $k \geq 2$. [2 marks] (Show that)
+(b) Hence show that $\sum_{k=1}^{n} \frac{1}{k^2} &lt; 2 - \frac{1}{n}$ for every integer $n \geq 2$. [2 marks] (Hence)
+(c) Hence find the smallest value of $n$ for which $2 - \frac{1}{n}$ exceeds $1.99$. [2 marks] (Hence)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Put the right-hand side over a common denominator <strong>(M1)</strong>:</p>
+<p>$\frac{1}{k-1} - \frac{1}{k} = \frac{k - (k - 1)}{k(k-1)} = \frac{1}{k(k-1)}$.</p>
+<p>So the claim is that $\frac{1}{k^2} &lt; \frac{1}{k(k-1)}$ for $k \geq 2$. Both sides have the same numerator 1, and both denominators are positive, so it is enough to compare the denominators: $k(k-1) = k^2 - k &lt; k^2$ because $k &gt; 0$. A smaller denominator gives a larger fraction, so $\frac{1}{k(k-1)} &gt; \frac{1}{k^2}$, which is the required inequality <strong>(A1)</strong>. The figure shows this for $k = 2, \ldots, 8$: each red line sits above its bar.</p>
+<p><strong>Part (b).</strong> Applying part (a) to each term from $k = 2$ to $k = n$,</p>
+<p>$\sum_{k=2}^{n} \frac{1}{k^2} &lt; \sum_{k=2}^{n}\left(\frac{1}{k-1} - \frac{1}{k}\right)$.</p>
+<p>The sum on the right telescopes <strong>(M1)</strong>. Writing out the first few terms, $\left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \cdots + \left(\frac{1}{n-1} - \frac{1}{n}\right)$, every intermediate fraction appears once with a plus sign and once with a minus sign, so all of them cancel and</p>
+<p>$\sum_{k=2}^{n}\left(\frac{1}{k-1} - \frac{1}{k}\right) = 1 - \frac{1}{n}$.</p>
+<p>The sum required starts at $k = 1$, and the comparison does not apply there because $\frac{1}{k-1}$ is undefined at $k = 1$. That first term is simply $\frac{1}{1^2} = 1$, so it is added back separately:</p>
+<p>$\sum_{k=1}^{n} \frac{1}{k^2} = 1 + \sum_{k=2}^{n} \frac{1}{k^2} &lt; 1 + \left(1 - \frac{1}{n}\right) = 2 - \frac{1}{n}$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> For the last part, solve $2 - \frac{1}{n} &gt; 1.99$ <strong>(M1)</strong>. Rearranging, $\frac{1}{n} &lt; 0.01$, so $n &gt; 100$. At $n = 100$ the right-hand side is exactly $2 - 0.01 = 1.99$, which does not exceed 1.99, and at $n = 101$ it is $2 - \frac{1}{101} \approx 1.990099$, which does. The smallest such value is therefore $n = 101$ <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) M1 for combining the right-hand side into a single fraction, or for cross-multiplying to compare $k(k-1)$ with $k^2$. A1 for the conclusion with the reason that $k(k-1) &lt; k^2$ for $k \geq 2$. A candidate who verifies the inequality at two or three values of $k$ and asserts it in general scores the M1 only.</p>
+<p>(b) M1 for summing the inequality from $k = 2$ to $k = n$ and adding the $k = 1$ term back. A1 for the telescoping sum $1 - \frac{1}{n}$ and the final bound $2 - \frac{1}{n}$.</p>
+<p>(c) M1 for rearranging to $\frac{1}{n} &lt; 0.01$. A1 for $n = 101$, with $n = 100$ shown to fail.</p>
+<p>The wrong answer the markscheme expects to see is $n = 100$, and it comes from forgetting the first term: a candidate who writes $\sum_{k=1}^{n} \frac{1}{k^2} &lt; 1 - \frac{1}{n}$ has a bound that is smaller than the first term of the sum it is supposed to bound, since the left-hand side is at least 1. That contradiction is the check that the term is missing, and a candidate who tests the bound at $n = 2$, where it would claim a sum less than 0.5, should notice it. A second wrong answer is $n = 100$ obtained from the bound $2 - \frac{1}{n+1}$, which arises from using $\frac{1}{k(k+1)}$ as the comparison; that fraction is smaller than $\frac{1}{k^2}$, so it gives a lower bound and not an upper one, and the resulting inequality points the wrong way.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>This item is about a technique rather than a fact. The sum $\sum \frac{1}{k^2}$ converges, but its exact value is not available, so the only honest way to say anything about it is to trap it between two quantities that can be computed. The computable quantities here come from partial fractions: the difference $\frac{1}{k-1} - \frac{1}{k}$ is $\frac{1}{k(k-1)}$, and a sum of such differences collapses because consecutive terms share their middle fractions.</p>
+<p>The choice of comparison is the whole problem, and it is where a careless candidate goes wrong. The neighbour one place to the right, $\frac{1}{k(k+1)}$, is the more natural partner for $\frac{1}{k^2}$, and it telescopes just as well, but it is smaller than $\frac{1}{k^2}$ rather than larger. Using it produces a statement of the form sum is greater than something, which is true and useless, because the aim is an upper bound. The figure makes the direction visible: every red line lies above its bar.</p>
+<p>The second thing the figure shows is the exception at $k = 1$. There is no red line over the first bar, and there cannot be, because $\frac{1}{k(k-1)}$ is undefined at $k = 1$. The first term of the sum is therefore outside the telescoping argument altogether and has to be carried through by hand, which is why the final constant is 2 and not 1. Losing that term produces a bound below 1 for a sum whose first term is already 1, and the contradiction is easy to spot once the candidate thinks to test the bound at a small value of $n$.</p>
+<p>The last part is deliberately a comparison rather than a computation. Because $2 - \frac{1}{n}$ approaches 2 from below, the inequality $2 - \frac{1}{n} &gt; 1.99$ is equivalent to $\frac{1}{n} &lt; 0.01$, and the boundary case $n = 100$ gives exactly 1.99. The question asks for a strict inequality, so the boundary does not qualify and the answer is 101 rather than 100. That single step is where the marks are lost.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — A sum of squares of reciprocals is bounded by splitting each term with partial fractions and letting the resulting series collapse, with the first term handled separately</dd></div>
+  <div><dt>Challenge lever</dt><dd>The comparison that makes the sum tractable is not the obvious one, because the natural neighbour 1/(k(k+1)) lies below 1/k^2 and gives a lower bound instead of an upper one. The figure shows the correct neighbour, and the figure also shows why the k = 1 term has to be added back by hand: it is the one bar with no red line above it.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 1.11 (partial fractions) with SL 1.2 (arithmetic sequences and series)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>Three changes. Context: the comparison is presented as a drawn bar chart with the bounding values marked, which the Chinese original never shows and which makes the direction of the inequality visible. Given and asked: the original states the comparison as a hint, whereas here it is the first part of the question, so the candidate has to establish it before using it. Reasoning chain: the numerical threshold $1.99$ and the boundary case $n = 100$ are added, which turns a pure estimation exercise into a discrete search with an off-by-one decision.</dd></div>
+  <div><dt>Verification</dt><dd>the comparison checked for every k to 200, the telescoping sum re-derived, and the threshold searched</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P3_2008Nov_TZ0_q03 (similarity 0.032)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL1.2-001 (similarity 0.032)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

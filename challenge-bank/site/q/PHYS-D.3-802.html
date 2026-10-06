@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-D.3-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>D.3 Motion in electromagnetic fields</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-D.3-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-D.3-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-D.3-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme D: Fields</span><span class="chip chip-key">D.3 (motion of a charged particle in a uniform magnetic field; acceleration through a potential difference)</span><span class="chip">P2</span><span class="chip">13 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Singly ionised neon ions are accelerated through a potential difference, then enter a uniform magnetic field where they follow semicircular paths of different radii before striking a detector plate."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="24" y="120" width="66" height="50" fill="#f1f5f9" stroke="#334155" stroke-width="1.1" rx="2"/><text x="57" y="150" text-anchor="middle" font-size="10.5" fill="#334155">accelerator</text><line x1="90" y1="145" x2="140" y2="145" stroke="#334155" stroke-width="1.6"/><rect x="140" y="40" width="300" height="230" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1" rx="2"/><text x="290" y="62" text-anchor="middle" font-size="10.5" fill="#334155">uniform $B$ field, into the page</text><path d="M 150 145 A 83.1829 83.1829 0 0 1 150 311.366" fill="none" stroke="#2563eb" stroke-width="1.8"/><path d="M 150 145 A 87.243 87.243 0 0 1 150 319.486" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="150" y1="145" x2="164" y2="145" stroke="#334155" stroke-width="1.4"/><text x="176" y="149" text-anchor="start" font-size="10.5" fill="#334155">entry</text><circle cx="150" cy="311.366" r="2.4" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><text x="194" y="315.366" text-anchor="start" font-size="10.5" fill="#2563eb">$^{20}$Ne$^+$</text><circle cx="150" cy="319.486" r="2.4" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><text x="194" y="323.486" text-anchor="start" font-size="10.5" fill="#dc2626">$^{22}$Ne$^+$</text><line x1="150" y1="311.366" x2="150" y2="319.486" stroke="#0f172a" stroke-width="1.6"/><text x="138" y="315.426" text-anchor="end" font-size="10.5" fill="#334155">$\Delta$</text><text x="290" y="284" text-anchor="middle" font-size="10.5" fill="#334155">detector plate: the ions land a distance $2(r_2 - r_1)$ apart</text></g></svg><figcaption>Singly ionised neon ions enter the field at the same point and follow semicircles of different radii before striking the plate. The scale is schematic; the separation is exaggerated for clarity.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A mass spectrometer is used to separate the two stable isotopes of neon. Singly ionised neon ions, $^{20}$Ne$^{+}$ and $^{22}$Ne$^{+}$, start from rest and are accelerated through a potential difference $V = 2.50$ kV. They then enter a region of uniform magnetic field of flux density $B = 0.240$ T, directed perpendicular to their velocity, and travel in a semicircle before striking a detector plate. The unified atomic mass unit is $u = 1.661 \times 10^{-27}$ kg and the elementary charge is $e = 1.602 \times 10^{-19}$ C. You may treat the isotope masses as exactly $20u$ and $22u$.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the radius of the path of an ion of mass $m$ and charge $q$ is $r = \sqrt{\frac{2mV}{qB^{2}}}$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the radius of the path for each of the two isotopes.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the distance between the two marks on the detector plate, and the distance a student would predict who assumes the radius is proportional to the mass.</p> <em>(Determine)</em></li><li><span class="marks">[2 marks]</span><strong>(d)</strong> <p>Explain, in terms of the physics of the two stages, why the radii differ by less than the masses do.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 13 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="13" data-ai-ref="PHYS-D.3-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A mass spectrometer is used to separate the two stable isotopes of neon. Singly ionised neon ions, $^{20}$Ne$^{+}$ and $^{22}$Ne$^{+}$, start from rest and are accelerated through a potential difference $V = 2.50$ kV. They then enter a region of uniform magnetic field of flux density $B = 0.240$ T, directed perpendicular to their velocity, and travel in a semicircle before striking a detector plate. The unified atomic mass unit is $u = 1.661 \times 10^{-27}$ kg and the elementary charge is $e = 1.602 \times 10^{-19}$ C. You may treat the isotope masses as exactly $20u$ and $22u$.
+
+(a) Show that the radius of the path of an ion of mass $m$ and charge $q$ is $r = \sqrt{\frac{2mV}{qB^{2}}}$. [4 marks] (Show that)
+(b) Determine the radius of the path for each of the two isotopes. [3 marks] (Determine)
+(c) Determine the distance between the two marks on the detector plate, and the distance a student would predict who assumes the radius is proportional to the mass. [4 marks] (Determine)
+(d) Explain, in terms of the physics of the two stages, why the radii differ by less than the masses do. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The electrical work becomes kinetic energy, so $qV = \tfrac{1}{2}mv^{2}$ and $v = \sqrt{2qV/m}$ (M1). In the field the magnetic force supplies the centripetal force, $Bqv = \frac{mv^{2}}{r}$ (M1), so $r = \frac{mv}{Bq}$ (A1). Substituting the speed, $r = \frac{m}{Bq}\sqrt{\frac{2qV}{m}} = \sqrt{\frac{m^{2}}{B^{2}q^{2}}\,\frac{2qV}{m}}$ (M1) $= \sqrt{\frac{2mV}{qB^{2}}}$ (AG).</p>
+<p>(b) For $^{20}$Ne$^{+}$, $m = 20 \times 1.66 \times 10^{-27} = 3.32 \times 10^{-26}$ kg, so $r = \sqrt{\frac{2 \times 3.32 \times 10^{-26} \times 2.5 \times 10^{3}}{1.6 \times 10^{-19} \times (0.24)^{2}}} = 0.1342$ m (A1).<br>For $^{22}$Ne$^{+}$, $m = 3.65 \times 10^{-26}$ kg and $r = 0.1407$ m (A1). Only the mass changes between the two (A1).</p>
+<p>(c) After a semicircle the ions strike the plate a distance $2r$ from the entry point, so the separation is $2(r_{22} - r_{20}) = 2 \times (0.1407 - 0.1342) = 0.0131$ m (M1)(A1), which is $13.1$ mm.<br>A student assuming proportionality would scale the lighter radius by $\frac{22}{20}$, giving $2r_{20}\left(\frac{22}{20} - 1\right) = 2 \times 0.1342 \times 0.1 = 0.0268$ m (M1), or $26.8$ mm (A1).<br>That is high by $\frac{0.0268 - 0.0131}{0.0131} \times 100 = 105\%$. The two answers are not close, and no amount of careful arithmetic will reconcile them: the disagreement is about which expression is the right one, not about how it is evaluated.</p>
+<p>(d) The mass enters twice and pulls in opposite directions (A1). A heavier ion is harder to deflect, which on its own would increase $r$ in proportion to $m$, but the same ion also leaves the accelerator more slowly because the fixed electrical work $qV$ is shared over a larger mass, and a slower ion is bent more tightly (A1). The two effects combine to give $r \propto \sqrt{m}$, so the radii differ by $\sqrt{\tfrac{22}{20}} - 1 = 0.0488$, about $4.9\%$, rather than by the $10\%$ the masses differ by.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) Award (M1) for the energy conversion and (M1) for equating the magnetic force to the centripetal force; a candidate who writes $r = mv/Bq$ from memory without deriving it earns only the second of these. The algebra of the substitution is the third mark, and the final printed form carries (AG) so no credit is available for quoting the result.<br>(b) Follow through their expression from (a). Accept answers in the ranges $0.134$ to $0.135$ m and $0.141$ to $0.142$ m. Award the final (A1) only if the candidate makes clear that $q$ and $V$ and $B$ are unchanged between the two isotopes; a silent substitution earns the two radius marks but not the comparison.<br>(c) The (M1) is for recognising that the plate separation is twice the difference of radii rather than the difference itself, which is the single most common error in spectrometer questions. Award the second (M1) for forming the proportional estimate explicitly; a candidate who merely states the true value has not answered the second half. Accept $13.1$ mm and $26.8$ mm, and any percentage from $104\%$ to $106\%$.<br>(d) Both marks are for the two-stage argument: heavier means harder to bend, but heavier also means slower out of the accelerator. A candidate who gives only one of the two earns one mark. Do not accept 'the mass is under a square root' as an explanation on its own — that restates the formula rather than explaining it.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>This is the standard spectrometer problem with one deliberate change: the item asks for the wrong answer as well as the right one. Most questions of this shape stop once the separation has been found, which lets a candidate who guessed the scaling never discover that they guessed. Printing both numbers forces the comparison, and the comparison is uncomfortable in a useful way — the naive answer is not slightly off but roughly double.<br>The reason is worth stating in words rather than symbols, because the symbols hide it. There are two stages and the mass works against itself across them. In the accelerator a heavier ion gets less speed for the same electrical work. In the magnetic field a heavier ion at a given speed is harder to turn. So the mass cannot simply multiply the radius: it raises it through the inertia and lowers it through the speed, and the square root is what survives when both are counted.<br>There is a practical consequence too, which is why the item is set at a real instrument rather than in the abstract. The separation is $13.1$ mm on a path radius of about $134$ mm, so an instrument that resolves these two isotopes needs its detector and its entrance slit to be positioned to a fraction of a millimetre. A designer who believed the proportional estimate would specify an instrument twice as generous as necessary and then be surprised when the peaks overlapped.<br>The same square root appears wherever an acceleration stage is followed by a momentum-analysing stage, and the shape is worth recognising rather than the instance. Charge-to-mass sits under a root in the spectrometer, in the velocity selector, and in the radius of any particle bent by a field after acceleration, so a question that pairs those two stages is very often testing precisely this.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme D: Fields — D.3 Motion in electromagnetic fields</dd></div>
+  <div><dt>Challenge lever</dt><dd>The radius depends on the square root of the mass, so a two-unit mass difference produces a separation of about five per cent, not ten. The reflex is to scale linearly with mass, which doubles the predicted separation, and the item asks for both numbers side by side.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>D.3 (motion of a charged particle in a uniform magnetic field; acceleration through a potential difference)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the D.3 bullet on charged-particle motion in a uniform magnetic field, combined with acceleration through a potential difference, so that the square-root dependence on mass has to be derived rather than assumed.</dd></div>
+  <div><dt>Verification</dt><dd>Radii computed from the closed form and cross-checked by an independent route: speed from qV = (1/2)mv^2, then r = mv/(Bq). The two agree to machine precision. The proportional estimate is formed from the lighter radius only.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P2_2019Nov_HL_q04 (similarity 0.017)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.3-803 (similarity 0.019)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-28</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

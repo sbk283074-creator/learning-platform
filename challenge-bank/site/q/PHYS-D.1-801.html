@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-D.1-801 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>D.1 Gravitational fields</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-D.1-801</p>
+<button type="button" class="q-done-page" data-qid="PHYS-D.1-801" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-D.1-801">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme D: Fields</span><span class="chip chip-key">D.1 (gravitational potential energy; field strength varies as 1/r^2)</span><span class="chip">P2</span><span class="chip">12 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">State</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The gravitational field strength falls from eight point nine newtons per kilogram at the surface to about three and a half at a height of two megametres. The constant-field rectangle drawn to the same height clearly encloses far more area than the curve."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="58" y="62.66" width="362" height="183.34" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.1" rx="2"/><line x1="58" y1="246" x2="420" y2="246" stroke="#e2e8f0" stroke-width="1"/><text x="50" y="249.5" text-anchor="end" font-size="10.5" fill="#334155">0</text><line x1="58" y1="204.8" x2="420" y2="204.8" stroke="#e2e8f0" stroke-width="1"/><text x="50" y="208.3" text-anchor="end" font-size="10.5" fill="#334155">2</text><line x1="58" y1="163.6" x2="420" y2="163.6" stroke="#e2e8f0" stroke-width="1"/><text x="50" y="167.1" text-anchor="end" font-size="10.5" fill="#334155">4</text><line x1="58" y1="122.4" x2="420" y2="122.4" stroke="#e2e8f0" stroke-width="1"/><text x="50" y="125.9" text-anchor="end" font-size="10.5" fill="#334155">6</text><line x1="58" y1="81.2" x2="420" y2="81.2" stroke="#e2e8f0" stroke-width="1"/><text x="50" y="84.7" text-anchor="end" font-size="10.5" fill="#334155">8</text><line x1="58" y1="40" x2="420" y2="40" stroke="#e2e8f0" stroke-width="1"/><text x="50" y="43.5" text-anchor="end" font-size="10.5" fill="#334155">10</text><line x1="58" y1="40" x2="58" y2="246" stroke="#e2e8f0" stroke-width="1"/><text x="58" y="262" text-anchor="middle" font-size="10.5" fill="#334155">0.0</text><line x1="148.5" y1="40" x2="148.5" y2="246" stroke="#e2e8f0" stroke-width="1"/><text x="148.5" y="262" text-anchor="middle" font-size="10.5" fill="#334155">0.5</text><line x1="239" y1="40" x2="239" y2="246" stroke="#e2e8f0" stroke-width="1"/><text x="239" y="262" text-anchor="middle" font-size="10.5" fill="#334155">1.0</text><line x1="329.5" y1="40" x2="329.5" y2="246" stroke="#e2e8f0" stroke-width="1"/><text x="329.5" y="262" text-anchor="middle" font-size="10.5" fill="#334155">1.5</text><line x1="420" y1="40" x2="420" y2="246" stroke="#e2e8f0" stroke-width="1"/><text x="420" y="262" text-anchor="middle" font-size="10.5" fill="#334155">2.0</text><line x1="58" y1="40" x2="58" y2="246" stroke="#1e293b" stroke-width="1.4"/><line x1="58" y1="246" x2="420" y2="246" stroke="#1e293b" stroke-width="1.4"/><polyline points="58.0,62.7 59.8,63.7 61.6,64.8 63.4,65.9 65.2,66.9 67.0,67.9 68.9,69.0 70.7,70.0 72.5,71.0 74.3,72.0 76.1,73.0 77.9,74.0 79.7,74.9 81.5,75.9 83.3,76.9 85.2,77.8 87.0,78.8 88.8,79.7 90.6,80.6 92.4,81.6 94.2,82.5 96.0,83.4 97.8,84.3 99.6,85.2 101.4,86.0 103.2,86.9 105.1,87.8 106.9,88.6 108.7,89.5 110.5,90.3 112.3,91.2 114.1,92.0 115.9,92.8 117.7,93.7 119.5,94.5 121.3,95.3 123.2,96.1 125.0,96.9 126.8,97.7 128.6,98.5 130.4,99.2 132.2,100.0 134.0,100.8 135.8,101.5 137.6,102.3 139.4,103.0 141.3,103.8 143.1,104.5 144.9,105.2 146.7,105.9 148.5,106.7 150.3,107.4 152.1,108.1 153.9,108.8 155.7,109.5 157.6,110.2 159.4,110.8 161.2,111.5 163.0,112.2 164.8,112.9 166.6,113.5 168.4,114.2 170.2,114.9 172.0,115.5 173.8,116.1 175.7,116.8 177.5,117.4 179.3,118.1 181.1,118.7 182.9,119.3 184.7,119.9 186.5,120.5 188.3,121.1 190.1,121.7 191.9,122.3 193.8,122.9 195.6,123.5 197.4,124.1 199.2,124.7 201.0,125.3 202.8,125.9 204.6,126.4 206.4,127.0 208.2,127.6 210.0,128.1 211.8,128.7 213.7,129.2 215.5,129.8 217.3,130.3 219.1,130.8 220.9,131.4 222.7,131.9 224.5,132.4 226.3,133.0 228.1,133.5 229.9,134.0 231.8,134.5 233.6,135.0 235.4,135.5 237.2,136.0 239.0,136.5 240.8,137.0 242.6,137.5 244.4,138.0 246.2,138.5 248.1,139.0 249.9,139.5 251.7,139.9 253.5,140.4 255.3,140.9 257.1,141.3 258.9,141.8 260.7,142.3 262.5,142.7 264.3,143.2 266.1,143.6 268.0,144.1 269.8,144.5 271.6,145.0 273.4,145.4 275.2,145.8 277.0,146.3 278.8,146.7 280.6,147.1 282.4,147.6 284.2,148.0 286.1,148.4 287.9,148.8 289.7,149.2 291.5,149.6 293.3,150.1 295.1,150.5 296.9,150.9 298.7,151.3 300.5,151.7 302.4,152.1 304.2,152.5 306.0,152.9 307.8,153.2 309.6,153.6 311.4,154.0 313.2,154.4 315.0,154.8 316.8,155.2 318.6,155.5 320.4,155.9 322.3,156.3 324.1,156.6 325.9,157.0 327.7,157.4 329.5,157.7 331.3,158.1 333.1,158.4 334.9,158.8 336.7,159.2 338.6,159.5 340.4,159.9 342.2,160.2 344.0,160.5 345.8,160.9 347.6,161.2 349.4,161.6 351.2,161.9 353.0,162.2 354.8,162.6 356.6,162.9 358.5,163.2 360.3,163.5 362.1,163.9 363.9,164.2 365.7,164.5 367.5,164.8 369.3,165.2 371.1,165.5 372.9,165.8 374.8,166.1 376.6,166.4 378.4,166.7 380.2,167.0 382.0,167.3 383.8,167.6 385.6,167.9 387.4,168.2 389.2,168.5 391.0,168.8 392.9,169.1 394.7,169.4 396.5,169.7 398.3,170.0 400.1,170.3 401.9,170.5 403.7,170.8 405.5,171.1 407.3,171.4 409.1,171.7 410.9,172.0 412.8,172.2 414.6,172.5 416.4,172.8 418.2,173.0 420.0,173.3" fill="none" stroke="#2563eb" stroke-width="1.6"/><line x1="58" y1="62.66" x2="420" y2="62.66" stroke="#dc2626" stroke-width="1" stroke-dasharray="5 4"/><text x="239" y="278" text-anchor="middle" font-size="10.5" fill="#334155">$h$ / Mm  height above the surface</text><text x="18" y="143" text-anchor="end" font-size="10.5" fill="#334155">$g$</text><text x="18" y="156" text-anchor="end" font-size="10.5" fill="#334155">/ N kg</text><text x="154" y="55.66" text-anchor="start" font-size="10.5" fill="#dc2626">$g_0 = 8.90$</text></g></svg><figcaption>How the field strength varies over the descent. The dashed line is the surface value $8.90$ N kg$^{-1}$, and the shaded rectangle is what the constant-field model charges for the drop.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A descent probe is released from rest relative to a small planet, at a height $h = 2.00$ Mm above the surface. The planet has radius $R = 3.40$ Mm and surface gravitational field strength $g_0 = 8.90$ N kg$^{-1}$. It has no atmosphere and does not rotate. A mission planner models the descent using $\Delta E = m g_0 h$, arguing that the field is very nearly uniform near a surface.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Determine the value of $GM$ for this planet from the surface data.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Show that the loss of gravitational potential energy per unit mass between $r = 5.40$ Mm and $r = 3.40$ Mm is $1.12 \times 10^{7}$ J kg$^{-1}$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Show that the planner's expression overestimates the loss of potential energy per unit mass by about $58.8\%$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine the impact speed predicted by each of the two models, and hence state whether the planner's model is acceptable if the landing system can tolerate no more than a $20\%$ error in the impact speed.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 12 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="12" data-ai-ref="PHYS-D.1-801">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A descent probe is released from rest relative to a small planet, at a height $h = 2.00$ Mm above the surface. The planet has radius $R = 3.40$ Mm and surface gravitational field strength $g_0 = 8.90$ N kg$^{-1}$. It has no atmosphere and does not rotate. A mission planner models the descent using $\Delta E = m g_0 h$, arguing that the field is very nearly uniform near a surface.
+
+(a) Determine the value of $GM$ for this planet from the surface data. [2 marks] (Determine)
+(b) Show that the loss of gravitational potential energy per unit mass between $r = 5.40$ Mm and $r = 3.40$ Mm is $1.12 \times 10^{7}$ J kg$^{-1}$. [3 marks] (Show that)
+(c) Show that the planner&#x27;s expression overestimates the loss of potential energy per unit mass by about $58.8\%$. [3 marks] (Show that)
+(d) Determine the impact speed predicted by each of the two models, and hence state whether the planner&#x27;s model is acceptable if the landing system can tolerate no more than a $20\%$ error in the impact speed. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) At the surface the weight of a small test mass equals the Newtonian force on it, so $mg_0 = \frac{GMm}{R^{2}}$ and hence $g_0 = \frac{GM}{R^{2}}$ (M1). Therefore<br>$GM = g_0 R^{2} = 8.90 \times (3.40 \times 10^{6})^2 = 1.03 \times 10^{14}$ m$^3$ s$^{-2}$ (A1).<br>The unit deserves a glance: m$^3$ s$^{-2}$ is what $GM$ always carries, and it is the form the data booklet wants rather than newton metre squared per kilogram squared.</p>
+<p>(b) Outside a spherical planet the potential is $\phi = -\frac{GM}{r}$, and moving inwards makes it more negative, so the loss per unit mass is positive:<br>$\frac{\Delta E}{m} = GM\left(\frac{1}{R} - \frac{1}{r_1}\right)$ (M1)<br>$= 1.0288e+14\times\left(2.9412e-07 - 1.8519e-07\right)$ (A1)<br>$= 1.12 \times 10^{7}$ J kg$^{-1}$ (A1) (AG).</p>
+<p>(c) Treating the field as constant at its surface value gives $\frac{\Delta E}{m} = g_0 h = 8.90 \times 2.00 \times 10^{6} = 1.78 \times 10^{7}$ J kg$^{-1}$ (A1). The excess over the true value is<br>$\frac{1.78e+07 - 1.1207e+07}{1.1207e+07} = 0.588$ (M1), which is $58.8\%$ (A1) (AG).<br>The reason is visible in the figure: at the release point $g = \frac{GM}{r_1^{2}} = 3.53$ N kg$^{-1}$, and the mean value of the field over the descent is only $\frac{1.121e+07}{2.00 \times 10^{6}} = 5.6$ N kg$^{-1}$, not $8.90$.</p>
+<p>(d) With no drag, $\frac{1}{2}v^{2} = \frac{\Delta E}{m}$ (M1). The inverse-square model gives $v = \sqrt{2 \times 1.1207e+07} = 4.73 \times 10^{3}$ m s$^{-1}$ (A1); the constant-field model gives $v = \sqrt{2 \times 1.78e+07} = 5.97 \times 10^{3}$ m s$^{-1}$ (A1).<br>The ratio is $1.26$, so the planner's value is high by $26\%$ (A1). Note that this error in speed is far smaller than the $58.8\%$ error in energy, because the speed grows with the square root of the energy: an error that looks catastrophic in energy is roughly halved in the quantity the engineers actually have to design against, and it is worth saying that out loud.<br>Even so $26\%$ exceeds the stated tolerance of $20\%$, so the model is not acceptable: it specifies a descent too fast by a quarter in speed and would therefore over-size the braking system, the propellant carried for it, and the mass budget that depends on both.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) Accept $GM = g_0 R^2$ quoted without derivation only if the substitution follows; the unit mark is earned here rather than in later parts.<br>(b) Award (M1) for the difference of two reciprocals; condone a sign slip on $\Delta \phi$ provided the magnitude that is printed matches. Follow through their $GM$ from (a) rather than the book value, and follow through too if the candidate puts the height where the two radii should go — allow the later part on their answer, and note the error once.<br>(c) Condoning arithmetic that reaches $59\%$; the (M1) is for comparing the two models as a ratio against the true value, not for the subtraction alone. Explicitly do not award a comparison made against the linear value, which returns $37\%$ from the wrong denominator — this is the single commonest error in the item. A candidate who integrates the field numerically instead is following a fully legitimate alternative route and should be credited with whatever consistent value they reach.<br>(d) Both speeds must come from an energy argument; using constant-acceleration kinematics with the mean field is a valid alternative route to the true speed provided the mean is themselves calculated rather than guessed. Do not award the tolerance mark for a bare claim that the model is unacceptable: it must be tied to the computed percentage. Allow either verdict if the candidate compares against the energy error rather than the speed error, provided they state which figure they are testing.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item turns on one habit. Hundreds of textbook questions use $\Delta E = m g h$, and almost all of them are deliberately set near a surface where it is true enough. Nothing in the stem says this is one of them; the give is that the drop is $2.00$ Mm against a radius of $3.40$ Mm, which is a substantial fraction of a radius, so the field has fallen to about four tenths of its surface value by the time the probe has fallen nowhere at all.</p>
+<p>A well-prepared candidate usually does part (a) correctly and then reaches for the reciprocal form in (b) only because part (b) asks them to show a specific number. The interesting mark is in (c), where the comparison has to be made against the true value rather than against the linear one: writing $\frac{1.78 - 1.12}{1.78}$ gives $37\%$, which is the wrong denominator and is the commonest error here.</p>
+<p>The item is worth doing numerically as well as algebraically. Integrating the field numerically over the descent reproduces the analytic energy to five decimal places, which is what makes it safe to publish the figure: the curve and the rectangle drawn to the same height are visibly different areas, and no amount of arguing makes the rectangle the area under the curve.</p>
+<p>The choice of numbers is deliberate. A drop of $2.00$ Mm against a radius of $3.40$ Mm was picked because the error it produces is large enough to be unmistakable and small enough to be plausible: had the drop been $0.20$ Mm the constant-field model would have been right to within a few per cent and there would be no question to ask, while a drop of ten radii would have made the failure obvious to inspection. The interesting region is the one where the habit works almost everywhere except here, and where the only way to know is to compute the integral and look at it.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme D: Fields — D.1 Gravitational fields</dd></div>
+  <div><dt>Challenge lever</dt><dd>The candidate must notice that a fall of 2.00 Mm above a planet of radius 3.40 Mm is not a short fall, so the field-strength value they are given applies only at one end of it, and then quantify how much the constant-field habit overcharges the descent.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>D.1 (gravitational potential energy; field strength varies as 1/r^2)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Constructed from the D.1 bullet on gravitational potential energy, with the drop depth chosen so that the constant-field approximation fails by a stated margin.</dd></div>
+  <div><dt>Verification</dt><dd>Analytic form $GM(1/R - 1/r_1)$ recomputed independently by numerical quadrature of $g(r)$ over the same interval in 20 000 strips; both agree to better than six significant figures. All displayed values are taken from the same computed floats.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>no shared 5-grams with the 12,796-question corpus (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.1-901 (similarity 0.006)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-28</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

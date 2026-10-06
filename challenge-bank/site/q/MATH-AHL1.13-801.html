@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.13-801 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 1.13 Polar form and De Moivre&#x27;s theorem</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.13-801</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.13-801" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.13-801">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.13 (The polar form of a complex number, De Moivre's theorem, and the representation of powers and roots on an Argand diagram)</span><span class="chip">P1</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An Argand diagram: z sits at fifteen degrees on the unit circle while its fifth power sits at seventy-five degrees"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><circle cx="300" cy="132" r="88" fill="none" stroke="#94a3b8" stroke-width="1.3"/><line x1="188" y1="132" x2="412" y2="132" stroke="#1e293b" stroke-width="1.3"/><line x1="300" y1="28" x2="300" y2="236" stroke="#1e293b" stroke-width="1.3"/><line x1="300" y1="132" x2="322.776" y2="46.9985" stroke="#dc2626" stroke-width="1.8"/><line x1="300" y1="132" x2="385.001" y2="109.224" stroke="#2563eb" stroke-width="1.8"/><circle cx="385.001" cy="109.224" r="3.4" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="322.776" cy="46.9985" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="419.001" y="113.224" text-anchor="start" font-size="10" fill="#2563eb">z, arg 15 degrees</text><text x="348.776" y="44.9985" text-anchor="start" font-size="10" fill="#dc2626">z to the fifth, arg 75 degrees</text><circle cx="300" cy="132" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><text x="418" y="136" text-anchor="start" font-size="10" fill="#334155">Re</text><text x="292" y="22" text-anchor="middle" font-size="10" fill="#334155">Im</text><text x="330" y="236" text-anchor="middle" font-size="10" fill="#334155">the angle written in the definition is 75; the argument is 15</text><text x="330" y="24" text-anchor="middle" font-size="10.5" fill="#1e293b">fifth power: the two components exchange places</text></g></svg><figcaption>On the unit circle, z sits at 15 degrees and its fifth power sits at 75 degrees.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Let $z = \sin 75^{\circ} + i\cos 75^{\circ}$.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that $|z| = 1$ and determine the argument of $z$, giving your answer in degrees.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine $z^5$ in exact Cartesian form $a + bi$, where $a$ and $b$ are written in terms of surds.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the exact value of $z^5 + z^{-5}$.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine the smallest positive integer $n$ for which $z^n + z^{-n} = -\sqrt{3}$.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="MATH-AHL1.13-801">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Let $z = \sin 75^{\circ} + i\cos 75^{\circ}$.
+
+(a) Show that $|z| = 1$ and determine the argument of $z$, giving your answer in degrees. [4 marks] (Show that)
+(b) Determine $z^5$ in exact Cartesian form $a + bi$, where $a$ and $b$ are written in terms of surds. [4 marks] (Determine)
+(c) Determine the exact value of $z^5 + z^{-5}$. [3 marks] (Determine)
+(d) Determine the smallest positive integer $n$ for which $z^n + z^{-n} = -\sqrt{3}$. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) $|z|^2 = \sin^2 75^{\circ} + \cos^2 75^{\circ} = 1$ by the Pythagorean identity, so $|z| = 1$ (M1)(A1). For the argument, use the complementary-angle identities $\sin 75^{\circ} = \cos 15^{\circ}$ and $\cos 75^{\circ} = \sin 15^{\circ}$ (M1), so $z = \cos 15^{\circ} + i\sin 15^{\circ}$ and $\arg z = 15^{\circ}$ (A1). It is not $75^{\circ}$: that is the angle appearing in the definition, and it is the complement of the argument.</p>
+<p>(b) By De Moivre's theorem, $z^5 = \cos(5 \times 15^{\circ}) + i\sin(5 \times 15^{\circ}) = \cos 75^{\circ} + i\sin 75^{\circ}$ (M1)(A1). Using the exact values $\cos 75^{\circ} = \frac{\sqrt6 - \sqrt2}{4}$ and $\sin 75^{\circ} = \frac{\sqrt6 + \sqrt2}{4}$ (M1), we get $z^5 = \frac{\sqrt6 - \sqrt2}{4} + i\frac{\sqrt6 + \sqrt2}{4}$, which is approximately 0.2588 + 0.9659$i$ (A1). Note that this is $z$ with its two components exchanged.</p>
+<p>(c) Since $|z| = 1$ we have $z^{-1} = \overline{z}$, so $z^{-5} = \cos 75^{\circ} - i\sin 75^{\circ}$ (M1). Adding cancels the imaginary parts: $z^5 + z^{-5} = 2\cos 75^{\circ}$ (M1) $= \frac{\sqrt6 - \sqrt2}{2}$, which is approximately 0.5176 (A1).</p>
+<p>(d) In general $z^n = \cos(15n^{\circ}) + i\sin(15n^{\circ})$ and $z^{-n} = \cos(15n^{\circ}) - i\sin(15n^{\circ})$, so $z^n + z^{-n} = 2\cos(15n^{\circ})$ (M1). Setting this equal to $-\sqrt3$ gives $\cos(15n^{\circ}) = -\frac{\sqrt3}{2}$ (M1), so $15n \equiv 150$ or $210$ modulo $360$ (M1). The positive solutions are $n = 10, 14, 34, 38, \ldots$ and the smallest is $n = 10$ (A1). Check: $15 \times 10 = 150^{\circ}$ and $2\cos 150^{\circ} = -\sqrt3$.</p>
+<p>A check on the earlier parts costs nothing. The answer to (b) contains the same two surds as $z$ itself but in the opposite order, which is exactly what the geometry predicts: raising to the fifth power carries the argument from $15^{\circ}$ to $75^{\circ}$, and the cosine and sine of complementary angles are exchanged. Had the argument been read as $75^{\circ}$, the fifth power would have returned $z$ unchanged, which is impossible for a number whose argument is not a multiple of $90^{\circ}$.</p>
+<p>For completeness, the argument can also be recovered directly from the components without spotting the complementary-angle identity: $\tan(\arg z) = \frac{\cos 75^{\circ}}{\sin 75^{\circ}} = \cot 75^{\circ} = \tan 15^{\circ}$, and since both components are positive the number lies in the first quadrant, so the argument is $15^{\circ}$ rather than $195^{\circ}$.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>Part (a) is where the item is won or lost, and it should be marked strictly: a candidate who reports an argument of seventy-five degrees has misread the number and earns nothing here, though follow-through credit should then be given throughout for correct De Moivre work on their (wrong) argument - deduct once, not four times. Insist on an explicit justification that the modulus is one; stating it because the coefficients look familiar is not enough. The complementary-angle step must be written down rather than assumed. In (b) exact surds are required, so a decimal answer alone loses the final mark even if correct; award the method marks for a correct De Moivre statement regardless. Candidates who obtain the original number as their answer to (b) should be told that this is the signature of the wrong argument, since it would make z a fourth root of unity. In (c) accept any route to twice the cosine, including writing both numbers out in full and adding. In (d) the general identity should be established rather than guessed, and the congruence must be solved properly: candidates who simply try successive integers earn the final mark but not the method marks, and those who report only n equals fourteen have missed the smaller solution. Expect a handful of candidates to give n equals twelve, having noticed that twice the cosine of one hundred and eighty degrees is minus two and worked backwards from a familiar value instead of from the equation; that is a near-miss worth one method mark at most.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>This item is a trap with a single hinge, and the hinge is worth naming. The polar form of a complex number is $\cos\theta + i\sin\theta$ - cosine first, sine second. The number given here is written sine first, cosine second, which is precisely the order that produces the complementary angle. Nothing about the number is exotic; only the presentation is inverted. Because $\sin 75^{\circ}$ and $\cos 75^{\circ}$ swap roles with $\cos 15^{\circ}$ and $\sin 15^{\circ}$, the visible angle and the actual argument are partners summing to ninety degrees.</p>
+<p>What makes the trap dangerous rather than trivial is that the wrong answer is also clean. Both $15^{\circ}$ and $75^{\circ}$ have exact surd cosines and sines, so a candidate who takes the argument to be $75^{\circ}$ obtains $z^5 = \cos 375^{\circ} + i\sin 375^{\circ} = \cos 15^{\circ} + i\sin 15^{\circ}$, which is $z$ itself. That is an absurdity, and it is worth teaching candidates to look for it: a number of modulus one satisfying $z^5 = z$ must satisfy $z^4 = 1$, so its argument must be a multiple of $90^{\circ}$. Fifteen is not. The check takes four seconds and catches the error every time.</p>
+<p>Parts (c) and (d) then build the general principle that makes all of this useful. Conjugates on the unit circle are reciprocals, so $z^n + z^{-n}$ is always twice a cosine - a real number built from a complex one. That identity is the standard bridge between Chebyshev polynomials and trigonometry, and it turns a question about powers of a complex number into a question about solving $\cos(15n^{\circ}) = -\frac{\sqrt3}{2}$, where the integer restriction on $n$ is what makes the answer ten rather than a continuum.</p>
+<p>The broader habit is worth carrying away from an item like this. Before trusting an angle that has been read off an expression, reconstruct the number from it: write down $\cos\theta + i\sin\theta$ for the $\theta$ you believe in and check that it reproduces the components you were given. The check is mechanical, takes seconds, and catches every instance of the swap - including the versions where the swap is hidden inside a modulus, a multiplication, or a root of unity.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — AHL 1.13 Polar form and De Moivre&#x27;s theorem</dd></div>
+  <div><dt>Challenge lever</dt><dd>The complex number is written with its real and imaginary parts in the opposite order to the polar convention, so the angle printed in the definition - seventy-five degrees - is the complement of the argument rather than the argument itself. Every later part inherits the error, and because both the right and the wrong answer are tidy exact surds, neither looks wrong.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 1.13 (The polar form of a complex number, De Moivre's theorem, and the representation of powers and roots on an Argand diagram)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 1.13 bullets on polar form and De Moivre&#x27;s theorem, with the real and imaginary parts deliberately exchanged so that the printed angle is the complement of the argument, and with seventy-five chosen so that five times fifteen lands back on a standard angle.</dd></div>
+  <div><dt>Verification</dt><dd>The modulus and argument are checked numerically and the argument confirmed by an arctangent of the two components; the fifth power is computed directly as a complex power and compared term by term with the exact surds; and the final congruence is verified by scanning every positive integer in turn and confirming that ten is the first that works.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2018May_TZ2_q01 (similarity 0.03)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL1.12-001 (similarity 0.045)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-D.1-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>D.1 Gravitational fields</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-D.1-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-D.1-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-D.1-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme D: Fields</span><span class="chip chip-key">D.1 (Gravitational fields: gravitational potential energy, orbital speed and period for circular orbits, and the total energy of an orbiting body)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A satellite dropping into a lower circular orbit and speeding up as it does so"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><circle cx="330" cy="125" r="62" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.6"/><circle cx="330" cy="125" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/><text x="330" y="130" text-anchor="middle" font-size="9.5" fill="#2563eb">Earth</text><circle cx="330" cy="125" r="150" fill="none" stroke="#dc2626" stroke-width="1.4"/><circle cx="180" cy="125" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><line x1="180" y1="125" x2="168" y2="111" stroke="#dc2626" stroke-width="2"/><text x="140" y="100" text-anchor="middle" font-size="10" fill="#dc2626">higher orbit, slower</text><circle cx="330" cy="125" r="112" fill="none" stroke="#059669" stroke-width="1.4"/><circle cx="330" cy="13" r="3.4" fill="#059669" stroke="#059669" stroke-width="0"/><line x1="330" y1="13" x2="348" y2="13" stroke="#059669" stroke-width="2"/><text x="360" y="8" text-anchor="start" font-size="10" fill="#059669">lower orbit, faster</text><line x1="330" y1="125" x2="180" y2="125" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/><text x="250" y="138" text-anchor="middle" font-size="9.5" fill="#334155">7.20 Mm</text><line x1="330" y1="125" x2="330" y2="13" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/><text x="340" y="84" text-anchor="start" font-size="9.5" fill="#334155">7.00 Mm</text><text x="330" y="232" text-anchor="middle" font-size="11" fill="#1e293b">drag removes energy; the speed rises</text></g></svg><figcaption>A satellite transferring from a higher circular orbit to a lower one.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A satellite of mass 800 kg is in a circular orbit of radius 7.20 Mm around the Earth. Over many orbits it loses energy to drag from the thin upper atmosphere and settles into a new circular orbit of radius 7.00 Mm.</p>
+<p>You may use $G = 6.674 \times 10^{-11}$ N m squared per kg squared and $M_E = 5.97 \times 10^{24}$ kg throughout. Assume the drag is weak enough that the orbit is circular at every stage.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine the orbital speed of the satellite in each of the two circular orbits.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the change in the satellite's kinetic energy and the change in its gravitational potential energy between the two orbits.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the total change in the mechanical energy of the satellite, and hence the energy dissipated by drag during the descent.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain carefully why the satellite moves faster after losing energy, even though the drag force always acts opposite to its motion.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-D.1-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A satellite of mass 800 kg is in a circular orbit of radius 7.20 Mm around the Earth. Over many orbits it loses energy to drag from the thin upper atmosphere and settles into a new circular orbit of radius 7.00 Mm.
+
+You may use $G = 6.674 \times 10^{-11}$ N m squared per kg squared and $M_E = 5.97 \times 10^{24}$ kg throughout. Assume the drag is weak enough that the orbit is circular at every stage.
+
+(a) Determine the orbital speed of the satellite in each of the two circular orbits. [4 marks] (Determine)
+(b) Determine the change in the satellite&#x27;s kinetic energy and the change in its gravitational potential energy between the two orbits. [4 marks] (Determine)
+(c) Determine the total change in the mechanical energy of the satellite, and hence the energy dissipated by drag during the descent. [4 marks] (Determine)
+(d) Explain carefully why the satellite moves faster after losing energy, even though the drag force always acts opposite to its motion. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) For a circular orbit gravity supplies the centripetal force, so $\frac{GMm}{r^2} = \frac{mv^2}{r}$ (M1) and $v = \sqrt{GM/r}$ (A1). With $GM = 6.674 \times 10^{-11} \times 5.97 \times 10^{24} = 3.98 \times 10^{14}$ N m squared per kg squared, the higher orbit gives $v_1 = \sqrt{3.98 \times 10^{14} / 7.20 \times 10^6} = 7.44e+03$ m per s (A1) and the lower orbit gives $v_2 = \sqrt{3.98 \times 10^{14} / 7.00 \times 10^6} = 7.54e+03$ m per s (A1). The speed has increased by about 106 m per s.</p>
+<p>(b) The kinetic energy change is $\Delta E_k = \tfrac12 m(v_2^2 - v_1^2) = \tfrac12 \times 800 \times (7.54 \times 10^{3}^2 - 7.44 \times 10^{3}^2) = 6.32 \times 10^{8}$ J (M1)(A1). This is positive: the satellite has gained kinetic energy. The potential energy change uses $E_p = -\frac{GMm}{r}$, so $\Delta E_p = -GMm\left(\frac{1}{r_2} - \frac{1}{r_1}\right) = -1.26 \times 10^{9}$ J (M1)(A1) - negative, because potential energy increases as the object falls, and this time the decrease is larger still.</p>
+<p>(c) The mechanical energy change is $\Delta E = \Delta E_k + \Delta E_p = 6.32 \times 10^{8} + (-1.26 \times 10^{9}) = -6.32 \times 10^{8}$ J (M1)(A1). It is negative, so the satellite has lost mechanical energy overall, and since nothing else has changed, that loss must equal the work done against drag: 6.32 \times 10^{8} J dissipated (A1). Note the exact coincidence available as a check: $\Delta E_k = -\tfrac12\Delta E_p$, so the gain in kinetic energy is precisely half the fall in potential energy, and the other half is what the atmosphere took (A1).</p>
+<p>(d) Drag removes mechanical energy, and in doing so it makes the orbit smaller (M1). For circular orbits the speed is fixed by the radius alone through $v = \sqrt{GM/r}$, so a smaller orbit demands a larger speed, and the satellite cannot remain at a lower altitude without moving faster (A1). The drag force does oppose the instantaneous motion, but its effect accumulates over many orbits: each small loss of energy drops the satellite slightly, losing potential energy at twice the rate at which kinetic energy grows. There is no contradiction because the kinetic energy was never conserved - total energy was, and it fell (A1). A useful way to see it is to imagine the alternative: if the speed did fall, the satellite would move too slowly for its orbit, gravity would win, and it would fall inward anyway - which is the same outcome stated in the opposite order.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>Accept $GM = 3.99 \times 10^{14}$ if computed from quoted constants, and do not penalise small differences from rounding. In (a) require the derivation from the centripetal condition at least once; candidates quoting $v = \sqrt{GM/r}$ twice with no justification lose one of the two available marks. In (b) watch the sign of the potential energy change carefully: the single most common error is quoting it as positive, which then makes the total change positive and contradicts the premise that drag removed energy. Credit (M1) separately for forming each energy difference, so that a sign slip costs one mark rather than two. In (c) allow the dissipated energy to be identified either as minus the change in mechanical energy or by comparing initial and final totals, and credit the half-to-half observation even if the arithmetic is slightly off. In (d) insist on the causal chain: drag leads to a smaller orbit, a smaller orbit requires a larger speed. Answers saying the drag 'eventually makes it go round faster because it falls' without reference to $v = \sqrt{GM/r}$ earn the first mark only. Accept orbital-period comparisons as supporting evidence but not as the explanation.</p>
+<p>Two further points frequently need settling. First, the drag is here assumed weak enough that the orbit stays circular; a candidate who objects that a real decaying orbit is a spiral is right, and may be credited for saying so, but the spiral is well approximated by a sequence of circles because the loss per orbit is tiny compared with the total energy. Second, candidates sometimes suggest the satellite speeds up because gravity does work on it as it falls; that is correct as a statement about the descent and should be credited, provided they then account for the energy the atmosphere absorbs rather than adding the two effects together.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>This is the best-known paradox in orbital mechanics and it is worth resolving properly rather than memorising the punchline. A circular orbit is not a choice a satellite makes; it is a constraint. Given the radius, everything else - speed, period, energy - is determined. So when drag removes energy, the satellite has no option but to occupy a smaller orbit, and the smaller orbit carries a higher speed by decree. The energy that pays for the acceleration is gravitational potential energy released by falling, not work done by the drag.</p>
+<p>The accounting is unusually clean because circular orbits obey the virial relation: kinetic energy always equals minus half the potential energy, so total energy equals plus half the potential energy, or minus the kinetic energy. Halve the potential energy drop and all three quantities fall into place at once. Every figure in part (c) is an instance of that single identity, and it is why the two quantities came out exactly equal rather than approximately so.</p>
+<p>Two consequences follow that candidates find startling. First, the orbital period shortens: this satellite goes from about 6080 s to 5830 s per revolution, so the very mechanism that is dissipating energy makes the satellite complete orbits more quickly. Second, the process accelerates itself - lower orbits sit in denser atmosphere, so drag grows, so the descent hastens, which is why re-entry happens as a runaway rather than a gradual spiral. Spacecraft at low altitude are not fighting to go fast; they are fighting to stay up, and the fuel they spend on boosting is spent entirely on altitude rather than on speed. Paradoxical as it sounds, a satellite that wishes to slow down must accelerate.</p>
+<p>One more check makes the result unarguable and is worth performing whenever an answer feels wrong. Compute the two orbital periods and compare: this satellite goes from roughly 6080 s to 5830 s per revolution, so it is completing orbits more often after losing energy than before. No argument that treats the drag as slowing the satellite can survive that observation, because a slower satellite at a larger radius would necessarily take longer. The numbers refuse to let the intuition stand, which is exactly what a quantitative answer is for.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme D: Fields — D.1 Gravitational fields</dd></div>
+  <div><dt>Challenge lever</dt><dd>A resistive force removes energy, and the satellite responds by moving faster. The apparent contradiction resolves only once two different books are kept: total mechanical energy falls because potential energy falls twice as fast as kinetic energy rises.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>D.1 (Gravitational fields: gravitational potential energy, orbital speed and period for circular orbits, and the total energy of an orbiting body)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the D.1 bullets on circular orbits and gravitational potential energy, with the two radii chosen so that the kinetic energy gain is exactly half the potential energy loss and can therefore be used as an independent arithmetic check.</dd></div>
+  <div><dt>Verification</dt><dd>Speeds are obtained from the circular-orbit condition and independently from the virial relation E = -K. Both energy differences are recomputed from the potential and kinetic formulae separately, and the identity that the kinetic change is minus half the potential change is asserted rather than assumed. Periods are recomputed to confirm the qualitative claim in the commentary.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2025May_1A_TZ2_q21 (similarity 0.02)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.1-102 (similarity 0.019)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

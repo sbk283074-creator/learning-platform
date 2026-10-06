@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-B.4-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>B.4 Thermodynamics</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-B.4-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-B.4-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-B.4-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: The particulate nature of matter</span><span class="chip chip-key">B.4 (the second law; Carnot efficiency and the absolute temperature scale)</span><span class="chip">P2</span><span class="chip">12 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">State</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+
+<section id="q-print">
+<h2>Question</h2>
+<p>A proposed heat engine is to operate between a hot reservoir at $327$ $^{\circ}$C and a cold reservoir at $27$ $^{\circ}$C. An engineer sketches the design and quotes a maximum possible efficiency for it.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>State the temperature of each reservoir in kelvin.</p> <em>(State)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the maximum efficiency that any heat engine could achieve between these two reservoirs.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>The engineer forms the ratio using the temperatures in degrees Celsius and obtains a much larger efficiency. Determine the value obtained, and explain why it cannot be correct.</p> <em>(Explain)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>In a working prototype the engine takes $1.20$ MJ from the hot reservoir and rejects $0.66$ MJ to the cold reservoir in each cycle. Determine its actual efficiency and state, with a reason, whether the prototype is physically possible.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 12 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="12" data-ai-ref="PHYS-B.4-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A proposed heat engine is to operate between a hot reservoir at $327$ $^{\circ}$C and a cold reservoir at $27$ $^{\circ}$C. An engineer sketches the design and quotes a maximum possible efficiency for it.
+
+(a) State the temperature of each reservoir in kelvin. [2 marks] (State)
+(b) Determine the maximum efficiency that any heat engine could achieve between these two reservoirs. [3 marks] (Determine)
+(c) The engineer forms the ratio using the temperatures in degrees Celsius and obtains a much larger efficiency. Determine the value obtained, and explain why it cannot be correct. [3 marks] (Explain)
+(d) In a working prototype the engine takes $1.20$ MJ from the hot reservoir and rejects $0.66$ MJ to the cold reservoir in each cycle. Determine its actual efficiency and state, with a reason, whether the prototype is physically possible. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Adding $273.15$ to each, $T_{H} = 327 + 273.15 = 600.15$ K and $T_{C} = 27 + 273.15 = 300.15$ K (A1)(A1).</p>
+<p>(b) For a reversible engine the heats exchanged are in the ratio of the absolute temperatures, so the limiting efficiency is $\eta = 1 - \frac{T_C}{T_H}$ (M1)<br>$= 1 - \frac{300.15}{600.15}$ (A1) $= 0.5$, or $50\%$ (A1).<br>It is worth being explicit about what this number is a limit on. No engine of any design, however clever, can convert more than half of the heat it takes from the hot reservoir into work while rejecting the rest at $300.1$ K. The figure is a ceiling set by the two temperatures and by nothing else: it does not depend on the working substance, on the geometry of the engine, or on how carefully it is built.</p>
+<p>(c) Using the Celsius values directly gives $1 - \frac{27}{327} = 0.9174$, or $91.7\%$ (M1). That is larger than the true value by $\frac{0.9174 - 0.4999}{0.4999} \times 100 = 83.5\%$ (A1).<br>It cannot be right for two reasons. Efficiency is a ratio of two heats, and for a reversible engine those heats stand in the ratio of the absolute temperatures; the Celsius scale puts its zero at the freezing point of water, which has no thermodynamic significance, so a ratio taken in it is a ratio of two arbitrary offsets (A1).</p>
+<p>(d) The work delivered is the difference of the two heats, $W = Q_H - Q_C = 1.2 \times 10^{6} - 6.6 \times 10^{5} = 5.4 \times 10^{5}$ J (M1), so the actual efficiency is $\eta = \frac{W}{Q_H} = \frac{5.4 \times 10^{5}}{1.2 \times 10^{6}} = 0.45$ (M1), or $45\%$ (A1).<br>Since $0.45 &lt; 0.5$ the prototype is below the Carnot limit and is therefore possible in principle (A1); a real engine would sit lower still, because friction, finite-rate heat transfer and turbulence all destroy reversibility. The second law sets the ceiling at $0.5$ and leaves the whole range beneath it available, which is why the engineering problem is to approach the limit rather than to exceed it. The margin here is $\frac{0.5}{0.45} = 1.11$, so the prototype achieves about $90\%$ of what is thermodynamically available to it.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) Award one mark per conversion. Accept $600$ K and $300$ K from candidates using $273$ rather than $273.15$; do not penalise the choice. A candidate who writes the Celsius values again has not answered the question.<br>(b) Award (M1) for stating the Carnot expression, even if the substitution that follows is wrong; the expression is most of the physics here. Follow through their kelvin temperatures from (a). Accept $0.500$ and $50.0\%$.<br>(c) The first mark is arithmetic and the second is conceptual. For the conceptual mark, credit any answer that identifies the zero of the Celsius scale as arbitrary; do not credit 'you must always use kelvin' given as a rule with no reason. Candidates who simply assert that the efficiency is too large to be believable have made a good observation but have not explained it, and earn the arithmetic mark only.<br>(d) Award (M1) for forming the work as the difference of the heats and (M1) for the ratio. The final mark requires the comparison against the Carnot value from (b), and the reason must be stated: an efficiency above the Carnot limit is forbidden by the second law, one below it is not. A candidate who answers only 'yes' or 'no' without the comparison loses that mark.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Numbers were chosen so that the two temperature scales give pleasing round values in kelvin and disagree spectacularly in Celsius. $327$ degrees and $27$ degrees become $600$ K and $300$ K, and the Carnot ratio is exactly one half. In Celsius the same ratio is $27/327$, which is about a twelfth, giving an efficiency near ninety-two per cent. The gap between the two answers is not a rounding issue, and it is the kind of gap that a moment's reflection ought to expose: a steam engine running between boiling water and a warm room that converts ninety-two per cent of its heat into work would be worth more than every power station on Earth.<br>Why ratios of temperature have to be absolute is worth arguing properly rather than asserting. The Carnot efficiency is $1 - Q_C/Q_H$, and what the reversible argument establishes is that $Q_C/Q_H = T_C/T_H$. That is a statement about the heats, and it is the heats that are physical. Any temperature scale is free to choose its zero, but the ratio of two heats is not free to follow that choice; only the scale whose zero coincides with the absence of thermal energy makes the ratio come out right.<br>The final part is there to stop the item ending on a negative. Having spent three parts on an impossible efficiency, the candidate is asked to check a real one against the limit they have just computed, and the answer is that the prototype is fine. That is what the second law actually says in practice: it forbids the top of the range and says nothing at all about the rest of it.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: The particulate nature of matter — B.4 Thermodynamics</dd></div>
+  <div><dt>Challenge lever</dt><dd>Both reservoir temperatures are quoted in degrees Celsius, and the Carnot ratio is a ratio of absolute temperatures. Forming it with the numbers as printed gives an efficiency of 91.7 per cent against a true 50.0 per cent — an error so large that any candidate who asks whether the answer is plausible will catch it.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B.4 (the second law; Carnot efficiency and the absolute temperature scale)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the B.4 bullet on the second law and Carnot efficiency, with reservoir temperatures chosen so the kelvin ratio is exact and the Celsius ratio is badly wrong.</dd></div>
+  <div><dt>Verification</dt><dd>Temperatures converted by adding 273.15; efficiency formed from the absolute ratio. The Celsius route is computed separately and the discrepancy formed. The prototype efficiency is cross-checked as 1 - Qc/Qh.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2000May_HL_q18 (similarity 0.013)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-B.4-401 (similarity 0.01)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-28</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

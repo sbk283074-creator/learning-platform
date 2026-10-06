@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-B.3-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>B.3 Gas laws</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-B.3-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-B.3-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-B.3-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: The particulate nature of matter</span><span class="chip chip-key">B.3 (Gas laws: the equation of state for an ideal gas pV = nRT, and the pressure-volume relationship for a fixed mass of gas) and B.4 (Thermodynamics AHL: the first law, work done by a gas, internal energy)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gas cylinder with a piston held by a spring"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="120" y="60" width="300" height="90" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3" rx="2"/><text x="270" y="52" text-anchor="middle" font-size="10" fill="#334155">cylinder, cross-section 0.020 m squared</text><rect x="400" y="60" width="14" height="90" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1" rx="2"/><text x="430" y="100" text-anchor="middle" font-size="10" fill="#334155">piston</text><polyline points="414.0,91.0 423.0,119.0 432.0,91.0 441.0,119.0 450.0,91.0 459.0,119.0 468.0,91.0 477.0,119.0 486.0,91.0 495.0,119.0 504.0,91.0 513.0,119.0 522.0,91.0" fill="none" stroke="#475569" stroke-width="1.4"/><line x1="540" y1="60" x2="540" y2="150" stroke="#1e293b" stroke-width="1.4"/><text x="500" y="45" text-anchor="middle" font-size="10" fill="#334155">spring k = 1200 N per m</text><line x1="120" y1="175" x2="414" y2="175" stroke="#2563eb" stroke-width="1.4"/><text x="267" y="192" text-anchor="middle" font-size="11" fill="#2563eb">L</text><text x="200" y="105" text-anchor="middle" font-size="11" fill="#334155">gas</text></g></svg><figcaption>The cylinder and piston. The spring is unstretched when the piston is 0.25 m from the closed end and pulls the piston back as it moves to the right.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A horizontal cylinder of cross-sectional area 0.020 m squared contains 0.200 mol of an ideal monatomic gas. The cylinder is closed by a frictionless piston, and the piston is attached to a spring of spring constant 1200 N per m. The spring is unstretched when the piston is 0.25 m from the closed end, and it pulls the piston towards the closed end when stretched. The outside of the piston is exposed to an atmosphere at a constant pressure of 1.00 x 10^5 Pa. Initially the piston is 0.25 m from the closed end and the gas is in equilibrium. The gas is then heated slowly until the piston is 0.45 m from the closed end, at which point it is again in equilibrium. Take R = 8.31 J per mol per K.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the pressure of the gas is related to the distance $L$ of the piston from the closed end by $p = p_0 + \frac{k}{A}(L - L_0)$, and determine the initial pressure, volume and temperature of the gas.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the final pressure, volume and temperature of the gas.</p> <em>(Determine)</em></li><li><span class="marks">[5 marks]</span><strong>(c)</strong> <p>Determine the work done by the gas during this expansion. Explain why it is not equal to $p\Delta V$ evaluated at either the initial or the final pressure.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the thermal energy transferred to the gas during the expansion.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-B.3-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A horizontal cylinder of cross-sectional area 0.020 m squared contains 0.200 mol of an ideal monatomic gas. The cylinder is closed by a frictionless piston, and the piston is attached to a spring of spring constant 1200 N per m. The spring is unstretched when the piston is 0.25 m from the closed end, and it pulls the piston towards the closed end when stretched. The outside of the piston is exposed to an atmosphere at a constant pressure of 1.00 x 10^5 Pa. Initially the piston is 0.25 m from the closed end and the gas is in equilibrium. The gas is then heated slowly until the piston is 0.45 m from the closed end, at which point it is again in equilibrium. Take R = 8.31 J per mol per K.
+
+(a) Show that the pressure of the gas is related to the distance $L$ of the piston from the closed end by $p = p_0 + \frac{k}{A}(L - L_0)$, and determine the initial pressure, volume and temperature of the gas. [4 marks] (Show that)
+(b) Determine the final pressure, volume and temperature of the gas. [3 marks] (Determine)
+(c) Determine the work done by the gas during this expansion. Explain why it is not equal to $p\Delta V$ evaluated at either the initial or the final pressure. [5 marks] (Determine)
+(d) Determine the thermal energy transferred to the gas during the expansion. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The piston is in equilibrium, so the forces on it balance. The gas pushes outwards with $pA$, the atmosphere pushes inwards with $p_0 A$, and the stretched spring pulls inwards with $k(L - L_0)$ (M1). Hence $pA = p_0 A + k(L - L_0)$ and dividing by $A$ gives $p = p_0 + \frac{k}{A}(L - L_0)$ (A1). At the initial position $L = L_0 = 0.25$ m the spring is unstretched, so $p_1 = p_0 = 1.00 \times 10^5$ Pa (A1). The initial volume is $V_1 = AL_1 = 0.020 \times 0.25 = 5.00 \times 10^{-3}$ m cubed, and the ideal gas equation gives $T_1 = p_1 V_1/(nR) = (1.00 \times 10^5 \times 5.00 \times 10^{-3})/(0.200 \times 8.31) = 500/1.662 = 301$ K (A1).</p>
+<p>(b) At $L_2 = 0.45$ m the spring extension is $0.45 - 0.25 = 0.20$ m, so $p_2 = 1.00 \times 10^5 + (1200/0.020)(0.20) = 1.00 \times 10^5 + 1.20 \times 10^4 = 1.12 \times 10^5$ Pa (A1). The volume is $V_2 = 0.020 \times 0.45 = 9.00 \times 10^{-3}$ m cubed (A1), and $T_2 = p_2V_2/(nR) = (1.12 \times 10^5 \times 9.00 \times 10^{-3})/1.662 = 1008/1.662 = 606$ K (A1).</p>
+<p>(c) Since $p$ is a linear function of $L$, and $V = AL$ so $dV = A\\,dL$, the work is $W = \int p\\,dV = A\int_{L_1}^{L_2}[p_0 + \frac{k}{A}(L - L_0)]\\,dL$ (M1). Evaluating with $L_1 = L_0$: $W = Ap_0(L_2 - L_1) + \tfrac{1}{2}k(L_2 - L_1)^2$ (M1). The first term is $0.020 \times 1.00 \times 10^5 \times 0.20 = 400$ J, the work done pushing back the atmosphere; the second is $\tfrac{1}{2} \times 1200 \times 0.20^2 = 24$ J, the energy stored in the spring (M1). Hence $W = 424$ J (A1). It is not $p\Delta V$ at a single pressure because the pressure is not constant during the expansion: it climbs linearly from 1.00 x 10^5 to 1.12 x 10^5 Pa, and the correct single-pressure equivalent is the mean, $\tfrac{1}{2}(1.00 + 1.12) \times 10^5 \times 4.00 \times 10^{-3} = 424$ J, which agrees only because the variation happens to be linear (A1).</p>
+<p>(d) For a monatomic ideal gas the internal energy is $U = \tfrac{3}{2}nRT$, so $\Delta U = \tfrac{3}{2}nR(T_2 - T_1) = \tfrac{3}{2} \times 0.200 \times 8.31 \times (606 - 301) = 762$ J (M1)(A1). The first law, $Q = \Delta U + W$ with $W$ the work done by the gas, then gives $Q = 762 + 424 = 1190$ J (M1)(A1). So about 36 percent of the thermal energy supplied leaves as mechanical work and the rest stays in the gas.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award (M1) for a correct force balance on the piston with all three forces identified; a candidate who omits the atmospheric term loses it and will get $p_1 = 0$, which is the marker for having missed it. The relation must be expressed in terms of $L$ (or equivalently $V$) for (A1). Accept $T_1$ in the range 300 to 301 K. In (b) allow 1.12 x 10^5 Pa, 9.00 x 10^-3 m cubed and 605 to 607 K. In (c) the integral is (M1), its evaluation is (M1), and the split into atmospheric work plus spring energy is a further (M1) which may be earned independently by a candidate who computes the two contributions directly without integrating. The value 424 J is (A1). The final explanatory mark requires more than \u201cthe pressure changes\u201d: the candidate should note that the mean pressure is legitimate here only because $p$ is linear in $V$, which is a consequence of the spring being linear. In (d) award (M1) for $\Delta U = \tfrac{3}{2}nR\Delta T$, (A1) for 762 J, (M1) for the first law with the correct sign convention and (A1) for 1190 J. A candidate who uses $Q = \Delta U - W$ has the sign wrong and forfeits the final mark only if the arithmetic is otherwise consistent; if the answer is 338 J, withhold it.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Nearly every gas calculation a student has met is one of three special cases: isobaric, isochoric or isothermal, each with its own ready-made formula for the work. This process is none of them, and that is the whole difficulty. The moment a spring is attached to the piston, the pressure the gas must develop to hold the piston still depends on where the piston is, so the state path is fixed by the apparatus rather than by a named constraint.</p>
+<p>The discipline is to construct $p(V)$ first and integrate second. Equilibrium of the piston gives $p = p_0 + (k/A)(L - L_0)$, and since $V = AL$ this is a straight line in $p$ against $V$. Once that is known the work is the area under that line, and it decomposes beautifully: 400 J goes into shoving the atmosphere out of the way, 24 J goes into stretching the spring, and the sum is 424 J. Those two numbers are individually meaningful in a way that the total is not - if the cylinder were in vacuum the first term would vanish, and if the spring were stiffer the second would grow as the square of the travel.</p>
+<p>There is a trap worth naming explicitly, because it catches careful students. The mean-pressure shortcut $W = \tfrac{1}{2}(p_1 + p_2)\Delta V$ gives the right answer here - but only because the pressure happens to vary linearly with volume. Attach a non-linear spring, or let the gas expand into a chamber whose cross-section changes, and the mean-pressure answer drifts away from the true one while looking just as plausible. The safe habit is to compute the integral and use the mean only as a check. The same caution applies to the first law: with $\Delta U = 762$ J and $W = 424$ J the thermal input is 1190 J, and the sign convention has to be stated before the numbers are combined, because $W$ is work done *by* the gas and $\Delta U$ counts energy *in* the gas. Getting that the wrong way round produces 338 J, which is not obviously absurd and is therefore the more dangerous error.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: The particulate nature of matter — B.3 Gas laws</dd></div>
+  <div><dt>Challenge lever</dt><dd>The process is not one of the three named ones. Because the piston is spring-loaded the pressure rises linearly as the gas expands, so no constant-pressure, constant-volume or constant-temperature shortcut applies and the work has to be built from the pressure-volume relation before it can be integrated.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B.3 (Gas laws: the equation of state for an ideal gas pV = nRT, and the pressure-volume relationship for a fixed mass of gas) and B.4 (Thermodynamics AHL: the first law, work done by a gas, internal energy)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the B.3 ideal gas equation and the B.4 first law, with a spring-loaded piston so that the pressure varies linearly with volume and no named process applies.</dd></div>
+  <div><dt>Verification</dt><dd>Pressure relation derived from the piston force balance; temperatures from pV = nRT; work by integrating p dV and cross-checked as the sum of atmospheric work and spring energy, and again as mean pressure times volume change; internal energy from (3/2)nR(delta T) and the first law applied with a stated sign convention.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2018May_TZ1_OPT_B_q09 (similarity 0.017)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-B.4-901 (similarity 0.018)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

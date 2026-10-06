@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-B.5-901 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>B.5 A source with internal resistance, where matching the load maximises the delivered power and simultaneously caps the efficiency at one half, and where two very different loads deliver identical power</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-B.5-901</p>
+<button type="button" class="q-done-page" data-qid="PHYS-B.5-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-B.5-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: The particulate nature of matter</span><span class="chip chip-key">B.5 Current and circuits (internal resistance, and the power delivered to a load)</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Evaluate</span></div>
+
+<figure><svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power delivered to the load and efficiency against load resistance, showing that the two peak in different places"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="54" y1="156" x2="606" y2="156" stroke="#1e293b" stroke-width="1.4"/><line x1="54" y1="156" x2="54" y2="54" stroke="#1e293b" stroke-width="1.4"/><polyline points="65.5,119.7 77.0,97.2 88.5,83.2 100.0,74.4 111.5,69.1 123.0,66.1 134.5,64.6 146.0,64.2 157.5,64.5 169.0,65.3 180.5,66.5 192.0,67.9 203.5,69.4 215.0,71.0 226.5,72.7 238.0,74.4 249.5,76.1 261.0,77.8 272.5,79.4 284.0,81.1 295.5,82.6 307.0,84.2 318.5,85.7 330.0,87.1 341.5,88.6 353.0,89.9 364.5,91.3 376.0,92.5 387.5,93.8 399.0,95.0 410.5,96.1 422.0,97.2 433.5,98.3 445.0,99.4 456.5,100.4 468.0,101.4 479.5,102.3 491.0,103.2 502.5,104.1 514.0,105.0 525.5,105.8 537.0,106.6 548.5,107.4 560.0,108.2 571.5,108.9 583.0,109.7 594.5,110.4 606.0,111.0" fill="none" stroke="#2563eb" stroke-width="1.6"/><polyline points="65.5,144.7 77.0,135.6 88.5,128.2 100.0,122.0 111.5,116.8 123.0,112.3 134.5,108.4 146.0,105.0 157.5,102.0 169.0,99.3 180.5,96.9 192.0,94.8 203.5,92.9 215.0,91.1 226.5,89.5 238.0,88.0 249.5,86.6 261.0,85.4 272.5,84.2 284.0,83.1 295.5,82.1 307.0,81.2 318.5,80.3 330.0,79.5 341.5,78.7 353.0,78.0 364.5,77.3 376.0,76.7 387.5,76.1 399.0,75.5 410.5,74.9 422.0,74.4 433.5,73.9 445.0,73.4 456.5,73.0 468.0,72.5 479.5,72.1 491.0,71.7 502.5,71.4 514.0,71.0 525.5,70.7 537.0,70.3 548.5,70.0 560.0,69.7 571.5,69.4 583.0,69.1 594.5,68.8 606.0,68.6" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="6 4"/><text x="330" y="26" text-anchor="middle" font-size="10" fill="#475569">load resistance in ohms</text><text x="24" y="100" text-anchor="start" font-size="10" fill="#2563eb">power in W</text><circle cx="146" cy="64.2" r="3.4" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><text x="172" y="52.2" text-anchor="middle" font-size="10" fill="#1d4ed8">18 W at R = 2</text><circle cx="77" cy="97.248" r="3" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><circle cx="422" cy="97.248" r="3" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><line x1="77" y1="97.248" x2="422" y2="97.248" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 3"/><text x="249.5" y="87.248" text-anchor="middle" font-size="10" fill="#dc2626">two loads, the same 11.52 W</text><text x="422" y="74.4" text-anchor="middle" font-size="10" fill="#059669">efficiency</text><rect x="40" y="234" width="580" height="50" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1" rx="2"/><text x="330" y="254" text-anchor="middle" font-size="10" fill="#1d4ed8">the blue curve peaks at R = r, where half the supply's output is dissipated inside the source</text><text x="330" y="272" text-anchor="middle" font-size="10" fill="#1d4ed8">the dashed curve keeps rising; efficiency and delivered power want different loads</text></g></svg><figcaption>Power delivered to the load (solid) and efficiency (dashed) against load resistance for a 12 V source with 2.0 ohms internal resistance.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A source of emf $\mathcal{E} = 12$ V has internal resistance $r = 2.0\\ \Omega$. It is connected to a variable load resistor $R$. The figure shows how the power delivered to the load and the efficiency of the arrangement vary with $R$.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the power delivered to the load is $P = \dfrac{\mathcal{E}^2 R}{(R + r)^2}$, and determine $P$ when $R = 2.0\\ \Omega$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Show that loads of $0.50\\ \Omega$ and $8.0\\ \Omega$ deliver the same power, and state the relationship between those two resistances and $r$ that makes this happen.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the efficiency of the arrangement, defined as the fraction of the power generated by the source that reaches the load, at $R = 2.0\\ \Omega$ and at $R = 8.0\\ \Omega$.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Evaluate the claim that matching the load to the internal resistance of the source is the best design for any supply. Your answer must say what the matching buys and what it costs.</p> <em>(Evaluate)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="16" data-ai-ref="PHYS-B.5-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A source of emf $\mathcal{E} = 12$ V has internal resistance $r = 2.0\\ \Omega$. It is connected to a variable load resistor $R$. The figure shows how the power delivered to the load and the efficiency of the arrangement vary with $R$.
+
+(a) Show that the power delivered to the load is $P = \dfrac{\mathcal{E}^2 R}{(R + r)^2}$, and determine $P$ when $R = 2.0\\ \Omega$. [4 marks] (Show that)
+(b) Show that loads of $0.50\\ \Omega$ and $8.0\\ \Omega$ deliver the same power, and state the relationship between those two resistances and $r$ that makes this happen. [4 marks] (Determine)
+(c) Determine the efficiency of the arrangement, defined as the fraction of the power generated by the source that reaches the load, at $R = 2.0\\ \Omega$ and at $R = 8.0\\ \Omega$. [4 marks] (Determine)
+(d) Evaluate the claim that matching the load to the internal resistance of the source is the best design for any supply. Your answer must say what the matching buys and what it costs. [4 marks] (Evaluate)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> The current is $I = \mathcal{E}/(R + r)$ (M1) and the power in the load is $P = I^2R$ (A1), so $P = \mathcal{E}^2R/(R+r)^2$. With $R = r = 2.0\\ \Omega$, $P = 144 \times 2.0/(4.0)^2 = 288/16 = 18$ W (A1). This is the largest value the expression takes, which the figure confirms (A1).</p>
+<p><strong>(b)</strong> For $R = 0.50\\ \Omega$, $P = 144 \times 0.50/(2.5)^2 = 72/6.25 = 11.52$ W (M1). For $R = 8.0\\ \Omega$, $P = 144 \times 8.0/(10.0)^2 = 1152/100 = 11.52$ W (A1). The two are equal. The relationship is $R_1R_2 = r^2$: here $0.50 \times 8.0 = 4.0 = (2.0)^2$ (A1). More generally the power is unchanged when $R$ is replaced by $r^2/R$, so loads below and above the matched value come in pairs that deliver identical power, and a measurement of the power alone cannot say which member of the pair is present (A1).</p>
+<p><strong>(c)</strong> The power generated by the source is $\mathcal{E}I$ and the power reaching the load is $I^2R$, so the efficiency is $I^2R/(\mathcal{E}I) = IR/\mathcal{E} = R/(R + r)$ (M1). At $R = 2.0\\ \Omega$ the efficiency is $2.0/4.0 = 0.50$, that is <strong>50%</strong> (A1). At $R = 8.0\\ \Omega$ it is $8.0/10.0 = 0.80$, that is <strong>80%</strong> (A1). The load receiving the larger share is the one delivering *less* power, because the current has fallen: $8.0\\ \Omega$ delivers 11.52 W against the 18 W available at matching, yet wastes only a fifth of what the source generates rather than a half (A1).</p>
+<p><strong>(d)</strong> Matching buys the largest power the source can deliver to any single load, $P_{\max} = \mathcal{E}^2/(4r)$, and nothing else (M1). It costs half of everything the source generates, dissipated as heat inside the source itself, and at the matched point the internal resistance dissipates exactly as much as the load does (A1). Whether that is the right trade depends on the application and cannot be read off the circuit (M1). Where the source is weak and the signal matters, as in a radio aerial feeding a receiver or a microphone feeding an amplifier, the absolute power is what limits performance and matching is correct (A1). Where the source is a mains supply, a battery or a generator, power is plentiful and heat is expensive: a supply run at fifty per cent efficiency would be unacceptable, and the load is chosen far above $r$ so that most of what is generated reaches it (A1). The claim as stated is therefore false; matching is the right choice for one narrow class of problems and the wrong one for the common case (A1).</p>
+<p>One further point belongs in a full answer. A source run at the matched condition is also run at the edge of what it can sustain: any fall in the load resistance takes the current up and the internal dissipation up with it, so a matched supply has no margin. Designers who need reliability as well as power choose a load comfortably above the matched value for that reason too.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) allow the expression to be reached by way of the terminal potential difference instead; candidates who write $P = V^2/R$ with $V = \mathcal{E} - Ir$ should be followed through. The final mark is for the numerical value, so a correct expression with a slip in the arithmetic earns the method marks only.</p>
+<p>In (b) both powers must be shown, not asserted from the figure. The relationship mark requires $R_1R_2 = r^2$ or an equivalent statement such as 'the two loads are reciprocals of each other once each is expressed as a fraction of r'. Candidates who say the two loads 'must be the same' have contradicted their own arithmetic and should have that pointed out.</p>
+<p>In (c) accept efficiency stated as a percentage or a fraction. The commonest error is to use the power in the load divided by the power in the load plus the power in the internal resistance but then to evaluate the internal dissipation wrongly; check which current was used.</p>
+<p>In (d) the mark scheme must reward the distinction between 'most power' and 'best design', because that is the item. A candidate who says only that matching wastes half the power has the cost but not the benefit, and a candidate who says only that matching maximises power has the benefit but not the cost; both earn two of the four. Full marks require at least one application in which matching is right. Do not penalise a candidate for preferring a high-efficiency design provided they can say what is being sacrificed.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The general shape of this problem is that an optimisation has a condition attached, and the condition is not visible in the answer. Maximising delivered power is a piece of mathematics with a unique and clean result; deciding whether the maximum is what is wanted is a piece of engineering that depends on what is scarce. Whenever a physics result tells you the best value of something, the useful follow-up question is what else that choice implies.</p>
+<p>The second transferable point is about invertibility. The power delivered to a load rises and then falls, so it is not a one-to-one function of the resistance: every value below the maximum is produced twice, once on each side of the peak. That means an experiment that measures only the power cannot determine the load, and it means two circuits that behave identically in one respect can behave very differently in another, as the efficiency figures here show. Responses that peak are common in physics, and the same caution applies to resonant amplitudes, to the range of a projectile against launch angle, and to the photocurrent against stopping potential.</p>
+<p>Finally, the efficiency expression $R/(R+r)$ is worth remembering in words: the load gets the share of the total resistance that it contributes. That sentence gives the whole curve without any algebra, and it makes the conflict with power transfer immediate rather than surprising.</p>
+<p>The same tension between two figures of merit appears wherever a source has an internal impedance: in a transformer feeding a load, in an amplifier driving a loudspeaker, and in an aerial feeding a receiver. In each case the matched condition is where the delivered quantity is largest and the efficiency is one half, and in each case the right choice depends on whether the scarce resource is power or heat. Asking which is scarce before doing any algebra is the habit worth forming. One concrete detail makes the conflict vivid: a source delivering its maximum power is dissipating the same amount internally, so a 12 V battery asked to deliver 18 W is also heating itself at 18 W, which no battery of that size would tolerate for long.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: The particulate nature of matter — B.5 A source with internal resistance, where matching the load maximises the delivered power and simultaneously caps the efficiency at one half, and where two very different loads deliver identical power</dd></div>
+  <div><dt>Challenge lever</dt><dd>Two ideas that sound like the same idea are put side by side and turn out to conflict. Maximising the power delivered to a load is a standard result with a clean answer, and it is the wrong design goal for almost every real supply. Along the way the item also shows that the delivered power is not a one-to-one function of the load, so a measured power does not identify the load that produced it.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B.5 Current and circuits (internal resistance, and the power delivered to a load)</dd></div>
+  <div><dt>Inspiration</dt><dd>The maximum power transfer theorem and the observation that it coincides with fifty per cent efficiency.</dd></div>
+  <div><dt>Adaptation</dt><dd>The numerical values, the paired loads at 0.50 and 8.0 ohms, the efficiency comparison, the figure and the evaluation in (d) are written from scratch. No wording or data has been taken from any source.</dd></div>
+  <div><dt>Verification</dt><dd>Closed-form evaluation of the load power and the efficiency at the stated resistances; the product of the paired loads is asserted equal to the square of the internal resistance.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2012May_TZ1_q16 (similarity 0.005)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.4-301 (similarity 0.011)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-05</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

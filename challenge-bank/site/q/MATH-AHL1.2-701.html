@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.2-701 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Equal partial sums of an arithmetic series are symmetric about the halfway index, so the series returns to zero one further half-period later</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.2-701</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.2-701" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.2-701">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">SL 1.2 (arithmetic sequences and series) and SL 2.6 (the quadratic function and its axis of symmetry)</span><span class="chip">P1 · Section A</span><span class="chip">6 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Find</span><span class="chip">Hence</span><span class="chip">Show that</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A scatter plot of the partial sums of an arithmetic series. The horizontal axis is labelled n and runs from 0 to 10; the vertical axis is labelled S sub n and runs from 0 to 50. There are ten plotted points, at n equals 0 to n equals 9. The points rise from 0 at n equals 0 to a maximum of 50 at n equals 5 and then fall again. The two points at n equals 3 and n equals 7 are circled and joined by a dashed horizontal line, showing that the two partial sums are equal."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="40" y1="260" x2="430" y2="260" stroke="#1e293b" stroke-width="1.4"/><line x1="40" y1="260" x2="40" y2="40" stroke="#1e293b" stroke-width="1.4"/><line x1="157" y1="92" x2="313" y2="92" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 3"/><circle cx="40" cy="260" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="79" cy="188" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="118" cy="132" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="157" cy="92" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="196" cy="68" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="235" cy="60" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="274" cy="68" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="313" cy="92" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="352" cy="132" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="391" cy="188" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="157" cy="92" r="5.4" fill="none" stroke="#dc2626" stroke-width="1.6"/><circle cx="313" cy="92" r="5.4" fill="none" stroke="#dc2626" stroke-width="1.6"/><text x="40" y="276" text-anchor="middle" font-size="10" fill="#334155">0</text><text x="235" y="276" text-anchor="middle" font-size="10" fill="#334155">5</text><text x="430" y="276" text-anchor="middle" font-size="10" fill="#334155">10</text><text x="32" y="264" text-anchor="end" font-size="10" fill="#334155">0</text><text x="32" y="164" text-anchor="end" font-size="10" fill="#334155">25</text><text x="32" y="64" text-anchor="end" font-size="10" fill="#334155">50</text><text x="444" y="264" text-anchor="middle" font-size="11" fill="#334155">n</text><text x="40" y="30" text-anchor="start" font-size="11" fill="#334155">S<tspan dy="3" font-size="8">n</tspan></text></g></svg><figcaption>The partial sums $S_n$ plotted against $n$ for $n = 0, 1, \ldots, 9$. The two circled points are $S_3$ and $S_7$, joined by a dashed line because they are equal.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The sum of the first $n$ terms of an arithmetic series is $S_n$. For one particular series the common difference is not zero and the partial sums satisfy $S_3 = S_7 = 42$. The figure shows $S_n$ plotted against $n$ for $n = 0, 1, 2, \ldots, 9$, with the two equal values marked and joined.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Find the value of the common difference $d$ and the value of the first term $a$ of this series.</p> <em>(Find)</em></li><li><span class="marks">[2 marks]</span><strong>(b)</strong> <p>Hence write down the equation of the axis of symmetry of the graph of $S_n$ against $n$, and state the value of $n$ for which $S_n$ is next equal to zero.</p> <em>(Hence)</em></li><li><span class="marks">[2 marks]</span><strong>(c)</strong> <p>Now consider a general arithmetic series with first term $a$ and common difference $d \neq 0$, and suppose that $S_p = S_q$ for distinct positive integers $p$ and $q$. Show that $S_{p+q} = 0$.</p> <em>(Show that)</em></li></ol>
+<p class="reveal-note">Total: 6 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="6" data-ai-ref="MATH-AHL1.2-701">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The sum of the first $n$ terms of an arithmetic series is $S_n$. For one particular series the common difference is not zero and the partial sums satisfy $S_3 = S_7 = 42$. The figure shows $S_n$ plotted against $n$ for $n = 0, 1, 2, \ldots, 9$, with the two equal values marked and joined.
+
+(a) Find the value of the common difference $d$ and the value of the first term $a$ of this series. [2 marks] (Find)
+(b) Hence write down the equation of the axis of symmetry of the graph of $S_n$ against $n$, and state the value of $n$ for which $S_n$ is next equal to zero. [2 marks] (Hence)
+(c) Now consider a general arithmetic series with first term $a$ and common difference $d \neq 0$, and suppose that $S_p = S_q$ for distinct positive integers $p$ and $q$. Show that $S_{p+q} = 0$. [2 marks] (Show that)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Write the sum as $S_n = \frac{n}{2}(2a + (n - 1)d)$, which is the same as $S_n = na + \frac{n(n - 1)}{2}d$ <strong>(M1)</strong>.</p>
+<p>The condition $S_3 = 42$ gives $3a + 3d = 42$, so $a + d = 14$. The condition $S_7 = 42$ gives $7a + 21d = 42$, so $a + 3d = 6$. Subtracting the first of these from the second removes $a$ and leaves $2d = -8$, so $d = -4$. Substituting back gives $a = 14 - d = 18$ <strong>(A1)</strong>.</p>
+<p>The series is therefore $18, 14, 10, 6, 2, \ldots$ and the two partial sums are indeed $S_3 = 18 + 14 + 10 = 42$ and $S_7 = 42$ as well, because the four further terms $-2, -6, -10, -14$ of the series add to $-32$ and the four leaving terms $2, 6, 10, 14$ add to $+32$.</p>
+<p><strong>Part (b).</strong> With $a = 18$ and $d = -4$ the partial sum is $S_n = 18n - 2n(n - 1) = 20n - 2n^2$. Completing the square, $S_n = -2(n^2 - 10n) = -2\left((n - 5)^2 - 25\right) = 50 - 2(n - 5)^2$. The graph is a parabola opening downwards with its vertex at $n = 5$, so the axis of symmetry is $n = 5$ <strong>(M1)</strong>.</p>
+<p>The graph is symmetric about $n = 5$, and $S_0 = 0$ because an empty sum is zero. The reflection of $n = 0$ in the line $n = 5$ is $n = 10$, so $S_{10} = S_0 = 0$. Checking directly, $S_{10} = 200 - 200 = 0$ <strong>(A1)</strong>. The partial sums rise to $S_5 = 50$ and then fall back, crossing zero again at the tenth term.</p>
+<p><strong>Part (c).</strong> Start from the sum formula and multiply by two to clear the fraction. The condition $S_p = S_q$ becomes $p\left(2a + (p - 1)d\right) = q\left(2a + (q - 1)d\right)$. Expanding both sides gives $2ap + (p^2 - p)d = 2aq + (q^2 - q)d$. Collect the terms: $2a(p - q) + d\left(p^2 - q^2 - p + q\right) = 0$. Now $p^2 - q^2 = (p - q)(p + q)$, so the bracket is $(p - q)(p + q) - (p - q) = (p - q)(p + q - 1)$. Hence $(p - q)\left(2a + (p + q - 1)d\right) = 0$ <strong>(M1)</strong>.</p>
+<p>Because $p$ and $q$ are distinct, $p - q \neq 0$, so the only possibility is $2a + (p + q - 1)d = 0$.</p>
+<p>Finally evaluate $S_{p+q}$ from the same formula: $S_{p+q} = \frac{p + q}{2}\left(2a + (p + q - 1)d\right)$. The bracket is exactly the bracket that has just been shown to be zero, so $S_{p+q} = \frac{p + q}{2} \times 0 = 0$, as required <strong>(A1)</strong>.</p>
+<p>For the series above, $p = 3$ and $q = 7$, and indeed $2(18) + (3 + 7 - 1)(-4) = 36 - 36 = 0$, which is the relation found in part (a) written with the indices added.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) M1 for either of the two linear equations $a + d = 14$ or $a + 3d = 6$, or for writing $3a + 3d = 42$ and $7a + 21d = 42$. A1 for $d = -4$ and $a = 18$. Award A1 only if both values are correct; a candidate who gives $d = 4$ and $a = 18$ has solved $S_3 = 42$ and $S_7 = -42$ and scores 0.</p>
+<p>(b) M1 for the axis $n = 5$, obtained either by completing the square or by the midpoint of the two equal indices. A1 for $S_{10} = 0$, with the symmetry or the completed square cited as the reason. A bare answer of 10 with no justification scores the M1 only if the axis is stated.</p>
+<p>(c) M1 for setting the two general sums equal, clearing the fraction and factorising out $(p - q)$, or for reaching $2a + (p + q - 1)d = 0$ directly. A1 for evaluating $S_{p+q}$ from the same formula and observing that the bracket is the one that vanishes.</p>
+<p>The commonest serious error is a sign slip in the common difference. A candidate who takes $d = +4$ obtains the series $18, 22, 26, \ldots$, for which $S_{10} = 180 + 180 = 360$ and not $0$; the whole of part (b) then collapses. The second error is to read the surviving bracket as $2a + (p - q)d$, which is what the expression looks like before the difference of two squares is expanded; that relation is satisfied by no pair of equal partial sums at all, so a candidate who writes it down cannot check it against the numerical case. Do not award the final A1 in (c) to a candidate who asserts $S_{p+q} = 0$ without evaluating the sum.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The reason this item is not routine is that the two given partial sums are equal but their indices are not, and the sum of an arithmetic series is a quadratic in the number of terms rather than a linear function. That quadratic passes through the origin, because an empty sum is zero, and a quadratic through the origin with a negative leading coefficient rises to a single maximum and comes back down. If two of its values are equal, those two indices must sit at equal distances from the vertex, which puts the vertex at the average of the two indices, $n = \frac{p + q}{2}$.</p>
+<p>Once that picture is in place the result follows immediately. The graph is symmetric about $n = \frac{p + q}{2}$, and it already passes through $n = 0$. Reflecting $n = 0$ in the line $n = \frac{p + q}{2}$ lands on $n = p + q$, so the graph passes through zero there as well, which is the statement $S_{p+q} = 0$. Part (c) is that argument written out in algebra, and the figure is the same argument for the special case $p = 3$, $q = 7$, where the vertex sits at $n = 5$ and the graph returns to zero at $n = 10$.</p>
+<p>The figure deliberately plots the partial sums only as far as $n = 9$. The tenth point lies on the horizontal axis, and drawing it would state the answer to part (b) before the candidate has found it; the shape of the points up to $n = 9$, together with the marked equality, is enough to see that the curve is symmetric and that it is heading back towards the axis.</p>
+<p>The algebraic route in part (c) is worth understanding as a cancellation rather than as a manipulation. Setting $S_p = S_q$ and subtracting gives an expression in which every term contains the factor $p - q$, so the whole equation collapses to $(p - q)$ times a bracket. Since the two indices are different, the factor cannot be zero, and the bracket must be. The bracket that survives is exactly the bracket that appears in the formula for $S_{p+q}$, which is why the conclusion is about $p + q$ rather than about $p$ or $q$ alone. Reading the bracket as $2a + (p - q)d$ is the characteristic error: it drops the sum of the indices, and with it the only thing that connects the result back to the two values that were given.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — Equal partial sums of an arithmetic series are symmetric about the halfway index, so the series returns to zero one further half-period later</dd></div>
+  <div><dt>Challenge lever</dt><dd>The figure supplies the shape and the equality but stops one term short of the zero, so the symmetry has to be used rather than read. The algebra then has to be done on the general indices p and q, where the cancellation of the factor (p - q) is only legal after the difference of the two sums has been factorised.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 1.2 (arithmetic sequences and series) and SL 2.6 (the quadratic function and its axis of symmetry)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>Three changes. Given and asked: the Chinese original gives $S_m = S_n$ and asks only for $S_{m+n}$, whereas here the specific case is supplied as plotted data and the general result is the final part, so the specific case becomes a check rather than the answer. Structure: the item is rebuilt as an IB three-part short-response question with an incline from substitution to symmetry to a general proof. Reasoning chain: the figure supplies the symmetry of the quadratic partial sum, which the original never shows, so the candidate meets the picture before the algebra.</dd></div>
+  <div><dt>Verification</dt><dd>symbolic factorisation checked against the numerical case</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2021May_TZ1_q02 (similarity 0.044)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-2.11-601 (similarity 0.041)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

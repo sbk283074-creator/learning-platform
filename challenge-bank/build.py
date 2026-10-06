@@ -54,8 +54,23 @@ SUBJECTS = {
         "blurb": "Original case studies and quantitative stimuli where the numbers point one way "
                  "and the judgement points another. SL content boundaries strictly observed.",
         "mathjax": True,
+        # Withdrawn from the bank on 2026-10-01: the subject is not part of the
+        # programme being prepared for, so the entry is closed rather than grown.
+        # The data files are kept on disk; nothing here links to them, lists
+        # them, or exposes them through search, the paper builder or the export
+        # index. Set this to False to restore the subject everywhere at once.
+        "closed": True,
+        "closed_note": "Not available. Business management is not part of the "
+                       "programme this bank is maintained for, so the entry is "
+                       "closed. The material has been kept on file but is not "
+                       "served.",
     },
 }
+
+# Everything downstream reads this instead of SUBJECTS, so a closed subject
+# disappears from the nav, the search index, the ready-made papers and the
+# paper builder in one place rather than four.
+OPEN_SUBJECTS = {s: m for s, m in SUBJECTS.items() if not m.get("closed")}
 
 CSS = """
 :root{
@@ -94,6 +109,9 @@ footer.site{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut
 .card h3 a:hover{color:var(--accent)}
 .card p{font-size:14px;color:#374151;margin:8px 0 12px}
 .card .count{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.card.closed{background:var(--soft);border-style:dashed;opacity:.75}
+.card.closed h3{color:var(--muted);text-decoration:line-through}
+.card.closed .count{color:var(--hard)}
 .chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);
   background:var(--soft);color:#374151;margin:0 6px 6px 0;white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.45}
 .chip-hard{border-color:#fecaca;background:var(--hard-soft);color:var(--hard);font-weight:600}
@@ -620,17 +638,56 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 # --------------------------------------------------------------------------
 # tiny markdown-lite -> HTML
 # --------------------------------------------------------------------------
+def esc(s):
+    """html.escape for prose: normalises stored escapes on the way out."""
+    return html.escape(_real_breaks(s), quote=False)
+
+
 def inline(s):
-    s = html.escape(str(s), quote=False)
+    s = html.escape(_real_breaks(s), quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s, flags=re.S)
     s = re.sub(r"`([^`]+?)`", r"<code>\1</code>", s)
+    return s
+
+
+# Stored prose keeps its paragraph breaks as the two characters backslash-n
+# rather than a real newline, so md() would otherwise emit one long paragraph
+# with the escape visibly printed in it.  Some modules write the separator with
+# one backslash and some with two, so the pattern accepts any run of them.  A
+# LaTeX control sequence beginning with n (\nu for frequency, \ne, \neg,
+# \nabla) would otherwise be eaten by that rule, so those are parked behind a
+# sentinel first and put back afterwards.
+_N_LATEX = re.compile(r"\\+(nu|ne|neg|nabla|notin|newline|nleq|ngeq|neq|nplus"
+                      r"|nmid|nprec|nsucc|nrightarrow)\b")
+_BREAK = re.compile(r"\\+n")
+# Several authoring waves wrote LaTeX with doubled backslashes, which MathJax
+# reads as a line break followed by the command name.  A run of two or more
+# backslashes immediately before a letter is always a command, never a genuine
+# line break (those are followed by whitespace), so it collapses to one.
+_TEX_RUN = re.compile(r"\\{2,}(?=[A-Za-z])")
+
+
+def _real_breaks(text):
+    s = str(text)
+    parked = []
+
+    def park(m):
+        # restored with a single backslash, whatever depth it was stored at
+        parked.append("\\" + m.group(0).lstrip("\\"))
+        return "\x00%d\x00" % (len(parked) - 1)
+
+    s = _N_LATEX.sub(park, s)
+    s = _TEX_RUN.sub(lambda m: "\\", s)
+    s = _BREAK.sub("\n", s)
+    for i, original in enumerate(parked):
+        s = s.replace("\x00%d\x00" % i, original)
     return s
 
 
 def md(text):
     if not text:
         return ""
-    blocks = re.split(r"\n\s*\n", str(text).strip())
+    blocks = re.split(r"\n\s*\n", _real_breaks(text).strip())
     out = []
     for b in blocks:
         b = b.strip()
@@ -872,7 +929,7 @@ def build_bank(all_qs):
     are pre-rendered here with the same helpers the pages use, so a selected
     question looks exactly like its page."""
     out = []
-    for slug in SUBJECTS:
+    for slug in OPEN_SUBJECTS:
         for q in all_qs.get(slug, []):
             out.append({
                 "id": q["id"],
@@ -900,7 +957,7 @@ def build_bank(all_qs):
 def page(title, body, subject=None, mathjax=False, extra_head="", body_class=""):
     nav = "".join(
         '<a href="../%s/index.html">%s</a>' % (slug, SUBJECTS[slug]["short"])
-        for slug in SUBJECTS
+        for slug in OPEN_SUBJECTS
     )
     # Depth 0 at site/index.html, depth 1 at site/<subject>/ and site/q/.
     # The main study system sits two levels above the site root.
@@ -946,7 +1003,7 @@ def chips(q):
     # course is this?"), so it leads the row rather than being buried in metadata.
     if q.get("topic"):
         out.append('<span class="chip chip-topic">%s</span>' % html.escape(q["topic"]))
-    out.append('<span class="chip chip-key">%s</span>' % html.escape(q["syllabus_ref"]))
+    out.append('<span class="chip chip-key">%s</span>' % esc(q["syllabus_ref"]))
     out.append('<span class="chip">%s%s</span>' % (html.escape(q.get("paper") or ""),
                                                    " · Section " + q["section"] if q.get("section") else ""))
     out.append('<span class="chip">%s marks</span>' % q["marks"])
@@ -995,15 +1052,17 @@ def ai_panel(q):
   <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
   <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
 </div>
-<div class="qai-src" hidden>{html.escape(chr(10).join(src))}</div>
+<div class="qai-src" hidden>{html.escape(_real_breaks(chr(10).join(src)))}</div>
 </div>"""
 
 
 def question_card(q, slug):
     title = q.get("title") or q["subtopic"]
     qid = q["id"]
-    search = " ".join([q["id"], q["topic"], q["subtopic"], q["syllabus_ref"],
-                       q.get("challenge_mechanism", ""), " ".join(q.get("tags") or [])])
+    search = _real_breaks(" ".join([q["id"], q["topic"], q["subtopic"],
+                                    q["syllabus_ref"],
+                                    q.get("challenge_mechanism", ""),
+                                    " ".join(q.get("tags") or [])]))
     return f"""<div class="q" data-search="{html.escape(search, quote=True)}" data-diff="{q['difficulty']}" data-paper="{html.escape(q.get('paper') or '')}" data-topic="{html.escape(q.get('topic') or '', quote=True)}" data-qid="{html.escape(qid)}">
 <div class="q-head"><label class="q-pick-wrap" title="Add this question to your custom paper"><input type="checkbox" class="q-pick" data-qid="{html.escape(qid)}"> <span>Paper</span></label><h3><a href="../q/{html.escape(qid)}.html">{html.escape(title)}</a></h3>
 <button type="button" class="q-done" data-qid="{html.escape(qid)}" aria-pressed="false">Mark done</button></div>
@@ -1062,7 +1121,7 @@ def build_question_page(q, slug):
 <dl class="kv">
   <div><dt>Topic</dt><dd>{html.escape(q.get('topic') or '')} — {html.escape(q.get('subtopic') or '')}</dd></div>
   <div><dt>Challenge lever</dt><dd>{html.escape(q.get('challenge_mechanism') or '')}</dd></div>
-  <div><dt>Syllabus reference</dt><dd>{html.escape(q.get('syllabus_ref') or '')}</dd></div>
+  <div><dt>Syllabus reference</dt><dd>{esc(q.get('syllabus_ref') or '')}</dd></div>
   <div><dt>Inspiration</dt><dd>{html.escape(prov.get('inspired_by') or 'original')}</dd></div>
   <div><dt>Adaptation</dt><dd>{html.escape(prov.get('adaptation') or '')}</dd></div>
   <div><dt>Verification</dt><dd>{html.escape(ver.get('method') or '')}</dd></div>
@@ -1100,7 +1159,7 @@ def build_paper(slug, qs, answers=False):
         if answers:
             meta_line = " \u00b7 ".join(x for x in [
                 html.escape(q.get("topic") or ""),
-                html.escape(q.get("syllabus_ref") or ""),
+                esc(q.get("syllabus_ref") or ""),
                 "difficulty %s" % q["difficulty"],
             ] if x)
             blocks.append('<section class="paper-q ms-q">\n%s\n<p class="pq-ref">%s</p>\n%s</section>'
@@ -1128,6 +1187,16 @@ def build_paper(slug, qs, answers=False):
 
 def build_subject_page(slug, qs):
     meta = SUBJECTS[slug]
+    if meta.get("closed"):
+        # Reached only by a stale bookmark or a hand-typed URL: state plainly
+        # that the entry is shut, and offer the way back rather than a dead end.
+        body = f"""
+<h1>{html.escape(meta['name'])}</h1>
+<p class="lede">Not available.</p>
+<p>{html.escape(meta.get('closed_note', 'Not available.'))}</p>
+<p><a href="../index.html">&larr; Back to the subjects that are available</a></p>
+"""
+        return page(meta["name"], body, subject=slug, mathjax=False)
     diffs = sorted({q["difficulty"] for q in qs})
     papers = sorted({q.get("paper") or "" for q in qs if q.get("paper")})
     topics = sorted({q.get("topic") or "" for q in qs if q.get("topic")})
@@ -1166,6 +1235,16 @@ def build_index(all_qs):
     cards = []
     for slug, meta in SUBJECTS.items():
         qs = all_qs.get(slug, [])
+        if meta.get("closed"):
+            # Kept in the listing so the gap is explained rather than silently
+            # missing, but with no link, no count and no way in from here.
+            cards.append(f"""<div class="card closed">
+  <h3>{html.escape(meta['name'])}</h3>
+  <p class="count">Not available</p>
+  <p>{html.escape(meta.get('closed_note', 'Not available.'))}</p>
+  <p><small>{html.escape(meta['guide'])}</small></p>
+</div>""")
+            continue
         cards.append(f"""<div class="card">
   <h3><a href="{slug}/index.html">{html.escape(meta['name'])}</a></h3>
   <p class="count">{len(qs)} question{'s' if len(qs) != 1 else ''}</p>
@@ -1176,20 +1255,21 @@ def build_index(all_qs):
                  "u": "q/%s.html" % q["id"], "id": q["id"], "marks": q["marks"],
                  "d": q["difficulty"],
                  "paper": q.get("paper") or "", "topic": q.get("topic") or "",
-                 "s": " ".join([q["id"], q["topic"], q["subtopic"], q["syllabus_ref"],
-                                " ".join(q.get("tags") or [])]).lower()}
-                for slug in SUBJECTS for q in all_qs.get(slug, [])]
+                 "s": _real_breaks(" ".join([q["id"], q["topic"], q["subtopic"],
+                                q["syllabus_ref"],
+                                " ".join(q.get("tags") or [])])).lower()}
+                for slug in OPEN_SUBJECTS for q in all_qs.get(slug, [])]
     sub_opts = "".join(
         '<option value="%s">%s</option>' % (html.escape(SUBJECTS[s]["short"], quote=True),
                                             html.escape(SUBJECTS[s]["short"]))
-        for s in SUBJECTS if all_qs.get(s))
+        for s in OPEN_SUBJECTS if all_qs.get(s))
     diff_opts = "".join(
         '<option value="%s">Difficulty %s</option>' % (d, d)
         for d in sorted({q["difficulty"] for qs in all_qs.values() for q in qs}))
     body = f"""
 <h1>IB Challenge Bank</h1>
 <p class="lede">A small, deliberately hard set of <strong>original</strong> exam-style questions for the
-class of 2028 session: Maths AA HL, Physics HL, Computer Science HL and Business Management SL.</p>
+class of 2028 session: Maths AA HL, Physics HL and Computer Science HL.</p>
 <p>Every question is written from scratch against a specific syllabus bullet. Nothing is a past-paper
 question with the numbers changed, and nothing is a one-step recall item. Each question carries a stated
 <em>challenge lever</em> — the thing that makes it hard — and shows its markscheme, its provenance and
@@ -1220,7 +1300,7 @@ the builder, and the markscheme starts on its own page.</p>
     '<a href="papers/%s-answers.html">markscheme</a></li>'
     % (html.escape(SUBJECTS[s]['short']), len(all_qs.get(s, [])),
        sum(q['marks'] for q in all_qs.get(s, [])), s, s)
-    for s in SUBJECTS if all_qs.get(s)
+    for s in OPEN_SUBJECTS if all_qs.get(s)
 )}</ul>
 <h2>Search all questions</h2>
 <p>Filter by subject, topic, difficulty or progress, or type to search every subject at once.
@@ -1266,7 +1346,7 @@ __MATHJAX__
 <body class="cb-paper">
 <header class="site"><div class="wrap">
   <a class="brand" href="../index.html">IB Challenge Bank</a>
-  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../business-management-sl/index.html">BM SL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../index.html">Study system &#8599;</a></nav>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../index.html">Study system &#8599;</a></nav>
 </div></header>
 <main><div class="wrap">
 <div class="builder-controls">
@@ -1548,6 +1628,12 @@ def main():
     put(SITE / "index.html", build_index(all_qs))
     for slug, qs in all_qs.items():
         put(SITE / slug / "index.html", build_subject_page(slug, qs))
+        if SUBJECTS[slug].get("closed"):
+            # A closed subject keeps its stub page and nothing else: no
+            # question pages, no printable papers, and no entries in bank.json
+            # (build_bank already skips it), so the paper builder cannot reach
+            # the material either.
+            continue
         for q in qs:
             put(SITE / "q" / ("%s.html" % q["id"]), build_question_page(q, slug))
         put(SITE / "papers" / ("%s-paper.html" % slug), build_paper(slug, qs))

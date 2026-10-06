@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL5.17-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 5.17 Area enclosed by a curve and the y-axis</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL5.17-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL5.17-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL5.17-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 5: Calculus</span><span class="chip chip-key">AHL 5.17 (Area of the region enclosed by a curve and the y-axis: integration with respect to y, and the corresponding definite integral)</span><span class="chip">P2</span><span class="chip">13 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sideways parabola x equals y squared minus four y plus three"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="330" y1="200" x2="330" y2="30" stroke="#1e293b" stroke-width="1.4"/><line x1="330" y1="30" x2="620" y2="30" stroke="#1e293b" stroke-width="1.4"/><text x="620" y="220" text-anchor="middle" font-size="10" fill="#334155">x</text><text x="300" y="30" text-anchor="middle" font-size="10" fill="#334155">y</text><polyline points="770.0,234.0 742.9,231.2 716.5,228.3 690.9,225.5 666.1,222.7 642.0,219.8 618.8,217.0 596.2,214.2 574.4,211.3 553.4,208.5 533.2,205.7 513.7,202.8 495.0,200.0 477.0,197.2 459.9,194.3 443.4,191.5 427.8,188.7 412.9,185.8 398.8,183.0 385.4,180.2 372.8,177.3 360.9,174.5 349.9,171.7 339.5,168.8 330.0,166.0 321.2,163.2 313.2,160.3 305.9,157.5 299.4,154.7 293.7,151.8 288.8,149.0 284.5,146.2 281.1,143.3 278.4,140.5 276.5,137.7 275.4,134.8 275.0,132.0 275.4,129.2 276.5,126.3 278.4,123.5 281.1,120.7 284.5,117.8 288.8,115.0 293.7,112.2 299.4,109.3 305.9,106.5 313.2,103.7 321.2,100.8 330.0,98.0 339.5,95.2 349.9,92.3 360.9,89.5 372.8,86.7 385.4,83.8 398.8,81.0 412.9,78.2 427.8,75.3 443.4,72.5 459.9,69.7 477.0,66.8 495.0,64.0" fill="none" stroke="#2563eb" stroke-width="1.6"/><line x1="330" y1="166" x2="330" y2="98" stroke="#dc2626" stroke-width="2"/><text x="318" y="130" text-anchor="end" font-size="9.5" fill="#dc2626">y-axis</text><circle cx="330" cy="166" r="3" fill="#059669" stroke="#059669" stroke-width="0"/><circle cx="330" cy="98" r="3" fill="#059669" stroke="#059669" stroke-width="0"/><circle cx="275" cy="132" r="3" fill="#7c3aed" stroke="#7c3aed" stroke-width="0"/><text x="269" y="122" text-anchor="end" font-size="9" fill="#7c3aed">(-1, 2)</text><text x="400" y="235" text-anchor="middle" font-size="9.5" fill="#334155">the enclosed region lies between the curve and the y-axis</text></g></svg><figcaption>The curve $x = y^2 - 4y + 3$, which meets the y-axis at $y = 1$ and $y = 3$ and has its vertex at $(-1, 2)$.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A curve has equation $x = y^2 - 4y + 3$. The region $R$ is enclosed by the curve and the y-axis.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the values of $y$ at which the curve meets the y-axis, and the coordinates of the vertex of the curve.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the area of $R$ by integrating with respect to $y$.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Verify the same area by integrating with respect to $x$, by first expressing the two branches of the curve in the form $y = f(x)$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain which variable is the natural one to integrate with respect to here, and why the wrong choice makes the problem harder rather than impossible.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 13 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="13" data-ai-ref="MATH-AHL5.17-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A curve has equation $x = y^2 - 4y + 3$. The region $R$ is enclosed by the curve and the y-axis.
+
+(a) Determine the values of $y$ at which the curve meets the y-axis, and the coordinates of the vertex of the curve. [3 marks] (Determine)
+(b) Determine the area of $R$ by integrating with respect to $y$. [4 marks] (Determine)
+(c) Verify the same area by integrating with respect to $x$, by first expressing the two branches of the curve in the form $y = f(x)$. [3 marks] (Show that)
+(d) Explain which variable is the natural one to integrate with respect to here, and why the wrong choice makes the problem harder rather than impossible. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The curve meets the y-axis where $x = 0$, so $y^2 - 4y + 3 = 0$, that is $(y-1)(y-3) = 0$, giving $y = 1$ and $y = 3$ (M1)(A1). The vertex is at the stationary value of $x$ as a function of $y$: $\frac{dx}{dy} = 2y - 4 = 0$ gives $y = 2$, and then $x = 4 - 8 + 3 = -1$, so the vertex is $(-1, 2)$ (M1)(A1). Equivalently, completing the square gives $x = (y-2)^2 - 1$.</p>
+<p>(b) For $1 &lt; y &lt; 3$ the factorised form $x = (y-1)(y-3)$ is negative, so the curve lies to the left of the y-axis and the width of the region at height $y$ is $|x| = -x = 4y - y^2 - 3$ (M1). The area is therefore $A = \int_1^3 (4y - y^2 - 3)\\,dy$ (M1) $= \left[2y^2 - \frac{y^3}{3} - 3y\right]_1^3$ (M1). Evaluating, at $y = 3$ this is $18 - 9 - 9 = 0$ and at $y = 1$ it is $2 - \frac13 - 3 = -\frac43$, so $A = 0 - \left(-\frac43\right) = \frac43$ (A1). The area of $R$ is $\frac43$ square units.</p>
+<p>(c) Solving for $y$: $y^2 - 4y + (3 - x) = 0$, so $y = \frac{4 \pm \sqrt{16 - 4(3-x)}}{2} = 2 \pm \sqrt{1 + x}$ (M1). The curve exists for $x \ge -1$, and the region $R$ corresponds to $-1 \le x \le 0$ (M1). At each such $x$ the vertical height of the region is $(2 + \sqrt{1+x}) - (2 - \sqrt{1+x}) = 2\sqrt{1+x}$, so $A = \int_{-1}^{0} 2\sqrt{1+x}\\,dx = \left[\frac43(1+x)^{3/2}\right]_{-1}^{0} = \frac43(1 - 0) = \frac43$ (A1), agreeing with part (b).</p>
+<p>(d) The natural variable here is $y$, because the curve is supplied as $x$ in terms of $y$ and the region is bounded by the y-axis, so slices taken horizontally have a width given directly by the equation (M1). Integrating with respect to $x$ is still possible, as part (c) shows, but it requires solving a quadratic, choosing between two branches, and integrating a square root - three extra steps, each of which is an opportunity for error (A1). Nothing about the problem becomes impossible, so this is a question of economy rather than solubility: the wrong choice costs effort and reliability, not correctness (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award (M1) for setting $x = 0$ and factorising, (A1) for $y = 1$ and $y = 3$, then (M1) for locating the vertex by $\frac{dx}{dy} = 0$ or by completing the square and (A1) for $(-1, 2)$. Note that differentiating with respect to $y$ is the correct move for the vertex, and a candidate who writes $\frac{dy}{dx} = 0$ has the variables swapped; allow the mark if the vertex is nonetheless located correctly, since the geometry rescues the algebra. In (b) the crucial mark is (M1) for recognising that $x$ is negative across the region and so taking $-x$ as the width; a candidate who integrates $x$ directly obtains $-\frac43$ and loses (A1) but should keep the method marks. Award (M1) for setting up the integral with the correct limits and (M1) for the integration itself. Allow $\frac43$ or 1.33. In (c) award (M1) for the two branches, (M1) for the limits $-1 \le x \le 0$ and the height $2\sqrt{1+x}$, and (A1) for the value; a candidate who integrates only one branch obtains $\frac23$ and forfeits (A1); the same error in the y-integral, integrating from $y = 1$ to $y = 3$ without the modulus, produces $-\frac43$. In (d) the distinction required is between \u201charder\u201d and \u201cimpossible\u201d: credit answers that say the y-integral is one line against three steps, and do not credit answers that claim the x-integral cannot be done. An answer that notes the region is bounded by the y-axis and therefore that horizontal strips have a width read straight off the equation has identified the deciding feature and should be credited fully even if the wording is brief.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Area questions are settled by one decision made before any integration: which way to slice. Slice vertically and each strip has height $y_{top} - y_{bottom}$ and width $dx$; slice horizontally and each strip has width $x_{right} - x_{left}$ and height $dy$. Both give the same number, but the work involved can differ enormously depending on which functions are easiest to write down.</p>
+<p>Here the curve arrives as $x = y^2 - 4y + 3$ and the boundary is the y-axis, so horizontal slicing is immediate: at height $y$ the strip runs from the curve to the axis, its width is $|x|$, and the limits are the two axis intercepts $y = 1$ and $y = 3$. One polynomial integral, one number, $\frac43$. The modulus matters - on $1 &lt; y &lt; 3$ the quadratic is negative, so the curve lies left of the axis and the width is $-x$, not $x$. Forgetting it gives $-\frac43$, and the sign of an area is always worth a glance.</p>
+<p>Vertical slicing works, and part (c) is there to prove it: solving the quadratic gives two branches $y = 2 \pm \sqrt{1+x}$, the region spans $-1 \le x \le 0$, and the height of each strip is the difference of the branches, $2\sqrt{1+x}$. The integral is still elementary, but three things had to be established first that horizontal slicing never needed - the domain, the branch assignment, and which branch is on top. That is the real cost of the wrong variable: not impossibility but exposure to error.</p>
+<p>The general rule is that the variable to integrate with respect to is the one in which the bounding curves are already expressed, and the axis named in the question is usually the tell. \u201cArea enclosed by the curve and the y-axis\u201d is practically an instruction to integrate in $y$. Exchanging the roles of $x$ and $y$ is a reflex worth building, because it is also the standard trick for finding the area between a curve and its inverse, and for volumes of revolution about the y-axis, where the same decision recurs one dimension up.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 5: Calculus — AHL 5.17 Area enclosed by a curve and the y-axis</dd></div>
+  <div><dt>Challenge lever</dt><dd>The curve is given as $x$ in terms of $y$, so the area falls out of a one-line integral in $y$ and requires a square root plus a branch decision if it is attempted in $x$. Which variable is the natural one is decided by how the curve is presented, and getting it backwards turns a single polynomial integral into two.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 5.17 (Area of the region enclosed by a curve and the y-axis: integration with respect to y, and the corresponding definite integral)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 5.17 bullet on the area enclosed by a curve and the y-axis, with a sideways parabola whose intercepts and vertex are integers so the two routes can be compared cleanly.</dd></div>
+  <div><dt>Verification</dt><dd>Intercepts and vertex from the factorised and completed-square forms; the area computed by integrating in y and independently by integrating the difference of the two branches in x; both checked against a 200000-interval Simpson quadrature.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_18N_1_SL_TZ0_S_6 (similarity 0.024)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL5.17-401 (similarity 0.021)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

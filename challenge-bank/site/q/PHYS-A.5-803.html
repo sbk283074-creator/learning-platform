@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.5-803 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A.5 Galilean and special relativity</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.5-803</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.5-803" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.5-803">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.5 (Galilean and special relativity: Lorentz transformation; relativity of simultaneity; length contraction)</span><span class="chip">P2</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A train of proper length four hundred and eighty metres moves to the right at nought point six c past a platform. Lightning strikes both ends at the same instant in the platform frame; a passenger sits at the midpoint."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="40" y1="186" x2="430" y2="186" stroke="#1e293b" stroke-width="1.6"/><text x="40" y="202" text-anchor="start" font-size="10.5" fill="#334155">platform frame $S$</text><line x1="40" y1="186" x2="32" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="66" y1="186" x2="58" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="92" y1="186" x2="84" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="118" y1="186" x2="110" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="144" y1="186" x2="136" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="170" y1="186" x2="162" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="196" y1="186" x2="188" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="222" y1="186" x2="214" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="248" y1="186" x2="240" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="274" y1="186" x2="266" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="300" y1="186" x2="292" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="326" y1="186" x2="318" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="352" y1="186" x2="344" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="378" y1="186" x2="370" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="404" y1="186" x2="396" y2="196" stroke="#94a3b8" stroke-width="1"/><line x1="430" y1="186" x2="422" y2="196" stroke="#94a3b8" stroke-width="1"/><rect x="110" y="104" width="262" height="46" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="241" y="132" text-anchor="middle" font-size="10.5" fill="#1e40af">train  $L_0 = 480$ m</text><circle cx="241" cy="118" r="3.2" fill="#1e40af" stroke="#1e40af" stroke-width="0"/><line x1="110" y1="100" x2="110" y2="70" stroke="#dc2626" stroke-width="1.6"/><polyline points="99,40 114,62 105,62 119,88" fill="none" stroke="#dc2626" stroke-width="1.8"/><text x="110" y="60" text-anchor="middle" font-size="10.5" fill="#dc2626">rear</text><line x1="372" y1="100" x2="372" y2="70" stroke="#dc2626" stroke-width="1.6"/><polyline points="361,40 376,62 367,62 381,88" fill="none" stroke="#dc2626" stroke-width="1.8"/><text x="372" y="60" text-anchor="middle" font-size="10.5" fill="#dc2626">front</text><text x="241" y="232" text-anchor="middle" font-size="10.5" fill="#334155">both strikes occur at $t = 0$ in $S$; the train is $384$ m long in $S$</text></g></svg><figcaption>The train at the instant of the strikes in the platform frame $S$. The rear and front ends are struck at the same time $t = 0$ in $S$; the passenger is at the midpoint of the train.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A train of proper length $L_0 = 480$ m moves at a constant speed of $0.60c$ along a straight platform. Two lightning strikes hit the train, one at the rear end and one at the front end. Clocks at rest on the platform, synchronised in the platform frame $S$, record both strikes at the same time, and observers on the platform agree that the two strikes are separated by the full length of the moving train. A passenger sits at the midpoint of the train, at rest in the train frame $S'$. Take the direction of motion of the train as positive, and take $t = t' = 0$ at the instant the rear strike occurs at the origin.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the Lorentz factor for the train and the separation of the two strikes as measured in the platform frame.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Using the Lorentz transformation $t' = \gamma\left(t - \frac{vx}{c^{2}}\right)$, determine the time interval between the two strikes in the train frame and state which strike happens first for the passenger.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Show that the passenger receives the flash from the front strike $0.960$ $\mu$s before the flash from the rear strike.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine the interval between the same two receptions as measured in the platform frame, and explain why it is not the value found in (c).</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="PHYS-A.5-803">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A train of proper length $L_0 = 480$ m moves at a constant speed of $0.60c$ along a straight platform. Two lightning strikes hit the train, one at the rear end and one at the front end. Clocks at rest on the platform, synchronised in the platform frame $S$, record both strikes at the same time, and observers on the platform agree that the two strikes are separated by the full length of the moving train. A passenger sits at the midpoint of the train, at rest in the train frame $S&#x27;$. Take the direction of motion of the train as positive, and take $t = t&#x27; = 0$ at the instant the rear strike occurs at the origin.
+
+(a) Determine the Lorentz factor for the train and the separation of the two strikes as measured in the platform frame. [3 marks] (Determine)
+(b) Using the Lorentz transformation $t&#x27; = \gamma\left(t - \frac{vx}{c^{2}}\right)$, determine the time interval between the two strikes in the train frame and state which strike happens first for the passenger. [4 marks] (Determine)
+(c) Show that the passenger receives the flash from the front strike $0.960$ $\mu$s before the flash from the rear strike. [3 marks] (Show that)
+(d) Determine the interval between the same two receptions as measured in the platform frame, and explain why it is not the value found in (c). [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) $\gamma = \frac{1}{\sqrt{1 - 0.60^{2}}} = 1.25$ (A1). The train is moving, so the platform measures its length contracted: $L = \frac{L_0}{\gamma} = \frac{480}{1.25} = 384$ m (M1)(A1). The two strikes are therefore 384 m apart in $S$.</p>
+<p>(b) In $S$ the rear strike is at $x = 0$, $t = 0$ and the front strike is at $x = 384$ m, $t = 0$. Applying $t' = \gamma\left(t - \frac{vx}{c^{2}}\right)$ (M1): the rear strike gives $t' = 0$, and the front strike gives<br>$t' = 1.25\left(0 - \frac{1.8e+08 \times 384}{(3.00 \times 10^{8})^{2}}\right) = 9.6 \times 10^{-7}$ s (A1).<br>So in the train frame the front strike happens $0.96$ $\mu$s *before* the rear strike (A1): events that are simultaneous in $S$ and separated along the direction of motion are not simultaneous in $S'$ (A1). The negative sign is the whole point of the question and is not a slip to be tidied away.</p>
+<p>(c) In $S'$ the passenger is $240$ m from each end, so each flash takes $\frac{240}{3.00 \times 10^{8}} = 0.8$ $\mu$s to reach her (M1). The front flash left at $t' = -0.96$ $\mu$s and arrives at $-0.16$ $\mu$s; the rear flash left at $t' = 0$ and arrives at $0.8$ $\mu$s (A1). Since both flashes travel equal distances to the same observer, the arrival difference equals the departure difference, $0.960$ $\mu$s (A1) (AG).</p>
+<p>(d) In $S$ the passenger starts at $x = 192$ m and moves at $0.60c$. The front flash, travelling back towards her, meets her where $384 - ct = 192 + 0.60ct$, giving $t = 0.4$ $\mu$s at $x = 264$ m (M1)(A1). The rear flash, catching up, meets her where $ct = 192 + 0.60ct$, giving $t = 1.6$ $\mu$s at $x = 480$ m (A1). The platform therefore puts $1.2$ $\mu$s between the two receptions (A1).<br>It differs from (c) because the two receptions occur at *different places* in $S$, separated by $216$ m, so $S$ is not measuring a proper time; $S'$ is, because in the train frame both flashes arrive at the same observer. The invariant $c^{2}\Delta t^{2} - \Delta x^{2}$ confirms it: $S$ gives $82944$ m$^2$ and $S'$ gives $(3.00 \times 10^{8} \times 9.6e-07)^{2} - 0 = 82944$ m$^2$.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) Accept $\gamma = 1.25$ quoted without the square root only if the contraction is then used correctly. Watch for the candidate contracting the wrong way and reporting $600$ m: that is the commonest single error in the item and should be followed through, not corrected, in later parts.<br>(b) The (M1) is for writing the transformation with the $vx/c^{2}$ term present; a candidate who writes only $\Delta t' = \gamma \Delta t$ has discarded the term the item is testing and earns nothing here. Allow either sign convention provided the frame is stated, but do not award the 'which first' mark to a candidate whose own sign convention says the opposite of their stated order.<br>(c) The insight being rewarded is that equal distances to one observer make the arrival difference equal the departure difference. A candidate who recomputes both light paths in $S'$ is doing more work than needed and should be credited fully.<br>(d) Award (M1) for a correct meeting-point equation in either direction. The explanation mark requires the words 'different places' or an equivalent statement about proper time; 'relativity' alone is not an explanation. Do not penalise a candidate who quotes the invariant interval - it is a legitimate independent check - but note that the syllabus route is the two meeting-point equations.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item exists because 'simultaneous' is a word students use without noticing that it has a frame attached. Nothing in the stem says the strikes are simultaneous; it says the *platform clocks* record them at the same time, which is a statement about one frame, and a careful reader is meant to hear the qualification.</p>
+<p>Once that is heard, there are three intervals on the table and the item asks for each in turn. The strikes are $0.960$ $\mu$s apart in the train frame. The two flashes reach the passenger $0.960$ $\mu$s apart in that same frame - the same number, and deliberately so, because the passenger is equidistant from the two ends, which is exactly why the two coincide. And the platform, watching the same two receptions happen at two different places, puts $1.20$ $\mu$s between them. A candidate who has not separated those three will almost certainly produce $1.20$ $\mu$s for part (b), because it is the number that falls out of the kinematics they can actually picture.</p>
+<p>The invariant quantity is doing quiet work here. Both frames must agree on $c^{2}\Delta t^{2} - \Delta x^{2}$, and they do: $82944$ m$^2$ either way, which is $288^{2}$, and $288$ m is the distance light covers in $0.960$ $\mu$s. That is the check that makes the item safe to publish with these numbers - the platform value and the train value are not two independent answers that happen to be different, they are one invariant seen from two sides.</p>
+<p>The numbers were chosen so that the three intervals are close but distinguishable: $0.960$, $0.960$ and $1.20$ $\mu$s. Had the speed been $0.99c$ the effects would be dramatic and every candidate would spot them; at $0.20c$ they would be lost in rounding. $0.60c$ is the speed at which the arithmetic is clean ($\gamma$ is exactly $1.25$), the contracted length is a whole number of metres, and the trap still bites.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A.5 Galilean and special relativity</dd></div>
+  <div><dt>Challenge lever</dt><dd>Three different time intervals are available for the asking - how far apart the strikes are in the train frame, how far apart the two flashes are when they reach the passenger, and how far apart those same two receptions are on the platform - and the item asks for all three without ever announcing that they are different numbers.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.5 (Galilean and special relativity: Lorentz transformation; relativity of simultaneity; length contraction)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the A.5 bullets on the Lorentz transformation and the relativity of simultaneity, with the speeds chosen so that the contracted length and the Lorentz factor are both exact.</dd></div>
+  <div><dt>Verification</dt><dd>The strike separation is recomputed three ways - directly from the Lorentz transformation, from the invariant interval taken in the train frame, and from the invariant interval taken in the platform frame - and all agree. The reception times in both frames are recomputed by solving the meeting-point equations numerically from the givens.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2019Nov_HL_q29 (similarity 0.009)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-3.13-401 (similarity 0.009)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

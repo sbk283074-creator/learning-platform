@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-C.4-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>C.4 Standing waves and resonance</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-C.4-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-C.4-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-C.4-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme C: Wave behaviour</span><span class="chip chip-key">C.4 (Standing waves and resonance: the boundary conditions for strings and air columns, and the harmonics of pipes closed at one end and open at both ends)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Explain</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tube closed at one end showing the harmonics that were observed and the fundamental that was missed"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="120" y="60" width="300" height="26" fill="#f1f5f9" stroke="#2563eb" stroke-width="1.6" rx="2"/><line x1="120" y1="60" x2="120" y2="86" stroke="#2563eb" stroke-width="3"/><text x="112" y="96" text-anchor="start" font-size="10" fill="#2563eb">closed</text><text x="430" y="96" text-anchor="start" font-size="10" fill="#2563eb">open</text><text x="210" y="40" text-anchor="middle" font-size="12" fill="#1e293b">L</text><line x1="120" y1="73" x2="420" y2="73" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 3"/><text x="200" y="130" text-anchor="middle" font-size="10.5" fill="#dc2626">not detected: 60 Hz</text><text x="200" y="150" text-anchor="middle" font-size="10.5" fill="#059669">180 Hz  (third harmonic)</text><text x="200" y="170" text-anchor="middle" font-size="10.5" fill="#059669">300 Hz  (fifth harmonic)</text><text x="200" y="190" text-anchor="middle" font-size="10.5" fill="#059669">420 Hz  (seventh harmonic)</text><text x="200" y="110" text-anchor="middle" font-size="10" fill="#475569">signal generator limited to frequencies above 150 Hz</text></g></svg><figcaption>The air column and the four lowest resonances at this length, with the fundamental lying below the range of the signal generator.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A student investigates the resonances of an air column in a vertical tube using a loudspeaker driven by a signal generator. The generator cannot produce a frequency below 150 Hz. The speed of sound in the air is 340 m per s.</p>
+<p>The three lowest resonances that the student can detect are at 180 Hz, 300 Hz and 420 Hz. No resonance is detected at any other frequency between 180 Hz and 420 Hz, and none between 150 Hz and 180 Hz.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine the spacing between consecutive resonances and hence the fundamental frequency of the air column.</p> <em>(Determine)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>Determine the length of the tube, showing clearly how you decided whether the tube is open at both ends or closed at one end.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Explain why the fundamental frequency does not appear among the student's measurements and determine the next resonance above 420 Hz.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the wavelength of the standing wave in the tube at the lowest detected resonance.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-C.4-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A student investigates the resonances of an air column in a vertical tube using a loudspeaker driven by a signal generator. The generator cannot produce a frequency below 150 Hz. The speed of sound in the air is 340 m per s.
+
+The three lowest resonances that the student can detect are at 180 Hz, 300 Hz and 420 Hz. No resonance is detected at any other frequency between 180 Hz and 420 Hz, and none between 150 Hz and 180 Hz.
+
+(a) Determine the spacing between consecutive resonances and hence the fundamental frequency of the air column. [4 marks] (Determine)
+(b) Determine the length of the tube, showing clearly how you decided whether the tube is open at both ends or closed at one end. [5 marks] (Determine)
+(c) Explain why the fundamental frequency does not appear among the student&#x27;s measurements and determine the next resonance above 420 Hz. [3 marks] (Explain)
+(d) Determine the wavelength of the standing wave in the tube at the lowest detected resonance. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Successive resonances of any air column differ by $\frac{v}{2L}$, whether the ends are open or closed, so the spacing carries information about the length but not about the boundary conditions (A1). From the data, consecutive resonances are $300 - 180 = 120$ Hz and $420 - 300 = 120$ Hz apart, so the spacing is 120 Hz (A1). For a tube closed at one end only odd harmonics occur and consecutive allowed frequencies differ by $2f_1$ (M1), giving $f_1 = \frac{120}{2} = 60$ Hz (A1).</p>
+<p>(b) First rule out an open tube. If the tube were open at both ends, all integer multiples of the fundamental would be resonances, and consecutive resonances would differ by $f_1$, so $f_1 = 120$ Hz (M1). The resonances would then be 120, 240, 360 and 480 Hz, and 180 Hz is not among them - yet 180 Hz was measured (A1). An open tube is therefore impossible. Taking $f_1 = 60$ Hz, the allowed frequencies of a closed tube are $f_1, 3f_1, 5f_1, ...$ = 60, 180, 300, 420, 540 Hz; all three measured frequencies appear, consecutive in this list, and none is missing between 150 and 420 Hz (M1). This confirms the tube is closed at one end (A1). Its length follows from $f_1 = \frac{v}{4L}$: $L = \frac{340}{4 \times 60} = 1.42$ m (A1).</p>
+<p>Note that the candidate lengths $L = 0.472$ m from treating 180 Hz as the fundamental, and $L = 0.708$ m from treating the 120 Hz spacing as the fundamental, both fail this consistency test: they predict allowed frequencies of 180, 540, 900 Hz and 120, 360, 600 Hz respectively, neither of which contains 300 Hz.</p>
+<p>we cannot do better than this - and the comparison is driven entirely by the consistency test applied here.</p>
+<p>(c) The fundamental is 60 Hz, which lies below the 150 Hz lower limit of the signal generator, so it could not be driven even though the tube supports it (M1)(A1). Above 420 Hz the next allowed frequency is $9f_1 = 9 \times 60 = 540$ Hz (A1).</p>
+<p>(d) At the lowest detected resonance the pipe contains three quarters of a wavelength, since it is the third harmonic (M1). So $\frac{3\lambda}{4} = L$, giving $\lambda = \frac{4L}{3} = \frac{4 \times 1.42}{3} = 1.89$ m (A1). Checking, $f\lambda = 180 \times 1.89 = 340$ m per s, consistent with the given speed of sound (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>The reasoning in (b) is worth more than the number, so distribute marks accordingly: one mark for identifying what the spacing can and cannot decide, one for ruling out the open tube with a concrete contradiction, one for confirming the closed tube admits all three frequencies, and one for the length itself. A candidate who simply states $L = 1.42$ m without any discussion of the end condition earns the final mark only. Do not penalise the statement that an open tube would give $f_1 = 120$ Hz even though it is eventually rejected - it is the right starting point for the elimination. In (c) accept any clear reference to the generator's lower limit; candidates who claim the fundamental does not exist should be pushed back to part (a). In (d) allow the equivalent route through the longest wavelength: $\lambda_{max} = 4L = 5.67$ m at 60 Hz, so the third harmonic has $\lambda = \lambda_{max}/3$. Penalise candidates who use $\lambda = 4L$ directly for the 180 Hz resonance, mistaking it for the fundamental - that reintroduces the error from part (b).</p>
+<p>It is worth being explicit about what separates a correct script from an incorrect one here, because both arrive at a length. The candidate who writes down 'consecutive resonances differ by v/2L, so L = 1.42 m' and stops has used half of the data and none of the reasoning; the spacing really is 120 Hz in both conceivable end conditions, and a mark scheme cannot distinguish that answer from a guess. Insist on seeing the membership test: the quoted three frequencies must all appear in the harmonic series the candidate has chosen. Candidates who draw the air column with a node at the closed end and an antinode at the open one, then count quarter-wavelengths, are doing the same work geometrically and should be credited equally even if the algebra never appears.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The single most useful fact in this item is the one that makes it hard: consecutive resonances of a pipe are spaced by $v/2L$ regardless of whether the ends are open or closed. Closing one end does not change the spacing at all - it deletes every other harmonic. So the interval is silent about the boundary condition, and the information has to come from somewhere else. It comes from the absolute positions of the lines, not their separation: only one fundamental makes all three measured frequencies members of the series.</p>
+<p>Frustrating as this looks, it is exactly how spectroscopy works in practice. You never see a spectral series starting at its first member - the detector has a range, the atmosphere absorbs some bands, one line is too weak. What you do have is the requirement that every observed line fit the same pattern, and that requirement is usually enough to pin down numbering you were never told. The same reasoning recovers the Rydberg formula from a handful of Balmer lines, and identifies which rotational transition produced a microwave absorption line.</p>
+<p>There is a smaller lesson in part (d) worth naming. Having once found $L$, every wavelength follows from the harmonic number alone, and checking that $f\lambda$ still gives 340 m per s costs four seconds. Cross-checks like this are not decoration: they are the only defence against an answer that is self-consistent with a wrong assumption, which is the hardest kind of error to spot from inside.</p>
+<p>Notice also how little the question actually gave you. Three frequencies, a speed, and a statement about the lower limit of the generator - nothing else. Everything else, including the fact that the tube is closed at one end, had to be inferred properly. Items that withhold the parameters rather than the answers ask a different kind of question, and the way in is nearly always to write down what would be true in each competing case and look for the contradiction.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme C: Wave behaviour — C.4 Standing waves and resonance</dd></div>
+  <div><dt>Challenge lever</dt><dd>The end condition is not stated, and the three frequencies given are not the first three resonances anybody would expect. Two different assumptions about the ends produce the same spacing, so the spacing alone settles nothing; what settles it is that every observed frequency must be an allowed harmonic of the chosen fundamental.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>C.4 (Standing waves and resonance: the boundary conditions for strings and air columns, and the harmonics of pipes closed at one end and open at both ends)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the C.4 bullets on the harmonics of air columns, with the frequencies chosen so that the open and closed interpretations give the same spacing but only one contains all three lines, and with a generator cut-off of 150 Hz to explain the missing fundamental.</dd></div>
+  <div><dt>Verification</dt><dd>The three frequencies are checked against both harmonic series independently, the rejected candidate lengths are tested by regenerating their allowed frequency sets, and every wavelength is re-derived and cross-multiplied by its frequency to recover the speed of sound.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2025Nov_1A_TZ1_q21 (similarity 0.016)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-C.4-201 (similarity 0.018)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

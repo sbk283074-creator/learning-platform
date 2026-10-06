@@ -51,16 +51,18 @@ their own curve from the same expression the markscheme integrates, so the pictu
 drift apart: Batch 23's two unbounded tails are plotted from `1/x**2` and `1/sqrt(x)`, the very
 integrands whose antiderivatives the answer evaluates.
 Coverage is tracked as a **ratchet**: `difficulty_audit.py` holds a bank-wide floor
-(`FIGURE_COVERAGE_FLOOR`, now **0.32**) that may rise but may never fall, so a later batch cannot add
+(`FIGURE_COVERAGE_FLOOR`, now **0.44**) that may rise but may never fall, so a later batch cannot add
 text-only items and let the share sag back. Batch 26 raised it from 0.25 to 0.27; Batch 27 to 0.28;
 Batch 28 to 0.29, because all five of its items carry a hand-authored figure, which moved coverage to
 94/320 = 29.4%; Batch 29 to **0.30**, because four of its five do, which moved coverage to
 98/325 = 30.2%; Batch 30 to **0.31**, because **all six** of its items do, which moved coverage to
-104/331 = 31.4%; and Batch 31 to **0.32**, because **all six** of its items do again, which moved coverage
-to 110/337 = 32.6%. That leaves
-**6 non-figure items of headroom** (110/343 = 32.07% still passes; 110/344 = 31.98% fails), so a
-plain-text batch is effectively ruled out — the ratchet has reached the point where it forces the issue
-rather than merely encouraging it. Batches 27 and 28 were both aimed by reading the per-subject column
+104/331 = 31.4%; Batch 31 to **0.32**, because **all six** of its items do again, which moved coverage
+to 110/337 = 32.6%; and Batch 42 to **0.44**, because four of its eight do, which moved coverage to
+192/435 = 44.1%. The 0.32 value then stood while coverage climbed to 43.8% over the next ten waves, which
+left the floor so far below the bank that a wave carrying **no** figure at all would still have cleared it
+— 188/435 = 43.2% against a floor of 32%. A ratchet that cannot be tripped is not a ratchet, so it was
+reset to the measured share: 192/435 = 44.1% passes, and an eight-item wave with no figures at all
+(192/443 = 43.34%) now fails. Batches 27 and 28 were both aimed by reading the per-subject column
 rather than the gap line, which never prints because no subject is below target. Batch 28 went further
 and chose its five items by **paper structure**: CS P1 Section A carries 56 of that paper's 80 marks, but
 it held only 12 of the bank's 44 CS P1 items, and five Theme A nodes — A1.4, A2.4, A3.3, A3.4 and A4.4 —
@@ -76,12 +78,20 @@ both Paper 1 and Paper 2**, but the bank held only **5% of P1's marks and 6% of 
 a bank of extended-response questions almost end to end. Its six items are short-response Section A
 questions on nodes that had no figure, taking P1 Section A from 7 items to 10 (5% → 7% of P1's marks) and
 P2 Section A from 2 to 5 (6% → 9%), and Maths's figure share from **18% to 22%**.
+Batch 42 went back to the same column a third time and found the gap one level below the section:
+**Topic 1 "Number and algebra" held no Section A item at all** — its 32 items sat on P1 Section B (13),
+P3 (11), P2 Section B (5) and three unlabelled — and two of its nodes, 1.3 (geometric sequences and
+series) and 1.5 (laws of exponents), had no item anywhere in the bank, although `coverage.py` read 100%
+because other items mention them in passing. Its eight items are six-mark Section A questions on Topic 1,
+four on P1 A and four on P2 A, taking P1 Section A from 10 items / 65 marks to **14 / 89** (6.0% → 8.1%
+of P1's marks) and P2 Section A from 5 / 49 to **9 / 73** (6.0% → 8.6%). They are sourced from 高考 (4),
+竞赛 (2) and A-Level (2), and they carry eight distinct difficulty levers.
 The per-subject companion
 (`FIGURE_SUBJECT_TARGET = 0.15`) is *reported* rather than enforced, and no subject prints a gap:
-**CS 48%, Physics 39%, Maths 22%, BM 21%**.
+**CS 57%, Physics 54%, Maths 35%, BM 21%**.
 
-**Sourcing is recorded, not claimed.** 128 items are drawn from other syllabuses — 高考, 强基, 竞赛,
-A-Level, Further Maths, AP, 新加坡 A-Level, four from IB itself, and six recorded as `other` — and each names
+**Sourcing is recorded, not claimed.** 166 items are drawn from other syllabuses — 高考, 强基, 竞赛,
+A-Level, Further Maths, AP, 新加坡 A-Level, four from IB itself, and seven recorded as `other` — and each names
 `provenance.resource_origin` and
 `provenance.adaptation`.
 Adaptation means at least two of context, structure, given-vs-asked and reasoning chain change, so the
@@ -98,10 +108,10 @@ What the audit reports today:
 
 | | now | at the 2026-09-13 baseline |
 |---|---|---|
-| items with evidence for the label | **260 / 345** | 0 / 172 |
+| items with evidence for the label | **350 / 435** | 0 / 172 |
 | difficulty 5 with no evidence | **0** | 79 |
 | labels the evidence does not permit | **0** | — |
-| items claiming difficulty 5 | 44% | 46% |
+| items claiming difficulty 5 | 48% | 46% |
 | items claiming difficulty 3 | **1%** | 0% |
 
 The evidence row is now the story, and it is the intended one. What changed on 2026-09-13 is not the

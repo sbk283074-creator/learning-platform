@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.15-801 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 1.15 Proof by mathematical induction</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.15-801</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.15-801" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.15-801">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.15 (Proof by mathematical induction, including the requirement to establish a base case and to prove the inductive step)</span><span class="chip">P1</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Prove</span><span class="chip">Explain</span><span class="chip">Determine</span></div>
+
+
+<section id="q-print">
+<h2>Question</h2>
+<p>Consider the statement $P(n)$: $\\,2^n &gt; n^3$, where $n$ is a positive integer.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that $P(1)$ is true but $P(2)$ is false, and determine the smallest integer $n \ge 2$ for which $P(n)$ becomes true again.</p> <em>(Show that)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>Prove by mathematical induction that $P(n)$ is true for every integer $n \ge 10$, showing explicitly that your inductive step is valid.</p> <em>(Prove)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Explain why the induction cannot be started at $n = 1$ even though $P(1)$ holds, and state what must be true of a base case for the method to work.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the smallest integer $N$ such that $2^n &gt; n^4$ for every integer $n \ge N$.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="MATH-AHL1.15-801">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Consider the statement $P(n)$: $\\,2^n &gt; n^3$, where $n$ is a positive integer.
+
+(a) Show that $P(1)$ is true but $P(2)$ is false, and determine the smallest integer $n \ge 2$ for which $P(n)$ becomes true again. [4 marks] (Show that)
+(b) Prove by mathematical induction that $P(n)$ is true for every integer $n \ge 10$, showing explicitly that your inductive step is valid. [5 marks] (Prove)
+(c) Explain why the induction cannot be started at $n = 1$ even though $P(1)$ holds, and state what must be true of a base case for the method to work. [3 marks] (Explain)
+(d) Determine the smallest integer $N$ such that $2^n &gt; n^4$ for every integer $n \ge N$. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) $P(1)$ reads $2^1 &gt; 1^3$, that is $2 &gt; 1$, which is true (A1). $P(2)$ reads $2^2 &gt; 2^3$, that is $4 &gt; 8$, which is false (A1). Testing successive values: $2^3 = 8 &lt; 27$, $2^4 = 16 &lt; 64$, $2^5 = 32 &lt; 125$, $2^6 = 64 &lt; 216$, $2^7 = 128 &lt; 343$, $2^8 = 256 &lt; 512$, $2^9 = 512 &lt; 729$, while $2^{10} = 1024 &gt; 1000 = 10^3$ (M1). The statement therefore first becomes true again at $n = 10$ (A1).</p>
+<p>(b) Base case: $P(10)$ is $1024 &gt; 1000$, which is true (A1).<br>Inductive step: assume $P(k)$ holds for some integer $k \ge 10$, so $2^k &gt; k^3$ (M1). Then $2^{k+1} = 2 \times 2^k &gt; 2k^3$ (M1). To conclude $P(k+1)$, namely $2^{k+1} &gt; (k+1)^3$, it suffices that $2k^3 \ge (k+1)^3$, which rearranges to $\left(1 + \frac{1}{k}\right)^3 \le 2$ (M1). Since $\left(1 + \frac{1}{k}\right)^3$ decreases as $k$ increases, and at $k = 4$ it equals $1.25^3 = 1.953 \le 2$, the inequality holds for every $k \ge 4$ and hence certainly for every $k \ge 10$ (A1). Therefore $P(k) \Rightarrow P(k+1)$ for all $k \ge 10$, and by induction $P(n)$ holds for all $n \ge 10$ (A1).</p>
+<p>(c) Induction propagates truth from the base case through the step, so both must hold (M1). Here $P(1)$ is true but the step from $n = 1$ to $n = 2$ fails: $P(1)$ gives only $2^2 &gt; 2 \times 1^3 = 2$, which is far weaker than the $2^3$ needed (A1). A base case must be a value at which the statement is true *and* from which every subsequent value can be reached by valid steps; truth alone is not sufficient (A1).</p>
+<p>(d) Testing near where the curves cross: $2^{16} = 65536$ and $16^4 = 65536$, so the two are exactly equal at $n = 16$ and the inequality is not satisfied there (M1). At $n = 15$, $2^{15} = 32768 &lt; 50625 = 15^4$, and at $n = 17$, $2^{17} = 131072 &gt; 83521 = 17^4$ (M1). Since $2^n$ grows faster than $n^4$ once past the crossing, the inequality holds for every $n \ge 17$ and fails at $n = 16$, so $N = 17$ (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) insist on explicit evaluation at n = 10 rather than a pattern; candidates who say 'it becomes true later' without identifying where lose the final mark. Allow a graphical or calculator-supported search in (d) where technology is permitted, but note that a search alone does not prove the inequality persists - credit the observation that the ratio $2^n/n^4$ is increasing for large n, or an inductive argument mirroring part (b), for full marks. In (b) the crucial mark is the auxiliary inequality: candidates who assert $2k^3 \ge (k+1)^3$ without justification should be asked for it, and (A1) withheld until it appears. Candidates who verify it only at k = 10 rather than for all k at least 10 have proved the step for one value only and lose that mark - push them to observe that the left side is decreasing in k. Do not penalise the use of decimals such as 1.953 provided the comparison with 2 is explicit. In (c) require the distinction between 'the statement is true' and 'the step works'; answers that merely repeat the base case are worth nothing. A frequent partial answer in (b) is a proof that starts at $n = 10$ but justifies the auxiliary inequality only at $k = 10$; treat this as proving the step for a single value and withhold one mark, since the whole point is that it must hold along the entire chain. Candidates who restart the induction at $n = 2$ because $P(2)$ fails, or who try to prove the false statement for all $n$, should not be penalised twice: award what is correct in the algebra and mark the conclusion wrong once.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item exists to break a specific habit: treating the base case as whichever value makes the algebra easiest, usually one. Induction is not 'check n = 1 and hope'. It is a chain, and a chain is only as strong as every link between the first case and the ones you care about. Here the statement happens to be true at n = 1 and false for the next eight integers, which means the link from 1 to 2 is broken even though both ends of it are individually fine.</p>
+<p>That is worth stating in general terms. An induction proof carries two hypotheses, not one: the statement holds at the base case, and the step is valid for every value from the base case onward. Examiners rarely punish a candidate for ignoring the second, because in most textbook items the step works everywhere and so checking it feels like pedantry. This is precisely the case where it is not pedantry. The auxiliary inequality needed here - that $(1 + 1/k)^3$ falls below 2 from k = 4 onward - has to be established for all relevant k, and quoting it at a single value proves nothing.</p>
+<p>Part (d) is a small bonus with the same flavour. Exponential growth eventually beats any fixed power, but 'eventually' has a definite address: for the fourth power the crossing is at n = 16, where the two sides are exactly equal - a coincidence that makes the boundary case visible and is far more instructive than a search that merely brackets it. The general lesson is to locate boundaries exactly when you can, because the boundary case is where the statement changes its truth value and therefore where understanding lives. It is also the case where a strict and a non-strict inequality part company: at $n = 16$ the statement $2^n &gt; n^4$ is false purely because of the equality, so a candidate who works throughout with $\ge$ will place the boundary one integer too early and should be told exactly why.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — AHL 1.15 Proof by mathematical induction</dd></div>
+  <div><dt>Challenge lever</dt><dd>The statement is true at n = 1, false for the next eight values, and true again from n = 10 onward. Induction therefore has to be started at a base case that is not the first case, and the step itself only works above a threshold that has to be found rather than assumed.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 1.15 (Proof by mathematical induction, including the requirement to establish a base case and to prove the inductive step)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 1.15 bullet on proof by induction, with the inequality chosen so that it is true at n = 1, false on 2 to 9, and true again from 10, forcing a base case away from the first case.</dd></div>
+  <div><dt>Verification</dt><dd>Truth of the statement is enumerated for n from 1 to 20 to locate the first true case; the auxiliary inequality is checked at the threshold k = 4 and confirmed monotone; and the crossing for the fourth power is verified by evaluating both sides at 15, 16 and 17 and confirming exact equality at 16.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>CS_HL_P1_2017Nov_q06 (similarity 0.012)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL1.15-102 (similarity 0.056)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

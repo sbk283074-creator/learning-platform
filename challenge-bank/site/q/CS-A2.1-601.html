@@ -25,7 +25,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <body>
 <header class="site"><div class="wrap">
   <a class="brand" href="../index.html">IB Challenge Bank</a>
-  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../business-management-sl/index.html">BM SL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
 </div></header>
 <main><div class="wrap">
 
@@ -62,7 +62,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 (d) Two upgrades are proposed: route the traffic so that the round-trip time is halved, or improve the network so that the loss probability is halved. Determine the throughput produced by each and state which is the more effective. [2 marks] (Determine)
 (e) An engineer proposes achieving the 20 Mbit/s requirement by using packets with four times the MSS, leaving $p = 0.01$ unchanged. Evaluate this proposal. [3 marks] (Evaluate)</div>
 </div>
-<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> The window is $W = 1.22 / \\sqrt{0.01} = 1.22 / 0.1 = 12.2$ packets <strong>(M1)</strong>, so about<br>twelve full segments are acknowledged per round trip. The throughput is</p>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> The window is $W = 1.22 / \sqrt{0.01} = 1.22 / 0.1 = 12.2$ packets <strong>(M1)</strong>, so about<br>twelve full segments are acknowledged per round trip. The throughput is</p>
 <p>$$S = \frac{12.2 \times 1460 \times 8}{0.040} = 3.56 \times 10^{6}\ \mathrm{bit\,s^{-1}}<br>= 3.56\ \mathrm{Mbit/s}. \tag{A1}$$</p>
 <p>A candidate who rounds the window to 12 packets first obtains $3.50\ \mathrm{Mbit/s}$, which is<br>accepted <strong>(A1)</strong>.</p>
 <p><strong>(b)</strong> The rating of 100 Mbit/s is the capacity of the wire; it never enters either formula, and<br>that is not an omission <strong>(M1)</strong>. What the model allows onto the link is $W \times \mathrm{MSS}$<br>bytes once every round trip, so the achievable rate is set by <strong>how much can be in flight</strong> and<br><strong>how long a round trip takes</strong>, not by how fast the wire could carry it. The link is idle for most<br>of every round trip: putting 12.2 segments on a $100\ \mathrm{Mbit/s}$ wire takes<br>$\frac{12.2 \times 1460 \times 8}{100 \times 10^{6}} = 1.43\ \mathrm{ms}$, which is $3.6\%$ of the<br>$40\ \mathrm{ms}$ cycle, and the remaining $96.4\%$ is waiting for acknowledgements <strong>(A1)</strong>. Losses set $W$ through $1.22/\sqrt{p}$, so it is the loss<br>probability and the round-trip time that govern the throughput; the wire rating only becomes the<br>limit once the window is large enough to fill it, which at $p = 0.01$ it is nowhere near<br><strong>(R1)</strong>.</p>

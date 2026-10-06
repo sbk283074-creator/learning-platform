@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.5-701 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>An exponential equation in which the exponent itself contains a logarithm is reduced to a quadratic by writing every quantity as a power of the same base</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.5-701</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.5-701" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.5-701">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">SL 1.5 (laws of exponents and logarithms) with SL 1.7 (change of base and solving exponential equations)</span><span class="chip">P2 · Section A</span><span class="chip">6 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Hence</span><span class="chip">Solve</span></div>
+
+
+<section id="q-print">
+<h2>Question</h2>
+<p>Consider the equation $x^{\log_2 x} = 8x^2$, where $x &gt; 0$.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>By substituting $x = 2^t$, show that the left-hand side of the given equation can be written as $2^{t^2}$.</p> <em>(Show that)</em></li><li><span class="marks">[2 marks]</span><strong>(b)</strong> <p>Hence show that the equation reduces to the quadratic $t^2 - 2t - 3 = 0$, and solve it for $t$.</p> <em>(Hence)</em></li><li><span class="marks">[2 marks]</span><strong>(c)</strong> <p>Hence find the values of $x$ that satisfy the original equation, and explain why both are admissible.</p> <em>(Hence)</em></li></ol>
+<p class="reveal-note">Total: 6 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="6" data-ai-ref="MATH-AHL1.5-701">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Consider the equation $x^{\log_2 x} = 8x^2$, where $x &gt; 0$.
+
+(a) By substituting $x = 2^t$, show that the left-hand side of the given equation can be written as $2^{t^2}$. [2 marks] (Show that)
+(b) Hence show that the equation reduces to the quadratic $t^2 - 2t - 3 = 0$, and solve it for $t$. [2 marks] (Hence)
+(c) Hence find the values of $x$ that satisfy the original equation, and explain why both are admissible. [2 marks] (Hence)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Put $t = \log_2 x$ <strong>(M1)</strong>, so that $x = 2^t$. The left-hand side becomes</p>
+<p>$x^{\log_2 x} = (2^t)^t = 2^{t^2}$ <strong>(A1)</strong>,</p>
+<p>using the law $(2^t)^t = 2^{t \times t}$.</p>
+<p><strong>Part (b).</strong> For the right-hand side <strong>(M1)</strong>, write every factor as a power of 2: $8 = 2^3$ and $x^2 = (2^t)^2 = 2^{2t}$, so</p>
+<p>$8x^2 = 2^3 \times 2^{2t} = 2^{3 + 2t}$.</p>
+<p>The equation $x^{\log_2 x} = 8x^2$ therefore reads $2^{t^2} = 2^{3 + 2t}$. Because the function $2^u$ is strictly increasing, equal powers of 2 have equal exponents, so</p>
+<p>$t^2 = 3 + 2t$,  that is  $t^2 - 2t - 3 = 0$.</p>
+<p>Factorising, $(t - 3)(t + 1) = 0$, so $t = 3$ or $t = -1$ <strong>(A1)</strong>. (The discriminant is $4 + 12 = 16$, whose square root is 4, and $t = \frac{2 \pm 4}{2}$, which gives the same two values.)</p>
+<p><strong>Part (c).</strong> Converting back <strong>(M1)</strong> with $x = 2^t$:</p>
+<p>for $t = 3$, $x = 2^3 = 8$;</p>
+<p>for $t = -1$, $x = 2^{-1} = \frac{1}{2}$.</p>
+<p>Both values are admissible because the equation was stated for $x &gt; 0$, and both $2^3$ and $2^{-1}$ are positive. Checking each in the original equation: for $x = 8$, $\log_2 8 = 3$ and $8^3 = 512$, while $8 \times 8^2 = 8 \times 64 = 512$; for $x = \frac{1}{2}$, $\log_2 \frac{1}{2} = -1$ and $\left(\frac{1}{2}\right)^{-1} = 2$, while $8 \times \left(\frac{1}{2}\right)^2 = 8 \times \frac{1}{4} = 2$. Both solutions are therefore correct, and the answer is $x = 8$ or $x = \frac{1}{2}$ <strong>(A1)</strong>.</p>
+<p>The substitution is a one-to-one correspondence between the positive real numbers and the real numbers: every $x &gt; 0$ has exactly one value of $t = \log_2 x$, and every real $t$ gives exactly one positive value $x = 2^t$. Nothing is lost or duplicated in passing between the two variables, so the two roots of $t^2 - 2t - 3 = 0$ correspond to exactly two solutions of the original equation, and no further checking for lost or spurious solutions is needed.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) M1 for substituting $x = 2^t$ (equivalently $t = \log_2 x$), A1 for obtaining $x^{\log_2 x} = 2^{t^2}$. A candidate who writes $(2^t)^t$ but does not simplify it to $2^{t^2}$ scores M1 only.</p>
+<p>(b) M1 for writing $8x^2$ as $2^{3 + 2t}$ and equating exponents to reach $t^2 - 2t - 3 = 0$, with the injectivity of $2^u$ stated or implied; A1 for solving the quadratic to $t = 3$ and $t = -1$. A candidate who writes $t^2 = 3 + 2t$ directly and rearranges scores M1.</p>
+<p>(c) M1 for converting both roots with $x = 2^t$ to give $x = 8$ and $x = \frac{1}{2}$, A1 for justifying both as admissible, with a substitution check or the observation that both are positive. A candidate who gives only $x = 8$ scores M1 A0.</p>
+<p>The commonest wrong answer is $x = 8$ alone, and it comes from discarding $t = -1$ on the grounds that a logarithm cannot be negative. That is a confusion between the logarithm and its argument: $\log_2 x = -1$ is perfectly legitimate, because it says only that $x = 2^{-1} = \frac{1}{2}$, which is positive. A second wrong answer is $x = 2$ or $x = -3$, produced by forgetting to convert from $t$ back to $x$ and reporting the values of $t$ themselves. A third is $x = 8$ and $x = \frac{1}{8}$, from misreading the exponent as $-3$ instead of $-1$.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The obstacle in this equation is that the unknown appears twice in incompatible positions: once as the base of the power and once inside the exponent, through $\log_2 x$. No single logarithmic law removes both, and taking $\log_2$ of both sides immediately produces the product $(\log_2 x)(\log_2 x)$ on the left, which looks worse rather than better. The substitution $x = 2^t$ is what makes the two appearances compatible, because it expresses both of them in the single variable $t$.</p>
+<p>The reason the substitution works is worth stating clearly. Writing the base as a power of 2 makes the left-hand side a power of a power, $(2^t)^t = 2^{t^2}$, and the right-hand side becomes $2^{3+2t}$ once $8$ and $x^2$ are also written as powers of 2. Both sides are then powers of the same base, and since $2^u$ takes each positive value exactly once, the exponents can simply be equated. That step is the whole of the method, and it depends on choosing base 2, which is the base named in the logarithm rather than an arbitrary one.</p>
+<p>The quadratic that results has two roots, and both of them are genuine. The trap is the one that catches candidates in every equation involving logarithms: a negative value of $t$ looks illegitimate, and it is not. The condition $x &gt; 0$ restricts the argument of the logarithm, not its value, and $t = -1$ simply says $x = \frac{1}{2}$. Checking the second solution in the original equation is quick and settles the matter: the left-hand side is $\left(\frac{1}{2}\right)^{-1} = 2$ and the right-hand side is $8 \times \frac{1}{4} = 2$.</p>
+<p>The other error worth naming is stopping at the values of $t$. Because the substitution was introduced to solve a problem in $x$, the roots of the quadratic are an intermediate step and not the answer; reporting $t = 3$ or $t = -1$ as the solutions leaves the question unanswered.</p>
+<p>No figure is supplied. The natural picture, the two curves $y = x^{\log_2 x}$ and $y = 8x^2$, would show their two intersections at $x = \frac{1}{2}$ and $x = 8$, which are exactly the values the candidate is asked to find.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — An exponential equation in which the exponent itself contains a logarithm is reduced to a quadratic by writing every quantity as a power of the same base</dd></div>
+  <div><dt>Challenge lever</dt><dd>The unknown appears both in the base and in the exponent, so no single logarithmic law applies directly and taking logarithms of both sides leaves a product of two different logarithms. Writing the base itself as a power of two turns the left side into a perfect square in the logarithm and the right side into a power whose exponent is linear, and the equation becomes quadratic.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 1.5 (laws of exponents and logarithms) with SL 1.7 (change of base and solving exponential equations)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>Three changes. Structure: the substitution is given in the stem and the reduction is the first part, whereas the Chinese original supplies neither and expects the substitution to be found, so the IB item has a gentler opening and a sharper final demand. Given and asked: the item asks for both roots in exact form and for their admissibility to be justified, which the source leaves to the marker. Context: the condition $x &gt; 0$ is stated explicitly in the stem, which makes the rejection of the negative value of the substituted variable a decision the candidate has to make deliberately.</dd></div>
+  <div><dt>Verification</dt><dd>both solutions substituted into the original equation, and the reduction checked against the quadratic</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MA_HL_topic_Topic2_HL-paper2_q82 (similarity 0.013)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL2.7-001 (similarity 0.007)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

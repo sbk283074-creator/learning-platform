@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL5.13-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 5.13 Evaluation of limits</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL5.13-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL5.13-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL5.13-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 5: Calculus</span><span class="chip chip-key">AHL 5.13 (The evaluation of limits of the form lim f(x)/g(x) where both f(x) and g(x) tend to 0 or to infinity; L'Hopital's rule and the recognition of when it does not terminate)</span><span class="chip">P1</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The graph of x over root of x squared plus one, approaching 1"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="70" y1="168" x2="70" y2="40" stroke="#1e293b" stroke-width="1.4"/><line x1="70" y1="40" x2="600" y2="40" stroke="#1e293b" stroke-width="1.4"/><text x="600" y="190" text-anchor="middle" font-size="10" fill="#334155">x</text><text x="44" y="40" text-anchor="middle" font-size="10" fill="#334155">y</text><polyline points="81.8,58.4 93.6,58.1 105.3,58.0 117.1,58.0 128.9,58.0 140.7,58.0 152.4,58.0 164.2,58.0 176.0,58.0 187.8,58.0 199.6,58.0 211.3,58.0 223.1,58.0 234.9,58.0 246.7,58.0 258.4,58.0 270.2,58.0 282.0,58.0 293.8,58.0 305.6,58.0 317.3,58.0 329.1,58.0 340.9,58.0 352.7,58.0 364.4,58.0 376.2,58.0 388.0,58.0 399.8,58.0 411.6,58.0 423.3,58.0 435.1,58.0 446.9,58.0 458.7,58.0 470.4,58.0 482.2,58.0 494.0,58.0 505.8,58.0 517.6,58.0 529.3,58.0 541.1,58.0 552.9,58.0 564.7,58.0 576.4,58.0 588.2,58.0" fill="none" stroke="#2563eb" stroke-width="1.6"/><line x1="70" y1="58" x2="600" y2="58" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 3"/><text x="560" y="52" text-anchor="middle" font-size="10" fill="#dc2626">y = 1 (the limit)</text><text x="300" y="186" text-anchor="middle" font-size="9.5" fill="#334155">approaches its limit, so L'Hopital has nothing to bite on</text></g></svg><figcaption>The graph of $y = \frac{x}{\sqrt{x^2+1}}$ for $x &gt; 0$, approaching the horizontal asymptote $y = 1$.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Three limits are to be evaluated. In each case the expression is of an indeterminate form, but the appropriate technique differs between them, and part of the task is to decide which technique applies.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine $\lim_{x \to \infty} \frac{x}{\sqrt{x^2+1}}$. Show what happens when L'Hopital's rule is applied to this limit, and explain why it does not settle the question.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine $\lim_{x \to \infty} \left(\sqrt{x^2+4x+1} - x\right)$.</p> <em>(Determine)</em></li><li><span class="marks">[5 marks]</span><strong>(c)</strong> <p>Determine $\lim_{x \to 0} \frac{e^x - e^{-x} - 2x}{x - \sin x}$, and confirm your answer by a second method.</p> <em>(Determine)</em></li><li><span class="marks">[2 marks]</span><strong>(d)</strong> <p>Explain why L'Hopital's rule settles part (c) but cannot settle part (a), even though both limits are of the form infinity over infinity or zero over zero.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="MATH-AHL5.13-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Three limits are to be evaluated. In each case the expression is of an indeterminate form, but the appropriate technique differs between them, and part of the task is to decide which technique applies.
+
+(a) Determine $\lim_{x \to \infty} \frac{x}{\sqrt{x^2+1}}$. Show what happens when L&#x27;Hopital&#x27;s rule is applied to this limit, and explain why it does not settle the question. [4 marks] (Determine)
+(b) Determine $\lim_{x \to \infty} \left(\sqrt{x^2+4x+1} - x\right)$. [4 marks] (Determine)
+(c) Determine $\lim_{x \to 0} \frac{e^x - e^{-x} - 2x}{x - \sin x}$, and confirm your answer by a second method. [5 marks] (Determine)
+(d) Explain why L&#x27;Hopital&#x27;s rule settles part (c) but cannot settle part (a), even though both limits are of the form infinity over infinity or zero over zero. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The limit is of the form $\infty/\infty$ (M1). Differentiating numerator and denominator, $\frac{d}{dx}x = 1$ and $\frac{d}{dx}\sqrt{x^2+1} = \frac{x}{\sqrt{x^2+1}}$, so one application of L'Hopital's rule transforms the limit into $\lim\frac{\sqrt{x^2+1}}{x}$ (M1) - which is the reciprocal of the original expression. Applying the rule again returns $\lim\frac{x}{\sqrt{x^2+1}}$, so the process cycles indefinitely and never yields a value (A1). Instead divide numerator and denominator by $x$, legitimate because $x &gt; 0$ throughout the limit, obtaining $\frac{1}{\sqrt{1 + 1/x^2}}$; as $x \to \infty$ the term $1/x^2$ tends to zero and the limit is $1$ (A1).</p>
+<p>(b) This is of the form $\infty - \infty$, which L'Hopital's rule does not address directly. Multiply by the conjugate over itself (M1): $\sqrt{x^2+4x+1} - x = \frac{(x^2+4x+1) - x^2}{\sqrt{x^2+4x+1} + x} = \frac{4x+1}{\sqrt{x^2+4x+1} + x}$ (A1). Now divide numerator and denominator by $x$, giving $\frac{4 + 1/x}{\sqrt{1 + 4/x + 1/x^2} + 1}$ (M1), and letting $x \to \infty$ leaves $\frac{4}{1 + 1} = 2$ (A1). Numerical check: at $x = 10000$ the expression is $1.99985$.</p>
+<p>(c) At $x = 0$ both numerator and denominator vanish, so the form is $0/0$ and L'Hopital's rule applies (M1). Differentiating once gives $\frac{e^x + e^{-x} - 2}{1 - \cos x}$, still $0/0$; twice gives $\frac{e^x - e^{-x}}{\sin x}$, still $0/0$; three times gives $\frac{e^x + e^{-x}}{\cos x}$ (M1), which at $x = 0$ evaluates to $\frac{1 + 1}{1} = 2$ (A1). The limit is therefore $2$ (A1). Confirmation by a second method: the Maclaurin expansions give $e^x - e^{-x} - 2x = \frac{x^3}{3} + O(x^5)$ and $x - \sin x = \frac{x^3}{6} + O(x^5)$ (M1), whose ratio tends to $\frac{1/3}{1/6} = 2$, in agreement (A1). Numerically, at $x = 0.01$ the ratio is $2.00002$.</p>
+<p>(d) L'Hopital's rule converts one limit into another and is only useful when the new limit is easier than the old one (M1). In (c) each application strictly simplifies: the numerator loses a term and the denominator moves from $x - \sin x$ through $1 - \cos x$ and $\sin x$ to $\cos x$, which is non-zero at the limit point, so the process terminates in three steps. In (a) the rule maps the expression to its own reciprocal, so it never terminates and no conclusion can be drawn from it; the limit exists and equals 1, but the rule cannot say so (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award (M1) for identifying the form as infinity over infinity, (M1) for carrying out one differentiation, and (A1) for showing that the result is the reciprocal of the original and therefore that the rule cycles. The successful route is (M1) for dividing through by $x$ and (A1) for the value 1. A candidate who obtains 1 by any correct method without discussing the rule earns the two final marks only; the discussion is worth three. Do not award the cycling mark for merely asserting that \u201cthe rule does not work\u201d - the candidate must show what the rule produces. In (b) award (M1) for rationalising, (A1) for the resulting fraction, (M1) for dividing by $x$ and (A1) for 2. A candidate who tries to force this into quotient form and apply L'Hopital should be credited only if the algebra is nonetheless valid; the intended insight is that the conjugate is the tool here. In (c) award (M1) for verifying the 0/0 form, (M1) for the successive derivatives, (A1) for the third-stage quotient and (A1) for the value 2. Accept a Maclaurin-series solution: $e^x - e^{-x} - 2x = \tfrac{x^3}{3} + O(x^5)$ and $x - \sin x = \tfrac{x^3}{6} + O(x^5)$, ratio 2 - credit fully. In (d) the distinction must be about termination, not about validity: the rule is valid in both cases and useful in only one.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>L'Hopital's rule is a conversion, not a solution. It replaces one limit with another that has the same value if either exists, and it is worth doing only when the replacement is easier to evaluate. Students meet it as a procedure - differentiate the top, differentiate the bottom, repeat - and the procedure has no stopping criterion built in, so it is easy to apply it on autopilot to a limit where it spins.</p>
+<p>The first limit is the clean illustration. Because the derivative of $\sqrt{x^2+1}$ is $x/\sqrt{x^2+1}$, one application turns $x/\sqrt{x^2+1}$ into its own reciprocal and the second turns it back: a two-cycle. Nothing is wrong with the rule; it is simply answering a different question than the one being asked. The right move is the one that works for every rational function of large arguments - divide through by the highest power and let the small terms die - which gives $1/\sqrt{1 + 1/x^2} \to 1$ in one line.</p>
+<p>The second limit is a different kind of decoy. It does not present itself as a quotient at all, so L'Hopital does not apply until it is rewritten, and once it is rewritten the rewrite has already solved it: the conjugate turns a difference of two large quantities into a quotient whose leading terms are visible, giving 2. This shape, $\sqrt{x^2 + bx + c} - x$, is worth recognising on sight, because the answer is always $b/2$ and the argument takes one line.</p>
+<p>Only the third limit is a genuine L'Hopital exercise, and it is a good one: the form is 0/0 three times running, because $e^x - e^{-x}$ agrees with $2x$ through the quadratic term and $x$ agrees with $\sin x$ through the quadratic term, so the ratio is decided by the cubic coefficients, $1/3$ against $1/6$, giving 2. The series route makes that transparent and is the faster method for anyone fluent with Maclaurin expansions. The general lesson: before differentiating, ask what the next limit will look like. If it is the same limit wearing a hat, differentiating is not the move.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 5: Calculus — AHL 5.13 Evaluation of limits</dd></div>
+  <div><dt>Challenge lever</dt><dd>Three limits that all look like L&#x27;Hopital exercises. The first is not: the rule applies, returns the reciprocal of the original expression and cycles forever, and the limit has to be found by dividing through by the highest power. The second looks as though it needs the rule and is solved in one line by rationalising. Only the third genuinely needs it, three times over.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 5.13 (The evaluation of limits of the form lim f(x)/g(x) where both f(x) and g(x) tend to 0 or to infinity; L'Hopital's rule and the recognition of when it does not terminate)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 5.13 bullet on L&#x27;Hopital&#x27;s rule, with three limits chosen so that the rule cycles, is unnecessary, and is genuinely needed respectively.</dd></div>
+  <div><dt>Verification</dt><dd>Each limit evaluated analytically and then checked numerically at large or small arguments; the cycling behaviour in (a) confirmed by showing that one application of the rule returns the reciprocal; the third-derivative quotient in (c) evaluated at 0.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2008Nov_TZ0_q05 (similarity 0.008)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL5.19-001 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

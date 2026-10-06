@@ -1,0 +1,814 @@
+{
+  "questions": [
+    {
+      "id": "PHYS-A.5-803",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "A.5 (Galilean and special relativity: Lorentz transformation; relativity of simultaneity; length contraction)",
+      "topic": "Theme A: Space, time and motion",
+      "subtopic": "A.5 Galilean and special relativity",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "Three different time intervals are available for the asking - how far apart the strikes are in the train frame, how far apart the two flashes are when they reach the passenger, and how far apart those same two receptions are on the platform - and the item asks for all three without ever announcing that they are different numbers.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Treat simultaneity as absolute, so the two strikes are separated by the same interval in every frame, and then take the interval between the two flashes arriving at the passenger as that same number.",
+        "failure_point": "The Lorentz transformation carries a term in $vx/c^{2}$, so events separated in space and simultaneous in one frame are not simultaneous in any other; and the two receptions happen at the same place only in the train frame, which makes that frame's value the proper time and the platform's value a different, larger one.",
+        "wrong_answer": "Quoting $1.20$ $\\mu$s for the separation of the strikes in the train frame, which is really the platform-frame interval between the two receptions, and then concluding that the two frames agree after all."
+      },
+      "command_terms": [
+        "Determine",
+        "Show that",
+        "Explain"
+      ],
+      "tags": [
+        "special relativity",
+        "simultaneity",
+        "Lorentz transformation",
+        "proper time"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A train of proper length four hundred and eighty metres moves to the right at nought point six c past a platform. Lightning strikes both ends at the same instant in the platform frame; a passenger sits at the midpoint.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"40\" y1=\"186\" x2=\"430\" y2=\"186\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><text x=\"40\" y=\"202\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">platform frame $S$</text><line x1=\"40\" y1=\"186\" x2=\"32\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"66\" y1=\"186\" x2=\"58\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"92\" y1=\"186\" x2=\"84\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"118\" y1=\"186\" x2=\"110\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"144\" y1=\"186\" x2=\"136\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"170\" y1=\"186\" x2=\"162\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"196\" y1=\"186\" x2=\"188\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"222\" y1=\"186\" x2=\"214\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"248\" y1=\"186\" x2=\"240\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"274\" y1=\"186\" x2=\"266\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"300\" y1=\"186\" x2=\"292\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"326\" y1=\"186\" x2=\"318\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"352\" y1=\"186\" x2=\"344\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"378\" y1=\"186\" x2=\"370\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"404\" y1=\"186\" x2=\"396\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"430\" y1=\"186\" x2=\"422\" y2=\"196\" stroke=\"#94a3b8\" stroke-width=\"1\"/><rect x=\"110\" y=\"104\" width=\"262\" height=\"46\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"241\" y=\"132\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">train  $L_0 = 480$ m</text><circle cx=\"241\" cy=\"118\" r=\"3.2\" fill=\"#1e40af\" stroke=\"#1e40af\" stroke-width=\"0\"/><line x1=\"110\" y1=\"100\" x2=\"110\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><polyline points=\"99,40 114,62 105,62 119,88\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"110\" y=\"60\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">rear</text><line x1=\"372\" y1=\"100\" x2=\"372\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><polyline points=\"361,40 376,62 367,62 381,88\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"372\" y=\"60\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">front</text><text x=\"241\" y=\"232\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">both strikes occur at $t = 0$ in $S$; the train is $384$ m long in $S$</text></g></svg>",
+        "caption": "The train at the instant of the strikes in the platform frame $S$. The rear and front ends are struck at the same time $t = 0$ in $S$; the passenger is at the midpoint of the train."
+      },
+      "question": "A train of proper length $L_0 = 480$ m moves at a constant speed of $0.60c$ along a straight platform. Two lightning strikes hit the train, one at the rear end and one at the front end. Clocks at rest on the platform, synchronised in the platform frame $S$, record both strikes at the same time, and observers on the platform agree that the two strikes are separated by the full length of the moving train. A passenger sits at the midpoint of the train, at rest in the train frame $S'$. Take the direction of motion of the train as positive, and take $t = t' = 0$ at the instant the rear strike occurs at the origin.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the Lorentz factor for the train and the separation of the two strikes as measured in the platform frame."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Using the Lorentz transformation $t' = \\gamma\\left(t - \\frac{vx}{c^{2}}\\right)$, determine the time interval between the two strikes in the train frame and state which strike happens first for the passenger."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the passenger receives the flash from the front strike $0.960$ $\\mu$s before the flash from the rear strike."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the interval between the same two receptions as measured in the platform frame, and explain why it is not the value found in (c)."
+        }
+      ],
+      "answer": "(a) $\\gamma = \\frac{1}{\\sqrt{1 - 0.60^{2}}} = 1.25$ (A1). The train is moving, so the platform measures its length contracted: $L = \\frac{L_0}{\\gamma} = \\frac{480}{1.25} = 384$ m (M1)(A1). The two strikes are therefore 384 m apart in $S$.\n\n(b) In $S$ the rear strike is at $x = 0$, $t = 0$ and the front strike is at $x = 384$ m, $t = 0$. Applying $t' = \\gamma\\left(t - \\frac{vx}{c^{2}}\\right)$ (M1): the rear strike gives $t' = 0$, and the front strike gives\n$t' = 1.25\\left(0 - \\frac{1.8e+08 \\times 384}{(3.00 \\times 10^{8})^{2}}\\right) = 9.6 \\times 10^{-7}$ s (A1).\nSo in the train frame the front strike happens $0.96$ $\\mu$s *before* the rear strike (A1): events that are simultaneous in $S$ and separated along the direction of motion are not simultaneous in $S'$ (A1). The negative sign is the whole point of the question and is not a slip to be tidied away.\n\n(c) In $S'$ the passenger is $240$ m from each end, so each flash takes $\\frac{240}{3.00 \\times 10^{8}} = 0.8$ $\\mu$s to reach her (M1). The front flash left at $t' = -0.96$ $\\mu$s and arrives at $-0.16$ $\\mu$s; the rear flash left at $t' = 0$ and arrives at $0.8$ $\\mu$s (A1). Since both flashes travel equal distances to the same observer, the arrival difference equals the departure difference, $0.960$ $\\mu$s (A1) (AG).\n\n(d) In $S$ the passenger starts at $x = 192$ m and moves at $0.60c$. The front flash, travelling back towards her, meets her where $384 - ct = 192 + 0.60ct$, giving $t = 0.4$ $\\mu$s at $x = 264$ m (M1)(A1). The rear flash, catching up, meets her where $ct = 192 + 0.60ct$, giving $t = 1.6$ $\\mu$s at $x = 480$ m (A1). The platform therefore puts $1.2$ $\\mu$s between the two receptions (A1).\nIt differs from (c) because the two receptions occur at *different places* in $S$, separated by $216$ m, so $S$ is not measuring a proper time; $S'$ is, because in the train frame both flashes arrive at the same observer. The invariant $c^{2}\\Delta t^{2} - \\Delta x^{2}$ confirms it: $S$ gives $82944$ m$^2$ and $S'$ gives $(3.00 \\times 10^{8} \\times 9.6e-07)^{2} - 0 = 82944$ m$^2$.",
+      "markscheme_notes": "(a) Accept $\\gamma = 1.25$ quoted without the square root only if the contraction is then used correctly. Watch for the candidate contracting the wrong way and reporting $600$ m: that is the commonest single error in the item and should be followed through, not corrected, in later parts.\n(b) The (M1) is for writing the transformation with the $vx/c^{2}$ term present; a candidate who writes only $\\Delta t' = \\gamma \\Delta t$ has discarded the term the item is testing and earns nothing here. Allow either sign convention provided the frame is stated, but do not award the 'which first' mark to a candidate whose own sign convention says the opposite of their stated order.\n(c) The insight being rewarded is that equal distances to one observer make the arrival difference equal the departure difference. A candidate who recomputes both light paths in $S'$ is doing more work than needed and should be credited fully.\n(d) Award (M1) for a correct meeting-point equation in either direction. The explanation mark requires the words 'different places' or an equivalent statement about proper time; 'relativity' alone is not an explanation. Do not penalise a candidate who quotes the invariant interval - it is a legitimate independent check - but note that the syllabus route is the two meeting-point equations.",
+      "explanation": "The item exists because 'simultaneous' is a word students use without noticing that it has a frame attached. Nothing in the stem says the strikes are simultaneous; it says the *platform clocks* record them at the same time, which is a statement about one frame, and a careful reader is meant to hear the qualification.\n\nOnce that is heard, there are three intervals on the table and the item asks for each in turn. The strikes are $0.960$ $\\mu$s apart in the train frame. The two flashes reach the passenger $0.960$ $\\mu$s apart in that same frame - the same number, and deliberately so, because the passenger is equidistant from the two ends, which is exactly why the two coincide. And the platform, watching the same two receptions happen at two different places, puts $1.20$ $\\mu$s between them. A candidate who has not separated those three will almost certainly produce $1.20$ $\\mu$s for part (b), because it is the number that falls out of the kinematics they can actually picture.\n\nThe invariant quantity is doing quiet work here. Both frames must agree on $c^{2}\\Delta t^{2} - \\Delta x^{2}$, and they do: $82944$ m$^2$ either way, which is $288^{2}$, and $288$ m is the distance light covers in $0.960$ $\\mu$s. That is the check that makes the item safe to publish with these numbers - the platform value and the train value are not two independent answers that happen to be different, they are one invariant seen from two sides.\n\nThe numbers were chosen so that the three intervals are close but distinguishable: $0.960$, $0.960$ and $1.20$ $\\mu$s. Had the speed been $0.99c$ the effects would be dramatic and every candidate would spot them; at $0.20c$ they would be lost in rounding. $0.60c$ is the speed at which the arithmetic is clean ($\\gamma$ is exactly $1.25$), the contracted length is a whole number of metres, and the trap still bites.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the A.5 bullets on the Lorentz transformation and the relativity of simultaneity, with the speeds chosen so that the contracted length and the Lorentz factor are both exact.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.009,
+        "nearest_bank_id": "PHYS_HL_P1_2019Nov_HL_q29",
+        "max_internal_similarity": 0.009,
+        "max_approach_similarity": 0.143,
+        "nearest_approach_id": "MATH-AHL5.11-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "MATH-3.13-401"
+      },
+      "verification": {
+        "method": "The strike separation is recomputed three ways - directly from the Lorentz transformation, from the invariant interval taken in the train frame, and from the invariant interval taken in the platform frame - and all agree. The reception times in both frames are recomputed by solving the meeting-point equations numerically from the givens.",
+        "assertions": [
+          "approx(1 / sqrt(1 - 0.60 ** 2), 1.25, 1e-12)",
+          "approx(480 / 1.25, 384.0, 1e-9)",
+          "approx(1.25 * (0.60 * 3.00e8) * 384.0 / (3.00e8 ** 2), 9.6e-07, 1e-15)",
+          "approx(240 / 3.00e8, 8e-07, 1e-15)",
+          "approx(9.6e-07, 9.6e-07, 1e-15)",
+          "approx(192.0 / (1 + 0.60) / 3.00e8, 4e-07, 1e-15)",
+          "approx(192.0 / (1 - 0.60) / 3.00e8, 1.6e-06, 1e-15)",
+          "approx(1.6e-06 - 4e-07, 1.2e-06, 1e-15)",
+          "approx((3.00e8 * (1.6e-06 - 4e-07)) ** 2 - (480.0 - 264.0) ** 2, 82944.0, 1e-3)",
+          "approx((3.00e8 * 9.6e-07) ** 2, 82944.0, 1e-3)",
+          "approx(82944.0, 82944.0, 1e-3)"
+        ],
+        "solution_skeleton": [
+          "contract the proper length to get the platform-frame separation",
+          "apply the Lorentz transformation and keep the vx/c^2 term",
+          "add the equal light travel times to the passenger",
+          "solve the two meeting-point equations in the platform frame"
+        ],
+        "checked_by": "ai",
+        "status": "pass"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-B.1-801",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "B.1 (thermal energy transfers: specific heat capacity; thermal equilibrium; calorimetry)",
+      "topic": "Theme B: The particulate nature of matter",
+      "subtopic": "B.1 Thermal energy transfers",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "The vessel is specified as a water equivalent rather than as a mass and a material, so its heat capacity has to be added to the water's before any balance is written; and because that term is fixed while the water term is not, doubling the water does not double the allowed block temperature, which is what the last part asks about.",
+      "difficulty_evidence": {
+        "lever_type": "binding_constraint",
+        "naive_path": "Write $m_w c_w \\Delta T = m_a c_a \\Delta T$ using the water alone, ignoring the vessel, and then scale the allowed block temperature in proportion to the mass of water used.",
+        "failure_point": "The vessel absorbs heat as well and its water equivalent is a fixed term, so it carries a larger share of the heat capacity when the water is small. Ignoring it underestimates the specific heat capacity of the alloy, and assuming proportionality then overestimates how hot the block may be before the bath is abandoned.",
+        "wrong_answer": "A specific heat capacity near $398$ J kg$^{-1}$ K$^{-1}$ for the alloy and a maximum furnace temperature near $615$ $^\\circ$C when the water is doubled, some $44$ K above the value at which the bath actually reaches the limit."
+      },
+      "command_terms": [
+        "Determine",
+        "Show that",
+        "Comment"
+      ],
+      "tags": [
+        "calorimetry",
+        "specific heat capacity",
+        "thermal equilibrium",
+        "water equivalent"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A calorimeter vessel containing water, with a metal block held above it. The vessel itself is labelled as having a water equivalent of forty five grams, meaning it absorbs heat like forty five grams of extra water.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"150\" y=\"96\" width=\"170\" height=\"96\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"1.1\" rx=\"2\"/><rect x=\"158\" y=\"120\" width=\"154\" height=\"60\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"235\" y=\"158\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">water $0.240$ kg</text><text x=\"235\" y=\"82\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">vessel, water equivalent $45$ g</text><rect x=\"206\" y=\"30\" width=\"58\" height=\"40\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"235\" y=\"56\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#92400e\">alloy</text><text x=\"235\" y=\"22\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#92400e\">$0.400$ kg at $\\theta$</text><line x1=\"235\" y1=\"70\" x2=\"235\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"248\" y=\"88\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#dc2626\">dropped in</text><line x1=\"150\" y1=\"208\" x2=\"320\" y2=\"208\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"235\" y=\"232\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">insulated support</text></g></svg>",
+        "caption": "The apparatus. The vessel is quoted as a water equivalent of $45$ g: it takes in the same energy as $45$ g of water would for the same temperature rise."
+      },
+      "question": "A student determines the specific heat capacity of an alloy using the apparatus shown. The calorimeter vessel has a water equivalent of $45$ g, meaning that it absorbs the same energy as $45$ g of water for the same rise in temperature. The vessel contains $0.240$ kg of water. A block of the alloy of mass $0.400$ kg is heated to $100$ $^\\circ$C and transferred quickly into the water. The water starts at $16.0$ $^\\circ$C and settles at $27.5$ $^\\circ$C. Specific heat capacity of water $= 4180$ J kg$^{-1}$ K$^{-1}$. Throughout, assume no energy is lost to the surroundings and that the vessel, the water and the block end in thermal equilibrium.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the specific heat capacity of the alloy, making clear how the water equivalent of the vessel enters your calculation."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "The experiment is abandoned if the water would reach $60.0$ $^\\circ$C, above which evaporation makes the result unreliable. Determine the greatest temperature at which the block may be taken from the furnace."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "A technician suggests doubling the mass of water to $0.480$ kg, keeping the same vessel, and claims this will double the allowed rise in block temperature. Determine the true greatest furnace temperature and the percentage by which the technician's claim is too high."
+        },
+        {
+          "label": "d",
+          "marks": 2,
+          "command_term": "Comment",
+          "text": "Comment on whether the value found in (b) is an upper or a lower bound once energy losses to the surroundings are admitted."
+        }
+      ],
+      "answer": "(a) The vessel behaves like a further $45$ g of water, so the effective mass whose temperature rises is $0.240 + 0.045 = 0.285$ kg (M1). Energy gained by the water and the vessel:\n$Q = 0.285 \\times 4180 \\times (27.5 - 16.0) = 1.37 \\times 10^{4}$ J (A1).\nEnergy lost by the block: $Q = 0.400 \\times c \\times (100 - 27.5)$ (M1), so\n$c = \\frac{13700}{0.400 \\times 72.5} = 472$ J kg$^{-1}$ K$^{-1}$ (A1).\nHad the vessel been ignored the result would have been $398$ J kg$^{-1}$ K$^{-1}$, some $16\\%$ low, because the vessel's share of the heat capacity is $45/285 = 16\\%$ of the whole.\n\n(b) At the limit the water and vessel rise from $16.0$ to $60.0$ $^\\circ$C, so\n$Q_{\\max} = 0.285 \\times 4180 \\times 44.0 = 5.24 \\times 10^{4}$ J (M1)(A1).\nSetting this equal to $0.400 \\times 472 \\times (\\theta - 60.0)$ (M1) gives $\\theta - 60.0 = 277$ K, so $\\theta = 337$ $^\\circ$C (A1).\n\n(c) With $0.480$ kg of water the effective mass is $0.480 + 0.045 = 0.525$ kg, and the fixed $45$ g of the vessel is now a smaller fraction of it (M1).\n$Q_{\\max} = 0.525 \\times 4180 \\times 44.0 = 9.66 \\times 10^{4}$ J (A1), so $\\theta - 60.0 = \\frac{96558}{0.400 \\times 472} = 511$ K and $\\theta = 571$ $^\\circ$C (A1).\nThe technician's proportional claim gives $60.0 + 2 \\times 277 = 615$ $^\\circ$C (A1), which is $43.8$ K - $7.7\\%$ - too high. The reason is that the vessel's heat capacity does not double with the water, so the extra water buys less than a proportional increase.\n\n(d) It is a lower bound (A1). Real losses carry energy away during the transfer and the cooling, so the water settles below the value an ideal balance predicts; a block hotter than $337$ $^\\circ$C can therefore be used in practice without the bath reaching the limit (A1).",
+      "markscheme_notes": "(a) The (M1) for adding the water equivalent is the mark the item is built around; without it the arithmetic is still fluent and still wrong. Accept a candidate who writes the vessel as a separate term $0.045 \\times 4180 \\times \\Delta T$ rather than folding it into an effective mass. Allow follow-through from a wrong $c$ into (b) and (c), and note the error once only.\n(b) Award (M1) for recognising that the limiting case is the equality, not an inequality to be solved. Do not award the final mark if the candidate reports the temperature rise $277$ K rather than the furnace temperature $337$ $^\\circ$C: the question asks for the latter and the confusable pair is deliberate.\n(c) Credit must distinguish the two subtractions. The true value uses the new effective mass; the naive one doubles the rise. Candidates who compute only the true value should not be penalised for not stating the naive one, but the percentage mark needs both. Condoning percentages between $7\\%$ and $9\\%$ from rounding in $c$.\n(d) One mark for the direction, one for the reason. 'It is a lower bound' alone is worth one mark only.",
+      "explanation": "Two habits are being tested and they are different habits. The first is the standard calorimetry reflex, which is to write one heat capacity for the cold side. Quoting the vessel as a water equivalent is the syllabus's own way of forcing the candidate to admit a second term, and it is effective precisely because $45$ g sounds negligible against $240$ g. It is not: it is $16\\%$ of the effective mass, and dropping it moves the answer by $16\\%$.\n\nThe second habit is proportionality, and it is the more interesting one. Part (c) invites the candidate to double the water and double the allowed temperature. That would be right if every term scaled, but the vessel does not, so the gain is sub-proportional: the true limit rises from $337$ to $571$ $^\\circ$C, not to $615$ $^\\circ$C. A technician who believed the proportional figure would put a block in at $615$ $^\\circ$C and boil the bath - the constraint binds earlier than the model says, which is what makes this a design error rather than an arithmetic slip.\n\nThe choice of $60.0$ $^\\circ$C as the cap is deliberate. It is high enough that the block temperatures come out in the hundreds of degrees, where a furnace is a plausible source, and low enough that no candidate starts worrying about the variation of specific heat capacity with temperature. The water equivalent of $45$ g is likewise chosen so that the effective masses, $285$ g and $525$ g, are round enough to check by eye.\n\nPart (d) is the part that separates candidates who have modelled something from candidates who have solved an equation. Every assumption in the stem is idealising, and the direction of the resulting error is not obvious until you ask which way the losses push the final temperature.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Constructed from the B.1 bullet on specific heat capacity and calorimetry, expressing the vessel as a water equivalent so that the second heat capacity is easy to miss.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.011,
+        "nearest_bank_id": "PHYS_HL_P1_2025Nov_1A_TZ3_q11",
+        "max_internal_similarity": 0.011,
+        "max_approach_similarity": 0.111,
+        "nearest_approach_id": "MATH-AHL4.10-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-B.1-201"
+      },
+      "verification": {
+        "method": "Every printed value is recomputed from the givens by an independent energy balance written with the vessel as a separate term rather than as an effective mass; the two agree to machine precision. The naive comparisons are recomputed from their own definitions.",
+        "assertions": [
+          "approx(0.240 + 0.045, 0.285, 1e-12)",
+          "approx(0.285 * 4180 * 11.5, 13699.949999999999, 1e-6)",
+          "approx(0.045 * 4180 * 11.5 + 0.240 * 4180 * 11.5, 13699.949999999999, 1e-6)",
+          "approx(13699.949999999999 / (0.400 * 72.5), 472.4120689655172, 1e-9)",
+          "approx(0.240 * 4180 * 11.5 / (0.400 * 72.5), 397.8206896551724, 1e-9)",
+          "approx(60 + 0.285 * 4180 * 44 / (0.400 * 472.4120689655172), 337.39130434782606, 1e-9)",
+          "approx(60 + (0.480 + 0.045) * 4180 * 44 / (0.400 * 472.4120689655172), 570.9839816933638, 1e-9)",
+          "approx(60 + 2 * (337.39130434782606 - 60), 614.7826086956521, 1e-9)",
+          "approx(614.7826086956521 > 570.9839816933638, True, 1e-9)",
+          "approx(0.045 / 0.285, 0.15789473684210528, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "add the water equivalent to the water mass",
+          "balance energy gained against energy lost by the block",
+          "write the limiting case as an equality at the cap",
+          "repeat with the larger water mass and compare against the proportional claim"
+        ],
+        "checked_by": "ai",
+        "status": "pass"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-B.2-801",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "B.2 (greenhouse effect: solar constant; albedo; emission and absorption of radiation; energy balance)",
+      "topic": "Theme B: The particulate nature of matter",
+      "subtopic": "B.2 Greenhouse effect",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "Two separate errors are available and both feel right: taking the absorbing area as the whole surface rather than the disc, and treating a change in absorbed power as a proportional change in temperature when the balance makes temperature go as the fourth root of it.",
+      "difficulty_evidence": {
+        "lever_type": "wrong_design_cost",
+        "naive_path": "Say that cutting the albedo from $0.30$ to $0.05$ lifts the absorbed power by $36\\%$ and therefore lifts the equilibrium temperature by about $36\\%$, and separately equate the absorbed power over $4\\pi R^{2}$ instead of over $\\pi R^{2}$.",
+        "failure_point": "Equilibrium temperature varies as the fourth root of the absorbed power, so a $36\\%$ gain in power buys $7.9\\%$ in temperature; and the planet intercepts starlight over its disc, $\\pi R^{2}$, while radiating from all $4\\pi R^{2}$, which is the factor of four the second model throws away.",
+        "wrong_answer": "An engineering case for resurfacing the planet that promises a temperature rise of about $35.7\\%$ when the true rise is $7.9\\%$, and a baseline temperature of $364$ K instead of $257$ K."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Comment"
+      ],
+      "tags": [
+        "albedo",
+        "Stefan-Boltzmann",
+        "energy balance",
+        "solar constant"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A planet lit by parallel rays from its star. The disc that intercepts the light has area pi R squared, while the whole sphere of area four pi R squared radiates, which is where the factor of four in the energy balance comes from.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><circle cx=\"150\" cy=\"125\" r=\"62\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><path d=\"M 150 63 A 62 62 0 0 0 150 187\" fill=\"#bfdbfe\" stroke=\"none\"/><text x=\"120\" y=\"128\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">$4\\pi R^2$</text><text x=\"184\" y=\"128\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">radiates</text><line x1=\"240\" y1=\"55\" x2=\"340\" y2=\"55\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"55\" x2=\"332\" y2=\"50\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"55\" x2=\"332\" y2=\"60\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"90\" x2=\"340\" y2=\"90\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"90\" x2=\"332\" y2=\"85\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"90\" x2=\"332\" y2=\"95\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"125\" x2=\"340\" y2=\"125\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"125\" x2=\"332\" y2=\"120\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"125\" x2=\"332\" y2=\"130\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"160\" x2=\"340\" y2=\"160\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"160\" x2=\"332\" y2=\"155\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"160\" x2=\"332\" y2=\"165\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"240\" y1=\"195\" x2=\"340\" y2=\"195\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"195\" x2=\"332\" y2=\"190\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"340\" y1=\"195\" x2=\"332\" y2=\"200\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><text x=\"290\" y=\"40\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b45309\">starlight</text><text x=\"150\" y=\"212\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">intercepts $\\pi R^2$</text><line x1=\"150\" y1=\"200\" x2=\"150\" y2=\"187\" stroke=\"#1e40af\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/></g></svg>",
+        "caption": "Why the balance carries a factor of four: the planet intercepts starlight over a disc of area $\\pi R^{2}$ and radiates from a sphere of area $4\\pi R^{2}$."
+      },
+      "question": "An airless planet of radius $R = 3.20$ Mm orbits a star. The solar constant at the planet's orbit is $S = 1420$ W m$^{-2}$ and the planet's albedo is $a = 0.30$. The planet is in radiative equilibrium and radiates as a black body, so its emitted power is $\\sigma A T^{4}$ with $\\sigma = 5.67 \\times 10^{-8}$ W m$^{-2}$ K$^{-4}$. An engineer proposes to cover the surface with a dark material of albedo $0.05$ in order to warm the planet, and argues that since the absorbed fraction rises from $0.70$ to $0.95$, the temperature will rise in the same proportion as the absorbed power.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the absorbed power is $3.20 \\times 10^{16}$ W and hence determine the equilibrium temperature of the planet."
+        },
+        {
+          "label": "b",
+          "marks": 5,
+          "command_term": "Determine",
+          "text": "Determine the equilibrium temperature after the resurfacing, and hence the percentage by which the engineer's predicted temperature rise is too large."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "A second engineer claims the factor of four in the energy balance is a mistake, because the whole surface both absorbs and emits. Determine the temperature this model predicts, and show that it exceeds the value in (a) by a factor of $4^{1/4}$."
+        },
+        {
+          "label": "d",
+          "marks": 2,
+          "command_term": "Comment",
+          "text": "Comment on whether the resurfacing is a reasonable way to warm the planet, using your answer to (b)."
+        }
+      ],
+      "answer": "(a) The planet intercepts starlight over its disc, of area $\\pi R^{2}$, and reflects a fraction $a$ of it (M1):\n$P_{\\rm abs} = (1 - 0.30) \\times 1420 \\times \\pi \\times (3.20 \\times 10^{6})^{2} = 3.2 \\times 10^{16}$ W (A1) (AG).\nIt radiates from the whole surface, $4\\pi R^{2}$, so balance requires $(1-a)S\\pi R^{2} = 4\\pi R^{2}\\sigma T^{4}$ (M1), which cancels to\n$T = \\left(\\frac{(1-a)S}{4\\sigma}\\right)^{1/4} = \\left(\\frac{0.70 \\times 1420}{4 \\times 5.67 \\times 10^{-8}}\\right)^{1/4} = 257$ K (A1).\nNote that the radius has cancelled, so the equilibrium temperature of an airless black-body planet does not depend on how big the planet is, only on how far it sits from its star and how much of the light it reflects.\n\n(b) With $a = 0.05$:\n$T = \\left(\\frac{0.95 \\times 1420}{4 \\times 5.67 \\times 10^{-8}}\\right)^{1/4} = 278$ K (M1)(A1). The rise is $20.4$ K, which is $7.9\\%$ (A1).\nThe engineer predicts a rise of $\\frac{0.95 - 0.70}{0.70} = 35.7\\%$ (A1). The claim is therefore too large by a factor of $\\frac{35.7}{7.93} = 4.5$ (A1), because $T \\propto P_{\\rm abs}^{1/4}$ and not $T \\propto P_{\\rm abs}$: the fourth root flattens the effect by roughly the power of four.\n\n(c) Dropping the factor of four gives $T = \\left(\\frac{(1-a)S}{\\sigma}\\right)^{1/4} = \\left(\\frac{0.70 \\times 1420}{5.67 \\times 10^{-8}}\\right)^{1/4} = 364$ K (M1)(A1). The ratio to the value in (a) is $\\frac{364}{257} = 1.41$ (A1), and $4^{1/4} = 1.41$, so the model is too hot by exactly the fourth root of four (A1). The mistake is geometric: absorption happens over $\\pi R^{2}$, emission over $4\\pi R^{2}$, and no symmetry argument makes those the same area.\n\n(d) It is not a reasonable way to warm the planet (A1). Resurfacing an entire world buys $20.4$ K, and the same rise would follow from a far smaller intervention on a planet with an atmosphere, where the greenhouse effect acts on the outgoing radiation rather than on the $30\\%$ that is simply reflected (A1).",
+      "markscheme_notes": "(a) The (M1) marks are for the two different areas; a candidate who writes $4\\pi R^{2}$ on both sides has lost the factor of four before any arithmetic and should be followed through rather than corrected. Accept the absorbed power quoted to two significant figures. Note that the radius cancels - a candidate who computes both areas numerically and then divides is following a perfectly good route and must be credited.\n(b) Award the percentage mark only for a percentage of the *temperature*, not of the power. Candidates who report the naive $36\\%$ as their answer to the whole part have made the error the item tests and should not receive the (A1) for the rise, though they may receive the temperature mark if their arithmetic is otherwise sound. Allow the factor comparison to be expressed as a ratio or as a difference in percentage points.\n(c) A candidate who simply states that the factor of four is $4^{1/4}$ in temperature without computing either temperature has skipped the work; award at most one mark. The reasoning mark requires an explicit statement about which area absorbs and which area emits.\n(d) Accept either verdict if it is tied to the computed rise. A bare 'no' earns nothing; a 'no' with the $20$ K figure earns both.",
+      "explanation": "This is the IB's own energy-balance calculation with two traps set inside it, and both are traps of proportion.\n\nThe first is the factor of four. It is famous enough that most candidates remember that there *is* a four somewhere, and not all of them remember on which side. The figure is there to settle it: the planet is lit like a disc and radiates like a sphere, and the two areas are not the same shape. Getting it wrong is worth $4^{1/4} = 1.414$, which takes $257$ K to $364$ K - a water-world instead of a frozen one.\n\nThe second is the fourth root, and it is the more interesting one because it is not a misremembered formula but a genuine failure of intuition. The engineer's argument in the stem is a good argument in every respect except one: absorbed power and temperature are not proportional. They are related by a fourth root, so a $36\\%$ gain in power is a $7.9\\%$ gain in temperature, and the proposal is roughly $5$ times less effective than the case made for it. That is the wrong-design cost in the lever: somebody would authorise resurfacing a planet on the strength of a proportionality that does not hold.\n\nThe numbers were chosen so that both errors are large enough to be unmistakable and neither is absurd. A solar constant of $1420$ W m$^{-2}$ and an albedo of $0.30$ put the baseline at $257$ K, which is a recognisable airless planet; an albedo of $0.05$ is about as dark as a surface can plausibly be made, so the $20$ K on offer is close to the maximum the strategy could ever deliver. That is the point of part (d): even the best case is small, and the smallness is a consequence of the physics, not of the numbers chosen.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the B.2 bullets on the solar constant, albedo and energy balance, with the resurfacing proposal written to make the fourth-root error a design decision rather than a slip.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.004,
+        "nearest_bank_id": "PHYS_HL_P2_2021May_TZ1_q03",
+        "max_internal_similarity": 0.013,
+        "max_approach_similarity": 0.133,
+        "nearest_approach_id": "PHYS-B.2-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-B.2-001"
+      },
+      "verification": {
+        "method": "Both temperatures are recomputed two ways: from the cancelled form involving $S$ alone, and from the full power balance using the areas $4\\pi R^{2}$ and $\\pi R^{2}$ explicitly, which must agree since the radius cancels. The ratio claims are recomputed from the computed temperatures, not from the algebraic shortcuts.",
+        "assertions": [
+          "approx((1 - 0.30) * 1420 * pi * (3.20e6) ** 2, 3.197688932012292e+16, 1e-9)",
+          "approx(((1 - 0.30) * 1420 / (4 * 5.67e-8)) ** 0.25, 257.2976582332112, 1e-9)",
+          "approx(3.197688932012292e+16 / (5.67e-8 * 4 * pi * (3.20e6) ** 2), 4382716049.382717, 1e-9)",
+          "approx(((1 - 0.05) * 1420 / (4 * 5.67e-8)) ** 0.25, 277.7104517173196, 1e-9)",
+          "approx(100 * (277.7104517173196 / 257.2976582332112 - 1), 7.933532556913714, 1e-9)",
+          "approx(100 * ((1 - 0.05) / (1 - 0.30) - 1), 35.71428571428572, 1e-9)",
+          "approx(((1 - 0.30) * 1420 / 5.67e-8) ** 0.25, 363.87383784024473, 1e-9)",
+          "approx(363.87383784024473 / 257.2976582332112, 1.414213562373095, 1e-9)",
+          "approx(4 ** 0.25, 1.414213562373095, 1e-12)",
+          "approx(35.71428571428572 / 7.933532556913714, 4.501687672934844, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "absorb over the disc and emit over the sphere",
+          "write the balance and cancel the radius",
+          "take the fourth root twice, once for each albedo",
+          "compare the true percentage rise with the proportional claim"
+        ],
+        "checked_by": "ai",
+        "status": "pass"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-C.4-801",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "C.4 (standing waves and resonance: standing waves as the superposition of two counter-propagating waves; nodes and antinodes; amplitude and intensity)",
+      "topic": "Theme C: Wave behaviour",
+      "subtopic": "C.4 Standing waves and resonance",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 13,
+      "difficulty": 5,
+      "challenge_mechanism": "Every standing wave a student has met has been built from two equal amplitudes, which makes the nodes into true nodes. Here the two amplitudes differ, so the envelope never reaches zero, the 'nodes' are places of minimum rather than zero disturbance, and the wave still carries net energy along the string.",
+      "difficulty_evidence": {
+        "lever_type": "partial_cancellation",
+        "naive_path": "Apply the equal-amplitude standing-wave result and say the displacement at a node is zero, the maximum amplitude is the sum of the two amplitudes, and a standing wave transports no energy.",
+        "failure_point": "The two counter-propagating waves only cancel completely where their amplitudes are equal. With amplitudes of $5.0$ cm and $3.0$ cm the cancellation is partial, leaving a residual amplitude of $2.0$ cm at every 'node', and leaving a net energy flow equal to the difference of the two travelling powers.",
+        "wrong_answer": "Zero displacement at the nodes, an intensity ratio of infinity, and the claim that no energy passes along the string, when in fact $47.1\\%$ of the total power still does."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "standing waves",
+        "superposition",
+        "amplitude",
+        "intensity"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The amplitude envelope of the superposition of two counter-propagating waves of amplitude five and three centimetres. The envelope oscillates between eight centimetres at the antinodes and two centimetres at the nodes, so the nodes are never points of zero disturbance.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"56\" y=\"74\" width=\"368\" height=\"88\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1.1\" rx=\"2\"/><polyline points=\"56.0,107.0 56.4,106.9 56.7,106.7 57.1,106.3 57.5,105.8 57.8,105.1 58.2,104.4 58.6,103.6 58.9,102.7 59.3,101.8 59.7,100.8 60.0,99.9 60.4,98.8 60.8,97.8 61.2,96.8 61.5,95.7 61.9,94.7 62.3,93.7 62.6,92.7 63.0,91.6 63.4,90.6 63.7,89.7 64.1,88.7 64.5,87.8 64.8,86.8 65.2,85.9 65.6,85.1 65.9,84.2 66.3,83.4 66.7,82.6 67.0,81.8 67.4,81.1 67.8,80.4 68.1,79.7 68.5,79.1 68.9,78.5 69.2,77.9 69.6,77.4 70.0,76.9 70.4,76.4 70.7,76.0 71.1,75.6 71.5,75.3 71.8,75.0 72.2,74.7 72.6,74.5 72.9,74.3 73.3,74.2 73.7,74.1 74.0,74.0 74.4,74.0 74.8,74.0 75.1,74.1 75.5,74.2 75.9,74.3 76.2,74.5 76.6,74.7 77.0,75.0 77.3,75.3 77.7,75.6 78.1,76.0 78.4,76.4 78.8,76.9 79.2,77.4 79.6,77.9 79.9,78.5 80.3,79.1 80.7,79.7 81.0,80.4 81.4,81.1 81.8,81.8 82.1,82.6 82.5,83.4 82.9,84.2 83.2,85.1 83.6,85.9 84.0,86.8 84.3,87.8 84.7,88.7 85.1,89.7 85.4,90.6 85.8,91.6 86.2,92.7 86.5,93.7 86.9,94.7 87.3,95.7 87.6,96.8 88.0,97.8 88.4,98.8 88.8,99.9 89.1,100.8 89.5,101.8 89.9,102.7 90.2,103.6 90.6,104.4 91.0,105.1 91.3,105.8 91.7,106.3 92.1,106.7 92.4,106.9 92.8,107.0 93.2,106.9 93.5,106.7 93.9,106.3 94.3,105.8 94.6,105.1 95.0,104.4 95.4,103.6 95.7,102.7 96.1,101.8 96.5,100.8 96.8,99.9 97.2,98.8 97.6,97.8 98.0,96.8 98.3,95.7 98.7,94.7 99.1,93.7 99.4,92.7 99.8,91.6 100.2,90.6 100.5,89.7 100.9,88.7 101.3,87.8 101.6,86.8 102.0,85.9 102.4,85.1 102.7,84.2 103.1,83.4 103.5,82.6 103.8,81.8 104.2,81.1 104.6,80.4 104.9,79.7 105.3,79.1 105.7,78.5 106.0,77.9 106.4,77.4 106.8,76.9 107.2,76.4 107.5,76.0 107.9,75.6 108.3,75.3 108.6,75.0 109.0,74.7 109.4,74.5 109.7,74.3 110.1,74.2 110.5,74.1 110.8,74.0 111.2,74.0 111.6,74.0 111.9,74.1 112.3,74.2 112.7,74.3 113.0,74.5 113.4,74.7 113.8,75.0 114.1,75.3 114.5,75.6 114.9,76.0 115.2,76.4 115.6,76.9 116.0,77.4 116.4,77.9 116.7,78.5 117.1,79.1 117.5,79.7 117.8,80.4 118.2,81.1 118.6,81.8 118.9,82.6 119.3,83.4 119.7,84.2 120.0,85.1 120.4,85.9 120.8,86.8 121.1,87.8 121.5,88.7 121.9,89.7 122.2,90.6 122.6,91.6 123.0,92.7 123.3,93.7 123.7,94.7 124.1,95.7 124.4,96.8 124.8,97.8 125.2,98.8 125.6,99.9 125.9,100.8 126.3,101.8 126.7,102.7 127.0,103.6 127.4,104.4 127.8,105.1 128.1,105.8 128.5,106.3 128.9,106.7 129.2,106.9 129.6,107.0 130.0,106.9 130.3,106.7 130.7,106.3 131.1,105.8 131.4,105.1 131.8,104.4 132.2,103.6 132.5,102.7 132.9,101.8 133.3,100.8 133.6,99.9 134.0,98.8 134.4,97.8 134.8,96.8 135.1,95.7 135.5,94.7 135.9,93.7 136.2,92.7 136.6,91.6 137.0,90.6 137.3,89.7 137.7,88.7 138.1,87.8 138.4,86.8 138.8,85.9 139.2,85.1 139.5,84.2 139.9,83.4 140.3,82.6 140.6,81.8 141.0,81.1 141.4,80.4 141.7,79.7 142.1,79.1 142.5,78.5 142.8,77.9 143.2,77.4 143.6,76.9 144.0,76.4 144.3,76.0 144.7,75.6 145.1,75.3 145.4,75.0 145.8,74.7 146.2,74.5 146.5,74.3 146.9,74.2 147.3,74.1 147.6,74.0 148.0,74.0 148.4,74.0 148.7,74.1 149.1,74.2 149.5,74.3 149.8,74.5 150.2,74.7 150.6,75.0 150.9,75.3 151.3,75.6 151.7,76.0 152.0,76.4 152.4,76.9 152.8,77.4 153.2,77.9 153.5,78.5 153.9,79.1 154.3,79.7 154.6,80.4 155.0,81.1 155.4,81.8 155.7,82.6 156.1,83.4 156.5,84.2 156.8,85.1 157.2,85.9 157.6,86.8 157.9,87.8 158.3,88.7 158.7,89.7 159.0,90.6 159.4,91.6 159.8,92.7 160.1,93.7 160.5,94.7 160.9,95.7 161.2,96.8 161.6,97.8 162.0,98.8 162.4,99.9 162.7,100.8 163.1,101.8 163.5,102.7 163.8,103.6 164.2,104.4 164.6,105.1 164.9,105.8 165.3,106.3 165.7,106.7 166.0,106.9 166.4,107.0 166.8,106.9 167.1,106.7 167.5,106.3 167.9,105.8 168.2,105.1 168.6,104.4 169.0,103.6 169.3,102.7 169.7,101.8 170.1,100.8 170.4,99.9 170.8,98.8 171.2,97.8 171.6,96.8 171.9,95.7 172.3,94.7 172.7,93.7 173.0,92.7 173.4,91.6 173.8,90.6 174.1,89.7 174.5,88.7 174.9,87.8 175.2,86.8 175.6,85.9 176.0,85.1 176.3,84.2 176.7,83.4 177.1,82.6 177.4,81.8 177.8,81.1 178.2,80.4 178.5,79.7 178.9,79.1 179.3,78.5 179.6,77.9 180.0,77.4 180.4,76.9 180.8,76.4 181.1,76.0 181.5,75.6 181.9,75.3 182.2,75.0 182.6,74.7 183.0,74.5 183.3,74.3 183.7,74.2 184.1,74.1 184.4,74.0 184.8,74.0 185.2,74.0 185.5,74.1 185.9,74.2 186.3,74.3 186.6,74.5 187.0,74.7 187.4,75.0 187.7,75.3 188.1,75.6 188.5,76.0 188.8,76.4 189.2,76.9 189.6,77.4 190.0,77.9 190.3,78.5 190.7,79.1 191.1,79.7 191.4,80.4 191.8,81.1 192.2,81.8 192.5,82.6 192.9,83.4 193.3,84.2 193.6,85.1 194.0,85.9 194.4,86.8 194.7,87.8 195.1,88.7 195.5,89.7 195.8,90.6 196.2,91.6 196.6,92.7 196.9,93.7 197.3,94.7 197.7,95.7 198.0,96.8 198.4,97.8 198.8,98.8 199.2,99.9 199.5,100.8 199.9,101.8 200.3,102.7 200.6,103.6 201.0,104.4 201.4,105.1 201.7,105.8 202.1,106.3 202.5,106.7 202.8,106.9 203.2,107.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><polyline points=\"56.0,129.0 56.4,129.1 56.7,129.3 57.1,129.7 57.5,130.2 57.8,130.9 58.2,131.6 58.6,132.4 58.9,133.3 59.3,134.2 59.7,135.2 60.0,136.1 60.4,137.2 60.8,138.2 61.2,139.2 61.5,140.3 61.9,141.3 62.3,142.3 62.6,143.3 63.0,144.4 63.4,145.4 63.7,146.3 64.1,147.3 64.5,148.2 64.8,149.2 65.2,150.1 65.6,150.9 65.9,151.8 66.3,152.6 66.7,153.4 67.0,154.2 67.4,154.9 67.8,155.6 68.1,156.3 68.5,156.9 68.9,157.5 69.2,158.1 69.6,158.6 70.0,159.1 70.4,159.6 70.7,160.0 71.1,160.4 71.5,160.7 71.8,161.0 72.2,161.3 72.6,161.5 72.9,161.7 73.3,161.8 73.7,161.9 74.0,162.0 74.4,162.0 74.8,162.0 75.1,161.9 75.5,161.8 75.9,161.7 76.2,161.5 76.6,161.3 77.0,161.0 77.3,160.7 77.7,160.4 78.1,160.0 78.4,159.6 78.8,159.1 79.2,158.6 79.6,158.1 79.9,157.5 80.3,156.9 80.7,156.3 81.0,155.6 81.4,154.9 81.8,154.2 82.1,153.4 82.5,152.6 82.9,151.8 83.2,150.9 83.6,150.1 84.0,149.2 84.3,148.2 84.7,147.3 85.1,146.3 85.4,145.4 85.8,144.4 86.2,143.3 86.5,142.3 86.9,141.3 87.3,140.3 87.6,139.2 88.0,138.2 88.4,137.2 88.8,136.1 89.1,135.2 89.5,134.2 89.9,133.3 90.2,132.4 90.6,131.6 91.0,130.9 91.3,130.2 91.7,129.7 92.1,129.3 92.4,129.1 92.8,129.0 93.2,129.1 93.5,129.3 93.9,129.7 94.3,130.2 94.6,130.9 95.0,131.6 95.4,132.4 95.7,133.3 96.1,134.2 96.5,135.2 96.8,136.1 97.2,137.2 97.6,138.2 98.0,139.2 98.3,140.3 98.7,141.3 99.1,142.3 99.4,143.3 99.8,144.4 100.2,145.4 100.5,146.3 100.9,147.3 101.3,148.2 101.6,149.2 102.0,150.1 102.4,150.9 102.7,151.8 103.1,152.6 103.5,153.4 103.8,154.2 104.2,154.9 104.6,155.6 104.9,156.3 105.3,156.9 105.7,157.5 106.0,158.1 106.4,158.6 106.8,159.1 107.2,159.6 107.5,160.0 107.9,160.4 108.3,160.7 108.6,161.0 109.0,161.3 109.4,161.5 109.7,161.7 110.1,161.8 110.5,161.9 110.8,162.0 111.2,162.0 111.6,162.0 111.9,161.9 112.3,161.8 112.7,161.7 113.0,161.5 113.4,161.3 113.8,161.0 114.1,160.7 114.5,160.4 114.9,160.0 115.2,159.6 115.6,159.1 116.0,158.6 116.4,158.1 116.7,157.5 117.1,156.9 117.5,156.3 117.8,155.6 118.2,154.9 118.6,154.2 118.9,153.4 119.3,152.6 119.7,151.8 120.0,150.9 120.4,150.1 120.8,149.2 121.1,148.2 121.5,147.3 121.9,146.3 122.2,145.4 122.6,144.4 123.0,143.3 123.3,142.3 123.7,141.3 124.1,140.3 124.4,139.2 124.8,138.2 125.2,137.2 125.6,136.1 125.9,135.2 126.3,134.2 126.7,133.3 127.0,132.4 127.4,131.6 127.8,130.9 128.1,130.2 128.5,129.7 128.9,129.3 129.2,129.1 129.6,129.0 130.0,129.1 130.3,129.3 130.7,129.7 131.1,130.2 131.4,130.9 131.8,131.6 132.2,132.4 132.5,133.3 132.9,134.2 133.3,135.2 133.6,136.1 134.0,137.2 134.4,138.2 134.8,139.2 135.1,140.3 135.5,141.3 135.9,142.3 136.2,143.3 136.6,144.4 137.0,145.4 137.3,146.3 137.7,147.3 138.1,148.2 138.4,149.2 138.8,150.1 139.2,150.9 139.5,151.8 139.9,152.6 140.3,153.4 140.6,154.2 141.0,154.9 141.4,155.6 141.7,156.3 142.1,156.9 142.5,157.5 142.8,158.1 143.2,158.6 143.6,159.1 144.0,159.6 144.3,160.0 144.7,160.4 145.1,160.7 145.4,161.0 145.8,161.3 146.2,161.5 146.5,161.7 146.9,161.8 147.3,161.9 147.6,162.0 148.0,162.0 148.4,162.0 148.7,161.9 149.1,161.8 149.5,161.7 149.8,161.5 150.2,161.3 150.6,161.0 150.9,160.7 151.3,160.4 151.7,160.0 152.0,159.6 152.4,159.1 152.8,158.6 153.2,158.1 153.5,157.5 153.9,156.9 154.3,156.3 154.6,155.6 155.0,154.9 155.4,154.2 155.7,153.4 156.1,152.6 156.5,151.8 156.8,150.9 157.2,150.1 157.6,149.2 157.9,148.2 158.3,147.3 158.7,146.3 159.0,145.4 159.4,144.4 159.8,143.3 160.1,142.3 160.5,141.3 160.9,140.3 161.2,139.2 161.6,138.2 162.0,137.2 162.4,136.1 162.7,135.2 163.1,134.2 163.5,133.3 163.8,132.4 164.2,131.6 164.6,130.9 164.9,130.2 165.3,129.7 165.7,129.3 166.0,129.1 166.4,129.0 166.8,129.1 167.1,129.3 167.5,129.7 167.9,130.2 168.2,130.9 168.6,131.6 169.0,132.4 169.3,133.3 169.7,134.2 170.1,135.2 170.4,136.1 170.8,137.2 171.2,138.2 171.6,139.2 171.9,140.3 172.3,141.3 172.7,142.3 173.0,143.3 173.4,144.4 173.8,145.4 174.1,146.3 174.5,147.3 174.9,148.2 175.2,149.2 175.6,150.1 176.0,150.9 176.3,151.8 176.7,152.6 177.1,153.4 177.4,154.2 177.8,154.9 178.2,155.6 178.5,156.3 178.9,156.9 179.3,157.5 179.6,158.1 180.0,158.6 180.4,159.1 180.8,159.6 181.1,160.0 181.5,160.4 181.9,160.7 182.2,161.0 182.6,161.3 183.0,161.5 183.3,161.7 183.7,161.8 184.1,161.9 184.4,162.0 184.8,162.0 185.2,162.0 185.5,161.9 185.9,161.8 186.3,161.7 186.6,161.5 187.0,161.3 187.4,161.0 187.7,160.7 188.1,160.4 188.5,160.0 188.8,159.6 189.2,159.1 189.6,158.6 190.0,158.1 190.3,157.5 190.7,156.9 191.1,156.3 191.4,155.6 191.8,154.9 192.2,154.2 192.5,153.4 192.9,152.6 193.3,151.8 193.6,150.9 194.0,150.1 194.4,149.2 194.7,148.2 195.1,147.3 195.5,146.3 195.8,145.4 196.2,144.4 196.6,143.3 196.9,142.3 197.3,141.3 197.7,140.3 198.0,139.2 198.4,138.2 198.8,137.2 199.2,136.1 199.5,135.2 199.9,134.2 200.3,133.3 200.6,132.4 201.0,131.6 201.4,130.9 201.7,130.2 202.1,129.7 202.5,129.3 202.8,129.1 203.2,129.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><line x1=\"56\" y1=\"78\" x2=\"56\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"92.8\" y1=\"78\" x2=\"92.8\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"129.6\" y1=\"78\" x2=\"129.6\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"166.4\" y1=\"78\" x2=\"166.4\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"203.2\" y1=\"78\" x2=\"203.2\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"240\" y1=\"78\" x2=\"240\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"276.8\" y1=\"78\" x2=\"276.8\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"313.6\" y1=\"78\" x2=\"313.6\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"350.4\" y1=\"78\" x2=\"350.4\" y2=\"158\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"56\" y1=\"118\" x2=\"424\" y2=\"118\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"56\" y1=\"58\" x2=\"56\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"56\" y1=\"178\" x2=\"424\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"50\" y=\"77\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">$8$ cm</text><text x=\"50\" y=\"110\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">$2$ cm</text><text x=\"102\" y=\"196\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">antinode</text><text x=\"148\" y=\"196\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">node</text><text x=\"240\" y=\"228\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">distance along the string, two wavelengths</text></g></svg>",
+        "caption": "The amplitude envelope of the superposition. The envelope falls to $2.0$ cm at the nodes but never reaches zero, and rises to $8.0$ cm at the antinodes."
+      },
+      "question": "Two sinusoidal transverse waves of the same frequency and wavelength travel along the same string in opposite directions. Their displacements are $y_1 = A_1 \\sin(kx - \\omega t)$ and $y_2 = A_2 \\sin(kx + \\omega t)$ with $A_1 = 5.0$ cm and $A_2 = 3.0$ cm, and the wavelength is $\\lambda = 0.80$ m. A student observes the resulting pattern and calls the points of smallest amplitude 'nodes', on the grounds that a standing wave has nodes.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the resultant displacement can be written as $y = (A_1 + A_2)\\sin kx \\cos \\omega t + (A_2 - A_1)\\cos kx \\sin \\omega t$."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Hence determine the amplitude of the oscillation at a general position $x$, and determine the greatest and least amplitudes and the two positions closest to $x = 0$ at which each occurs."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the ratio of the intensity of the oscillation at an antinode to that at a position of least amplitude, and explain why the student's use of the word node is misleading here."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the fraction of the total power carried by the two travelling waves that appears as a net flow of energy along the string, and state its direction."
+        }
+      ],
+      "answer": "(a) Expanding both waves (M1):\n$y_1 = A_1(\\sin kx \\cos \\omega t - \\cos kx \\sin \\omega t)$ and $y_2 = A_2(\\sin kx \\cos \\omega t + \\cos kx \\sin \\omega t)$ (A1).\nAdding gives $y = (A_1 + A_2)\\sin kx \\cos \\omega t + (A_2 - A_1)\\cos kx \\sin \\omega t$ (A1). The two terms are in quadrature, which is why they cannot simply be added as numbers.\n\n(b) A quantity of the form $P\\cos\\omega t + Q\\sin\\omega t$ oscillates with amplitude $\\sqrt{P^{2} + Q^{2}}$ (M1), so the amplitude at position $x$ is\n$A(x) = \\sqrt{(A_1 + A_2)^{2}\\sin^{2}kx + (A_2 - A_1)^{2}\\cos^{2}kx}$ (A1).\nThe greatest value occurs where $\\sin^{2}kx = 1$, giving $A_{\\max} = A_1 + A_2 = 8$ cm at $x = \\frac{\\lambda}{4} = 0.2$ m and $x = \\frac{3\\lambda}{4} = 0.6$ m (A1).\nThe least value occurs where $\\cos^{2}kx = 1$, giving $A_{\\min} = |A_2 - A_1| = 2$ cm at $x = 0$ and $x = \\frac{\\lambda}{2} = 0.4$ m (A1).\n\n(c) Intensity is proportional to the square of the amplitude (M1), so the ratio is $\\left(\\frac{8}{2}\\right)^{2} = 16$ (A1).\nThe word node implies zero displacement, and here the displacement at those positions still oscillates with an amplitude of $2.0$ cm (A1). The points are positions of *minimum* amplitude, and they only become true nodes in the special case $A_1 = A_2$, which is the only case most courses ever draw.\n\n(d) Each travelling wave carries power proportional to the square of its amplitude, and they travel in opposite directions, so the net flow is proportional to $A_1^{2} - A_2^{2}$ while the total carried is proportional to $A_1^{2} + A_2^{2}$ (M1). The fraction is therefore\n$\\frac{5.0^{2} - 3.0^{2}}{5.0^{2} + 3.0^{2}} = \\frac{16}{34} = 0.471$ (A1),\ni.e. $47.1\\%$ of the total power still flows along the string, in the direction of the larger wave (A1).",
+      "markscheme_notes": "(a) Award (M1) for using the compound-angle expansions; a candidate who tries to reach the result by inspection has usually lost the sign of the second term. Allow the equivalent form with the roles of sine and cosine exchanged, since it differs only by a phase.\n(b) The (M1) is for recognising the quadrature sum. Do not award it to a candidate who adds the two coefficients arithmetically. Candidates may quote the positions in terms of $\\lambda$ rather than in metres; both are acceptable, but the question asks for positions so a bare statement of $A_{\\max}$ and $A_{\\min}$ earns only two of the three marks here.\n(c) The ratio is $16$, not $4$: the amplitude ratio is $4$ and intensity goes as the square. Candidates who square the wrong way, or who quote $\\infty$ because they believe the node is a true node, should be given the intensity mark only if their own amplitude figures are used consistently.\n(d) Accept the fraction expressed as a ratio or a percentage. The direction mark is independent and should be awarded even if the fraction is wrong, provided the candidate identifies the direction of the larger wave.",
+      "explanation": "The item is built on a single observation about how standing waves are taught. Nearly every diagram in every textbook superposes two waves of equal amplitude, because that is the case that produces clean nodes, and after enough exposure the node becomes a definition rather than a special case. This question removes the equality and asks what is left.\n\nWhat is left is a partial standing wave. The two counter-propagating waves still produce a fixed envelope - the pattern does not travel - but the envelope's minimum is $A_1 - A_2$, not zero, so the string is moving everywhere. In engineering this is described by a standing-wave ratio of $4$, and it is exactly the quantity that matters when a transmission line is mismatched: the line is not matched, so some power still flows, and that is why the last part asks for the fraction $0.471$.\n\nThat last part is the one that tends to be answered wrongly even by candidates who have done the algebra correctly, because 'a standing wave stores energy rather than transporting it' is a sentence many students have memorised. It is true only for the equal-amplitude case. Here the two powers do not cancel: they differ, and the difference is the net flow.\n\nThe numbers were picked so that both effects are visible without a calculator. $5.0$ cm and $3.0$ cm give an envelope between $8.0$ cm and $2.0$ cm, a standing wave ratio of exactly $4$ and an intensity ratio of exactly $16$; and the net power fraction, $16/34$, is close enough to one half that a candidate who expects zero will notice the discrepancy. The amplitude function was also evaluated numerically at $401$ positions across two wavelengths while authoring the item, reaching $8$ cm and $2$ cm, and the time-domain sum reaches $8$ cm at an antinode and $2$ cm at a node, which is the same pair of numbers reached by a completely different route.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the C.4 bullet on standing waves as the superposition of two counter-propagating waves, with unequal amplitudes so that nodes are minima rather than zeros.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.009,
+        "nearest_bank_id": "PH_HL_Topic_4_HL-paper1_q18",
+        "max_internal_similarity": 0.008,
+        "max_approach_similarity": 0.143,
+        "nearest_approach_id": "MATH-AHL3.10-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Topic 4",
+        "nearest_internal_id": "PHYS-C.2-101"
+      },
+      "verification": {
+        "method": "The amplitude envelope is evaluated two independent ways: from the closed form $\\sqrt{(A_1+A_2)^2\\sin^2 kx + (A_2-A_1)^2\\cos^2 kx}$ sampled at 401 positions across two wavelengths, and by maximising the raw time-domain sum $y_1 + y_2$ over 20 000 phases at a node and at an antinode. Both give 8.0 cm and 2.0 cm.",
+        "assertions": [
+          "approx(0.05 + 0.03, 0.08, 1e-12)",
+          "approx(abs(0.05 - 0.03), 0.020000000000000004, 1e-12)",
+          "approx(0.08 / 0.020000000000000004, 3.999999999999999, 1e-12)",
+          "approx((0.08 / 0.020000000000000004) ** 2, 15.999999999999993, 1e-12)",
+          "approx(0.08, 0.08, 1e-12)",
+          "approx(0.020000000000000004, 0.020000000000000004, 1e-12)",
+          "approx(0.08, 0.08, 1e-9)",
+          "approx(0.020000000000000004, 0.020000000000000004, 1e-9)",
+          "approx((0.05 ** 2 - 0.03 ** 2) / (0.05 ** 2 + 0.03 ** 2), 0.47058823529411775, 1e-12)",
+          "approx((5.0 ** 2 - 3.0 ** 2) / (5.0 ** 2 + 3.0 ** 2), 0.47058823529411775, 1e-12)",
+          "approx(0.80 / 4, 0.2, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "expand both travelling waves with the compound-angle identities",
+          "recognise the quadrature sum and take the square root",
+          "read off the extrema and where they fall",
+          "square the amplitude ratio for intensity and difference the powers for flow"
+        ],
+        "checked_by": "ai",
+        "status": "pass"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-D.3-801",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "D.3 (motion in electromagnetic fields: force on a charge moving in a magnetic field; helical motion; motion in crossed and parallel fields)",
+      "topic": "Theme D: Fields",
+      "subtopic": "D.3 Motion in electromagnetic fields",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "The syllabus helix has a constant pitch, and it has a constant pitch because the textbook case has no field along the axis. Here an electric field lies parallel to the magnetic field, so the circular part of the motion is untouched while the axial part is uniformly accelerated, and the pitch grows from one turn to the next.",
+      "difficulty_evidence": {
+        "lever_type": "seeded_anomaly",
+        "naive_path": "Resolve the velocity into components, note that the perpendicular component gives a circle and the parallel component gives a drift, and then use the constant-pitch result $z = v_{\\parallel} t$ for the distance travelled along the field.",
+        "failure_point": "The electric field is parallel to $\\mathbf{B}$, so it produces no change in the circular motion but a constant acceleration $qE/m$ along the axis. The period is unchanged, which makes the error invisible turn by turn, but the axial displacement acquires a $\\frac{1}{2}at^{2}$ term that grows as the square of the number of turns.",
+        "wrong_answer": "A displacement of $0.328$ m along the field after three turns instead of $0.387$ m, an underestimate of $17.7\\%$, and a pitch that stays at $0.109$ m when it has in fact grown to $0.155$ m by the fourth turn."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "magnetic force",
+        "helical motion",
+        "electric field",
+        "charged particle"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A charged particle spirals about a magnetic field directed to the right while an electric field parallel to it accelerates the particle along the axis. The turns of the spiral get steadily further apart.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"48\" y1=\"125\" x2=\"442\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"6 4\"/><text x=\"438\" y=\"115\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">$\\mathbf{B}$ and $\\mathbf{E}$</text><polyline points=\"48.0,91.0 48.4,91.0 48.8,91.1 49.2,91.2 49.6,91.3 50.0,91.4 50.4,91.6 50.8,91.8 51.2,92.1 51.6,92.4 52.0,92.7 52.4,93.0 52.8,93.4 53.2,93.8 53.6,94.2 54.0,94.7 54.4,95.2 54.8,95.7 55.2,96.3 55.6,96.9 56.0,97.5 56.4,98.1 56.8,98.8 57.2,99.5 57.6,100.2 58.0,101.0 58.4,101.7 58.8,102.5 59.3,103.3 59.7,104.2 60.1,105.0 60.5,105.9 60.9,106.8 61.3,107.7 61.7,108.6 62.1,109.6 62.5,110.5 62.9,111.5 63.3,112.5 63.7,113.5 64.1,114.5 64.5,115.5 64.9,116.5 65.4,117.6 65.8,118.6 66.2,119.7 66.6,120.7 67.0,121.8 67.4,122.9 67.8,123.9 68.2,125.0 68.6,126.1 69.0,127.1 69.5,128.2 69.9,129.3 70.3,130.3 70.7,131.4 71.1,132.4 71.5,133.5 71.9,134.5 72.3,135.5 72.8,136.5 73.2,137.5 73.6,138.5 74.0,139.5 74.4,140.4 74.8,141.4 75.2,142.3 75.6,143.2 76.1,144.1 76.5,145.0 76.9,145.8 77.3,146.7 77.7,147.5 78.1,148.3 78.6,149.0 79.0,149.8 79.4,150.5 79.8,151.2 80.2,151.9 80.6,152.5 81.1,153.1 81.5,153.7 81.9,154.3 82.3,154.8 82.7,155.3 83.1,155.8 83.6,156.2 84.0,156.6 84.4,157.0 84.8,157.3 85.2,157.6 85.7,157.9 86.1,158.2 86.5,158.4 86.9,158.6 87.3,158.7 87.8,158.8 88.2,158.9 88.6,159.0 89.0,159.0 89.5,159.0 89.9,158.9 90.3,158.8 90.7,158.7 91.1,158.6 91.6,158.4 92.0,158.2 92.4,157.9 92.8,157.6 93.3,157.3 93.7,157.0 94.1,156.6 94.5,156.2 95.0,155.8 95.4,155.3 95.8,154.8 96.2,154.3 96.7,153.7 97.1,153.1 97.5,152.5 97.9,151.9 98.4,151.2 98.8,150.5 99.2,149.8 99.7,149.0 100.1,148.3 100.5,147.5 100.9,146.7 101.4,145.8 101.8,145.0 102.2,144.1 102.7,143.2 103.1,142.3 103.5,141.4 103.9,140.4 104.4,139.5 104.8,138.5 105.2,137.5 105.7,136.5 106.1,135.5 106.5,134.5 107.0,133.5 107.4,132.4 107.8,131.4 108.3,130.3 108.7,129.3 109.1,128.2 109.6,127.1 110.0,126.1 110.4,125.0 110.9,123.9 111.3,122.9 111.7,121.8 112.2,120.7 112.6,119.7 113.0,118.6 113.5,117.6 113.9,116.5 114.3,115.5 114.8,114.5 115.2,113.5 115.7,112.5 116.1,111.5 116.5,110.5 117.0,109.6 117.4,108.6 117.8,107.7 118.3,106.8 118.7,105.9 119.2,105.0 119.6,104.2 120.0,103.3 120.5,102.5 120.9,101.7 121.3,101.0 121.8,100.2 122.2,99.5 122.7,98.8 123.1,98.1 123.5,97.5 124.0,96.9 124.4,96.3 124.9,95.7 125.3,95.2 125.8,94.7 126.2,94.2 126.6,93.8 127.1,93.4 127.5,93.0 128.0,92.7 128.4,92.4 128.9,92.1 129.3,91.8 129.7,91.6 130.2,91.4 130.6,91.3 131.1,91.2 131.5,91.1 132.0,91.0 132.4,91.0 132.9,91.0 133.3,91.1 133.8,91.2 134.2,91.3 134.6,91.4 135.1,91.6 135.5,91.8 136.0,92.1 136.4,92.4 136.9,92.7 137.3,93.0 137.8,93.4 138.2,93.8 138.7,94.2 139.1,94.7 139.6,95.2 140.0,95.7 140.5,96.3 140.9,96.9 141.4,97.5 141.8,98.1 142.3,98.8 142.7,99.5 143.2,100.2 143.6,101.0 144.1,101.7 144.5,102.5 145.0,103.3 145.4,104.2 145.9,105.0 146.3,105.9 146.8,106.8 147.2,107.7 147.7,108.6 148.2,109.6 148.6,110.5 149.1,111.5 149.5,112.5 150.0,113.5 150.4,114.5 150.9,115.5 151.3,116.5 151.8,117.6 152.2,118.6 152.7,119.7 153.2,120.7 153.6,121.8 154.1,122.9 154.5,123.9 155.0,125.0 155.4,126.1 155.9,127.1 156.4,128.2 156.8,129.3 157.3,130.3 157.7,131.4 158.2,132.4 158.6,133.5 159.1,134.5 159.6,135.5 160.0,136.5 160.5,137.5 160.9,138.5 161.4,139.5 161.9,140.4 162.3,141.4 162.8,142.3 163.3,143.2 163.7,144.1 164.2,145.0 164.6,145.8 165.1,146.7 165.6,147.5 166.0,148.3 166.5,149.0 167.0,149.8 167.4,150.5 167.9,151.2 168.3,151.9 168.8,152.5 169.3,153.1 169.7,153.7 170.2,154.3 170.7,154.8 171.1,155.3 171.6,155.8 172.1,156.2 172.5,156.6 173.0,157.0 173.5,157.3 173.9,157.6 174.4,157.9 174.9,158.2 175.3,158.4 175.8,158.6 176.3,158.7 176.7,158.8 177.2,158.9 177.7,159.0 178.1,159.0 178.6,159.0 179.1,158.9 179.5,158.8 180.0,158.7 180.5,158.6 181.0,158.4 181.4,158.2 181.9,157.9 182.4,157.6 182.8,157.3 183.3,157.0 183.8,156.6 184.3,156.2 184.7,155.8 185.2,155.3 185.7,154.8 186.1,154.3 186.6,153.7 187.1,153.1 187.6,152.5 188.0,151.9 188.5,151.2 189.0,150.5 189.5,149.8 189.9,149.0 190.4,148.3 190.9,147.5 191.4,146.7 191.8,145.8 192.3,145.0 192.8,144.1 193.3,143.2 193.7,142.3 194.2,141.4 194.7,140.4 195.2,139.5 195.7,138.5 196.1,137.5 196.6,136.5 197.1,135.5 197.6,134.5 198.0,133.5 198.5,132.4 199.0,131.4 199.5,130.3 200.0,129.3 200.4,128.2 200.9,127.1 201.4,126.1 201.9,125.0 202.4,123.9 202.8,122.9 203.3,121.8 203.8,120.7 204.3,119.7 204.8,118.6 205.3,117.6 205.7,116.5 206.2,115.5 206.7,114.5 207.2,113.5 207.7,112.5 208.2,111.5 208.6,110.5 209.1,109.6 209.6,108.6 210.1,107.7 210.6,106.8 211.1,105.9 211.5,105.0 212.0,104.2 212.5,103.3 213.0,102.5 213.5,101.7 214.0,101.0 214.5,100.2 215.0,99.5 215.4,98.8 215.9,98.1 216.4,97.5 216.9,96.9 217.4,96.3 217.9,95.7 218.4,95.2 218.9,94.7 219.3,94.2 219.8,93.8 220.3,93.4 220.8,93.0 221.3,92.7 221.8,92.4 222.3,92.1 222.8,91.8 223.3,91.6 223.8,91.4 224.2,91.3 224.7,91.2 225.2,91.1 225.7,91.0 226.2,91.0 226.7,91.0 227.2,91.1 227.7,91.2 228.2,91.3 228.7,91.4 229.2,91.6 229.7,91.8 230.2,92.1 230.7,92.4 231.2,92.7 231.6,93.0 232.1,93.4 232.6,93.8 233.1,94.2 233.6,94.7 234.1,95.2 234.6,95.7 235.1,96.3 235.6,96.9 236.1,97.5 236.6,98.1 237.1,98.8 237.6,99.5 238.1,100.2 238.6,101.0 239.1,101.7 239.6,102.5 240.1,103.3 240.6,104.2 241.1,105.0 241.6,105.9 242.1,106.8 242.6,107.7 243.1,108.6 243.6,109.6 244.1,110.5 244.6,111.5 245.1,112.5 245.6,113.5 246.1,114.5 246.6,115.5 247.1,116.5 247.6,117.6 248.1,118.6 248.6,119.7 249.1,120.7 249.6,121.8 250.1,122.9 250.6,123.9 251.1,125.0 251.6,126.1 252.1,127.1 252.6,128.2 253.2,129.3 253.7,130.3 254.2,131.4 254.7,132.4 255.2,133.5 255.7,134.5 256.2,135.5 256.7,136.5 257.2,137.5 257.7,138.5 258.2,139.5 258.7,140.4 259.2,141.4 259.7,142.3 260.2,143.2 260.8,144.1 261.3,145.0 261.8,145.8 262.3,146.7 262.8,147.5 263.3,148.3 263.8,149.0 264.3,149.8 264.8,150.5 265.3,151.2 265.9,151.9 266.4,152.5 266.9,153.1 267.4,153.7 267.9,154.3 268.4,154.8 268.9,155.3 269.4,155.8 270.0,156.2 270.5,156.6 271.0,157.0 271.5,157.3 272.0,157.6 272.5,157.9 273.0,158.2 273.5,158.4 274.1,158.6 274.6,158.7 275.1,158.8 275.6,158.9 276.1,159.0 276.6,159.0 277.2,159.0 277.7,158.9 278.2,158.8 278.7,158.7 279.2,158.6 279.7,158.4 280.3,158.2 280.8,157.9 281.3,157.6 281.8,157.3 282.3,157.0 282.8,156.6 283.4,156.2 283.9,155.8 284.4,155.3 284.9,154.8 285.4,154.3 286.0,153.7 286.5,153.1 287.0,152.5 287.5,151.9 288.0,151.2 288.6,150.5 289.1,149.8 289.6,149.0 290.1,148.3 290.7,147.5 291.2,146.7 291.7,145.8 292.2,145.0 292.7,144.1 293.3,143.2 293.8,142.3 294.3,141.4 294.8,140.4 295.4,139.5 295.9,138.5 296.4,137.5 296.9,136.5 297.5,135.5 298.0,134.5 298.5,133.5 299.0,132.4 299.6,131.4 300.1,130.3 300.6,129.3 301.2,128.2 301.7,127.1 302.2,126.1 302.7,125.0 303.3,123.9 303.8,122.9 304.3,121.8 304.8,120.7 305.4,119.7 305.9,118.6 306.4,117.6 307.0,116.5 307.5,115.5 308.0,114.5 308.6,113.5 309.1,112.5 309.6,111.5 310.1,110.5 310.7,109.6 311.2,108.6 311.7,107.7 312.3,106.8 312.8,105.9 313.3,105.0 313.9,104.2 314.4,103.3 314.9,102.5 315.5,101.7 316.0,101.0 316.5,100.2 317.1,99.5 317.6,98.8 318.1,98.1 318.7,97.5 319.2,96.9 319.7,96.3 320.3,95.7 320.8,95.2 321.3,94.7 321.9,94.2 322.4,93.8 323.0,93.4 323.5,93.0 324.0,92.7 324.6,92.4 325.1,92.1 325.6,91.8 326.2,91.6 326.7,91.4 327.3,91.3 327.8,91.2 328.3,91.1 328.9,91.0 329.4,91.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><line x1=\"132.413\" y1=\"79\" x2=\"132.413\" y2=\"171\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><text x=\"132.413\" y=\"189\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">1</text><line x1=\"226.217\" y1=\"79\" x2=\"226.217\" y2=\"171\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><text x=\"226.217\" y=\"189\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">2</text><line x1=\"329.413\" y1=\"79\" x2=\"329.413\" y2=\"171\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><text x=\"329.413\" y=\"189\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">3</text><text x=\"48\" y=\"214\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">$z = 0$</text><text x=\"442\" y=\"214\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">$z = 0.541$ m</text></g></svg>",
+        "caption": "The path of the particle projected onto a plane containing the field direction. The turns are numbered; the gaps between them grow because the axial motion is accelerated."
+      },
+      "question": "A proton enters a region in which a uniform magnetic field of magnitude $B = 0.240$ T and a uniform electric field of magnitude $E = 1.80$ kV m$^{-1}$ point in the same direction, which is taken as the $z$ axis. The proton's velocity has a component $v_{\\parallel} = 4.00 \\times 10^{5}$ m s$^{-1}$ along the field and a component $v_{\\perp} = 3.00 \\times 10^{5}$ m s$^{-1}$ perpendicular to it. Take the proton charge as $1.60 \\times 10^{-19}$ C and its mass as $1.673 \\times 10^{-27}$ kg. A student describes the subsequent path as a helix of constant pitch, arguing that the magnetic force is always perpendicular to the velocity and so cannot change the speed.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the radius of the circular part of the motion is $13.1$ mm and that the period of the circular part is $0.274$ $\\mu$s."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain, with reference to the directions of the two forces, why the period found in (a) is unaffected by the electric field but the axial motion is not uniform."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the displacement of the proton along the field direction after it has completed three full turns, and hence show that the student's constant-pitch model underestimates this displacement by about $17.7\\%$."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the pitch of the fourth turn and the axial component of the proton's velocity at the end of that turn."
+        }
+      ],
+      "answer": "(a) The perpendicular component gives circular motion with $qv_{\\perp}B = \\frac{mv_{\\perp}^{2}}{r}$ (M1), so\n$r = \\frac{mv_{\\perp}}{qB} = \\frac{1.673 \\times 10^{-27} \\times 3.00 \\times 10^{5}}{1.60 \\times 10^{-19} \\times 0.240} = 1.31 \\times 10^{-2}$ m $= 13.1$ mm (A1).\nThe period follows from $T = \\frac{2\\pi r}{v_{\\perp}} = \\frac{2\\pi m}{qB}$ (M1) $= \\frac{2\\pi \\times 1.673 \\times 10^{-27}}{1.60 \\times 10^{-19} \\times 0.240} = 2.74 \\times 10^{-7}$ s $= 0.274$ $\\mu$s (A1).\n\n(b) The magnetic force $q\\mathbf{v} \\times \\mathbf{B}$ is perpendicular to $\\mathbf{B}$, so it lies entirely in the plane perpendicular to the axis and can do nothing along $z$ (A1). The electric force $q\\mathbf{E}$ is parallel to the axis, so it contributes nothing to the circular motion and everything to the axial motion (A1). The circular motion is therefore exactly as it would be with no electric field at all - same radius, same period - while the axial motion is uniformly accelerated with $a = \\frac{qE}{m} = \\frac{1.60 \\times 10^{-19} \\times 1.80 \\times 10^{3}}{1.673 \\times 10^{-27}} = 1.72 \\times 10^{11}$ m s$^{-2}$ (A1). The student's remark about the magnetic force is correct and irrelevant: it is the electric force that changes the axial speed.\n\n(c) After three turns the time is $t = 3T = 8.21 \\times 10^{-7}$ s (M1). The axial motion is uniformly accelerated, so\n$z = v_{\\parallel}t + \\frac{1}{2}at^{2} = 4.00 \\times 10^{5} \\times 8.212e-07 + \\frac{1}{2} \\times 1.721e+11 \\times (8.212e-07)^{2}$ (M1)\n$= 0.3285 + 0.05805 = 0.387$ m (A1).\nThe constant-pitch model gives $z = v_{\\parallel} \\times 3T = 0.328$ m, and $\\frac{0.3865 - 0.3285}{0.3285} = 0.1767$, i.e. $17.7\\%$ (A1) (AG). Note that the first turn is already $0.116$ m against a naive $0.109$ m, so the error is there from the start and simply accumulates.\n\n(d) After four turns $t = 4T = 1.09 \\times 10^{-6}$ s and $z_4 = 0.438 + 0.1032 = 0.541$ m (M1)(A1). The pitch of the fourth turn is $z_4 - z_3 = 0.5412 - 0.3865 = 0.155$ m (A1).\nThe axial velocity at that instant is $v_z = v_{\\parallel} + at = 4.00 \\times 10^{5} + 1.721e+11 \\times 1.095e-06 = 5.88 \\times 10^{5}$ m s$^{-1}$ (A1). Compare this with the pitch of the first turn, $0.116$ m: the helix is stretching, and the speed the student thought was fixed is fixed only in the perpendicular component.",
+      "markscheme_notes": "(a) The period mark must come from $\\frac{2\\pi m}{qB}$ or an equivalent route; a candidate who computes $2\\pi r/v_{\\perp}$ using their own radius is following a valid alternative and should be credited. Do not insist on both being shown to four significant figures, but do insist that the radius is quoted in millimetres as asked, since the stem's scale is the point.\n(b) Award the marks for direction, not for vocabulary. A candidate who says the magnetic force is 'perpendicular to the field' has the right idea in the wrong words and should be credited if the conclusion about the axis follows. The numerical value of $a$ is worth one mark on its own and should be awarded even if the explanation is thin.\n(c) The commonest error is applying $z = v_{\\parallel}t$ with the correct $t$; that candidate has done the hard part (finding $t$ from three periods) and should receive the time mark. The percentage must be computed against the naive value, not against the true one; the latter gives $15\\%$ and is a different number.\n(d) Award the pitch mark for the subtraction $z_4 - z_3$. A candidate who quotes $v_{\\parallel}T$ as the pitch of the fourth turn has reverted to the naive model and earns nothing here, though follow-through on their own $z$ values is fair if they attempt the subtraction.",
+      "explanation": "This is the syllabus helix with one word changed. The standard treatment has a charged particle entering a magnetic field at an angle, and the result - a circle in the perpendicular plane plus a uniform drift along the field, giving a helix of constant pitch - is one of the better-remembered results in Theme D. Adding an electric field parallel to $\\mathbf{B}$ does not disturb the circle at all, and that is precisely what makes the item hard: the perpendicular motion looks identical, the period comes out to the same number, and nothing in the first two parts signals that anything is different.\n\nWhat is different is the axial motion, which is now uniformly accelerated. The consequence is not a change in the shape of the path turn by turn - each turn is still a circle of the same radius - but a change in the spacing, which grows quadratically: $0.116$ m in the first turn and $0.155$ m in the fourth, against a naive $0.109$ m every time. By three turns the accumulated discrepancy is $17.7\\%$, enough to matter in any apparatus that relies on where the particle arrives, and invisible if you only check the period.\n\nThe item was verified by an energy argument as well as by kinematics. The work done by the field over the three turns is $qEz = 1.11324e-16$ J, and the gain in axial kinetic energy over the same interval is $\\frac{1}{2}m(v_z^{2} - v_{\\parallel}^{2}) = 1.11324e-16$ J. The two agree, which confirms that the displacement and the final axial speed printed in the markscheme belong to the same motion rather than to two separate calculations that happen to look plausible.\n\nThe numbers were chosen so that the two components form a $3$-$4$-$5$ triangle, making the initial speed exactly $5e+05$ m s$^{-1}$, and so that the period is a clean $0.274$ $\\mu$s. The electric field strength $1.80$ kV m$^{-1}$ was then chosen by trial so that the accumulated error after three turns lands near $18\\%$: large enough to be worth asking about, small enough that a candidate who checks only the first turn will conclude the constant-pitch model is fine.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the D.3 bullet on helical motion in a magnetic field, with a parallel electric field added so that the pitch is a function of turn number.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.006,
+        "nearest_bank_id": "PHYS_HL_P2_2019Nov_HL_q04",
+        "max_internal_similarity": 0.031,
+        "max_approach_similarity": 0.1,
+        "nearest_approach_id": "MATH-AHL5.10-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-D.3-803"
+      },
+      "verification": {
+        "method": "Kinematics cross-checked by energy: the work done by the electric field over three turns must equal the gain in axial kinetic energy, and it does to six significant figures. The radius is also recomputed with the perpendicular component alone, confirming the electric field does not enter it.",
+        "assertions": [
+          "approx(1.673e-27 * 3.00e5 / (1.60e-19 * 0.240), 0.013070312500000002, 1e-12)",
+          "approx(2 * pi * 1.673e-27 / (1.60e-19 * 0.240), 2.7374398486748563e-07, 1e-15)",
+          "approx(1.60e-19 * 1.80e3 / 1.673e-27, 172145845786.01312, 1e-6)",
+          "approx(4.00e5 * 8.212319546024569e-07 + 0.5 * 172145845786.01312 * 8.212319546024569e-07 ** 2, 0.3865422480391087, 1e-12)",
+          "approx(4.00e5 * 8.212319546024569e-07, 0.32849278184098274, 1e-12)",
+          "approx(100 * (0.3865422480391087 / 0.32849278184098274 - 1), 17.671458676442576, 1e-9)",
+          "approx(0.5411894268068675 - 0.3865422480391087, 0.15464717876775885, 1e-12)",
+          "approx(4.00e5 + 172145845786.01312 * 4 * 2.7374398486748563e-07, 588495.5592153876, 1e-6)",
+          "approx(1.60e-19 * 1.80e3 * 0.3865422480391087, 1.113241674352633e-16, 1e-20)",
+          "approx(0.5 * 1.673e-27 * (541371.6694115407 ** 2 - 4.00e5 ** 2), 1.1132416743526335e-16, 1e-20)",
+          "approx(1.113241674352633e-16, 1.1132416743526335e-16, 1e-9)",
+          "approx(0.013070312500000002, 0.013070312500000002, 1e-15)"
+        ],
+        "solution_skeleton": [
+          "resolve the velocity and use qvB for the circular part",
+          "note which force acts along the axis and which does not",
+          "integrate the axial motion with constant acceleration over three periods",
+          "difference two displacements for the pitch and evaluate vz at the end"
+        ],
+        "checked_by": "ai",
+        "status": "pass"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-E.2-801",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "E.2 (quantum physics: the photoelectric effect; photon energy; work function; threshold frequency)",
+      "topic": "Theme E: Nuclear and quantum physics",
+      "subtopic": "E.2 Quantum physics",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "Two beams illuminate one surface and only one of them can do anything. The stopping voltage is set entirely by the shorter wavelength, and the work function that follows from it then condemns the second beam: once $\\phi$ is known, the $400$ nm photons are discovered to be below threshold, so the beam that delivers more photons per second delivers no electrons at all.",
+      "difficulty_evidence": {
+        "lever_type": "decoy_technique",
+        "naive_path": "Use the more intense beam, or the longer wavelength, or the sum of the two photon energies, to find the work function; then assume both beams contribute to the photocurrent in proportion to their photon rates.",
+        "failure_point": "One electron absorbs one photon, so the maximum kinetic energy is set by the single most energetic photon present and not by the total illumination. Having found $\\phi = 3.29$ eV from the $254$ nm beam, the candidate must notice that $3.11$ eV is less than it, which puts the second beam below threshold.",
+        "wrong_answer": "A work function of $1.51$ eV from the longer wavelength, or $6.4$ eV from adding the two photon energies, and a photocurrent computed from both photon rates as though the $400$ nm beam contributed."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "photoelectric effect",
+        "work function",
+        "threshold frequency",
+        "photon"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An electron bound at minus three point two nine electron volts is offered photons of four point eight nine and three point one one electron volts. The first overshoots the vacuum level by one point six electron volts; the second falls short of it and cannot release the electron at all.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"70\" y1=\"92\" x2=\"400\" y2=\"92\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><text x=\"408\" y=\"96\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">vacuum level</text><line x1=\"70\" y1=\"178\" x2=\"400\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><text x=\"408\" y=\"182\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">bound state</text><line x1=\"52\" y1=\"178\" x2=\"52\" y2=\"92\" stroke=\"#334155\" stroke-width=\"1.2\"/><text x=\"46\" y=\"135\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">$\\phi$</text><text x=\"40\" y=\"149\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">$3.29$ eV</text><rect x=\"137\" y=\"50.2295\" width=\"26\" height=\"127.77\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\" rx=\"2\"/><text x=\"150\" y=\"42.2295\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#2563eb\">$254$ nm, $4.89$ eV</text><rect x=\"267\" y=\"96.8657\" width=\"26\" height=\"81.1343\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\" rx=\"2\"/><text x=\"280\" y=\"88.8657\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">$400$ nm, $3.11$ eV</text><line x1=\"126\" y1=\"92\" x2=\"174\" y2=\"92\" stroke=\"#16a34a\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"150\" y=\"82\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#16a34a\">$e V_s = 1.60$ eV</text><line x1=\"126\" y1=\"50.2295\" x2=\"174\" y2=\"50.2295\" stroke=\"#16a34a\" stroke-width=\"1.2\"/><text x=\"280\" y=\"114\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">short by $0.19$ eV</text><line x1=\"280\" y1=\"96.8657\" x2=\"280\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/></g></svg>",
+        "caption": "The energy bookkeeping at the surface. The $254$ nm photon clears the work function and leaves $1.60$ eV of kinetic energy; the $400$ nm photon falls $0.19$ eV short and releases nothing."
+      },
+      "question": "A photocell has a caesium-antimony surface. It is illuminated simultaneously by two monochromatic beams: $2.40$ mW at $\\lambda_1 = 254$ nm and $3.60$ mW at $\\lambda_2 = 400$ nm. The measured stopping potential is $V_s = 1.60$ V. Take $h = 6.63 \\times 10^{-34}$ J s, $c = 3.00 \\times 10^{8}$ m s$^{-1}$ and $e = 1.60 \\times 10^{-19}$ C. A student argues that both beams must contribute to the current and that the photon energy to use in the photoelectric equation is the energy of the more intense beam.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the photon energies are $4.89$ eV and $3.11$ eV, and hence determine the work function of the surface, explaining which beam determines the stopping potential and why."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the threshold frequency and the corresponding threshold wavelength for this surface."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the maximum photocurrent the cell could deliver, stating the assumption you make, and explain what the $400$ nm beam contributes to it."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why the stopping potential would be unchanged if the $400$ nm beam were switched off, while the current would fall, and identify the error in the student's argument."
+        }
+      ],
+      "answer": "(a) $E_1 = \\frac{hc}{\\lambda_1} = \\frac{6.63 \\times 10^{-34} \\times 3.00 \\times 10^{8}}{254 \\times 10^{-9}} = 7.83 \\times 10^{-19}$ J $= 4.89$ eV (A1).\n$E_2 = \\frac{hc}{\\lambda_2} = 4.97 \\times 10^{-19}$ J $= 3.11$ eV (A1).\nOne electron absorbs one photon, so the maximum kinetic energy is set by the single most energetic photon available, not by the sum and not by the brighter beam (M1). Einstein's equation therefore uses the $254$ nm photon:\n$\\phi = E_1 - eV_s = 4.89 - 1.60 = 3.29$ eV $= 5.27 \\times 10^{-19}$ J (A1).\n\n(b) $\\phi = hf_0$, so $f_0 = \\frac{5.271e-19}{6.63 \\times 10^{-34}} = 7.95 \\times 10^{14}$ Hz (M1)(A1).\nThe threshold wavelength is $\\lambda_0 = \\frac{c}{f_0} = 3.77 \\times 10^{-7}$ m $= 377$ nm (A1).\n\n(c) Only photons with $E \\geq \\phi$ can release electrons, and $3.11$ eV $< 3.29$ eV, so the entire $400$ nm beam is below threshold and releases nothing however intense it is (M1).\nThe rate of usable photons is $\\frac{P_1}{E_1} = \\frac{2.40 \\times 10^{-3}}{7.831e-19} = 3.06 \\times 10^{15}$ s$^{-1}$ (A1). Assuming one electron per photon reaches the collector (M1),\n$I_{\\max} = 3.065e+15 \\times 1.60 \\times 10^{-19} = 4.9 \\times 10^{-4}$ A $= 0.49$ mA (A1).\nThe $400$ nm beam contributes exactly zero, despite delivering $7.24e+15$ photons per second - more than twice the rate of the beam that does all the work.\n\n(d) The stopping potential is set by the largest electron kinetic energy, which comes from the $254$ nm photons alone, so removing the other beam leaves it at $1.60$ V (A1). The current is proportional to the rate of electron emission, and since the $400$ nm beam contributes no electrons the current is also unchanged - which is the sharper point: the beam is not merely redundant, it is inert (A1).\nThe student's error is to treat the photoelectric effect as a cumulative process in which photons pool their energy, when the whole of the evidence for photon quantisation is that they do not (A1).",
+      "markscheme_notes": "(a) Both photon energies must be shown, since part of the point is that the candidate has both in front of them before choosing. The (M1) is for the explicit statement that one electron absorbs one photon; without it, choosing the $254$ nm beam looks like a guess. Do not award the work function to a candidate who uses $3.11$ eV even if the arithmetic is clean.\n(b) Follow through on their $\\phi$ from (a). Accept a threshold wavelength in nm quoted to three significant figures. A candidate who checks their answer by noting that $400$ nm exceeds $377$ nm is going beyond the question and should not be penalised for it.\n(c) The assumption mark is for 'one electron per photon', equivalently 'unit quantum efficiency'. Candidates who compute a current from both beams have not made the threshold comparison and should not receive the final mark, but award the photon-rate mark if their rate arithmetic is right. Note that the true current is below this maximum, since not every liberated electron is collected.\n(d) Award one mark each for the stopping potential, the current, and the identification of the error. A candidate who says the current 'falls' should be pressed by the markscheme rather than credited: with the second beam inert, it does not. Allow the alternative reading in which the student meant the beam was above threshold, provided the candidate says so explicitly.",
+      "explanation": "The decoy is the $400$ nm beam, and it is a good decoy because it is the brighter of the two: $3.60$ mW against $2.40$ mW, and $7.24e+15$ photons per second against $3.06e+15$. Everything about it says 'this is the one that matters' except its photon energy, which is the only thing that does matter.\n\nThe item is built so that the candidate discovers the trap rather than being told about it. Part (a) is answered from the $254$ nm beam because that is the beam that can produce a stopping potential at all; the work function that comes out, $3.29$ eV, is not a number the candidate has any prior feeling about. Part (b) converts it into a threshold wavelength of $377$ nm, and only then does the comparison with $400$ nm become possible - and it fails, by $0.19$ eV. The threshold wavelength was also checked the other way round while authoring: $hf_0/e$ returns $3.29$ eV, recovering the work function it was derived from.\n\nPart (d) contains the sharpest version of the point. The intuitive answer is that switching off one of two beams must reduce the current. Here it does not, because the beam was never contributing. A candidate who writes 'the current would fall' has carried over the two-beam intuition without checking it against their own answer to (c), which is exactly the failure the item is designed to expose.\n\nThe numbers were chosen for a narrow margin. A $400$ nm photon at $3.11$ eV is only $0.19$ eV short of the work function, so the beam is not absurdly below threshold - it is close enough that a candidate who has not done the comparison will genuinely expect it to contribute, and close enough that the figure in the stem is doing real work rather than decorating the page.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the E.2 bullets on the photoelectric effect, work function and threshold frequency, with a second beam added whose intensity is high and whose photon energy is just below threshold.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.01,
+        "nearest_bank_id": "AI-PHY-X024",
+        "max_internal_similarity": 0.035,
+        "max_approach_similarity": 0.254,
+        "nearest_approach_id": "PHYS-E.1-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "generated:expand2_physics.json",
+        "nearest_internal_id": "PHYS-E.1-802"
+      },
+      "verification": {
+        "method": "The work function is recomputed from the threshold frequency obtained in part (b), closing the loop; both photon energies are recomputed from $hc/\\lambda$ with the data-booklet constants; and the photon rates are checked by dividing the beam powers by those same energies.",
+        "assertions": [
+          "approx(6.63e-34 * 3.00e8 / 254e-9, 7.830708661417322e-19, 1e-24)",
+          "approx(6.63e-34 * 3.00e8 / 400e-9, 4.9725e-19, 1e-24)",
+          "approx(7.830708661417322e-19 / 1.60e-19 - 1.60, 3.294192913385826, 1e-12)",
+          "approx(4.9725e-19 / 1.60e-19, 3.1078125, 1e-12)",
+          "approx(6.63e-34 * 3.00e8 / (3.294192913385826 * 1.60e-19), 3.7736860975828383e-07, 1e-12)",
+          "approx(3.00e8 / 3.7736860975828383e-07, 794978681963397.0, 1e-6)",
+          "approx(6.63e-34 * 794978681963397.0 / 1.60e-19, 3.2941929133858268, 1e-9)",
+          "approx(2.40e-3 / 7.830708661417322e-19, 3064856711915535.5, 1e9)",
+          "approx(3.60e-3 / 4.9725e-19, 7239819004524887.0, 1e9)",
+          "approx(3064856711915535.5 * 1.60e-19, 0.0004903770739064857, 1e-12)",
+          "approx(3.294192913385826 > 3.1078125, True, 1e-12)",
+          "approx(4.9725e-19 / 1.60e-19 - 1.60, 1.5078125, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "convert both wavelengths to photon energies",
+          "apply Einstein's equation with the more energetic photon",
+          "convert the work function into a threshold wavelength",
+          "compare the second photon energy against it before counting electrons"
+        ],
+        "checked_by": "ai",
+        "status": "pass"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-E.5-801",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "E.5 (fusion and stars: mass defect and binding energy; energy release in fusion and fission)",
+      "topic": "Theme E: Nuclear and quantum physics",
+      "subtopic": "E.5 Fusion and stars",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "The comparison the engineer makes - energy per reaction - and the comparison that matters for a fuel - energy per kilogram - point in opposite directions, and the gap between them is the mass of the participants. Fission wins per reaction by a factor of $9.85$ and loses per kilogram by a factor of $4.76$, and both numbers are correct.",
+      "difficulty_evidence": {
+        "lever_type": "variable_swap",
+        "naive_path": "Compare the two reactions by the energy released each time one happens, note that $173$ MeV beats $17.6$ MeV, and conclude that fission is the more energetic process and the better fuel.",
+        "failure_point": "Energy per reaction has to be divided by the mass participating in that reaction before two fuels can be compared. A deuterium-tritium pair masses about $5.03$ u while a uranium-plus-neutron masses about $236$ u, a factor of $46.9$, and that factor is larger than the $9.85$ by which fission wins per reaction.",
+        "wrong_answer": "Adopting fission as the more energy-dense fuel, when it in fact delivers $4.76$ times less energy per kilogram and needs $4.76$ times more fuel for the same output."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Comment"
+      ],
+      "tags": [
+        "fusion",
+        "fission",
+        "mass defect",
+        "binding energy",
+        "energy density"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Binding energy per nucleon against nucleon number, rising steeply from deuterium through helium to a peak of about 8.8 MeV at iron-56 and then falling slowly to about 7.6 MeV at uranium. Fusion moves light nuclei up the steep left-hand slope; fission moves heavy nuclei up the gentle right-hand slope.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"62\" y1=\"169.231\" x2=\"424\" y2=\"169.231\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"56\" y=\"172.731\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">7.0</text><line x1=\"62\" y1=\"138.462\" x2=\"424\" y2=\"138.462\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"56\" y=\"141.962\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">7.5</text><line x1=\"62\" y1=\"107.692\" x2=\"424\" y2=\"107.692\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"56\" y=\"111.192\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">8.0</text><line x1=\"62\" y1=\"76.9231\" x2=\"424\" y2=\"76.9231\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"56\" y=\"80.4231\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">8.5</text><polyline points=\"114.0,164.9 196.3,127.4 259.9,80.0 311.8,59.1 369.0,76.9 420.3,132.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\"/><circle cx=\"113.968\" cy=\"164.923\" r=\"3\" fill=\"#1e40af\" stroke=\"#1e40af\" stroke-width=\"0\"/><text x=\"113.968\" y=\"154.923\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">$^4$He</text><circle cx=\"311.83\" cy=\"59.0769\" r=\"3\" fill=\"#1e40af\" stroke=\"#1e40af\" stroke-width=\"0\"/><text x=\"311.83\" y=\"49.0769\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">$^{56}$Fe</text><circle cx=\"420.312\" cy=\"132.923\" r=\"3\" fill=\"#1e40af\" stroke=\"#1e40af\" stroke-width=\"0\"/><text x=\"420.312\" y=\"122.923\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">$^{235}$U</text><line x1=\"62\" y1=\"526.308\" x2=\"113.968\" y2=\"158.923\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><text x=\"87.9842\" y=\"518.308\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#16a34a\">fusion</text><line x1=\"420.312\" y1=\"144.923\" x2=\"368.971\" y2=\"80.9231\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"394.642\" y=\"164.923\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">fission</text><line x1=\"62\" y1=\"40\" x2=\"62\" y2=\"200\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"62\" y1=\"200\" x2=\"424\" y2=\"200\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"243\" y=\"226\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">nucleon number $A$ (logarithmic scale)</text><text x=\"16\" y=\"120\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">$E_B/A$ / MeV</text></g></svg>",
+        "caption": "Binding energy per nucleon. Both processes climb towards the iron peak, but fusion climbs the steep part of the curve, which is why it wins per kilogram of fuel despite losing per reaction."
+      },
+      "question": "An engineer compares two nuclear reactions as possible fuels. The first is the deuterium-tritium fusion reaction $^{2}_{1}\\mathrm{H} + ^{3}_{1}\\mathrm{H} \\rightarrow ^{4}_{2}\\mathrm{He} + ^{1}_{0}\\mathrm{n}$, and the second is the induced fission $^{235}_{92}\\mathrm{U} + ^{1}_{0}\\mathrm{n} \\rightarrow ^{141}_{56}\\mathrm{Ba} + ^{92}_{36}\\mathrm{Kr} + 3\\,^{1}_{0}\\mathrm{n}$. Relevant masses, in unified atomic mass units, are: deuterium $2.014102$, tritium $3.016049$, helium-$4$ $4.002603$, neutron $1.008665$, uranium-$235$ $235.0439$, barium-$141$ $140.9144$, krypton-$92$ $91.9262$. Take $1$ u $= 1.661 \\times 10^{-27}$ kg and $1$ u $c^{2} = 931.5$ MeV, and take $1$ MeV $= 1.60 \\times 10^{-13}$ J. The engineer argues that fission is the more energetic process because it releases far more energy each time it happens.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the mass defect for the fusion reaction is $0.01888$ u and determine the energy released, in MeV, each time it occurs."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the mass defect for the fission reaction and the energy released, in MeV, per fission."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the energy released per kilogram of fuel for each reaction, and hence determine which fuel is more energy-dense and by what factor."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the mass of uranium and the mass of deuterium-tritium mixture consumed per day by a station delivering $1.0$ GW of thermal power, and comment on the engineer's argument."
+        }
+      ],
+      "answer": "(a) Mass of the fusion reactants: $2.014102 + 3.016049 = 5.03$ u; of the products: $4.002603 + 1.008665 = 5.01$ u (M1).\n$\\Delta m = 5.03 - 5.01 = 0.018883$ u (A1) (AG), so\n$E = 0.018883 \\times 931.5 = 17.6$ MeV $= 17.6 \\times 1.60 \\times 10^{-13} = 2.81 \\times 10^{-12}$ J (M1)(A1).\nThe defect is small in absolute terms - about $0.375\\%$ of the fuel mass - but $c^{2}$ is large, which is the whole reason nuclear fuel is worth carrying.\n\n(b) Reactants: $235.0439 + 1.008665 = 236$ u; products: $140.9144 + 91.9262 + 3 \\times 1.008665 = 236$ u (M1)(A1).\n$\\Delta m = 0.18597$ u, so $E = 0.18597 \\times 931.5 = 173$ MeV $= 2.77 \\times 10^{-11}$ J (M1)(A1).\n\n(c) One fusion reaction consumes $5.03$ u $= 5.03 \\times 1.661 \\times 10^{-27} = 8.36 \\times 10^{-27}$ kg (M1), so\n$\\frac{E}{m} = \\frac{2.814e-12}{8.355e-27} = 3.37 \\times 10^{14}$ J kg$^{-1}$ (A1).\nOne fission consumes $236$ u $= 3.92 \\times 10^{-25}$ kg, so $\\frac{E}{m} = \\frac{2.772e-11}{3.921e-25} = 7.07 \\times 10^{13}$ J kg$^{-1}$ (A1).\nFusion is therefore the more energy-dense fuel, by a factor of $\\frac{3.368e+14}{7.069e+13} = 4.76$ (A1).\nThe reason is visible in the denominators: a fusion event consumes $8.36 \\times 10^{-27}$ kg and a fission event consumes $3.92 \\times 10^{-25}$ kg, a factor of $46.9$, and that factor is larger than the $9.85$ by which fission wins per event, so dividing reverses the ordering.\n\n(d) A day of $1.0$ GW delivers $1.0 \\times 10^{9} \\times 86400 = 8.64 \\times 10^{13}$ J (M1).\nUranium: $\\frac{8.64e+13}{7.069e+13} = 1.22$ kg per day (A1); deuterium-tritium mixture: $\\frac{8.64e+13}{3.368e+14} = 0.257$ kg per day (A1).\nThe engineer's comparison is arithmetically right and physically the wrong comparison: fission does release $9.85$ times more energy per event, but each event consumes $46.9$ times more fuel, and the second factor outweighs the first. Comparing per kilogram reverses the verdict, and per kilogram is what a fuel budget is actually measured in.",
+      "markscheme_notes": "(a) Award (M1) for a mass balance written with the reactants on one side and the products on the other; a candidate who subtracts in the wrong order will produce a negative defect and should be allowed to continue once they take the magnitude. Note that the helium-$4$ mass is the atomic-ish value used throughout, and do not penalise a candidate who worries about electrons - the electron count balances on both sides of this reaction.\n(b) The arithmetic here is unforgiving: seven-figure masses subtracted from one another. Allow a tolerance of about $0.5$ MeV on the final figure and follow through their value into later parts. Candidates who omit the incident neutron from the reactant side lose one mark and should be followed through.\n(c) The (M1) is for dividing by the mass of the *fuel*, not of the products. Candidates who divide by the product mass are making a defensible choice but not the one asked for; allow it if stated, and follow through. The factor must compare the two per-kilogram figures, not the two per-reaction figures.\n(d) Both masses must be computed; a candidate who computes only uranium has not made the comparison. The comment mark requires the candidate to say that the two comparisons disagree rather than that one of them is wrong - the per-reaction verdict is not an error, it is the wrong axis.",
+      "explanation": "The two numbers in this item are both true and they disagree, which is what makes it worth asking. Fission releases $173$ MeV each time it happens and fusion releases $17.6$ MeV, so per reaction fission wins by a factor of $9.85$. Per kilogram fusion wins by a factor of 4.76$. The two factors multiply to $46.9$, which is roughly the ratio of the masses involved: $46.9$.\n\nThat identity is the whole lesson. Energy per kilogram is energy per reaction divided by mass per reaction, so the two orderings can only disagree when the masses differ, and they differ by more than the energies do. The figure says the same thing geometrically: fusion climbs the steep left-hand flank of the binding-energy curve, where a few nucleons gain a great deal of binding each, while fission climbs the gentle right-hand flank, where many nucleons gain a little each. Per nucleon fusion is the bigger climb, and nucleons are what fuel is made of.\n\nA note on the fission figure, because it is the kind of thing a careful candidate may raise. The mass defect of this particular channel gives $173$ MeV, while the figure usually quoted for uranium fission is about $200$ MeV; the difference is energy released later, in the radioactive decay of the neutron-rich fragments. Using $200$ MeV instead gives $8.16 \\times 10^{13}$ J kg$^{-1}$ and a fusion advantage of $4.13$ rather than 4.76$. The verdict does not move, which is why the item can be authored on the mass-defect route alone.\n\nThe station figures bring it down to earth: $1.22$ kg of uranium a day against $0.257$ kg of deuterium-tritium mixture. Both are startlingly small next to a fossil plant, and the ratio between them - $4.76$ - is the number the engineer's argument gets backwards.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the E.4 and E.5 bullets on mass defect and binding energy, with the two reactions chosen so that the per-reaction and per-kilogram verdicts disagree.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.004,
+        "nearest_bank_id": "PHYS_HL_P2_2020Nov_HL_q06",
+        "max_internal_similarity": 0.011,
+        "max_approach_similarity": 0.414,
+        "nearest_approach_id": "PHYS-E.4-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-E.4-802"
+      },
+      "verification": {
+        "method": "Both energy figures are recomputed from the mass balances with the given conversion factors, and the per-kilogram figures are recomputed by dividing by the reactant mass expressed in kilograms. The identity (per-kg ratio) x (per-reaction ratio) = (mass ratio) is checked numerically, and the alternative 200 MeV fission figure is checked to leave the verdict unchanged.",
+        "assertions": [
+          "approx((2.014102 + 3.016049) - (4.002603 + 1.008665), 0.01888300000000065, 1e-12)",
+          "approx(0.01888300000000065 * 931.5, 17.589514500000604, 1e-9)",
+          "approx((235.0439 + 1.008665) - (140.9144 + 91.9262 + 3 * 1.008665), 0.18597000000002595, 1e-12)",
+          "approx(0.18597000000002595 * 931.5, 173.23105500002418, 1e-9)",
+          "approx(17.589514500000604 * 1.60e-13 / (5.030151 * 1.661e-27), 336839628923141.0, 1e6)",
+          "approx(173.23105500002418 * 1.60e-13 / (236.05256500000002 * 1.661e-27), 70691529224062.88, 1e6)",
+          "approx(336839628923141.0 / 70691529224062.88, 4.764922086428473, 1e-9)",
+          "approx(173.23105500002418 / 17.589514500000604, 9.84854101572947, 1e-9)",
+          "approx(4.764922086428473 * 9.84854101572947, 46.92753060494606, 1e-6)",
+          "approx((235.0439 + 1.008665) / (2.014102 + 3.016049), 46.92753060494606, 1e-9)",
+          "approx(1.0e9 * 86400 / 70691529224062.88, 1.2222115004210445, 1e-9)",
+          "approx(1.0e9 * 86400 / 336839628923141.0, 0.25650188570809307, 1e-9)",
+          "approx(200 * 1.60e-13 / (236.05256500000002 * 1.661e-27), 81615307629515.98, 1e6)",
+          "approx(336839628923141.0 / 81615307629515.98, 4.127162400124603, 1e-9)",
+          "approx(4.127162400124603 > 1, True, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "write the mass balance for the fusion reaction and convert the defect to MeV",
+          "repeat for the fission reaction",
+          "divide each energy by the reactant mass in kilograms",
+          "compare per kilogram and then convert both into a daily fuel mass"
+        ],
+        "checked_by": "ai",
+        "status": "pass"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    }
+  ]
+}

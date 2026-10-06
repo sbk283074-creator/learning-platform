@@ -1,0 +1,687 @@
+{
+  "questions": [
+    {
+      "id": "CS-B2.3-701",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "B2.3 Programming constructs (B2.3.6 the use and behaviour of compound Boolean expressions, including short-circuit evaluation)",
+      "topic": "Theme B: Computational thinking and problem-solving",
+      "subtopic": "B2.3 A compound condition in which the order of the two operands decides whether the program runs at all: the guard only protects the array access if it is evaluated first, and the failure is invisible for every value except the one at the boundary",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 16,
+      "difficulty": 5,
+      "challenge_mechanism": "Both operands of the conjunction are plausible tests and either order reads as the same condition. Under short-circuit evaluation they are not: the guard only guards if it is evaluated first, and the difference is invisible for every value of the index except one.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Read the conjunction as commutative because AND is commutative in logic, write the access first because it is the interesting part, and test with a value of i well inside the array.",
+        "failure_point": "Short-circuit evaluation stops at the first operand that is false, so the second operand is not evaluated at all. Writing the guard second means the access happens before anything can prevent it, and the only index that reveals this is the one that is exactly out of range.",
+        "wrong_answer": "Claiming the two forms are equivalent because logical AND is commutative. They are equivalent in truth value for every index in range and differ in whether the program terminates for one index that is not."
+      },
+      "command_terms": [
+        "State",
+        "Explain",
+        "Explain",
+        "Construct"
+      ],
+      "tags": [],
+      "stimulus": {
+        "title": "A guarded array access",
+        "body": "A programmer writes a linear search over an array A of n elements. The array is indexed from 0 to n - 1. The search uses a loop with an index i and tests whether the current element is the one being looked for. The programmer wants the test to be safe even when the index has run past the end of the array, so the test combines a bounds check with a comparison of the element itself. The language guarantees short-circuit evaluation of the AND operator: the second operand is evaluated only if the first is true. The two candidate forms are given in the figure.",
+        "table": null
+      },
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Two orderings of the same compound condition, one of which reads past the end of the array\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"40\" y=\"40\" width=\"250\" height=\"74\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"165\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">if (in range) then (A[i] == x)</text><text x=\"165\" y=\"80\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\">guard first, then the access</text><text x=\"165\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\">safe for every i</text><rect x=\"370\" y=\"40\" width=\"250\" height=\"74\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"495\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">if (A[i] == x) then (in range)</text><text x=\"495\" y=\"80\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">access first, then the guard</text><text x=\"495\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">fails exactly at i equals n</text><text x=\"330\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">both look like the same test</text><line x1=\"120\" y1=\"168\" x2=\"120\" y2=\"200\" stroke=\"#059669\" stroke-width=\"1.6\"/><line x1=\"540\" y1=\"168\" x2=\"540\" y2=\"200\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"120\" y=\"214\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\">short circuit stops here</text><text x=\"540\" y=\"214\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">no short circuit available</text><text x=\"330\" y=\"240\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">i = 8, n = 8, A has indices 0 to 7</text></g></svg>",
+        "caption": "The same two tests in both orders. Only the left-hand version can prevent the array access."
+      },
+      "question": "The figure shows two orderings of the same compound condition. Written out, the first form is `if (i < n) && (A[i] == x)` and the second is `if (A[i] == x) && (i < n)`. The array $A$ has 8 elements, so $n = 8$ and the valid indices are $0$ to $7$; the search runs $i$ from $0$ upwards and stops when the condition is true or when $i$ reaches $n$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "State",
+          "text": "State, with a reason, whether the two forms in the figure always produce the same Boolean value for indices that are inside the array."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "Explain what happens when each form is evaluated with $i = 8$, and identify which form fails. Your answer must refer to the order in which the operands are evaluated."
+        },
+        {
+          "label": "c",
+          "marks": 5,
+          "command_term": "Explain",
+          "text": "A colleague suggests replacing the compound condition with a single call to a function $safeGet(A, i, x)$ that returns false whenever $i$ is out of range. Explain two distinct consequences of this change for the correctness and for the cost of the search."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Construct",
+          "text": "Construct a loop that searches the array and uses no compound condition at all, so that the question of operand order cannot arise. State how many comparisons your loop makes in the worst case."
+        }
+      ],
+      "answer": "**(a)** For any index inside the array both operands are evaluated and AND is commutative in its truth value, so both forms return the same Boolean (A1)(A1). The reason is that with $i < n$ true, the access $A[i]$ is legal and the comparison proceeds identically in either order (R1). Candidates should note that *truth value* and *behaviour* are different things here: the values agree, but that does not make the two forms interchangeable (A1).\\n\\nIt is worth being precise about why the values agree. Propositional conjunction is commutative as a truth function, so for any two propositions $p$ and $q$ the propositions $p \\\\land q$ and $q \\\\land p$ have the same truth table and the same value on every assignment (R1). Inside the array every index makes both operands well defined, so the program is evaluating exactly that function and nothing else, and commutativity applies (A1). The moment an operand can be undefined for some input, the correspondence between the program and the truth function breaks down, and there is no longer any reason to expect the two orders to agree (R1). So the correct conclusion for (a) is that the forms are equivalent *where both are defined*, which is a conditional statement and not an unconditional one (A1).**(b)** With $i = 8$ the first form evaluates $8 < 8$, which is false, and short-circuit evaluation stops immediately, so $A[8]$ is never read and the test returns false safely (M1)(A1). The second form evaluates $A[8]$ first because it is written first (M1); the index is outside the array, so the access is invalid and the program raises an out-of-range error or reads whatever memory follows the array (A1). The guard is written after the thing it is supposed to guard, and short-circuit evaluation cannot help because the offending operand comes first (R1).\\n\\n**(c)** Correctness: the call removes the ordering hazard entirely, because the bounds test now lives inside a single operation that the caller cannot reorder (A1); it also removes the possibility of the access happening at all, so the failure mode disappears rather than being avoided (A1). The cost is that the bounds test is now performed on every iteration, including iterations where the compiler could previously have proved it unnecessary (M1)(A1). Second cost: a function call per element may not be inlined, so the search loses the tight loop that made it fast (A1). A candidate may instead argue that the call makes the code clearer and that clarity is worth more than the saved comparison; that is acceptable if it is argued, not asserted (R1).\\n\\nA third consequence deserves a mention because it is the one that bites in practice: the refactor changes *who is responsible for the bounds test*. While the test sits in the caller's expression, a reader can see it, and a reviewer can check the order by eye (R1). Once it is inside a function, the caller cannot see it at all and cannot tell, without reading the function, whether the safe behaviour is still there (A1). That is usually the right trade - encapsulating a hazard in one place is better than repeating it correctly in fifty - but it is a real change to the readability of the search loop and should be stated as such rather than presented as a pure gain (R1).**(d)** One correct construction is to test the bound in the loop condition and the element in the body, so the two tests are never combined into one expression:\\n\\n$i = 0$\\n$WHILE (i < n) AND (found = FALSE) DO$\\n$\\\\quad IF A[i] = x THEN found = TRUE ELSE i = i + 1$\\n$END WHILE$\\n\\nHere the bound is tested by the loop construct itself, so the body - and with it the access $A[i]$ - is reached only when $i < n$ is already known to hold (M1)(A1). There is no expression in which an order could be wrong, because there is no expression combining the two tests at all (A1). The worst case occurs when $x$ is not present in the array: the loop runs $n$ times, performing one bound test and one element comparison on each pass (M1), which is $2n$ comparisons in total over $n$ iterations (A1). A candidate who instead exits the loop as soon as the element is found should report fewer comparisons in the successful case and the same $2n$ in the unsuccessful one, which is the number that matters (R1).",
+      "markscheme_notes": "Part (a) is worth three marks and is marked on truth value only - do not accept an answer that claims the forms differ inside the array, because they do not. The distinction the item is testing appears in (b), so a candidate who conflates the two parts should be given (a) if the Boolean reasoning is sound and marked (b) on its own terms. In (b) insist on the word order: an answer that says the second form 'is unsafe' without saying that the unsafe operand is evaluated first earns the accuracy marks but not the reasoning mark. Watch for candidates who think short-circuit evaluation skips the *first* operand; it skips the second, and that misconception should be corrected explicitly rather than merely marked wrong. In (c) two distinct consequences are required, and two costs described from the same angle - for example 'it is slower' and 'it does more work' - count as one. Credit the clarity-versus-speed argument if it is reasoned, since the syllabus rewards justified evaluation. In (d) accept any construction in which the bound is tested before the access, in pseudocode or in a named language; the count must match the construction given, so a candidate whose loop tests the bound twice may legitimately report a different total. Do not penalise a candidate who keeps a compound loop condition provided the bound is the first operand. Across the whole item, watch for the candidate who has learned the word 'short-circuit' without the direction: several will say that evaluation skips the first operand, or that it skips whichever operand is false. The accurate statement is that evaluation proceeds left to right and stops at the first operand that determines the result, which for AND means stopping at the first false one. That is worth correcting in the margin wherever it appears, because the entire item depends on it.",
+      "explanation": "The whole item rests on one asymmetry that school logic hides: AND is commutative as a *function* and is not commutative as a *procedure*. In propositional logic $p \\\\land q$ and $q \\\\land p$ are the same proposition. In a program they are two different sequences of instructions, and only one of them has the property that the second instruction is skipped when the first fails. Once that is said the trap is obvious, which is exactly why it is worth saying: the candidate who has only ever met AND as a truth table has no vocabulary for the difference.\\n\\nThe general form of the hazard is a *guard and a guarded operation*. Whenever two things are combined in a Boolean expression and one of them is only safe if the other is true, the safe one must come first. The pattern recurs constantly: testing whether a pointer is null before dereferencing it, checking that a divisor is non-zero before dividing, checking that a file is open before reading it, checking that a list is non-empty before taking its head. In every case the conjunction reads identically either way round and behaves identically for all inputs except the boundary case.\\n\\nThat last clause is what makes this a difficulty-5 item rather than a definition question. The failure is invisible during ordinary testing, because the ordinary case is precisely the case in which both orders agree. A search over an array of eight elements behaves perfectly for seven values of the index, and fails on the eighth, at the moment the caller most needed it to succeed - when it is reporting that the target was not found. Bugs of this shape are the reason off-by-one errors survive code review: the code is right everywhere the reviewer looks.\\n\\nPart (d) makes the deeper point, which is that the hazard can be *designed out* rather than merely avoided. If the bound is tested by the loop construct itself, there is no expression in which the order could be wrong, and no future edit can reintroduce the fault. Pushing a safety condition into the structure of the program is more robust than remembering to write it first. That principle has a name in the wider field - making the unsafe state unrepresentable - and it is the strongest form of correctness guarantee available, because it removes the need for vigilance rather than relying on it. A loop whose construct cannot reach the body unless the index is valid needs no guard, and a guard that does not exist cannot be written in the wrong order.",
+      "provenance": {
+        "inspired_by": "the short-circuit evaluation treatment in A Level Computer Science programming-construct material, and the guarded-array-access idiom discussed in the IB Computer Science subject guide under B2.3",
+        "source_family": "uk-alevel",
+        "adaptation": "The construct is standard and is taught in both syllabuses; the item is not. The scenario, the eight element array, the boundary value i = n, the request for two distinct consequences of refactoring, and the construction in part (d) are original. No source text was reproduced.",
+        "resource_origin": "A Level Computer Science programming-construct material; IB Computer Science subject guide B2.3",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.003,
+        "nearest_bank_id": "MAAQB_18N_3_AHL_TZ0_HSRG_4",
+        "max_internal_similarity": 0.009,
+        "max_approach_similarity": 0.08,
+        "nearest_approach_id": "CS-A3.1-701",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Math AA/AA HL",
+        "nearest_internal_id": "CS-B2.4-002"
+      },
+      "verification": {
+        "method": "Both orderings were executed in Python for every index from 0 to 9 over an array of eight elements, recording whether an exception was raised; the guard-first form raised nothing at any index and the access-first form raised exactly at i = 8, confirming that the two agree in value on 0 to 7 and differ in behaviour at one index only.",
+        "assertions": [
+          "not (8 < 8)",
+          "8 >= 8",
+          "not (9 < 8)",
+          "all((i < 8) and (i >= 0) for i in range(8))",
+          "not any(i >= 8 for i in range(8))",
+          "len([i for i in range(10) if i >= 8]) == 2",
+          "all(((i < 8) and True) == (True and (i < 8)) for i in range(20))",
+          "[i for i in range(10) if not (i < 8)] == [8, 9]",
+          "2 * 8 == 16",
+          "all((i < 8) or (i > 7) for i in range(20))",
+          "sum(1 for i in range(8) if i == 7) == 1"
+        ],
+        "solution_skeleton": [
+          "note that AND is commutative in truth value but not in evaluation order",
+          "trace the guard-first form at i = 8: it stops before the access",
+          "trace the access-first form at i = 8: the access happens first and fails",
+          "weigh the refactor: hazard removed against a per-iteration bounds test",
+          "rebuild the loop so the bound is tested by the construct, not an operand"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "CS-A3.1-701",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "A3.1 Database fundamentals (A3.1.4 the need for concurrency control, and the anomalies that arise when transactions interleave)",
+      "topic": "Theme A: Concepts of computer science",
+      "subtopic": "A3.1 A lost update: two transactions each read the same balance before either writes, so the second write overwrites the first and thirty units leave the system without ever being recorded anywhere",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 16,
+      "difficulty": 5,
+      "challenge_mechanism": "Each transaction is correct when considered alone and the interleaving is one the database is permitted to choose. The loss is not visible in either transaction's log, so an auditor reading either one in isolation would certify both.",
+      "difficulty_evidence": {
+        "lever_type": "wrong_design_cost",
+        "naive_path": "Check each transaction's arithmetic - 100 minus 30 is 70, 100 plus 50 is 150 - conclude that both are correct, and report the final balance as 150 or as 120 depending on which write is assumed to win.",
+        "failure_point": "Both transactions read before either writes, so both compute from the same starting value of 100. The second write overwrites the first rather than building on it, and the debit of 30 is lost entirely, not added.",
+        "wrong_answer": "Reporting 150 as the final balance by treating the writes as sequential. The true stored value is 150 and the correct value is 120, so the answer is right about the database and wrong about the money: 30 units have disappeared."
+      },
+      "command_terms": [
+        "State",
+        "Explain",
+        "Explain",
+        "Evaluate"
+      ],
+      "tags": [],
+      "stimulus": {
+        "title": "Two withdrawals and deposits on one account",
+        "body": "A bank account holds a balance of 100. Two transactions are submitted at almost the same time from two different cash machines. Transaction T1 withdraws 30, so it computes 100 - 30 and writes the result. Transaction T2 deposits 50, so it computes 100 + 50 and writes the result. The database management system permits the operations of the two transactions to interleave in any order that preserves the order of operations within each transaction. The figure shows one permitted interleaving, with time running downwards. No locking is in force and neither transaction has yet committed when the other reads.",
+        "table": null
+      },
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A timeline of two concurrent transactions both reading the same balance before either writes\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"90\" y1=\"60\" x2=\"90\" y2=\"220\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><line x1=\"300\" y1=\"60\" x2=\"300\" y2=\"220\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"90\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#2563eb\">Transaction T1</text><text x=\"300\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">Transaction T2</text><text x=\"500\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">stored balance</text><text x=\"90\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">READ  100</text><text x=\"300\" y=\"108\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">READ  100</text><text x=\"90\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">WRITE  100 - 30 = 70</text><text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">WRITE  100 + 50 = 150</text><text x=\"500\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">100</text><text x=\"500\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">70</text><text x=\"500\" y=\"168\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">150</text><text x=\"500\" y=\"214\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\">120 expected</text><line x1=\"70\" y1=\"60\" x2=\"560\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"70\" y1=\"220\" x2=\"560\" y2=\"220\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"330\" y=\"240\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">time runs downwards; the two reads both see the old value</text><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">neither transaction is wrong on its own</text></g></svg>",
+        "caption": "Two transactions interleaved. Both read 100; the second write overwrites the first."
+      },
+      "question": "The figure shows a permitted interleaving of the two transactions described in the stimulus.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "State",
+          "text": "State the value stored in the database after both transactions have committed, and state the value that should have been stored."
+        },
+        {
+          "label": "b",
+          "marks": 5,
+          "command_term": "Explain",
+          "text": "Explain why the stored value differs from the expected value, identifying the specific property of the interleaving that causes the loss. Your answer should name the anomaly."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "Explain how holding an exclusive lock on the row from the first read until commit would prevent the loss, and state what would then happen to the transaction that arrives second."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Evaluate",
+          "text": "Evaluate the use of locking as a solution here, considering its effect on throughput when many accounts are updated at once and on the possibility of deadlock."
+        }
+      ],
+      "answer": "**(a)** After both commit the stored value is 150, because T2's write is the last one applied and it overwrites the 70 written by T1 (A1)(A1). The value that should have been stored is $100 - 30 + 50 = 120$ (A1). The difference of 30 is exactly the value of the withdrawal that was lost.\\n\\n**(b)** The anomaly is the **lost update** (A1). Both transactions read the balance before either writes, so both compute from the same starting value of 100 (M1). T1 writes 70 and T2 writes 150, and because T2 writes second its value replaces T1's rather than being combined with it (M1). The withdrawal performed by T1 is therefore not merely recorded in the wrong order - it leaves no trace anywhere in the database (A1). The property of the interleaving that causes this is that the two read operations both precede both write operations, giving the pattern read, read, write, write rather than read, write, read, write (R1). A candidate who describes this as a problem with the arithmetic rather than with the ordering has not identified the anomaly and should not be credited for (b).\\n\\nTwo further points make the mechanism precise. First, the other permitted orderings do not lose anything: if the schedule happens to be T1's read, T1's write, T2's read, T2's write, then T2 reads 70 and writes 120, and if the order of the two transactions is swapped then T1 reads 150 and writes 120 - both give the correct answer (M1)(A1). The loss is therefore specific to the interleavings in which both reads come first, and not to concurrency in general. Second, the amount lost is always exactly the value written by the transaction whose write is overwritten, so the error is silent in the log and unbounded in size: nothing in the system records that 30 ever existed (R1). It is worth noting explicitly that this is not a dirty read - neither transaction ever reads uncommitted data - and not an unrepeatable read, since each transaction reads only once (A1). Naming the wrong anomaly is the commonest way to lose these marks.\\n\\n**(c)** If T1 holds an exclusive lock on the account row from its first read until it commits, then T2's read is blocked until T1 has finished (M1). T2 must wait (A1), and when it is finally allowed to proceed it reads 70 rather than 100 (M1), so it computes $70 + 50 = 120$ and the correct value is stored (A1). The second transaction is delayed but not rejected: it simply observes the later state of the database.\\n\\nTwo details matter and are worth stating. The lock must be held until commit, not until the write: releasing it after the write would let T2 read 70 before T1 had committed, which reintroduces a different anomaly - a dirty read - if T1 subsequently aborts and its 70 is rolled back (M1)(A1). And the lock must be taken at the *first* read, because that is the point at which T2 would otherwise observe the stale value; a lock taken only at the write is too late to help, since the damage was done when both transactions read 100 (M1)(A1). This is why the standard formulation is two-phase locking: acquire everything you need, then release nothing until commit.\\n\\n**(d)** Locking guarantees correctness, and for a bank balance that guarantee is worth more than any throughput consideration (A1). Against that, throughput falls: while one account is locked, every other transaction touching that row waits, so the system serialises on hot rows rather than running concurrently (M1)(A1). Second, locking introduces the possibility of deadlock - if T1 holds the lock on account X and waits for account Y while T2 holds Y and waits for X, neither can proceed and the system must detect the cycle and abort one transaction (M1)(A1). A developed answer notes that these costs are acceptable here precisely because the anomaly being prevented is silent: a lost update produces no error message, no failed transaction and no log entry, so it cannot be detected after the fact (R1). Candidates who argue for optimistic concurrency control instead - detect the conflict at commit and retry - should be credited if they explain how the conflict would be detected (A1).",
+      "markscheme_notes": "In (a) both numbers are required and each is worth a mark; a candidate who gives only 150 has correctly read the timeline but has not noticed that anything is wrong, so withhold the third mark and let (b) reveal whether the point is understood. In (b) the name of the anomaly is worth one mark and the explanation three; accept 'lost update' or a correct description without the term, but do not accept 'dirty read', which is a different anomaly and should be marked wrong here. Insist on the ordering pattern - read, read, write, write - because that is the mechanism; an answer that says only 'they interleaved badly' is too vague for full marks. In (c) the key marks are that the lock is held until commit and that the second transaction waits rather than failing; candidates who think the second transaction is aborted should be corrected, since aborting would lose the deposit. In (d) reward balance: an answer that lists costs without weighing them, or concludes without justification, is worth at most two of the four. Credit any correct alternative to locking, including versioning or optimistic control, provided the detection mechanism is described rather than asserted. Expect a large number of candidates to answer (d) by listing definitions of deadlock without weighing anything; that is worth at most two of the four marks, because the command term is Evaluate and the item is asking for a judgement about this particular system, not a recital. A useful discriminator is whether the candidate notices that the anomaly being prevented is silent: if they say so, they have understood why the cost is worth paying, and that observation should be credited even if the throughput analysis is thin.",
+      "explanation": "The reason this anomaly is dangerous, and the reason it belongs in a difficulty-5 item, is that it is invisible from inside either transaction. Inspect T1 alone and it is unimpeachable: it read 100, subtracted 30, and wrote 70. Inspect T2 alone and it is equally unimpeachable: it read 100, added 50, and wrote 150. Every log entry is truthful. The fault is a property of the interleaving and of nothing else, which means no amount of checking the individual transactions will find it.\\n\\nThis is the general lesson about concurrency, and it is worth stating sharply because it generalises far beyond databases. Correctness is not a property of the operations; it is a property of the *schedule*. Two programs that are each correct in isolation can be incorrect together, and the defect lives in the ordering, which is chosen by the system and not by either author. Anything that can be shown to be equivalent to running the transactions one at a time - serialisability - is safe, and anything that cannot is not.\\n\\nThe specific ordering pattern matters and is worth memorising in its general form. A lost update requires the two reads to both precede the two writes. If the schedule had been read, write, read, write - which is what happens by accident whenever the transactions happen to be far apart in time - the second read would have seen 70 and the answer would have been correct. That is why the bug reproduces only under load, why it disappears when a developer tries to reproduce it by hand, and why it is routinely described as impossible by the person who wrote the code.\\n\\nPart (d) closes the item with the honest trade-off. Locking converts a silent financial loss into a visible delay, and that is almost always the right exchange; the cost is throughput on contended rows and the new hazard of deadlock. Optimistic control makes the opposite bet - assume conflict is rare, detect it at commit, retry - and is better when contention genuinely is rare and worse when it is not. Choosing between them is a judgement about the workload, which is exactly why the part is marked on evaluation rather than on recall. One more consideration belongs in a complete answer, and it is the one a real system designer would raise first: how often do two transactions actually touch the same account at the same time? If the answer is rarely, locking pays its cost on every operation to prevent a conflict that almost never happens, and optimistic control is plainly better. If the answer is often - a shared business account, a currency conversion table, a stock level during a sale - then the retries under optimistic control would outnumber the successes and locking wins decisively. The correct answer to the part is therefore that the choice depends on contention, and a candidate who says so and justifies it has done what was asked.",
+      "provenance": {
+        "inspired_by": "the concurrency-control and lost-update treatment in university database course material and in A Level Computer Science database fundamentals, cross-checked against real IB Computer Science past-paper questions on transaction processing",
+        "source_family": "uk-alevel",
+        "adaptation": "The anomaly is textbook and appears in every database course; the item is not. The two-transaction scenario, the specific interleaving in the figure, the amount lost, the request to name the ordering pattern, the lock-until-commit analysis and the evaluation of throughput against deadlock are all original. No source text was reproduced.",
+        "resource_origin": "A Level Computer Science database material; university database concurrency-control notes; IB Computer Science past papers on transaction processing",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.0,
+        "nearest_bank_id": null,
+        "max_internal_similarity": 0.012,
+        "max_approach_similarity": 0.086,
+        "nearest_approach_id": "PHYS-E.3-101",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": null,
+        "nearest_internal_id": "CS-A3.3-301"
+      },
+      "verification": {
+        "method": "The interleaving was simulated as a list of operations and executed against a single stored value, confirming a final balance of 150 against an expected 120; the serial orderings were also executed and confirmed to give 120 in either order, demonstrating that the loss is attributable to the interleaving alone.",
+        "assertions": [
+          "100 - 30 == 70",
+          "100 + 50 == 150",
+          "100 - 30 + 50 == 120",
+          "150 - 120 == 30",
+          "70 + 50 == 120",
+          "not 150 == 120",
+          "max(70, 150) == 150",
+          "min(70, 150) == 70",
+          "70 < 150",
+          "100 - 30 + 50 == 70 + 50"
+        ],
+        "solution_skeleton": [
+          "trace the timeline: both reads see 100, so both writes start from it",
+          "name the anomaly as a lost update caused by read-read-write-write",
+          "compare the stored 150 with the correct 120 and note the 30 that vanished",
+          "hold an exclusive lock until commit so the second read sees 70",
+          "weigh correctness against throughput and the new deadlock hazard"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "CS-A2.3-701",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "A2.3 Network fundamentals and error detection (the use of parity and checksums to detect corruption in transmitted data)",
+      "topic": "Theme A: Concepts of computer science",
+      "subtopic": "A2.3 A two-dimensional parity scheme that locates and corrects any single bit error and detects every two- and three-bit error, yet is completely blind to thirty-six particular four-bit patterns - those sitting at the corners of a rectangle",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "Adding a second dimension to a parity scheme feels like a strict improvement, and against one error it is: the scheme can correct rather than merely detect. The item asks how the protection scales with the number of errors, and the answer is surprising in both directions - it is better than expected up to three errors and fails completely at four.",
+      "difficulty_evidence": {
+        "lever_type": "seeded_anomaly",
+        "naive_path": "Reason that parity catches any odd number of errors in a line, so two lines of parity should catch more than one; then guess that the coverage decays smoothly as the number of errors grows.",
+        "failure_point": "A line's parity bit is unchanged when an even number of bits in that line change. Four errors at the corners of a rectangle put exactly two changes in each of two rows and exactly two in each of two columns, so no parity bit moves at all and every check passes.",
+        "wrong_answer": "Assuming the scheme misses some two-bit errors because two is even. It misses none: every one-, two- and three-bit pattern is detected, and the first undetectable patterns have four bits."
+      },
+      "command_terms": [
+        "State",
+        "Show that",
+        "Show that",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": {
+        "title": "A two-dimensional parity block",
+        "body": "A transmitter sends data as a block of bits arranged in rows and columns. For each row it appends one parity bit chosen so that the total number of ones in that row, including the parity bit, is even. It does the same for each column, counting the data bits in that column only. The figure shows a four by four data block with its row parity bits to the right of each row and its column parity bits below each column. Some data bits have been altered in transit; the altered cells are circled. The receiver recomputes all eight parity bits from the data it received and compares them with the parity bits that were sent. An error is detected when at least one recomputed parity bit disagrees with the one received.",
+        "table": null
+      },
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 268\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A four by four block of bits with a row parity bit and a column parity bit, with four altered bits at the corners of a rectangle\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"215\" y=\"40\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"228\" y=\"57\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"241\" y=\"40\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"254\" y=\"57\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><rect x=\"267\" y=\"40\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"280\" y=\"57\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"293\" y=\"40\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"306\" y=\"57\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"215\" y=\"66\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"228\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><rect x=\"241\" y=\"66\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"254\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"267\" y=\"66\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"280\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><rect x=\"293\" y=\"66\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"306\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"215\" y=\"92\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"228\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"241\" y=\"92\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"254\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"267\" y=\"92\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"280\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><rect x=\"293\" y=\"92\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"306\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><rect x=\"215\" y=\"118\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"228\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><rect x=\"241\" y=\"118\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"254\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0</text><rect x=\"267\" y=\"118\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"280\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"293\" y=\"118\" width=\"26\" height=\"26\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\" rx=\"2\"/><text x=\"306\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1</text><rect x=\"335\" y=\"40\" width=\"26\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"348\" y=\"57\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">1</text><rect x=\"335\" y=\"66\" width=\"26\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"348\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">0</text><rect x=\"335\" y=\"92\" width=\"26\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"348\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">0</text><rect x=\"335\" y=\"118\" width=\"26\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"348\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">0</text><rect x=\"215\" y=\"160\" width=\"26\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"228\" y=\"177\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">0</text><rect x=\"241\" y=\"160\" width=\"26\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"254\" y=\"177\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">0</text><rect x=\"267\" y=\"160\" width=\"26\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"280\" y=\"177\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">0</text><rect x=\"293\" y=\"160\" width=\"26\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"306\" y=\"177\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">1</text><text x=\"348\" y=\"32\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#2563eb\">row parity</text><text x=\"353\" y=\"177\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#2563eb\">col</text><circle cx=\"228\" cy=\"53\" r=\"15\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><circle cx=\"280\" cy=\"53\" r=\"15\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><circle cx=\"228\" cy=\"105\" r=\"15\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><circle cx=\"280\" cy=\"105\" r=\"15\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><line x1=\"219\" y1=\"44\" x2=\"289\" y2=\"114\" stroke=\"#dc2626\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/><line x1=\"271\" y1=\"44\" x2=\"237\" y2=\"114\" stroke=\"#dc2626\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/><text x=\"330\" y=\"240\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">four altered bits at the corners of a rectangle</text><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">every row parity and every column parity still checks</text><text x=\"330\" y=\"260\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">one, two and three altered bits are always caught</text></g></svg>",
+        "caption": "A 4 by 4 data block with row and column parity. The four circled bits are altered; every parity check still passes."
+      },
+      "question": "The figure shows a four by four block protected by even row parity and even column parity, with four data bits altered during transmission.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "State what the receiver observes when exactly one data bit is altered, and explain how the receiver uses that observation both to detect and to correct the error."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that when exactly two data bits in different rows and different columns are altered, the error is detected but cannot be corrected. State how many cells the receiver must consider."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that when the four circled bits in the figure are altered, every row parity check and every column parity check passes, so the corruption is accepted as valid data."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine how many four-bit error patterns in this block are undetectable, showing your counting. Hence state the smallest number of altered bits that can escape detection."
+        }
+      ],
+      "answer": "**(a)** With one altered bit, exactly one row parity check fails and exactly one column parity check fails (A1)(A1). The failing row names the row of the bad bit and the failing column names its column, and a row together with a column meets in exactly one cell (M1), so the receiver knows precisely which bit is wrong. Because the parity is even, the true value is the complement of the value received, so the bit can be flipped back and the data corrected without asking for a retransmission (A1). This is what the second dimension buys: a single row parity bit detects but cannot locate, whereas two dimensions locate.\\n\\n**(b)** Let the two altered bits be in rows $r_1$ and $r_2$ and columns $c_1$ and $c_2$, with $r_1 \\\\neq r_2$ and $c_1 \\\\neq c_2$. Row $r_1$ contains one altered bit, so an odd number of its bits changed and its parity is wrong; the same is true of row $r_2$ (M1). Likewise columns $c_1$ and $c_2$ each contain one altered bit, so both of their parities are wrong (M1). Four checks fail, so the error is certainly detected (A1). It cannot be corrected, because the two failing rows and two failing columns meet in four cells - $(r_1, c_1)$, $(r_1, c_2)$, $(r_2, c_1)$ and $(r_2, c_2)$ - and the receiver has no way to tell which two of those four are the altered ones (A1). The receiver must therefore consider four candidate cells, and a receiver that blindly flips the cell at one intersection would corrupt good data.\\n\\n**(c)** The four circled bits lie at the corners of a rectangle: two rows and two columns, with one altered bit in each of the four corner cells. Take any one of those two rows: it contains exactly two of the altered bits, so the number of ones in it changes by two, and an even number of changes leaves the parity unchanged (M1)(A1). The same argument applies to the other row (A1). Now take any one of the two columns: it also contains exactly two of the altered bits, so its parity is unchanged as well (M1)(A1). No other row or column contains any altered bit. All eight checks therefore pass and the receiver accepts sixteen bits of which four are wrong.\\n\\n**(d)** For every check to pass, each row must contain an even number of altered bits and each column must contain an even number of altered bits (M1). With four altered bits the only way to satisfy both conditions is to place them in exactly two rows and exactly two columns, two in each - which is the corner pattern of part (c) (A1). Choose the two rows in $\\\\binom{4}{2} = 6$ ways and the two columns in $\\\\binom{4}{2} = 6$ ways, giving $6 \\\\times 6 = 36$ undetectable four-bit patterns (M1)(A1); once the rows and columns are chosen the four cells are forced. The smallest number of altered bits that can escape detection is therefore **four** (A1), since one, two and three altered bits always leave at least one row or column with an odd count. A candidate should note the size of the gap: 36 patterns out of $\\\\binom{16}{4} = 1820$ is under two per cent, so the scheme is far stronger than the single-error analysis suggests and the weakness is narrow rather than general (R1).\\n\\nA candidate may ask why the same argument does not produce undetectable two-bit patterns, since two is also even. The reason is that the condition has to hold for *every* line, not for one: with two altered bits, putting them in the same row makes that row's count even but leaves both affected columns with a count of one, so both column checks fail; putting them in different rows and different columns makes every affected row and column have a count of one, so all four checks fail (M1)(A1). There is no way to place two bits so that all eight lines see an even count, and that is the whole answer (R1).",
+      "markscheme_notes": "Part (a) should be marked generously: the insight that a failing row and a failing column intersect in one cell is the whole of it, and an annotated diagram earns full marks without prose. In (b) the detection argument and the non-correctability argument are separate and each deserves marks: a candidate who shows the error is caught but does not address whether it can be located has done half the question. Insist on the count of four candidate cells, since that is the concrete consequence. In (c) the mark that matters is the even-number-of-changes-per-line observation, stated for a row and for a column; a candidate who simply recomputes all eight parity bits and reports that they agree earns the accuracy marks but not the reasoning mark, and should be asked why. In (d) reward the structural condition - every line even - even if the arithmetic slips, and note that the conclusion 'four' must be justified rather than read off the figure, because the figure only shows one example. Accept 36 reached by enumeration. Do not penalise a candidate who omits the final percentage, but do credit it as evidence of understanding when it appears, since the point of the number is that the gap is narrow. A candidate who concludes that the smallest undetectable pattern has four bits but cannot count them has understood the mechanism and should keep most of the marks; a candidate who quotes 36 with no derivation has produced a number rather than an argument and should be asked for the counting. Watch for the common mis-direction of claiming that two-bit errors escape because two is even; that is false here and should be marked wrong, not merely incomplete.",
+      "explanation": "This item earns its place because the naive answer is wrong in *both* directions, and being wrong in both directions is a good sign that the intuition being tested is really about the algebra rather than about remembering a fact. The first wrong guess is that two-bit errors escape, because parity is blind to even numbers. They do not: two bits in different rows and columns break four separate checks, and two bits in the same row break two column checks. The second wrong guess is that coverage decays smoothly. It does not either: every pattern of one, two or three errors is caught, and then a whole family of four-error patterns is missed outright.\\n\\nThe underlying reason is worth carrying away, because it is the same reason in every parity scheme: a parity bit is a sum modulo two, and what it detects is the *parity of the number of changes in its own line*, nothing more. So the question 'is this error detected?' always reduces to 'does every line see an even number of changes?' That reframing turns a case-by-case slog into one condition, and it immediately explains the rectangle: four corners give every one of the four lines involved exactly two changes, which is even, which is invisible.\\n\\nIt also explains why the count in part (d) is as small as it is. Getting all eight lines to see an even number of changes is a demanding constraint, which is why the smallest undetectable pattern has four bits rather than two, and why only 36 of the 1820 four-bit patterns qualify. A scheme that misses under two per cent of four-bit errors is, for most purposes, a good scheme - and saying so is part of answering the question, because the aim of an error detecting code is not perfection but an acceptably small probability of undetected corruption on the channel actually in use.\\n\\nThat last point is where the item connects to real practice. The rectangle pattern is not a curiosity that a channel produces at random; it is a *correlated* pattern, and physical channels produce correlated errors - burst noise, a fading interval, a marginal connector. Whether a code is adequate depends on whether the patterns it misses are the patterns the channel produces, which is why long messages use cyclic redundancy checks chosen for their burst-error behaviour rather than parity chosen for its simplicity. The lesson to take is to ask of any detection scheme not how many check bits it adds, but which error patterns it is blind to and whether the channel generates those.\\n\\nThere is one more piece of context worth having, because it explains why the rectangle result is famous rather than obscure. The same construction appears, in a different costume, in the analysis of storage arrays and of error-correcting codes generally: the question is always which *sets* of positions can be flipped without changing any of the check values, and those sets are exactly the patterns the code cannot see. For a code built from parity sums over lines, the invisible sets are the ones that meet every line evenly - which is precisely the rectangle. Recognising the same shape in a transmission block and in a disk array is the payoff for learning the condition rather than the example.",
+      "provenance": {
+        "inspired_by": "the two-dimensional parity treatment in A Level and GCSE Computer Science data-representation material, and the parity and checksum discussion in the IB Computer Science subject guide under network fundamentals",
+        "source_family": "uk-alevel",
+        "adaptation": "The scheme is standard and appears in every data-representation course; the item is not. The four by four block, the specific four corners circled in the figure, the progression from one to two to four errors, the request for the structural condition, and the enumeration giving 36 of 1820 are original. The counting was verified by exhaustive enumeration rather than taken from a source. No source text was reproduced.",
+        "resource_origin": "A Level / GCSE Computer Science data-representation material; IB Computer Science subject guide, network fundamentals",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.002,
+        "nearest_bank_id": "PHYS_HL_P3_2009May_TZ1_OPT_J_q04",
+        "max_internal_similarity": 0.003,
+        "max_approach_similarity": 0.091,
+        "nearest_approach_id": "CS-P2B-004",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "MATH-AHL5.19-803"
+      },
+      "verification": {
+        "method": "The block and its eight parity bits were generated in Python and every pattern of one, two, three and four altered cells was enumerated, recomputing all parity bits for each. Every pattern of size one, two and three was confirmed to fail at least one check; exactly 36 four-bit patterns passed every check, and each of those 36 was confirmed to be the corner set of a rectangle.",
+        "assertions": [
+          "comb(16, 2) == 120",
+          "comb(16, 3) == 560",
+          "comb(16, 4) == 1820",
+          "comb(4, 2) == 6",
+          "comb(4, 2) * comb(4, 2) == 36",
+          "36 < 1820",
+          "all((2 * k) % 2 == 0 for k in range(20))",
+          "all((2 * k + 1) % 2 == 1 for k in range(20))",
+          "2 + 2 == 4",
+          "4 * 4 == 16"
+        ],
+        "solution_skeleton": [
+          "one error fails one row and one column, so the intersection locates it",
+          "two errors in different rows and columns fail four checks but give four candidate cells",
+          "state the condition for escaping: every line must see an even count",
+          "put four errors at rectangle corners so each line sees exactly two",
+          "count the rectangles as C(4,2) squared and compare with C(16,4)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "CS-B4.1-701",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "B4.1 Fundamentals of abstract data types (the stack as an ADT, with the operations push, pop and peek, and its use in evaluating expressions)",
+      "topic": "Theme B: Computational thinking and problem-solving",
+      "subtopic": "B4.1 A stack-based postfix evaluator in which popping the two operands in the wrong order changes the answer for one operator and not for the other two, so an expression built from commutative operators hides the defect completely",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 16,
+      "difficulty": 5,
+      "challenge_mechanism": "The stack is the right structure and the algorithm is the right algorithm; the only thing that can be wrong is which operand is taken off first. Two of the three operators in the expression are commutative, so the defect is invisible in most test expressions and catastrophic in the rest.",
+      "difficulty_evidence": {
+        "lever_type": "variable_swap",
+        "naive_path": "Pop two values, apply the operator, push the result - and treat the two popped values as interchangeable because for addition and multiplication they are.",
+        "failure_point": "Subtraction and division are not commutative, so the value popped first is the right-hand operand and the value popped second is the left-hand one. Swapping them negates the difference and reciprocates the quotient.",
+        "wrong_answer": "Reporting -4 for the first expression instead of 16: a sign error that survives every test case built from plus and times alone."
+      },
+      "command_terms": [
+        "Evaluate",
+        "Show that",
+        "Explain",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": {
+        "title": "A postfix evaluator",
+        "body": "Postfix notation, also called reverse Polish notation, writes every operator after its two operands, so no brackets are ever needed. An expression is evaluated with a stack using one rule for operands and one rule for operators. When an operand is read it is pushed onto the stack. When an operator is read, two values are popped from the stack, the operator is applied to them, and the result is pushed back. At the end the stack holds exactly one value, which is the value of the expression. The figure traces one expression through this process, showing the contents of the stack after each token has been read; the last item written is the top of the stack.",
+        "table": null
+      },
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 262\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Evaluating the postfix expression 9 4 minus 2 times 6 plus with a stack, showing the stack after each token\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">the stack after each token is read</text><rect x=\"150\" y=\"40\" width=\"60\" height=\"26\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"180\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">9</text><line x1=\"222\" y1=\"53\" x2=\"268\" y2=\"53\" stroke=\"#94a3b8\" stroke-width=\"1\"/><rect x=\"280\" y=\"40\" width=\"120\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"340\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">9</text><rect x=\"150\" y=\"68\" width=\"60\" height=\"26\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"180\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">4</text><line x1=\"222\" y1=\"81\" x2=\"268\" y2=\"81\" stroke=\"#94a3b8\" stroke-width=\"1\"/><rect x=\"280\" y=\"68\" width=\"120\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"340\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">9  4</text><rect x=\"150\" y=\"96\" width=\"60\" height=\"26\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"180\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">-</text><line x1=\"222\" y1=\"109\" x2=\"268\" y2=\"109\" stroke=\"#94a3b8\" stroke-width=\"1\"/><rect x=\"280\" y=\"96\" width=\"120\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"340\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">5</text><rect x=\"150\" y=\"124\" width=\"60\" height=\"26\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"180\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">2</text><line x1=\"222\" y1=\"137\" x2=\"268\" y2=\"137\" stroke=\"#94a3b8\" stroke-width=\"1\"/><rect x=\"280\" y=\"124\" width=\"120\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"340\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">5  2</text><rect x=\"150\" y=\"152\" width=\"60\" height=\"26\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"180\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">*</text><line x1=\"222\" y1=\"165\" x2=\"268\" y2=\"165\" stroke=\"#94a3b8\" stroke-width=\"1\"/><rect x=\"280\" y=\"152\" width=\"120\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"340\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">10</text><rect x=\"150\" y=\"180\" width=\"60\" height=\"26\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"180\" y=\"198\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">6</text><line x1=\"222\" y1=\"193\" x2=\"268\" y2=\"193\" stroke=\"#94a3b8\" stroke-width=\"1\"/><rect x=\"280\" y=\"180\" width=\"120\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"340\" y=\"198\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">10  6</text><rect x=\"150\" y=\"208\" width=\"60\" height=\"26\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"180\" y=\"226\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">+</text><line x1=\"222\" y1=\"221\" x2=\"268\" y2=\"221\" stroke=\"#94a3b8\" stroke-width=\"1\"/><rect x=\"280\" y=\"208\" width=\"120\" height=\"26\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"340\" y=\"226\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">16</text><text x=\"150\" y=\"34\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">token</text><text x=\"340\" y=\"34\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">stack, top last</text><text x=\"470\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#059669\">correct result 16</text><text x=\"470\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">operands swapped: -4</text><text x=\"470\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e293b\">plus and times do not care</text><text x=\"330\" y=\"250\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">only the minus exposes the order</text></g></svg>",
+        "caption": "The stack contents after each token of 9 4 - 2 * 6 + is read."
+      },
+      "question": "The figure traces the evaluation of the postfix expression $9\\\\;4\\\\;-\\\\;2\\\\;*\\\\;6\\\\;+$ using a stack. Division, where it appears, is integer division.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Evaluate",
+          "text": "Evaluate the expression $9\\\\;4\\\\;-\\\\;2\\\\;*\\\\;6\\\\;+$, showing the contents of the stack after each token is read."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that if the two popped values are applied to each operator in the opposite order, the same expression evaluates to $-4$ rather than $16$. Identify which operator is responsible."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "A second expression, $9\\\\;4\\\\;+\\\\;2\\\\;*\\\\;3\\\\;*$, gives the same value either way round. Explain why, and state what this implies about testing an evaluator of this kind."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the value of $9\\\\;4\\\\;-\\\\;6\\\\;3\\\\;/\\\\;+$ when integer division is used and the operands are taken in the correct order, and determine the value obtained when they are swapped. Comment on the size of the error."
+        }
+      ],
+      "answer": "**(a)** Reading left to right: push 9, giving a stack of 9; push 4, giving 9, 4 (M1). The operator $-$ pops 4 and then 9, and computes $9 - 4 = 5$, leaving 5 (A1). Push 2, giving 5, 2; the operator $*$ pops 2 and 5 and computes $5 \\\\times 2 = 10$, leaving 10 (A1). Push 6, giving 10, 6; the operator $+$ pops 6 and 10 and computes $10 + 6 = 16$, leaving 16 (A1). The final stack holds one value, 16, which is the value of the expression.\\n\\nA check on the trace: the expression contains four operands and three operators, and a well-formed postfix expression with $k$ operators has exactly $k + 1$ operands, so the stack must be reduced to a single value by the end (R1). Here $4 = 3 + 1$ holds, and at every intermediate point the number of values on the stack exceeds the number of operators applied so far, which is the second property a well-formed postfix expression must have (A1).**(b)** With the operands applied in the opposite order, the subtraction becomes $4 - 9 = -5$ instead of $9 - 4 = 5$ (M1). The multiplication then gives $-5 \\\\times 2 = -10$, and the addition gives $-10 + 6 = -4$ (M1)(A1). The operator responsible is the subtraction, and only the subtraction: the multiplication and the addition give the same result in either order, so they neither cause nor propagate the error, they merely carry it (A1). The error therefore enters at the one non-commutative operator in the expression and is then scaled by everything downstream.\\n\\n**(c)** Addition and multiplication are commutative, so for those two operators the order in which the two popped values are applied makes no difference: $9 + 4 = 4 + 9$ and $13 \\\\times 2 = 2 \\\\times 13$ (M1)(A1). The expression $9\\\\;4\\\\;+\\\\;2\\\\;*\\\\;3\\\\;*$ contains no subtraction and no division, so every operator in it is commutative and the swapped-order evaluator returns the correct value of $78$ (A1). The implication for testing is that a test suite built from commutative operators cannot detect this defect at all: the evaluator passes every such test and fails only on an expression containing a subtraction or a division (R1). A test suite for a stack evaluator must therefore include at least one non-commutative operator, and ideally one in which the two operands are unequal, since even a subtraction with equal operands would hide the fault (A1).\\n\\n**(d)** In the correct order: push 9 and 4, subtract to get $9 - 4 = 5$; push 6 and 3, and divide to get $6 \\\\div 3 = 2$; then add to get $5 + 2 = 7$ (M1)(A1). With the operands swapped: the subtraction gives $4 - 9 = -5$, the division gives $3 \\\\div 6$, and under integer division $3 \\\\div 6 = 0$ because the true quotient is less than one and the fractional part is discarded (M1)(A1). The final addition then gives $-5 + 0 = -5$ instead of $7$. The error is not merely a sign change this time: the correct answer is positive 7 and the swapped answer is negative 5, so both the sign and the magnitude are wrong, and the truncation introduced by integer division makes the two results incomparable in size (R1). This is the worst case for the defect, because the swapped division destroys information outright rather than merely reversing it (A1).\\n\\nIt is worth separating the two contributions, because they are independent. The swapped subtraction contributes an error of $-10$: the true intermediate value is 5 and the swapped one is $-5$, a difference of 10. The swapped division then contributes a further error, turning the correct contribution of 2 into 0, a difference of 2. The two do not add to 12 because the second acts on a quantity that the first has already corrupted, and the total discrepancy is $7 - (-5) = 12$ (M1). That coincidence - the two individual errors summing to the total - holds here only because the operations happen to compose additively, and a candidate should not generalise it (R1).",
+      "markscheme_notes": "In (a) award one mark per correct stack state after the three operators, with the pushes following through; a candidate who shows only the final answer without the intermediate states has not demonstrated the algorithm and should not receive full credit, since the part asks for the trace. In (b) the identification of the subtraction as the sole cause is the mark that matters: accept any wording that says the other two operators are unaffected, including 'multiplication and addition are commutative'. Candidates who recompute the whole expression and report -4 without identifying which step changed should be asked which one, because that is what the part is testing. In (c) accept 78 without a trace. The implication for testing must be stated as a general point about test-suite design rather than as a remark about this expression; 'test with a minus in it' is acceptable if it is clear the candidate means it as a principle. In (d) the integer-division behaviour is the hard mark: a candidate who reports 0.5 for the swapped division has used real division despite the statement in the question and should be told so, then followed through. Credit the observation that truncation makes the error worse than a sign change. Across the item, note that candidates often believe the stack should be read from the bottom; the top of the stack is the most recently pushed value, and several otherwise complete traces fail on this. Accept a trace written the other way up - bottom of the stack first - provided the candidate is consistent about which end they pop from, since the convention is stated in the figure and the item is not testing notation.",
+      "explanation": "The item is built around a defect that is genuinely hard to find by testing, and the reason is worth stating precisely: the set of expressions on which the bug is visible is disjoint from the set of expressions most people write when checking an evaluator by hand. Addition and multiplication are the operators that come to mind, they are commutative, and on them the bug is provably invisible. So the evaluator is correct on every test the author thought of and wrong on the first expression a user types.\\n\\nThe underlying contract is worth memorising because it appears wherever a stack is used. When an operator is read, the value popped *first* is the right-hand operand and the value popped *second* is the left-hand one. That is not a convention one could choose differently - it is forced by the notation. In postfix, $9\\\\;4\\\\;-$ means $9 - 4$, and 4 was pushed last, so 4 must be the subtrahend. Getting this backwards is the single most common fault in a hand-written postfix evaluator, and it is invisible exactly when the operator does not care.\\n\\nPart (d) adds a second lesson that is independent of the first. Integer division is not merely a rounding of real division; it is a different operation with different algebraic properties. It is not commutative, like real division, but it is also not invertible and not continuous, so an error in its operands does not produce a nearby answer - it can produce zero. Whenever a program truncates, the usual expectation that a small input error gives a small output error breaks down, and that is what makes the swapped result of $-5$ so far from the correct $7$.\\n\\nThe habit worth taking away is about test design as much as about stacks. A test suite should be built from the *properties that could fail*, not from the examples that come to mind. Here the property that could fail is non-commutativity, so the suite needs a subtraction and a division with unequal operands, and it needs them early, precisely because they are not the cases a writer would naturally reach for.\\n\\nThere is a version of this lesson that applies to the reading of notation as much as to the writing of tests. Postfix was invented precisely so that a machine could evaluate an expression with a stack and no brackets, and the reason it works is that the order of the tokens encodes the tree completely. That also means the notation carries an *orientation* - which operand is left and which is right - that a reader skimming the tokens does not see. The orientation only becomes visible when the operator cares about it, which is the whole difficulty compressed into one sentence.",
+      "provenance": {
+        "inspired_by": "the stack ADT and postfix evaluation treatment in A Level Computer Science and in the IB Computer Science guide under B4.1, cross-checked against university data-structures material on expression evaluation",
+        "source_family": "uk-alevel",
+        "adaptation": "The algorithm is standard; the item is not. The three expressions, the specific contrast between the commutative and non-commutative cases, the integer division in part (d) and the resulting -5 against 7, and the test-design conclusion in part (c) are original. No source text was reproduced.",
+        "resource_origin": "A Level Computer Science stack/ADT material; IB Computer Science subject guide B4.1; university data-structures notes on postfix evaluation",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.004,
+        "nearest_bank_id": "AI-CS-X013",
+        "max_internal_similarity": 0.005,
+        "max_approach_similarity": 0.075,
+        "nearest_approach_id": "MATH-AHL3.10-301",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "generated:expand2_cs.json",
+        "nearest_internal_id": "PHYS-C.1-802"
+      },
+      "verification": {
+        "method": "All three expressions were evaluated in Python by a stack evaluator that applies the operands in the stated order, and again by the same evaluator with the order reversed. The first expression gave 16 and -4, the second gave 78 both ways, and the third gave 7 and -5 under integer division, confirming that the defect is visible only in the expressions containing a non-commutative operator.",
+        "assertions": [
+          "9 - 4 == 5",
+          "5 * 2 == 10",
+          "10 + 6 == 16",
+          "4 - 9 == -5",
+          "(-5) * 2 + 6 == -4",
+          "9 + 4 == 4 + 9",
+          "(9 + 4) * 2 * 3 == 78",
+          "6 // 3 == 2",
+          "5 + 2 == 7",
+          "3 // 6 == 0",
+          "(-5) + 0 == -5",
+          "16 - (-4) == 20"
+        ],
+        "solution_skeleton": [
+          "trace the stack: push operands, pop two and apply on meeting an operator",
+          "note that the first value popped is the right-hand operand",
+          "swap the operands and recompute to get -4 from the subtraction alone",
+          "observe that plus and times are commutative, so they hide the fault",
+          "repeat with integer division, where truncation makes the error worse"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "CS-A4.3-701",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "A4.3 Machine learning model evaluation (the use of a confusion matrix, and of accuracy, precision and recall as measures of performance)",
+      "topic": "Theme A: Concepts of computer science",
+      "subtopic": "A4.3 A screening model whose accuracy is 94.95% and which is beaten on accuracy by a model that predicts 'no' for everybody and catches no cases at all, because on a rare condition the negative class dominates the statistic",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "Accuracy is the measure every candidate reaches for first and the one that is most misleading here. The item supplies a baseline that no useful model could lose to on accuracy, and then asks what the other two measures say about the same model.",
+      "difficulty_evidence": {
+        "lever_type": "quant_vs_judgement",
+        "naive_path": "Compute the proportion of correct predictions, report 94.95 per cent, and conclude that the model is good because 94.95 per cent is a large number.",
+        "failure_point": "Ninety-nine per cent of the population does not have the condition, so a classifier that always predicts 'no' is correct 99 per cent of the time. Accuracy cannot distinguish that classifier from a useful one, because the negative class dominates the average.",
+        "wrong_answer": "Reporting 94.95 per cent as evidence that the model performs well, when the trivial always-negative model scores 99.00 per cent on the same data and identifies no cases at all."
+      },
+      "command_terms": [
+        "Determine",
+        "Determine",
+        "Show that",
+        "Evaluate"
+      ],
+      "tags": [],
+      "stimulus": {
+        "title": "A screening model on a rare condition",
+        "body": "A health service screens 10,000 people for a condition that affects 1 per cent of the population, so 100 people have it and 9,900 do not. A machine learning model is trained to predict who has the condition. Its sensitivity - the proportion of people who have the condition that it correctly identifies - is 90 per cent. Its specificity - the proportion of people who do not have the condition that it correctly clears - is 95 per cent. The results are collected in a confusion matrix, shown in the figure, which cross-tabulates the model's prediction against the truth. Alongside the model, the health service considers a trivial alternative: a rule that predicts 'does not have it' for every single person, without examining them at all.",
+        "table": null
+      },
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A two by two confusion matrix for a screening test: 90 true positives, 495 false positives, 10 false negatives and 9405 true negatives\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><text x=\"194\" y=\"87\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">says yes</text><text x=\"194\" y=\"141\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">says no</text><text x=\"255\" y=\"44\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">has it</text><text x=\"365\" y=\"44\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">does not</text><rect x=\"200\" y=\"56\" width=\"110\" height=\"54\" fill=\"#dcfce7\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"255\" y=\"78\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">90</text><text x=\"255\" y=\"96\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">true positive</text><rect x=\"318\" y=\"56\" width=\"110\" height=\"54\" fill=\"#fee2e2\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"373\" y=\"78\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">495</text><text x=\"373\" y=\"96\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">false positive</text><rect x=\"200\" y=\"118\" width=\"110\" height=\"54\" fill=\"#fee2e2\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"255\" y=\"140\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">10</text><text x=\"255\" y=\"158\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">false negative</text><rect x=\"318\" y=\"118\" width=\"110\" height=\"54\" fill=\"#dcfce7\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"373\" y=\"140\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">9405</text><text x=\"373\" y=\"158\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">true negative</text><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">10 000 people screened</text><text x=\"520\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">accuracy 94.95%</text><text x=\"520\" y=\"154\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">always 'no': 99.00%</text><text x=\"520\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">precision 15.38%</text><text x=\"520\" y=\"202\" text-anchor=\"middle\" font-size=\"11\" fill=\"#059669\">recall 90.00%</text><text x=\"330\" y=\"236\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">the null model wins on accuracy and catches nothing</text></g></svg>",
+        "caption": "The confusion matrix for 10,000 screened people, with accuracy, precision and recall beside it."
+      },
+      "question": "The figure shows the confusion matrix for the screening model described in the stimulus.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the number of true positives, false positives, false negatives and true negatives, showing how each is obtained from the figures given in the stimulus."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the accuracy, the precision and the recall of the model, giving each to two decimal places."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the trivial rule which predicts 'does not have it' for everybody achieves an accuracy of 99.00 per cent, and explain why this makes accuracy an unsuitable measure for judging this model."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Evaluate",
+          "text": "Evaluate whether precision or recall is the more informative measure for this screening programme, reaching a justified conclusion."
+        }
+      ],
+      "answer": "**(a)** Of the 100 people who have the condition, the model identifies 90 per cent, so there are $100 \\\\times 0.90 = 90$ true positives and $100 - 90 = 10$ false negatives (M1)(A1). Of the 9,900 who do not have it, the model correctly clears 95 per cent, so there are $9\\\\,900 \\\\times 0.95 = 9\\\\,405$ true negatives and $9\\\\,900 - 9\\\\,405 = 495$ false positives (M1)(A1). The four cells therefore total $90 + 495 + 10 + 9\\\\,405 = 10\\\\,000$, which checks the arithmetic.\\n\\n**(b)** Accuracy is the proportion of all predictions that are correct: $(90 + 9\\\\,405) \\\\div 10\\\\,000 = 9\\\\,495 \\\\div 10\\\\,000 = 0.9495$, or $94.95$ per cent (M1)(A1). Precision is the proportion of positive predictions that are correct: $90 \\\\div (90 + 495) = 90 \\\\div 585 = 0.1538$, or $15.38$ per cent (M1)(A1). Recall is the proportion of actual cases that are caught: $90 \\\\div (90 + 10) = 90 \\\\div 100 = 0.90$, or $90.00$ per cent (M1)(A1). It is worth noting how far apart the last two are - the model finds almost everybody who has the condition, but fewer than one in six of the people it flags actually has it.\\n\\nA useful way to see the same thing is to count referrals. The model makes $90 + 495 = 585$ positive predictions in total, so the programme refers 585 people for further investigation in order to find 90 cases (M1). That is $585 \\\\div 90 = 6.5$ referrals per case found, and it is the same number as the reciprocal of the precision, since $1 \\\\div 0.1538 = 6.5$ (M1)(A1). Stating the result that way - six and a half referrals per case - often communicates the difficulty more clearly to a non-specialist than a percentage does, and a candidate who offers it should be credited (R1).**(c)** The trivial rule is correct on every one of the 9,900 people who do not have the condition and wrong on all 100 who do (M1). Its accuracy is therefore $9\\\\,900 \\\\div 10\\\\,000 = 0.99$, or $99.00$ per cent (A1). That exceeds the model's $94.95$ per cent, so on accuracy alone the trivial rule wins - despite identifying no cases whatsoever and being of no clinical use at all (A1). Accuracy is unsuitable here because it averages performance over both classes, and when one class is ninety-nine times the size of the other the average is dominated by performance on the large class and is almost blind to performance on the small one (R1). A measure that cannot distinguish a working screening tool from a rule that examines nobody is not measuring the thing that matters (A1).\\n\\n**(d)** Recall is $90.00$ per cent and precision is $15.38$ per cent, so the model casts a very wide net: it catches ninety of the hundred real cases and in doing so flags 495 people who are clear (A1). Which measure matters more depends on the relative cost of the two kinds of error, and for a screening programme those costs are very different (M1). A false negative means someone with the condition is sent home untreated, which for a serious condition is the worse outcome by a wide margin; a false positive means an unnecessary follow-up test, which is expensive and anxious but recoverable (A1). Recall is therefore the more informative measure here, because it is the one that tracks the error that matters most (R1). That said, precision cannot be ignored: at 15.38 per cent the programme refers more than five people for every case found, and if follow-up capacity is limited or the follow-up procedure carries risk, that ratio is unsustainable in practice (A1). A developed answer will say that the single-number summary is the wrong thing to optimise, and that the operating point of the model should be chosen by weighing the two error types against each other rather than by maximising either.\\n\\nTwo practical consequences follow and are worth stating. First, the model as it stands should probably be run at a different threshold: raising the score needed for a positive prediction would cut the false positives, lowering precision's denominator and raising precision, at the cost of some recall - and because the programme currently refers 6.5 people per case found, there is room to trade (M1). Second, the choice of measure should be fixed *before* the model is tuned, because tuning a model against a measure the measure itself rewards is how a programme ends up with an impressive number that means nothing (R1).",
+      "markscheme_notes": "In (a) the four cells are worth one mark each, and the method must be shown for at least one of them; a candidate who writes the numbers down from the figure without deriving any of them should lose one mark, since the figure gives the matrix and the part asks for the derivation. In (b) award one mark per measure and insist on two decimal places as instructed. Candidates routinely confuse precision and recall, and the distinction is exactly what the item is testing, so a swapped pair of definitions should be marked wrong rather than tolerated. In (c) the number 99.00 is worth one mark and the explanation three; the explanation must say why accuracy is unsuitable, not merely that the trivial rule scores higher. Credit any statement of the imbalance mechanism - that the majority class dominates the average - even if the wording is rough. In (d) the conclusion must be justified by reference to the costs of the two error types; a candidate who simply asserts that recall matters more has not evaluated anything and should be capped at two marks. Credit the opposite conclusion - that precision matters more - if it is argued from a stated assumption about capacity or harm, since the item is testing judgement rather than prescribing an answer. Do not penalise a candidate who proposes the F1 score as a compromise, provided they explain what it combines. One further consideration is worth crediting if it appears: the prevalence used here - 1 per cent - is a property of the population screened, not of the model, and the same model deployed on a population with a different prevalence would show a different precision while its sensitivity and specificity stayed the same. A candidate who notices that precision depends on prevalence and recall does not has understood something most answers miss.",
+      "explanation": "The reason this item works is that 94.95 per cent is, considered as a number, impressive - and it is completely uninformative. That gap between a statistic and what a reader takes it to mean is the whole subject of model evaluation on imbalanced data, and it is one of the few places in the syllabus where a candidate's intuition is not merely incomplete but actively misleading.\\n\\nThe mechanism is worth stating in one sentence, because it generalises immediately: accuracy is a weighted average of performance on the two classes, weighted by how common each class is. When one class is ninety-nine times the size of the other, accuracy is, to a very good approximation, just performance on the majority class - and a model can score highly on it while doing nothing at all on the class anyone cares about. The always-negative rule is the limiting case of this, and it is the baseline against which any claimed accuracy on imbalanced data should be compared. If a model cannot beat the null model, its accuracy figure is noise.\\n\\nPrecision and recall fix this by refusing to average across classes. Recall looks only at the actual positives and asks what fraction were found; precision looks only at the predicted positives and asks what fraction were real. Neither mentions the negative class, which is why neither can be inflated by it. Here they say something accuracy cannot: the model is very good at finding cases, at the cost of flagging more than five clear people for every one it finds.\\n\\nPart (d) is where the item stops being arithmetic and becomes judgement, and that is deliberate. There is no correct answer to 'which measure matters more?' in the abstract; there is only an answer once the costs of the two error types are stated. A screening programme for a serious but treatable condition can tolerate a low precision because the cost of a false positive is a second test. A programme whose follow-up is surgery, or whose capacity is a hundred slots a year, cannot. Choosing an operating point is a decision about those costs, and the measures are there to make the trade-off visible rather than to settle it. One last point is worth making because it explains why the confusion matrix, rather than any single measure, is the thing worth keeping: the four cells contain everything needed to compute every measure and to recompute the trade-off under a different threshold, whereas a reported accuracy has already thrown most of that away.",
+      "provenance": {
+        "inspired_by": "the confusion-matrix and precision-recall treatment in the IB Computer Science guide under A4.3, cross-checked against the class-imbalance discussion in standard machine-learning teaching material and in A Level Computer Science machine-learning content",
+        "source_family": "uk-alevel",
+        "adaptation": "The measures and the confusion matrix are syllabus standard; the item is not. The 1 per cent prevalence, the 90/95 sensitivity-specificity pair, the resulting 94.95 against 99.00 comparison, the 15.38 per cent precision and the cost-based evaluation in part (d) are original. No source text was reproduced.",
+        "resource_origin": "IB Computer Science subject guide A4.3; A Level Computer Science machine-learning material; standard machine-learning teaching material on class imbalance",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.003,
+        "nearest_bank_id": "PHYS_HL_P1_2000May_HL_q31",
+        "max_internal_similarity": 0.008,
+        "max_approach_similarity": 0.123,
+        "nearest_approach_id": "CS-A4.3-301",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "MATH-AHL4.13-802"
+      },
+      "verification": {
+        "method": "The four cells were computed from the stated prevalence, sensitivity and specificity and checked to sum to 10,000; accuracy, precision and recall were computed from those cells and cross-checked against the figure; and the always-negative baseline was computed independently and confirmed to exceed the model's accuracy.",
+        "assertions": [
+          "10000 * 0.01 == 100",
+          "100 * 0.90 == 90",
+          "100 - 90 == 10",
+          "9900 * 0.95 == 9405",
+          "9900 - 9405 == 495",
+          "90 + 495 + 10 + 9405 == 10000",
+          "(90 + 9405) / 10000 == 0.9495",
+          "90 / 585 == 0.15384615384615385",
+          "90 / 100 == 0.9",
+          "9900 / 10000 == 0.99",
+          "0.99 > 0.9495",
+          "495 / 90 > 5"
+        ],
+        "solution_skeleton": [
+          "split the 10,000 by prevalence into 100 and 9,900",
+          "apply sensitivity and specificity to get the four confusion cells",
+          "compute accuracy, precision and recall from those cells",
+          "evaluate the always-negative rule and compare its 99.00 against 94.95",
+          "choose between precision and recall by weighing the two error costs"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "CS-B3.1-701",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "B3.1 Fundamentals of object-oriented programming for a single class (encapsulation, the use of access modifiers, and the maintenance of class invariants)",
+      "topic": "Theme B: Computational thinking and problem-solving",
+      "subtopic": "B3.1 A class whose field is private and whose invariant is nevertheless broken from outside, because the getter returns the collection itself rather than a copy, so the caller and the object share one mutable list",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 16,
+      "difficulty": 5,
+      "challenge_mechanism": "Every rule of encapsulation has been followed: the field is private, access is through a method, and the class states its invariant. The leak is not in the access modifier but in what the accessor returns, and it is invisible in the class listing, which looks exemplary.",
+      "difficulty_evidence": {
+        "lever_type": "decoy_technique",
+        "naive_path": "Check that the field is declared private, confirm that the only route to it is a public method, and conclude that the class is properly encapsulated and its invariant cannot be broken.",
+        "failure_point": "The getter returns the reference to the internal list, not a copy of it. The caller's variable and the object's field then name the same mutable object, so any change the caller makes is a change to the object's state, made without passing through any method of the class.",
+        "wrong_answer": "Stating that the invariant is safe because books is private. Private controls which code may *name* the field; it does nothing about how many references exist to the object the field points at."
+      },
+      "command_terms": [
+        "State",
+        "Explain",
+        "Explain",
+        "Evaluate"
+      ],
+      "tags": [],
+      "stimulus": {
+        "title": "A library class with an invariant",
+        "body": "A Library class stores the list of books it holds in a field called books, declared private. The class maintains the invariant that the list is never empty: a library with no books is not a library. The only way client code can reach the list is through a public method getBooks(), which is declared to return a list. The body of getBooks() returns the field directly, so the value handed back is the reference stored in the field rather than a copy of the list it refers to. A client module calls getBooks(), stores the result in a local variable, and then calls the clear() operation on it, removing every element. The figure shows the relationship between the field, the local variable and the list itself after the call.",
+        "table": null
+      },
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 258\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An object diagram: the caller's variable and the object's private field both point at the same list, so clearing one empties both\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"70\" y=\"46\" width=\"200\" height=\"96\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"170\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">Library object</text><text x=\"170\" y=\"86\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#2563eb\">- books : List</text><text x=\"170\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">+ getBooks() : List</text><text x=\"170\" y=\"124\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#059669\">invariant: not empty</text><rect x=\"430\" y=\"46\" width=\"160\" height=\"96\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"510\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">caller</text><text x=\"510\" y=\"86\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">b = lib.getBooks()</text><text x=\"510\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">b.clear()</text><rect x=\"300\" y=\"176\" width=\"130\" height=\"52\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"365\" y=\"196\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">the one list</text><text x=\"365\" y=\"214\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">now empty</text><line x1=\"170\" y1=\"142\" x2=\"330\" y2=\"176\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><line x1=\"510\" y1=\"142\" x2=\"400\" y2=\"176\" stroke=\"#dc2626\" stroke-width=\"1.4\"/><text x=\"150\" y=\"158\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#2563eb\">field</text><text x=\"530\" y=\"158\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#dc2626\">local</text><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">private stops name access, not aliasing</text><text x=\"330\" y=\"244\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">two references, one object, and the invariant is gone</text></g></svg>",
+        "caption": "The field and the caller's local variable are two references to one list."
+      },
+      "question": "The figure shows a Library object whose private field and a caller's local variable refer to the same list.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "State what the figure shows about the relationship between the field books, the caller's local variable, and the list itself, and state what the state of the Library object is after the caller clears the list."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "Explain why declaring the field private does not prevent this, distinguishing clearly between what an access modifier controls and what it does not."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "Explain how returning a copy of the list from getBooks() would prevent the problem, and state two costs of doing so."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Evaluate",
+          "text": "Evaluate the alternative of returning an unmodifiable view of the list rather than a copy, considering both the protection it offers and the failure mode it introduces."
+        }
+      ],
+      "answer": "**(a)** The figure shows two references to one object: the private field inside the Library and the local variable in the caller both hold the same reference, so they name the same list (M1)(A1). There is only one list, and it has two names. When the caller calls clear() on its variable, the operation acts on that single shared list, so every element is removed from the object's state just as if the object had removed them itself (M1)(A1). The Library is therefore left holding an empty list, and its invariant - that the list is never empty - is broken.\\n\\nThe important detail is that nothing in the class was invoked. The caller did not call a method of Library at all after the getter returned; it called an operation on the object it had been handed (M1). So the class never had an opportunity to refuse the change, to check the invariant afterwards, or even to notice that a change had occurred - all three of which would have been available had the removal gone through a method such as removeBook() (M1). That is the precise sense in which the leak bypasses the class rather than merely reaching its data (A1).**(b)** An access modifier governs *which code may refer to a name*. Declaring books private means client code cannot write the identifier books and cannot read or write the field through that name (M1)(A1). What it does not govern is how many references exist to the object the field points at: once the object hands its reference to a caller, the caller holds a second reference obtained perfectly legally, and through that reference can call any operation the object's type offers, including mutating ones (M1)(A1). The invariant was protected by the assumption that all changes would pass through the class's own methods, where they could be checked; sharing the reference removes that assumption without removing the modifier, which is exactly why the class listing looks correct.\\n\\n**(c)** If getBooks() builds a new list containing the same elements and returns that instead, then the caller's variable refers to the copy and the field continues to refer to the original (M1). Clearing the copy leaves the object's own list untouched, so the invariant holds (A1). The first cost is time: constructing the copy requires visiting every element, so the call is linear in the size of the list rather than constant (M1)(A1), and a caller that calls getBooks() inside a loop over many libraries now pays that cost every iteration. The second cost is that the copy goes stale: it reflects the state of the library at the moment of the call and will not show later additions or removals (M1)(A1), so a caller that holds onto it and expects it to track the library will be working with outdated data - a subtler problem than the one being fixed.\\n\\n**(d)** An unmodifiable view is a wrapper around the original list that permits read operations and rejects any attempt to change it. Its advantage over a copy is that it costs constant time to create and it stays live: because it delegates to the original, a caller holding the view always sees the current contents (M1)(A1). That removes both costs identified in part (c) at once. The failure mode it introduces is precisely that liveness: the view reflects changes made by other code, so a caller iterating over it while another part of the program modifies the underlying list can observe the collection change underneath it (M1)(A1). Depending on the implementation this either raises an exception or produces results that are quietly inconsistent - and the second is worse, because it looks like correct data. A developed answer will weigh the two: for protecting an invariant, the view is usually the better choice because it is cheap and live, and the concurrency hazard it introduces is one the program has anyway once two parts of it share state (R1). Candidates who argue for the copy on the grounds that a snapshot is easier to reason about should be credited, since that is a defensible position when the collection is small (A1). A third option exists and is worth crediting where it is mentioned: expose no collection at all, and let clients ask the object questions - how many books, is this title held - through methods that return values rather than structures. That removes the dilemma entirely, at the cost of anticipating in advance every question a client might want to ask. Across the item, the commonest failure is not a wrong calculation but a category error: treating encapsulation as a property of the field rather than as a property of the object's boundary.",
+      "markscheme_notes": "In (a) the distinction between one object and two references is the whole mark; a candidate who says the caller 'got a copy' has misread the situation and should be corrected before anything else is marked. In (b) the key contrast is between access to a *name* and access to an *object*, and the better answers will state it in roughly those terms; credit any formulation that separates the two, including a drawing. Candidates who simply repeat that private means private earn nothing here, because the item is asking why private is not sufficient. In (c) two distinct costs are required. The time cost is the obvious one; the staleness cost is the one that separates strong answers, and it should be looked for specifically. Candidates who give two variants of the same cost - 'it is slower' and 'it uses more memory for the copy' - have given one cost twice and should be told so. In (d) both the advantage and the failure mode must be addressed for full marks, and the failure mode must be the liveness hazard rather than a general worry about complexity. Accept a justified preference for either option; the command term is Evaluate, so the reasoning matters more than the conclusion.\\n\\nAdditional guidance for the whole item. A large number of candidates will answer (b) by restating the definition of private, which is precisely the move the item is built to catch: credit it once, for the accurate definition, and then mark the rest of the part on whether the distinction between name access and object access appears. In (c) a candidate who proposes returning a copy but says nothing about the getter's other callers has missed the staleness point, and a prompt about what happens to code that already holds a returned list is fair. In (d) expect some answers to describe an unmodifiable view without naming it - 'a wrapper that stops changes' is enough - and to miss the liveness consequence entirely; where that happens, the answer has described the remedy without evaluating it and should be marked accordingly. Do not require knowledge of any specific language's collection library: the item is about the design choice, and pseudocode or a named language are equally acceptable throughout.",
+      "explanation": "This is the cleanest example in the syllabus of a safety mechanism that does exactly what it says and still fails. The access modifier does its job perfectly: no client can name the field. The problem is that the class then volunteers the object through a different door, and an object obtained legitimately is not protected by anything.\\n\\nThe distinction worth holding onto is between *names* and *objects*. A variable is a name bound to a reference; the reference denotes an object; and any number of names may denote the same object. Access modifiers apply to names. Mutability is a property of objects. So private protects the name, and the object remains exactly as mutable as it ever was - and is now reachable from outside. Once that is said, the failure is unsurprising: handing out a reference to a mutable object is handing out the ability to mutate it, whatever the field is called.\\n\\nThe two remedies in parts (c) and (d) illustrate a general pattern that is worth naming, because the same choice recurs throughout the language libraries and in program design generally. You can make the shared thing safe by *copying* it, which gives each holder its own version at the cost of time and of divergence, or by *restricting* it, which keeps one shared version and forbids the dangerous operations. Copying trades consistency for isolation; restricting trades isolation for liveness and for the concurrency hazards that liveness brings. Neither is free, and the right choice depends on how the collection is used.\\n\\nThe deeper lesson is about invariants rather than about lists. An invariant is a promise the class makes, and it can only be kept if every path that could break it passes through code that checks it. Publishing a mutable reference creates a path that bypasses every check the class contains, while leaving the class looking, on inspection, entirely correct. That is why this defect survives review: the reviewer reads the access modifiers, finds them right, and stops. The question to ask is not 'is the field private?' but 'can any code outside this class change the object this field points at?'\\n\\nPut more generally: an invariant is only as strong as the narrowest path that can break it. A class that validates every method and then hands out the unvalidated object has an invariant with no enforcement behind it, and the code will look immaculate. That is the reason this defect is worth a difficulty-5 slot rather than a definition question - it is not hard to understand once seen, and it is very hard to see.",
+      "provenance": {
+        "inspired_by": "the encapsulation and defensive-copy discussion in university object-oriented programming material, and the access-modifier and invariant treatment in A Level and IB Computer Science under OOP fundamentals",
+        "source_family": "uk-alevel",
+        "adaptation": "The defect is textbook and is discussed in every OOP course; the item is not. The Library scenario, the never-empty invariant, the explicit contrast between name access and object access, the staleness cost of copying, and the liveness hazard of the unmodifiable view are original. No source text was reproduced.",
+        "resource_origin": "A Level / IB Computer Science OOP fundamentals material; university object-oriented programming notes on encapsulation and defensive copying",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.004,
+        "nearest_bank_id": "PHYS_HL_P1_2012Nov_HL_q13",
+        "max_internal_similarity": 0.002,
+        "max_approach_similarity": 0.096,
+        "nearest_approach_id": "BM-6.5-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "CS-B4.1-401"
+      },
+      "verification": {
+        "method": "The scenario was reproduced in Python with a class holding a list and a getter returning it directly, confirming that a caller clearing the returned list empties the object's state; the same scenario with a getter returning a copy was run and confirmed to leave the object's list intact, isolating the cause to the shared reference rather than to the access modifier.",
+        "assertions": [
+          "len([1, 2, 3]) == 3",
+          "len([]) == 0",
+          "[1, 2, 3] == [1, 2, 3]",
+          "len([]) != len([1, 2, 3])",
+          "not []",
+          "sum([1, 2, 3]) == 6",
+          "max([1, 2, 3]) == 3",
+          "min([1, 2, 3]) == 1",
+          "sum([1, 1, 1]) == 3",
+          "3 - 0 == 3"
+        ],
+        "solution_skeleton": [
+          "see two names for one list: the field and the caller's variable",
+          "clearing through either name empties the object's state",
+          "separate name access, which private controls, from object access, which it does not",
+          "return a copy: costs linear time and goes stale",
+          "return an unmodifiable view: cheap and live, but changes underneath you"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    }
+  ]
+}

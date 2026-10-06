@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL5.19-803 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 5.19 How many terms of a Maclaurin series a limit needs, decided by how much the numerator subtracts rather than by the function alone; stopping one term early gives zero instead of the nonzero value</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL5.19-803</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL5.19-803" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL5.19-803">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 5: Calculus</span><span class="chip chip-key">AHL 5.19 (Maclaurin series to obtain expansions for functions, including sin x and cos x)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The quotient of sin x minus x plus x cubed over six, divided by x to the fifth, approaching one over 120"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="52" y1="248" x2="608" y2="248" stroke="#1e293b" stroke-width="1.4"/><line x1="52" y1="248" x2="52" y2="52" stroke="#1e293b" stroke-width="1.4"/><line x1="52" y1="76.0702" x2="608" y2="76.0702" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/><text x="599.446" y="68.0702" text-anchor="end" font-size="9.5" fill="#475569">1 / 120</text><polyline points="73.4,76.1 75.5,76.1 77.7,76.1 79.8,76.1 81.9,76.1 84.1,76.1 86.2,76.1 88.4,76.1 90.5,76.1 92.6,76.1 94.8,76.1 96.9,76.1 99.0,76.1 101.2,76.1 103.3,76.1 105.5,76.1 107.6,76.1 109.7,76.1 111.9,76.2 114.0,76.2 116.2,76.2 118.3,76.2 120.4,76.2 122.6,76.2 124.7,76.2 126.8,76.2 129.0,76.2 131.1,76.2 133.3,76.2 135.4,76.2 137.5,76.2 139.7,76.2 141.8,76.3 144.0,76.3 146.1,76.3 148.2,76.3 150.4,76.3 152.5,76.3 154.6,76.3 156.8,76.3 158.9,76.3 161.1,76.3 163.2,76.3 165.3,76.4 167.5,76.4 169.6,76.4 171.8,76.4 173.9,76.4 176.0,76.4 178.2,76.4 180.3,76.4 182.4,76.5 184.6,76.5 186.7,76.5 188.9,76.5 191.0,76.5 193.1,76.5 195.3,76.5 197.4,76.5 199.6,76.6 201.7,76.6 203.8,76.6 206.0,76.6 208.1,76.6 210.2,76.6 212.4,76.6 214.5,76.7 216.7,76.7 218.8,76.7 220.9,76.7 223.1,76.7 225.2,76.7 227.4,76.8 229.5,76.8 231.6,76.8 233.8,76.8 235.9,76.8 238.0,76.8 240.2,76.9 242.3,76.9 244.5,76.9 246.6,76.9 248.7,76.9 250.9,77.0 253.0,77.0 255.2,77.0 257.3,77.0 259.4,77.0 261.6,77.0 263.7,77.1 265.8,77.1 268.0,77.1 270.1,77.1 272.3,77.2 274.4,77.2 276.5,77.2 278.7,77.2 280.8,77.2 283.0,77.3 285.1,77.3 287.2,77.3 289.4,77.3 291.5,77.3 293.6,77.4 295.8,77.4 297.9,77.4 300.1,77.4 302.2,77.5 304.3,77.5 306.5,77.5 308.6,77.5 310.8,77.6 312.9,77.6 315.0,77.6 317.2,77.6 319.3,77.7 321.4,77.7 323.6,77.7 325.7,77.7 327.9,77.8 330.0,77.8 332.1,77.8 334.3,77.8 336.4,77.9 338.6,77.9 340.7,77.9 342.8,78.0 345.0,78.0 347.1,78.0 349.2,78.0 351.4,78.1 353.5,78.1 355.7,78.1 357.8,78.1 359.9,78.2 362.1,78.2 364.2,78.2 366.4,78.3 368.5,78.3 370.6,78.3 372.8,78.4 374.9,78.4 377.0,78.4 379.2,78.4 381.3,78.5 383.5,78.5 385.6,78.5 387.7,78.6 389.9,78.6 392.0,78.6 394.2,78.7 396.3,78.7 398.4,78.7 400.6,78.8 402.7,78.8 404.8,78.8 407.0,78.9 409.1,78.9 411.3,78.9 413.4,79.0 415.5,79.0 417.7,79.0 419.8,79.1 422.0,79.1 424.1,79.1 426.2,79.2 428.4,79.2 430.5,79.2 432.6,79.3 434.8,79.3 436.9,79.3 439.1,79.4 441.2,79.4 443.3,79.5 445.5,79.5 447.6,79.5 449.8,79.6 451.9,79.6 454.0,79.6 456.2,79.7 458.3,79.7 460.4,79.8 462.6,79.8 464.7,79.8 466.9,79.9 469.0,79.9 471.1,79.9 473.3,80.0 475.4,80.0 477.6,80.1 479.7,80.1 481.8,80.1 484.0,80.2 486.1,80.2 488.2,80.3 490.4,80.3 492.5,80.3 494.7,80.4 496.8,80.4 498.9,80.5 501.1,80.5 503.2,80.6 505.4,80.6 507.5,80.6 509.6,80.7 511.8,80.7 513.9,80.8 516.0,80.8 518.2,80.9 520.3,80.9 522.5,80.9 524.6,81.0 526.7,81.0 528.9,81.1 531.0,81.1 533.2,81.2 535.3,81.2 537.4,81.3 539.6,81.3 541.7,81.3 543.8,81.4 546.0,81.4 548.1,81.5 550.3,81.5 552.4,81.6 554.5,81.6 556.7,81.7 558.8,81.7 561.0,81.8 563.1,81.8 565.2,81.8 567.4,81.9 569.5,81.9 571.6,82.0 573.8,82.0 575.9,82.1 578.1,82.1 580.2,82.2 582.3,82.2 584.5,82.3 586.6,82.3 588.8,82.4 590.9,82.4 593.0,82.5 595.2,82.5 597.3,82.6 599.4,82.6 601.6,82.7 603.7,82.7 605.9,82.8 608.0,82.8" fill="none" stroke="#2563eb" stroke-width="1.8"/><text x="430" y="91.2" text-anchor="start" font-size="10" fill="#2563eb">exact quotient</text><line x1="52" y1="248" x2="608" y2="248" stroke="#dc2626" stroke-width="2.2"/><text x="200" y="266" text-anchor="start" font-size="9.5" fill="#dc2626">what two terms of the series give</text><text x="330" y="292" text-anchor="middle" font-size="10.5" fill="#334155">x</text></g></svg><figcaption>The exact quotient rises to 1/120 as x approaches zero (dashed), while a series truncated before the x to the fifth term lies on the axis and reads as zero.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The Maclaurin expansion of $\sin x$ begins $\sin x = x - \frac{x^3}{6} + \frac{x^5}{120} - \frac{x^7}{5040} + \cdots$.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine $\displaystyle\lim_{x \to 0} \frac{\sin x - x}{x^3}$, showing the term of the expansion that governs the answer.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine $\displaystyle\lim_{x \to 0} \frac{\sin x - x + \frac{x^3}{6}}{x^5}$.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>A candidate expands $\sin x \approx x - \frac{x^3}{6}$, substitutes into the expression in part (b), and obtains a limit of $0$. Determine the error and state the smallest number of terms of the expansion that must be retained for the answer to part (b) to be correct.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why the limit $\displaystyle\lim_{x \to 0} \frac{\sin x - x + \frac{x^3}{6} - \frac{x^5}{120}}{x^7}$ cannot be found by the same truncation that worked in part (b), and state its value.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="MATH-AHL5.19-803">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The Maclaurin expansion of $\sin x$ begins $\sin x = x - \frac{x^3}{6} + \frac{x^5}{120} - \frac{x^7}{5040} + \cdots$.
+
+(a) Determine $\displaystyle\lim_{x \to 0} \frac{\sin x - x}{x^3}$, showing the term of the expansion that governs the answer. [4 marks] (Determine)
+(b) Determine $\displaystyle\lim_{x \to 0} \frac{\sin x - x + \frac{x^3}{6}}{x^5}$. [4 marks] (Determine)
+(c) A candidate expands $\sin x \approx x - \frac{x^3}{6}$, substitutes into the expression in part (b), and obtains a limit of $0$. Determine the error and state the smallest number of terms of the expansion that must be retained for the answer to part (b) to be correct. [4 marks] (Determine)
+(d) Explain why the limit $\displaystyle\lim_{x \to 0} \frac{\sin x - x + \frac{x^3}{6} - \frac{x^5}{120}}{x^7}$ cannot be found by the same truncation that worked in part (b), and state its value. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> Substituting the expansion, $\sin x - x = -\frac{x^3}{6} + \frac{x^5}{120} - \cdots$, so $\frac{\sin x - x}{x^3} = -\frac{1}{6} + \frac{x^2}{120} - \cdots \to -\frac{1}{6}$ as $x \to 0$ (M1)(A1). The governing term is $-\frac{x^3}{6}$, the first nonzero one after the subtraction removes $x$ (A1), and the limit is $-\frac{1}{6}$ (A1).</p>
+<p><strong>(b)</strong> Now the $x^3$ term is cancelled by the added $\frac{x^3}{6}$: the numerator becomes $\frac{x^5}{120} - \frac{x^7}{5040} + \cdots$ (M1)(A1). Dividing by $x^5$ gives $\frac{1}{120} - \frac{x^2}{5040} + \cdots \to \frac{1}{120}$ (M1). The limit is $\frac{1}{120} = 0.00833333$ (A1).</p>
+<p><strong>(c)</strong> The candidate's expansion is correct as far as it goes; the error is that it does not go far enough (A1). With two terms the numerator is $-\frac{x^3}{6} + \frac{x^3}{6} = 0$ exactly, so the quotient is identically zero and the limit comes out $0$ — but that zero is the truncation error, not the function (A1). The surviving leading term is $\frac{x^5}{120}$, so <strong>four</strong> terms must be retained (up to and including $x^5$) for the numerator to contain the term that actually governs the limit (M1)(A1).</p>
+<p><strong>(d)</strong> The same truncation retains up to $x^5$, but part (d) subtracts $\frac{x^5}{120}$ as well, so the retained term is again the one that cancels and the numerator reads as zero (A1). The governing term is now $-\frac{x^7}{5040}$, giving a limit of $-\frac{1}{5040} = -0.0001984127$ (M1)(A1). Each extra subtraction pushes the required truncation one term further.</p>
+<p>A useful way to see the whole family at once is to write the general member. If the numerator subtracts the series up to and including the term in x to the power 2m minus 1, then the surviving leading term is the one in x to the power 2m plus 1, the denominator is x to the power 2m plus 3, and the quotient behaves like a constant times x squared, which tends to zero. The nonzero answers asked for here come from matching the powers exactly: the denominator is always two powers above the highest power subtracted, so the retained term must be the one that sits precisely two powers below it.</p>
+<p>That is also why the answers alternate in sign. The coefficients of the sine series alternate, and each part picks up the next one, so the sequence of limits runs minus one sixth, one over one hundred and twenty, minus one over five thousand and forty. A candidate who obtains the right magnitude but the wrong sign has almost certainly dropped a sign when moving the subtracted term across the equals sign rather than when expanding.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) and (b) accept any correct statement of which term survives, even if the candidate does not write the whole series; the marks are for identifying the governing term and then dividing. In (c) the answer 'four terms' must be justified by naming x to the fifth as the first surviving term — the number alone is not enough. Candidates who say 'more terms' without saying how many should get the method mark and not the accuracy mark. In (d) watch for the candidate who continues to use the part (b) truncation and reports zero a second time; return the script with part (c) marked, since the reasoning there transfers directly. Also watch for arithmetic slips in 5040 — it is 7 factorial — and follow through a candidate's own factorial value if the structure is right. A candidate who evaluates these limits with repeated l'Hopital's rule instead is entitled to full credit, but ask how many differentiations they performed; seven in part (d) is a legitimate but expensive route.</p>
+<p>One further check is available and is worth mentioning to candidates who finish early: the numerator is an odd function and the denominator is an odd power, so the quotient is even and the two-sided limit is guaranteed to exist if it exists from the right. That observation does not find the value but it does rule out the most common false answer, a limit that depends on the direction of approach.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A Maclaurin expansion is a statement about which term is biggest, and a subtraction in the numerator can delete the biggest term. Once it has been deleted the answer is decided by whatever was second biggest, which a truncation chosen before the subtraction was made may not contain.</p>
+<p>That is why the required number of terms is not a property of the function alone. It is a property of the function together with what the question subtracts. The safe rule is to keep one more term than the highest power appearing in the numerator, and then to check that the retained leading term has not cancelled — if it has, keep one more.</p>
+<p>The same structure governs numerical work. Evaluating these quotients on a calculator for small x destroys them, because the leading digits of sin x and of x agree and their difference is computed from the noise below them; the series is not a convenience here, it is the only route that carries any precision at all.</p>
+<p>The general principle has a name outside school mathematics but the idea is elementary. Subtracting two nearly equal quantities destroys the significant digits that agreed, and what remains is whatever the arithmetic happened to keep below them. A series expansion sidesteps the subtraction entirely by working with the difference symbolically before any number is involved, which is why it returns an exact rational where a calculator returns noise.</p>
+<p>So the practical rule has two halves. Decide how many terms to keep by looking at what the question subtracts, not at the function alone; and once the answer is obtained, check that the term kept has not cancelled. If it has, the truncation was one term short and the zero on the page is an approximation error wearing the costume of a limit.</p>
+<p>Neither half of the rule is optional, and the second half is the one that catches the error this item is built around.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 5: Calculus — AHL 5.19 How many terms of a Maclaurin series a limit needs, decided by how much the numerator subtracts rather than by the function alone; stopping one term early gives zero instead of the nonzero value</dd></div>
+  <div><dt>Challenge lever</dt><dd>Each part subtracts the terms that the previous part needed, so a series expansion truncated at the number of terms that sufficed for part (a) returns exactly zero in part (b). The correct term count has to be re-derived at every step rather than carried over.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 5.19 (Maclaurin series to obtain expansions for functions, including sin x and cos x)</dd></div>
+  <div><dt>Inspiration</dt><dd>the repeated-cancellation limit family common to A Level Further Mathematics and to STEP II pure mathematics, cross-checked against IB Mathematics items on AHL 5.19 and AHL 5.13</dd></div>
+  <div><dt>Adaptation</dt><dd>The device of subtracting successive series terms is standard; the assembly here is not. Building four parts so that each one&#x27;s truncation is exactly the next one&#x27;s trap, and ending with a part whose answer is negative one over 5040, is an original construction. No source text was reproduced.</dd></div>
+  <div><dt>Verification</dt><dd>Each limit was evaluated symbolically from the Maclaurin coefficients of sin x, and the truncated-numerator values were computed explicitly to confirm they vanish; the factorials were checked against the series coefficients.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>no shared 5-grams with the 12,796-question corpus (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL5.13-001 (similarity 0.006)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-05</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

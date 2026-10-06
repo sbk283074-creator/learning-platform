@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.4-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A.4 Rigid body mechanics</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.4-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.4-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.4-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.4 (Rigid body mechanics: torque of a force, the conditions for translational and rotational equilibrium, the moment of a force about a point, and centre of gravity)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tall block pushed sideways: the sliding and toppling modes"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="60" y1="210" x2="600" y2="210" stroke="#1e293b" stroke-width="1.6"/><line x1="60" y1="210" x2="50" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="72" y1="210" x2="62" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="84" y1="210" x2="74" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="96" y1="210" x2="86" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="108" y1="210" x2="98" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="120" y1="210" x2="110" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="132" y1="210" x2="122" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="144" y1="210" x2="134" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="156" y1="210" x2="146" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="168" y1="210" x2="158" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="180" y1="210" x2="170" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="192" y1="210" x2="182" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="204" y1="210" x2="194" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="216" y1="210" x2="206" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="228" y1="210" x2="218" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="240" y1="210" x2="230" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="252" y1="210" x2="242" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="264" y1="210" x2="254" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="276" y1="210" x2="266" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="288" y1="210" x2="278" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="300" y1="210" x2="290" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="312" y1="210" x2="302" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="324" y1="210" x2="314" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="336" y1="210" x2="326" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="348" y1="210" x2="338" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="360" y1="210" x2="350" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="372" y1="210" x2="362" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="384" y1="210" x2="374" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="396" y1="210" x2="386" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="408" y1="210" x2="398" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="420" y1="210" x2="410" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="432" y1="210" x2="422" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="444" y1="210" x2="434" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="456" y1="210" x2="446" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="468" y1="210" x2="458" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="480" y1="210" x2="470" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="492" y1="210" x2="482" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="504" y1="210" x2="494" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="516" y1="210" x2="506" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="528" y1="210" x2="518" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="540" y1="210" x2="530" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="552" y1="210" x2="542" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="564" y1="210" x2="554" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="576" y1="210" x2="566" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="588" y1="210" x2="578" y2="222" stroke="#cbd5e1" stroke-width="1"/><line x1="600" y1="210" x2="590" y2="222" stroke="#cbd5e1" stroke-width="1"/><rect x="220" y="70" width="160" height="140" fill="#f1f5f9" stroke="#2563eb" stroke-width="1.6" rx="2"/><circle cx="300" cy="140" r="3.2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="300" y="128" text-anchor="middle" font-size="9.5" fill="#dc2626">CM</text><line x1="220" y1="232" x2="380" y2="232" stroke="#475569" stroke-width="1"/><text x="300" y="246" text-anchor="middle" font-size="10" fill="#334155">b = 0.40 m</text><line x1="392" y1="70" x2="392" y2="210" stroke="#475569" stroke-width="1" stroke-dasharray="4 3"/><text x="414" y="142" text-anchor="middle" font-size="10" fill="#334155">H = 0.90 m</text><line x1="160" y1="97" x2="208" y2="97" stroke="#059669" stroke-width="2"/><line x1="208" y1="97" x2="199" y2="91" stroke="#059669" stroke-width="2"/><line x1="208" y1="97" x2="199" y2="103" stroke="#059669" stroke-width="2"/><text x="150" y="93" text-anchor="end" font-size="12" fill="#059669">F</text><line x1="196" y1="97" x2="196" y2="210" stroke="#059669" stroke-width="1" stroke-dasharray="4 3"/><text x="178" y="158" text-anchor="middle" font-size="11" fill="#059669">h</text><line x1="220" y1="204" x2="380" y2="204" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><circle cx="380" cy="210" r="5" fill="none" stroke="#dc2626" stroke-width="1.8"/><text x="430" y="226" text-anchor="middle" font-size="9.5" fill="#dc2626">pivot edge</text><text x="300" y="46" text-anchor="middle" font-size="12" fill="#1e293b">pushed sideways: slide or topple?</text></g></svg><figcaption>A uniform rectangular block of mass 12 kg standing on a horizontal floor, pushed sideways at a height h above the floor.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A uniform rectangular block of mass $m = 12$ kg rests on a horizontal floor. Its base is $b = 0.40$ m wide and it stands $H = 0.90$ m tall. The coefficient of static friction between the block and the floor is $\mu_s = 0.55$.</p>
+<p>A horizontal force $F$ is applied to one vertical face of the block at a height $h$ above the floor, as shown. The force is increased slowly from zero. Nothing else touches the block.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the minimum horizontal force that must be applied before the block begins to slide across the floor.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Show that the minimum horizontal force needed to start the block toppling, applied at a height $h$ above the floor, is $F_T = \frac{mgb}{2h}$, and determine its value when the force is applied at a height of 0.75 m.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the greatest height at which the force may be applied if the block is to slide rather than topple.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine the minimum work that must be done to topple the block about its lower edge, and compare it with the work needed to slide the block a distance of 1.00 m along the floor.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-A.4-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A uniform rectangular block of mass $m = 12$ kg rests on a horizontal floor. Its base is $b = 0.40$ m wide and it stands $H = 0.90$ m tall. The coefficient of static friction between the block and the floor is $\mu_s = 0.55$.
+
+A horizontal force $F$ is applied to one vertical face of the block at a height $h$ above the floor, as shown. The force is increased slowly from zero. Nothing else touches the block.
+
+(a) Determine the minimum horizontal force that must be applied before the block begins to slide across the floor. [3 marks] (Determine)
+(b) Show that the minimum horizontal force needed to start the block toppling, applied at a height $h$ above the floor, is $F_T = \frac{mgb}{2h}$, and determine its value when the force is applied at a height of 0.75 m. [4 marks] (Show that)
+(c) Determine the greatest height at which the force may be applied if the block is to slide rather than topple. [4 marks] (Determine)
+(d) Determine the minimum work that must be done to topple the block about its lower edge, and compare it with the work needed to slide the block a distance of 1.00 m along the floor. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Before the block slides, the normal reaction balances the weight because the applied force is horizontal, so $N = mg = 12 \times 9.81 = 117.7$ N (M1). Sliding begins when the applied force reaches the limiting value of static friction, $F = \mu_s N$ (M1), giving $F_S = 0.55 \times 117.7 = 64.7$ N (A1).</p>
+<p>(b) As soon as the block starts to turn, it rotates about its far lower edge, because that edge cannot move into the floor (A1). Taking moments about that edge removes both the reaction and the friction there, since both act through the pivot. The weight acts through the centre of gravity, which is a horizontal distance $b/2$ from the pivot edge, and its moment resists turning; the applied force acts a vertical distance $h$ above the pivot, and its moment promotes turning (M1). At the point of tipping the two moments are equal: $Fh = mg \times \tfrac{b}{2}$ (M1). Hence $F_T = \frac{mgb}{2h}$, as required. Substituting, $F_T = \frac{12 \times 9.81 \times 0.40}{2 \times 0.75} = \frac{47.1}{1.50} = 31.4$ N (A1).</p>
+<p>(c) Sliding happens first whenever $F_S &lt; F_T$ (M1). The crossover is at $F_S = F_T$, so $\mu_s mg = \frac{mgb}{2h}$, which rearranges to $h = \frac{b}{2\mu_s}$ (M1) - note that the mass, the height of the block and even the value of $g$ have cancelled. Substituting, $h = \frac{0.40}{2 \times 0.55} = 0.364$ m (A1), so the greatest usable height is 0.36 m (A1).</p>
+<p>(d) To just topple the block, its centre of gravity must be raised until it stands vertically above the pivot edge; beyond that the weight itself carries the block over (M1). The centre of gravity starts at height $H/2 = 0.45$ m and the distance from the pivot edge to the centre of gravity is $\tfrac{1}{2}\sqrt{b^2 + H^2} = \tfrac{1}{2}\sqrt{0.40^2 + 0.90^2} = 0.4924$ m (M1). The centre of gravity therefore has to rise by $0.4924 - 0.45 = 0.04244$ m (A1), and the minimum work is $W = mg \Delta y = 12 \times 9.81 \times 0.04244 = 5$ J (A1). Sliding the block one metre against friction needs $W = F_S s = 64.7 \times 1.00 = 64.7$ J (M1), which is about 13 times larger (A1). The two figures differ because they measure different things: sliding is opposed along every millimetre of the path, so its cost grows without limit with distance, whereas tipping has a fixed price set once and for all by the geometry of the block, and paying it once settles the matter.</p>
+<p>Reading the question as a whole, three thresholds have been compared: the force to slide, the force to tip and the work to tip. Only the first two decide what actually happens when you push, and the third is there to show how unequal the two outcomes are once one of them has been chosen.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>Accept $g = 9.8$ throughout, which shifts every answer by about one part in a thousand and should not be penalised. In (b) the first (A1) is for identifying the far lower edge as the pivot; a candidate who takes moments about the centre of gravity instead gets into difficulty immediately and earns nothing further here. The (M1) marks are for the moment equation with the lever arms correct, and the commonest error is a factor of two from using $b$ rather than $b/2$ for the weight. In (c) allow either comparison: the crossover height, or the observation that below it $F_T &gt; F_S$. Candidates who quote 0.36 m without the derivation should earn (M1)(M1) at most. In (d) allow any correct route to the rise in height, including a scale drawing; credit (A1) for the rise and (A1) for the work. Answers that compute the work to lift the block bodily rather than tip it earn nothing in this part. Decimal answers to two significant figures are acceptable in every part, but the comparison in (d) must be quantitative for the final mark. Watch particularly for candidates who assume the pivot is the centre of the base rather than the far edge: this halves the lever arm of the weight in (b) and doubles the tipping force, and it silently propagates into (c) to give a crossover height of 0.18 m, so a wrong pivot should be penalised once and then followed through generously. Conversely a candidate who notices that toppling becomes easier the higher the push may be credited for part (b) even if the algebra is rough, provided the idea that the *block chooses the smaller threshold* appears somewhere in the script.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The whole item turns on one observation that candidates resist: the block does not choose the mode of motion with the larger force, it chooses the one that becomes possible first. Two thresholds exist and they are independent until you compare them. The beautiful part is what survives the comparison. Setting them equal gives $h = b/(2\mu_s)$, and every quantity that looked important - the mass, the height of the block, the strength of gravity - cancels. Whether a lap-top topples or skids when you shove it sideways depends only on how high you push and how grippy the surface is.</p>
+<p>This is why tall furniture is fitted with straps near the top rather than the bottom, and why a filing cabinet is dangerous with the top drawer open and topping carry itself further still. It is also why the outcome of the comparison in (d) is so lopsided: tipping requires lifting the centre of gravity through only $\tfrac12(\sqrt{b^2 + H^2} - H)$, which for a tall narrow block is a few centimetres, whereas dragging it a metre fights friction the whole way. A factor of thirteen separates them here.</p>
+<p>The second thing worth carrying away is the modelling move in part (b). Taking moments about the point that cannot move is not a trick, it is a strategy: any force acting through that point drops out of the equation, and here it removes the two unknowns - reaction and friction - that would otherwise make the problem unsolvable. The same move decides whether a ladder slips, whether a table tips when you sit on its edge, and whether a vehicle rolls before it slides on a banked track. When more than one quantity is unknown, look for the point that kills the most of them.</p>
+<p>Finally, notice what part (c) does to the physical picture. The crossover height does not contain the mass, the block height or even $g$, so a heavier block is no easier to tip than a light one of the same shape, and the whole question is settled by two numbers alone: how wide the base is, and how much grip there is. That is the signature of a result worth remembering - the physics has answered a question nobody thought to ask, and the answer survived the cancellation.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A.4 Rigid body mechanics</dd></div>
+  <div><dt>Challenge lever</dt><dd>A sideways push can be met in two ways and the block takes the cheaper one, so the answer is whichever threshold is reached first rather than whichever force is larger. Everything about the answer changes at a single push height, and that height does not depend on the weight or on the height of the block at all.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.4 (Rigid body mechanics: torque of a force, the conditions for translational and rotational equilibrium, the moment of a force about a point, and centre of gravity)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the A.4 bullets on the torque of a force, the moment of the weight about a pivot, and the conditions for equilibrium, with the numbers chosen so the crossover height comes out at a clean 0.36 m and the work comparison lands near a factor of thirteen.</dd></div>
+  <div><dt>Verification</dt><dd>Every number is recomputed from first principles in the generator: the sliding threshold from limiting friction, the toppling threshold from moments about the far lower edge, the crossover by equating the two, and the tipping work by integrating the rise of the centre of gravity. The comparison is checked twice, once as a ratio and once as a difference.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2005Nov_HL_q15 (similarity 0.025)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-A.4-103 (similarity 0.007)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

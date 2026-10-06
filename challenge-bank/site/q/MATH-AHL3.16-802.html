@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.16-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>3.16 Shortest distance between skew lines via the vector product</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.16-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.16-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.16-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">AHL 3.16 (definition of the vector product of two vectors) with AHL 3.15 (skew lines) and AHL 3.13 (scalar product)</span><span class="chip">P1 · Section B</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Find</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two skew lines in space. Neither is parallel to the other and they do not meet. The shortest segment joining them is drawn at right angles to both, and its length is found using the vector product of the two direction vectors."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="64" y1="74" x2="300" y2="150" stroke="#2563eb" stroke-width="1.8"/><text x="60" y="66" text-anchor="start" font-size="10.5" fill="#1e40af">$L_1$</text><line x1="150" y1="60" x2="386" y2="176" stroke="#ca8a04" stroke-width="1.8"/><text x="392" y="180" text-anchor="start" font-size="10.5" fill="#a16207">$L_2$</text><line x1="196" y1="112" x2="240" y2="152" stroke="#dc2626" stroke-width="2"/><circle cx="196" cy="112" r="3" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><circle cx="240" cy="152" r="3" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="262" y="140" text-anchor="start" font-size="10.5" fill="#dc2626">$d$</text><rect x="186" y="104" width="16" height="16" fill="none" stroke="#dc2626" stroke-width="1.2" rx="2"/><text x="235" y="216" text-anchor="middle" font-size="10.5" fill="#334155">the common perpendicular is parallel to $\mathbf{d}_1 \times \mathbf{d}_2$</text></g></svg><figcaption>The two skew lines $L_1$ and $L_2$. The shortest segment joining them meets each at right angles and is parallel to $\mathbf{d}_1 \times \mathbf{d}_2$.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Two lines are given by<br>$L_1: \mathbf{r} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + s\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$ and $L_2: \mathbf{r} = \begin{pmatrix} 0 \\ 1 \\ 5 \end{pmatrix} + t\begin{pmatrix} 1 \\ 3 \\ -2 \end{pmatrix}$, where $s, t \in \mathbb{R}$.<br>A student assumes the lines meet, equates the three coordinates, and reports the distance between them as zero.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the lines are not parallel and do not intersect, and hence state what kind of lines they are.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine a vector perpendicular to both lines, and hence determine the shortest distance between them.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Find the position vectors of the two points, one on each line, at which this shortest distance is achieved.</p> <em>(Find)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the volume of the parallelepiped with edges $\mathbf{d}_1$, $\mathbf{d}_2$ and $\overrightarrow{P_1P_2}$, and explain how it is related to your answer in (b).</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="MATH-AHL3.16-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Two lines are given by
+$L_1: \mathbf{r} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + s\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$ and $L_2: \mathbf{r} = \begin{pmatrix} 0 \\ 1 \\ 5 \end{pmatrix} + t\begin{pmatrix} 1 \\ 3 \\ -2 \end{pmatrix}$, where $s, t \in \mathbb{R}$.
+A student assumes the lines meet, equates the three coordinates, and reports the distance between them as zero.
+
+(a) Show that the lines are not parallel and do not intersect, and hence state what kind of lines they are. [3 marks] (Show that)
+(b) Determine a vector perpendicular to both lines, and hence determine the shortest distance between them. [4 marks] (Determine)
+(c) Find the position vectors of the two points, one on each line, at which this shortest distance is achieved. [4 marks] (Find)
+(d) Determine the volume of the parallelepiped with edges $\mathbf{d}_1$, $\mathbf{d}_2$ and $\overrightarrow{P_1P_2}$, and explain how it is related to your answer in (b). [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The direction vectors are $\mathbf{d}_1 = (2, -1, 1)$ and $\mathbf{d}_2 = (1, 3, -2)$, which are not scalar multiples of one another, so the lines are not parallel (A1). Equating coordinates gives $1 + 2s = t$, $2 - s = 1 + 3t$ and $3 + s = 5 - 2t$ (M1). The first two give $s = -\frac{2}{7}$ and $t = \frac{3}{7}$, and substituting into the third gives $\frac{19}{7} \neq \frac{29}{7}$ (A1), so there is no common point. The lines are skew.</p>
+<p>(b) A vector perpendicular to both directions is their vector product (M1):<br>$\mathbf{n} = \mathbf{d}_1 \times \mathbf{d}_2 = \begin{pmatrix} (-1)(-2) - (1)(3) \\ (1)(1) - (2)(-2) \\ (2)(3) - (-1)(1) \end{pmatrix} = \begin{pmatrix} -1 \\ 5 \\ 7 \end{pmatrix}$ (A1).<br>The displacement between the given points is $\overrightarrow{P_1P_2} = (-1, -1, 2)$ (M1), so the shortest distance is the component of this displacement along $\mathbf{n}$:<br>$d = \frac{|(-1, -1, 2) \cdot (-1, 5, 7)|}{\sqrt{1 + 25 + 49}} = \frac{1 - 5 + 14}{\sqrt{75}} = \frac{10}{5\sqrt{3}} = \frac{2}{\sqrt{3}} = 1.15$ (A1).</p>
+<p>(c) The segment of closest approach is parallel to $\mathbf{n}$, so $(P_2 + t\mathbf{d}_2) - (P_1 + s\mathbf{d}_1) = \lambda \mathbf{n}$ (M1).<br>Comparing components: $-1 + t - 2s = -\lambda$, $-1 + 3t + s = 5\lambda$ and $2 - 2t - s = 7\lambda$ (A1). Eliminating $\lambda$ gives $8t - 9s = 6$ and $t - 3s = 1$, so $s = -\frac{2}{15}$ and $t = \frac{3}{5}$ (A1).<br>The points are therefore $A = (1, 2, 3) - \frac{2}{15}(2, -1, 1) = \left(\frac{11}{15}, \frac{32}{15}, \frac{43}{15}\right)$ and $B = (0, 1, 5) + \frac{3}{5}(1, 3, -2) = \left(\frac{3}{5}, \frac{14}{5}, \frac{19}{5}\right)$ (A1).</p>
+<p>(d) The volume is the modulus of the scalar triple product (M1): $|\overrightarrow{P_1P_2} \cdot (\mathbf{d}_1 \times \mathbf{d}_2)| = |(-1, -1, 2) \cdot (-1, 5, 7)| = 10$ (A1).<br>The relation is that the distance in (b) is that volume divided by the area of the parallelogram spanned by the two direction vectors, $|\mathbf{d}_1 \times \mathbf{d}_2| = \sqrt{75}$ (A1): the same triple product read as a height rather than as a volume.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) The non-parallel mark can be earned by any correct argument, including a nonzero vector product. For the intersection, award (M1) for setting up all three coordinate equations; candidates who use only two and declare a solution have not tested the third and should not receive the final mark.<br>(b) Award (M1) for identifying the vector product as the common perpendicular. A candidate who computes $\mathbf{d}_2 \times \mathbf{d}_1$ obtains $(1, -5, -7)$, which is equally valid and gives the same distance; do not penalise the sign. The distance must be exact, not a decimal, though a decimal follow-through is acceptable.<br>(c) This part is where the arithmetic is heaviest and errors are most likely, so follow through generously: award (M1) for the correct vector condition, (A1) for the component equations, and the remaining marks for the parameter values and the points. Accept the points given as decimals. Candidates who verify by computing $|AB|$ and comparing with (b) are doing excellent work and should not be penalised for the extra step.<br>(d) The explanation must go beyond 'they use the same numbers': the distance is the height of a parallelepiped whose base area is $|\mathbf{d}_1 \times \mathbf{d}_2|$, so volume over base area gives the height. Award one mark for the volume and two for the explanation if it is complete.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The reason this is hard is not the algebra, which is ordinary, but the absence of a formula. The formula booklet gives the distance from a point to a line and from a point to a plane, and it gives nothing for two lines that never meet, because that distance has to be constructed rather than looked up. The construction is short and elegant - the common perpendicular is $\mathbf{d}_1 \times \mathbf{d}_2$, and the distance is one dot product and one division - but it has to be seen.</p>
+<p>Part (a) exists to make the candidate commit. Assuming the lines meet, as the student in the stem does, is the natural assumption, and it is cheap to test: two of the three equations determine $s$ and $t$, and the third then fails by $\frac{10}{7}$. Nothing in the statement of the lines announces that they are skew, and a candidate who goes straight to a distance calculation without establishing skewness is working blind.</p>
+<p>Part (d) is the geometric reading, and it is worth more than the mark it carries. The scalar triple product $|(-1,-1,2) \cdot (-1,5,7)| = 10$ is the volume of a parallelepiped built on the two direction vectors and the displacement between the points. The same number divided by the base area $\sqrt{75}$ is a height. Recognising one quantity as both a volume and a distance times an area is the habit that makes three-dimensional geometry tractable, and it is why the item asks for the volume after, rather than before, the distance.</p>
+<p>The item was checked numerically while being written: sampling both parameters over a grid of $401 \times 401$ values gives a minimum separation of $1.15$, against the exact $\frac{2}{\sqrt{3}} = 1.15$, and the grid minimum occurs near $s = -0.13$ and $t = 0.6$, which matches the exact $-2/15$ and $3/5$. The points found in part (c) are separated by $1.15$, the same number, reached by a third route.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — 3.16 Shortest distance between skew lines via the vector product</dd></div>
+  <div><dt>Challenge lever</dt><dd>There is no formula in the formula booklet for the distance between two lines that do not meet and are not parallel, so the candidate has to construct one: the common perpendicular is parallel to the vector product of the two directions, and the distance is the component of the displacement between the two points along it.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 3.16 (definition of the vector product of two vectors) with AHL 3.15 (skew lines) and AHL 3.13 (scalar product)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 3.16 bullet on the vector product, with the standard skew-line configuration chosen so that the distance simplifies to a surd and the closest-approach parameters are simple fractions.</dd></div>
+  <div><dt>Verification</dt><dd>The distance is computed three independent ways: from the scalar triple product divided by the magnitude of the vector product, from the length of the segment joining the two computed points of closest approach, and by brute-force minimisation of the separation over a 401 by 401 grid of the two parameters. All three agree.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2015May_TZ2_q13 (similarity 0.009)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.15-801 (similarity 0.126)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL4.14-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 4.14 Two random variables with identical distributions that are perfectly negatively dependent, so that the variance of their sum is zero and the variances-add rule, applied without its independence condition, fails completely</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL4.14-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL4.14-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL4.14-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 4: Statistics and probability</span><span class="chip chip-key">AHL 4.14 (The variance of a discrete random variable, including the variance of a linear combination and the condition under which the variances of two variables add) with SL 4.7 (expected value of a discrete random variable)</span><span class="chip">P2</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 660 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six equally likely outcomes of a fair die: the score X runs from 1 to 6, the score Y equals 7 minus X and runs from 6 to 1, and the sum X plus Y is 7 in every column"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="46" y="71" text-anchor="start" font-size="10.5" fill="#2563eb">X</text><text x="46" y="145" text-anchor="start" font-size="10.5" fill="#d97706">Y = 7 - X</text><text x="46" y="219" text-anchor="start" font-size="10.5" fill="#059669">X + Y</text><text x="96" y="40" text-anchor="middle" font-size="9" fill="#64748b">outcome 1</text><rect x="64" y="45" width="64" height="42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" rx="2"/><text x="96" y="72" text-anchor="middle" font-size="13" fill="#2563eb">1</text><rect x="64" y="119" width="64" height="42" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" rx="2"/><text x="96" y="146" text-anchor="middle" font-size="13" fill="#d97706">6</text><rect x="64" y="193" width="64" height="42" fill="#f0fdf4" stroke="#059669" stroke-width="1.3" rx="2"/><text x="96" y="220" text-anchor="middle" font-size="13" fill="#059669">7</text><text x="184" y="40" text-anchor="middle" font-size="9" fill="#64748b">outcome 2</text><rect x="152" y="45" width="64" height="42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" rx="2"/><text x="184" y="72" text-anchor="middle" font-size="13" fill="#2563eb">2</text><rect x="152" y="119" width="64" height="42" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" rx="2"/><text x="184" y="146" text-anchor="middle" font-size="13" fill="#d97706">5</text><rect x="152" y="193" width="64" height="42" fill="#f0fdf4" stroke="#059669" stroke-width="1.3" rx="2"/><text x="184" y="220" text-anchor="middle" font-size="13" fill="#059669">7</text><text x="272" y="40" text-anchor="middle" font-size="9" fill="#64748b">outcome 3</text><rect x="240" y="45" width="64" height="42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" rx="2"/><text x="272" y="72" text-anchor="middle" font-size="13" fill="#2563eb">3</text><rect x="240" y="119" width="64" height="42" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" rx="2"/><text x="272" y="146" text-anchor="middle" font-size="13" fill="#d97706">4</text><rect x="240" y="193" width="64" height="42" fill="#f0fdf4" stroke="#059669" stroke-width="1.3" rx="2"/><text x="272" y="220" text-anchor="middle" font-size="13" fill="#059669">7</text><text x="360" y="40" text-anchor="middle" font-size="9" fill="#64748b">outcome 4</text><rect x="328" y="45" width="64" height="42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" rx="2"/><text x="360" y="72" text-anchor="middle" font-size="13" fill="#2563eb">4</text><rect x="328" y="119" width="64" height="42" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" rx="2"/><text x="360" y="146" text-anchor="middle" font-size="13" fill="#d97706">3</text><rect x="328" y="193" width="64" height="42" fill="#f0fdf4" stroke="#059669" stroke-width="1.3" rx="2"/><text x="360" y="220" text-anchor="middle" font-size="13" fill="#059669">7</text><text x="448" y="40" text-anchor="middle" font-size="9" fill="#64748b">outcome 5</text><rect x="416" y="45" width="64" height="42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" rx="2"/><text x="448" y="72" text-anchor="middle" font-size="13" fill="#2563eb">5</text><rect x="416" y="119" width="64" height="42" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" rx="2"/><text x="448" y="146" text-anchor="middle" font-size="13" fill="#d97706">2</text><rect x="416" y="193" width="64" height="42" fill="#f0fdf4" stroke="#059669" stroke-width="1.3" rx="2"/><text x="448" y="220" text-anchor="middle" font-size="13" fill="#059669">7</text><text x="536" y="40" text-anchor="middle" font-size="9" fill="#64748b">outcome 6</text><rect x="504" y="45" width="64" height="42" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" rx="2"/><text x="536" y="72" text-anchor="middle" font-size="13" fill="#2563eb">6</text><rect x="504" y="119" width="64" height="42" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" rx="2"/><text x="536" y="146" text-anchor="middle" font-size="13" fill="#d97706">1</text><rect x="504" y="193" width="64" height="42" fill="#f0fdf4" stroke="#059669" stroke-width="1.3" rx="2"/><text x="536" y="220" text-anchor="middle" font-size="13" fill="#059669">7</text><line x1="56" y1="110" x2="576" y2="110" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/><text x="330" y="250" text-anchor="middle" font-size="10" fill="#334155">identical marginals, completely dependent: the sum never varies</text></g></svg><figcaption>The six equally likely outcomes. Each column shows X, then Y = 7 - X, then their sum, which is the same in every column.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A fair six-sided die is rolled once. Let $X$ be the score obtained, and let $Y = 7 - X$ be the score on the opposite face of the die. A student assumes that $X$ and $Y$ are independent random variables.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>List the probability distribution of $X$ and hence show that $\mathrm{E}(X) = 3.5$ and $\mathrm{Var}(X) = \frac{35}{12}$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Without compiling a new distribution table, show that $\mathrm{E}(Y) = 3.5$ and $\mathrm{Var}(Y) = \frac{35}{12}$, stating the general result you are using.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine $\mathrm{Var}(X + Y)$. Hence explain why the student's assumption cannot be correct and identify the condition the student has overlooked.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine $\mathrm{Var}(X - Y)$ and comment on how it compares with the value obtained by supposing that variances are additive in every case.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="14" data-ai-ref="MATH-AHL4.14-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A fair six-sided die is rolled once. Let $X$ be the score obtained, and let $Y = 7 - X$ be the score on the opposite face of the die. A student assumes that $X$ and $Y$ are independent random variables.
+
+(a) List the probability distribution of $X$ and hence show that $\mathrm{E}(X) = 3.5$ and $\mathrm{Var}(X) = \frac{35}{12}$. [4 marks] (Show that)
+(b) Without compiling a new distribution table, show that $\mathrm{E}(Y) = 3.5$ and $\mathrm{Var}(Y) = \frac{35}{12}$, stating the general result you are using. [3 marks] (Show that)
+(c) Determine $\mathrm{Var}(X + Y)$. Hence explain why the student&#x27;s assumption cannot be correct and identify the condition the student has overlooked. [4 marks] (Determine)
+(d) Determine $\mathrm{Var}(X - Y)$ and comment on how it compares with the value obtained by supposing that variances are additive in every case. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) $X$ takes each of the values $1, 2, 3, 4, 5, 6$ with probability $\frac16$ (A1). $\mathrm{E}(X) = \frac{1+2+3+4+5+6}{6} = \frac{21}{6} = 3.5$ (M1)(A1). Also $\mathrm{E}(X^2) = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6}$, so $\mathrm{Var}(X) = \frac{91}{6} - 3.5^2 = \frac{35}{12}$ (M1)(A1).</p>
+<p>(b) Since $Y = 7 - X$ we may use $\mathrm{E}(aX + b) = a\mathrm{E}(X) + b$ and $\mathrm{Var}(aX + b) = a^2\mathrm{Var}(X)$ (M1). Here $a = -1$ and $b = 7$, so $\mathrm{E}(Y) = 7 - 3.5 = 3.5$ (A1) and $\mathrm{Var}(Y) = (-1)^2 \cdot \frac{35}{12} = \frac{35}{12}$ (A1). Note that $Y$ has the same distribution as $X$, merely listed in reverse order, which is exactly why the dependence between them is easy to miss.</p>
+<p>(c) Here $X + Y = X + (7 - X) = 7$ for every outcome (M1). A constant random variable has zero variance, so $\mathrm{Var}(X + Y) = 0$ (A1). The student's assumption must therefore be false: for independent variables the variance of the sum would be $\frac{35}{12} + \frac{35}{12} = 5.833$, and zero is not that value (A1). The overlooked condition is independence: variances add only when the variables are independent, and these two are at the opposite extreme, one determining the other exactly (A1).</p>
+<p>(d) $X - Y = X - (7 - X) = 2X - 7$ (M1), so $\mathrm{Var}(X - Y) = 2^2 \cdot \frac{35}{12} = \frac{35}{3} \approx 11.67$ (A1). The difference is instructive: subtracting never made less variance, only ever more, because what matters is the sign inside the square and not the minus sign between the variables. A candidate who believed variances always add would write $\frac{35}{12} + \frac{35}{12} = 5.833$ here too and be wrong by a factor of two (A1). Notice also that $\mathrm{Var}(X + Y) + \mathrm{Var}(X - Y) = 11.67 = 2(\mathrm{Var}(X) + \mathrm{Var}(Y))$, the identity that always holds, whatever the dependence. Setting the two routes side by side, additivity predicts the same value for every combination and the correct treatment does not, so the distinction is structural rather than numerical.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) require the distribution to be stated even though it is obvious; the item is partly about reading a joint situation correctly. A candidate who computes the variance from a table of deviations rather than from E(X squared) minus E(X) squared is using a valid route and must be credited in full. In (b) the method mark is for quoting a general linear-transformation result rather than the answer, and candidates who re-tabulate Y should still receive full credit for correct work. In (c) accept either the observation that the sum is identically 7 or a direct computation from the six-row joint table; both are fully valid and the second should not be marked down. The identifying remark about independence must be present for the final accuracy mark: a candidate who reaches zero but says only 'the formula must have been wrong' has not identified the condition. Candidates sometimes write that X and Y cannot be independent 'because one determines the other', which is exactly right and should be credited; the cleanest test to offer them is that independence would require P(Y = 6 and X = 1) to equal one thirty-six, whereas it is one sixth, and any candidate who runs that check has understood the condition fully. In (d) look specifically for the common error of writing Var(X) minus Var(Y) for Var(X - Y); it is wrong for the same reason here, and a negative variance is a sure sign something has been misread.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The rule for adding variances carries a hypothesis, and this item is built so that the hypothesis is invisible from either marginal alone. Look at X and it is an ordinary die. Look at Y and it is the same die with its faces relabelled. Only looking at the two together reveals that they cannot move independently, and nothing in the separate distributions hints at it. That is what makes dependence a genuinely difficult idea rather than a technicality: it lives in the joint distribution, not in the margins.</p>
+<p>The mechanism is compact. Writing $\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\mathrm{Cov}(X,\\,Y)$, the covariance term is the part that vanishes under independence and is never zero otherwise. Here $Y = 7 - X$, so $\mathrm{Cov}(X,\\,Y) = \mathrm{Cov}(X,\\,7 - X) = -\mathrm{Var}(X)$, giving $\mathrm{Var}(X + Y) = \frac{35}{12} + \frac{35}{12} - 2 \cdot \frac{35}{12} = 0$. Covariance itself sits outside this syllabus and was not needed above; it is quoted only because it names precisely the term the missing condition would have removed.</p>
+<p>One practical reading is worth carrying away. Variance measures spread, and the question to ask before combining variables is simply whether they move together or against each other. If X rises when Y rises, the sum spreads more than either part and the difference less. If they move oppositely, as here, the sum is damped and the difference amplified. Positively correlated quantities add dangerously, which is why the same two assets in one portfolio can be far riskier than the pair of numbers suggests.</p>
+<p>Finally, the identity $\mathrm{Var}(X + Y) + \mathrm{Var}(X - Y) = 2(\mathrm{Var}(X) + \mathrm{Var}(Y))$ holds without any condition at all and is a good independent check on work of this kind. Here it gives 11.67 on both sides, and an answer that violates it cannot be right. Checking against an unconditional identity is a habit worth forming precisely because it works when the main result does not apply.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 4: Statistics and probability — AHL 4.14 Two random variables with identical distributions that are perfectly negatively dependent, so that the variance of their sum is zero and the variances-add rule, applied without its independence condition, fails completely</dd></div>
+  <div><dt>Challenge lever</dt><dd>The rule Var(X + Y) = Var(X) + Var(Y) is learned together with its independence condition, and the condition is the part candidates forget. Here a die and its complement to seven have identical distributions, so nothing about either marginal signals dependence, yet their sum is constant.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 4.14 (The variance of a discrete random variable, including the variance of a linear combination and the condition under which the variances of two variables add) with SL 4.7 (expected value of a discrete random variable)</dd></div>
+  <div><dt>Inspiration</dt><dd>the treatment of the variance of a linear combination found in A Level Further Mathematics statistics and in AP Statistics, cross-checked against IB Mathematics past-paper questions on AHL 4.14</dd></div>
+  <div><dt>Adaptation</dt><dd>The variance-of-a-linear-combination results are universal; the item is not. The choice of a die against its complement to seven, which makes the two marginals identical and the sum exactly constant, the ordering of the parts so that dependence is discovered rather than assumed, the comparison with Var(X - Y), and the unconditional identity used as a check are original. No source text was reproduced.</dd></div>
+  <div><dt>Verification</dt><dd>The expectation, second moment and variance were computed directly from the six equally likely outcomes and cross-checked by building the full six-row joint distribution of X and Y. The variance of the sum was obtained both from the observation that X + Y is identically 7 and from sum of the squared deviations over the joint table, and the unconditional identity relating Var(X + Y) and Var(X - Y) was confirmed.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MA_HL_topic_Topic5_HL-paper2_q52 (similarity 0.013)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL4.14-801 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-01</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

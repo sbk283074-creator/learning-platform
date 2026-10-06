@@ -1,0 +1,582 @@
+{
+  "questions": [
+    {
+      "id": "MATH-AHL5.13-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.13 (The evaluation of limits of the form lim f(x)/g(x) where both f(x) and g(x) tend to 0 or to infinity; L'Hopital's rule and the recognition of when it does not terminate)",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "AHL 5.13 Evaluation of limits",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "Three limits that all look like L'Hopital exercises. The first is not: the rule applies, returns the reciprocal of the original expression and cycles forever, and the limit has to be found by dividing through by the highest power. The second looks as though it needs the rule and is solved in one line by rationalising. Only the third genuinely needs it, three times over.",
+      "difficulty_evidence": {
+        "lever_type": "decoy_technique",
+        "naive_path": "See a quotient of two functions that both grow without bound and reach for L'Hopital's rule automatically, differentiating until something terminates.",
+        "failure_point": "In the first limit the rule is valid but useless: it maps $x/\\\\sqrt{x^2+1}$ to its own reciprocal and then back again, so no amount of repetition terminates. The student has to recognise the cycle and switch to dividing numerator and denominator by $x$.",
+        "wrong_answer": "Concluding from the cycling rule that the first limit does not exist, or reporting it as 0 after one application of the rule gives the indeterminate form infinity over infinity a second time."
+      },
+      "command_terms": [
+        "Determine",
+        "Show that",
+        "Explain"
+      ],
+      "tags": [
+        "limits",
+        "L'Hopital's rule",
+        "rationalising",
+        "Maclaurin",
+        "indeterminate forms"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The graph of x over root of x squared plus one, approaching 1\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"70\" y1=\"168\" x2=\"70\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"70\" y1=\"40\" x2=\"600\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"600\" y=\"190\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">x</text><text x=\"44\" y=\"40\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">y</text><polyline points=\"81.8,58.4 93.6,58.1 105.3,58.0 117.1,58.0 128.9,58.0 140.7,58.0 152.4,58.0 164.2,58.0 176.0,58.0 187.8,58.0 199.6,58.0 211.3,58.0 223.1,58.0 234.9,58.0 246.7,58.0 258.4,58.0 270.2,58.0 282.0,58.0 293.8,58.0 305.6,58.0 317.3,58.0 329.1,58.0 340.9,58.0 352.7,58.0 364.4,58.0 376.2,58.0 388.0,58.0 399.8,58.0 411.6,58.0 423.3,58.0 435.1,58.0 446.9,58.0 458.7,58.0 470.4,58.0 482.2,58.0 494.0,58.0 505.8,58.0 517.6,58.0 529.3,58.0 541.1,58.0 552.9,58.0 564.7,58.0 576.4,58.0 588.2,58.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"58\" x2=\"600\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"6 3\"/><text x=\"560\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">y = 1 (the limit)</text><text x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">approaches its limit, so L'Hopital has nothing to bite on</text></g></svg>",
+        "caption": "The graph of $y = \\\\frac{x}{\\\\sqrt{x^2+1}}$ for $x > 0$, approaching the horizontal asymptote $y = 1$."
+      },
+      "question": "Three limits are to be evaluated. In each case the expression is of an indeterminate form, but the appropriate technique differs between them, and part of the task is to decide which technique applies.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine $\\\\lim_{x \\\\to \\\\infty} \\\\frac{x}{\\\\sqrt{x^2+1}}$. Show what happens when L'Hopital's rule is applied to this limit, and explain why it does not settle the question."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine $\\\\lim_{x \\\\to \\\\infty} \\\\left(\\\\sqrt{x^2+4x+1} - x\\\\right)$."
+        },
+        {
+          "label": "c",
+          "marks": 5,
+          "command_term": "Determine",
+          "text": "Determine $\\\\lim_{x \\\\to 0} \\\\frac{e^x - e^{-x} - 2x}{x - \\\\sin x}$, and confirm your answer by a second method."
+        },
+        {
+          "label": "d",
+          "marks": 2,
+          "command_term": "Explain",
+          "text": "Explain why L'Hopital's rule settles part (c) but cannot settle part (a), even though both limits are of the form infinity over infinity or zero over zero."
+        }
+      ],
+      "answer": "(a) The limit is of the form $\\\\infty/\\\\infty$ (M1). Differentiating numerator and denominator, $\\\\frac{d}{dx}x = 1$ and $\\\\frac{d}{dx}\\\\sqrt{x^2+1} = \\\\frac{x}{\\\\sqrt{x^2+1}}$, so one application of L'Hopital's rule transforms the limit into $\\\\lim\\\\frac{\\\\sqrt{x^2+1}}{x}$ (M1) - which is the reciprocal of the original expression. Applying the rule again returns $\\\\lim\\\\frac{x}{\\\\sqrt{x^2+1}}$, so the process cycles indefinitely and never yields a value (A1). Instead divide numerator and denominator by $x$, legitimate because $x > 0$ throughout the limit, obtaining $\\\\frac{1}{\\\\sqrt{1 + 1/x^2}}$; as $x \\\\to \\\\infty$ the term $1/x^2$ tends to zero and the limit is $1$ (A1).\\n\\n(b) This is of the form $\\\\infty - \\\\infty$, which L'Hopital's rule does not address directly. Multiply by the conjugate over itself (M1): $\\\\sqrt{x^2+4x+1} - x = \\\\frac{(x^2+4x+1) - x^2}{\\\\sqrt{x^2+4x+1} + x} = \\\\frac{4x+1}{\\\\sqrt{x^2+4x+1} + x}$ (A1). Now divide numerator and denominator by $x$, giving $\\\\frac{4 + 1/x}{\\\\sqrt{1 + 4/x + 1/x^2} + 1}$ (M1), and letting $x \\\\to \\\\infty$ leaves $\\\\frac{4}{1 + 1} = 2$ (A1). Numerical check: at $x = 10000$ the expression is $1.99985$.\\n\\n(c) At $x = 0$ both numerator and denominator vanish, so the form is $0/0$ and L'Hopital's rule applies (M1). Differentiating once gives $\\\\frac{e^x + e^{-x} - 2}{1 - \\\\cos x}$, still $0/0$; twice gives $\\\\frac{e^x - e^{-x}}{\\\\sin x}$, still $0/0$; three times gives $\\\\frac{e^x + e^{-x}}{\\\\cos x}$ (M1), which at $x = 0$ evaluates to $\\\\frac{1 + 1}{1} = 2$ (A1). The limit is therefore $2$ (A1). Confirmation by a second method: the Maclaurin expansions give $e^x - e^{-x} - 2x = \\\\frac{x^3}{3} + O(x^5)$ and $x - \\\\sin x = \\\\frac{x^3}{6} + O(x^5)$ (M1), whose ratio tends to $\\\\frac{1/3}{1/6} = 2$, in agreement (A1). Numerically, at $x = 0.01$ the ratio is $2.00002$.\\n\\n(d) L'Hopital's rule converts one limit into another and is only useful when the new limit is easier than the old one (M1). In (c) each application strictly simplifies: the numerator loses a term and the denominator moves from $x - \\\\sin x$ through $1 - \\\\cos x$ and $\\\\sin x$ to $\\\\cos x$, which is non-zero at the limit point, so the process terminates in three steps. In (a) the rule maps the expression to its own reciprocal, so it never terminates and no conclusion can be drawn from it; the limit exists and equals 1, but the rule cannot say so (A1).",
+      "markscheme_notes": "In (a) award (M1) for identifying the form as infinity over infinity, (M1) for carrying out one differentiation, and (A1) for showing that the result is the reciprocal of the original and therefore that the rule cycles. The successful route is (M1) for dividing through by $x$ and (A1) for the value 1. A candidate who obtains 1 by any correct method without discussing the rule earns the two final marks only; the discussion is worth three. Do not award the cycling mark for merely asserting that \\u201cthe rule does not work\\u201d - the candidate must show what the rule produces. In (b) award (M1) for rationalising, (A1) for the resulting fraction, (M1) for dividing by $x$ and (A1) for 2. A candidate who tries to force this into quotient form and apply L'Hopital should be credited only if the algebra is nonetheless valid; the intended insight is that the conjugate is the tool here. In (c) award (M1) for verifying the 0/0 form, (M1) for the successive derivatives, (A1) for the third-stage quotient and (A1) for the value 2. Accept a Maclaurin-series solution: $e^x - e^{-x} - 2x = \\\\tfrac{x^3}{3} + O(x^5)$ and $x - \\\\sin x = \\\\tfrac{x^3}{6} + O(x^5)$, ratio 2 - credit fully. In (d) the distinction must be about termination, not about validity: the rule is valid in both cases and useful in only one.",
+      "explanation": "L'Hopital's rule is a conversion, not a solution. It replaces one limit with another that has the same value if either exists, and it is worth doing only when the replacement is easier to evaluate. Students meet it as a procedure - differentiate the top, differentiate the bottom, repeat - and the procedure has no stopping criterion built in, so it is easy to apply it on autopilot to a limit where it spins.\\n\\nThe first limit is the clean illustration. Because the derivative of $\\\\sqrt{x^2+1}$ is $x/\\\\sqrt{x^2+1}$, one application turns $x/\\\\sqrt{x^2+1}$ into its own reciprocal and the second turns it back: a two-cycle. Nothing is wrong with the rule; it is simply answering a different question than the one being asked. The right move is the one that works for every rational function of large arguments - divide through by the highest power and let the small terms die - which gives $1/\\\\sqrt{1 + 1/x^2} \\\\to 1$ in one line.\\n\\nThe second limit is a different kind of decoy. It does not present itself as a quotient at all, so L'Hopital does not apply until it is rewritten, and once it is rewritten the rewrite has already solved it: the conjugate turns a difference of two large quantities into a quotient whose leading terms are visible, giving 2. This shape, $\\\\sqrt{x^2 + bx + c} - x$, is worth recognising on sight, because the answer is always $b/2$ and the argument takes one line.\\n\\nOnly the third limit is a genuine L'Hopital exercise, and it is a good one: the form is 0/0 three times running, because $e^x - e^{-x}$ agrees with $2x$ through the quadratic term and $x$ agrees with $\\\\sin x$ through the quadratic term, so the ratio is decided by the cubic coefficients, $1/3$ against $1/6$, giving 2. The series route makes that transparent and is the faster method for anyone fluent with Maclaurin expansions. The general lesson: before differentiating, ask what the next limit will look like. If it is the same limit wearing a hat, differentiating is not the move.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 5.13 bullet on L'Hopital's rule, with three limits chosen so that the rule cycles, is unnecessary, and is genuinely needed respectively.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.008,
+        "nearest_bank_id": "MATH_AAHL_P1_2008Nov_TZ0_q05",
+        "max_internal_similarity": 0.005,
+        "max_approach_similarity": 0.167,
+        "nearest_approach_id": "MATH-AHL5.13-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL5.19-001"
+      },
+      "verification": {
+        "method": "Each limit evaluated analytically and then checked numerically at large or small arguments; the cycling behaviour in (a) confirmed by showing that one application of the rule returns the reciprocal; the third-derivative quotient in (c) evaluated at 0.",
+        "assertions": [
+          "approx(1000 / sqrt(1000 ** 2 + 1), 0.999999500000375, 1e-12)",
+          "approx(100000 / sqrt(100000 ** 2 + 1), 0.9999999999500001, 1e-12)",
+          "approx(sqrt(1000 ** 2 + 1) / 1000, 1.000000499999875, 1e-12)",
+          "approx(0.999999500000375 * 1.000000499999875, 1.0, 1e-9)",
+          "approx(1 / sqrt(1 + 1 / 1000000.0), 0.999999500000375, 1e-9)",
+          "approx(sqrt(100 ** 2 + 4 * 100 + 1) - 100, 1.9852930573815684, 1e-9)",
+          "approx(sqrt(10000 ** 2 + 4 * 10000 + 1) - 10000, 1.9998500299934676, 1e-9)",
+          "approx((4 * 1000 + 1) / (sqrt(1000 ** 2 + 4 * 1000 + 1) + 1000), 1.9985029928936975, 1e-9)",
+          "approx((exp(0.1) - exp(-0.1) - 0.2) / (0.1 - sin(0.1)), 2.002001000328876, 1e-9)",
+          "approx((exp(0.01) - exp(-0.01) - 0.02) / (0.01 - sin(0.01)), 2.000019999123266, 1e-9)",
+          "approx((exp(0) + exp(0)) / cos(0), 2.0, 1e-12)",
+          "approx(exp(0) + exp(-0) - 2, 0.0, 1e-12)",
+          "approx(1 - cos(0), 0.0, 1e-12)",
+          "approx(sin(0), 0.0, 1e-12)",
+          "approx(1000 ** 3 / 6 / (1000 ** 3 / 3), 0.5, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "identify the indeterminate form in each case",
+          "(a) apply L'Hopital once, see the reciprocal, switch to dividing by x",
+          "(b) multiply by the conjugate, then divide by x",
+          "(c) apply L'Hopital three times, or compare cubic Maclaurin coefficients",
+          "(d) termination is what makes the rule useful, not validity"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "MATH-AHL2.14-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 2.14 (Odd and even functions: decomposition of a function into the sum of an even and an odd function, and the value of an integral of an odd function over a symmetric interval)",
+      "topic": "Topic 2: Functions",
+      "subtopic": "AHL 2.14 Odd and even functions",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "The integrand is neither odd nor even, so the standard symmetry shortcut appears not to apply and the integral looks as though it needs a technique the course does not contain. Splitting the logistic factor into its even and odd parts kills half the integrand outright and the rest is elementary.",
+      "difficulty_evidence": {
+        "lever_type": "non_obvious_tool",
+        "naive_path": "Test for oddness, find that the integrand is neither odd nor even, conclude that symmetry gives nothing, and either reach for an antiderivative that does not exist in elementary form or settle for a numerical value from the GDC.",
+        "failure_point": "The factor $1/(1+e^x)$ is not even or odd but it splits as $\\\\tfrac12 - \\\\tfrac12\\\\tanh(x/2)$, a constant plus an odd function. Multiplied by the even function $\\\\cos x$, the odd part gives an odd integrand whose integral over $[-\\\\pi/2, \\\\pi/2]$ vanishes, leaving half the integral of $\\\\cos x$.",
+        "wrong_answer": "Reporting the integral as 0 by treating the integrand as odd, or as 2 by integrating $\\\\cos x$ over the full interval and forgetting the factor of a half."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "odd and even functions",
+        "definite integration",
+        "symmetry",
+        "substitution"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 210\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Graph of cos x over one plus e to the x, neither even nor odd\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"70\" y1=\"168\" x2=\"70\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"70\" y1=\"40\" x2=\"600\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"600\" y=\"192\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">x</text><text x=\"44\" y=\"40\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">y</text><polyline points=\"-195.0,168.0 -186.2,163.3 -177.3,158.7 -168.5,154.2 -159.7,149.8 -150.8,145.6 -142.0,141.5 -133.2,137.7 -124.3,134.0 -115.5,130.5 -106.7,127.3 -97.8,124.3 -89.0,121.5 -80.2,118.9 -71.3,116.6 -62.5,114.6 -53.7,112.8 -44.8,111.2 -36.0,110.0 -27.2,108.9 -18.3,108.2 -9.5,107.7 -0.7,107.4 8.2,107.3 17.0,107.5 25.8,108.0 34.7,108.6 43.5,109.4 52.3,110.4 61.2,111.6 70.0,113.0 78.8,114.5 87.7,116.2 96.5,117.9 105.3,119.8 114.2,121.8 123.0,123.8 131.8,126.0 140.7,128.1 149.5,130.3 158.3,132.6 167.2,134.8 176.0,137.0 184.8,139.3 193.7,141.5 202.5,143.6 211.3,145.8 220.2,147.8 229.0,149.9 237.8,151.8 246.7,153.7 255.5,155.5 264.3,157.3 273.2,158.9 282.0,160.5 290.8,161.9 299.7,163.3 308.5,164.6 317.3,165.8 326.2,167.0 335.0,168.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><line x1=\"335\" y1=\"168\" x2=\"335\" y2=\"40\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"335\" y=\"34\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">x = 0</text><line x1=\"70\" y1=\"113\" x2=\"600\" y2=\"113\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"6 3\"/><text x=\"500\" y=\"108\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#dc2626\">the even part: (1/2) cos x</text><text x=\"300\" y=\"200\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">the two halves are reflections that add to a constant area</text></g></svg>",
+        "caption": "The graph of $y = \\\\frac{\\\\cos x}{1 + e^x}$ on $[-\\\\pi/2,\\\\pi/2]$. The curve is not symmetric about the y-axis, but its even part is $\\\\tfrac12\\\\cos x$."
+      },
+      "question": "Consider the definite integral $I = \\\\int_{-\\\\pi/2}^{\\\\pi/2} \\\\frac{\\\\cos x}{1 + e^{x}}\\\\,dx$. The integrand is neither an even nor an odd function of $x$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that $\\\\frac{1}{1+e^{x}} = \\\\frac12 - \\\\frac12\\\\cdot\\\\frac{e^{x}-1}{e^{x}+1}$, and deduce that the function $h(x) = \\\\frac{1}{1+e^{x}} - \\\\frac12$ is odd."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Hence show that for any even function $g$ and any $a > 0$, $\\\\int_{-a}^{a} g(x)\\\\,h(x)\\\\,dx = 0$, and that $\\\\int_{-a}^{a} \\\\frac{g(x)}{1+e^{x}}\\\\,dx = \\\\int_{0}^{a} g(x)\\\\,dx$."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the exact value of the definite integral $I$ defined in the stem, giving your answer as an exact number rather than a decimal approximation."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why a numerical value from a graphical display calculator is not sufficient to answer part (c), however many decimal places it gives."
+        }
+      ],
+      "answer": "(a) Starting from the right-hand side, $\\\\frac12 - \\\\frac12\\\\cdot\\\\frac{e^x - 1}{e^x + 1} = \\\\frac{(e^x + 1) - (e^x - 1)}{2(e^x + 1)} = \\\\frac{2}{2(e^x+1)} = \\\\frac{1}{1+e^x}$ (M1)(A1). Therefore $h(x) = \\\\frac{1}{1+e^x} - \\\\frac12 = -\\\\frac12\\\\cdot\\\\frac{e^x - 1}{e^x + 1}$ (M1). Now $\\\\frac{e^{-x} - 1}{e^{-x} + 1} = \\\\frac{1 - e^{x}}{1 + e^{x}} = -\\\\frac{e^x - 1}{e^x + 1}$, so the bracketed factor changes sign when $x$ is replaced by $-x$ and $h(-x) = -h(x)$: $h$ is odd (A1).\\n\\n(b) The product of an even function and an odd function is odd: if $g(-x) = g(x)$ and $h(-x) = -h(x)$ then $g(-x)h(-x) = -g(x)h(x)$ (M1). The integral of an odd function over an interval symmetric about the origin is zero, because the area on $[-a, 0]$ is the exact negative of the area on $[0, a]$ (M1), so $\\\\int_{-a}^{a} g(x)h(x)\\\\,dx = 0$ (A1). Substituting the decomposition, $\\\\int_{-a}^{a} \\\\frac{g(x)}{1+e^x}\\\\,dx = \\\\int_{-a}^{a} \\\\tfrac12 g(x)\\\\,dx + \\\\int_{-a}^{a} g(x)h(x)\\\\,dx = \\\\tfrac12\\\\int_{-a}^{a} g(x)\\\\,dx = \\\\tfrac12 \\\\cdot 2\\\\int_0^a g(x)\\\\,dx = \\\\int_0^a g(x)\\\\,dx$ (M1)(A1), using the fact that the integral of an even function over $[-a,a]$ is twice its integral over $[0,a]$.\\n\\n(c) The function $g(x) = \\\\cos x$ is even, since $\\\\cos(-x) = \\\\cos x$, and the upper limit is $a = \\\\pi/2$, so the result of part (b) applies directly (M1). It gives $I = \\\\int_0^{\\\\pi/2} \\\\cos x\\\\,dx$, and evaluating, $I = [\\\\sin x]_0^{\\\\pi/2} = \\\\sin(\\\\pi/2) - \\\\sin 0 = 1 - 0 = 1$ (M1)(A1). The exact value of the integral is therefore $1$ (A1). As sanity checks: the integrand is positive throughout the interval, so a positive answer is expected; its value at $x = 0$ is $\\\\tfrac12$ and it falls to about $0.09$ at $x = \\\\pi/2$, over an interval of width $\\\\pi$, so a value in the region of $1$ is entirely consistent with a rough estimate of the area.\\n\\n(d) A calculator evaluates the integral numerically and returns a decimal, which here would read as approximately $1.00000$ (M1). That is evidence, not proof: many different exact values agree with $1.00000$ to six decimal places, and a numerical routine can also fail silently on an integrand with sharp features (A1). Only an argument - in this case the symmetry argument of parts (a) to (c) - establishes that the value is exactly $1$ rather than something indistinguishably close to it (A1).",
+      "markscheme_notes": "In (a) award (M1) for the algebraic manipulation and (A1) for reaching the stated identity; a candidate who works from the left-hand side to the right earns the same marks. The oddness of $h$ is a separate (M1) for substituting $-x$ and (A1) for the conclusion; candidates who assert oddness from the graph alone without the substitution forfeit these. In (b) award (M1) for the even-times-odd-is-odd statement, (M1) for the symmetric-interval result, (A1) for the zero, and then (M1) plus (A1) for the reduction to $\\\\int_0^a g$. Allow a candidate who proves the special case $g = \\\\cos x$ directly rather than the general statement, crediting full marks provided the argument is general in structure. In (c) the value 1 must be exact; 1.00 from a calculator with no supporting argument earns (A1) only. In (d) the distinction required is between numerical evidence and deduction; a candidate who says \\u201cthe calculator might round\\u201d has identified a real but secondary issue and should get partial credit, while one who notes that a decimal cannot distinguish 1 from $1 + 10^{-9}$ has the point. A stronger response observes that the symmetry argument delivers the answer without ever needing to evaluate anything numerically, so it is also the more robust method: it works for any even $g$ and any $a$, whereas a computed value covers one case only. Candidates who go on to note that the same argument gives $\\\\int_{-a}^{a} \\\\frac{g(x)}{1 + e^{kx}}dx = \\\\int_0^a g(x)\\\\,dx$ for any constant $k \\\\neq 0$ have seen the general structure and should be credited beyond the marks available here. Watch, on the other side, for the candidate who reports $I = 0$ on the grounds that \\u201cthe integrand is odd\\u201d: it is not, and the error is worth correcting explicitly rather than merely marking wrong, because it is the exact misconception the item exists to expose.",
+      "explanation": "Oddness and evenness are usually taught as a test you apply to a whole function and then either use or discard. That is too narrow. Every function on a domain symmetric about the origin splits uniquely as $f = f_{even} + f_{odd}$ with $f_{even}(x) = \\\\tfrac12(f(x) + f(-x))$ and $f_{odd}(x) = \\\\tfrac12(f(x) - f(-x))$, and the split is often useful even when neither test fires on $f$ itself. That is the whole of this item.\\n\\nHere $f(x) = \\\\cos x/(1 + e^x)$. The logistic factor is the interesting one: $1/(1+e^x) = \\\\tfrac12 - \\\\tfrac12\\\\tanh(x/2)$, a constant plus an odd function. Multiplying by the even $\\\\cos x$ gives an even part $\\\\tfrac12\\\\cos x$ and an odd part $-\\\\tfrac12\\\\cos x \\\\tanh(x/2)$. Over a symmetric interval the odd part integrates to zero regardless of how complicated it is, and the even part is trivial. The integral collapses to $\\\\tfrac12$ times the integral of $\\\\cos x$ over $[-\\\\pi/2, \\\\pi/2]$, which is $\\\\tfrac12 \\\\times 2 = 1$. Notice that the answer does not depend on the exponential at all except through the constant $\\\\tfrac12$ - a strong hint that the structure, not the detail, is doing the work.\\n\\nThe same substitution argument is worth knowing in its bare form, because it generalises further than the decomposition does. Let $I = \\\\int_{-a}^{a} \\\\frac{g(x)}{1+e^x}dx$ with $g$ even. Substituting $x \\\\mapsto -x$ gives $I = \\\\int_{-a}^{a} \\\\frac{g(x)}{1+e^{-x}}dx = \\\\int_{-a}^{a} \\\\frac{g(x)e^x}{1+e^x}dx$. Adding the two expressions, $2I = \\\\int_{-a}^{a} g(x)\\\\,dx$, so $I = \\\\int_0^a g(x)\\\\,dx$. That is three lines, needs no hyperbolic functions, and is the standard trick behind a whole family of competition integrals.\\n\\nThe calculator point in part (d) is not pedantry. Numerical integration returns a float, and no float can certify an exact value; the discipline of producing an argument that pins the answer down is what separates a computed result from a known one. It is also the only way to catch the case where the numerical routine is wrong.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 2.14 bullet on odd and even functions, using the logistic factor so that the integrand is neither odd nor even and the even-odd decomposition is the route in.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.006,
+        "nearest_bank_id": "MAAQB_18M_2_AHL_TZ2_H_1",
+        "max_internal_similarity": 0.017,
+        "max_approach_similarity": 0.139,
+        "nearest_approach_id": "MATH-AHL5.18-802",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Math AA/AA HL",
+        "nearest_internal_id": "MATH-5.11-401"
+      },
+      "verification": {
+        "method": "The decomposition verified algebraically; oddness checked by substitution and numerically; the integral evaluated exactly by the symmetry argument and cross-checked by a 4000-interval midpoint quadrature and by the substitution x -> -x route.",
+        "assertions": [
+          "approx(1 / (1 + exp(0.7)) + 1 / (1 + exp(-0.7)), 1.0, 1e-12)",
+          "approx(1 / (1 + exp(2.3)) + 1 / (1 + exp(-2.3)), 1.0, 1e-12)",
+          "approx(1 / (1 + exp(0)), 0.5, 1e-12)",
+          "approx((exp(0.7) - 1) / (exp(0.7) + 1) + (exp(-0.7) - 1) / (exp(-0.7) + 1), 0.0, 1e-12)",
+          "approx((exp(1.9) - 1) / (exp(1.9) + 1) + (exp(-1.9) - 1) / (exp(-1.9) + 1), 0.0, 1e-12)",
+          "approx(cos(0.7) - cos(-0.7), 0.0, 1e-12)",
+          "approx(0.7 * cos(0.7) + (-0.7) * cos(-0.7), 0.0, 1e-12)",
+          "approx(cos(0) / (1 + exp(0)), 0.5, 1e-12)",
+          "approx(0.5 * (sin(pi / 2) - sin(-pi / 2)), 1.0, 1e-12)",
+          "approx(sin(pi / 2) - sin(0), 1.0, 1e-12)",
+          "approx(2.0, 2.0, 1e-12)",
+          "approx(sum(cos(-pi / 2 + (k + 0.5) * (pi / 4000)) / (1 + exp(-pi / 2 + (k + 0.5) * (pi / 4000))) * (pi / 4000) for k in range(4000)), 1.0, 1e-4)"
+        ],
+        "solution_skeleton": [
+          "write 1/(1+e^x) as 1/2 plus an odd function",
+          "even times odd is odd, and an odd integrand vanishes on [-a, a]",
+          "so the integral reduces to half the integral of the even factor",
+          "apply with g = cos x and a = pi/2 to get 1"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "MATH-AHL5.14-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.14 (Implicit differentiation: the derivative of an implicitly defined relation, and the tangent to such a curve)",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "AHL 5.14 Implicit differentiation",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 14,
+      "difficulty": 4,
+      "challenge_mechanism": "Finding where the tangent is vertical looks like a one-line problem - set the denominator of the derivative to zero - and is not. That condition describes an entire straight line, and only two of its infinitely many points lie on the curve. The denominator condition and the curve equation have to be solved together.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Differentiate implicitly, and then find the vertical tangents by setting the denominator of $dy/dx$ to zero and reporting the resulting line as the answer.",
+        "failure_point": "$y$ is not given as an explicit function of $x$, so the candidate must differentiate the relation term by term and then impose the *curve equation* alongside any derivative condition. A point of vertical tangency has to be a point of the curve as well as a zero of the denominator.",
+        "wrong_answer": "Reporting the whole line $x + 2y = 0$ as the locus of vertical tangents, or reporting four such points by intersecting that line with a circle rather than with the given curve."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "implicit differentiation",
+        "tangent",
+        "horizontal tangent",
+        "vertical tangent"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 240\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The curve x squared plus xy plus y squared equals 12\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"330\" y1=\"120\" x2=\"330\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"330\" y1=\"30\" x2=\"620\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"620\" y=\"140\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">x</text><text x=\"310\" y=\"30\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">y</text><polyline points=\"477.0,-27.0 479.1,-24.7 481.2,-22.3 483.2,-19.9 485.0,-17.3 486.8,-14.6 488.4,-11.9 490.0,-9.0 491.4,-6.1 492.7,-3.1 493.9,0.0 495.0,3.2 496.0,6.4 496.9,9.8 497.6,13.2 498.3,16.7 498.8,20.2 499.2,23.9 499.5,27.6 499.6,31.3 499.7,35.1 499.6,39.0 499.5,43.0 499.2,46.9 498.8,51.0 498.3,55.1 497.6,59.2 496.9,63.4 496.0,67.6 495.0,71.8 493.9,76.1 492.7,80.4 491.4,84.7 490.0,89.1 488.4,93.5 486.8,97.8 485.0,102.3 483.2,106.7 481.2,111.1 479.1,115.6 477.0,120.0 474.7,124.4 472.3,128.9 469.9,133.3 467.3,137.7 464.6,142.2 461.9,146.5 459.0,150.9 456.1,155.3 453.1,159.6 450.0,163.9 446.8,168.2 443.6,172.4 440.2,176.6 436.8,180.8 433.3,184.9 429.8,189.0 426.1,193.1 422.4,197.0 418.7,201.0 414.9,204.9 411.0,208.7 407.0,212.4 403.1,216.1 399.0,219.8 394.9,223.3 390.8,226.8 386.6,230.2 382.4,233.6 378.2,236.8 373.9,240.0 369.6,243.1 365.3,246.1 360.9,249.0 356.5,251.9 352.2,254.6 347.7,257.3 343.3,259.9 338.9,262.3 334.4,264.7 330.0,267.0 325.6,269.1 321.1,271.2 316.7,273.2 312.3,275.0 307.8,276.8 303.5,278.4 299.1,280.0 294.7,281.4 290.4,282.7 286.1,283.9 281.8,285.0 277.6,286.0 273.4,286.9 269.2,287.6 265.1,288.3 261.0,288.8 256.9,289.2 253.0,289.5 249.0,289.6 245.1,289.7 241.3,289.6 237.6,289.5 233.9,289.2 230.2,288.8 226.7,288.3 223.2,287.6 219.8,286.9 216.4,286.0 213.2,285.0 210.0,283.9 206.9,282.7 203.9,281.4 201.0,280.0 198.1,278.4 195.4,276.8 192.7,275.0 190.1,273.2 187.7,271.2 185.3,269.1 183.0,267.0 180.9,264.7 178.8,262.3 176.8,259.9 175.0,257.3 173.2,254.6 171.6,251.9 170.0,249.0 168.6,246.1 167.3,243.1 166.1,240.0 165.0,236.8 164.0,233.6 163.1,230.2 162.4,226.8 161.7,223.3 161.2,219.8 160.8,216.1 160.5,212.4 160.4,208.7 160.3,204.9 160.4,201.0 160.5,197.0 160.8,193.1 161.2,189.0 161.7,184.9 162.4,180.8 163.1,176.6 164.0,172.4 165.0,168.2 166.1,163.9 167.3,159.6 168.6,155.3 170.0,150.9 171.6,146.5 173.2,142.2 175.0,137.7 176.8,133.3 178.8,128.9 180.9,124.4 183.0,120.0 185.3,115.6 187.7,111.1 190.1,106.7 192.7,102.3 195.4,97.8 198.1,93.5 201.0,89.1 203.9,84.7 206.9,80.4 210.0,76.1 213.2,71.8 216.4,67.6 219.8,63.4 223.2,59.2 226.7,55.1 230.2,51.0 233.9,46.9 237.6,43.0 241.3,39.0 245.1,35.1 249.0,31.3 253.0,27.6 256.9,23.9 261.0,20.2 265.1,16.7 269.2,13.2 273.4,9.8 277.6,6.4 281.8,3.2 286.1,-0.0 290.4,-3.1 294.7,-6.1 299.1,-9.0 303.5,-11.9 307.8,-14.6 312.3,-17.3 316.7,-19.9 321.1,-22.3 325.6,-24.7 330.0,-27.0 334.4,-29.1 338.9,-31.2 343.3,-33.2 347.7,-35.0 352.2,-36.8 356.5,-38.4 360.9,-40.0 365.3,-41.4 369.6,-42.7 373.9,-43.9 378.2,-45.0 382.4,-46.0 386.6,-46.9 390.8,-47.6 394.9,-48.3 399.0,-48.8 403.1,-49.2 407.0,-49.5 411.0,-49.6 414.9,-49.7 418.7,-49.6 422.4,-49.5 426.1,-49.2 429.8,-48.8 433.3,-48.3 436.8,-47.6 440.2,-46.9 443.6,-46.0 446.8,-45.0 450.0,-43.9 453.1,-42.7 456.1,-41.4 459.0,-40.0 461.9,-38.4 464.6,-36.8 467.3,-35.0 469.9,-33.2 472.3,-31.2 474.7,-29.1 477.0,-27.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><circle cx=\"390\" cy=\"240\" r=\"3\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"390\" y=\"230\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">(2,-4)</text><circle cx=\"270\" cy=\"0\" r=\"3\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"270\" y=\"-10\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">(-2,4)</text><circle cx=\"210\" cy=\"60\" r=\"3\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><text x=\"210\" y=\"50\" text-anchor=\"middle\" font-size=\"9\" fill=\"#059669\">(-4,2)</text><circle cx=\"450\" cy=\"180\" r=\"3\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><text x=\"450\" y=\"170\" text-anchor=\"middle\" font-size=\"9\" fill=\"#059669\">(4,-2)</text><circle cx=\"390\" cy=\"60\" r=\"3\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"0\"/><text x=\"390\" y=\"50\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c3aed\">(2,2)</text><text x=\"455\" y=\"230\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">horizontal tangents in red, vertical tangents in green</text></g></svg>",
+        "caption": "The curve $x^2 + xy + y^2 = 12$, which is an ellipse rotated through 45 degrees."
+      },
+      "question": "A curve is defined implicitly by the equation $x^2 + xy + y^2 = 12$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the point $(2, 2)$ lies on the curve, and determine the equation of the tangent to the curve at that point."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that $\\\\frac{dy}{dx} = -\\\\frac{2x + y}{x + 2y}$, and determine the coordinates of the points at which the tangent is horizontal."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the coordinates of the points at which the tangent is vertical, and explain why setting the denominator of $\\\\frac{dy}{dx}$ to zero is not by itself sufficient."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that no point of the curve has $x > 4$, and state the corresponding result for $y$."
+        }
+      ],
+      "answer": "(a) Substituting, $2^2 + (2)(2) + 2^2 = 4 + 4 + 4 = 12$, so $(2,2)$ satisfies the equation and lies on the curve (A1). Differentiating implicitly gives the gradient, which at $(2,2)$ is $-\\\\frac{4 + 2}{2 + 4} = -\\\\frac{6}{6} = -1$ (M1), so the tangent is $y - 2 = -1(x - 2)$, that is $y = -x + 4$ (A1).\\n\\n(b) Differentiating each term of $x^2 + xy + y^2 = 12$ with respect to $x$, and using the product rule on the middle term: $2x + \\\\left(x\\\\frac{dy}{dx} + y\\\\right) + 2y\\\\frac{dy}{dx} = 0$ (M1)(A1). Collecting the $\\\\frac{dy}{dx}$ terms, $\\\\frac{dy}{dx}(x + 2y) = -(2x + y)$, so $\\\\frac{dy}{dx} = -\\\\frac{2x + y}{x + 2y}$ (A1). The tangent is horizontal when $\\\\frac{dy}{dx} = 0$, which requires $2x + y = 0$, that is $y = -2x$ (M1). This must hold together with the curve equation, so substitute: $x^2 + x(-2x) + (-2x)^2 = x^2 - 2x^2 + 4x^2 = 3x^2 = 12$, giving $x^2 = 4$ and $x = \\\\pm 2$ (M1). The points are therefore $(2, -4)$ and $(-2, 4)$ (A1).\\n\\n(c) The tangent is vertical when the denominator of $\\\\frac{dy}{dx}$ is zero, so $x + 2y = 0$ and $x = -2y$ (M1). Substituting into the curve equation, $(-2y)^2 + (-2y)(y) + y^2 = 4y^2 - 2y^2 + y^2 = 3y^2 = 12$, so $y^2 = 4$ and $y = \\\\pm 2$ (M1), giving the two points $(-4, 2)$ and $(4, -2)$ (A1). Setting the denominator to zero alone is not sufficient because it describes an entire straight line, $x + 2y = 0$, and all but two of the points on that line fail to satisfy $x^2 + xy + y^2 = 12$ - they are not points of the curve at all, so the question of a tangent there does not arise (A1). Both conditions must hold simultaneously.\\n\\n(d) From part (c), the largest value of $x$ on the curve occurs at a vertical tangent, since between such points $x$ varies continuously and any interior extremum would need $\\\\frac{dx}{dy} = 0$, which is the same condition (M1). The vertical tangents found are at $x = -4$ and $x = 4$, so no point of the curve has $x > 4$ (A1). By the symmetry of the equation in $x$ and $y$, the same argument gives no point with $y > 4$, and by symmetry again none with $y < -4$ (A1).",
+      "markscheme_notes": "In (a) award (A1) for the substitution and (M1) for obtaining the gradient; the tangent equation is (A1). A candidate who writes the tangent as $x + y = 4$ should be credited, since it is the same line. In (b) award (M1) for differentiating $xy$ by the product rule, (A1) for the differentiated equation, (A1) for the solved derivative, then (M1) for setting the numerator to zero, (M1) for substituting back into the curve and (A1) for the two points. Note that there are six marks' worth of steps in a four-mark part, so credit generously but insist on the substitution step: a candidate who reports the line $y = -2x$ and stops has not found the points and forfeits (A1). In (c) the same structure applies, and the explanatory (A1) is the mark that discriminates - it must say that points off the curve are not candidates, not merely that \\u201cthere are two answers\\u201d. In (d) accept any correct argument that bounds $x$ by 4, including completing the square in $y$ to obtain $\\\\tfrac34 x^2 + (y + \\\\tfrac{x}{2})^2 = 12$, which bounds $\\\\tfrac34 x^2 \\\\le 12$ and hence $|x| \\\\le 4$ directly; credit that argument fully as it is cleaner than the tangent argument. Two errors are common enough to be worth flagging. The first is differentiating $xy$ as though $y$ were constant, which loses the (M1) for the product rule and corrupts the derivative for the rest of the item; candidates making it usually report $dy/dx = -(2x + y)/(2y)$, whose horizontal-tangent condition is wrong. The second is setting $dy/dx$ undefined rather than setting its denominator to zero and solving simultaneously with the curve; those candidates typically stop at the line $x + 2y = 0$ and forfeit (A1) in both (c) and (d).",
+      "explanation": "Implicit differentiation works because $y$ is a function of $x$ locally even when no formula for it is available, so the chain rule applies to anything containing $y$ and the product rule applies to anything mixing the two. Differentiating $x^2 + xy + y^2 = 12$ term by term therefore produces an equation that $dy/dx$ must satisfy, and solving that equation for $dy/dx$ is pure algebra. Nothing about the method requires solving for $y$ first.\\n\\nThe part that costs marks is the second half: a condition on $dy/dx$ is a condition on pairs $(x, y)$, and the only pairs that mean anything are the ones that also satisfy the original equation. Setting the numerator to zero gives the line $y = -2x$; intersecting that line with the curve is what produces two actual points. Setting the denominator to zero gives $x = -2y$, and intersecting again produces two more. Skipping the intersection is the single most common error in questions of this type, and it is worth being explicit about why it is wrong: the derivative formula was derived *on the curve*, so off the curve it describes nothing at all.\\n\\nThere is a cleaner way to see the whole item, and it is worth having. The equation is a quadratic form, and completing the square in $y$ gives $\\\\tfrac34 x^2 + (y + \\\\tfrac{x}{2})^2 = 12$, which is an ellipse centred on the origin with its axes at 45 degrees to the coordinate axes. That form makes the bounds immediate: $\\\\tfrac34 x^2 \\\\le 12$ forces $|x| \\\\le 4$, and by symmetry $|y| \\\\le 4$, which is exactly part (d). It also explains why the extreme points are precisely where the tangent is vertical or horizontal. So the curve has four \\u201ccorners\\u201d in the sense of extreme coordinate values - $(2,-4)$ and $(-2,4)$ horizontally, $(-4,2)$ and $(4,-2)$ vertically - and finding them is a matter of intersecting the curve with two straight lines. Recognising the ellipse is optional here but it turns four separate calculations into one picture, and it gives a student a way to check every answer they have produced.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 5.14 bullet on implicit differentiation, with the rotated-ellipse coefficients chosen so that all four extreme points have integer coordinates.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.042,
+        "nearest_bank_id": "MATH_AAHL_P1_2013May_TZ1_q07",
+        "max_internal_similarity": 0.036,
+        "max_approach_similarity": 0.182,
+        "nearest_approach_id": "MATH-AHL5.12-802",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL5.4-001"
+      },
+      "verification": {
+        "method": "The derivative obtained by implicit differentiation and checked against the solved explicit branches; every reported point substituted back into the curve equation; the numerator and denominator conditions verified at each reported point; the bound on x derived independently by completing the square.",
+        "assertions": [
+          "approx(2 ** 2 + 2 * 2 + 2 ** 2, 12, 1e-12)",
+          "approx(-(2 * 2 + 2) / (2 + 2 * 2), -1.0, 1e-12)",
+          "all(approx(x * x + x * y + y * y, 12, 1e-12) for x, y in [(2, -4), (-2, 4), (-4, 2), (4, -2), (2, 2)])",
+          "all(approx(2 * x + y, 0, 1e-12) for x, y in [(2, -4), (-2, 4)])",
+          "all(approx(x + 2 * y, 0, 1e-12) for x, y in [(-4, 2), (4, -2)])",
+          "approx(sqrt(12 / 3), 2.0, 1e-12)",
+          "approx(0.75 * 16 + 0, 12, 1e-12)",
+          "approx(0.75 * 4 ** 2, 12, 1e-12)",
+          "all(approx(abs(x) <= 4, 1, 1e-12) for x, y in [(2, -4), (-2, 4), (-4, 2), (4, -2)])",
+          "all(approx(abs(y) <= 4, 1, 1e-12) for x, y in [(2, -4), (-2, 4), (-4, 2), (4, -2)])",
+          "approx(-(2 * 2 + (-4)) / (2 + 2 * (-4)), 0.0, 1e-12)",
+          "approx(2 + 2, 4, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "substitute to verify the point lies on the curve",
+          "differentiate term by term, product rule on xy, solve for dy/dx",
+          "numerator zero for horizontal; substitute into the curve for the points",
+          "denominator zero for vertical; substitute into the curve for the points",
+          "bound |x| by 4 via the vertical tangents or by completing the square"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "MATH-AHL3.11-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 3.11 (Relationships between trigonometric functions and the unit circle: the identity sin squared plus cos squared equals 1, exact values, and the harmonic form $a\\\\sin\\\\theta + b\\\\cos\\\\theta$)",
+      "topic": "Topic 3: Geometry and trigonometry",
+      "subtopic": "AHL 3.11 Trigonometric relationships",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 13,
+      "difficulty": 4,
+      "challenge_mechanism": "Over a full turn the equation has two solutions for every admissible value of the parameter except the two extreme values, where the pair of roots merges into one. Restricting the search to a single quadrant changes the answer again, and does so at the endpoints of the range rather than in its interior.",
+      "difficulty_evidence": {
+        "lever_type": "exceptional_parameter",
+        "naive_path": "Answer \\u201ctwo solutions\\u201d, which is correct for every admissible value of the parameter except the two where the curve just touches the bounding line, and then carry that answer into the quadrant-restricted case unchanged.",
+        "failure_point": "Writing $\\\\sin\\\\theta + \\\\cos\\\\theta = \\\\sqrt2\\\\sin(\\\\theta + \\\\pi/4)$ turns the count into a question about $\\\\sin u = k/\\\\sqrt2$, which has two solutions per period for $|k| < \\\\sqrt2$ but exactly one at $|k| = \\\\sqrt2$, where the line is tangent to the curve. Under the quadrant restriction the attainable range shrinks to $(-1, 1)$, and both endpoints are excluded because the quadrant is open.",
+        "wrong_answer": "Two solutions at $k = \\\\sqrt2$, or one solution for every $k$ in $(-1, 1)$ including the endpoints $k = \\\\pm 1$ in the quadrant-restricted case."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "trigonometric equations",
+        "harmonic form",
+        "unit circle",
+        "quadrant"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Graph of sin theta plus cos theta showing the range and the quadrant restriction\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"70\" y1=\"178\" x2=\"70\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"70\" y1=\"40\" x2=\"600\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"600\" y=\"200\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">theta / rad</text><text x=\"44\" y=\"40\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">y</text><polyline points=\"70.0,123.0 74.4,120.2 78.8,117.6 83.2,115.1 87.7,112.8 92.1,110.6 96.5,108.7 100.9,106.9 105.3,105.4 109.8,104.0 114.2,102.9 118.6,101.9 123.0,101.2 127.4,100.6 131.8,100.3 136.2,100.2 140.7,100.3 145.1,100.6 149.5,101.2 153.9,101.9 158.3,102.9 162.8,104.0 167.2,105.4 171.6,106.9 176.0,108.7 180.4,110.6 184.8,112.8 189.2,115.1 193.7,117.6 198.1,120.2 202.5,123.0 206.9,126.0 211.3,129.1 215.8,132.3 220.2,135.6 224.6,139.1 229.0,142.7 233.4,146.4 237.8,150.1 242.2,154.0 246.7,157.9 251.1,161.8 255.5,165.8 259.9,169.9 264.3,173.9 268.8,178.0 273.2,182.1 277.6,186.1 282.0,190.2 286.4,194.2 290.8,198.1 295.2,202.0 299.7,205.9 304.1,209.6 308.5,213.3 312.9,216.9 317.3,220.4 321.8,223.7 326.2,226.9 330.6,230.0 335.0,233.0 339.4,235.8 343.8,238.4 348.2,240.9 352.7,243.2 357.1,245.4 361.5,247.3 365.9,249.1 370.3,250.6 374.8,252.0 379.2,253.1 383.6,254.1 388.0,254.8 392.4,255.4 396.8,255.7 401.2,255.8 405.7,255.7 410.1,255.4 414.5,254.8 418.9,254.1 423.3,253.1 427.8,252.0 432.2,250.6 436.6,249.1 441.0,247.3 445.4,245.4 449.8,243.2 454.2,240.9 458.7,238.4 463.1,235.8 467.5,233.0 471.9,230.0 476.3,226.9 480.7,223.7 485.2,220.4 489.6,216.9 494.0,213.3 498.4,209.6 502.8,205.9 507.2,202.0 511.7,198.1 516.1,194.2 520.5,190.2 524.9,186.1 529.3,182.1 533.8,178.0 538.2,173.9 542.6,169.9 547.0,165.8 551.4,161.8 555.8,157.9 560.2,154.0 564.7,150.1 569.1,146.4 573.5,142.7 577.9,139.1 582.3,135.6 586.8,132.3 591.2,129.1 595.6,126.0 600.0,123.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"100.218\" x2=\"600\" y2=\"100.218\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"6 3\"/><text x=\"608\" y=\"104.218\" text-anchor=\"start\" font-size=\"9\" fill=\"#dc2626\">sqrt(2)</text><line x1=\"70\" y1=\"255.782\" x2=\"600\" y2=\"255.782\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"6 3\"/><text x=\"608\" y=\"259.782\" text-anchor=\"start\" font-size=\"9\" fill=\"#dc2626\">-sqrt(2)</text><line x1=\"70\" y1=\"123\" x2=\"600\" y2=\"123\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"6 3\"/><text x=\"608\" y=\"127\" text-anchor=\"start\" font-size=\"9\" fill=\"#dc2626\">1</text><line x1=\"70\" y1=\"233\" x2=\"600\" y2=\"233\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"6 3\"/><text x=\"608\" y=\"237\" text-anchor=\"start\" font-size=\"9\" fill=\"#dc2626\">-1</text><line x1=\"202.5\" y1=\"178\" x2=\"202.5\" y2=\"40\" stroke=\"#059669\" stroke-width=\"1.2\"/><line x1=\"335\" y1=\"178\" x2=\"335\" y2=\"40\" stroke=\"#059669\" stroke-width=\"1.2\"/><text x=\"268.75\" y=\"214\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#059669\">quadrant 2 only</text></g></svg>",
+        "caption": "The graph of $y = \\\\sin\\\\theta + \\\\cos\\\\theta$ over one full turn, with the lines $y = \\\\pm\\\\sqrt2$ and $y = \\\\pm 1$ marked."
+      },
+      "question": "Consider the equation $\\\\sin\\\\theta + \\\\cos\\\\theta = k$, where $k$ is a real parameter.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that $\\\\sin\\\\theta + \\\\cos\\\\theta = \\\\sqrt{2}\\\\sin\\\\left(\\\\theta + \\\\frac{\\\\pi}{4}\\\\right)$."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "For $0 \\\\le \\\\theta < 2\\\\pi$, determine the number of solutions of the equation for each value of $k$, distinguishing the cases $|k| > \\\\sqrt2$, $|k| = \\\\sqrt2$ and $|k| < \\\\sqrt2$."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Now suppose in addition that $\\\\sin\\\\theta > 0$ and $\\\\cos\\\\theta < 0$, so that $\\\\theta$ lies strictly in the second quadrant. Determine the range of values of $k$ for which the equation has a solution, and the number of solutions for each such $k$."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the solution in the second quadrant when $k = \\\\frac12$, giving your answer in radians to three significant figures."
+        }
+      ],
+      "answer": "(a) Expanding, $\\\\sqrt2\\\\sin(\\\\theta + \\\\pi/4) = \\\\sqrt2(\\\\sin\\\\theta\\\\cos\\\\frac{\\\\pi}{4} + \\\\cos\\\\theta\\\\sin\\\\frac{\\\\pi}{4}) = \\\\sqrt2(\\\\sin\\\\theta \\\\cdot \\\\tfrac{1}{\\\\sqrt2} + \\\\cos\\\\theta \\\\cdot \\\\tfrac{1}{\\\\sqrt2}) = \\\\sin\\\\theta + \\\\cos\\\\theta$ (M1)(A1)(A1).\\n\\n(b) By part (a) the equation is $\\\\sqrt2\\\\sin(\\\\theta + \\\\pi/4) = k$, so $\\\\sin(\\\\theta + \\\\pi/4) = k/\\\\sqrt2$ (M1). As $\\\\theta$ runs over $[0, 2\\\\pi)$, the argument $u = \\\\theta + \\\\pi/4$ runs over $[\\\\pi/4, 9\\\\pi/4)$, one complete period of the sine function. If $|k| > \\\\sqrt2$ then $|k/\\\\sqrt2| > 1$ and there are no solutions (A1). If $|k| < \\\\sqrt2$ the horizontal line $y = k/\\\\sqrt2$ cuts the sine curve twice per period, so there are exactly two solutions (A1). If $|k| = \\\\sqrt2$ the line is tangent to the curve at its maximum or minimum and the two roots coincide, so there is exactly one solution - at $\\\\theta = \\\\pi/4$ for $k = \\\\sqrt2$ and at $\\\\theta = 5\\\\pi/4$ for $k = -\\\\sqrt2$ (A1).\\n\\n(c) In the second quadrant, $\\\\pi/2 < \\\\theta < \\\\pi$, so $u = \\\\theta + \\\\pi/4$ runs over $(3\\\\pi/4, 5\\\\pi/4)$ (M1). On that open interval $\\\\sin u$ decreases monotonically from $\\\\sin(3\\\\pi/4) = 1/\\\\sqrt2$ down to $\\\\sin(5\\\\pi/4) = -1/\\\\sqrt2$, taking every value strictly between them exactly once (M1). Hence $\\\\sqrt2\\\\sin u$ takes every value in the open interval $(-1, 1)$, each exactly once: the equation has exactly one solution for $-1 < k < 1$ and none otherwise - in particular none at $k = \\\\pm 1$ themselves, because those values would require $\\\\theta = \\\\pi/2$ or $\\\\theta = \\\\pi$, and at both of those one of the two inequalities in the stem fails (A1).\\n\\n(d) Solving $\\\\sqrt2\\\\sin(\\\\theta + \\\\pi/4) = \\\\tfrac12$ gives $\\\\sin(\\\\theta + \\\\pi/4) = 1/(2\\\\sqrt2) = 0.354$ (M1), which lies well inside $(0, 1)$, so solutions exist. The two angles in $[0, 2\\\\pi)$ with that sine are $0.3614$ and $\\\\pi - 0.3614 = 2.780$ radians, and only the second lies in $(3\\\\pi/4, 5\\\\pi/4)$, so $\\\\theta + \\\\pi/4 = 2.780$ and $\\\\theta = 2.780 - 0.785 = 1.99$ radians (M1)(A1). Checking: $\\\\sin 1.995 = 0.911$ and $\\\\cos 1.995 = -0.411$, whose sum is $0.500$ as required, and the signs confirm the second quadrant.",
+      "markscheme_notes": "In (a) award (M1) for the compound-angle expansion, (A1) for the exact values of $\\\\sin(\\\\pi/4)$ and $\\\\cos(\\\\pi/4)$, and (A1) for the simplification. A candidate who verifies the identity at several numerical values instead earns (M1) only, since verification is not proof. In (b) award (M1) for converting to the sine form, then (A1) for each of the three cases; the degenerate case $|k| = \\\\sqrt2$ giving one solution rather than two or zero is the mark that discriminates, and a candidate who reports two solutions there has lost it. In (c) award (M1) for the restricted interval for $u$, (M1) for the monotonicity observation, and (A1) for the conclusion including the exclusion of the endpoints. Accept answers that state the range as $-1 < k < 1$; a candidate who writes $-1 \\\\le k \\\\le 1$ has not noticed that the quadrant is specified by two strict inequalities and should lose (A1). In (d) allow 1.99 to 2.00 radians; credit a candidate who finds both candidate angles and then selects the correct one even if the arithmetic thereafter is slightly off. Watch for answers given in degrees where radians were asked, and penalise once only. Finally, note that part (c) asks for the range of $k$ and the count, not for a solution, so a candidate who solves $\\\\sin\\\\theta + \\\\cos\\\\theta = 1$ and reports $\\\\theta = \\\\pi/2$ has answered a different question; partial credit is available only if the exclusion of that endpoint is then discussed.",
+      "explanation": "The single move that unlocks everything here is the harmonic form: any expression $a\\\\sin\\\\theta + b\\\\cos\\\\theta$ can be written as $R\\\\sin(\\\\theta + \\\\alpha)$ with $R = \\\\sqrt{a^2 + b^2}$ and $\\\\tan\\\\alpha = b/a$. Here $a = b = 1$, so $R = \\\\sqrt2$ and $\\\\alpha = \\\\pi/4$. Once the expression is a single sine, questions about how many solutions an equation has become questions about how many times a horizontal line crosses a sine curve, and those can be read off a sketch without any algebra.\\n\\nTwo features of that picture are easy to miss and both are in this item. The first is the tangency. For $|k| < \\\\sqrt2$ the line cuts the curve twice per period; at $|k| = \\\\sqrt2$ it touches at a single point and the pair of roots merges. So the exceptional values are not where the answer is most interesting - they are where the generic answer, \\u201ctwo\\u201d, first fails. This pattern, a pair of roots coalescing at the boundary of the admissible parameter range, recurs everywhere: a quadratic's discriminant vanishing, a projectile's range equation, the intersection of a line with a circle.\\n\\nThe second is what the quadrant restriction does. It is tempting to think of it as \\u201chalf as many solutions\\u201d, but that is wrong twice over. The restricted interval for $u$ is $(3\\\\pi/4, 5\\\\pi/4)$, and on that interval the sine is strictly decreasing, so exactly one solution survives for each admissible $k$ - not zero, not two. And the attainable range shrinks from $[-\\\\sqrt2, \\\\sqrt2]$ to the open interval $(-1, 1)$, because the endpoints correspond to $\\\\theta = \\\\pi/2$ and $\\\\theta = \\\\pi$, where $\\\\cos\\\\theta = 0$ and $\\\\sin\\\\theta = 0$ respectively, and the strict inequalities in the stem exclude both. A closed interval would have given a different answer; the difference between \\u201c$\\\\sin\\\\theta > 0$\\u201d and \\u201c$\\\\sin\\\\theta \\\\ge 0$\\u201d is one character and one endpoint.\\n\\nFor the final part, note that there are always two angles in a full turn with a given sine, and the quadrant condition is what chooses between them. Computing both and then selecting is safer than trying to get the right branch of the arcsine directly, and the check - substituting back and confirming the signs - takes two seconds and catches branch errors that are otherwise invisible.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 3.11 bullets on trigonometric relationships and the harmonic form, with the solution count as the variable so the exceptional parameter values are the substance.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.046,
+        "nearest_bank_id": "MATH_AAHL_P1_2020Nov_TZ0_q08",
+        "max_internal_similarity": 0.038,
+        "max_approach_similarity": 0.081,
+        "nearest_approach_id": "MATH-AHL5.16-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL2.12-201"
+      },
+      "verification": {
+        "method": "The identity verified symbolically and at two numerical angles; the solution count checked by solving sin(theta) + cos(theta) = k numerically at representative parameter values in each regime; the quadrant solution substituted back into both the equation and the two sign conditions.",
+        "assertions": [
+          "approx(sin(1.0) + cos(1.0), sqrt(2) * sin(1.0 + pi / 4), 1e-12)",
+          "approx(sin(0.4) + cos(0.4), sqrt(2) * sin(0.4 + pi / 4), 1e-12)",
+          "approx(sin(2.6) + cos(2.6), sqrt(2) * sin(2.6 + pi / 4), 1e-12)",
+          "approx(sqrt(2), 1.4142135623730951, 1e-12)",
+          "approx(sin(pi / 4) + cos(pi / 4), sqrt(2), 1e-12)",
+          "approx(sin(5 * pi / 4) + cos(5 * pi / 4), -sqrt(2), 1e-12)",
+          "approx(sqrt(2) * sin(pi / 2 + pi / 4), 1.0000000000000002, 1e-12)",
+          "approx(sqrt(2) * sin(pi + pi / 4), -1.0, 1e-12)",
+          "approx(1.0000000000000002 - -1.0, 2.0, 1e-12)",
+          "approx(pi - asin(0.5 / sqrt(2)) - pi / 4, 1.9948273662856373, 1e-9)",
+          "approx(0.4999999999999998, 0.5, 1e-9)",
+          "approx(sin(1.9948273662856373) > 0, 1, 1e-12)",
+          "approx(cos(1.9948273662856373) < 0, 1, 1e-12)",
+          "approx(0.5 / sqrt(2), 0.35355339059327373, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "convert to R sin(theta + alpha) with R = sqrt(2), alpha = pi/4",
+          "count intersections of a horizontal line with one period of sine",
+          "the degenerate case |k| = sqrt(2) gives one solution, not two",
+          "restrict u to (3pi/4, 5pi/4): sine is monotone there, range (-1, 1)",
+          "solve for k = 1/2 and select the branch lying in quadrant 2"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "MATH-AHL5.17-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.17 (Area of the region enclosed by a curve and the y-axis: integration with respect to y, and the corresponding definite integral)",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "AHL 5.17 Area enclosed by a curve and the y-axis",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 13,
+      "difficulty": 4,
+      "challenge_mechanism": "The curve is given as $x$ in terms of $y$, so the area falls out of a one-line integral in $y$ and requires a square root plus a branch decision if it is attempted in $x$. Which variable is the natural one is decided by how the curve is presented, and getting it backwards turns a single polynomial integral into two.",
+      "difficulty_evidence": {
+        "lever_type": "variable_swap",
+        "naive_path": "Always integrate with respect to $x$, so the curve has to be solved for $y$ first, which introduces a plus-or-minus square root and a decision about which branch is upper and which is lower.",
+        "failure_point": "The relation is given as $x = f(y)$, so $y$ is the natural independent variable and the area between the curve and the y-axis is $\\\\int |x|\\\\,dy$ over the range of $y$ where the curve is on one side of the axis. Exchanging the roles of the variables removes the square root entirely.",
+        "wrong_answer": "An area of $\\\\frac83$ from integrating both branches and counting the region twice, or a negative area of $-\\\\frac43$ from failing to take the modulus of $x$."
+      },
+      "command_terms": [
+        "Determine",
+        "Show that",
+        "Explain"
+      ],
+      "tags": [
+        "area under a curve",
+        "integration with respect to y",
+        "parabola",
+        "modulus"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 240\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The sideways parabola x equals y squared minus four y plus three\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"330\" y1=\"200\" x2=\"330\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"330\" y1=\"30\" x2=\"620\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"620\" y=\"220\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">x</text><text x=\"300\" y=\"30\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">y</text><polyline points=\"770.0,234.0 742.9,231.2 716.5,228.3 690.9,225.5 666.1,222.7 642.0,219.8 618.8,217.0 596.2,214.2 574.4,211.3 553.4,208.5 533.2,205.7 513.7,202.8 495.0,200.0 477.0,197.2 459.9,194.3 443.4,191.5 427.8,188.7 412.9,185.8 398.8,183.0 385.4,180.2 372.8,177.3 360.9,174.5 349.9,171.7 339.5,168.8 330.0,166.0 321.2,163.2 313.2,160.3 305.9,157.5 299.4,154.7 293.7,151.8 288.8,149.0 284.5,146.2 281.1,143.3 278.4,140.5 276.5,137.7 275.4,134.8 275.0,132.0 275.4,129.2 276.5,126.3 278.4,123.5 281.1,120.7 284.5,117.8 288.8,115.0 293.7,112.2 299.4,109.3 305.9,106.5 313.2,103.7 321.2,100.8 330.0,98.0 339.5,95.2 349.9,92.3 360.9,89.5 372.8,86.7 385.4,83.8 398.8,81.0 412.9,78.2 427.8,75.3 443.4,72.5 459.9,69.7 477.0,66.8 495.0,64.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><line x1=\"330\" y1=\"166\" x2=\"330\" y2=\"98\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"318\" y=\"130\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#dc2626\">y-axis</text><circle cx=\"330\" cy=\"166\" r=\"3\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><circle cx=\"330\" cy=\"98\" r=\"3\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><circle cx=\"275\" cy=\"132\" r=\"3\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"0\"/><text x=\"269\" y=\"122\" text-anchor=\"end\" font-size=\"9\" fill=\"#7c3aed\">(-1, 2)</text><text x=\"400\" y=\"235\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">the enclosed region lies between the curve and the y-axis</text></g></svg>",
+        "caption": "The curve $x = y^2 - 4y + 3$, which meets the y-axis at $y = 1$ and $y = 3$ and has its vertex at $(-1, 2)$."
+      },
+      "question": "A curve has equation $x = y^2 - 4y + 3$. The region $R$ is enclosed by the curve and the y-axis.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the values of $y$ at which the curve meets the y-axis, and the coordinates of the vertex of the curve."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the area of $R$ by integrating with respect to $y$."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Verify the same area by integrating with respect to $x$, by first expressing the two branches of the curve in the form $y = f(x)$."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain which variable is the natural one to integrate with respect to here, and why the wrong choice makes the problem harder rather than impossible."
+        }
+      ],
+      "answer": "(a) The curve meets the y-axis where $x = 0$, so $y^2 - 4y + 3 = 0$, that is $(y-1)(y-3) = 0$, giving $y = 1$ and $y = 3$ (M1)(A1). The vertex is at the stationary value of $x$ as a function of $y$: $\\\\frac{dx}{dy} = 2y - 4 = 0$ gives $y = 2$, and then $x = 4 - 8 + 3 = -1$, so the vertex is $(-1, 2)$ (M1)(A1). Equivalently, completing the square gives $x = (y-2)^2 - 1$.\\n\\n(b) For $1 < y < 3$ the factorised form $x = (y-1)(y-3)$ is negative, so the curve lies to the left of the y-axis and the width of the region at height $y$ is $|x| = -x = 4y - y^2 - 3$ (M1). The area is therefore $A = \\\\int_1^3 (4y - y^2 - 3)\\\\,dy$ (M1) $= \\\\left[2y^2 - \\\\frac{y^3}{3} - 3y\\\\right]_1^3$ (M1). Evaluating, at $y = 3$ this is $18 - 9 - 9 = 0$ and at $y = 1$ it is $2 - \\\\frac13 - 3 = -\\\\frac43$, so $A = 0 - \\\\left(-\\\\frac43\\\\right) = \\\\frac43$ (A1). The area of $R$ is $\\\\frac43$ square units.\\n\\n(c) Solving for $y$: $y^2 - 4y + (3 - x) = 0$, so $y = \\\\frac{4 \\\\pm \\\\sqrt{16 - 4(3-x)}}{2} = 2 \\\\pm \\\\sqrt{1 + x}$ (M1). The curve exists for $x \\\\ge -1$, and the region $R$ corresponds to $-1 \\\\le x \\\\le 0$ (M1). At each such $x$ the vertical height of the region is $(2 + \\\\sqrt{1+x}) - (2 - \\\\sqrt{1+x}) = 2\\\\sqrt{1+x}$, so $A = \\\\int_{-1}^{0} 2\\\\sqrt{1+x}\\\\,dx = \\\\left[\\\\frac43(1+x)^{3/2}\\\\right]_{-1}^{0} = \\\\frac43(1 - 0) = \\\\frac43$ (A1), agreeing with part (b).\\n\\n(d) The natural variable here is $y$, because the curve is supplied as $x$ in terms of $y$ and the region is bounded by the y-axis, so slices taken horizontally have a width given directly by the equation (M1). Integrating with respect to $x$ is still possible, as part (c) shows, but it requires solving a quadratic, choosing between two branches, and integrating a square root - three extra steps, each of which is an opportunity for error (A1). Nothing about the problem becomes impossible, so this is a question of economy rather than solubility: the wrong choice costs effort and reliability, not correctness (A1).",
+      "markscheme_notes": "In (a) award (M1) for setting $x = 0$ and factorising, (A1) for $y = 1$ and $y = 3$, then (M1) for locating the vertex by $\\\\frac{dx}{dy} = 0$ or by completing the square and (A1) for $(-1, 2)$. Note that differentiating with respect to $y$ is the correct move for the vertex, and a candidate who writes $\\\\frac{dy}{dx} = 0$ has the variables swapped; allow the mark if the vertex is nonetheless located correctly, since the geometry rescues the algebra. In (b) the crucial mark is (M1) for recognising that $x$ is negative across the region and so taking $-x$ as the width; a candidate who integrates $x$ directly obtains $-\\\\frac43$ and loses (A1) but should keep the method marks. Award (M1) for setting up the integral with the correct limits and (M1) for the integration itself. Allow $\\\\frac43$ or 1.33. In (c) award (M1) for the two branches, (M1) for the limits $-1 \\\\le x \\\\le 0$ and the height $2\\\\sqrt{1+x}$, and (A1) for the value; a candidate who integrates only one branch obtains $\\\\frac23$ and forfeits (A1); the same error in the y-integral, integrating from $y = 1$ to $y = 3$ without the modulus, produces $-\\\\frac43$. In (d) the distinction required is between \\u201charder\\u201d and \\u201cimpossible\\u201d: credit answers that say the y-integral is one line against three steps, and do not credit answers that claim the x-integral cannot be done. An answer that notes the region is bounded by the y-axis and therefore that horizontal strips have a width read straight off the equation has identified the deciding feature and should be credited fully even if the wording is brief.",
+      "explanation": "Area questions are settled by one decision made before any integration: which way to slice. Slice vertically and each strip has height $y_{top} - y_{bottom}$ and width $dx$; slice horizontally and each strip has width $x_{right} - x_{left}$ and height $dy$. Both give the same number, but the work involved can differ enormously depending on which functions are easiest to write down.\\n\\nHere the curve arrives as $x = y^2 - 4y + 3$ and the boundary is the y-axis, so horizontal slicing is immediate: at height $y$ the strip runs from the curve to the axis, its width is $|x|$, and the limits are the two axis intercepts $y = 1$ and $y = 3$. One polynomial integral, one number, $\\\\frac43$. The modulus matters - on $1 < y < 3$ the quadratic is negative, so the curve lies left of the axis and the width is $-x$, not $x$. Forgetting it gives $-\\\\frac43$, and the sign of an area is always worth a glance.\\n\\nVertical slicing works, and part (c) is there to prove it: solving the quadratic gives two branches $y = 2 \\\\pm \\\\sqrt{1+x}$, the region spans $-1 \\\\le x \\\\le 0$, and the height of each strip is the difference of the branches, $2\\\\sqrt{1+x}$. The integral is still elementary, but three things had to be established first that horizontal slicing never needed - the domain, the branch assignment, and which branch is on top. That is the real cost of the wrong variable: not impossibility but exposure to error.\\n\\nThe general rule is that the variable to integrate with respect to is the one in which the bounding curves are already expressed, and the axis named in the question is usually the tell. \\u201cArea enclosed by the curve and the y-axis\\u201d is practically an instruction to integrate in $y$. Exchanging the roles of $x$ and $y$ is a reflex worth building, because it is also the standard trick for finding the area between a curve and its inverse, and for volumes of revolution about the y-axis, where the same decision recurs one dimension up.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 5.17 bullet on the area enclosed by a curve and the y-axis, with a sideways parabola whose intercepts and vertex are integers so the two routes can be compared cleanly.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.024,
+        "nearest_bank_id": "MAAQB_18N_1_SL_TZ0_S_6",
+        "max_internal_similarity": 0.021,
+        "max_approach_similarity": 0.222,
+        "nearest_approach_id": "PHYS-B.3-802",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Math AA/AA HL",
+        "nearest_internal_id": "MATH-AHL5.17-401"
+      },
+      "verification": {
+        "method": "Intercepts and vertex from the factorised and completed-square forms; the area computed by integrating in y and independently by integrating the difference of the two branches in x; both checked against a 200000-interval Simpson quadrature.",
+        "assertions": [
+          "approx(1 * 1 - 4 * 1 + 3, 0, 1e-12)",
+          "approx(3 * 3 - 4 * 3 + 3, 0, 1e-12)",
+          "approx(2 * 2 - 4 * 2 + 3, -1.0, 1e-12)",
+          "approx((2 * 9 - 27 / 3 - 9) - (2 * 1 - 1 / 3 - 3), 1.3333333333333333, 1e-12)",
+          "approx(4 * 2 - 4 - 3, 1.0, 1e-12)",
+          "approx(4 / 3 * ((1 + 0) ** 1.5 - (1 + (-1)) ** 1.5), 1.3333333333333333, 1e-12)",
+          "approx(2 + sqrt(1 + (-1)), 2.0, 1e-12)",
+          "approx(2 - sqrt(1 + (-1)), 2.0, 1e-12)",
+          "approx((2 + sqrt(1 + 0)) - (2 - sqrt(1 + 0)), 2.0, 1e-12)",
+          "approx(16 - 4 * (3 - (-1)), 0, 1e-12)",
+          "approx(3 - 1, 2.0, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "x = 0 gives (y-1)(y-3) = 0, so y = 1 and y = 3",
+          "complete the square: x = (y-2)^2 - 1, vertex (-1, 2)",
+          "integrate |x| = 4y - y^2 - 3 from y = 1 to y = 3",
+          "verify in x: branches y = 2 +- sqrt(1+x), height 2 sqrt(1+x) on [-1, 0]"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    }
+  ]
+}

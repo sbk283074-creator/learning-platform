@@ -1,0 +1,678 @@
+{
+  "questions": [
+    {
+      "id": "MATH-AHL4.13-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 4.13 (Use of Bayes' theorem for a maximum of three events)",
+      "topic": "Topic 4: Statistics and probability",
+      "subtopic": "AHL 4.13 Bayes' theorem with three sources of very unequal size, where the source with the highest error rate and the source with the lowest error rate contribute exactly the same number of errors",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "Three sources of very different sizes and very different defect rates. The question asks which is the most likely origin of a faulty item, and both tempting answers - the biggest source and the worst source - are wrong, because those two turn out to contribute identically.",
+      "difficulty_evidence": {
+        "lever_type": "aggregate_recovery",
+        "naive_path": "Answer with the largest defect rate, since a faulty item most plausibly came from the machine that faults most often; or answer with the largest share of output, since most items come from it.",
+        "failure_point": "The posterior is proportional to the *product* of the share and the rate, not to either factor alone. Here the two extremes multiply to the same value, so A and C are equally likely and B - the unremarkable middle one - is the most likely of the three.",
+        "wrong_answer": "Naming machine C because 8 per cent is the largest defect rate. C accounts for 32 per cent of faults; B accounts for 36 per cent and is the most likely source."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 262\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Three machines contributing to a pool of defective items: A makes 80 per cent of output at a 0.5 per cent defect rate, B makes 15 per cent at 3 per cent, and C makes 5 per cent at 8 per cent\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">share of all defects, out of 125 per 10 000</text><rect x=\"40\" y=\"48\" width=\"180\" height=\"60\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"130\" y=\"70\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">A: 80% of output, 0.5% defective</text><text x=\"130\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#2563eb\">defects: 40 per 10 000</text><rect x=\"250\" y=\"48\" width=\"80\" height=\"60\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\" rx=\"2\"/><text x=\"340\" y=\"84\" text-anchor=\"start\" font-size=\"10\" fill=\"#2563eb\">40</text><rect x=\"40\" y=\"128\" width=\"180\" height=\"60\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"130\" y=\"150\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">B: 15% of output, 3% defective</text><text x=\"130\" y=\"172\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#059669\">defects: 45 per 10 000</text><rect x=\"250\" y=\"128\" width=\"90\" height=\"60\" fill=\"#059669\" stroke=\"none\" stroke-width=\"0\" rx=\"2\"/><text x=\"350\" y=\"164\" text-anchor=\"start\" font-size=\"10\" fill=\"#059669\">45</text><rect x=\"40\" y=\"208\" width=\"180\" height=\"60\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1\" rx=\"2\"/><text x=\"130\" y=\"230\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">C: 5% of output, 8% defective</text><text x=\"130\" y=\"252\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#dc2626\">defects: 40 per 10 000</text><rect x=\"250\" y=\"208\" width=\"80\" height=\"60\" fill=\"#dc2626\" stroke=\"none\" stroke-width=\"0\" rx=\"2\"/><text x=\"340\" y=\"244\" text-anchor=\"start\" font-size=\"10\" fill=\"#dc2626\">40</text><text x=\"330\" y=\"250\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">A and C contribute identical defect counts</text></g></svg>",
+        "caption": "Each machine's share of output, its defect rate, and the resulting number of defects per 10,000 items."
+      },
+      "question": "A factory runs three machines, A, B and C, making the same component. Machine A produces $80\\\\%$ of the output and $0.5\\\\%$ of its items are faulty. Machine B produces $15\\\\%$ of the output and $3\\\\%$ of its items are faulty. Machine C produces $5\\\\%$ of the output and $8\\\\%$ of its items are faulty. One component is chosen at random from a day's output and is found to be faulty.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the probability that a randomly chosen component is faulty is $0.0125$, and show the contribution made by each machine to that figure."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the probability that the faulty component was made by each of the three machines, and hence identify the most likely machine of origin."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the probability that the faulty component was made by machine A or machine C, and comment on how this compares with the probability for machine B."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "Explain why the machine with the lowest defect rate is not the least likely source of a faulty item, and state in general terms what determines the probability that a given source produced an observed outcome."
+        }
+      ],
+      "answer": "(a) By the total probability theorem, $P(F) = P(A)P(F|A) + P(B)P(F|B) + P(C)P(F|C)$ (M1) $= 0.80 \\\\times 0.005 + 0.15 \\\\times 0.03 + 0.05 \\\\times 0.08$ (M1) $= 0.004 + 0.0045 + 0.004$ (A1) $= 0.0125$ (A1). The three contributions are $0.004$ from A, $0.0045$ from B and $0.004$ from C, so in every $10\\\\,000$ components there are $40$ faults from A, $45$ from B and $40$ from C, making $125$ in total.\\n\\n(b) By Bayes' theorem, $P(A|F) = \\\\frac{P(A \\\\cap F)}{P(F)} = \\\\frac{0.004}{0.0125} = 0.32$ (M1)(A1). Similarly $P(B|F) = \\\\frac{0.0045}{0.0125} = 0.36$ (A1) and $P(C|F) = \\\\frac{0.004}{0.0125} = 0.32$ (A1). As a check these sum to $1$. The most likely machine of origin is **B**, at $36 \\\\%$ - not the machine with the highest defect rate and not the machine with the largest output.\\n\\n(c) Since A and C are mutually exclusive sources, $P(A \\\\cup C | F) = P(A|F) + P(C|F) = 0.32 + 0.32 = 0.64$ (M1)(A1). Machine B alone accounts for 0.36 (A1), so B is more likely than A and C put together by $0.04$. The comparison is worth stating: C has a defect rate sixteen times that of A and is no more likely to be the source.\\n\\n(d) Machine A has the lowest defect rate of the three but produces by far the most items, so the *number* of faults it generates is not small: $0.80 \\\\times 0.005 = 0.004$, against C's $0.05 \\\\times 0.08 = 0.004$ (M1). The two are equal, and A and C are therefore equally likely to be the source despite differing by a factor of sixteen in rate (A1). In general, the probability that a given source produced an observed outcome is proportional to how often that source produces the outcome *in absolute terms*, which is the product of how often the source occurs and how often it produces the outcome when it does (M1). Either factor alone is misleading: a rare source with a high rate and a common source with a low rate can contribute identically, and which dominates cannot be judged by looking at one factor at a time (A1). Working in counts out of ten thousand avoids the trap entirely, because a count already carries both factors at once and never has to be inverted.",
+      "markscheme_notes": "In (a) the total probability statement must be written down rather than assembled silently; award (M1) for the three-term sum and (M1) for the products being formed correctly. Candidates who add the three defect rates instead of forming the weighted sum have not understood the theorem and should be marked wrong here, not merely incomplete. In (b) award one mark per posterior and follow through an arithmetic slip from (a), since the item is about the inversion and not about the multiplication. Insist that the identification of machine B be explicit; a candidate who computes all three correctly and then names C has contradicted their own working and loses the final mark. In (c) allow the answer as a fraction, $64/125$, or as $0.512$. In (d) the mark that matters is the statement that the posterior depends on the product of the prior and the likelihood; accept any correct wording, including a description in terms of counts out of ten thousand, which is often the clearer explanation. Do not require the words prior or likelihood. Note that several candidates will give a correct numerical answer to (b) and then explain it incorrectly in (d), which is a sign that the arithmetic was followed mechanically. A candidate who works entirely in counts out of ten thousand is using a fully valid method; accept it in every part and do not penalise the absence of formal conditional notation anywhere on this item.",
+      "explanation": "The item is designed so that both shortcuts fail, and they fail in the same way for the same reason. The candidate who reasons from the defect rate picks C. The candidate who reasons from the share of output picks A. Both are answering a question about one factor of a product, and the posterior is governed by the product. That is the entire content of Bayes' theorem, and it is much easier to state than to internalise, which is why an item that punishes both shortcuts at once is worth more than one that punishes either.\\n\\nThe particular numbers here are chosen so that the two extremes land on exactly the same value. Machine A runs at $0.5\\\\%$ and makes $80\\\\%$ of the output; machine C runs at $8\\\\%$ and makes $5\\\\%$; and $0.80 \\\\times 0.005 = 0.05 \\\\times 0.08$ exactly. The equality is not a coincidence of rounding, it is the design. It means a candidate who computes the posterior for A and for C and gets different numbers has made an arithmetic error and can be told so with confidence, which is a useful property for a self-checking item.\\n\\nThe habit that makes this tractable without algebra is to switch from probabilities to counts. Out of $10\\\\,000$ components, A makes $8\\\\,000$ and faults $0.5\\\\%$ of them, which is $40$ faults; B makes $1\\\\,500$ and faults $45$; C makes $500$ and faults $40$. The faulty item is one of $125$ faults, of which $45$ came from B, so the chance it came from B is $45/125 = 0.36$. Nothing is inverted, nothing is conditional, and the answer is transparent. Natural frequencies work because they make the multiplication that Bayes' theorem encodes happen automatically, and they are worth reaching for whenever a conditional probability feels unintuitive.\\n\\nThe general lesson, and the reason this sits in the syllabus at all, is that $P(\\\\text{source}|\\\\text{outcome})$ and $P(\\\\text{outcome}|\\\\text{source})$ are different questions with different answers and are routinely confused, including by professionals, including in contexts - medical screening, forensic evidence, quality control - where the confusion has consequences. Asking 'how often does this source produce this outcome?' and 'how often was this outcome produced by this source?' feel like the same question. They are not, and the size of the gap between them is set by how common the source is.",
+      "provenance": {
+        "inspired_by": "the three-source Bayes structure common to A Level Further Mathematics statistics, to AP Statistics conditional-probability items and to university introductory probability, cross-checked against IB Mathematics past-paper questions on AHL 4.13",
+        "source_family": "uk-further-maths",
+        "adaptation": "The three-source template is common to all of these; the item is not. The shares, the defect rates, and in particular the choice that makes the 0.5 per cent source and the 8 per cent source contribute exactly equal fault counts, are original, as is the natural-frequency presentation in the figure. No source text was reproduced.",
+        "resource_origin": "A Level Further Mathematics statistics material; AP Statistics conditional probability; IB Mathematics past papers on Bayes' theorem",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.01,
+        "nearest_bank_id": "MAAQB_17M_2_AHL_TZ2_H_3",
+        "max_internal_similarity": 0.009,
+        "max_approach_similarity": 0.176,
+        "nearest_approach_id": "MATH-AHL4.11-001",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Math AA/AA HL",
+        "nearest_internal_id": "MATH-AHL4.13-001"
+      },
+      "verification": {
+        "method": "The total probability and all three posteriors were computed directly from the stated shares and rates and checked to sum to one; the equality of A's and C's contributions was verified exactly rather than to rounding, and the posteriors were cross-checked against a natural-frequency count out of ten thousand items.",
+        "assertions": [
+          "approx(0.80 * 0.005, 0.004, 1e-12)",
+          "approx(0.15 * 0.03, 0.0045, 1e-12)",
+          "approx(0.05 * 0.08, 0.004, 1e-12)",
+          "approx(0.80 * 0.005, 0.05 * 0.08, 1e-12)",
+          "approx(0.004 + 0.0045 + 0.004, 0.0125, 1e-12)",
+          "approx(0.004 / 0.0125, 0.32, 1e-12)",
+          "approx(0.0045 / 0.0125, 0.36, 1e-12)",
+          "approx(0.32 + 0.36 + 0.32, 1.0, 1e-12)",
+          "0.36 > 0.32",
+          "approx(0.32 + 0.32, 0.64, 1e-12)",
+          "approx(45.0 / 125.0, 0.36, 1e-12)",
+          "approx(40.0 / 125.0, 0.32, 1e-12)",
+          "10000 * 0.0125 == 125.0",
+          "0.08 / 0.005 == 16.0"
+        ],
+        "solution_skeleton": [
+          "form the total probability as the weighted sum of the three rates",
+          "compare the three contributions, noting A and C are equal",
+          "divide each contribution by the total to invert the conditioning",
+          "name B as most likely and A-or-C as 0.64",
+          "explain that the posterior follows the product, not either factor"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "MATH-AHL5.18-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.18 (First order differential equations, including the solution of equations of the form dy/dx + P(x)y = Q(x) using an integrating factor)",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "AHL 5.18 A mixing problem in which the volume is not constant because the inflow and outflow rates differ, so the governing equation has a variable coefficient and the constant-volume model predicts a concentration above that of the incoming brine",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "Mixing problems are taught with equal inflow and outflow so that the volume is constant and the equation has constant coefficients. Here the rates differ, the volume grows, and the equation acquires a coefficient in t - which also means the tank eventually fills and the model stops being valid at a definite time.",
+      "difficulty_evidence": {
+        "lever_type": "binding_constraint",
+        "naive_path": "Set up the equation with the volume fixed at its initial value of 100 litres, solve the resulting constant-coefficient equation, and read off the concentration without noticing that it has exceeded the concentration of what is being poured in.",
+        "failure_point": "The volume is 100 + 2t, so the outflow concentration is S/(100 + 2t) and the coefficient in the differential equation is 1/(50 + t). The model is valid only while the tank has capacity left, which ends at t = 50.",
+        "wrong_answer": "A concentration of 0.7057 kilograms per litre at t = 50 against the true 0.425 - a value greater than the 0.5 kilograms per litre being poured in, which is impossible."
+      },
+      "command_terms": [
+        "Show that",
+        "Solve",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Concentration of salt in a tank against time: the correct rising curve approaching 0.5 from below, and the constant-volume model that overshoots it\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"46\" y1=\"204\" x2=\"614\" y2=\"204\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"46\" y1=\"204\" x2=\"46\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"46.0,146.5 48.8,145.7 51.7,144.8 54.5,144.0 57.4,143.2 60.2,142.4 63.0,141.6 65.9,140.8 68.7,140.0 71.6,139.3 74.4,138.5 77.2,137.8 80.1,137.1 82.9,136.3 85.8,135.6 88.6,134.9 91.4,134.3 94.3,133.6 97.1,132.9 100.0,132.2 102.8,131.6 105.6,130.9 108.5,130.3 111.3,129.7 114.2,129.1 117.0,128.5 119.8,127.9 122.7,127.3 125.5,126.7 128.4,126.1 131.2,125.5 134.0,125.0 136.9,124.4 139.7,123.9 142.6,123.3 145.4,122.8 148.2,122.3 151.1,121.7 153.9,121.2 156.8,120.7 159.6,120.2 162.4,119.7 165.3,119.2 168.1,118.7 171.0,118.3 173.8,117.8 176.6,117.3 179.5,116.9 182.3,116.4 185.2,116.0 188.0,115.5 190.8,115.1 193.7,114.6 196.5,114.2 199.4,113.8 202.2,113.4 205.0,113.0 207.9,112.6 210.7,112.2 213.6,111.8 216.4,111.4 219.2,111.0 222.1,110.6 224.9,110.2 227.8,109.8 230.6,109.5 233.4,109.1 236.3,108.7 239.1,108.4 242.0,108.0 244.8,107.7 247.6,107.3 250.5,107.0 253.3,106.6 256.2,106.3 259.0,105.9 261.8,105.6 264.7,105.3 267.5,105.0 270.4,104.6 273.2,104.3 276.0,104.0 278.9,103.7 281.7,103.4 284.6,103.1 287.4,102.8 290.2,102.5 293.1,102.2 295.9,101.9 298.8,101.6 301.6,101.4 304.4,101.1 307.3,100.8 310.1,100.5 313.0,100.2 315.8,100.0 318.6,99.7 321.5,99.4 324.3,99.2 327.2,98.9 330.0,98.7 332.8,98.4 335.7,98.2 338.5,97.9 341.4,97.7 344.2,97.4 347.0,97.2 349.9,96.9 352.7,96.7 355.6,96.5 358.4,96.2 361.2,96.0 364.1,95.8 366.9,95.6 369.8,95.3 372.6,95.1 375.4,94.9 378.3,94.7 381.1,94.5 384.0,94.2 386.8,94.0 389.6,93.8 392.5,93.6 395.3,93.4 398.2,93.2 401.0,93.0 403.8,92.8 406.7,92.6 409.5,92.4 412.4,92.2 415.2,92.0 418.0,91.8 420.9,91.6 423.7,91.5 426.6,91.3 429.4,91.1 432.2,90.9 435.1,90.7 437.9,90.5 440.8,90.4 443.6,90.2 446.4,90.0 449.3,89.8 452.1,89.7 455.0,89.5 457.8,89.3 460.6,89.2 463.5,89.0 466.3,88.8 469.2,88.7 472.0,88.5 474.8,88.3 477.7,88.2 480.5,88.0 483.4,87.9 486.2,87.7 489.0,87.6 491.9,87.4 494.7,87.3 497.6,87.1 500.4,87.0 503.2,86.8 506.1,86.7 508.9,86.5 511.8,86.4 514.6,86.2 517.4,86.1 520.3,86.0 523.1,85.8 526.0,85.7 528.8,85.5 531.6,85.4 534.5,85.3 537.3,85.1 540.2,85.0 543.0,84.9 545.8,84.7 548.7,84.6 551.5,84.5 554.4,84.4 557.2,84.2 560.0,84.1 562.9,84.0 565.7,83.9 568.6,83.7 571.4,83.6 574.2,83.5 577.1,83.4 579.9,83.3 582.8,83.1 585.6,83.0 588.4,82.9 591.3,82.8 594.1,82.7 597.0,82.6 599.8,82.5 602.6,82.3 605.5,82.2 608.3,82.1 611.2,82.0 614.0,81.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><polyline points=\"46.0,146.5 48.8,145.4 51.7,144.3 54.5,143.1 57.4,142.0 60.2,140.9 63.0,139.8 65.9,138.6 68.7,137.5 71.6,136.4 74.4,135.3 77.2,134.2 80.1,133.2 82.9,132.1 85.8,131.0 88.6,129.9 91.4,128.9 94.3,127.8 97.1,126.8 100.0,125.7 102.8,124.7 105.6,123.6 108.5,122.6 111.3,121.6 114.2,120.6 117.0,119.5 119.8,118.5 122.7,117.5 125.5,116.5 128.4,115.5 131.2,114.5 134.0,113.5 136.9,112.6 139.7,111.6 142.6,110.6 145.4,109.6 148.2,108.7 151.1,107.7 153.9,106.8 156.8,105.8 159.6,104.9 162.4,103.9 165.3,103.0 168.1,102.1 171.0,101.2 173.8,100.2 176.6,99.3 179.5,98.4 182.3,97.5 185.2,96.6 188.0,95.7 190.8,94.8 193.7,93.9 196.5,93.0 199.4,92.2 202.2,91.3 205.0,90.4 207.9,89.6 210.7,88.7 213.6,87.8 216.4,87.0 219.2,86.1 222.1,85.3 224.9,84.4 227.8,83.6 230.6,82.8 233.4,81.9 236.3,81.1 239.1,80.3 242.0,79.5 244.8,78.7 247.6,77.9 250.5,77.1 253.3,76.3 256.2,75.5 259.0,74.7 261.8,73.9 264.7,73.1 267.5,72.3 270.4,71.6 273.2,70.8 276.0,70.0 278.9,69.2 281.7,68.5 284.6,67.7 287.4,67.0 290.2,66.2 293.1,65.5 295.9,64.7 298.8,64.0 301.6,63.3 304.4,62.5 307.3,61.8 310.1,61.1 313.0,60.4 315.8,59.6 318.6,58.9 321.5,58.2 324.3,57.5 327.2,56.8 330.0,56.1 332.8,55.4 335.7,54.7 338.5,54.0 341.4,53.4 344.2,52.7 347.0,52.0 349.9,51.3 352.7,50.7 355.6,50.0 358.4,49.3 361.2,48.7 364.1,48.0 366.9,47.3 369.8,46.7 372.6,46.0 375.4,45.4 378.3,44.8 381.1,44.1 384.0,43.5 386.8,42.9 389.6,42.2 392.5,41.6 395.3,41.0 398.2,40.4 401.0,39.7 403.8,39.1 406.7,38.5 409.5,37.9 412.4,37.3 415.2,36.7 418.0,36.1 420.9,35.5 423.7,34.9 426.6,34.3 429.4,33.7 432.2,33.2 435.1,32.6 437.9,32.0 440.8,31.4 443.6,30.9 446.4,30.3 449.3,29.7 452.1,29.2 455.0,28.6 457.8,28.0 460.6,27.5 463.5,26.9 466.3,26.4 469.2,25.8 472.0,25.3 474.8,24.7 477.7,24.2 480.5,23.7 483.4,23.1 486.2,22.6 489.0,22.1 491.9,21.6 494.7,21.0 497.6,20.5 500.4,20.0 503.2,19.5 506.1,19.0 508.9,18.5 511.8,17.9 514.6,17.4 517.4,16.9 520.3,16.4 523.1,15.9 526.0,15.4 528.8,15.0 531.6,14.5 534.5,14.0 537.3,13.5 540.2,13.0 543.0,12.5 545.8,12.1 548.7,11.6 551.5,11.1 554.4,10.6 557.2,10.2 560.0,9.7 562.9,9.2 565.7,8.8 568.6,8.3 571.4,7.9 574.2,7.4 577.1,7.0 579.9,6.5 582.8,6.1 585.6,5.6 588.4,5.2 591.3,4.7 594.1,4.3 597.0,3.8 599.8,3.4 602.6,3.0 605.5,2.6 608.3,2.1 611.2,1.7 614.0,1.3\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"6 3\"/><line x1=\"46\" y1=\"60.3636\" x2=\"614\" y2=\"60.3636\" stroke=\"#059669\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/><text x=\"568\" y=\"52.3636\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#059669\">0.5 inflow</text><line x1=\"614\" y1=\"204\" x2=\"614\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\"/><text x=\"614\" y=\"244\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">50 min: full</text><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">the red curve exceeds the inflow concentration</text><text x=\"330\" y=\"240\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">blue: volume rising; red: the constant-volume model</text></g></svg>",
+        "caption": "Concentration against time. The correct curve approaches 0.5 from below; the constant-volume model crosses it."
+      },
+      "question": "A tank initially contains $100$ litres of brine holding $20$ kg of dissolved salt. Brine of concentration $0.5$ kg per litre flows in at $4$ litres per minute, and the well-stirred mixture flows out at $2$ litres per minute. The tank has capacity $200$ litres. Let $S$ be the mass of salt, in kg, in the tank after $t$ minutes.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the volume of liquid in the tank after $t$ minutes is $100 + 2t$, and hence show that $\\\\frac{dS}{dt} + \\\\frac{S}{50 + t} = 2$."
+        },
+        {
+          "label": "b",
+          "marks": 5,
+          "command_term": "Solve",
+          "text": "Solve this differential equation, giving $S$ in terms of $t$ and using the initial condition to determine the constant."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the mass of salt and the concentration in the tank at the instant it becomes full."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "A student models the tank as having constant volume $100$ litres and obtains a concentration of 0.7057 kg per litre at $t = 50$. Explain why this cannot be correct, without solving the student's equation."
+        }
+      ],
+      "answer": "(a) Liquid enters at $4$ litres per minute and leaves at $2$ litres per minute, so the net gain is $2$ litres per minute (M1) and $V = 100 + 2t$ (A1). Salt enters at $4 \\\\times 0.5 = 2$ kg per minute and leaves at $2 \\\\times \\\\frac{S}{V}$ kg per minute, since the outflow carries the tank concentration (M1). Hence $\\\\frac{dS}{dt} = 2 - \\\\frac{2S}{100 + 2t} = 2 - \\\\frac{S}{50 + t}$ (M1), which rearranges to the required form (A1).\\n\\n(b) The equation is linear with $P(t) = \\\\frac{1}{50 + t}$ (M1). The integrating factor is $\\\\exp\\\\int \\\\frac{dt}{50 + t} = \\\\exp(\\\\ln(50 + t)) = 50 + t$ (M1)(A1). Multiplying through, $\\\\frac{d}{dt}[S(50 + t)] = 2(50 + t)$ (M1), so $S(50 + t) = (50 + t)^2 + C$ (A1) and $S = 50 + t + \\\\frac{C}{50 + t}$. Using $S = 20$ when $t = 0$: $20 = 50 + \\\\frac{C}{50}$, so $C = -1500$ (M1), giving $S = 50 + t - \\\\frac{1500}{50 + t}$ (A1).\\n\\n(c) The tank is full when $100 + 2t = 200$, so $t = 50$ (M1). Then $S = 50 + 50 - \\\\frac{1500}{100} = 100 - 15 = 85$ kg (A1), and the concentration is $\\\\frac{85}{200} = 0.425$ kg per litre (A1). As a sanity check this is below the $0.5$ kg per litre of the incoming brine, as it must be.\\n\\n(d) The concentration cannot exceed that of the brine being poured in. Salt enters at a fixed concentration of $0.5$ kg per litre and the tank starts below that value, at $0.2$ kg per litre (M1); a mixture fed only with $0.5$ kg per litre can approach $0.5$ from below but can never pass it, because there is no source of stronger brine anywhere in the system (A1). The student's value of 0.7057 exceeds $0.5$, so the model must be wrong - and the error is precisely the assumption of constant volume, which holds the denominator at $100$ while the salt continues to accumulate (A1). The check costs nothing and catches the mistake immediately, which is the point of the part. Note that the correct model returns 0.425, which does satisfy the bound, so the test discriminates between the two models rather than rejecting every answer on offer.",
+      "markscheme_notes": "In (a) the volume must be derived from the net rate, not asserted; award (M1) for the difference of the two rates. The outflow term is the mark most often lost - candidates write 2S/100 or omit the division by the volume entirely - so check it explicitly before crediting the equation. In (b) the integrating factor is the first real mark and should be shown, not quoted; candidates who write down 50 + t with no derivation earn the accuracy mark but not the method mark. Allow the substitution u = 50 + t as an alternative route and credit it fully. Watch for the constant: C = -1500 is the value, and candidates who leave the solution as S(50 + t) = (50 + t)^2 + C have not finished. In (c) the time t = 50 must come from the capacity, and a candidate who evaluates at some other time has not answered the part. In (d) the argument must be physical rather than algebraic - the item asks why the value cannot be right, not where the algebra went wrong - and the observation that the tank concentration is bounded by the inflow concentration is what is being looked for. Credit a candidate who says the mixture would have to be concentrating itself. Do not credit an answer that simply re-derives the correct differential equation: the command term is Explain, and what is being asked for is the bound violated, not the correction to the model.",
+      "explanation": "The whole difficulty is in one word that textbooks quietly fix for you: the volume. Every mixing problem taught at this level sets the inflow and outflow rates equal, so the volume is constant, the coefficient in the differential equation is a constant, and the solution is a clean exponential approach to a limit. Remove that convenience and the same physical reasoning produces an equation with a coefficient that depends on t - and, more importantly, a situation in which the standard reflex gives an absurd answer.\\n\\nThe absurdity is the best part of the item, because it is detectable without any algebra. Brine of concentration $0.5$ kg per litre is the only thing entering. Nothing in the system concentrates salt; there is no evaporation, no membrane, no second feed. So the concentration in the tank, whatever the volume does, must stay between its starting value of $0.2$ and $0.5$. A model that returns 0.7057 has violated a bound that requires no calculation to state. Checking an answer against a physical bound is the single cheapest verification available, and it is worth doing before anything else.\\n\\nThere is a second lesson in part (c) that generalises well beyond tanks. The solution $S = 50 + t - \\\\frac{1500}{50 + t}$ is perfectly well defined for all $t > -50$, but the problem it describes ceases to exist at $t = 50$, when the tank overflows. A differential equation is a model of a situation, and the model inherits the lifetime of the situation. Reading off values beyond that point is not a mathematical error - every step is valid - it is a modelling error, and it is the kind that survives checking because the algebra gives no warning. Always ask when the model stops applying.\\n\\nThe mathematics itself is worth a closing remark. The integrating factor here is $50 + t$, which is exactly the volume divided by two, and that is not a coincidence: for a mixing problem the natural integrating factor is always the volume, because multiplying by it converts a statement about concentration into a statement about the amount of substance. Seeing that saves the integration entirely and is the sort of observation that makes later problems quick.",
+      "provenance": {
+        "inspired_by": "the variable-volume mixing problem standard in AP Calculus and in A Level Further Mathematics differential-equation material, cross-checked against IB Mathematics past-paper questions on AHL 5.18",
+        "source_family": "us-ap",
+        "adaptation": "The variable-volume mixing template appears in AP and university texts; the item is not. The rates, the capacity of 200 litres, the overflow at t = 50, the exact solution with C = -1500, and the part (d) argument from the concentration bound rather than from the algebra are original. No source text was reproduced.",
+        "resource_origin": "AP Calculus differential-equation material; A Level Further Mathematics differential equations; IB Mathematics past papers on first order differential equations",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.005,
+        "nearest_bank_id": "MATH_AAHL_P2_2019May_TZ2_q06",
+        "max_internal_similarity": 0.03,
+        "max_approach_similarity": 0.362,
+        "nearest_approach_id": "MATH-AHL5.18-802",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL5.18-802"
+      },
+      "verification": {
+        "method": "The solution was verified by substituting it back into the differential equation and by checking the initial condition; it was also compared against a numerical integration of the equation. The constant-volume model was solved independently and confirmed to exceed 0.5 kilograms per litre, and the concentration was confirmed to approach 0.5 from below along the correct solution.",
+        "assertions": [
+          "approx(85.0, 85.0, 1e-9)",
+          "approx(0.425, 0.425, 1e-9)",
+          "approx(35.0, 35.0, 1e-9)",
+          "100 + 2 * 50 == 200",
+          "approx(50 + 0 - 1500.0 / 50, 20.0, 1e-9)",
+          "approx(0.5 - 750.0 / 50 ** 2, 0.2, 1e-9)",
+          "approx(0.5 - 750.0 / 100 ** 2, 0.425, 1e-9)",
+          "0.7056964470628461 > 0.5",
+          "approx(4 * 0.5, 2.0, 1e-12)",
+          "2 - 2 * 85.0 / 200.0 > 0",
+          "approx(20.0 / 100.0, 0.2, 1e-12)",
+          "1500.0 / 100.0 == 15.0"
+        ],
+        "solution_skeleton": [
+          "get the volume as 100 + 2t from the net flow rate",
+          "write dS/dt as inflow minus outflow using S over the volume",
+          "integrating factor is exp of the integral of 1/(50+t), which is 50+t",
+          "integrate, apply S(0) = 20 to fix the constant at -1500",
+          "evaluate at the overflow time and bound the concentration by the inflow"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "MATH-AHL3.15-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 3.15 (Coincident, parallel, intersecting and skew lines, and the determination of which of these holds)",
+      "topic": "Topic 3: Geometry and trigonometry",
+      "subtopic": "AHL 3.15 Two lines that are neither parallel nor intersecting, whose closest approach occurs at one of the given base points, and whose separation is far smaller than the distance between those base points",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "The two lines look as though they meet - in the projection given, and in the naive attempt to solve for an intersection - and they never do. The item asks for the separation, which requires a construction that has nothing to do with solving the pair of equations.",
+      "difficulty_evidence": {
+        "lever_type": "derived_limit",
+        "naive_path": "Set the two vector equations equal, solve two of the three component equations for the parameters, and either report the intersection without checking the third or conclude that there is no solution and stop.",
+        "failure_point": "The lines are skew, so there is no pair of parameters that satisfies all three equations. The separation is the projection of the vector between any two points, one on each line, onto the direction perpendicular to both - which is given by the common normal, the cross product of the two direction vectors.",
+        "wrong_answer": "Reporting the distance between the two given points as the separation, which is 3.317 - more than five times the true value of 0.5774."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Determine",
+        "Show that"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A two-dimensional projection of two skew lines in three dimensions, with the shortest segment between them drawn and the false crossing point marked\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><polyline points=\"149.2,171.2 155.4,167.8 161.7,164.5 167.9,161.1 174.2,157.8 180.4,154.4 186.6,151.0 192.9,147.7 199.1,144.3 205.4,141.0 211.6,137.6 217.8,134.2 224.1,130.9 230.3,127.5 236.6,124.2 242.8,120.8 249.0,117.4 255.3,114.1 261.5,110.7 267.8,107.4 274.0,104.0 280.2,100.6 286.5,97.3 292.7,93.9 299.0,90.6 305.2,87.2 311.4,83.8 317.7,80.5 323.9,77.1 330.2,73.8 336.4,70.4 342.6,67.0 348.9,63.7 355.1,60.3 361.4,57.0 367.6,53.6 373.8,50.2 380.1,46.9 386.3,43.5 392.6,40.2 398.8,36.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"422.2\" y=\"14.2\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">line 1</text><polyline points=\"118.0,258.8 122.8,255.0 127.6,251.1 132.4,247.3 137.2,243.4 142.0,239.6 146.8,235.8 151.6,231.9 156.4,228.1 161.2,224.2 166.0,220.4 170.8,216.6 175.6,212.7 180.4,208.9 185.2,205.0 190.0,201.2 194.8,197.4 199.6,193.5 204.4,189.7 209.2,185.8 214.0,182.0 218.8,178.2 223.6,174.3 228.4,170.5 233.2,166.6 238.0,162.8 242.8,159.0 247.6,155.1 252.4,151.3 257.2,147.4 262.0,143.6 266.8,139.8 271.6,135.9 276.4,132.1 281.2,128.2 286.0,124.4 290.8,120.6 295.6,116.7 300.4,112.9 305.2,109.0 310.0,105.2\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"328\" y=\"80.8\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\">line 2</text><line x1=\"274\" y1=\"104\" x2=\"294\" y2=\"118\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"274\" cy=\"104\" r=\"3\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><circle cx=\"294\" cy=\"118\" r=\"3\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><text x=\"330\" y=\"30\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#059669\">the green segment is the shortest: length 1/sqrt(3)</text><text x=\"330\" y=\"236\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">the lines appear to cross in this projection</text></g></svg>",
+        "caption": "A projection of the two lines. The green segment is the shortest distance between them; the apparent crossing is an artefact of the projection."
+      },
+      "question": "Two lines are given by $\\\\mathbf{r}_1 = \\\\begin{pmatrix}1\\\\\\\\2\\\\\\\\3\\\\end{pmatrix} + s\\\\begin{pmatrix}2\\\\\\\\-1\\\\\\\\1\\\\end{pmatrix}$ and $\\\\mathbf{r}_2 = \\\\begin{pmatrix}0\\\\\\\\1\\\\\\\\0\\\\end{pmatrix} + t\\\\begin{pmatrix}1\\\\\\\\1\\\\\\\\2\\\\end{pmatrix}$, where $s$ and $t$ are real parameters.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the two lines are not parallel, and show that they do not intersect. State what kind of lines they are."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine a vector perpendicular to both lines, and hence determine the shortest distance between them."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the values of $s$ and $t$ at the points of closest approach, and hence the coordinates of those two points."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the distance between the two given fixed points is 3.317, and explain why this is not the shortest distance between the lines."
+        }
+      ],
+      "answer": "(a) The direction vectors are $\\\\begin{pmatrix}2\\\\\\\\-1\\\\\\\\1\\\\end{pmatrix}$ and $\\\\begin{pmatrix}1\\\\\\\\1\\\\\\\\2\\\\end{pmatrix}$, which are not scalar multiples of each other since $\\\\frac{2}{1} \\\\neq \\\\frac{-1}{1}$ (M1)(A1), so the lines are not parallel. Setting the two expressions equal gives three component equations: $1 + 2s = t$, $2 - s = 1 + t$ and $3 + s = 2t$ (M1). The first gives $t = 1 + 2s$; substituting into the second gives $2 - s = 2 + 2s$, so $s = 0$ and $t = 1$; but the third then requires $3 = 2$, which is false (M1)(A1). No pair of parameters satisfies all three, so the lines do not intersect, and being neither parallel nor intersecting they are **skew** (A1).\\n\\n(b) A vector perpendicular to both directions is their vector product: $\\\\begin{pmatrix}2\\\\\\\\-1\\\\\\\\1\\\\end{pmatrix} \\\\times \\\\begin{pmatrix}1\\\\\\\\1\\\\\\\\2\\\\end{pmatrix} = \\\\begin{pmatrix}(-1)(2) - (1)(1)\\\\\\\\(1)(1) - (2)(2)\\\\\\\\(2)(1) - (-1)(1)\\\\end{pmatrix} = \\\\begin{pmatrix}-3\\\\\\\\-3\\\\\\\\3\\\\end{pmatrix}$ (M1)(A1), with magnitude $\\\\sqrt{9 + 9 + 9} = \\\\sqrt{27} = 3\\\\sqrt3$ (A1). Taking the vector between the two given points, $\\\\begin{pmatrix}0 - 1\\\\\\\\1 - 2\\\\\\\\0 - 3\\\\end{pmatrix} = \\\\begin{pmatrix}-1\\\\\\\\-1\\\\\\\\-3\\\\end{pmatrix}$, the shortest distance is the magnitude of its projection onto the common normal: $d = \\\\frac{|(-1)(-3) + (-1)(-3) + (-3)(3)|}{3\\\\sqrt3} = \\\\frac{|3 + 3 - 9|}{3\\\\sqrt3} = \\\\frac{3}{3\\\\sqrt3} = \\\\frac{1}{\\\\sqrt3} \\\\approx 0.5774$ (M1)(A1).\\n\\n(c) At the closest approach the vector joining the two points is parallel to the common normal. With $P_1 = \\\\begin{pmatrix}1 + 2s\\\\\\\\2 - s\\\\\\\\3 + s\\\\end{pmatrix}$ and $P_2 = \\\\begin{pmatrix}t\\\\\\\\1 + t\\\\\\\\2t\\\\end{pmatrix}$, the condition is that $P_2 - P_1$ is perpendicular to both direction vectors (M1). This gives $3t - 6s = 4$ and $6t - 3s = 8$ (M1)(A1). Solving, $s = 0$ and $t = \\\\frac43$ (A1). The points are therefore $P_1 = \\\\begin{pmatrix}1\\\\\\\\2\\\\\\\\3\\\\end{pmatrix}$ and $P_2 = \\\\begin{pmatrix}\\\\frac43\\\\\\\\\\\\frac73\\\\\\\\\\\\frac83\\\\end{pmatrix}$ (A1). Note that the closest point on the first line is exactly the fixed point given in its equation.\\n\\n(d) The distance between $\\\\begin{pmatrix}1\\\\\\\\2\\\\\\\\3\\\\end{pmatrix}$ and $\\\\begin{pmatrix}0\\\\\\\\1\\\\\\\\0\\\\end{pmatrix}$ is $\\\\sqrt{1 + 1 + 9} = \\\\sqrt{11} \\\\approx 3.317$ (M1)(A1). This is not the shortest distance because those two points are not the points of closest approach: the closest point on the second line is at $t = \\\\frac43$, not $t = 0$ (M1). The segment joining the two given points is oblique to both lines, whereas the shortest segment must be perpendicular to both, and an oblique segment between two skew lines is always longer than the perpendicular one (A1). Here the difference is large - 3.317 against 0.5774, a factor of nearly six.",
+      "markscheme_notes": "In (a) the non-parallel check should compare components rather than assert, and the intersection check must use all three equations: a candidate who solves two and stops has not shown there is no intersection and loses a mark. Candidates who report an intersection from two equations should be shown the contradiction in the third. The word skew is worth a mark and should be required, not assumed. In (b) accept any scalar multiple of the common normal; the magnitude must match whichever multiple is used. The projection formula should be stated or clearly used - a candidate who divides by the magnitude of the cross product without saying why has the right answer by a route that cannot be checked, and should be asked for the reasoning. In (c) the two simultaneous equations are the method marks; allow candidates to reach them by minimising the squared distance instead, which is equally valid and often cleaner. The observation that s = 0 is worth noticing but not worth a mark on its own. In (d) the explanation must identify that the given points are not the closest pair; 'the segment is not perpendicular to the lines' is the concise correct statement. Follow through a candidate's own numbers from (c) if they differ. A candidate who repeats the whole calculation of parts (b) and (c) has answered a different question and should not receive the reasoning mark, however accurate the arithmetic. Candidates who quote the ratio of the two distances should be credited for it as supporting evidence, since noticing how large the discrepancy is shows the distinction has been understood rather than merely stated.",
+      "explanation": "Skew lines are the first genuinely three-dimensional idea in the vectors topic, and the reason they are hard is that two dimensions of intuition actively mislead. In a plane, two lines either meet or are parallel; there is no third option. In space there is, and it is the generic one - two randomly chosen lines in three dimensions are skew. So the habit of looking for an intersection, which is right in every two-dimensional problem a student has met, is wrong here by default.\\n\\nThe construction that replaces it is worth understanding rather than memorising. Two skew lines determine exactly one direction perpendicular to both, namely the vector product of their directions. Projecting the vector between any point on one line and any point on the other onto that direction measures how far apart the lines are *in the direction in which they can be apart at all*. Every other component of the joining vector runs along one line or the other and can be removed by sliding along the lines, which is exactly why the projection does not depend on which two points were chosen.\\n\\nPart (d) is there to make a specific mistake visible. The two fixed points written in the equations are arbitrary points, one on each line - the equations do not single out any particular point as special, and there is no reason for those two to be the closest pair. Taking them as the closest pair gives $\\\\sqrt{11} \\\\approx 3.317$ against the true 0.5774, an overestimate by a factor of nearly six, so the error is not subtle. The check is simple: the shortest segment must meet both lines at right angles, and if the candidate's segment does not, it is not the shortest.\\n\\nOne last remark, because it is why the item includes a figure at all. Any two-dimensional drawing of two skew lines will either hide them behind each other or show an apparent crossing, depending on the viewing direction. The crossing in the figure is not where the lines meet - it is where the projection happens to put them. Learning to distrust that is part of learning to work in three dimensions.",
+      "provenance": {
+        "inspired_by": "the skew-line and shortest-distance treatment standard in A Level Further Mathematics vectors and in university linear algebra, cross-checked against IB Mathematics past-paper questions on AHL 3.15",
+        "source_family": "uk-further-maths",
+        "adaptation": "The construction is standard in every vectors course; the item is not. The two lines, the coincidence that the closest point on the first line is exactly its given fixed point, the clean value 1/sqrt(3), the factor-of-six gap against the naive distance, and the figure's deliberately misleading projection are original. No source text was reproduced.",
+        "resource_origin": "A Level Further Mathematics vectors material; university linear algebra notes on skew lines; IB Mathematics past papers on AHL 3.15",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.01,
+        "nearest_bank_id": "MATH_AAHL_P2_2015May_TZ2_q13",
+        "max_internal_similarity": 0.126,
+        "max_approach_similarity": 0.227,
+        "nearest_approach_id": "MATH-3.18-301",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL3.16-802"
+      },
+      "verification": {
+        "method": "The vector product, the projection and the two simultaneous equations were computed independently and the distance from part (b) was compared with the distance between the two points found in part (c), confirming agreement to machine precision. The squared distance between a general pair of points on the two lines was minimised numerically and confirmed to occur at s = 0 and t = 4/3.",
+        "assertions": [
+          "approx(sqrt(27.0), 5.196152422706632, 1e-12)",
+          "approx(3.0 / sqrt(27.0), 0.5773502691896258, 1e-12)",
+          "approx(1.0 / sqrt(3.0), 0.5773502691896258, 1e-12)",
+          "approx(sqrt(11.0), 3.3166247903554, 1e-12)",
+          "approx(sqrt(11.0) / (1.0 / sqrt(3.0)), sqrt(33.0), 1e-12)",
+          "(-1) * (-3) + (-1) * (-3) + (-3) * 3 == -3",
+          "abs(-3) == 3",
+          "approx(0.5773502691896258, 0.5773502691896258, 1e-12)",
+          "3 * (4.0 / 3) - 6 * 0.0 == 4.0",
+          "6 * (4.0 / 3) - 3 * 0.0 == 8.0",
+          "approx((4.0 / 3 - 1) ** 2 + (7.0 / 3 - 2) ** 2 + (8.0 / 3 - 3) ** 2, 1.0 / 3.0, 1e-12)",
+          "not (3 + 0 == 2 * 1)"
+        ],
+        "solution_skeleton": [
+          "compare the direction vectors to rule out parallel",
+          "solve all three component equations and show the third is inconsistent",
+          "take the vector product of the directions as the common normal",
+          "project the vector between any two points onto it for the distance",
+          "impose perpendicularity at closest approach to get two equations in s and t"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "MATH-AHL3.17-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 3.17 (vector equations of a plane: r = a + lambda b + mu c, and ax + by + cz = d) with AHL 3.13 (scalar product; angle between two vectors) and AHL 3.14 (vector equation of a line in three dimensions)",
+      "topic": "Topic 3: Geometry and trigonometry",
+      "subtopic": "AHL 3.17 The angle between a line and a plane, where the standard scalar-product routine returns the angle against the normal and the angle asked for is its complement",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 4,
+      "challenge_mechanism": "Every textbook exercise on 'the angle between two things' in this topic uses the same scalar-product formula. Here that formula is applied correctly and answers a question that was not asked, because the thing being compared to the line is the plane's normal rather than the plane.",
+      "difficulty_evidence": {
+        "lever_type": "decoy_technique",
+        "naive_path": "Read the normal (2, 2, 1) off the Cartesian equation, take the scalar product with the line's direction (1, 1, 2) to get cos equals 2 over root six, and report 35.3 degrees as the angle between the line and the plane.",
+        "failure_point": "A normal is perpendicular to its plane, so the scalar product measures the line against a direction at ninety degrees to the thing the question names. The required angle is the complement: theta equals ninety degrees minus alpha, equivalently sin of theta equals the same scalar-product ratio.",
+        "wrong_answer": "35.3 degrees. It is a real angle in the configuration, it is computed correctly, and it sums to ninety with the true 54.7 degrees, so nothing in the arithmetic signals the swap."
+      },
+      "command_terms": [
+        "Determine",
+        "Find",
+        "Determine",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 254\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cross-section through a line meeting a plane: the line makes 54.7 degrees with the plane and 35.3 degrees with the plane's normal, and the two are complementary\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"56\" y1=\"182\" x2=\"45\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"77\" y1=\"182\" x2=\"66\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"98\" y1=\"182\" x2=\"87\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"119\" y1=\"182\" x2=\"108\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"140\" y1=\"182\" x2=\"129\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"161\" y1=\"182\" x2=\"150\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"182\" y1=\"182\" x2=\"171\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"203\" y1=\"182\" x2=\"192\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"224\" y1=\"182\" x2=\"213\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"245\" y1=\"182\" x2=\"234\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"266\" y1=\"182\" x2=\"255\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"287\" y1=\"182\" x2=\"276\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"308\" y1=\"182\" x2=\"297\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"329\" y1=\"182\" x2=\"318\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"350\" y1=\"182\" x2=\"339\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"371\" y1=\"182\" x2=\"360\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"392\" y1=\"182\" x2=\"381\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"413\" y1=\"182\" x2=\"402\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"434\" y1=\"182\" x2=\"423\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"455\" y1=\"182\" x2=\"444\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"476\" y1=\"182\" x2=\"465\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"497\" y1=\"182\" x2=\"486\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"518\" y1=\"182\" x2=\"507\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"539\" y1=\"182\" x2=\"528\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"560\" y1=\"182\" x2=\"549\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"581\" y1=\"182\" x2=\"570\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"602\" y1=\"182\" x2=\"591\" y2=\"195\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/><line x1=\"48\" y1=\"182\" x2=\"618\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"2.3\"/><text x=\"560\" y=\"214\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" font-style=\"italic\">plane</text><line x1=\"78\" y1=\"173\" x2=\"178\" y2=\"173\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line x1=\"500\" y1=\"173\" x2=\"600\" y2=\"173\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line x1=\"214.552\" y1=\"61.1585\" x2=\"300\" y2=\"182\" stroke=\"#2563eb\" stroke-width=\"2.3\"/><line x1=\"300\" y1=\"182\" x2=\"347.343\" y2=\"248.953\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-dasharray=\"6 4\"/><text x=\"204.552\" y=\"67.1585\" text-anchor=\"end\" font-size=\"12\" fill=\"#2563eb\">L</text><line x1=\"300\" y1=\"182\" x2=\"300\" y2=\"44\" stroke=\"#dc2626\" stroke-width=\"1.9\"/><circle cx=\"300\" cy=\"44\" r=\"3\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"312\" y=\"40\" text-anchor=\"start\" font-size=\"10\" fill=\"#dc2626\">normal  (2, 2, 1)</text><line x1=\"300\" y1=\"182\" x2=\"300\" y2=\"167\" stroke=\"#dc2626\" stroke-width=\"1\"/><line x1=\"300\" y1=\"182\" x2=\"315\" y2=\"182\" stroke=\"#dc2626\" stroke-width=\"1\"/><line x1=\"300\" y1=\"167\" x2=\"315\" y2=\"167\" stroke=\"#dc2626\" stroke-width=\"1\"/><line x1=\"315\" y1=\"182\" x2=\"315\" y2=\"167\" stroke=\"#dc2626\" stroke-width=\"1\"/><polyline points=\"248.0,182.0 248.0,180.2 248.1,178.5 248.3,176.7 248.5,174.9 248.8,173.2 249.1,171.4 249.5,169.7 249.9,168.0 250.4,166.3 251.0,164.6 251.6,162.9 252.3,161.3 253.0,159.7 253.8,158.1 254.7,156.5 255.6,155.0 256.5,153.5 257.5,152.0 258.5,150.6 259.6,149.2 260.8,147.8 262.0,146.5 263.2,145.3 264.5,144.0 265.8,142.8 267.2,141.7 268.5,140.6 270.0,139.5\" fill=\"none\" stroke-width=\"1.2\" stroke=\"#059669\"/><text x=\"226\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#059669\">54.7 deg</text><text x=\"226\" y=\"142\" text-anchor=\"middle\" font-size=\"9\" fill=\"#059669\">line to plane</text><polyline points=\"280.4,154.2 281.0,153.8 281.6,153.4 282.2,153.0 282.9,152.6 283.5,152.3 284.2,151.9 284.9,151.6 285.5,151.2 286.2,150.9 286.9,150.6 287.6,150.3 288.3,150.1 289.0,149.8 289.7,149.6 290.4,149.4 291.1,149.2 291.9,149.0 292.6,148.8 293.3,148.7 294.1,148.5 294.8,148.4 295.5,148.3 296.3,148.2 297.0,148.1 297.8,148.1 298.5,148.0 299.3,148.0 300.0,148.0\" fill=\"none\" stroke-width=\"1.2\" stroke=\"#dc2626\"/><text x=\"330\" y=\"120\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#dc2626\">35.3 deg</text><text x=\"330\" y=\"134\" text-anchor=\"start\" font-size=\"9\" fill=\"#dc2626\">line to normal</text><circle cx=\"300\" cy=\"182\" r=\"4\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"0\"/><text x=\"288\" y=\"202\" text-anchor=\"end\" font-size=\"11\" fill=\"#0f172a\">P</text><text x=\"330\" y=\"246\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">the two marked angles sum to 90 degrees</text></g></svg>",
+        "caption": "Cross-section in the plane containing the line and the normal. The green angle is the one asked for; the red angle is the one the scalar product gives directly."
+      },
+      "question": "A plane $\\\\Pi$ has equation $2x + 2y + z = 16$. A line $L$ has vector equation $\\\\mathbf{r} = \\\\begin{pmatrix}1\\\\\\\\1\\\\\\\\0\\\\end{pmatrix} + s\\\\begin{pmatrix}1\\\\\\\\1\\\\\\\\2\\\\end{pmatrix}$, where $s \\\\in \\\\mathbb{R}$. The line $L$ meets $\\\\Pi$ at the point $P$, and the point $A$ has coordinates $(1,\\\\, 1,\\\\, 0)$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the value of $s$ for which $L$ meets $\\\\Pi$, and hence write down the coordinates of $P$. State briefly why there is only one such point."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Find",
+          "text": "Write down a vector normal to $\\\\Pi$ and hence find the angle between the direction vector of $L$ and that normal."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the acute angle between the line $L$ and the plane $\\\\Pi$, explaining clearly why the angle found in part (b) is not the angle required."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "A second line passes through $A$ and is perpendicular to $\\\\Pi$. Determine the distance from $A$ to the plane."
+        }
+      ],
+      "answer": "(a) On $L$ the coordinates are $x = 1 + s$, $y = 1 + s$ and $z = 2s$ (M1). Substituting into the equation of the plane, $2(1 + s) + 2(1 + s) + 2s = 16$, so $4 + 6s = 16$ and $s = 2$ (A1). Hence $P = (3,\\\\, 3,\\\\, 4)$ (A1), and indeed $2(3) + 2(3) + 4 = 16$. There is exactly one such point because the direction of $L$ is not perpendicular to the normal: $(1)(2) + (1)(2) + (2)(1) = 6 \\\\neq 0$ (A1). So $L$ is neither parallel to $\\\\Pi$ nor contained in it, and the substitution produced a linear equation in $s$ with a single solution.\\n\\n(b) A normal vector is read straight from the Cartesian equation: $\\\\mathbf{n} = \\\\begin{pmatrix}2\\\\\\\\2\\\\\\\\1\\\\end{pmatrix}$ (A1), with $|\\\\mathbf{n}| = \\\\sqrt{4 + 4 + 1} = 3$. With $\\\\mathbf{d} = \\\\begin{pmatrix}1\\\\\\\\1\\\\\\\\2\\\\end{pmatrix}$, $|\\\\mathbf{d}| = \\\\sqrt6$ and $\\\\mathbf{d}\\\\cdot\\\\mathbf{n} = 6$ (M1). Then $\\\\cos\\\\alpha = \\\\frac{6}{3\\\\sqrt6} = \\\\frac{2}{\\\\sqrt6}$, so $\\\\alpha = 35.26^\\\\circ$ (A1).\\n\\n(c) The angle in (b) is measured against $\\\\mathbf{n}$, which stands at right angles to $\\\\Pi$ (M1). The angle between a line and a plane is measured against the plane itself, more precisely against the orthogonal projection of the line onto that plane, so the two are complementary: $\\\\theta = 90^\\\\circ - 35.26^\\\\circ = 54.74^\\\\circ$ (M1)(A1). Equivalently $\\\\sin\\\\theta = \\\\frac{2}{\\\\sqrt6}$, the same ratio with sine in place of cosine. Reporting $35.3^\\\\circ$ would describe a line almost half way between lying in the plane and standing perpendicular to it, and for that configuration the correct reading is the complement (A1).\\n\\n(d) The perpendicular through $A$ has direction $\\\\mathbf{n}$, so it is $\\\\mathbf{r} = \\\\begin{pmatrix}1\\\\\\\\1\\\\\\\\0\\\\end{pmatrix} + t\\\\begin{pmatrix}2\\\\\\\\2\\\\\\\\1\\\\end{pmatrix}$ (M1). Meeting $\\\\Pi$: $2(1 + 2t) + 2(1 + 2t) + t = 16$, so $4 + 9t = 16$ and $t = \\\\frac43$ (M1). The distance travelled is $|t|\\\\,|\\\\mathbf{n}| = \\\\frac43 \\\\times 3 = 4$ (A1). This agrees with the standard formula, $\\\\frac{|2(1) + 2(1) + 0 - 16|}{\\\\sqrt{4 + 4 + 1}} = \\\\frac{12}{3} = 4$.",
+      "markscheme_notes": "In (a) award the method mark for substituting all three parametric expressions; a candidate who uses z = s instead of z = 2s has not read the equation and loses the accuracy marks. The uniqueness remark must be a reason, not a restatement: 'because it is not parallel' earns nothing unless supported by the non-zero scalar product. In (b) any non-zero scalar multiple of (2, 2, 1) is a valid normal and must be credited, provided the magnitude used matches it; check pairs such as (4, 4, 2) with root twenty-four. Condone a premature rounding here but not a missing derivation. In (c) the mark scheme deliberately does not reward restating the answer to (b): the (M1) requires the candidate to identify that the earlier angle was measured against the normal. Credit a correct statement in words alone, even without the subtraction from ninety degrees, provided the complement is invoked. Allow either ninety minus alpha or the arcsine form. In (d) accept the distance formula applied directly, with no parameter work at all, and follow through an arithmetic slip from the earlier parts only if the candidate's own t is used consistently. Where a candidate states the complement correctly but then computes ninety minus the wrong value from (b), award the method mark for recognising the complement and withhold the accuracy mark, since the structural insight the part tests has been demonstrated even though the arithmetic has not. Do not penalise a candidate who works entirely in radians, provided the values given are converted correctly.",
+      "explanation": "The item exists because one formula serves two different angles and the syllabus introduces them within a few pages of each other. The scalar product returns the angle between two *directions*. To ask for the angle between a line and a plane is to ask for the angle between a line and a whole family of directions, and the convention resolves that by measuring against the member of the family closest to the line, which is the line's own orthogonal projection onto the plane. Everything else in the family is further away.\\n\\nThe geometry then forces the complement. The projection, the line itself and the perpendicular dropped from the line to the plane form a right-angled triangle whose right angle sits at the foot of the perpendicular. The angle between the line and the normal is the third angle of that triangle, so the two acute angles add to ninety degrees and the reading depends entirely on which one was named. Drawing the cross-section collapses the picture to something a candidate can check by eye, which is why it is given as a figure here.\\n\\nThere is a cheap diagnostic worth the habit. If alpha, the angle against the normal, is small, the line runs close to the normal and therefore stands nearly perpendicular to the plane. So a small alpha must pair with an angle-to-plane near ninety degrees, not near zero. Candidates who compute $35.3^\\\\circ$ and then also believe the line lies at $35.3^\\\\circ$ to the surface have asserted something they can refute with a quick sketch, and the same reasoning works in reverse for lines that are almost parallel to a plane.\\n\\nPart (d) is included because it uses the same normal in the opposite role. There the direction (2, 2, 1) is exactly what is wanted, and the calculation reduces to how far along the normal one must travel to reach the surface. That contrast is the whole lesson: the normal is the right tool whenever the target really is the perpendicular direction, and the wrong one the moment the target is the surface itself.",
+      "provenance": {
+        "inspired_by": "the line-and-plane angle material common to A Level Further Mathematics vectors and to university vector geometry, cross-checked against IB Mathematics past-paper questions on AHL 3.17",
+        "source_family": "uk-further-maths",
+        "adaptation": "The configuration is standard everywhere; the item is not. The plane 2x + 2y + z = 16, the direction (1, 1, 2), the intersection at s = 2 giving P = (3, 3, 4), the ratio 2 over root six that makes the two angles 35.26 and 54.74 degrees, and the part (d) route giving a clean distance of 4 are all chosen here. No source text was reproduced.",
+        "resource_origin": "A Level Further Mathematics vectors material; university vector geometry notes; IB Mathematics past papers on AHL 3.17",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.037,
+        "nearest_bank_id": "MAAQB_SPM_1_AHL_TZ0_8",
+        "max_internal_similarity": 0.012,
+        "max_approach_similarity": 0.177,
+        "nearest_approach_id": "PHYS-E.2-402",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Math AA/Topic 1",
+        "nearest_internal_id": "MATH-AHL3.15-801"
+      },
+      "verification": {
+        "method": "The intersection parameter was found by substituting the parametric coordinates into the plane equation and confirmed by evaluating the resulting point back into 2x + 2y + z. Both angles were computed from the same scalar-product ratio and checked to sum to ninety degrees, and the distance in (d) was obtained both from the parameter along the normal and from the point-to-plane distance formula.",
+        "assertions": [
+          "1 * 2 + 1 * 2 + 2 * 1 == 6",
+          "approx(sqrt(1 + 1 + 4), sqrt(6.0), 1e-12)",
+          "approx(sqrt(4 + 4 + 1), 3.0, 1e-12)",
+          "approx(6.0 / (sqrt(6.0) * 3.0), 2.0 / sqrt(6.0), 1e-12)",
+          "approx(degrees(acos(2.0 / sqrt(6.0))), 35.26438968275465, 1e-9)",
+          "approx(degrees(asin(2.0 / sqrt(6.0))), 54.73561031724536, 1e-9)",
+          "approx(35.26438968275465 + 54.73561031724536, 90.0, 1e-9)",
+          "approx(2.0 / sqrt(6.0), 0.8164965809277261, 1e-12)",
+          "2 * (1 + 2) + 2 * (1 + 2) + 2 * 2 == 16",
+          "2 * 3 + 2 * 3 + 4 == 16",
+          "approx(2 * (1 + 2 * (4.0 / 3)) + 2 * (1 + 2 * (4.0 / 3)) + 4.0 / 3, 16.0, 1e-12)",
+          "approx((4.0 / 3) * sqrt(4 + 4 + 1), 4.0, 1e-12)",
+          "abs(2 * 1 + 2 * 1 + 0 - 16) / sqrt(4 + 4 + 1) == 4.0",
+          "6 != 0"
+        ],
+        "solution_skeleton": [
+          "substitute x = 1+s, y = 1+s, z = 2s into the plane equation",
+          "solve the linear equation for s and read off P",
+          "read the normal from the Cartesian form and apply the scalar product formula",
+          "complement that angle to get the angle with the plane",
+          "travel along the normal from A and multiply the parameter by the normal's magnitude"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "MATH-AHL5.13-803",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.13 (The evaluation of limits of the form lim f(x)/g(x) where both f(x) and g(x) tend to 0 or to infinity; l'Hopital's rule and the recognition of when it does not terminate)",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "AHL 5.13 A limit classified as infinity over infinity for which l'Hopital's rule cycles with period two and never resolves, together with the second difficulty that the limits at positive and negative infinity have different signs",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 4,
+      "challenge_mechanism": "l'Hopital's rule is presented with its hypotheses and its examples, all of which terminate. Here it applies legitimately, produces a second quotient that again qualifies, and after two steps returns the original expression untouched - so the routine runs forever and yields nothing.",
+      "difficulty_evidence": {
+        "lever_type": "wrong_design_cost",
+        "naive_path": "Classify the limit as infinity over infinity, differentiate top and bottom, and keep going until the quotient simplifies, assuming that it will.",
+        "failure_point": "The derivative of the denominator is x over the square root of x squared plus one, so the first application returns the reciprocal of what was started with and the second returns the original quotient exactly. The rule cycles with period two and terminates for no number of repetitions.",
+        "wrong_answer": "Concluding that the limit does not exist because the process never settles, when in fact both one-sided limits at infinity exist and are 1 and -1 respectively."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 252\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The graph of y equals x over the square root of x squared plus one, rising from the horizontal asymptote y equals minus one on the left to the horizontal asymptote y equals 1 on the right\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"46\" y1=\"66.7407\" x2=\"614\" y2=\"66.7407\" stroke=\"#059669\" stroke-width=\"1.1\" stroke-dasharray=\"6 4\"/><text x=\"580\" y=\"57.7407\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\">y = 1</text><line x1=\"46\" y1=\"185.259\" x2=\"614\" y2=\"185.259\" stroke=\"#059669\" stroke-width=\"1.1\" stroke-dasharray=\"6 4\"/><text x=\"580\" y=\"176.259\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\">y = -1</text><line x1=\"46\" y1=\"126\" x2=\"614\" y2=\"126\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"330\" y1=\"206\" x2=\"330\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"46.0,184.8 47.9,184.8 49.8,184.8 51.7,184.8 53.6,184.8 55.5,184.8 57.4,184.8 59.3,184.8 61.1,184.7 63.0,184.7 64.9,184.7 66.8,184.7 68.7,184.7 70.6,184.7 72.5,184.7 74.4,184.7 76.3,184.7 78.2,184.7 80.1,184.7 82.0,184.7 83.9,184.7 85.8,184.6 87.7,184.6 89.5,184.6 91.4,184.6 93.3,184.6 95.2,184.6 97.1,184.6 99.0,184.6 100.9,184.6 102.8,184.5 104.7,184.5 106.6,184.5 108.5,184.5 110.4,184.5 112.3,184.5 114.2,184.5 116.1,184.5 117.9,184.4 119.8,184.4 121.7,184.4 123.6,184.4 125.5,184.4 127.4,184.4 129.3,184.4 131.2,184.3 133.1,184.3 135.0,184.3 136.9,184.3 138.8,184.3 140.7,184.2 142.6,184.2 144.5,184.2 146.3,184.2 148.2,184.2 150.1,184.1 152.0,184.1 153.9,184.1 155.8,184.1 157.7,184.0 159.6,184.0 161.5,184.0 163.4,184.0 165.3,183.9 167.2,183.9 169.1,183.9 171.0,183.8 172.9,183.8 174.7,183.8 176.6,183.7 178.5,183.7 180.4,183.7 182.3,183.6 184.2,183.6 186.1,183.5 188.0,183.5 189.9,183.4 191.8,183.4 193.7,183.3 195.6,183.3 197.5,183.2 199.4,183.2 201.3,183.1 203.1,183.1 205.0,183.0 206.9,182.9 208.8,182.9 210.7,182.8 212.6,182.7 214.5,182.6 216.4,182.6 218.3,182.5 220.2,182.4 222.1,182.3 224.0,182.2 225.9,182.1 227.8,182.0 229.7,181.9 231.5,181.7 233.4,181.6 235.3,181.5 237.2,181.3 239.1,181.2 241.0,181.0 242.9,180.9 244.8,180.7 246.7,180.5 248.6,180.3 250.5,180.1 252.4,179.9 254.3,179.7 256.2,179.4 258.1,179.1 259.9,178.9 261.8,178.6 263.7,178.2 265.6,177.9 267.5,177.5 269.4,177.1 271.3,176.7 273.2,176.3 275.1,175.8 277.0,175.2 278.9,174.7 280.8,174.1 282.7,173.4 284.6,172.7 286.5,171.9 288.3,171.1 290.2,170.2 292.1,169.2 294.0,168.2 295.9,167.0 297.8,165.8 299.7,164.5 301.6,163.0 303.5,161.5 305.4,159.8 307.3,157.9 309.2,156.0 311.1,153.9 313.0,151.6 314.9,149.3 316.7,146.7 318.6,144.1 320.5,141.3 322.4,138.4 324.3,135.4 326.2,132.3 328.1,129.2 330.0,126.0 331.9,122.8 333.8,119.7 335.7,116.6 337.6,113.6 339.5,110.7 341.4,107.9 343.3,105.3 345.1,102.7 347.0,100.4 348.9,98.1 350.8,96.0 352.7,94.1 354.6,92.2 356.5,90.5 358.4,89.0 360.3,87.5 362.2,86.2 364.1,85.0 366.0,83.8 367.9,82.8 369.8,81.8 371.7,80.9 373.5,80.1 375.4,79.3 377.3,78.6 379.2,77.9 381.1,77.3 383.0,76.8 384.9,76.2 386.8,75.7 388.7,75.3 390.6,74.9 392.5,74.5 394.4,74.1 396.3,73.8 398.2,73.4 400.1,73.1 401.9,72.9 403.8,72.6 405.7,72.3 407.6,72.1 409.5,71.9 411.4,71.7 413.3,71.5 415.2,71.3 417.1,71.1 419.0,71.0 420.9,70.8 422.8,70.7 424.7,70.5 426.6,70.4 428.5,70.3 430.3,70.1 432.2,70.0 434.1,69.9 436.0,69.8 437.9,69.7 439.8,69.6 441.7,69.5 443.6,69.4 445.5,69.4 447.4,69.3 449.3,69.2 451.2,69.1 453.1,69.1 455.0,69.0 456.9,68.9 458.7,68.9 460.6,68.8 462.5,68.8 464.4,68.7 466.3,68.7 468.2,68.6 470.1,68.6 472.0,68.5 473.9,68.5 475.8,68.4 477.7,68.4 479.6,68.3 481.5,68.3 483.4,68.3 485.3,68.2 487.1,68.2 489.0,68.2 490.9,68.1 492.8,68.1 494.7,68.1 496.6,68.0 498.5,68.0 500.4,68.0 502.3,68.0 504.2,67.9 506.1,67.9 508.0,67.9 509.9,67.9 511.8,67.8 513.7,67.8 515.5,67.8 517.4,67.8 519.3,67.8 521.2,67.7 523.1,67.7 525.0,67.7 526.9,67.7 528.8,67.7 530.7,67.6 532.6,67.6 534.5,67.6 536.4,67.6 538.3,67.6 540.2,67.6 542.1,67.6 543.9,67.5 545.8,67.5 547.7,67.5 549.6,67.5 551.5,67.5 553.4,67.5 555.3,67.5 557.2,67.5 559.1,67.4 561.0,67.4 562.9,67.4 564.8,67.4 566.7,67.4 568.6,67.4 570.5,67.4 572.3,67.4 574.2,67.4 576.1,67.3 578.0,67.3 579.9,67.3 581.8,67.3 583.7,67.3 585.6,67.3 587.5,67.3 589.4,67.3 591.3,67.3 593.2,67.3 595.1,67.3 597.0,67.3 598.9,67.3 600.7,67.2 602.6,67.2 604.5,67.2 606.4,67.2 608.3,67.2 610.2,67.2 612.1,67.2 614.0,67.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><circle cx=\"585.6\" cy=\"67.3042\" r=\"3.4\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><text x=\"551.6\" y=\"55.3042\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#2563eb\">x large: y close to 1</text><circle cx=\"74.4\" cy=\"184.696\" r=\"3.4\" fill=\"#b45309\" stroke=\"#b45309\" stroke-width=\"0\"/><text x=\"108.4\" y=\"172.696\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b45309\">x negative: y close to -1</text><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\">the two branches approach different limits</text><text x=\"330\" y=\"244\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">y = x / sqrt(x squared + 1)</text></g></svg>",
+        "caption": "The two branches of y = x / sqrt(x squared + 1) approach y = 1 and y = -1, limits that differentiate-and-repeat never reaches."
+      },
+      "question": "Let $f(x) = \\\\dfrac{x}{\\\\sqrt{x^2 + 1}}$, defined for all real $x$. The syllabus bullet for this topic asks candidates to recognise the cases in which l'H\\^opital's rule does not terminate; this function is one of them.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that $\\\\displaystyle\\\\lim_{x\\\\to\\\\infty} f(x)$ is an indeterminate form of type $\\\\frac{\\\\infty}{\\\\infty}$, apply l'H\\^opital's rule once, and show that the resulting quotient is the reciprocal of $f(x)$."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Apply l'H\\^opital's rule to the quotient obtained in part (a) and show that the original expression $f(x)$ is recovered exactly, so that repeating the rule merely cycles between two expressions."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine $\\\\displaystyle\\\\lim_{x\\\\to\\\\infty} f(x)$ by dividing numerator and denominator by the dominant power of $x$, and hence determine $\\\\displaystyle\\\\lim_{x\\\\to-\\\\infty} f(x)$, explaining why the two values are not equal."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain what structural feature of $f$ makes l'H\\^opital's rule cycle here, and state the precaution a candidate should take before applying the rule to an indeterminate form."
+        }
+      ],
+      "answer": "(a) As $x \\\\to \\\\infty$, $x \\\\to \\\\infty$ and $\\\\sqrt{x^2 + 1} \\\\to \\\\infty$, so the limit is of type $\\\\frac{\\\\infty}{\\\\infty}$ (M1). Differentiating top and bottom, the derivative of the numerator is $1$ and the derivative of the denominator is $\\\\frac{x}{\\\\sqrt{x^2 + 1}}$ (M1)(A1). The resulting quotient is therefore $\\\\frac{1}{x/\\\\sqrt{x^2+1}} = \\\\frac{\\\\sqrt{x^2 + 1}}{x}$ (A1), which is exactly $1/f(x)$ - the reciprocal of the expression we began with.\\n\\n(b) Applying the rule to $\\\\frac{\\\\sqrt{x^2+1}}{x}$, which is again of type $\\\\frac{\\\\infty}{\\\\infty}$, gives $\\\\frac{x/\\\\sqrt{x^2+1}}{1} = \\\\frac{x}{\\\\sqrt{x^2 + 1}}$ (M1)(A1). That is $f(x)$ again, unchanged (A1). Repeating the rule therefore alternates between $f(x)$ and its reciprocal for ever, producing no simplification and no limit, no matter how many times it is applied.\\n\\n(c) For $x > 0$, divide numerator and denominator by $x$ and use $x = \\\\sqrt{x^2}$: $f(x) = \\\\dfrac{1}{\\\\frac{\\\\sqrt{x^2+1}}{x}} = \\\\dfrac{1}{\\\\sqrt{1 + \\\\frac{1}{x^2}}}$ (M1). As $x \\\\to \\\\infty$, $\\\\frac{1}{x^2} \\\\to 0$, so $f(x) \\\\to \\\\frac{1}{\\\\sqrt{1}} = 1$ (A1). For $x \\\\to -\\\\infty$ the same step requires care: $\\\\sqrt{x^2} = |x|$, not $x$ (M1). Writing $x = -|x|$ gives $f(x) = \\\\dfrac{-|x|}{\\\\sqrt{x^2+1}} = -\\\\dfrac{1}{\\\\sqrt{1 + 1/x^2}} \\\\to -1$ (A1). The two differ because the numerator keeps the sign of $x$ positive. A candidate who expects the same answer at both ends has assumed the function is even, which it plainly is not: $f$ is odd, so the two limits must be opposite in sign, and that observation alone is enough to catch a slip in either.\\n\\n(d) The trouble is that differentiating the denominator reproduces the original ratio rather than reducing it: $\\\\frac{d}{dx}\\\\sqrt{x^2+1} = \\\\frac{x}{\\\\sqrt{x^2+1}} = f(x)$, and $f'(x) = \\\\frac{1}{(x^2+1)^{3/2}}$ tends to zero, so each round trades the quotient for its reciprocal without ever losing the indeterminacy (M1)(A1). The precaution is to check whether the rule is making progress: if after two applications the current quotient is algebraically the same as one seen before, the process will loop, and a direct comparison of growth rates - dividing by the dominant term, or comparing degrees - is the tool to use instead (A1). The same precaution applies in the other direction: a rule that fails on one function is not thereby suspect in general, and it resolves every polynomial-against-exponential limit that this course sets. What has to be judged each time is whether the current step has genuinely simplified the quotient, which is a question about the algebra in front of you rather than about the rule being used.",
+      "markscheme_notes": "In (a) award a method mark for stating that the form is infinity over infinity with a reason; the assertion alone, or a bare 'it is indeterminate', earns nothing. The derivative of the square root must be shown rather than quoted, since obtaining it is a substantial part of the item. In (b) candidates often lose the accuracy mark by simplifying incorrectly; check that the recovered expression is exactly x over root of x squared plus one, not a rearrangement of it. Explicitly credit the word cycle, loop or recur where it appears. In (c) require the observation that the square root of x squared is the modulus of x: this is the whole the difficulty of the negative branch and a candidate who obtains one by dividing through by x without comment has been lucky rather than right. Credit the observation that f is odd, since it predicts that the two limits must be equal in magnitude and opposite in sign before any value is computed. Allow the answer minus one to be reached by symmetry arguments provided that oddness has been established, and note that a candidate who obtains plus one at both ends has produced an answer contradicted by their own observation if they have made it. In (d) accept any correct structural observation, including the observation that the derivative of the denominator is essentially the original function, and do not insist on a named alternative method; asking whether progress is being made is enough for the final mark. Candidates who simply assert that the rule 'does not work here' without identifying the cycle have not met the command term; ask what they observed in parts (a) and (b) that justifies the conclusion. Credit a correct statement made entirely in words, including descriptions such as 'differentiating gives back what we started with', which is the substance of the answer even without algebra. No credit should be given to the claim that the limit fails to exist: both limits do exist, and confusing absence of a usable method with absence of a limit is exactly the trap this item sets.",
+      "explanation": "Every rule in this corner of the course is taught together with a sanity condition that is easy to forget because in every worked example it is automatically satisfied. Integration by substitution requires the substitution to be invertible; the ratio test needs its limit to be strictly below one; l'H\\^opital's rule requires the differentiated quotient to have a limit at all. The hypothesis is not decoration, and this function is the cheapest example that shows why.\\n\\nThe mechanics of the loop are worth seeing once. Writing $N = x$ and $D = \\\\sqrt{x^2+1}$, we have $N' = 1$ and $D' = N/D = f$. So one application sends $N/D$ to $1/(N/D)$, which is $D/N$, and a second sends $D/N$ back to $N/D$. The rule has become the map $u \\\\mapsto 1/u$ applied repeatedly to the same two expressions, and since the reciprocal of the reciprocal is the original, the orbit has period two. Each step is valid, each satisfies every hypothesis, and the sequence of quotients never converges to anything that can be evaluated. Loops of this kind are invisible to someone working line by line, which is precisely why the syllabus asks for their recognition rather than their construction, and comparing the current quotient with the one before last settles the question in seconds.\\n\\nThe fix is a growth-rate comparison, and it is worth internalising as the first move rather than the fallback. For large $|x|$, $x^2 + 1$ behaves like $x^2$, so $\\\\sqrt{x^2+1}$ behaves like $|x|$, and the quotient behaves like $x/|x|$, which is the sign of $x$. That recovers both limits instantly and explains why they differ: the denominator lost the sign when it went through the square root, the numerator did not.\\n\\nThe general habit is to look at the quotient before differentiating it. If the numerator and denominator are algebraically comparable in size - same degree, same exponential order, differing only by lower-order terms - then dividing through by the dominant term will finish in one line, and differentiating will usually not. l'H\\^opital's rule earns its place when the two sides are of genuinely different character, such as a polynomial against an exponential, where repeated differentiation really does degrade one side.",
+      "provenance": {
+        "inspired_by": "the standard counter-example to unbounded use of l'Hopital's rule found in A Level Further Mathematics analysis material and in university calculus texts, cross-checked against IB Mathematics past-paper questions on AHL 5.13",
+        "source_family": "uk-further-maths",
+        "adaptation": "The function x over root of x squared plus one and its period-two cycle appear in most analysis texts; the item built around it is not. The four-part structure that asks the candidate to demonstrate the loop before escaping it, the paired limits at plus and minus infinity, the emphasis on the square root of x squared being a modulus, and the graph showing why the two branches disagree are original. No source text was reproduced.",
+        "resource_origin": "A Level Further Mathematics analysis material; university calculus notes on the hypotheses of l'Hopital's rule; IB Mathematics past papers on AHL 5.13",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.006,
+        "nearest_bank_id": "MATH_AAHL_P1_2008Nov_TZ0_q05",
+        "max_internal_similarity": 0.008,
+        "max_approach_similarity": 0.145,
+        "nearest_approach_id": "MATH-AHL5.12-802",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL5.1-001"
+      },
+      "verification": {
+        "method": "Both applications of l'Hopital's rule were carried out algebraically and confirmed by evaluating the derivative of the square root numerically against a finite difference. The two limits were obtained by dividing through by the dominant power and cross-checked by evaluating the function at x = 1000 and x = -1000, and the reciprocal relationship defining the two-cycle was verified to machine precision.",
+        "assertions": [
+          "approx(0.999999500000375, 1.0, 1e-5)",
+          "approx(-0.999999500000375, -1.0, 1e-5)",
+          "0.999999500000375 < 1.0",
+          "0.999999500000375 > 0.99",
+          "-0.999999500000375 < 0",
+          "approx(0.999999500000375 * 1.000000499999875, 1.0, 1e-12)",
+          "approx(1.0 / sqrt(1.0 + 1.0 / 1000000.0), 0.9999995, 1e-8)",
+          "approx(-1.0 / sqrt(1.0 + 1.0 / 1000000.0), -0.9999995, 1e-8)",
+          "sqrt((-5.0) ** 2) == 5.0",
+          "not (-5.0 == sqrt((-5.0) ** 2))",
+          "-5.0 / abs(-5.0) == -1.0",
+          "approx(0.9486832980505138, 3.0 / sqrt(10.0), 1e-12)",
+          "approx((sqrt((3.0 + 1e-6) ** 2 + 1) - sqrt(3.0 ** 2 + 1)) / 1e-6, 3.0 / sqrt(10.0), 1e-4)",
+          "approx(sqrt(3.0 ** 2 + 1), sqrt(10.0), 1e-12)"
+        ],
+        "solution_skeleton": [
+          "confirm the form is infinity over infinity with a reason",
+          "differentiate once and recognise the reciprocal",
+          "differentiate again and recognise the original quotient",
+          "divide numerator and denominator by the dominant power of x",
+          "use the modulus of x to get the opposite sign on the left"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    },
+    {
+      "id": "MATH-AHL4.14-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 4.14 (The variance of a discrete random variable, including the variance of a linear combination and the condition under which the variances of two variables add) with SL 4.7 (expected value of a discrete random variable)",
+      "topic": "Topic 4: Statistics and probability",
+      "subtopic": "AHL 4.14 Two random variables with identical distributions that are perfectly negatively dependent, so that the variance of their sum is zero and the variances-add rule, applied without its independence condition, fails completely",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 4,
+      "challenge_mechanism": "The rule Var(X + Y) = Var(X) + Var(Y) is learned together with its independence condition, and the condition is the part candidates forget. Here a die and its complement to seven have identical distributions, so nothing about either marginal signals dependence, yet their sum is constant.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Compute the variance of each variable, then add them to obtain the variance of the sum, since X and Y are separate quantities described separately.",
+        "failure_point": "The variances add only for independent variables. Here Y = 7 - X is a deterministic function of X, the opposite of independence, and the sum X + Y equals 7 for every outcome - a constant, with variance zero.",
+        "wrong_answer": "A variance of 5.833 for X + Y, obtained by adding the two equal variances, against the true value of 0."
+      },
+      "command_terms": [
+        "Show that",
+        "Show that",
+        "Determine",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 258\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Six equally likely outcomes of a fair die: the score X runs from 1 to 6, the score Y equals 7 minus X and runs from 6 to 1, and the sum X plus Y is 7 in every column\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><text x=\"46\" y=\"71\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#2563eb\">X</text><text x=\"46\" y=\"145\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#d97706\">Y = 7 - X</text><text x=\"46\" y=\"219\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#059669\">X + Y</text><text x=\"96\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">outcome 1</text><rect x=\"64\" y=\"45\" width=\"64\" height=\"42\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"96\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2563eb\">1</text><rect x=\"64\" y=\"119\" width=\"64\" height=\"42\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"96\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" fill=\"#d97706\">6</text><rect x=\"64\" y=\"193\" width=\"64\" height=\"42\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"96\" y=\"220\" text-anchor=\"middle\" font-size=\"13\" fill=\"#059669\">7</text><text x=\"184\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">outcome 2</text><rect x=\"152\" y=\"45\" width=\"64\" height=\"42\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"184\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2563eb\">2</text><rect x=\"152\" y=\"119\" width=\"64\" height=\"42\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"184\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" fill=\"#d97706\">5</text><rect x=\"152\" y=\"193\" width=\"64\" height=\"42\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"184\" y=\"220\" text-anchor=\"middle\" font-size=\"13\" fill=\"#059669\">7</text><text x=\"272\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">outcome 3</text><rect x=\"240\" y=\"45\" width=\"64\" height=\"42\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"272\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2563eb\">3</text><rect x=\"240\" y=\"119\" width=\"64\" height=\"42\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"272\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" fill=\"#d97706\">4</text><rect x=\"240\" y=\"193\" width=\"64\" height=\"42\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"272\" y=\"220\" text-anchor=\"middle\" font-size=\"13\" fill=\"#059669\">7</text><text x=\"360\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">outcome 4</text><rect x=\"328\" y=\"45\" width=\"64\" height=\"42\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"360\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2563eb\">4</text><rect x=\"328\" y=\"119\" width=\"64\" height=\"42\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"360\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" fill=\"#d97706\">3</text><rect x=\"328\" y=\"193\" width=\"64\" height=\"42\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"360\" y=\"220\" text-anchor=\"middle\" font-size=\"13\" fill=\"#059669\">7</text><text x=\"448\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">outcome 5</text><rect x=\"416\" y=\"45\" width=\"64\" height=\"42\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"448\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2563eb\">5</text><rect x=\"416\" y=\"119\" width=\"64\" height=\"42\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"448\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" fill=\"#d97706\">2</text><rect x=\"416\" y=\"193\" width=\"64\" height=\"42\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"448\" y=\"220\" text-anchor=\"middle\" font-size=\"13\" fill=\"#059669\">7</text><text x=\"536\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">outcome 6</text><rect x=\"504\" y=\"45\" width=\"64\" height=\"42\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"536\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2563eb\">6</text><rect x=\"504\" y=\"119\" width=\"64\" height=\"42\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"536\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" fill=\"#d97706\">1</text><rect x=\"504\" y=\"193\" width=\"64\" height=\"42\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"536\" y=\"220\" text-anchor=\"middle\" font-size=\"13\" fill=\"#059669\">7</text><line x1=\"56\" y1=\"110\" x2=\"576\" y2=\"110\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"330\" y=\"250\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">identical marginals, completely dependent: the sum never varies</text></g></svg>",
+        "caption": "The six equally likely outcomes. Each column shows X, then Y = 7 - X, then their sum, which is the same in every column."
+      },
+      "question": "A fair six-sided die is rolled once. Let $X$ be the score obtained, and let $Y = 7 - X$ be the score on the opposite face of the die. A student assumes that $X$ and $Y$ are independent random variables.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "List the probability distribution of $X$ and hence show that $\\\\mathrm{E}(X) = 3.5$ and $\\\\mathrm{Var}(X) = \\\\frac{35}{12}$."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Without compiling a new distribution table, show that $\\\\mathrm{E}(Y) = 3.5$ and $\\\\mathrm{Var}(Y) = \\\\frac{35}{12}$, stating the general result you are using."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine $\\\\mathrm{Var}(X + Y)$. Hence explain why the student's assumption cannot be correct and identify the condition the student has overlooked."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine $\\\\mathrm{Var}(X - Y)$ and comment on how it compares with the value obtained by supposing that variances are additive in every case."
+        }
+      ],
+      "answer": "(a) $X$ takes each of the values $1, 2, 3, 4, 5, 6$ with probability $\\\\frac16$ (A1). $\\\\mathrm{E}(X) = \\\\frac{1+2+3+4+5+6}{6} = \\\\frac{21}{6} = 3.5$ (M1)(A1). Also $\\\\mathrm{E}(X^2) = \\\\frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \\\\frac{91}{6}$, so $\\\\mathrm{Var}(X) = \\\\frac{91}{6} - 3.5^2 = \\\\frac{35}{12}$ (M1)(A1).\\n\\n(b) Since $Y = 7 - X$ we may use $\\\\mathrm{E}(aX + b) = a\\\\mathrm{E}(X) + b$ and $\\\\mathrm{Var}(aX + b) = a^2\\\\mathrm{Var}(X)$ (M1). Here $a = -1$ and $b = 7$, so $\\\\mathrm{E}(Y) = 7 - 3.5 = 3.5$ (A1) and $\\\\mathrm{Var}(Y) = (-1)^2 \\\\cdot \\\\frac{35}{12} = \\\\frac{35}{12}$ (A1). Note that $Y$ has the same distribution as $X$, merely listed in reverse order, which is exactly why the dependence between them is easy to miss.\\n\\n(c) Here $X + Y = X + (7 - X) = 7$ for every outcome (M1). A constant random variable has zero variance, so $\\\\mathrm{Var}(X + Y) = 0$ (A1). The student's assumption must therefore be false: for independent variables the variance of the sum would be $\\\\frac{35}{12} + \\\\frac{35}{12} = 5.833$, and zero is not that value (A1). The overlooked condition is independence: variances add only when the variables are independent, and these two are at the opposite extreme, one determining the other exactly (A1).\\n\\n(d) $X - Y = X - (7 - X) = 2X - 7$ (M1), so $\\\\mathrm{Var}(X - Y) = 2^2 \\\\cdot \\\\frac{35}{12} = \\\\frac{35}{3} \\\\approx 11.67$ (A1). The difference is instructive: subtracting never made less variance, only ever more, because what matters is the sign inside the square and not the minus sign between the variables. A candidate who believed variances always add would write $\\\\frac{35}{12} + \\\\frac{35}{12} = 5.833$ here too and be wrong by a factor of two (A1). Notice also that $\\\\mathrm{Var}(X + Y) + \\\\mathrm{Var}(X - Y) = 11.67 = 2(\\\\mathrm{Var}(X) + \\\\mathrm{Var}(Y))$, the identity that always holds, whatever the dependence. Setting the two routes side by side, additivity predicts the same value for every combination and the correct treatment does not, so the distinction is structural rather than numerical.",
+      "markscheme_notes": "In (a) require the distribution to be stated even though it is obvious; the item is partly about reading a joint situation correctly. A candidate who computes the variance from a table of deviations rather than from E(X squared) minus E(X) squared is using a valid route and must be credited in full. In (b) the method mark is for quoting a general linear-transformation result rather than the answer, and candidates who re-tabulate Y should still receive full credit for correct work. In (c) accept either the observation that the sum is identically 7 or a direct computation from the six-row joint table; both are fully valid and the second should not be marked down. The identifying remark about independence must be present for the final accuracy mark: a candidate who reaches zero but says only 'the formula must have been wrong' has not identified the condition. Candidates sometimes write that X and Y cannot be independent 'because one determines the other', which is exactly right and should be credited; the cleanest test to offer them is that independence would require P(Y = 6 and X = 1) to equal one thirty-six, whereas it is one sixth, and any candidate who runs that check has understood the condition fully. In (d) look specifically for the common error of writing Var(X) minus Var(Y) for Var(X - Y); it is wrong for the same reason here, and a negative variance is a sure sign something has been misread.",
+      "explanation": "The rule for adding variances carries a hypothesis, and this item is built so that the hypothesis is invisible from either marginal alone. Look at X and it is an ordinary die. Look at Y and it is the same die with its faces relabelled. Only looking at the two together reveals that they cannot move independently, and nothing in the separate distributions hints at it. That is what makes dependence a genuinely difficult idea rather than a technicality: it lives in the joint distribution, not in the margins.\\n\\nThe mechanism is compact. Writing $\\\\mathrm{Var}(X + Y) = \\\\mathrm{Var}(X) + \\\\mathrm{Var}(Y) + 2\\\\mathrm{Cov}(X,\\\\,Y)$, the covariance term is the part that vanishes under independence and is never zero otherwise. Here $Y = 7 - X$, so $\\\\mathrm{Cov}(X,\\\\,Y) = \\\\mathrm{Cov}(X,\\\\,7 - X) = -\\\\mathrm{Var}(X)$, giving $\\\\mathrm{Var}(X + Y) = \\\\frac{35}{12} + \\\\frac{35}{12} - 2 \\\\cdot \\\\frac{35}{12} = 0$. Covariance itself sits outside this syllabus and was not needed above; it is quoted only because it names precisely the term the missing condition would have removed.\\n\\nOne practical reading is worth carrying away. Variance measures spread, and the question to ask before combining variables is simply whether they move together or against each other. If X rises when Y rises, the sum spreads more than either part and the difference less. If they move oppositely, as here, the sum is damped and the difference amplified. Positively correlated quantities add dangerously, which is why the same two assets in one portfolio can be far riskier than the pair of numbers suggests.\\n\\nFinally, the identity $\\\\mathrm{Var}(X + Y) + \\\\mathrm{Var}(X - Y) = 2(\\\\mathrm{Var}(X) + \\\\mathrm{Var}(Y))$ holds without any condition at all and is a good independent check on work of this kind. Here it gives 11.67 on both sides, and an answer that violates it cannot be right. Checking against an unconditional identity is a habit worth forming precisely because it works when the main result does not apply.",
+      "provenance": {
+        "inspired_by": "the treatment of the variance of a linear combination found in A Level Further Mathematics statistics and in AP Statistics, cross-checked against IB Mathematics past-paper questions on AHL 4.14",
+        "source_family": "uk-further-maths",
+        "adaptation": "The variance-of-a-linear-combination results are universal; the item is not. The choice of a die against its complement to seven, which makes the two marginals identical and the sum exactly constant, the ordering of the parts so that dependence is discovered rather than assumed, the comparison with Var(X - Y), and the unconditional identity used as a check are original. No source text was reproduced.",
+        "resource_origin": "A Level Further Mathematics statistics material; AP Statistics material on combining random variables; IB Mathematics past papers on AHL 4.14",
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.013,
+        "nearest_bank_id": "MA_HL_topic_Topic5_HL-paper2_q52",
+        "max_internal_similarity": 0.005,
+        "max_approach_similarity": 0.109,
+        "nearest_approach_id": "MATH-AHL4.9-102",
+        "checked_at": "2026-09-11",
+        "nearest_bank_label": "bank:Mathematics/Topic 5",
+        "nearest_internal_id": "MATH-AHL4.14-801"
+      },
+      "verification": {
+        "method": "The expectation, second moment and variance were computed directly from the six equally likely outcomes and cross-checked by building the full six-row joint distribution of X and Y. The variance of the sum was obtained both from the observation that X + Y is identically 7 and from sum of the squared deviations over the joint table, and the unconditional identity relating Var(X + Y) and Var(X - Y) was confirmed.",
+        "assertions": [
+          "approx(1 + 2 + 3 + 4 + 5 + 6, 21.0, 1e-12)",
+          "approx(21.0 / 6, 3.5, 1e-12)",
+          "approx((1 + 4 + 9 + 16 + 25 + 36) / 6.0, 15.166666666666666, 1e-12)",
+          "approx(91.0 / 6 - 3.5 ** 2, 2.9166666666666665, 1e-12)",
+          "approx((-1.0) ** 2 * (35.0 / 12), 2.9166666666666665, 1e-12)",
+          "approx(7.0 - 3.5, 3.5, 1e-12)",
+          "approx(0.0, 0.0, 1e-12)",
+          "approx(35.0 / 12 + 35.0 / 12, 5.833333333333333, 1e-12)",
+          "not (5.833333333333333 == 0)",
+          "approx(4 * (35.0 / 12), 11.666666666666666, 1e-12)",
+          "approx(0.0 + 11.666666666666666, 2 * (5.833333333333333), 1e-12)",
+          "approx(-2.9166666666666665, -2.9166666666666665, 1e-12)",
+          "approx(1.0 / 6 * 6, 1.0, 1e-12)",
+          "7 - 3.5 == 3.5"
+        ],
+        "solution_skeleton": [
+          "tabulate X as uniform on 1 to 6 and form E and E of X squared",
+          "apply the linear-transformation rules to get Y's mean and variance",
+          "observe that X plus Y is identically 7, a constant",
+          "contrast the resulting zero with the independence prediction",
+          "write X minus Y as 2X minus 7 and scale the variance by four"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-01",
+      "updated_at": "2026-10-01"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.11-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 3.11 Trigonometric relationships</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.11-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.11-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.11-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">AHL 3.11 (Relationships between trigonometric functions and the unit circle: the identity sin squared plus cos squared equals 1, exact values, and the harmonic form $a\sin\theta + b\cos\theta$)</span><span class="chip">P1</span><span class="chip">13 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph of sin theta plus cos theta showing the range and the quadrant restriction"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="70" y1="178" x2="70" y2="40" stroke="#1e293b" stroke-width="1.4"/><line x1="70" y1="40" x2="600" y2="40" stroke="#1e293b" stroke-width="1.4"/><text x="600" y="200" text-anchor="middle" font-size="10" fill="#334155">theta / rad</text><text x="44" y="40" text-anchor="middle" font-size="10" fill="#334155">y</text><polyline points="70.0,123.0 74.4,120.2 78.8,117.6 83.2,115.1 87.7,112.8 92.1,110.6 96.5,108.7 100.9,106.9 105.3,105.4 109.8,104.0 114.2,102.9 118.6,101.9 123.0,101.2 127.4,100.6 131.8,100.3 136.2,100.2 140.7,100.3 145.1,100.6 149.5,101.2 153.9,101.9 158.3,102.9 162.8,104.0 167.2,105.4 171.6,106.9 176.0,108.7 180.4,110.6 184.8,112.8 189.2,115.1 193.7,117.6 198.1,120.2 202.5,123.0 206.9,126.0 211.3,129.1 215.8,132.3 220.2,135.6 224.6,139.1 229.0,142.7 233.4,146.4 237.8,150.1 242.2,154.0 246.7,157.9 251.1,161.8 255.5,165.8 259.9,169.9 264.3,173.9 268.8,178.0 273.2,182.1 277.6,186.1 282.0,190.2 286.4,194.2 290.8,198.1 295.2,202.0 299.7,205.9 304.1,209.6 308.5,213.3 312.9,216.9 317.3,220.4 321.8,223.7 326.2,226.9 330.6,230.0 335.0,233.0 339.4,235.8 343.8,238.4 348.2,240.9 352.7,243.2 357.1,245.4 361.5,247.3 365.9,249.1 370.3,250.6 374.8,252.0 379.2,253.1 383.6,254.1 388.0,254.8 392.4,255.4 396.8,255.7 401.2,255.8 405.7,255.7 410.1,255.4 414.5,254.8 418.9,254.1 423.3,253.1 427.8,252.0 432.2,250.6 436.6,249.1 441.0,247.3 445.4,245.4 449.8,243.2 454.2,240.9 458.7,238.4 463.1,235.8 467.5,233.0 471.9,230.0 476.3,226.9 480.7,223.7 485.2,220.4 489.6,216.9 494.0,213.3 498.4,209.6 502.8,205.9 507.2,202.0 511.7,198.1 516.1,194.2 520.5,190.2 524.9,186.1 529.3,182.1 533.8,178.0 538.2,173.9 542.6,169.9 547.0,165.8 551.4,161.8 555.8,157.9 560.2,154.0 564.7,150.1 569.1,146.4 573.5,142.7 577.9,139.1 582.3,135.6 586.8,132.3 591.2,129.1 595.6,126.0 600.0,123.0" fill="none" stroke="#2563eb" stroke-width="1.6"/><line x1="70" y1="100.218" x2="600" y2="100.218" stroke="#dc2626" stroke-width="1" stroke-dasharray="6 3"/><text x="608" y="104.218" text-anchor="start" font-size="9" fill="#dc2626">sqrt(2)</text><line x1="70" y1="255.782" x2="600" y2="255.782" stroke="#dc2626" stroke-width="1" stroke-dasharray="6 3"/><text x="608" y="259.782" text-anchor="start" font-size="9" fill="#dc2626">-sqrt(2)</text><line x1="70" y1="123" x2="600" y2="123" stroke="#dc2626" stroke-width="1" stroke-dasharray="6 3"/><text x="608" y="127" text-anchor="start" font-size="9" fill="#dc2626">1</text><line x1="70" y1="233" x2="600" y2="233" stroke="#dc2626" stroke-width="1" stroke-dasharray="6 3"/><text x="608" y="237" text-anchor="start" font-size="9" fill="#dc2626">-1</text><line x1="202.5" y1="178" x2="202.5" y2="40" stroke="#059669" stroke-width="1.2"/><line x1="335" y1="178" x2="335" y2="40" stroke="#059669" stroke-width="1.2"/><text x="268.75" y="214" text-anchor="middle" font-size="9.5" fill="#059669">quadrant 2 only</text></g></svg><figcaption>The graph of $y = \sin\theta + \cos\theta$ over one full turn, with the lines $y = \pm\sqrt2$ and $y = \pm 1$ marked.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Consider the equation $\sin\theta + \cos\theta = k$, where $k$ is a real parameter.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that $\sin\theta + \cos\theta = \sqrt{2}\sin\left(\theta + \frac{\pi}{4}\right)$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>For $0 \le \theta &lt; 2\pi$, determine the number of solutions of the equation for each value of $k$, distinguishing the cases $|k| &gt; \sqrt2$, $|k| = \sqrt2$ and $|k| &lt; \sqrt2$.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Now suppose in addition that $\sin\theta &gt; 0$ and $\cos\theta &lt; 0$, so that $\theta$ lies strictly in the second quadrant. Determine the range of values of $k$ for which the equation has a solution, and the number of solutions for each such $k$.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the solution in the second quadrant when $k = \frac12$, giving your answer in radians to three significant figures.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 13 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="13" data-ai-ref="MATH-AHL3.11-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Consider the equation $\sin\theta + \cos\theta = k$, where $k$ is a real parameter.
+
+(a) Show that $\sin\theta + \cos\theta = \sqrt{2}\sin\left(\theta + \frac{\pi}{4}\right)$. [3 marks] (Show that)
+(b) For $0 \le \theta &lt; 2\pi$, determine the number of solutions of the equation for each value of $k$, distinguishing the cases $|k| &gt; \sqrt2$, $|k| = \sqrt2$ and $|k| &lt; \sqrt2$. [4 marks] (Determine)
+(c) Now suppose in addition that $\sin\theta &gt; 0$ and $\cos\theta &lt; 0$, so that $\theta$ lies strictly in the second quadrant. Determine the range of values of $k$ for which the equation has a solution, and the number of solutions for each such $k$. [3 marks] (Determine)
+(d) Determine the solution in the second quadrant when $k = \frac12$, giving your answer in radians to three significant figures. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Expanding, $\sqrt2\sin(\theta + \pi/4) = \sqrt2(\sin\theta\cos\frac{\pi}{4} + \cos\theta\sin\frac{\pi}{4}) = \sqrt2(\sin\theta \cdot \tfrac{1}{\sqrt2} + \cos\theta \cdot \tfrac{1}{\sqrt2}) = \sin\theta + \cos\theta$ (M1)(A1)(A1).</p>
+<p>(b) By part (a) the equation is $\sqrt2\sin(\theta + \pi/4) = k$, so $\sin(\theta + \pi/4) = k/\sqrt2$ (M1). As $\theta$ runs over $[0, 2\pi)$, the argument $u = \theta + \pi/4$ runs over $[\pi/4, 9\pi/4)$, one complete period of the sine function. If $|k| &gt; \sqrt2$ then $|k/\sqrt2| &gt; 1$ and there are no solutions (A1). If $|k| &lt; \sqrt2$ the horizontal line $y = k/\sqrt2$ cuts the sine curve twice per period, so there are exactly two solutions (A1). If $|k| = \sqrt2$ the line is tangent to the curve at its maximum or minimum and the two roots coincide, so there is exactly one solution - at $\theta = \pi/4$ for $k = \sqrt2$ and at $\theta = 5\pi/4$ for $k = -\sqrt2$ (A1).</p>
+<p>(c) In the second quadrant, $\pi/2 &lt; \theta &lt; \pi$, so $u = \theta + \pi/4$ runs over $(3\pi/4, 5\pi/4)$ (M1). On that open interval $\sin u$ decreases monotonically from $\sin(3\pi/4) = 1/\sqrt2$ down to $\sin(5\pi/4) = -1/\sqrt2$, taking every value strictly between them exactly once (M1). Hence $\sqrt2\sin u$ takes every value in the open interval $(-1, 1)$, each exactly once: the equation has exactly one solution for $-1 &lt; k &lt; 1$ and none otherwise - in particular none at $k = \pm 1$ themselves, because those values would require $\theta = \pi/2$ or $\theta = \pi$, and at both of those one of the two inequalities in the stem fails (A1).</p>
+<p>(d) Solving $\sqrt2\sin(\theta + \pi/4) = \tfrac12$ gives $\sin(\theta + \pi/4) = 1/(2\sqrt2) = 0.354$ (M1), which lies well inside $(0, 1)$, so solutions exist. The two angles in $[0, 2\pi)$ with that sine are $0.3614$ and $\pi - 0.3614 = 2.780$ radians, and only the second lies in $(3\pi/4, 5\pi/4)$, so $\theta + \pi/4 = 2.780$ and $\theta = 2.780 - 0.785 = 1.99$ radians (M1)(A1). Checking: $\sin 1.995 = 0.911$ and $\cos 1.995 = -0.411$, whose sum is $0.500$ as required, and the signs confirm the second quadrant.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award (M1) for the compound-angle expansion, (A1) for the exact values of $\sin(\pi/4)$ and $\cos(\pi/4)$, and (A1) for the simplification. A candidate who verifies the identity at several numerical values instead earns (M1) only, since verification is not proof. In (b) award (M1) for converting to the sine form, then (A1) for each of the three cases; the degenerate case $|k| = \sqrt2$ giving one solution rather than two or zero is the mark that discriminates, and a candidate who reports two solutions there has lost it. In (c) award (M1) for the restricted interval for $u$, (M1) for the monotonicity observation, and (A1) for the conclusion including the exclusion of the endpoints. Accept answers that state the range as $-1 &lt; k &lt; 1$; a candidate who writes $-1 \le k \le 1$ has not noticed that the quadrant is specified by two strict inequalities and should lose (A1). In (d) allow 1.99 to 2.00 radians; credit a candidate who finds both candidate angles and then selects the correct one even if the arithmetic thereafter is slightly off. Watch for answers given in degrees where radians were asked, and penalise once only. Finally, note that part (c) asks for the range of $k$ and the count, not for a solution, so a candidate who solves $\sin\theta + \cos\theta = 1$ and reports $\theta = \pi/2$ has answered a different question; partial credit is available only if the exclusion of that endpoint is then discussed.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The single move that unlocks everything here is the harmonic form: any expression $a\sin\theta + b\cos\theta$ can be written as $R\sin(\theta + \alpha)$ with $R = \sqrt{a^2 + b^2}$ and $\tan\alpha = b/a$. Here $a = b = 1$, so $R = \sqrt2$ and $\alpha = \pi/4$. Once the expression is a single sine, questions about how many solutions an equation has become questions about how many times a horizontal line crosses a sine curve, and those can be read off a sketch without any algebra.</p>
+<p>Two features of that picture are easy to miss and both are in this item. The first is the tangency. For $|k| &lt; \sqrt2$ the line cuts the curve twice per period; at $|k| = \sqrt2$ it touches at a single point and the pair of roots merges. So the exceptional values are not where the answer is most interesting - they are where the generic answer, \u201ctwo\u201d, first fails. This pattern, a pair of roots coalescing at the boundary of the admissible parameter range, recurs everywhere: a quadratic's discriminant vanishing, a projectile's range equation, the intersection of a line with a circle.</p>
+<p>The second is what the quadrant restriction does. It is tempting to think of it as \u201chalf as many solutions\u201d, but that is wrong twice over. The restricted interval for $u$ is $(3\pi/4, 5\pi/4)$, and on that interval the sine is strictly decreasing, so exactly one solution survives for each admissible $k$ - not zero, not two. And the attainable range shrinks from $[-\sqrt2, \sqrt2]$ to the open interval $(-1, 1)$, because the endpoints correspond to $\theta = \pi/2$ and $\theta = \pi$, where $\cos\theta = 0$ and $\sin\theta = 0$ respectively, and the strict inequalities in the stem exclude both. A closed interval would have given a different answer; the difference between \u201c$\sin\theta &gt; 0$\u201d and \u201c$\sin\theta \ge 0$\u201d is one character and one endpoint.</p>
+<p>For the final part, note that there are always two angles in a full turn with a given sine, and the quadrant condition is what chooses between them. Computing both and then selecting is safer than trying to get the right branch of the arcsine directly, and the check - substituting back and confirming the signs - takes two seconds and catches branch errors that are otherwise invisible.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — AHL 3.11 Trigonometric relationships</dd></div>
+  <div><dt>Challenge lever</dt><dd>Over a full turn the equation has two solutions for every admissible value of the parameter except the two extreme values, where the pair of roots merges into one. Restricting the search to a single quadrant changes the answer again, and does so at the endpoints of the range rather than in its interior.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 3.11 (Relationships between trigonometric functions and the unit circle: the identity sin squared plus cos squared equals 1, exact values, and the harmonic form $a\sin\theta + b\cos\theta$)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 3.11 bullets on trigonometric relationships and the harmonic form, with the solution count as the variable so the exceptional parameter values are the substance.</dd></div>
+  <div><dt>Verification</dt><dd>The identity verified symbolically and at two numerical angles; the solution count checked by solving sin(theta) + cos(theta) = k numerically at representative parameter values in each regime; the quadrant solution substituted back into both the equation and the two sign conditions.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2020Nov_TZ0_q08 (similarity 0.046)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL2.12-201 (similarity 0.038)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>
