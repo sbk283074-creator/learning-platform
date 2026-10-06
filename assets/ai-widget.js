@@ -84,6 +84,7 @@
         { t: "Challenge Bank", d: "Original hard problems with full markschemes.", u: "challenge-bank/site/" },
         { t: "Vocabulary", d: "Two systems: a 112-day IB English programme and a 1,452-word review station.", u: "vocab/" },
         { t: "BPhO Round 0", d: "British Physics Olympiad \u2014 topics, drills, timed mocks.", u: "bpho/" },
+        { t: "Unit Practice Papers", d: "Maths AA HL, one unit at a time \u2014 a full paper per unit, with the source document to download.", u: "units/" },
         { t: "English Essays", d: "Not built yet \u2014 this feature is under development.", u: "essays/" },
         { t: "Scientific Report Writing", d: "Not built yet \u2014 this feature is under development.", u: "reports/" }
       ]
@@ -180,6 +181,7 @@
     if (p.indexOf("/qbank/") > -1) return "Question Bank";
     if (p.indexOf("/challenge-bank/") > -1) return "Challenge Bank";
     if (p.indexOf("/bpho/") > -1) return "BPhO Round 0";
+    if (p.indexOf("/units/") > -1) return "Mathematics AA HL";
     if (p.indexOf("/python") > -1) return "Python Mastery";
     if (p.indexOf("/code/") > -1) return "Code Mastery";
     if (p.indexOf("/eng%20learning") > -1 || p.indexOf("/eng learning") > -1) return "The World's Wife Lab";
@@ -1301,8 +1303,8 @@
       if (document.querySelector("script[data-dp-tools]")) return;
       var p = location.pathname.toLowerCase();
       var cfg = { formula: false, calc: false };
-      if (p.indexOf("/math/") > -1 || p.indexOf("/physics/") > -1 || p.indexOf("/bpho/") > -1 || p.indexOf("/qbank/") > -1 || p.indexOf("/challenge-bank/") > -1) {
-        cfg.formula = true; cfg.calc = true;                 // math / physics / BPhO / qbank / challenge-bank
+      if (p.indexOf("/math/") > -1 || p.indexOf("/physics/") > -1 || p.indexOf("/bpho/") > -1 || p.indexOf("/qbank/") > -1 || p.indexOf("/challenge-bank/") > -1 || p.indexOf("/units/") > -1) {
+        cfg.formula = true; cfg.calc = true;                 // math / physics / BPhO / qbank / challenge-bank / units
       } else if (p.indexOf("/cs/") > -1 || p.indexOf("/business/") > -1) {
         cfg.formula = false; cfg.calc = true;                // CS / Business: calc only
       }
