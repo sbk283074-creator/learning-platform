@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 39</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 39 / 112 — Week 6, Day 4 — Descriptive Precision: Precision Verbs for Description</div>
+  <div class="date">Wednesday, 7 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 6)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">36</div>
+      <div class="dot done">37</div>
+      <div class="dot done">38</div>
+      <div class="dot today">39</div>
+      <div class="dot">40</div>
+      <div class="dot">41</div>
+      <div class="dot">42</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--gold);">Day 36:</strong></td><td><strong>Descriptive Precision — Setting &amp; Character Adjectives</strong> (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 37:</strong></td><td>Sensory &amp; Textural Adjectives — sight / touch / sound / smell / temperature (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 38:</strong></td><td>Tone &amp; Register Adjectives — candid, guarded, effusive, wry, earnest, flippant (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 39:</strong></td><td>Precision Verbs for Description — conjure, articulate, depict, epitomize, crystallize, manifest (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 40:</strong></td><td>Metaphorical &amp; Evaluative Adjectives — compressed judgement</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 41:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 42:</strong></td><td>Week 6 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 1 spaced review<br>(Core Analysis Verbs + Evaluative Adjectives)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Days 36–38 built the <em>nouns of description</em> — the setting, the sensation, the tone. Today you add the <em>verbs that perform description</em>: the words for <em>how an author brings something into being</em> on the page. Adjectives name <em>what</em> is described; these verbs name <em>how</em> it is made present — <em>conjure</em> a world, <em>depict</em> a scene, <em>embody</em> an idea, <em>evince</em> a buried feeling. Together they complete the descriptive toolkit: <em>adjective (what) + verb (how)</em>. A "viscous, claustrophobic" room (Days 36–37) becomes fully analysed only when you also say the prose <em>conjures</em> it or <em>animates</em> it.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 1 spaced review (the foundational analysis verbs — subvert, foreground, evoke, problematize, obfuscate…) &rarr; (2) 12 new precision verbs for description &rarr; (3) three distinction boxes (conjure/evoke, depict/portray, epitomize/embody) &rarr; (4) practice. The Day 1 review is deliberate: you will soon pair a descriptive verb with the <em>analysis</em> verb that drives it — a passage <em>conjures</em> an atmosphere that <em>foregrounds</em> a theme; it <em>evokes</em> a feeling that <em>interrogates</em> a norm.
+  </div>
+
+  <!-- ============ DAY 1 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 1 Spaced Review — 12 Core Analysis Verbs + Evaluative Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~30-day spaced pass on the <em>foundational</em> toolkit from Day 1 — the verbs and adjectives you reach for in every analytical paragraph. Read each, <strong>recall its precise meaning before looking</strong>, then check. These are the spine of your Criterion A/B claims; after 38 days they should be instinctive, but the spaced pass re-locks them before you meet the assessment at Day 42.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">subvert</div>
+      <div class="rdef"><em>To undermine or overturn</em> the authority, conventions, or expectations of something.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">juxtapose</div>
+      <div class="rdef"><em>To place two things side by side</em> to highlight their contrast or relationship.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">foreground</div>
+      <div class="rdef"><em>To bring to prominence</em>; make something the central focus.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">undermine</div>
+      <div class="rdef"><em>To gradually weaken or erode</em> the confidence, authority, or effectiveness of something.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">evoke</div>
+      <div class="rdef"><em>To bring a feeling, memory, or image to mind</em>; elicit an emotional response.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">elucidate</div>
+      <div class="rdef"><em>To make something clear</em>; explain or shed light on a complex idea.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">problematize</div>
+      <div class="rdef"><em>To present something as problematic</em>; complicate what was taken for granted.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">conflate</div>
+      <div class="rdef"><em>To merge two distinct things into one</em>; combine what should stay separate.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">obfuscate</div>
+      <div class="rdef"><em>To deliberately make something unclear</em> or difficult to understand.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">interrogate</div>
+      <div class="rdef"><em>To examine closely and subject to rigorous critical scrutiny</em> (in analysis).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">nuanced</div>
+      <div class="rdef"><em>Characterised by subtle distinctions</em>; not simplistic or black-and-white.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">didactic</div>
+      <div class="rdef"><em>Intended to teach or instruct</em>, often with a moral lesson.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you still use each verb in a sentence <em>naming an effect</em> on a set-text? e.g. "The fragmented form <em>undermines</em> our trust in the narrator"; "The symbol <em>foregrounds</em> the theme of exile." If 2–3 feel rusty, write one analytical sentence for each before moving on — these are the verbs that turn "the author shows X" into "the author <em>interrogates</em> X." They are the backbone of your analysis paragraphs (Paper 2 / IO / Paper 1). Note that <em>evoke</em> (review) and <em>conjure</em> (new today) are close kin — today's first distinction box sharpens the difference.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Precision Verbs for Description</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: PRECISION VERBS FOR DESCRIPTION"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From naming a thing to performing its making.</strong> Analysis earns its top band when you can say not only <em>what</em> is described but <em>how the author makes it present</em>. Twelve verbs today, grouped by what they do: <em>summoning</em> (conjure, articulate, crystallize), <em>representing</em> (depict, portray, dramatize), <em>condensing</em> (epitomize, encapsulate), and <em>making-abstract-concrete</em> (manifest, embody, animate, evince). Each is a precision upgrade on a vague verb you already use — "show" &rarr; <em>depict</em> vs. <em>portray</em>; "sum up" &rarr; <em>epitomize</em> vs. <em>encapsulate</em>; "reveal" &rarr; <em>manifest</em> vs. <em>evince</em>. Used well, a single descriptive verb carries an argument about presence, form, or embodiment — and links straight back to the analysis verbs of Day 1 and the stylistic metalanguage of Day 22.
+  </p>
+
+  <!-- Word 1: conjure -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">conjure</span>
+      <span class="ipa">/ˈkʌndʒə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To summon or bring vividly to the mind or senses through language; to make something absent feel present, especially an image, atmosphere, or feeling.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "The prose [conjures up] [a world / a mood / a sensory scene]…" · "[conjure up] [the spectacle of]…" · "[conjure] [a haunting presence]"
+    </div>
+    <p class="example">
+      "The opening of Beloved — Morrison conjures up the chokecherry tree of scars on Sethe's back so tangibly that the reader feels the wound before understanding it — turns a memory into a haunting, embodied presence."
+      <span class="source">— Beloved analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "create" or "bring to mind." Conjure implies a vivid, almost magical <em>summoning</em> — the writer makes something absent feel present to the senses (cf. Day 1's <em>evoke</em> — both stir the mind, but conjure is active and sensory-vivid, evoke is gentle and feeling-led). Distinct from <em>depict</em> (conjure = summon an atmosphere; depict = represent a scene) and from "imagine" (conjure is the author's act, not the reader's). Pair with Day 37's sensory adjectives (a passage conjures up a "viscous, muffled" world). Connects to Day 10's atmosphere vocabulary — conjure is the verb that produces atmosphere. Top-band: name not just that it conjures, but <em>what</em> it conjures and <em>to what effect</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> conjure up a world · conjure a mood · conjure the spectacle of · conjure an image · conjure up memories</p>
+  </div>
+
+  <!-- Word 2: articulate -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">articulate</span>
+      <span class="ipa">/ɑːˈtɪkjuleɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To express an idea, feeling, or argument clearly and precisely in words; to give coherent voice to something previously inchoate.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "The narrator [articulates] [a buried anxiety / the theme of]…" · "[articulate] [what has been left implicit]…" · "[articulate] [a position]"
+    </div>
+    <p class="example">
+      "The soliloquies in Hamlet — Shakespeare lets the prince articulate a paralysis he cannot name in public — make interior crisis speakable, so thought becomes action on the page."
+      <span class="source">— Hamlet analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "say" or "express." Articulate means saying something with clarity <em>and</em> precision — giving form to what was vague (cf. Day 31's <em>discern</em> — both bring something into focus, but articulate is verbal expression, discern is perception). Distinct from "state" (articulate implies care and shape) and from "voice" (articulate = well-formed; voice = merely uttered). Pair with Day 22's <em>thesis</em> (a strong essay articulates its contention early). Connects to Day 32's <em>stance</em> (articulate = a clear stance made audible). Use for moments where a character or text finally says the unsayable.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> articulate a feeling · articulate an argument · articulate what is implicit · articulate a theme · articulate a position</p>
+  </div>
+
+  <!-- CONJURE vs EVOKE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: conjure vs. evoke</h4>
+    <p>Both mean <em>bringing something to mind</em>, and <em>evoke</em> is today's Day 1 review word — but they differ in force and direction:</p>
+    <p style="margin-top:8px;">
+      <strong>conjure</strong> — Active, sensory <em>summoning</em>; makes an absent thing feel vividly present, as if by magic.<br>
+      &rarr; Connotes <em>the author reaching out and pulling an image into the room</em>.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>evoke</strong> (Day 1) — Gentle, feeling-led <em>stirring</em>; draws a mood or memory up in the reader without force.<br>
+      &rarr; Connotes <em>the text prompting a response that was already there</em>.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the writing <em>summon</em> a concrete sensory world (conjure), or <em>stir</em> a feeling the reader supplies (evoke)? Morrison conjures the scar-tree; Eliot's "April is the cruellest month" evokes disillusionment. Naming which you mean — and what it reveals about the writer's control — is exactly the kind of distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 3: depict -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">depict</span>
+      <span class="ipa">/dɪˈpɪkt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To represent or portray in words, images, or narrative; to give a verbal or visual picture of a person, scene, or situation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "The novel [depicts] [X] as [Y]…" · "[depict] [the world of]… [in granular detail]" · "[depict] [a scene]"
+    </div>
+    <p class="example">
+      "The cramped flat in A Kestrel for a Knave — Hines depicts deprivation without sentimentality, every object weighed with the precision of poverty — lets the setting carry the social argument."
+      <span class="source">— A Kestrel for a Knave analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "show" or "describe." Depict means representing something <em>as an image / picture</em> (cf. Day 36's setting adjectives — depict is the verb that wields them). Distinct from <em>portray</em> (depict = represent a scene/object visually; portray = represent a person/character in a particular light) and from "describe" (depict implies a fuller, imaged rendering). Pair with Day 3's <em>render</em> (depict = represent; render = recreate with fidelity). Connects to Day 26's <em>denotation</em> (depict states what is shown). Use: "the text depicts X as Y" to flag representation <em>plus</em> the judgement embedded in it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> depict a scene · depict X as Y · depict the world of · depict poverty · depict in detail</p>
+  </div>
+
+  <!-- Word 4: portray -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">portray</span>
+      <span class="ipa">/pɔːˈtreɪ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To represent or describe a person or thing in a particular way or light; to construct a characterization or image.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "The text [portrays] [X] as [Y]…" · "[portray] [the protagonist with]… [ambivalence]" · "[portray] [a group]"
+    </div>
+    <p class="example">
+      "The presentation of Blanche in A Streetcar Named Desire — Williams portrays her as both fragile and performative — refuses a single reading, so desire and delusion share the same gesture."
+      <span class="source">— A Streetcar Named Desire analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "show" or "present." Portray means representing a <em>person / character in a specific light</em> (cf. Day 36's character adjectives — portray is the verb that deploys them). Distinct from <em>depict</em> (portray = represent a person/character in a light; depict = represent a scene/object as picture) and from "characterize" (portray implies the rendered image; characterize implies the trait ascribed). Pair with Day 24's lenses (a feminist/Marxist reading asks how a text portrays a group). Connects to Day 32's <em>stance</em> (portrayal carries the writer's stance). Use: "the text portrays X as Y" to flag representation and the judgement inside it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> portray X as Y · portray the protagonist · portray with ambivalence · portray a group · portray in a light</p>
+  </div>
+
+  <!-- DEPICT vs PORTRAY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: depict vs. portray</h4>
+    <p>Both mean <em>representing something in words</em>, but they target different objects:</p>
+    <p style="margin-top:8px;">
+      <strong>depict</strong> — Represents a <em>scene, object, or situation</em> as a picture; the visual/image verb.<br>
+      &rarr; "The novel depicts the slum in granular detail."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>portray</strong> — Represents a <em>person or character</em> in a particular light or with a particular quality.<br>
+      &rarr; "The text portrays the protagonist as both fragile and performative."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you painting a <em>world</em> (depict) or constructing a <em>person</em> in a light (portray)? They often co-occur — a novel depicts a setting in which it portrays a character — but naming which you mean keeps your analysis exact. Confusing the two collapses a useful distinction into a vague "shows."
+    </p>
+  </div>
+
+  <!-- Word 5: epitomize -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">epitomize</span>
+      <span class="ipa">/ɪˈpɪtəmaɪz/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To be a perfect example or embodiment of a quality, type, or idea; to sum up its essence in a single instance.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[X] [epitomizes] [the theme of / the failure of]…" · "[epitomize] [what the text critiques]" · "[epitomize] [an ideal]"
+    </div>
+    <p class="example">
+      "The green light in The Great Gatsby — Fitzgerald lets a single pulsing dot epitomize the whole impossible promise of the American Dream — compresses an argument about longing into one image."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "represent" or "sum up." Epitomize means being the <em>perfect instance</em> that captures an essence (cf. Day 15's <em>symbol</em> — a symbol epitomizes; epitomize is the verb of symbolic summation). Distinct from <em>embody</em> (epitomize = perfect example/summary; embody = gives concrete form/incarnates) and from "illustrate" (epitomize implies the essence is concentrated, illustrate merely shows). Pair with Day 30's <em>correspondence</em> (the image corresponds to and epitomizes the theme). Connects to Day 33's <em>subsume</em> (the instance is subsumed under the theme it epitomizes). High-band: name the quality epitomized and why this instance is perfect.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> epitomize a theme · epitomize the failure of · epitomize an ideal · epitomize a type · epitomize what the text critiques</p>
+  </div>
+
+  <!-- Word 6: encapsulate -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">encapsulate</span>
+      <span class="ipa">/ɪnˈkæpsjuleɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To express the essential quality or meaning of something in a brief, concentrated form; to capture the core in a compact unit.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[The phrase / image] [encapsulates] [the central tension of]…" · "[encapsulate] [in a single line]…" · "[encapsulate] [the argument]"
+    </div>
+    <p class="example">
+      "The closing line of 'Do Not Go Gentle' — Thomas encapsulates a whole ethics of resistance in 'Rage, rage against the dying of the light' — packs defiance, grief, and command into nine words."
+      <span class="source">— Dylan Thomas, poetry analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "sum up" or "capture." Encapsulate means catching the essence in a <em>small, sealed form</em> (cf. Day 30's <em>compression</em> — encapsulate is the verbal act of compression). Distinct from <em>epitomize</em> (encapsulate = condense the core; epitomize = be the perfect example) and from "summarize" (encapsulate implies a crafted, loaded compression, not a plain reduction). Pair with Day 34's contrastive dynamics (a line encapsulates a dialectic). Connects to Day 33's <em>subsume</em> (the capsule is subsumed by the larger claim). Top-band: name what is encapsulated and the weight of the compression.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> encapsulates the tension · encapsulate in a line · encapsulate a theme · encapsulate the argument · encapsulate the essence</p>
+  </div>
+
+  <!-- Word 7: crystallize -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">crystallize</span>
+      <span class="ipa">/ˈkrɪstəlaɪz/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To make an idea, feeling, or argument clear and definite; to bring a vague or shifting impression into sharp, settled form.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "The ending [crystallizes] [the hitherto vague theme of]…" · "[crystallize] [what was only implied]" · "[crystallize] [the argument]"
+    </div>
+    <p class="example">
+      "The final tableau of Waiting for Godot — Beckett lets two unmoving figures crystallize the whole play's anxiety about waiting — turns drift into a defined, unbearable shape."
+      <span class="source">— Waiting for Godot analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "clarify" or "make clear." Crystallize implies a vague feeling <em>hardening into definite form</em> (cf. Day 31's <em>perceive</em> — perceive is the first glimpse; crystallize is the moment it becomes certain). Distinct from <em>articulate</em> (crystallize = form becomes definite; articulate = said clearly) and from "resolve" (crystallize is about clarity of meaning, not plot resolution). Pair with Day 33's <em>heuristic</em> (a crystallizing moment turns a hunch into a claim). Connects to Day 18's <em>epiphany</em> (the epiphany is the moment meaning crystallizes). Use for endings/turns where fog becomes form.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> crystallize a theme · crystallize an idea · crystallize what was implied · crystallize the argument · crystallize a feeling</p>
+  </div>
+
+  <!-- Word 8: manifest -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">manifest</span>
+      <span class="ipa">/ˈmænɪfɛst/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To show, reveal, or make something perceptible; to cause an abstract quality or force to become visible or felt.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[The theme] [manifests] [in / through] [X]…" · "[manifests itself] [as]…" · "[manifest] [a power]"
+    </div>
+    <p class="example">
+      "Control in 1984 — Orwell shows power manifest in the mundane ritual of the Two Minutes Hate, so the abstract totalitarianism becomes a bodily, collective surge."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "show" or "appear." Manifest means an abstract thing <em>becoming perceptible / concrete</em> (cf. Day 24's <em>ideology</em> — ideology manifests in everyday detail; manifest is the verb of that appearing). Distinct from "reveal" (manifest = becomes visible on its own; reveal = is uncovered by someone) and from "display" (manifest implies emergence, not staging). Pair with Day 17's <em>motif</em> (a motif is how a theme manifests repeatedly). Connects to Day 33's <em>situate</em> (the force manifests within a situated context). Use: "X manifests in/through Y" to trace the abstract into the concrete.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> manifest in · manifest through · manifest itself as · manifest a theme · manifest power</p>
+  </div>
+
+  <!-- Word 9: embody -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">embody</span>
+      <span class="ipa">/ɪmˈbɒdi/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To give concrete, tangible form to an abstract idea, value, or force; to be the living expression or incarnation of it.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[The character / image] [embodies] [the tension between X and Y]…" · "[embody] [what the text valorizes]" · "[embody] [a contradiction]"
+    </div>
+    <p class="example">
+      "Offred in The Handmaid's Tale — Atwood makes her embody both complicity and resistance — so the abstract dilemma of survival under tyranny walks, remembers, and resists in one body."
+      <span class="source">— The Handmaid's Tale analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "represent" or "show." Embody means an abstract idea <em>taking flesh</em> (cf. Day 15's <em>personification</em> — embody is personification's verbal cousin; the idea lives in a body). Distinct from <em>epitomize</em> (embody = incarnates/gives form; epitomize = perfect example/summary) and from "symbolize" (embody = literally lived in the figure; symbolize = stands for). Pair with Day 24's <em>the subaltern</em> (a subaltern figure can embody erased experience). Connects to Day 33's <em>subsume</em> (the embodied instance subsumes the concept). Use: "X embodies the clash of A and B" to make abstraction human.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> embody a tension · embody a value · embody what the text critiques · embody the ideal · embody a contradiction</p>
+  </div>
+
+  <!-- EPITOMIZE vs EMBODY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: epitomize vs. embody</h4>
+    <p>Both mean <em>catching an abstract idea in a concrete instance</em>, but they differ in what the instance does:</p>
+    <p style="margin-top:8px;">
+      <strong>epitomize</strong> — The instance is the <em>perfect summary or example</em> of a quality; it sums the essence up.<br>
+      &rarr; "The green light epitomizes the American Dream's promise."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>embody</strong> — The instance <em>incarnates or gives living form</em> to the idea; it makes the abstraction walk.<br>
+      &rarr; "Offred embodies the dilemma of survival under tyranny."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the instance <em>sum up</em> a quality (epitomize), or <em>live out / incarnate</em> it in a body or figure (embody)? A symbol epitomizes; a character embodies. Naming which you mean keeps your claim exact — and the pair is a top exam distinction for symbolic vs. character-based analysis.
+    </p>
+  </div>
+
+  <!-- Word 10: animate -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">animate</span>
+      <span class="ipa">/ˈænɪmeɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To give life, vitality, or movement to; to make a scene, object, or idea vivid and dynamically alive.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[The detail / voice] [animates] [the otherwise static]…" · "[animate] [a dead world with]…" · "[animate] [the prose]"
+    </div>
+    <p class="example">
+      "The gossip of the chanters in Things Fall Apart — Achebe animates the village with their proverbs and quarrels — makes a communal world breathe, so the later fracture is felt as a living loss."
+      <span class="source">— Things Fall Apart analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "bring to life" or "make vivid." Animate means infusing <em>movement / spirit</em> into what was inert (cf. Day 3's <em>infuse</em> — both breathe life in; animate = give vitality/motion, infuse = permeate with a quality). Distinct from <em>conjure</em> (animate = make alive; conjure = summon into presence) and from "enliven" (animate implies inner life/agency). Pair with Day 37's sensory adjectives (a "resonant, velvety" passage animates the page). Connects to Day 36's character adjectives (animate gives a static figure pulse). Use for moments where description stops being a catalogue and starts being alive.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> animate a scene · animate the world · animate a figure · animate with · animate the prose</p>
+  </div>
+
+  <!-- Word 11: dramatize -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">dramatize</span>
+      <span class="ipa">/ˈdræmətaɪz/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To present or represent something as dramatic; to heighten conflict, tension, or stakes so that an idea becomes viscerally felt.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "The text [dramatizes] [the conflict between X and Y]…" · "[dramatize] [an abstract dilemma]" · "[dramatize] [through] [a scene]"
+    </div>
+    <p class="example">
+      "The trial scene in To Kill a Mockingbird — Lee dramatizes the abstraction of racial injustice as a single child's testimony — turns a principle into a person, so the reader feels the stakes in the body."
+      <span class="source">— To Kill a Mockingbird analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "show" or "emphasize." Dramatize means <em>staging an idea as live conflict</em> (cf. Day 30's <em>foil</em> — dramatize often via a foil; the contrast becomes action). Distinct from <em>depict</em> (dramatize = heighten into conflict; depict = represent as picture) and from "exaggerate" (dramatize is structural heightening, not distortion). Pair with Day 17's <em>climax</em> (dramatize peaks at the climax). Connects to Day 29's <em>juxtapose</em> (dramatize = put forces in collision). Use for scenes where an idea is made to live and clash.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> dramatize a conflict · dramatize an idea · dramatize the dilemma · dramatize through · dramatize the stakes</p>
+  </div>
+
+  <!-- Word 12: evince -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">evince</span>
+      <span class="ipa">/ɪˈvɪns/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To reveal or indicate a quality, feeling, or attitude clearly; to show something to be present without stating it directly.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "The syntax [evinces] [a deep unease / a controlled rage]…" · "[evince] [a quiet contempt for]…" · "[evince] [through form]"
+    </div>
+    <p class="example">
+      "The clipped, paratactic sentences of the camp survivor in Survival in Auschwitz — Levi evinces a numbed precision that no adjective could match — let the form carry the trauma the voice will not name."
+      <span class="source">— Primo Levi, memoir analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "show" or "reveal." Evince means a quality <em>revealing itself as evidence</em> (often in form/style), without announcement (cf. Day 23's <em>ellipsis</em> — a gap can evince what is repressed). Distinct from <em>manifest</em> (evince = disclosed as a trace/evidence; manifest = becomes fully visible) and from "betray" (evince is neutral revelation; betray implies unintended exposure). Pair with Day 22's <em>foregrounding</em> (a stylistic feature evinces what is foregrounded). Connects to Day 26's <em>connotation</em> (evince reads the connotative trace). Use for moments where <em>form</em>, not statement, reveals the truth — high-band stylistic analysis.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> evince unease · evince a contempt · evince a quality · evince through · evince the attitude</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Perform the Description</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 39 verb (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> conjure · articulate · depict · epitomize · crystallize · manifest · embody · animate · portray · dramatize · encapsulate · evince
+    </div>
+    <ol>
+      <li>The first page ____________ a derelict coastal town so precisely you can smell the salt rot.</li>
+      <li>The closing image ____________ the entire argument about exile in a single empty chair.</li>
+      <li>The mountain in the poem ____________ the protagonist's isolation — it is the loneliness made stone.</li>
+      <li>Her silence ____________ a contempt she would never voice aloud.</li>
+      <li>The final stanza ____________ what the whole ballad had only implied about betrayal.</li>
+      <li>The chorus ____________ the abstract theme of fate as a visible, marching figure.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini descriptive paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing how a text you know builds a moment, using <strong>at least three</strong> Day 39 verbs, and name the <em>effect</em> on the reader.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The passage ____________ [verb] a [setting/atmosphere], ____________ [verb] the theme through [image], and ____________ [verb] a feeling the narrator will not name — producing a tone of ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right verb for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise verb and say why.</p>
+    <ol>
+      <li>A single line that sums up a whole essay's tension in nine words. → ____________ (condense the core)</li>
+      <li>A character who makes an abstract idea live and breathe in one body. → ____________ (incarnate)</li>
+      <li>A description that pulls a vivid sensory world into the reader's mind. → ____________ (summon)</li>
+      <li>A stylistic feature that reveals a buried attitude without stating it. → ____________ (disclose as trace)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>conjure</strong> vs. <strong>evoke</strong> (Day 1 review) — show one summons, one stirs.</li>
+      <li><strong>depict</strong> vs. <strong>portray</strong> — show one paints a world, one constructs a person in a light.</li>
+      <li><strong>epitomize</strong> vs. <strong>embody</strong> — show one sums up, one incarnates.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Verbs as the Engine of Description</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Adjective (what) + verb (how) = complete description.</strong> "A claustrophobic room" (Day 36) is a note; "the prose <em>conjures</em> a claustrophobic room" is analysis. Each descriptive verb today is a lever: it should carry an argument about <em>presence, form, or embodiment</em> — not just record a picture. Reach for the precise verb; the vague "show" caps you at band 4.
+    </li>
+    <li>
+      <strong>Verb of description + verb of analysis = full effect.</strong> A descriptive verb only earns its marks when paired with what it <em>does</em>: a passage <em>conjures</em> an atmosphere that <em>foregrounds</em> a theme (Day 1); it <em>evokes</em> a feeling that <em>interrogates</em> a norm; it <em>embodies</em> a contradiction that <em>problematizes</em> an assumption. Train yourself to chain them.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> Conjure/evoke, depict/portray, epitomize/embody — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a text embodies rather than merely epitomizes, or depicts rather than portrays. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Form reveals; evince reads it.</strong> Evince (and manifest) let you analyse <em>how form carries meaning</em> — the paratactic sentence that evinces numbness, the motif through which power manifests. This is the stylistic metalanguage of Day 22 made active: you are no longer describing content but the <em>trace of attitude in the prose itself</em>.
+    </li>
+    <li>
+      <strong>Descriptive verbs bridge to critical lenses.</strong> A character who <em>embodies</em> the subaltern (Day 24) turns a Marxist/feminist reading into a body; a scene that <em>dramatizes</em> a clash of values is where a postcolonial reading lives. Naming the descriptive verb is often the first step into a lens — description is where position becomes visible.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Day 36 gave setting &amp; character; Day 37 the senses; Day 38 the tone &amp; register; Day 39 the precision verbs; Day 40 the metaphorical / evaluative adjectives. Each layer slots into the others — by Day 42 you will describe, judge, and locate a text with one coherent, precise vocabulary.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 40 (Next): Week 6, Day 5 — Metaphorical &amp; Evaluative Adjectives (compressed judgement)</strong><br>
+    Today gave you the verbs that perform description. Day 40 adds the <em>compressed-judgement adjectives</em> — words that pack an argument into a single modifier (e.g. <em>specious, tendentious, redolent, equivocal, inchoate</em>), so you can weigh a text's logic and tone in one stroke. These complete the descriptive-adjective armoury before the Week 6 consolidation and assessment.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 348 words learned (of ~1,300). Phase 2 — Descriptive Precision — continues; the adjective-and-verb power phase that turns competent analysis into vivid, precise analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 6, Day 39<br>
+  348 words learned so far (+12 today) · 952 to go · Phase 2 continues 🏆
+</footer>
+
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
