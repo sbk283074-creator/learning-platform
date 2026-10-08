@@ -373,9 +373,10 @@ Ships a **single 504 KB `index.html`**; `data-page-node-id` injected (52). Sourc
   other; the surviving pair was refiled as `batch22c.json`. **One wave, one filename.**)
 - Builder: `challenge-bank/build.py` (55 KB) — emits the entire `site/`.
 - Tooling: `challenge-bank/tools/*.py` — `validate.py` (43 KB), `make_figures.py` (40 KB), `fix_json.py`,
-  `ship.py`, `coverage.py`, `difficulty_audit.py`, …
+  `ship.py`, `coverage.py`, `difficulty_audit.py`, `figure_answer_scan.py` (a screen, not a gate),
+  `redistribute_mcq_keys.py` (the one-off MCQ key rotation; `--check` reports, `--apply` moves).
 - Docs: `README.md`, `STANDARD.md`, `PLAN.md`, `AUDIT_*.md`.
-- Output: `challenge-bank/site/` — `index.html`, `q/` (337 question pages), one index per
+- Output: `challenge-bank/site/` — `index.html`, `q/` (396 question pages), one index per
   subject, `papers/`, `assets/site.js`.
 - **AI:** four launcher buttons per question (full worked solution / hint only / guided steps /
   mark my attempt), generated into `site/assets/site.js` from a Python string in `build.py`. They call
@@ -409,13 +410,18 @@ Ships a **single 504 KB `index.html`**; `data-page-node-id` injected (52). Sourc
   badged and each `rationale` shown in the markscheme (for an MCQ the per-option rationale *is* the
   markscheme). Two gates came with the fix: `validate.py` fails any part whose answer states a letter
   different from the option flagged `correct` (and warns where no letter is stated at all), and
-  `difficulty_audit.py` section 6 reports the key distribution against `KEY_SPREAD_CEILING` (0.80, a
-  ratchet that may only fall) plus `KEY_MONO_CLUSTERS_MAX` (14). Measured 2026-09-23: **A 76, B 6, C 7,
-  D 6** over 95 questions, with **14 clusters keying all five parts at A**. Redistributing them is the
-  published backlog and it is *not* a regex job — 14 of those clusters name other options by letter in
-  their markscheme prose ("Option B inverts it, option C assumes…"), so a blind reorder would turn a
-  markscheme sentence into a false statement. That is exactly why the letter-versus-key assertion ships
-  first, as STANDARD §4.3 already said it must.
+  `difficulty_audit.py` section 6 reports the key distribution against `KEY_SPREAD_CEILING` (0.27, a
+  ratchet that may only fall) plus `KEY_MONO_CLUSTERS_MAX` (0). Measured 2026-09-23 the bank stood at
+  **A 76, B 6, C 7, D 6** over 95 questions with **14 clusters keying all five parts at A**. The
+  redistribution that assertion was built for ran on 2026-10-08 through
+  `tools/redistribute_mcq_keys.py`, which transposes two options in each question whose key is not
+  already where it should be and transposes the same two letters in that question's prose; the bank now
+  reads **A 26, B 27, C 28, D 24** over 105 questions with **0** single-letter clusters, and both
+  ceilings were reset to the measured state so they bind. It was *not* a regex job: the clusters name
+  other options by letter in their prose ("Option B inverts it, option C assumes…"), letters inside
+  `$...$` are never options (the ampere `$\mathrm{A}$`, the field `$\mathbf{B}$`, a reservoir `$T_{C}$`),
+  and `markscheme_notes` and `explanation` mix the two in one sentence — so the tool leaves those two
+  fields alone and its six genuine references were edited by hand.
 - **Difficulty is evidenced, and the top-tier debt is cleared.** Every item must carry
   `difficulty_evidence` (`lever_type` from a closed 13-term taxonomy + `naive_path` + `failure_point` +
   `wrong_answer`); the rubric scores it out of 9 and the label must be earned (d5 needs 8). As of

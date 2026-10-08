@@ -536,15 +536,27 @@ are the individual questions; length floors scale with the cluster (45 words of 
 five-question cluster needs roughly 225 words of answer, not 45.
 
 **The answer key must be spread, and this was a live defect in this bank.** Every MCQ cluster here was
-authored with the correct option first, which is harmless for a single item and puts the key at A in
-**all fourteen** pre-existing clusters. The site renders the answer text but not the options, so a
-student working through the answer booklet reads the letter A twenty-five times in a row — the same class
-of defect the BPhO wave found, in a different bank. From Batch 29 the assembler applies a fixed rotation
+authored with the correct option first, which is harmless for a single item and put the key at A in
+**all fourteen** pre-existing clusters. The site renders the answer text and the options, so a student
+working through a five-question cluster reads the letter A five times in a row — the same class of defect
+the BPhO wave found, in a different bank. From Batch 29 the assembler applies a fixed rotation
 (**A6 B6 C7 D6** over its 25 questions) and asserts that the letter stated in the answer matches the
-keyed option; the option texts, rationales and arithmetic are untouched, and the rotation is applied when
-authoring rather than by reordering options in the JSON, which would silently invalidate the rationales.
-**Redistributing the fourteen existing clusters is an open follow-up**, and it needs the same
-letter-versus-key assertion before it ships.
+keyed option.
+
+**The fourteen legacy clusters were redistributed on 2026-10-08** by
+`tools/redistribute_mcq_keys.py`. For each question whose key is not already where it should be it
+transposes two options — a swap, not a reorder — and transposes the same two letters in that question's
+prose. The letter-versus-key assertion that shipped on 2026-09-23 is the precondition, and it is what makes
+the rotation safe rather than hopeful: 53 moved questions were checked by a gate, not by eye. Letters
+inside `$...$` are never touched, because the bank writes the ampere as `$\mathrm{A}$`, the magnetic field
+as `$\mathbf{B}$` and a cold reservoir as `$T_{C}$`; a bare `A` that begins a sentence is also left alone,
+because in this bank that `A` is always the indefinite article. `markscheme_notes` and `explanation` are
+**not** rotated — both mix option letters with physics symbols in one sentence, as in "do not credit B L v
+applied with the tip speed" where B is the field — so the six sentences that really do name an option were
+edited by hand. A fell from 79/105 = 75% to 26/105, the largest single letter from 79 to 28, and the
+single-letter clusters from 14 to 0. `KEY_SPREAD_CEILING` was then reset from 0.80 to the measured 0.27 and
+`KEY_MONO_CLUSTERS_MAX` from 14 to 0, so the ceiling binds: one new cluster keyed all A now fails. The
+option texts, rationales and arithmetic are untouched.
 
 **Data-based rules.** Must carry a data table or a figure, and must exercise uncertainty, graphing or
 experimental critique. Seed one genuine anomaly into the dataset and make the candidate find it, name a

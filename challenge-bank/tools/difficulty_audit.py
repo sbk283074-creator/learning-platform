@@ -63,13 +63,22 @@ FIGURE_SUBJECT_TARGET = 0.15        # per subject, reported gap
 # 81 questions. This is measured for the same reason the figure share is: a claim
 # nobody counts quietly rots.
 #
+# The backlog this gate was calibrated around has been paid. On 2026-10-08
+# tools/redistribute_mcq_keys.py rotated 53 of the 105 questions: each of the
+# fourteen single-letter clusters had two options transposed one question at a
+# time, and every option reference in the affected prose was transposed with
+# them -- which validate.py checks, because it fails when the answer states one
+# letter and the `correct` flag sits on another. A fell from 79/105 to 26/105
+# and the largest single letter from 79 to 28.
+#
 # KEY_SPREAD_CEILING is a ratchet that runs the other way -- the largest single
-# letter's share may FALL and may not rise -- and it is baselined at the state
-# found on 2026-09-23 rather than at the target, because 14 legacy clusters key
-# all five of their parts at A and a gate that blocks on that gets switched off.
-# Redistributing them is the published backlog; no new cluster may join it.
-KEY_SPREAD_CEILING = 0.80           # ratchet (measured A 76/95 = 80.0%, 2026-09-23)
-KEY_MONO_CLUSTERS_MAX = 14          # clusters keying every part at one letter (measured 2026-09-23)
+# letter's share may FALL and may not rise. It was baselined at 0.80 while the
+# fourteen legacy clusters existed, because a gate that blocks on a published
+# backlog gets switched off. It is now reset to the measured share, so it binds:
+# one new five-question cluster keyed all A takes the largest letter to
+# 31/110 = 28% and fails.
+KEY_SPREAD_CEILING = 0.27           # ratchet (measured C 28/105 = 26.7%, 2026-10-08)
+KEY_MONO_CLUSTERS_MAX = 0           # clusters keying every part at one letter (0 since 2026-10-08)
 
 # The state measured on 2026-09-13, when the standard took force.
 #
@@ -320,12 +329,15 @@ def main():
         if mono:
             print("   clusters keying every part at one letter: %d of %d" % (len(mono), len(mcq)))
             print("     %s" % ", ".join("%s(%s)" % (i, l) for i, l, _ in sorted(mono)))
-            print("     backlog: redistributing them needs the letter-versus-key assertion in")
-            print("     validate.py (added 2026-09-23) and a read of every distractor sentence --")
-            print("     %d of these clusters name other options by letter in their markscheme." % len(mono))
+            print("     remedy: tools/redistribute_mcq_keys.py --check, then --apply. It transposes")
+            print("     two options per question and transposes the same two letters in that")
+            print("     question's prose; validate.py fails if the stated key and the `correct`")
+            print("     flag ever disagree, so the rotation is checked rather than hoped for.")
+            print("     markscheme_notes and explanation are NOT rotated -- they mix option letters")
+            print("     with physics symbols -- and --check lists the ones that need a hand edit.")
             if len(mono) > KEY_MONO_CLUSTERS_MAX:
-                regressions.append("R7 single-letter clusters rose from %d to %d -- author the rotation "
-                                   "in the assembler, do not reorder stored options"
+                regressions.append("R7 single-letter clusters rose from %d to %d -- run "
+                                   "tools/redistribute_mcq_keys.py --check and read the diff"
                                    % (KEY_MONO_CLUSTERS_MAX, len(mono)))
     else:
         print("   no MCQ items in the bank")

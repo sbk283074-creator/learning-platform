@@ -246,6 +246,19 @@ distractor's `rationale` printed under it, because for an MCQ the per-option rat
 markscheme. The label printed is the stored `label`, never the list position, so the letter a student
 reads is the letter `validate.py` checked.
 
+**And the key is spread now.** Every cluster was authored with the correct option first, so all fourteen
+pre-existing clusters keyed every question at A, and a student shading A throughout scored full marks on
+two thirds of the multiple choice. `tools/redistribute_mcq_keys.py` fixed that on 2026-10-08: for each
+question whose key was not already where it should be it transposes two options — a swap, not a reorder —
+and transposes the same two letters in that question's prose. 53 questions moved, A fell from 79/105 = 75%
+to 26/105, the largest single letter from 79 to 28, and the single-letter clusters from 14 to 0. It is safe
+because `validate.py` fails when the stated key and the `correct` flag disagree, so every move was checked
+by a gate rather than eyeballed. It is *not* a find-and-replace: the clusters name other options by letter
+in prose, letters inside `$...$` are never options, and `markscheme_notes` and `explanation` mix the two in
+one sentence — so the tool leaves those fields alone and its six genuine references were edited by hand.
+Both ceilings (`KEY_SPREAD_CEILING` 0.80 → 0.27, `KEY_MONO_CLUSTERS_MAX` 14 → 0) were then reset to the
+measured state so they bind.
+
 `site/` is committed on purpose so the folder can be served straight from GitHub Pages or opened
 from `file://`. Data is loaded as JS globals rather than via `fetch()`, because `fetch()` is blocked
 on `file://`.
@@ -321,7 +334,7 @@ ships below the mark floor, and nothing ships without a passing similarity score
 | Gate | Command | Rejects |
 |---|---|---|
 | Quality | `tools/validate.py --strict` | difficulty 1–2, below the marks floor, part marks that do not sum to `marks`, thin fields, missing markscheme annotations, failed assertions, an unearned difficulty label, a `lever_type` outside the taxonomy, an unrecorded or unattributable `source_family`, a `question_type` the declared paper does not contain, a `section` the declared paper does not have, a `technology` value the paper's own policy rules out, a `level` that disagrees with the subject, a `language` outside the closed set |
-| Calibration | `tools/difficulty_audit.py --check` | a subject with > 50% of items at difficulty 5, a bank that never uses difficulty 3, evidence coverage below the ratchet floor |
+| Calibration | `tools/difficulty_audit.py --check` | a subject with > 50% of items at difficulty 5, a bank that never uses difficulty 3, evidence coverage below the ratchet floor, figure coverage below the ratchet floor, an MCQ key concentrated on one letter above the ratchet ceiling, any single-letter MCQ cluster |
 | Originality | `tools/similarity_check.py` | ≥ 0.35 vs the external corpus (same subject), ≥ 0.25 vs any other item in this bank, ≥ 0.50 on the `solution_skeleton` approach gate |
 
 The quality gate checks that a difficulty claim was *made*. The calibration gate checks whether the

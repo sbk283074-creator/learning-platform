@@ -1546,8 +1546,12 @@ similarity score, and no BM item ships containing HL-only content.
     student working through the answer booklet would read the letter A twenty-five times in a row — the same
     class of defect the BPhO wave found, in a different bank. The spread is a fixed rotation applied in the
     assembler (**A6 B6 C7 D6** over the 25 questions), with a check that the letter stated in the answer
-    matches the keyed option, and the option texts, rationales and arithmetic are untouched. Whether the
-    existing fourteen should be redistributed too is a follow-up worth doing; it is noted in `STANDARD.md`.
+    matches the keyed option, and the option texts, rationales and arithmetic are untouched.
+    **The existing fourteen were redistributed on 2026-10-08**, once the letter-versus-key assertion had
+    been in place long enough to trust: `tools/redistribute_mcq_keys.py` transposes two options in each
+    question whose key is not already where it should be and transposes the same two letters in that
+    question's prose, 53 questions moved, A fell from 79/105 to 26/105 and the single-letter clusters from
+    14 to 0. The two ceilings were then reset to the measured state (0.80 → 0.27 and 14 → 0) so they bind.
   - **Two gates bit, both fixed at the item.** The `PHYS-B.3-501` distractor written as "0.2407 mol" was
     wrong physics, not wrong arithmetic: dividing by 900 K instead of 300 K gives **0.0267 mol** —
     a *smaller* answer, because a higher temperature means fewer moles for the same pV. 0.2407 mol is the

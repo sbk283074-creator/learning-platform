@@ -235,6 +235,7 @@ def it_scheduling_metric():
             "job list alone: it depends on which quantity the system is "
             "required to minimise (R1)."
             "\\n\\nIt is worth stating explicitly what the optimality claim in (b) does and does not cover. It assumes that all three jobs are available at the same instant, which is what lets the dispatcher choose freely among them. If J3 had arrived at $t = 5$ ms, shortest job first could no longer reorder around it once another job had started, and the guarantee would lapse; the same policy would then be no better than first come first served."
+            " \\n\\nTwo qualifications belong with the answer to (b), and neither one touches the arithmetic. First, shortest job first presupposes that the burst time is known before the job is dispatched; a real scheduler has to estimate it, usually by exponential averaging over the bursts the job has had already, so the optimal ordering is computed from predictions and inherits their error. Second, the policy carries no guarantee of fairness: a steady stream of short jobs can postpone a long one indefinitely, which is why implementations age a waiting job by raising its effective priority the longer it has waited. Both points explain why the policy chosen in (d)(i) is rarely deployed on its own, and neither invalidates the comparison above, in which the burst times are given and the three jobs arrive together."
         ),
         markscheme_notes=(
             "In (a) award the method mark for a correct Gantt chart, which may "
@@ -286,7 +287,7 @@ def it_scheduling_metric():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",
@@ -500,6 +501,7 @@ def it_quadratic_cancellation():
             "same sign, and to obtain the second root from "
             "$x_1x_2 = \\\\frac{c}{a}$ (A1)(A1)."
             "\\n\\nFinally, note what the fix is not. Increasing the working precision does not remove the failure, it only moves it: an arithmetic retaining $k$ significant figures will destroy the smaller root of $x^2 - 10^{m}x + 1 = 0$ once $m$ exceeds roughly $k$, for exactly the same reason. The procedure in part (c) is correct at any precision, and that is why it is the answer rather than a workaround."
+            " \\n\\nThe size of the error deserves to be quantified, because what makes this dangerous is that nothing in the output announces it. The smaller root is truly $1.000 \\times 10^{-8}$ and the program returns zero, so in absolute terms the error is tiny while the relative error is complete: every significant figure of that answer has gone, and no amount of care in rounding the later steps can recover information the subtraction has already destroyed.\\n\\nThere is also an invariant the program can check cheaply at run time. Having produced both roots, their product must equal $c/a$ and their sum must equal $-b/a$; if either check fails by more than a few units in the last place, a cancellation has occurred and both values should be recomputed along the stable route. The check costs one multiplication and one addition and catches every instance of this fault, including the ones nobody thought to test for, which is what distinguishes it from adding more working precision and hoping."
         ),
         markscheme_notes=(
             "In (a) award the method mark for the discriminant and a second for "
@@ -766,6 +768,7 @@ def it_lossy_decomposition():
             "of either relation, which is exactly why the two-way split fails "
             "(A1)."
             "\\n\\nThe practical consequence is worth stating: if the college ran the two-relation design, any query built on the joined result would report that both students sat in both slots, and a report of seating or invigilation would be wrong in a way that no constraint on either relation would detect."
+            " \\n\\nA mechanical test confirms what the row count suggests. The chase begins with the four tuples produced by the join and asks whether any dependency available in the decomposition can force two of them together. The only dependencies are Student to Supervisor and Slot to Supervisor, and each can only equate tuples that already agree on Supervisor, which is precisely why the four rows appeared; no dependency ever equates two Slot values for the same Student, so nothing removes the two invented tuples and the chase terminates with four rows. That is the definition of a lossy decomposition, and it is a property of the dependencies rather than of the data. Introducing R3 supplies exactly the missing constraint: its key is Student together with Slot, so any tuple pairing a student with a slot that the original relation never listed now agrees with R3 on the determinant while disagreeing elsewhere, and the chase discards it, terminating with the two rows the college actually had."
         ),
         markscheme_notes=(
             "In (a) award the key mark only for the full composite key; "
@@ -818,7 +821,7 @@ def it_lossy_decomposition():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",
@@ -1014,6 +1017,7 @@ def it_threshold_choice():
             "criterion is the expected cost under the actual weights, or "
             "equivalently the recall and precision the application requires."
             "\\n\\nTwo further quantities are worth recording because the business is likely to ask for them. At threshold 0.5 the model flags $80 + 20$ of the 200 components, so $50$ per cent of the production is inspected; at threshold 0.8 it flags $50 + 5$, so $27.5$ per cent is inspected. If inspection capacity is limited, that difference may matter more than either cost model, and it is a constraint rather than a preference: a threshold whose flagged volume cannot be inspected is not deployable whatever the arithmetic says.\\n\\nThe F-measure is the conventional single-number summary when precision and recall both matter, and it is worth stating why the item does not use it: the F-measure weights the two errors equally, which is the same unsupported assumption that accuracy makes. It is a better default than accuracy, because it ignores the true negatives that inflate accuracy on an imbalanced set, but it is still not a substitute for the costs."
+            " \\n\\nTwo cautions belong with the answer to (d). The first is that the unit costs are themselves estimates, so the decision ought to be tested for sensitivity rather than taken at face value; it is a short calculation to find the ratio of the two costs at which the ranking reverses, and if that ratio lies inside the plausible range then the deployment choice is really being made by whoever set the numbers. The second is that restricting the choice to two pre-selected thresholds is itself artificial. The score is continuous, so once a cost model has been agreed the principled move is to sweep the threshold and take the minimum of the expected cost curve, evaluated on a validation set that is distinct from the one which produced the confusion matrices in the stem. Selecting an operating point by inspecting a single metric is what made accuracy misleading in (a), and narrowing the search to two candidates repeats the same mistake in a quieter form."
         ),
         markscheme_notes=(
             "In (a) award one mark for the three quantities at threshold 0.5 "
@@ -1063,7 +1067,7 @@ def it_threshold_choice():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",
@@ -1289,6 +1293,7 @@ def it_file_access():
             "whether or not the job needs it: that fixed cost is excellent "
             "value when 400 records are wanted and terrible value when one is."
             "\\n\\nTwo practical qualifications are worth recording, because the model is deliberately simplified. First, a real sequential reorganisation does not rewrite every block: if the amendments are merged into the old file while a new one is written, the pass reads $3200$ blocks and writes $3200$ blocks, which is what has been costed, but an update-in-place scheme would write only the changed blocks and would be cheaper still. Second, the index itself must be maintained: inserting or deleting records changes it, and the nightly batch pays for that too, which strengthens rather than weakens the conclusion.\\n\\nThe result also explains a practice that looks wasteful to anyone reasoning from complexity alone: batch systems deliberately read far more data than they need. Reading 3200 blocks to apply 400 amendments touches eighty times as much data as the index would, and it is still an order of magnitude faster, because it touches it sequentially."
+            " \\n\\nEvery figure used above rests on assumptions that are worth naming, because each one moves the break-even point in a predictable direction. The indexed route was charged a full random access for every amendment, which is correct only if the 400 keys are scattered over the file. If the batch arrives in key order, the accesses cluster into a narrow range of blocks, successive records are frequently found in a block that is already being read, and the cost per amendment falls towards the sequential figure; sorting the amendments before applying them can therefore move the break-even a long way in the index's favour at no cost in storage. Caching pushes the same way: the upper levels of a heavily used index stay resident in memory, so several of the charged accesses cost nothing at all, and it is the enquiry desk rather than the nightly batch that gains. Neither refinement disturbs the batch conclusion, which holds by more than an order of magnitude at 400 amendments and needs a very large change in the cost model to overturn."
         ),
         markscheme_notes=(
             "In (a) the discriminating mark is including the initial seek once "
@@ -1337,7 +1342,7 @@ def it_file_access():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",
@@ -1545,6 +1550,7 @@ def it_join_fanout():
             "to — reduce the many side to one row per key before joining, or "
             "aggregate the two tables separately and combine the results (A1)."
             "\\n\\nA second correct form is worth giving, because it is the one a production system would usually prefer:\\\\n\\\\n```sql\\nSELECT SUM(O.OrderValue)\\nFROM Orders O\\nWHERE EXISTS\\n  (SELECT 1 FROM Payments P\\n   WHERE P.OrderID = O.OrderID);\\n```\\n\\\\nThe correlated subquery is evaluated once per order row and returns as soon as one match is found, so no intermediate row set is ever multiplied and no DISTINCT is needed. It also scales better than the IN form on large tables, since the engine can stop searching at the first matching payment.\\n\\nEither form returns $400$. A third approach — aggregating the two tables separately and subtracting — is not available here, because the requirement is the total for orders that have received a payment, which is a filtered total rather than a difference of two totals."
+            " \\n\\nThe rule in (d) can be stated tightly enough to be checked mechanically. In a join, every row of the table on the many side survives exactly once and every row of the table on the one side survives as many times as it has matches, so any aggregate taken over a column of the one side is weighted by fan-out while the same aggregate over a column of the many side is not. That single observation explains both results in (d): the payment column lives on the many side and may be summed freely, while the order value column lives on the one side and is counted once per instalment. \\n\\nThe dependable defence is not to remember the rule but to test the join before aggregating it. Comparing COUNT(*) with COUNT(DISTINCT key) on the joined result exposes fan-out at once, and a programmer who checks it discovers the duplication while the query is being written rather than after the figure has reached a report. Where the aggregate must survive a one-to-many join anyway, the clean remedy is to collapse the child table to a per-parent subtotal first and join that, since the relation being joined is then one-to-one and repetition is impossible by construction."
         ),
         markscheme_notes=(
             "In (a) the method mark is for counting the joined rows per order; "
@@ -1589,7 +1595,7 @@ def it_join_fanout():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",

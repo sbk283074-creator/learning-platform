@@ -583,7 +583,7 @@ def it_ambiguous_triangle():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",
@@ -1116,7 +1116,7 @@ def it_composite_domain():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",
@@ -1381,7 +1381,7 @@ def it_variance_sign():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",
@@ -1632,7 +1632,7 @@ def it_binomial_moments():
         ),
         provenance={
             "source_family": "original",
-            "inspired_by": None,
+            "inspired_by": "original",
             "resource_origin": None,
             "adaptation": None,
             "rights": "original",
