@@ -374,7 +374,10 @@ Ships a **single 504 KB `index.html`**; `data-page-node-id` injected (52). Sourc
 - Builder: `challenge-bank/build.py` (55 KB) — emits the entire `site/`.
 - Tooling: `challenge-bank/tools/*.py` — `validate.py` (43 KB), `make_figures.py` (40 KB), `fix_json.py`,
   `ship.py`, `coverage.py`, `difficulty_audit.py`, `figure_answer_scan.py` (a screen, not a gate),
-  `redistribute_mcq_keys.py` (the one-off MCQ key rotation; `--check` reports, `--apply` moves).
+  `redistribute_mcq_keys.py` (the one-off MCQ key rotation; `--check` reports, `--apply` moves),
+  plus the figure-readability chain (`figure_geometry_probe.py`, `figure_readability_scan.py`,
+  `figure_label_halo.py`, `figure_fit_viewbox.py`, `plain_figure_labels.py`, `figure_contact_sheet.py`
+  — see the Figures bullet below).
 - Docs: `README.md`, `STANDARD.md`, `PLAN.md`, `AUDIT_*.md`.
 - Output: `challenge-bank/site/` — `index.html`, `q/` (396 question pages), one index per
   subject, `papers/`, `assets/site.js`.
@@ -402,6 +405,36 @@ Ships a **single 504 KB `index.html`**; `data-page-node-id` injected (52). Sourc
   from a figure: it
   lives in `stimulus.table` and is emitted by `stimulus_html`, so an item can carry a table with no
   `figure`.
+- **Figure readability is measured by rendering, not by reading.** "Some of them are not good for read"
+  is not an auditable claim, so the wave that answered it built a screen first. `figure_geometry_probe.py`
+  is the measurement and the authority: it writes every `<svg>` into one HTML page pinned to its own
+  viewBox — the bank's tags carry **no** `width`/`height`, so a browser falls back to 300×150 and folds
+  that scale into `getCTM()` — renders it in headless Chrome, and maps each `<text>`'s four `getBBox()`
+  corners through `getCTM()`, so a `rotate(-90 …)` axis title is measured where it is drawn rather than
+  lying on its side. `figure_readability_scan.py` is the thin reporter over that measurement; its fault
+  classes are `dollar` (a hard error, and the only one that exits non-zero), `crossed`, `darkfill`,
+  `offcanvas`, `overlap` and `tiny`. `figure_label_halo.py` cleared `crossed` for good — 2200 labels in
+  185 figures took `paint-order="stroke" stroke="#ffffff" stroke-width="0.28×font-size"`, so a gridline no
+  longer cuts a glyph in half; `plain_figure_labels.py` converted the 60 literal `$…$` labels in 17 figures
+  to plain text; `figure_fit_viewbox.py` grows a viewBox until every **label** fits (strokes and fills are
+  deliberately ignored, and a shrink past `MAX_SHRINK = 0.80` is escalated to a human instead of applied);
+  `figure_contact_sheet.py` renders a contact sheet so the eye can check what the numbers claim. As of
+  2026-10-08 **all six classes are 0 across 186 svg figures**.
+  Three constants are the contract, and **two of them exist because the first screen cried wolf**:
+  `MIN_FONT = 9.0`; `MIN_CROSS = 2.5` — `getBBox()` returns the font's full ascent-to-descent box, not the
+  ink, so two lines of one stacked caption sit about 1 px apart and registered as a collision, while every
+  genuine glyph collision in the bank measured **≥ 2.9 px**, so an overlap now needs both an area above
+  `OVERLAP_MIN` *and* 2.5 px of thickness in both directions (this removed 5 false reports); and
+  `LABEL_SLACK = 3.0` — a box already carries ascender/descender padding, so a 1–2 px overhang is layout
+  rather than ink (this removed 3 false reports). `figure_fit_viewbox.py` reads the **same** constant as
+  its `SLACK`; if the two ever disagree, one of them is lying. `figure_nudge_labels.py` was written, tested
+  and then **deleted**: its proposals were legal but meaningless — it lifted `n = 4` off its own energy
+  level — and a generator whose output must be overridden more often than accepted is a liability. The 28
+  placements it would have made were made by hand instead, each expressed as an exact-match edit so a
+  silent no-op fails loudly. Two of the defects were arithmetic rather than cosmetic: `CS-P2B-003`'s eleven
+  interleaved x-tick labels were a linear axis under `2^k` data (rebuilt on log2, which also corrected
+  every bar's height), and `MATH-AHL4.13-801`'s viewBox stopped at y=262 while its third legend box and
+  red bar both ran to y=268 — six pixels of each were clipped.
 - **MCQ options are printed now, and the key is measured.** Until 2026-09-23 `build.py` rendered
   `parts[].options` **nowhere** — not on the question page, not in the printable paper — so a Physics
   P1A candidate met "Which statement is correct?" with no statements on 95 questions, and the fact that

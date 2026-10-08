@@ -213,6 +213,24 @@ def main():
     corpus = load_corpus()
     print("Corpus: %d existing questions." % len(corpus))
 
+    # An empty corpus is not a passing gate, it is an absent one: every item would
+    # score 0.000 against nothing and `--write` would then overwrite 435 correct
+    # `originality` blocks with a null neighbour, silently. That is not hypothetical
+    # -- it happened on 2026-10-08, because DB and GENERATED are resolved from the
+    # repo root and a `git worktree` checkout does not carry them. `build.py` renders
+    # the field onto every question page, so the damage is published as
+    # "no shared 5-grams with the 12,796-question corpus" on all 435 items.
+    if not corpus:
+        print("\nREFUSING to score against an empty corpus.")
+        print("  DB        : %s%s" % (DB, "" if DB.exists() else "   <-- MISSING"))
+        print("  GENERATED : %s%s" % (GENERATED, "" if GENERATED.is_dir() else "   <-- MISSING"))
+        print("Both are resolved from the repo root, so a worktree checkout has neither.")
+        print("Run this in the primary working tree, or copy those two paths in first.")
+        if args.write:
+            print("Exiting non-zero WITHOUT writing: %d items would lose their neighbour."
+                  % len(list(DATA.glob("*/*.json"))))
+        return 1
+
     # index the corpus by family to cut comparisons
     by_family = {}
     for item in corpus:

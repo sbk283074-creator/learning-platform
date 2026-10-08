@@ -34,12 +34,12 @@ approach maximum is `MATH-AHL1.11-201` against `MATH-AHL1.11-001`, two items on 
 the partial-fractions-then-telescoping method — the gate judges the method different enough, and the two
 are different questions with different answers (¾ against ¼).
 
-Every item carries a `verification.assertions` list — **4038 machine-checked assertions** in total — so
+Every item carries a `verification.assertions` list — **5187 machine-checked assertions** in total — so
 the arithmetic in every answer is re-derived by the validator on each run, not merely asserted by the
-author. **116 items are figure-bearing (34%)**, with the figure inlined into `question.figure` so a page
+author. **192 items are figure-bearing (44%)**, with the figure inlined into `question.figure` so a page
 renders identically on `file://` and over HTTP.
 
-**The figures are hand-drawn, and the gate enforces it.** 104 of the 110 are raw SVG and the other six are
+**The figures are hand-drawn, and the gate enforces it.** 186 of the 192 are raw SVG and the other six are
 `<table>` and `<pre>` blocks, all of them emitted by a plain-Python string builder — some in
 `tools/make_figures.py`, which writes the named set in
 `data/_figures.json`, and the rest inline in the batch generator that authored the item — with no
@@ -89,6 +89,24 @@ of P1's marks) and P2 Section A from 5 / 49 to **9 / 73** (6.0% → 8.6%). They 
 The per-subject companion
 (`FIGURE_SUBJECT_TARGET = 0.15`) is *reported* rather than enforced, and no subject prints a gap:
 **CS 57%, Physics 54%, Maths 35%, BM 21%**.
+
+**A figure that cannot be read is not a figure.** The 2026-10-08 pass stopped trusting that the markup
+looked fine and rendered every `<svg>` in the bank through headless Chrome instead, measuring each label's
+box. `tools/figure_geometry_probe.py` is the measurement: it pins each figure to its own viewBox — the tags
+carry no `width`/`height`, so a browser would otherwise fall back to 300×150 and fold that scale into
+`getCTM()` — and maps each `<text>`'s four `getBBox()` corners through `getCTM()`, so a `rotate(-90 …)`
+axis title is measured where it is drawn rather than lying on its side. `tools/figure_readability_scan.py`
+reports six fault classes over that measurement, and all six now read **0 across the 186 svg figures**
+(they stood at 94 stroke-throughs, 29 labels off-canvas, 10 on a dark fill, 3 below 9 px and 60 literal
+`$…$` labels). Clearing them took a white halo behind every label (`paint-order="stroke"`, 2200 labels in
+185 figures, so a gridline no longer cuts a glyph in half), the conversion of the 60 `$…$` labels to plain
+text, **22** grown viewBoxes and **28** hand-placed labels. Two of the defects were arithmetic rather than
+cosmetic: CS-P2B-003's eleven interleaved x-tick labels were a linear axis under `2^k` data — rebuilt on
+log2, which also corrected every bar's height — and MATH-AHL4.13-801's viewBox stopped at y=262 while its
+third legend box and red bar both ran to y=268, so six pixels of each were clipped. The screen was wrong
+before the figures were: `getBBox()` returns the font's ascent-to-descent box rather than the ink, so two
+lines of one stacked caption registered as a collision, and it took `MIN_CROSS = 2.5` plus
+`LABEL_SLACK = 3.0` to remove eight false reports without touching a figure.
 
 **Sourcing is recorded, not claimed.** 166 items are drawn from other syllabuses — 高考, 强基, 竞赛,
 A-Level, Further Maths, AP, 新加坡 A-Level, four from IB itself, and seven recorded as `other` — and each names
