@@ -619,7 +619,7 @@ JS = """
 
 MATHJAX = """<script>
 window.MathJax={tex:{inlineMath:[],displayMath:[['\\\\(','\\\\)'],['$','$'],['$$','$$'],['\\\\[','\\\\]']],
-processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
 startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
 function fixInlineMath(){
   document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
