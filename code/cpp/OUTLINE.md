@@ -3,7 +3,7 @@
 > **70 chapters (ch00–69).** ✅ = written and machine-verified · ★ = to write.
 >
 > Parts 0–V keep the numbers the in-progress renumbering already gave them, so no written
-> chapter moves — everything written is ch00–ch41. Parts VI–XII are the build-out, and their
+> chapter moves — everything written is ch00–ch53. Parts VII–XII are the build-out, and their
 > numbers were settled on 2026-09-23 by the six-layer requirement, not by taste.
 >
 > **All six layers now have a home (2026-09-23).** `_build/check-standard.py` locates a layer by
@@ -77,14 +77,14 @@
 - ✅ 35 Requests, responses and a router
 - ✅ 36 JSON by Hand
 - ✅ 37 Persistence — Surviving a Restart
-- ★ 38 SQLite — a Real Database (RAII wrapper over the C API)
-- ★ 39 HTML Templates and Escaping (and the XSS it prevents)
-- ★ 40 Concurrency — Serving Many Clients (threads, thread pool, mutexes)
-- ★ 41 Async I/O — Non-blocking Sockets and the Event Loop (`select`/`poll`/`epoll`/`kqueue`)
-- ★ 42 Sessions, Cookies and Authentication
-- ★ 43 Configuration, Logging and Graceful Shutdown
-- ★ 44 Testing the Service End to End (unit + integration + a real `curl` harness)
-- ★ 45 **CAPSTONE A — The Complete Web Service** (routing + DB + templates + concurrency + auth, tested and deployed)
+- ✅ 38 SQLite — a Real Database (RAII wrapper over the C API)
+- ✅ 39 HTML Templates and Escaping (and the XSS it prevents)
+- ✅ 40 Concurrency — Serving Many Clients (threads, thread pool, mutexes)
+- ✅ 41 Async I/O — Non-blocking Sockets and the Event Loop (`select`/`poll`/`epoll`/`kqueue`)
+- ✅ 42 Sessions, Cookies and Authentication
+- ✅ 43 Configuration, Logging and Graceful Shutdown
+- ✅ 44 Testing the Service End to End (unit + integration + a real `curl` harness)
+- ✅ 45 **CAPSTONE A — The Complete Web Service** (routing + DB + templates + concurrency + auth, tested and deployed)
 
 ## Part VI · Track B · C++ Game — 46–53 (8)
 
@@ -92,16 +92,16 @@
 > What can still be verified is everything the game does not draw: the fixed-timestep accumulator,
 > collision maths, the tilemap parser, A\* on a grid — each is a program with an output.
 
-- ★ 46 The Game Loop, Window and Input
-- ★ 47 Sprites, Drawing and Animation
-- ★ 48 Collision and Physics
-- ★ 49 Game State, Scenes and Entities
-- ★ 50 AI — Pathfinding and Enemy Behaviour
-- ★ 51 Tilemaps, Cameras and Level Design
-- ★ 52 Audio, UI and Polish
-- ★ 53 **CAPSTONE B — The Complete Game**
+- ✅ 46 The Game Loop, Window and Input
+- ✅ 47 Sprites, Drawing and Animation
+- ✅ 48 Collision and Physics
+- ✅ 49 Game State, Scenes and Entities
+- ✅ 50 AI — Pathfinding and Enemy Behaviour
+- ✅ 51 Tilemaps, Cameras and Level Design
+- ✅ 52 Audio, UI and Polish
+- ✅ 53 **CAPSTONE B — The Complete Game**
 
-## Part VII · Inside C++ — How the Toolchain, Linker and Runtime Actually Works — 54–57 (4)
+## Part VII · Inside C++ — How the Toolchain, Linker and Runtime Actually Works — 54–57 (4) ★
 
 > The internals layer. The old appendices lived here as separate topics; this part names what they
 > have in common — each one is *how the thing under you actually works*, so that a linker error, a
@@ -120,7 +120,7 @@
 - ★ 57 C/C++ Interop, Libraries and the Ecosystem — *calling C from C++, opaque handles, ownership
   across the boundary, ABI stability, package managers and vendoring*
 
-## Part VIII · Design, Architecture and Patterns — 58–59 (2)
+## Part VIII · Design, Architecture and Patterns — 58–59 (2) ★
 
 > The architecture layer. Chapter 24 taught encapsulation and chapter 26 RAII; this is what happens
 > when the program is 50 000 lines instead of 500 and the boundaries are the deliverable.
@@ -155,7 +155,7 @@
   subproblems, memoisation with a map vs a vector, top-down vs bottom-up, edit distance, knapsack,
   and stack depth as a real constraint in C++*
 
-## Part X · Performance, Profiling and Scale — 65–66 (2)
+## Part X · Performance, Profiling and Scale — 65–66 (2) ★
 
 > The performance layer. "It is fast enough" is a measurement, not an opinion, and the tools that
 > produce the measurement are the chapter.
@@ -167,7 +167,7 @@
   percentiles beat averages, back-pressure, when one thread is not enough and when it is,
   multi-process and `SO_REUSEPORT`, and profiling the capstone under load*
 
-## Part XI · Security and Hardening — 67–68 (2)
+## Part XI · Security and Hardening — 67–68 (2) ★
 
 > The security layer. Chapter 16 teaches UB as a correctness problem and chapter 39 teaches
 > escaping; this part is where UB becomes an attack surface and escaping becomes one control among
@@ -181,7 +181,7 @@
   constant-time comparison, what never to implement yourself (crypto), and the mitigations:
   `_FORTIFY_SOURCE`, stack canaries, ASLR, static analysis, and fuzzing with libFuzzer*
 
-## Part XII · Where Next — 69 (1)
+## Part XII · Where Next — 69 (1) ★
 
 - ★ 69 Where to Go Next — *rewritten to account for Parts VII–XI*
 

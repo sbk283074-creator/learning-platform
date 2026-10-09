@@ -5,18 +5,28 @@
 
 ### 0. 进度
 
+> **最后核对：2026-10-09。** 下表的章数由 `ls code/<lang>/chapters/` 实测，不是估算；
+> 通过与否由 `_build/check-standard.py` 判定。**进度表是声明，实测才是事实。**
+
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | **P0** | `code/` 骨架 + 泛化构建器（`_build/`，位置参数 + `languages.json` 注册表）+ 平台首页 | ✅ 完成 |
 | **P1** | Python 迁入 `code/python`（`git mv`，历史保留）+ Hub 接线 + `PYTHON/` 跳转页 + 搜索索引重建 | ✅ 完成 |
-| **P2** | C/C++ 赛道 | 🟡 进行中：**35 / 67 章**（ch00–16、17–30、34–37），全部机器验证 —— 整条赛道 **553 个代码块全绿**（3 个因 macOS 无泄漏检测按设计跳过）。权威清单见 `code/cpp/OUTLINE.md` |
-| **P3** | Java (+Kotlin) 赛道 | 🟡 进行中：赛道已建（STYLE + 校验器 + ch00–ch02，40 个代码块全绿） |
+| **P1.5** | Python 赛道本身 | ✅ **63 / 63 章**（ch00–62），全部机器验证；`check-standard.py` 全项通过 |
+| **P2** | C/C++ 赛道 | 🟡 **54 / 70 章**（ch00–53），全部机器验证。剩余 **ch54–69**（Part VII–XII：内部机制 / 架构 / 算法与复杂度 / 性能 / 安全 / 下一步）。`check-standard.py` 目前报 **FAIL**，6 条全是同一件事：五个 layer 各 0 章 + 总章数 < 55。权威清单见 `code/cpp/OUTLINE.md` |
+| **P3** | Java (+Kotlin) 赛道 | ✅ **61 / 61 章**（ch00–60，Kotlin 是第 60 章），全部机器验证；`check-standard.py` 全项通过 |
 | **P4** | TypeScript / C# / Go / Rust 赛道 + 迷你赛道 | ⬜ 未开始 |
 | **P5** | 终极项目 Nebula Arena（全栈多语言） | ⬜ 未开始 |
 
-> **⚠️ "完成" 指本机工作树，不等于线上。** P0/P1 的提交（`d524957`）**尚未推送** ——
-> 线上 `/code/` 与 `/code/python/` 仍是 **404**，`/PYTHON/` 还是迁移前的 2.2 MB 旧书。
-> 推送后要用 `curl` 复核这三条 URL，再回来改这一行。**进度表是声明，`curl` 才是事实。**
+**两条与部署有关的事实（2026-10-09 实测）：**
+
+1. **`main`（部署分支）落后于写作分支。** `code/` 的写作在 `aider-vocab` 上；`main` 的 `code/` 停在
+   **C++ 45 章（ch00–44）/ Java 37 章（ch00–36）**，工作树是 **C++ 54 / Java 61** ——
+   即 **9 章 C++ 与 24 章 Java 从未进入部署分支**。所以"写完"不等于"上线"，合并前不要假设。
+2. **线上 404 与 `/code/` 路径无关。** `curl` 三条 URL（含站点根 `/dp-study-site/`）都返回
+   GitHub Pages 的 **9115 字节 "Site not found"**，即整站没有被服务 —— 需要在仓库
+   **Settings → Pages** 打开，而不是重新推送。`d524957` 已经是 `main` 的祖先，旧的
+   "P0/P1 尚未推送" 说法已不成立。
 
 新增语言的标准操作：建 `code/<lang>/`（`chapters/` + `parts.json`）→ 在 `_build/languages.json`
 注册 → `cd code/_build && python3 build.py`（位置参数：`python3 build.py python` 只构建一个）。
