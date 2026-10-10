@@ -653,7 +653,7 @@ int main() {
         throw std::runtime_error("the worker could not reach the database");
     });
     try {
-        broken.get();
+        std::printf("result = %d\n", broken.get());
     } catch (const std::runtime_error &error) {
         std::printf("caught from the future: %s\n", error.what());
     }
@@ -1579,7 +1579,7 @@ int main() {
         }
     });
     try {
-        outcome.get();
+        std::printf("risky answered: %d\n", outcome.get());
     } catch (const std::runtime_error &error) {
         std::printf("delivered through the future: %s\n", error.what());
     }
@@ -1593,7 +1593,7 @@ int main() {
         orphan = abandoned.get_future();
     }
     try {
-        orphan.get();
+        std::printf("orphan answered: %d\n", orphan.get());
     } catch (const std::future_error &error) {
         std::printf("broken promise: %s\n", error.what());
     }

@@ -529,9 +529,20 @@ def check_shell(block: Block, d: str, cxx: str, cc: str) -> Result:
 
         script = work / "run.sh"
         script.write_text(block.code + "\n", encoding="utf-8")
+        # A proxy must never be used for a loopback connection. A block that drives
+        # the server it just built talks to 127.0.0.1, and an intermediary turns a
+        # *refused* connection into a gateway error -- which then reads like a
+        # defect in the chapter instead of a fact about the environment, and does so
+        # intermittently, which is worse. Loopback therefore goes direct; anything
+        # else still uses whatever proxy the environment set.
+        env = dict(os.environ)
+        already = env.get("no_proxy") or env.get("NO_PROXY") or ""
+        loopback = "127.0.0.1,localhost,::1"
+        env["no_proxy"] = env["NO_PROXY"] = f"{already},{loopback}" if already else loopback
         try:
             run = subprocess.run(["sh", str(script)], capture_output=True, text=True,
-                                 timeout=RUN_TIMEOUT, cwd=work, stdin=subprocess.DEVNULL)
+                                 timeout=RUN_TIMEOUT, cwd=work, stdin=subprocess.DEVNULL,
+                                 env=env)
         except subprocess.TimeoutExpired:
             return Result(block, False,
                           f"ran longer than {RUN_TIMEOUT}s (a server left running?)")

@@ -13,7 +13,7 @@
 | **P0** | `code/` 骨架 + 泛化构建器（`_build/`，位置参数 + `languages.json` 注册表）+ 平台首页 | ✅ 完成 |
 | **P1** | Python 迁入 `code/python`（`git mv`，历史保留）+ Hub 接线 + `PYTHON/` 跳转页 + 搜索索引重建 | ✅ 完成 |
 | **P1.5** | Python 赛道本身 | ✅ **63 / 63 章**（ch00–62），全部机器验证；`check-standard.py` 全项通过 |
-| **P2** | C/C++ 赛道 | 🟡 **54 / 70 章**（ch00–53），全部机器验证。剩余 **ch54–69**（Part VII–XII：内部机制 / 架构 / 算法与复杂度 / 性能 / 安全 / 下一步）。`check-standard.py` 目前报 **FAIL**，6 条全是同一件事：五个 layer 各 0 章 + 总章数 < 55。权威清单见 `code/cpp/OUTLINE.md` |
+| **P2** | C/C++ 赛道 | 🟡 **55 / 70 章**（ch00–54），全部机器验证（全赛道 753 blocks / 0 失败）。剩余 **ch55–69**（Part VII–XII：内部机制 / 架构 / 算法与复杂度 / 性能 / 安全 / 下一步）。`check-standard.py` 目前报 **FAIL**，5 条全是同一件事：五个 layer 只满足 0–1 章（internals 1/3、cost 0/4、security 0/2、architecture 0/2、performance 0/2）；总章数 55 已达标。权威清单见 `code/cpp/OUTLINE.md` |
 | **P3** | Java (+Kotlin) 赛道 | ✅ **61 / 61 章**（ch00–60，Kotlin 是第 60 章），全部机器验证；`check-standard.py` 全项通过 |
 | **P4** | TypeScript / C# / Go / Rust 赛道 + 迷你赛道 | ⬜ 未开始 |
 | **P5** | 终极项目 Nebula Arena（全栈多语言） | ⬜ 未开始 |

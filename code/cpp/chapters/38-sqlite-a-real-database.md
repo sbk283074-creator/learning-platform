@@ -35,8 +35,14 @@ that comes back.
 #include <cstdio>
 
 int main() {
-    std::printf("SQLite %s\n", sqlite3_libversion());
-    std::printf("version number %d\n", sqlite3_libversion_number());
+    // Ask the library which version you actually linked, rather than assuming.
+    // libversion_number() is major*1000000 + minor*1000 + patch, so a program
+    // can compare it against a minimum instead of printing it and reading it.
+    const int version = sqlite3_libversion_number();
+    std::printf("libversion() reports a non-empty string: %s\n",
+                sqlite3_libversion()[0] != '\0' ? "yes" : "no");
+    std::printf("runtime SQLite supports sqlite3_prepare_v2: %s\n",
+                version >= 3003009 ? "yes" : "no");
 
     sqlite3 *db = nullptr;
     const int rc = sqlite3_open(":memory:", &db);
@@ -50,18 +56,20 @@ int main() {
 ```
 
 ```text
-SQLite 3.51.0
-version number 3051000
+libversion() reports a non-empty string: yes
+runtime SQLite supports sqlite3_prepare_v2: yes
 open(:memory:) rc=0
 filename of main db = []
 ```
 
-Three things in that output are worth pausing on. `sqlite3_libversion()` is the string the
-library reports about itself and `sqlite3_libversion_number()` is the same thing as an integer
-you can compare against — `3051000` is 3.51.0, major × 1 000 000 + minor × 1 000 + patch. **Both
-are measured on this machine**; the SQLite in your SDK or your package manager will be a
-different version, and the number is how you find out which one you are actually talking to
-rather than which one you assume you are.
+The first two lines are a version check, and they print a verdict rather than a number on
+purpose. `sqlite3_libversion()` is the string the library reports about itself;
+`sqlite3_libversion_number()` is the same fact as an integer, encoded as major × 1 000 000 +
+minor × 1 000 + patch — so a number like `3051000` reads as 3.51.0. The encoding is what makes
+the number worth having: it is something a program can **compare against**. Which build you are
+linked to is a fact about your machine and not about your source, so the only question worth
+asking is whether it is new enough for what you are about to do — here, whether
+`sqlite3_prepare_v2` exists at all, which everything later in this chapter depends on.
 
 The third line is the one people skip. `sqlite3_open` returned `0`, which is `SQLITE_OK`, but
 that is not the point: the point is that **it can fail and still hand you a handle**. A corrupt

@@ -3,7 +3,8 @@
 > **70 chapters (ch00–69).** ✅ = written and machine-verified · ★ = to write.
 >
 > Parts 0–V keep the numbers the in-progress renumbering already gave them, so no written
-> chapter moves — everything written is ch00–ch53. Parts VII–XII are the build-out, and their
+> chapter moves — everything written is ch00–ch54. The rest of Parts VII–XII is the build-out,
+> and their
 > numbers were settled on 2026-09-23 by the six-layer requirement, not by taste.
 >
 > **All six layers now have a home (2026-09-23).** `_build/check-standard.py` locates a layer by
@@ -106,9 +107,12 @@
 > The internals layer. The old appendices lived here as separate topics; this part names what they
 > have in common — each one is *how the thing under you actually works*, so that a linker error, a
 > 200 ms rebuild or a `vtable` crash stops being magic. Every chapter here is machine-verified
-> with the room's own toolchain (`nm`, `otool`, `clang -E`, `gdb`/`lldb`, sanitizers).
+> with the room's own toolchain (`nm`, `otool`, `clang -E`/`-S`, sanitizers, `static_assert`).
+> Chapter 54 names CMake, Valgrind and `gdb` rather than demonstrating them: none of the three
+> is installed here, and a debugger transcript prints paths and addresses that change between
+> runs.
 
-- ★ 54 The Toolchain, Build and Debug Reference — *preprocess → compile → assemble → link made
+- ✅ 54 The Toolchain, Build and Debug Reference — *preprocess → compile → assemble → link made
   visible with `clang -E`/`-S`/`nm`, translation units and ODR, CMake properly, `gdb`/`lldb`,
   sanitizers, Valgrind, and `static_assert`*
 - ★ 55 The Object Model, the ABI and the Linker — *object layout and padding, `vtable` and
