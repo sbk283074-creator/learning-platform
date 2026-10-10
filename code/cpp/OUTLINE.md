@@ -102,7 +102,7 @@
 - ✅ 52 Audio, UI and Polish
 - ✅ 53 **CAPSTONE B — The Complete Game**
 
-## Part VII · Inside C++ — How the Toolchain, Linker and Runtime Actually Works — 54–57 (4) ★
+## Part VII · Inside C++ — How the Toolchain, Linker and Runtime Actually Works — 54–57 (4)
 
 > The internals layer. The old appendices lived here as separate topics; this part names what they
 > have in common — each one is *how the thing under you actually works*, so that a linker error, a
@@ -121,8 +121,8 @@
 - ✅ 56 Compile-time Programming and Metaprogramming — *`constexpr` and `consteval`, `if constexpr`,
   variadic templates, fold expressions, concepts, SFINAE vs `requires`, and how to read the error
   wall* — 13/13 blocks, `std: c++20`
-- ★ 57 C/C++ Interop, Libraries and the Ecosystem — *calling C from C++, opaque handles, ownership
-  across the boundary, ABI stability, package managers and vendoring*
+- ✅ 57 C/C++ Interop, Libraries and the Ecosystem — *calling C from C++, opaque handles, ownership
+  across the boundary, ABI stability, package managers and vendoring* — 9/9 blocks
 
 ## Part VIII · Design, Architecture and Patterns — 58–59 (2) ★
 
