@@ -129,9 +129,9 @@
 > The architecture layer. Chapter 24 taught encapsulation and chapter 26 RAII; this is what happens
 > when the program is 50 000 lines instead of 500 and the boundaries are the deliverable.
 
-- ★ 58 Design Patterns and Architecture in C++ — *RAII as the universal idiom, pimpl, factory,
+- ✅ 58 Design Patterns and Architecture in C++ — *RAII as the universal idiom, pimpl, factory,
   observer, strategy, dependency injection without a framework, and why C++ prefers value types to
-  object hierarchies*
+  object hierarchies* — 10/10 blocks
 - ★ 59 Structuring and Evolving a Large Program — *layering and dependency direction, interfaces
   as seams for testing, keeping the build fast, versioning a public API, deprecation and
   backwards compatibility*
