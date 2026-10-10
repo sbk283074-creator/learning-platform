@@ -120,9 +120,9 @@ inline int cube(int x) { return x * x * x; }
 /* ===== square.cpp ===== */
 #include "square.hpp"
 
-// This is the only definition of square in the program. Delete this line and
-// the build still compiles every file -- and then fails at the link step with
-// "Undefined symbols: _square".
+// This is the only definition of square in the program. Delete it and every
+// file still compiles -- the failure arrives at the link, and it names the
+// function, square(int), rather than this file. Exercise 3 prints the message.
 int square(int x) {
     return x * x;
 }
@@ -192,6 +192,12 @@ flat strings. And `main.o` defines `cube` as well as `main`, because `cube` is `
 header: each translation unit that includes the header gets its own copy, and the linker is
 allowed to fold them into one.
 
+One contrast is worth noticing here, because it trips people up when they go looking for the
+symbol an error mentioned. `nm` prints the **mangled** name, `__Z6squarei`, because that is
+literally what the object file stores. The linker's own error messages **demangle** it, so the
+same symbol appears as `square(int)` in the message you are trying to grep for. Both spellings
+are in this chapter, and they are the same thing.
+
 ## One definition, one program
 
 That folding is the dangerous part of the arrangement, and it has a name: the **one definition
@@ -260,32 +266,36 @@ int main() {
 }
 EOF
 
-at_o0=$(clang++ -std=c++17 -O0 -Wall -Wextra -o probe probe.cpp a.cpp b.cpp && ./probe)
-at_o2=$(clang++ -std=c++17 -O2 -Wall -Wextra -o probe probe.cpp a.cpp b.cpp && ./probe)
-
-printf -- "-O0  %s\n" "$at_o0"
-printf -- "-O2  %s\n" "$at_o2"
-if [ "$at_o0" = "$at_o2" ]; then
-    echo "the same source built two ways agrees with itself"
-else
-    echo "the same source built two ways disagrees with itself: yes"
-fi
+# The verdict is computed from the runs rather than asserted, so a compiler that
+# changed its mind would change the transcript instead of contradicting it.
+previous=""
+verdict="the same source gives the same answer at every optimisation level"
+for opt in -O0 -O1 -O2; do
+    out=$(clang++ -std=c++17 "$opt" -Wall -Wextra -o probe probe.cpp a.cpp b.cpp && ./probe)
+    printf -- "%s  %s\n" "$opt" "$out"
+    if [ -n "$previous" ] && [ "$previous" != "$out" ]; then
+        verdict="the same source gives different answers at different levels: yes"
+    fi
+    previous="$out"
+done
+echo "$verdict"
 ```
 
 ```text
 -O0  the two translation units agree: yes
+-O1  the two translation units agree: no
 -O2  the two translation units agree: no
-the same source built two ways disagrees with itself: yes
+the same source gives different answers at different levels: yes
 ```
 
 There is no diagnostic anywhere in that transcript, and there is a much worse fact underneath
-it: the same source, built twice, disagrees with itself. At `-O0` the linker folds the two
-`unit` functions into one and both callers get the same answer; at `-O2` the optimiser inlines
-each translation unit's own copy before the linker ever sees it, and the two callers get
-different answers. Nothing is undefined about the *syntax* — this is undefined *behaviour*, so
-it is allowed to depend on the build flags. That is why the fix for an ODR problem is never a
-flag: it is to put the definition in exactly one place and let every other file see only the
-declaration.
+it: the same source, built three ways, does not agree with itself. At `-O0` the linker folds the
+two `unit` functions into one and both callers get the same answer; at `-O1` and `-O2` the
+optimiser inlines each translation unit's own copy before the linker ever sees it, and the two
+callers get different answers. Nothing is undefined about the *syntax* — this is undefined
+*behaviour*, so it is allowed to depend on the build flags. That is why the fix for an ODR
+problem is never a flag: it is to put the definition in exactly one place and let every other
+file see only the declaration.
 
 :::pitfall The header that defines a non-inline function
 A header with a plain, non-`inline` function body in it looks harmless and works perfectly
@@ -295,6 +305,7 @@ that caused it. The same header included by *one* file gives no warning at all, 
 survives until the day someone adds a second `.cpp`. The rule is mechanical: a header may
 declare anything and define only what is `inline`, `constexpr`, a template, a class member
 defined inside the class, or an enumerator.
+:::
 
 ## Assumptions the compiler can check
 
@@ -449,8 +460,9 @@ the ODR block above ran into: the optimiser is allowed to change what your sourc
 A colleague adds a helper to `util.hpp` — a small function with a body, not marked `inline`,
 because it is four lines and "inline" sounds like an optimisation hint. It builds, runs, and
 passes review. Two weeks later someone writes the first test file that includes `util.hpp`, and
-the link fails with `duplicate symbol '_helper'` naming two object files. The message mentions
-neither the header nor the test file, and the person who sees it has never looked at `util.hpp`.
+the link fails with `duplicate symbol 'helper(int)'` naming two object files. The message
+mentions neither the header nor the test file, and the person who sees it has never looked at
+`util.hpp`.
 
 :::solution
 
@@ -465,8 +477,9 @@ is to rename the file to `.cpp` and declare the function in a header instead.
 Then read the error properly. `duplicate symbol` always names the *object* files, so the useful
 question is "which source produced each object", and the answer is in the build command. When
 two translation units are implicated and only one of them is new, the new file is not the
-cause: it is the file that made a pre-existing mistake visible. The pitfall above is the same
-mistake caught earlier, by writing the header correctly the first time.
+cause: it is the file that made a pre-existing mistake visible. Exercise 4 builds exactly this
+case, and the pitfall above is the same mistake caught earlier, by writing the header correctly
+the first time.
 
 :::
 
@@ -478,16 +491,15 @@ mistake caught earlier, by writing the header correctly the first time.
   time; only the linker sees all of them, which is why some errors cannot be compiler errors.
 - `nm` prints `T` for a definition and `U` for an unresolved reference. Reading those two lists
   against each other is the whole of what the linker does.
-- Names are mangled, so `square(int)` reaches the linker as `__Z6squarei`. Overloading works
-  because the linker never has to understand types.
+- Names are mangled, so `square(int)` reaches the linker as `__Z6squarei`. `nm` shows the
+  mangled form and the linker's errors show the demangled one; both are the same symbol.
 - The one definition rule is the price of separate compilation. An `inline` function must have
   the same body in every translation unit, and a violation is ill-formed with no diagnostic
   required — the program may build, and its behaviour may depend on the optimisation level.
 - A duplicate *definition* across translation units is caught by the linker, not the compiler,
   and the message names object files rather than sources.
 - `static_assert` checks a constant expression at compile time and quotes your own message when
-  it fails. Use it for anything the standard or the target fixes, and name the assumption so it
-  can be reused.
+  it fails, plus a `note:` line showing the arithmetic it performed.
 - The sanitizer finds what `static_assert` cannot. `-fsanitize=address` names the operation, the
   access size, and the distance past the end of the allocation.
 
@@ -510,88 +522,292 @@ mistake caught earlier, by writing the header correctly the first time.
 
 :::solution Exercise 1
 
-The header declares, one `.cpp` defines, the other uses it. The two object files then hold one
-`T` and one `U` for the same mangled name:
+The header declares, one `.cpp` defines, the other uses it. The listing is a complete program,
+so the split is checked rather than described:
 
-```cpp
-/* ===== square.hpp ===== */
-#ifndef SQUARE_HPP
-#define SQUARE_HPP
+```cpp run-files
+/* ===== greet.hpp ===== */
+#ifndef GREET_HPP
+#define GREET_HPP
+
+// The declaration only. Anything may include this header without defining
+// anything, which is what makes it safe to include from several files.
 int square(int x);
+
 #endif
 
-/* ===== square.cpp ===== */
-#include "square.hpp"
-int square(int x) { return x * x; }
+/* ===== greet.cpp ===== */
+#include "greet.hpp"
 
-/* ===== main.cpp ===== */
+int square(int x) {
+    return x * x;
+}
+
+/* ===== greet_main.cpp ===== */
 #include <cstdio>
-#include "square.hpp"
+
+#include "greet.hpp"
+
 int main() {
     std::printf("square(7) = %d\n", square(7));
     return 0;
 }
 ```
 
-`nm -g main.o` shows `U __Z6squarei` and `nm -g square.o` shows `T __Z6squarei`. The link is
-that pairing, performed once per symbol.
+```text
+square(7) = 49
+```
+
+`greet.hpp` defines nothing, which is exactly what lets both `.cpp` files include it. Ask the
+object files and the arrangement is visible:
+
+```sh run-project
+clang++ -std=c++17 -Wall -Wextra -c -o greet.o greet.cpp
+clang++ -std=c++17 -Wall -Wextra -c -o greet_main.o greet_main.cpp
+
+# One object defines the function; the other asks for it and defines main.
+echo "greet.o:"
+nm -g greet.o | awk '{ print $(NF-1), $NF }' | sort
+
+echo "greet_main.o:"
+nm -g greet_main.o | awk '{ print $(NF-1), $NF }' | sort
+```
+
+```text
+greet.o:
+T __Z6squarei
+greet_main.o:
+T _main
+U __Z6squarei
+U _printf
+```
+
+One object holds `T __Z6squarei`, the other holds `U __Z6squarei` and `T _main`. The header is
+the seam; the linker is what closes it.
 
 :::
 
 :::solution Exercise 2
 
-An overload adds a parameter type to the mangled name, so the two functions become two
-different symbols and both are defined in `square.o`:
+An overload adds a parameter type to the mangled name, so one source name becomes two linker
+names and both are defined in the same object file:
 
-```cpp
-double square(double x) { return x * x; }
+```cpp run-files
+/* ===== square.hpp ===== */
+#ifndef SQUARE_HPP
+#define SQUARE_HPP
+
+// Two declarations, one name. The compiler tells them apart by the parameter
+// type; the linker, which has never seen a type, needs a different symbol name.
+int square(int x);
+double square(double x);
+
+#endif
+
+/* ===== square.cpp ===== */
+#include "square.hpp"
+
+int square(int x) {
+    return x * x;
+}
+
+double square(double x) {
+    return x * x;
+}
+
+/* ===== main.cpp ===== */
+#include <cstdio>
+
+#include "square.hpp"
+
+int main() {
+    std::printf("square(7) = %d\n", square(7));
+    std::printf("square(2.5) = %.2f\n", square(2.5));
+    return 0;
+}
 ```
 
-`nm -g square.o` then lists `T __Z6squarei` and `T __Z6squared` — the same source name, two
-linker names. That is the mechanism overloading is built on: the language encodes the signature
-into the symbol so a flat-namespace linker can tell them apart.
+```text
+square(7) = 49
+square(2.5) = 6.25
+```
+
+`nm` shows it directly — and this is the clearest place to see that the mangled name is what the
+*object file* holds, while the linker's errors demangle it back:
+
+```sh run-project
+clang++ -std=c++17 -Wall -Wextra -c -o square.o square.cpp
+clang++ -std=c++17 -Wall -Wextra -c -o main.o main.cpp
+
+# The same source name, two linker names. That is the whole of how overloading
+# survives a flat namespace.
+echo "square.o:"
+nm -g square.o | awk '{ print $(NF-1), $NF }' | sort
+
+echo "main.o:"
+nm -g main.o | awk '{ print $(NF-1), $NF }' | sort
+
+clang++ -std=c++17 -o prog main.o square.o
+./prog
+```
+
+```text
+square.o:
+T __Z6squared
+T __Z6squarei
+main.o:
+T _main
+U __Z6squared
+U __Z6squarei
+U _printf
+square(7) = 49
+square(2.5) = 6.25
+```
+
+`T __Z6squarei` and `T __Z6squared` are the same source name with two signatures encoded. That
+is the mechanism overloading is built on: the language puts the signature into the symbol so a
+flat-namespace linker can tell them apart. `main.o` then holds one `U` for each, because it calls
+both.
 
 :::
 
 :::solution Exercise 3
 
-The declaration in `main.cpp` is a promise; removing the definition breaks the promise, and
-only the linker can notice. The compiler is happy, because `main.cpp` sees a declaration and
-that is all it needs:
+The declaration in `main.cpp` is a promise; removing the definition breaks the promise, and only
+the linker can notice. The compiler is happy, because `main.cpp` sees a declaration and that is
+all it needs:
+
+```cpp bad-files
+/* ===== square.hpp ===== */
+#ifndef SQUARE_HPP
+#define SQUARE_HPP
+
+// A promise that the definition exists somewhere. This listing has no
+// square.cpp, so the promise is broken -- and only the linker can tell.
+int square(int x);
+
+#endif
+
+/* ===== main.cpp ===== */
+#include <cstdio>
+
+#include "square.hpp"
+
+int main() {
+    std::printf("square(7) = %d\n", square(7));
+    return 0;
+}
+```
 
 ```text
-Undefined symbols for architecture arm64:
-  "__Z6squarei", referenced from:
-      _main in main-b4f9a1.o
-ld: symbol(s) not found for architecture arm64
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+"square(int)", referenced from:
 ```
 
 The shape to remember is `"name", referenced from: _main in <object>`: the linker names the
-missing symbol first and then says which object file asked for it. With one missing symbol that
-is the whole answer; with fifty it is a map of what you forgot to compile.
+missing symbol first and then says which object file asked for it. Look at what it printed —
+`square(int)`, not `__Z6squarei`. `ld` demangled it, so the name in the error is the one you
+wrote, which is why grepping a build log for a mangled name finds nothing. With one missing
+symbol that line is the whole answer; with fifty it is a map of what you forgot to compile.
+
+:::
+
+:::solution Exercise 4
+
+The mistake is a definition in a header that is not `inline`. Both translation units include it,
+so both define `helper`, and the linker refuses to choose between them:
+
+```cpp bad-files
+/* ===== util.hpp ===== */
+#ifndef UTIL_HPP
+#define UTIL_HPP
+
+// NOT inline. Every translation unit that includes this header gets its own
+// definition of helper, and the linker has no way to choose between them.
+int helper(int x) {
+    return x + 1;
+}
+
+#endif
+
+/* ===== main.cpp ===== */
+#include <cstdio>
+
+#include "util.hpp"
+
+int other();
+
+int main() {
+    std::printf("helper(1) = %d\n", helper(1));
+    std::printf("other() = %d\n", other());
+    return 0;
+}
+
+/* ===== other.cpp ===== */
+#include "util.hpp"
+
+// This file never mentions helper's name again, and it still defines it: the
+// definition came in with the header.
+int other() {
+    return helper(2);
+}
+```
+
+```text
+duplicate symbol 'helper(int)'
+```
+
+Two fixes, and the choice between them is a design decision rather than a style one. `inline int
+helper(...)` in the header says "this definition is identical everywhere, fold it" — right for a
+small function that belongs with the header. Moving the body into `util.cpp` and leaving the
+declaration behind says "this is one function, defined once" — right when the function has state,
+will grow, or should not be recompiled into every translation unit that touches the header.
+
+Note that `main.cpp` never mentions `helper` as a definition; it just includes a header. That is
+the whole trap: the mistake is invisible in the file that causes it and reported in the files
+that do not.
 
 :::
 
 :::solution Exercise 5
 
-A failing assertion reports the expression and then, on the `note:` line, the value it
-evaluated. For `static_assert(sizeof(int) == 8, "...")` on this target the note reads
-`expression evaluates to '4 == 8'`, so the compiler substituted the real `sizeof` and then
-compared. Reading the note rather than the message is the faster habit, because the message is
-whatever the author typed and the note is what the compiler actually computed.
+A failing assertion reports the expression, and then the `note:` line reports what the compiler
+actually computed. The message is whatever the author typed; the note is the arithmetic:
+
+```cpp bad
+#include <cstdio>
+
+// The compiler substitutes the operands and evaluates the comparison itself, so
+// the note under the error is the arithmetic it performed -- not a restatement
+// of the message you typed. That note is usually the faster of the two to read.
+constexpr int slots = 10;
+static_assert(slots * 4 == 64, "the table is not the size I expected");
+
+int main() {
+    std::printf("this line is never compiled\n");
+    return 0;
+}
+```
+
+```text
+note: expression evaluates to '40 == 64'
+```
+
+`slots * 4` evaluated to `40` and was compared against `64`. Reading the note rather than the
+message is the faster habit, because the message can be vague or even wrong and the note cannot —
+it is the value the compiler substituted, and the substitution is the reason the assertion
+failed.
 
 :::
 
 :::solution Exercise 6
 
-At `-O0` the two translation units agree and at `-O1` and `-O2` they do not. The reason is
-where the folding happens. With no optimisation the compiler emits a call to `unit` and leaves
-one copy of the body per translation unit for the linker, which keeps one and discards the
-rest, so every call reaches the same definition. With optimisation the compiler inlines
-`unit` at the call site, before the linker is involved at all, so each translation unit's
-caller gets the body it was compiled against. Both builds are conforming, because the program
-was ill-formed to begin with; the difference is not a compiler bug, it is the freedom the
-standard gives an optimiser when it is handed undefined behaviour.
+At `-O0` the two translation units agree, and at `-O1` and `-O2` they do not. The reason is
+*where* the folding happens. With no optimisation the compiler emits a call to `unit` and leaves
+one copy of the body per translation unit for the linker, which keeps one and discards the rest,
+so every call reaches the same definition. With optimisation the compiler inlines `unit` at the
+call site, before the linker is involved at all, so each translation unit's caller gets the body
+it was compiled against. Both builds are conforming, because the program was ill-formed to begin
+with; the difference is not a compiler bug but the freedom the standard gives an optimiser when
+it is handed undefined behaviour.
 
 :::

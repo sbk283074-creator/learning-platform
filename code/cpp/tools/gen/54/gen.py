@@ -8,7 +8,8 @@ it teaches.
 
     python3 tools/gen/54/gen.py
 
-Re-run it after touching anything under `srv/`, `dup/`, `prog/` or `sh/`.
+Re-run it after touching anything under `srv/`, `dup/`, `split/`, `overload/`, `missing/`,
+`dupheader/`, `solo/` or `sh/`.
 """
 from __future__ import annotations
 
@@ -21,6 +22,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SRV = HERE / "srv"
 DUP = HERE / "dup"
+SPLIT = HERE / "split"
+OVERLOAD = HERE / "overload"
+MISSING = HERE / "missing"
+DUPHDR = HERE / "dupheader"
 PROG = HERE / "solo"
 SH = HERE / "sh"
 BOOK = HERE.parents[2]
@@ -33,9 +38,18 @@ STD = "-std=c++17"
 WARN = ["-Wall", "-Wextra", "-Werror"]
 SAN = ["-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-g"]
 
+# Generous on purpose. This tree is shared, and a loaded machine must not be
+# able to turn a working chapter into a reported failure -- a flaky check is
+# worse than no check, because it teaches you to ignore the result.
+BUILD_TIMEOUT = 600
+
 # The order each listing is spliced in, which is the order a reader reads it.
 SRV_ORDER = ["square.hpp", "square.cpp", "main.cpp"]
 DUP_ORDER = ["one.cpp", "two.cpp"]
+SPLIT_ORDER = ["greet.hpp", "greet.cpp", "greet_main.cpp"]
+OVERLOAD_ORDER = ["square.hpp", "square.cpp", "main.cpp"]
+MISSING_ORDER = ["square.hpp", "main.cpp"]
+DUPHDR_ORDER = ["util.hpp", "main.cpp", "other.cpp"]
 
 
 def script(name: str) -> str:
@@ -47,7 +61,7 @@ def sh(script_text: str, work: Path, label: str) -> str:
     work.mkdir(parents=True, exist_ok=True)
     (work / "run.sh").write_text(script_text, encoding="utf-8")
     proc = subprocess.run(["sh", "run.sh"], cwd=work, capture_output=True,
-                          text=True, timeout=60, stdin=subprocess.DEVNULL)
+                          text=True, timeout=BUILD_TIMEOUT, stdin=subprocess.DEVNULL)
     if proc.returncode != 0:
         raise SystemExit(f"{label} exited {proc.returncode}:\n{proc.stdout}\n{proc.stderr}")
     return proc.stdout
@@ -73,10 +87,10 @@ def build_run(work: Path, sources: list[str]) -> str:
     work.mkdir(parents=True, exist_ok=True)
     exe = work / "prog"
     cmd = [CXX, STD] + WARN + ["-I", str(work), "-o", str(exe)] + sources
-    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=180)
+    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=BUILD_TIMEOUT)
     if proc.returncode != 0:
         raise SystemExit("did not build:\n" + proc.stdout + proc.stderr)
-    run = subprocess.run([str(exe)], cwd=work, capture_output=True, text=True, timeout=60)
+    run = subprocess.run([str(exe)], cwd=work, capture_output=True, text=True, timeout=120)
     return run.stdout
 
 
@@ -84,7 +98,7 @@ def build_bad(work: Path, sources: list[str], want: str) -> str:
     """Compile without -Werror (as `bad` does) and confirm the quoted diagnostic."""
     work.mkdir(parents=True, exist_ok=True)
     cmd = [CXX, STD, "-Wall", "-Wextra", "-I", str(work), "-o", str(work / "prog")] + sources
-    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=180)
+    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=BUILD_TIMEOUT)
     if proc.returncode == 0:
         raise SystemExit("expected a failure, but it built cleanly")
     if want not in proc.stderr:
@@ -97,10 +111,10 @@ def run_san_catch(work: Path, source: Path, want: str) -> str:
     work.mkdir(parents=True, exist_ok=True)
     exe = work / "prog"
     cmd = [CXX, STD] + WARN + SAN + ["-o", str(exe), str(source)]
-    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=180)
+    proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=BUILD_TIMEOUT)
     if proc.returncode != 0:
         raise SystemExit("did not build:\n" + proc.stdout + proc.stderr)
-    run = subprocess.run([str(exe)], cwd=work, capture_output=True, text=True, timeout=60)
+    run = subprocess.run([str(exe)], cwd=work, capture_output=True, text=True, timeout=120)
     blob = (run.stdout or "") + (run.stderr or "")
     if run.returncode == 0 and "AddressSanitizer" not in blob:
         raise SystemExit("expected a sanitizer report, but the run was clean")
@@ -137,6 +151,31 @@ def main() -> int:
         oob_err = run_san_catch(root / "oob", PROG / "oob.cpp",
                                 "AddressSanitizer: heap-buffer-overflow")
 
+        # --- the six solutions, each captured from a real run ---
+        split_dir = copy_sources(SPLIT, SPLIT_ORDER, root / "split")
+        split_out = build_run(split_dir,
+                              [str(split_dir / n) for n in ("greet_main.cpp", "greet.cpp")])
+        split_nm_out = sh(script("split.sh"), split_dir, "split.sh")
+
+        overload_dir = copy_sources(OVERLOAD, OVERLOAD_ORDER, root / "overload")
+        overload_out = build_run(overload_dir,
+                                 [str(overload_dir / n) for n in ("main.cpp", "square.cpp")])
+        # The `nm` block is `sh run-project`, so its transcript must come from a
+        # directory seeded with the listing that precedes it in the chapter.
+        overload_nm_out = sh(script("overload.sh"), overload_dir, "overload.sh")
+
+        missing_dir = copy_sources(MISSING, MISSING_ORDER, root / "missing")
+        missing_err = build_bad(missing_dir, [str(missing_dir / "main.cpp")],
+                                '"square(int)", referenced from:')
+
+        duphdr_dir = copy_sources(DUPHDR, DUPHDR_ORDER, root / "dupheader")
+        duphdr_err = build_bad(duphdr_dir,
+                               [str(duphdr_dir / n) for n in ("main.cpp", "other.cpp")],
+                               "duplicate symbol 'helper(int)'")
+
+        assertnote_err = build_bad(root / "assertnote", [str(PROG / "assert_note.cpp")],
+                                   "note: expression evaluates to '40 == 64'")
+
         if not DUMP.exists():
             DUMP.mkdir(parents=True)
         for name, value in {"stages": stages_out, "odr": odr_out,
@@ -161,6 +200,20 @@ def main() -> int:
         "@@BADASSERT_ERR@@": bad_assert_err,
         "@@OOB@@": (PROG / "oob.cpp").read_text(encoding="utf-8").rstrip("\n"),
         "@@OOB_ERR@@": oob_err,
+        "@@SPLIT@@": listing(SPLIT, SPLIT_ORDER).rstrip("\n"),
+        "@@SPLIT_OUT@@": split_out.rstrip("\n"),
+        "@@SPLIT_NM@@": script("split.sh").rstrip("\n"),
+        "@@SPLIT_NM_OUT@@": split_nm_out.rstrip("\n"),
+        "@@OVERLOAD@@": listing(OVERLOAD, OVERLOAD_ORDER).rstrip("\n"),
+        "@@OVERLOAD_OUT@@": overload_out.rstrip("\n"),
+        "@@OVERLOAD_NM@@": script("overload.sh").rstrip("\n"),
+        "@@OVERLOAD_NM_OUT@@": overload_nm_out.rstrip("\n"),
+        "@@MISSING@@": listing(MISSING, MISSING_ORDER).rstrip("\n"),
+        "@@MISSING_ERR@@": missing_err,
+        "@@DUPHDR@@": listing(DUPHDR, DUPHDR_ORDER).rstrip("\n"),
+        "@@DUPHDR_ERR@@": duphdr_err,
+        "@@ASSERTNOTE@@": (PROG / "assert_note.cpp").read_text(encoding="utf-8").rstrip("\n"),
+        "@@ASSERTNOTE_ERR@@": assertnote_err,
     }
     for token, value in replacements.items():
         if token not in text:

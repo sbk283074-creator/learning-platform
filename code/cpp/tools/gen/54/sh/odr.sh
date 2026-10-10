@@ -25,13 +25,16 @@ int main() {
 }
 EOF
 
-at_o0=$(clang++ -std=c++17 -O0 -Wall -Wextra -o probe probe.cpp a.cpp b.cpp && ./probe)
-at_o2=$(clang++ -std=c++17 -O2 -Wall -Wextra -o probe probe.cpp a.cpp b.cpp && ./probe)
-
-printf -- "-O0  %s\n" "$at_o0"
-printf -- "-O2  %s\n" "$at_o2"
-if [ "$at_o0" = "$at_o2" ]; then
-    echo "the same source built two ways agrees with itself"
-else
-    echo "the same source built two ways disagrees with itself: yes"
-fi
+# The verdict is computed from the runs rather than asserted, so a compiler that
+# changed its mind would change the transcript instead of contradicting it.
+previous=""
+verdict="the same source gives the same answer at every optimisation level"
+for opt in -O0 -O1 -O2; do
+    out=$(clang++ -std=c++17 "$opt" -Wall -Wextra -o probe probe.cpp a.cpp b.cpp && ./probe)
+    printf -- "%s  %s\n" "$opt" "$out"
+    if [ -n "$previous" ] && [ "$previous" != "$out" ]; then
+        verdict="the same source gives different answers at different levels: yes"
+    fi
+    previous="$out"
+done
+echo "$verdict"

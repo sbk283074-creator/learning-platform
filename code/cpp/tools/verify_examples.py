@@ -93,6 +93,20 @@ CHAPTERS = HERE.parent / "chapters"
 CPP_STD = "c++17"
 C_STD = "c17"
 RUN_TIMEOUT = 20  # seconds
+# A shell block is not the same animal as a compiled program. Running a program
+# is a fixed cost, and 20s is already far more than any example here needs -- so
+# a timeout means a hang. A `sh run` block, by contrast, is usually *building*
+# something first: Chapter 54's ODR block compiles nine programs before it prints
+# anything, and it costs about four seconds on an idle machine. Sharing one
+# budget made a correct chapter fail whenever the machine was busy, and an
+# intermittent failure is the worst kind: it teaches you to re-run instead of to
+# read. Shell blocks get their own, generous budget; the hang guard is still
+# there, it is just no longer tripped by honest work.
+SHELL_TIMEOUT = 300  # seconds
+# Compiling is the other place a busy machine turns a correct chapter into a
+# reported failure. This is a ceiling for a *hung* compiler, not a performance
+# target: nothing in this book takes a fraction of it when the machine is idle.
+BUILD_TIMEOUT = 300  # seconds
 
 # A chapter may raise the language standard for its own blocks with a `std:` line
 # in its frontmatter (`std: c++20`). The default stays at c++17/c17 so that no
@@ -458,7 +472,7 @@ def build(block: Block, driver: str, work: Path, sanitize: bool, werror: bool):
     # linker on some platforms, and a chapter that needs one must get it.
     cmd += block.link_flags
 
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=180), exe
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=BUILD_TIMEOUT), exe
 
 
 def build_make(block: Block, work: Path):
@@ -472,7 +486,7 @@ def build_make(block: Block, work: Path):
     """
     exe = work / "prog"
     write_files(block, work)
-    proc = subprocess.run(["make"], capture_output=True, text=True, timeout=180, cwd=work)
+    proc = subprocess.run(["make"], capture_output=True, text=True, timeout=BUILD_TIMEOUT, cwd=work)
     return proc, exe
 
 
@@ -522,7 +536,7 @@ def check_shell(block: Block, d: str, cxx: str, cc: str) -> Result:
                 build_cmd += block.link_flags
 
             proc = subprocess.run(build_cmd, capture_output=True, text=True,
-                                  timeout=180, cwd=work)
+                                  timeout=BUILD_TIMEOUT, cwd=work)
             if proc.returncode != 0:
                 return Result(block, False, "the listing did not build",
                               ((proc.stderr or "") + (proc.stdout or "")).strip()[:600])
@@ -541,11 +555,12 @@ def check_shell(block: Block, d: str, cxx: str, cc: str) -> Result:
         env["no_proxy"] = env["NO_PROXY"] = f"{already},{loopback}" if already else loopback
         try:
             run = subprocess.run(["sh", str(script)], capture_output=True, text=True,
-                                 timeout=RUN_TIMEOUT, cwd=work, stdin=subprocess.DEVNULL,
+                                 timeout=SHELL_TIMEOUT, cwd=work, stdin=subprocess.DEVNULL,
                                  env=env)
         except subprocess.TimeoutExpired:
             return Result(block, False,
-                          f"ran longer than {RUN_TIMEOUT}s (a server left running?)")
+                          f"ran longer than {SHELL_TIMEOUT}s (a server left running? "
+                          "or a loop that never terminates)")
 
         if run.returncode != 0:
             return Result(block, False, f"the script exited {run.returncode}",
