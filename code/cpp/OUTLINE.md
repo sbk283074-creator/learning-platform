@@ -118,9 +118,9 @@
 - ✅ 55 The Object Model, the ABI and the Linker — *object layout and padding, `vtable` and
   virtual dispatch cost, name mangling, calling conventions, `extern "C"`, what an ABI break is
   and why a header-only library is not immune* — 15/15 blocks, `std: c++17`
-- ★ 56 Compile-time Programming and Metaprogramming — *`constexpr` and `consteval`, `if constexpr`,
+- ✅ 56 Compile-time Programming and Metaprogramming — *`constexpr` and `consteval`, `if constexpr`,
   variadic templates, fold expressions, concepts, SFINAE vs `requires`, and how to read the error
-  wall*
+  wall* — 13/13 blocks, `std: c++20`
 - ★ 57 C/C++ Interop, Libraries and the Ecosystem — *calling C from C++, opaque handles, ownership
   across the boundary, ABI stability, package managers and vendoring*
 
