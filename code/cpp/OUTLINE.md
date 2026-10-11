@@ -171,7 +171,7 @@
   percentiles beat averages, back-pressure, when one thread is not enough and when it is,
   multi-process and `SO_REUSEPORT`, and profiling the capstone under load* — 15/15 blocks
 
-## Part XI · Security and Hardening — 67–68 (2) ★
+## Part XI · Security and Hardening — 67–68 (2) ✅
 
 > The security layer. Chapter 16 teaches UB as a correctness problem and chapter 39 teaches
 > escaping; this part is where UB becomes an attack surface and escaping becomes one control among
@@ -181,9 +181,11 @@
   signed/unsigned integer overflow, use-after-free and double free, format string bugs, uninitialised
   reads, `std::span` and bounds-checked access, and how each one becomes an exploit rather than a
   crash* — 13/13 blocks
-- ★ 68 Hardening Real Programs — *parsing untrusted input safely, TOCTOU, path traversal, injection,
-  constant-time comparison, what never to implement yourself (crypto), and the mitigations:
-  `_FORTIFY_SOURCE`, stack canaries, ASLR, static analysis, and fuzzing with libFuzzer*
+- ✅ 68 Hardening Real Programs — *a value from the wire used as an index, recursion depth as a
+  resource the sender controls, path traversal through a symbolic link, injection and the difference
+  between text and an argument list, TOCTOU counted over every interleaving, a tag whose width is its
+  security, fuzzing by input count, and the mitigations measured rather than assumed: the stack
+  protector, `-fsanitize=address`, the static analyzer, and `_FORTIFY_SOURCE`* — 14/14 blocks
 
 ## Part XII · Where Next — 69 (1) ★
 
