@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 41</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall Cards (interactive reveal) */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.15s;
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin: 16px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .distinction-box p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol {
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+  .practice-box ol li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    line-height: 1.7;
+  }
+  .practice-box ol li strong { color: var(--ink); }
+  .blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--gold-soft);
+    min-width: 80px;
+    text-align: center;
+    color: transparent;
+    user-select: none;
+  }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list {
+    list-style: none;
+    counter-reset: tip;
+  }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .review-grid { grid-template-columns: 1fr; }
+    .sr-status { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 41 / 112 — Week 6, Day 6 — Descriptive Precision: Mixed Consolidation</div>
+  <div class="date">Monday, 12 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Weekly Tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 6)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">36</div>
+      <div class="dot done">37</div>
+      <div class="dot done">38</div>
+      <div class="dot done">39</div>
+      <div class="dot done">40</div>
+      <div class="dot today">41</div>
+      <div class="dot">42</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 36:</strong></td><td>Setting &amp; Character Adjectives — desolate, bucolic, enigmatic, volatile, austere (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 37:</strong></td><td>Sensory &amp; Textural Adjectives — iridescent, velvety, pungent, frigid, brittle (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 38:</strong></td><td>Tone &amp; Register Adjectives — candid, guarded, effusive, wry, trenchant, forthright (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 39:</strong></td><td>Precision Verbs for Description — conjure, articulate, depict, epitomize, encapsulate, evince (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 40:</strong></td><td>Metaphorical &amp; Evaluative Adjectives — incisive, scathing, oblique, specious, bathetic (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 41 →</strong></td><td><strong>Mixed Consolidation</strong> — all 60 Week 6 terms regrouped by function + distinction grid</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 42:</strong></td><td>Week 6 Review &amp; Assessment — apply the full descriptive toolkit to a live passage</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced Repetition Status -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">60</div>
+      <div class="sr-note">All Week 6 words<br>(Days 36–40)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Consolidation day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">60</div>
+      <div class="sr-note">est. 40–55 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 6 is the <em>descriptive-precision</em> week — it hands you the vocabulary to render a text <em>and</em> weigh it. Five days, five faces of the same act: <em>setting &amp; character</em> (Day 36), <em>sense &amp; texture</em> (Day 37), <em>tone &amp; register</em> (Day 38), <em>precision verbs</em> (Day 39), and <em>metaphorical &amp; evaluative adjectives</em> (Day 40). Sixty terms in five sittings is a lot to hold — so today we do <em>not</em> learn anything new. We <strong>regroup</strong> all sixty by <em>function</em> (what each word lets you DO in a commentary or essay), so the words stop living in five separate lists and start living as one interconnected descriptive-and-judgement toolkit. The spaced-repetition pass <em>is</em> the week itself: this consolidation rehearses all sixty at the moment just before they would begin to fade.
+    <br><br>
+    <strong>Today's flow:</strong> (1) five functional recall grids (60 words, by job not by day) &rarr; (2) fifteen distinction pairs — your Week 6 exam armour &rarr; (3) mixed practice &rarr; (4) Day 42 preview. Note one bridge worth making now: the <em>evaluative adjectives</em> (Day 40) are the judgement layer that the <em>precision verbs</em> (Day 39) carry — a passage may <em>conjure</em> (Day 39) an atmosphere that is <em>mordant</em> (Day 40); a sentence may <em>encapsulate</em> (Day 39) an argument that is <em>specious</em> (Day 40). Keep both layers fluent into the Week 6 assessment at Day 42.
+  </div>
+
+  <!-- ============ FUNCTIONAL REGROUPING ============ -->
+  <h2><span class="icon">🔁</span> Week 6 Recall — 60 Terms by Function</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    Read each word and <strong>recall its precise definition before looking</strong>. They are ordered by <em>job</em>, not by day — this interleaving is what turns five lists into one toolkit.
+  </p>
+
+  <h3>① Setting &amp; Place Adjectives (Day 36 setting + Day 37 sight/texture · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words that render the physical and textural environment — the world a text builds before any character speaks.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">desolate</div>
+      <div class="rdef"><em>Empty, bleak, and joyless;</em> stripped of life or comfort.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stark</div>
+      <div class="rdef"><em>Severe, bare, and unadorned;</em> lacking softening detail.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bucolic</div>
+      <div class="rdef"><em>Relating to the pleasant countryside;</em> rustic and idyllic.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dilapidated</div>
+      <div class="rdef"><em>In a state of disrepair;</em> decayed, broken-down.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">oppressive</div>
+      <div class="rdef"><em>Weighing heavily on the mind or spirits;</em> hard to be free under.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">claustrophobic</div>
+      <div class="rdef"><em>Inducing a feeling of being trapped</em> in a confined space.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">iridescent</div>
+      <div class="rdef"><em>Showing luminous colours that shift</em> with the angle of view.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">velvety</div>
+      <div class="rdef"><em>Smooth, soft, and rich in texture</em> (like velvet).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">abrasive</div>
+      <div class="rdef"><em>Rough and harsh to the touch;</em> grating.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">granular</div>
+      <div class="rdef"><em>Consisting of / like grains;</em> coarse-textured.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">brittle</div>
+      <div class="rdef"><em>Hard but liable to shatter;</em> fragile in tone.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">viscous</div>
+      <div class="rdef"><em>Thick, sticky, and slow-flowing.</em></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">② Character &amp; Sensory-Response Adjectives (Day 36 character + Day 37 sound/temperature/smell · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for people (disposition) and for the felt sense-response a text provokes (sound, temperature, smell).</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">enigmatic</div>
+      <div class="rdef"><em>Difficult to interpret or understand;</em> mysteriously ambiguous.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">taciturn</div>
+      <div class="rdef"><em>Reserved, saying little</em> (of a person).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">capricious</div>
+      <div class="rdef"><em>Given to sudden, unaccountable changes;</em> whimsical.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">volatile</div>
+      <div class="rdef"><em>Liable to sudden, violent change;</em> explosive.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">resilient</div>
+      <div class="rdef"><em>Able to recover quickly</em> from difficulties; buoyant.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">austere</div>
+      <div class="rdef"><em>Severe or strict in manner;</em> plain, without ornament.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">resonant</div>
+      <div class="rdef"><em>(Of sound) deep, full, and reverberating.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">muffled</div>
+      <div class="rdef"><em>(Of sound) subdued, as if wrapped;</em> indistinct.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pungent</div>
+      <div class="rdef"><em>(Of smell/taste) sharp, penetrating,</em> and strong.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">acrid</div>
+      <div class="rdef"><em>(Of smell/taste) bitter-sharp</em> and irritating.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">tepid</div>
+      <div class="rdef"><em>Lukewarm;</em> half-hearted in feeling.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">frigid</div>
+      <div class="rdef"><em>Very cold;</em> emotionally cold or unresponsive.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">③ Tone &amp; Register Adjectives (Day 38 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The speaker's stance and voice — the spectrum from open to guarded, warm to cold, serious to mocking.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">candid</div>
+      <div class="rdef"><em>Frank, open, and honest</em> in expression.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">guarded</div>
+      <div class="rdef"><em>Cautious in what is said;</em> self-protective, not revealing.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">effusive</div>
+      <div class="rdef"><em>Showing excessive, unrestrained emotion;</em> gushing.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">wry</div>
+      <div class="rdef"><em>Dryly humorous, ironically mocking.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">earnest</div>
+      <div class="rdef"><em>Serious, sincere, and intent.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">flippant</div>
+      <div class="rdef"><em>Treating serious things with levity;</em> casual.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">trenchant</div>
+      <div class="rdef"><em>Vigorous, incisive, and effective</em> (of criticism/style).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">acrimonious</div>
+      <div class="rdef"><em>Bitter and angry</em> in tone or feeling.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">conciliatory</div>
+      <div class="rdef"><em>Intended to placate / appease;</em> soothing in tone.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">portentous</div>
+      <div class="rdef"><em>Ominously significant;</em> self-importantly solemn.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">unctuous</div>
+      <div class="rdef"><em>Excessively or falsely earnest;</em> oily, ingratiating.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">forthright</div>
+      <div class="rdef"><em>Direct and outspoken;</em> bluntly honest.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">④ Precision Verbs for Description (Day 39 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The verbs that <em>perform</em> description — making something present, named, or weighed in the reader's mind.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">conjure</div>
+      <div class="rdef"><em>To summon vividly to mind;</em> make absent feel present.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">articulate</div>
+      <div class="rdef"><em>To express clearly and precisely.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">depict</div>
+      <div class="rdef"><em>To represent a scene / object</em> as a picture in words.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">portray</div>
+      <div class="rdef"><em>To represent a person / character</em> in a light.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">epitomize</div>
+      <div class="rdef"><em>To be the perfect example</em> capturing an essence.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">encapsulate</div>
+      <div class="rdef"><em>To express the essential core</em> in brief form.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">crystallize</div>
+      <div class="rdef"><em>To make a vague idea definite;</em> bring into sharp form.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">manifest</div>
+      <div class="rdef"><em>To make an abstract quality perceptible;</em> visible.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">embody</div>
+      <div class="rdef"><em>To give concrete, living form</em> to an idea.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">animate</div>
+      <div class="rdef"><em>To give life or movement to;</em> make vivid.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dramatize</div>
+      <div class="rdef"><em>To present as live conflict;</em> heighten stakes.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">evince</div>
+      <div class="rdef"><em>To reveal a quality as evidence</em> without stating it.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">⑤ Metaphorical &amp; Evaluative Adjectives (Day 40 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words that <em>compress a whole judgement into one modifier</em> — they describe a text <em>and</em> weigh it at once.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">incisive</div>
+      <div class="rdef"><em>Penetrating, clear-sighted;</em> cutting to the core.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scathing</div>
+      <div class="rdef"><em>Witheringly, bitterly critical;</em> contemptuous.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">mordant</div>
+      <div class="rdef"><em>Dry, biting, corrosive mockery.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">acerbic</div>
+      <div class="rdef"><em>Sharp, bitter, forthright</em> in tone.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pithy</div>
+      <div class="rdef"><em>Concise and forcefully expressive.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">aphoristic</div>
+      <div class="rdef"><em>Expressed as a terse, pointed maxim.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">elliptical</div>
+      <div class="rdef"><em>Compressed by omission;</em> leaves much unsaid.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">oblique</div>
+      <div class="rdef"><em>Indirect, approached at a slant;</em> hinted.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">equivocal</div>
+      <div class="rdef"><em>Open to two readings;</em> ambiguous, evasive.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">specious</div>
+      <div class="rdef"><em>Superficially plausible but actually false.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pejorative</div>
+      <div class="rdef"><em>Expressing contempt / disapproval;</em> disparaging.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bathetic</div>
+      <div class="rdef"><em>Anticlimactic;</em> a sudden fall from high to low.</div>
+    </div>
+  </div>
+
+  <div class="review-prompt">
+    <strong>Self-assessment:</strong> The five grids answer five different descriptive questions. <em>① Setting &amp; place</em> = "what world does the text build?" <em>② Character &amp; sensory-response</em> = "who is present, and how does the text feel in the body?" <em>③ Tone &amp; register</em> = "what is the speaker's stance?" <em>④ Precision verbs</em> = "how does the text make something present or known?" <em>⑤ Evaluative adjectives</em> = "does the text hold up, and how do I weigh it?" A strong IOC commentary or Paper 2 paragraph reaches for at least one term from each grid. Today's job is to make all sixty retrievable — not as five lists, but as one web. Notice the bridges: <em>evince</em> (④) is how an <em>enigmatic</em> character (②) is shown without being named; <em>conjure</em> (④) is the verb that makes a <em>desolate</em> (①) place felt; an <em>elliptical</em> (⑤) style is the formal face of a <em>guarded</em> (③) tone.
+  </div>
+
+  <!-- ============ DISTINCTION GRID ============ -->
+  <h2><span class="icon">⚖️</span> The 15 Distinction Pairs (Your Week 6 Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    IB markers reward precise discrimination. These are the pairs most often confused across the five Week 6 pillars — know the exact seam between each (three per pillar).
+  </p>
+
+  <div class="distinction-box">
+    <h4>① desolate vs. bucolic</h4>
+    <p><strong>desolate</strong> — empty, bleak, and joyless; stripped of life or comfort (a wound of place).<br>
+    <strong>bucolic</strong> — pleasant, idyllic countryside; rustic peace (a solace of place).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Opposite emotional registers of setting (①). Name which pole a passage occupies — desolation signals loss or isolation; bucolic signals refuge or innocence — and the contrast becomes an analytical claim, not a description.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>② stark vs. dilapidated</h4>
+    <p><strong>stark</strong> — severe, bare, and unadorned <em>by reduction</em> (deliberate simplicity, minimalism).<br>
+    <strong>dilapidated</strong> — in disrepair, decayed, broken-down <em>by neglect</em>.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are "unadorned," but stark is a chosen bareness (control) while dilapidated is a failed upkeep (decline). A stark room is austere by design; a dilapidated one has simply fallen apart.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>③ claustrophobic vs. oppressive</h4>
+    <p><strong>claustrophobic</strong> — induces a feeling of <em>being trapped in a confined space</em> (spatial, enclosed).<br>
+    <strong>oppressive</strong> — <em>weighs heavily</em> on mind or spirits, hard to breathe under (atmospheric, external force).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both convey constriction, but claustrophobic is about enclosure (a small room, a tight clause); oppressive is about weight (a hot sky, a repressive regime). A text can be both — name which is doing the work.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>④ enigmatic vs. taciturn</h4>
+    <p><strong>enigmatic</strong> — <em>hard to read or interpret</em>; mysteriously ambiguous in meaning or presence.<br>
+    <strong>taciturn</strong> — <em>says little</em>; reserved in speech (a behavioural trait).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">An enigmatic character is puzzling in what they are; a taciturn one is simply quiet. The silent character (taciturn) may still be transparent; the enigmatic one speaks volumes yet remains obscure (②).</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑤ capricious vs. volatile</h4>
+    <p><strong>capricious</strong> — changes by <em>whim</em>; playful, sudden, unaccountable shifts (often mild).<br>
+    <strong>volatile</strong> — liable to <em>sudden, violent</em> change; explosive, dangerous (often severe).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are unstable (②), but capricious is a light, unpredictable flutter; volatile is a heavy, potentially destructive one. A capricious mood amuses; a volatile one threatens.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑥ resilient vs. austere</h4>
+    <p><strong>resilient</strong> — <em>recovers and endures</em> despite pressure (a strength of return).<br>
+    <strong>austere</strong> — <em>severe, plain, without ornament</em> (a quality of restraint).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Opposite valences of hardness (②): resilient bends and comes back; austere withholds and stays hard. Do not collapse them into "tough" — one survives, the other simply refuses softness.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑦ candid vs. guarded</h4>
+    <p><strong>candid</strong> — <em>open and honest</em>, says what is meant without filter.<br>
+    <strong>guarded</strong> — <em>cautious and self-protective</em>, withholds what is meant.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Opposite stances on the openness spectrum (③). A candid voice commits; a guarded one shields. Naming which lets you read a text's relation to its own truth — confession vs. evasion.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑧ effusive vs. wry</h4>
+    <p><strong>effusive</strong> — <em>gushing, unrestrained emotion</em>; overflows feeling.<br>
+    <strong>wry</strong> — <em>dry, ironically mocking</em>; understates through humour.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Opposite warmth (③): effusive is too much feeling; wry is feeling kept at arm's length through irony. A wry narrator would never be effusive — the pair maps the whole heat-to-cool axis of tone.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑨ earnest vs. flippant</h4>
+    <p><strong>earnest</strong> — <em>serious, sincere, intent</em> on the matter at hand.<br>
+    <strong>flippant</strong> — <em>treats serious things with levity</em>; casually dismissive.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Opposite gravity (③). Earnest commits weight; flippant refuses it. The seam is the text's attitude to its own subject — and a shift from earnest to flippant is itself a tonal event to name.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑩ conjure vs. depict</h4>
+    <p><strong>conjure</strong> — to <em>summon vividly to mind</em>, making the absent feel present (evocation from nothing).<br>
+    <strong>depict</strong> — to <em>represent a scene / object as a picture</em> in words or image (rendering what is there).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both make something present (④), but conjure is the magic of bringing the unseen into feeling; depict is the act of portraying the seen. "The prose conjures a childhood" vs. "the stanza depicts a coastline."</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑪ portray vs. epitomize</h4>
+    <p><strong>portray</strong> — to <em>represent a person / character</em> in a particular light or quality (rendering).<br>
+    <strong>epitomize</strong> — to <em>be the perfect example</em> that captures an essence in one instance (condensing).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Portray is the verb of representation (④); epitomize is the verb of summation (④). A novel portrays a hero; a single act epitomizes him. Use portray for the showing, epitomize for the capturing.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑫ encapsulate vs. embody</h4>
+    <p><strong>encapsulate</strong> — to <em>express the essential core in brief, concentrated form</em> (verbal compression).<br>
+    <strong>embody</strong> — to <em>give concrete, living form</em> to an abstract idea (incarnation).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both condense (④), but encapsulate is the tight sentence; embody is the living instance. A line encapsulates a theme; a character embodies it. The pair maps the word-to-flesh ladder of description.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑬ incisive vs. scathing</h4>
+    <p><strong>incisive</strong> — <em>penetrating clarity</em>; cuts to the truth without attacking.<br>
+    <strong>scathing</strong> — <em>withering contempt</em>; cuts to destroy the target.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both mean sharp judgement (⑤), but incisive is clear-sighted (perception) while scathing is hostile (contempt). Woolf is incisive about the angel in the house; Swift is scathing about Irish policy. Naming which keeps your tone-analysis exact.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑭ elliptical vs. oblique</h4>
+    <p><strong>elliptical</strong> — <em>leaves the point out</em>; compresses by omission, so the reader fills the gap.<br>
+    <strong>oblique</strong> — <em>approaches the point at a slant</em>; hints around it without naming it.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are indirect (⑤), but elliptical omits while oblique circles. "The ending is elliptical — it simply stops" vs. "the critique is oblique — it circles empire without the word." Different authorial moves; different claims.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑮ equivocal vs. specious</h4>
+    <p><strong>equivocal</strong> — <em>two (or more) genuine readings</em>; meaning is multiple or evasive, not false.<br>
+    <strong>specious</strong> — <em>one reading that is false</em>, merely dressed up to look plausible.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both qualify a text's logic or meaning (⑤), but equivocal is open (a richness to exploit) while specious is tricking you (a flaw to expose). Equivocal endings reward interpretation; specious arguments demand refutation.</span></p>
+  </div>
+
+  <!-- ============ PRACTICE EXERCISES ============ -->
+  <h2><span class="icon">✏️</span> Practice Exercises</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Name the Term</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Identify the single best Week 6 term for each extract. Use the functional grids above.</p>
+    <div class="word-bank">
+      <strong>Pool:</strong> desolate · bucolic · stark · dilapidated · claustrophobic · oppressive · iridescent · velvety · abrasive · brittle · viscous · enigmatic · taciturn · capricious · volatile · resilient · austere · resonant · muffled · pungent · acrid · tepid · frigid · candid · guarded · effusive · wry · earnest · flippant · trenchant · acrimonious · conciliatory · portentous · unctuous · forthright · conjure · articulate · depict · portray · epitomize · encapsulate · crystallize · manifest · embody · animate · dramatize · evince · incisive · scathing · mordant · acerbic · pithy · aphoristic · elliptical · oblique · equivocal · specious · pejorative · bathetic
+    </div>
+    <ol>
+      <li>"The attic was silent but for the ____________ ticking of a stopped clock, its dust thick on every surface." &rarr; <span class="blank">________</span></li>
+      <li>"She answered every question with a single nod — never unkind, merely ____________, holding her thoughts back." &rarr; <span class="blank">________</span></li>
+      <li>"The opening lines ____________ the whole tragedy in three short, perfect images." &rarr; <span class="blank">________</span></li>
+      <li>"His tone was ____________, every compliment coated in a smile that never reached his eyes." &rarr; <span class="blank">________</span></li>
+      <li>"The novel's ending remains deliberately ____________ — the reader must decide whether the hero lives or dies." &rarr; <span class="blank">________</span></li>
+      <li>"The critic's ____________ prose flays the policy without once raising its voice." &rarr; <span class="blank">________</span> (mordant)</li>
+      <li>"A ____________ hillside of wheat and bees — the only peace the book allows." &rarr; <span class="blank">________</span></li>
+      <li>"The defence rests on a ____________ premise that sounds reasonable until you test it." &rarr; <span class="blank">________</span></li>
+      <li>"The cramped corridor and low ceiling make the scene feel ____________, as if escape is impossible." &rarr; <span class="blank">________</span></li>
+      <li>"The form of the poem ____________ the speaker's grief — you feel it without a single feeling-word being named." &rarr; <span class="blank">________</span></li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 2: Mini Descriptive Paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Below is a short literary extract. Write ONE analytical paragraph (6–8 sentences) naming <strong>at least eight</strong> Week 6 terms (across the five grids) and explaining how the passage builds its world and tone, and whether its logic holds up.</p>
+    <div class="usage-box" style="margin-bottom:14px; border-radius:8px; padding:10px 14px; background:var(--paper-warm);">
+      <span class="label" style="font-weight:700; color:var(--gold); font-size:11px; text-transform:uppercase; letter-spacing:1px;">Text</span>
+      "The house on the hill stood dilapidated, its windows like the eyes of something that had stopped waiting. Inside, a single lamp threw a viscous yellow light across the wallpaper, and her mother sat taciturn, watching the dark. 'We are fine,' she said, in a tone so guarded it seemed to close the room like a door."
+    </div>
+    <ol>
+      <li><strong>Your analysis:</strong> (deploy ≥8 terms — e.g. dilapidated, viscous, taciturn, guarded, claustrophobic, conjure, evince, equivocal, bathetic, portentous…)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 3: Distinguish &amp; Defend</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">In 1–2 sentences each, explain the seam between the pair and give a literary / essay example.</p>
+    <ol>
+      <li><strong>stark</strong> vs. <strong>dilapidated</strong> — chosen bareness or failed upkeep?</li>
+      <li><strong>enigmatic</strong> vs. <strong>taciturn</strong> — puzzling to read, or simply quiet?</li>
+      <li><strong>conjure</strong> vs. <strong>depict</strong> — evoke from absence, or render the seen?</li>
+      <li><strong>equivocal</strong> vs. <strong>specious</strong> — open reading, or false one?</li>
+    </ol>
+  </div>
+
+  <!-- ============ BUILDING YOUR TOOLKIT ============ -->
+  <h2><span class="icon">🎯</span> Building Your Week 6 Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Week 6 is the descriptive-power week of the whole programme so far.</strong> Weeks 1–5 gave you the words for <em>what texts do</em> and <em>what you do with them</em>; Week 6 gives you the words for <em>how a text feels and looks and sounds</em> — the sensory and tonal palette that turns competent analysis into vivid, memorable analysis. Together they are the vocabulary for a confident IOC commentary and a coloured Paper 2.
+    </li>
+    <li>
+      <strong>Regroup, don't re-list.</strong> Today you met the same sixty words ordered by <em>function</em>. That interleaving is the difference between memorising five lists and owning one toolkit. When you write a real commentary, reach for one term from each grid rather than twelve from one — setting, character, tone, verb, judgement.
+    </li>
+    <li>
+      <strong>The fifteen distinction pairs are where marks are won or lost.</strong> Saying "the setting is bleak" caps you low; saying "the setting is <em>desolate</em> rather than merely <em>stark</em>, because the bareness reads as loss not design" earns the top band by naming the precise seam. Precision of discrimination is the IB differentiator.
+    </li>
+    <li>
+      <strong>The grids are bridged, not walled.</strong> Evince (④) is how an enigmatic character (②) is shown without being named; conjure (④) is the verb that makes a desolate place (①) felt; an elliptical style (⑤) is the formal face of a guarded tone (③); a scathing passage (⑤) is where a feminist or Marxist reading (Day 24) lives. A band-7 paragraph names the bridge: "the curt, guarded dialogue evinces a taciturn grief the adjectives never state."
+    </li>
+    <li>
+      <strong>Evaluative adjectives are the bridge to Phase 4.</strong> Incisive, scathing, mordant, specious, equivocal — these compress judgement and hand you straight into critical lenses (Day 24) and argumentative weighing (Days 29–33). A pejorative label is how othering is enacted in language; an equivocal ending is where the uncanny unsettles. Description becomes evaluation the moment you name the evaluative adjective.
+    </li>
+    <li>
+      <strong>This is the "lock it in" day — then assess.</strong> Week 6's building blocks are now complete: settings, senses, tone, precision verbs, evaluative adjectives. Day 42 is the week's <em>assessment day</em> (0 new words): a flash-recall of all 60 Week 6 terms + a guided mini-analysis of a live passage using the whole descriptive toolkit, with a four-criterion self-marking rubric. By then you should describe, weigh, and place a text with one precise vocabulary — Phase 2 done. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 42 (Next): Week 6 Review &amp; Assessment</strong><br>
+    With Day 41 you complete the Week 6 consolidation. Day 42 is the week's <em>assessment day</em> (0 new words): a flash-recall of all 60 Week 6 terms (self-test grid, no peeking) + a guided mini-analysis of a live literary passage using the whole descriptive-and-judgement toolkit, with a four-criterion self-marking rubric (Identify / Distinguish / Five-grid balance / Integrate, 1–3 / 4–6 / 7–9) and a distinction quick-ref. Week 6 then closes — and the programme moves toward the capstone of Phase 2 and the Phase 4 mastery weeks.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 360 words learned (of ~1,300). Phase 2 — Descriptive Precision — reaches its consolidation capstone; the adjective-and-verb power phase that turns competent analysis into vivid, weighed analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 6, Day 41<br>
+  360 words learned so far (+0 today) · 940 to go · Mixed consolidation 🔀
+</footer>
+
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
