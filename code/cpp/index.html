@@ -8794,7 +8794,16 @@ printf 'body { color: red; }\n' &gt; live/style.css
 ./prog 8791 live &gt; server.log 2&gt;&amp;1 &amp;
 srv=$!
 trap 'kill $srv 2&gt;/dev/null' EXIT
-sleep 1
+
+# Wait for the listener rather than guessing with a sleep. The server prints its
+# "serving" line after listen(), so that line is a readiness signal; a fixed
+# second is a race, and a race is a failure that comes and goes.
+tries=0
+while ! grep -q serving server.log 2&gt;/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -ge 200 ] &amp;&amp; break
+    sleep 0.05
+done
 
 cat server.log
 curl -s -i http://127.0.0.1:8791/
@@ -8820,7 +8829,13 @@ printf '&lt;h1&gt;live&lt;/h1&gt;\n' &gt; live/index.html
 ./prog 8792 live &gt; server.log 2&gt;&amp;1 &amp;
 srv=$!
 trap 'kill $srv 2&gt;/dev/null' EXIT
-sleep 1
+
+tries=0
+while ! grep -q serving server.log 2&gt;/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -ge 200 ] &amp;&amp; break
+    sleep 0.05
+done
 
 curl -s -o /dev/null -w "status=%{http_code}\n" http://127.0.0.1:8792/nope
 curl -s -o /dev/null -w "status=%{http_code}\n" http://127.0.0.1:8792/../../../../etc/passwd
@@ -14333,7 +14348,16 @@ printf 'body { color: red; }\n' &gt; live/style.css
 ./prog 8793 live &gt; server.log 2&gt;&amp;1 &amp;
 srv=$!
 trap 'kill $srv 2&gt;/dev/null' EXIT
-sleep 1
+
+# Wait for the listener rather than guessing with a sleep. The server prints its
+# "serving" line after listen(), so that line is a readiness signal; a fixed
+# second is a race, and a race is a failure that comes and goes.
+tries=0
+while ! grep -q serving server.log 2&gt;/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -ge 200 ] &amp;&amp; break
+    sleep 0.05
+done
 
 cat server.log
 curl -s -i http://127.0.0.1:8793/
@@ -14359,7 +14383,13 @@ printf '&lt;h1&gt;live&lt;/h1&gt;\n' &gt; live/index.html
 ./prog 8794 live &gt; server.log 2&gt;&amp;1 &amp;
 srv=$!
 trap 'kill $srv 2&gt;/dev/null' EXIT
-sleep 1
+
+tries=0
+while ! grep -q serving server.log 2&gt;/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -ge 200 ] &amp;&amp; break
+    sleep 0.05
+done
 
 curl -s -o /dev/null -w "status=%{http_code}\n" http://127.0.0.1:8794/nope
 curl -s -o /dev/null -w "status=%{http_code}\n" --path-as-is "http://127.0.0.1:8794/../../../../etc/passwd"

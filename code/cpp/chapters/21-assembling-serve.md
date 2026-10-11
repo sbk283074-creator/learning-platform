@@ -729,7 +729,16 @@ printf 'body { color: red; }\n' > live/style.css
 ./prog 8791 live > server.log 2>&1 &
 srv=$!
 trap 'kill $srv 2>/dev/null' EXIT
-sleep 1
+
+# Wait for the listener rather than guessing with a sleep. The server prints its
+# "serving" line after listen(), so that line is a readiness signal; a fixed
+# second is a race, and a race is a failure that comes and goes.
+tries=0
+while ! grep -q serving server.log 2>/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -ge 200 ] && break
+    sleep 0.05
+done
 
 cat server.log
 curl -s -i http://127.0.0.1:8791/
@@ -777,7 +786,13 @@ printf '<h1>live</h1>\n' > live/index.html
 ./prog 8792 live > server.log 2>&1 &
 srv=$!
 trap 'kill $srv 2>/dev/null' EXIT
-sleep 1
+
+tries=0
+while ! grep -q serving server.log 2>/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -ge 200 ] && break
+    sleep 0.05
+done
 
 curl -s -o /dev/null -w "status=%{http_code}\n" http://127.0.0.1:8792/nope
 curl -s -o /dev/null -w "status=%{http_code}\n" http://127.0.0.1:8792/../../../../etc/passwd
