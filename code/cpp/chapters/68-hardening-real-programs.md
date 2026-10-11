@@ -1612,19 +1612,75 @@ that count; it was a bound on the damage the count could fail to prevent.
 
 :::solution Exercise 1
 
-The check is a range check between the field and the dispatch table:
+The check is a range check between the field and the dispatch table, and the
+program below is the whole answer — it applies the check to all 65,536 values the
+field can carry and counts what it accepts.
 
-```cpp
-if (type >= HANDLERS) return refuse();
-return HANDLERS[type]();
+```cpp run
+// Chapter 68 -- Exercise 1, worked.
+//
+// A 16-bit message type with three defined values. The check is the only thing
+// between the field and a table with three entries in it, and this counts what
+// it is worth.
+#include <cstddef>
+#include <cstdio>
+
+namespace {
+
+constexpr std::size_t HANDLERS = 3;
+constexpr std::size_t REACHABLE = 65536;  // every value a 16-bit field can carry
+
+const char* const TABLE[HANDLERS] = {"PING", "DATA", "BYE"};
+
+}  // namespace
+
+int main() {
+    std::size_t accepted = 0;
+    std::size_t refused = 0;
+
+    for (std::size_t type = 0; type < REACHABLE; ++type) {
+        if (type >= HANDLERS) {
+            ++refused;
+            continue;
+        }
+        ++accepted;
+        (void)TABLE[type];
+    }
+
+    const std::size_t entries_past = (REACHABLE - 1) - (HANDLERS - 1);
+    const std::size_t bytes_past = entries_past * sizeof(const char*);
+
+    std::printf("handlers defined            %zu\n", HANDLERS);
+    std::printf("values a 16-bit field has   %zu\n", REACHABLE);
+    std::printf("accepted by the check       %zu\n", accepted);
+    std::printf("refused by the check        %zu\n", refused);
+    std::printf("\n");
+    std::printf("the highest type names entry %zu of a %zu-entry table:\n",
+                REACHABLE - 1, HANDLERS);
+    std::printf("%zu entries past the end, %zu bytes past the end\n",
+                entries_past, bytes_past);
+    return 0;
+}
 ```
 
-Of the 65,533 values that are not defined, all 65,533 would reach the table if
-the check were absent — the distinction between "reaches a handler" and "is
-rejected" only exists once the check is there. What the count buys is the
-knowledge that the table has three entries and the field can name 65,536; the
-distance past the end for the highest value is 65,533 entries, which is 524,264
-bytes on a machine where a function pointer is eight bytes.
+```text
+handlers defined            3
+values a 16-bit field has   65536
+accepted by the check       3
+refused by the check        65533
+
+the highest type names entry 65535 of a 3-entry table:
+65533 entries past the end, 524264 bytes past the end
+```
+
+Three of the 65,536 values name a handler that exists. The check accepts those
+three and refuses the other 65,533 — the same distance the chapter measured for a
+byte, scaled up: 65,533 entries past the end of a three-entry table, which is
+524,264 bytes on a machine where a pointer is eight bytes wide.
+
+The point of counting rather than asserting is the ratio. One comparison stands
+between 65,533 wrong answers and three right ones, and the number that makes the
+case is the 65,533 rather than the adjective "unsafe".
 
 :::
 
@@ -1664,22 +1720,117 @@ refuses to follow the final link removes the window entirely.
 
 :::solution Exercise 4
 
-The header value must not reach the file name at all:
+The header value must not reach the file name at all, and the program below is
+the answer with both checks in it.
 
-```cpp
-const std::string name = sanitise(header_value);   // to a fixed alphabet
-if (name.empty()) return refuse();
-const std::filesystem::path path = log_dir / (name + ".log");
-if (!inside(log_dir, std::filesystem::weakly_canonical(path))) return refuse();
-append_line(path, line);
+```cpp run
+// Chapter 68 -- Exercise 4, worked.
+//
+// A log file named from a header value. The fix is two checks that answer
+// different questions: an alphabet that makes a separator unrepresentable, and a
+// containment test that catches the case where the alphabet was too generous.
+#include <cstddef>
+#include <cstdio>
+#include <filesystem>
+#include <string>
+#include <system_error>
+#include <vector>
+
+namespace fs = std::filesystem;
+
+namespace {
+
+// Reduce to an alphabet that cannot contain a separator, a dot, or a percent.
+bool sanitise(const std::string& in, std::string& out) {
+    out.clear();
+    for (char c : in) {
+        const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+                        (c >= '0' && c <= '9') || c == '-';
+        if (!ok) return false;
+        out += c;
+    }
+    return !out.empty();
+}
+
+bool inside(const fs::path& base, const fs::path& p) {
+    const std::string b = base.string();
+    const std::string s = p.string();
+    if (s.size() < b.size()) return false;
+    if (s.compare(0, b.size(), b) != 0) return false;
+    if (s.size() == b.size()) return true;
+    return s[b.size()] == '/';
+}
+
+}  // namespace
+
+int main() {
+    const fs::path log_dir = "logs";
+    fs::create_directories(log_dir);
+    std::error_code ec;
+    const fs::path base_abs = fs::weakly_canonical(log_dir, ec);
+
+    const std::vector<std::string> headers = {
+        "service-a", "SERVICE-A", "svc42", "a",
+        "../../etc/passwd", "a/b", "..", "", "svc.log", "%2e%2e%2fetc",
+    };
+
+    std::size_t written = 0;
+    std::size_t refused = 0;
+
+    std::printf("%-20s %10s %11s\n", "header", "alphabet", "contained");
+    for (const std::string& header : headers) {
+        std::string name;
+        const bool clean = sanitise(header, name);
+        bool contained = false;
+        if (clean) {
+            const fs::path p = fs::weakly_canonical(log_dir / (name + ".log"), ec);
+            contained = !ec && inside(base_abs, p);
+        }
+        if (clean && contained) ++written;
+        else ++refused;
+        std::printf("%-20s %10s %11s\n", header.c_str(), clean ? "yes" : "no",
+                    (clean && contained) ? "yes" : "no");
+    }
+
+    std::printf("\n");
+    std::printf("headers tried                    %zu\n", headers.size());
+    std::printf("written to a log file            %zu\n", written);
+    std::printf("refused                          %zu\n", refused);
+    return 0;
+}
 ```
 
-Three things are being done and each is load-bearing. The value is restricted to
-an alphabet that cannot contain a separator, so `..` and `/` are not merely
-rejected but unrepresentable. The result is canonicalised and checked against the
-log directory, which catches the case where the alphabet was too generous. And
-the line that is written is passed as a value, never as a format string — a
-header value containing `%s` is otherwise a defect in the log call itself.
+```text
+header                 alphabet   contained
+service-a                   yes         yes
+SERVICE-A                   yes         yes
+svc42                       yes         yes
+a                           yes         yes
+../../etc/passwd             no          no
+a/b                          no          no
+..                           no          no
+                             no          no
+svc.log                      no          no
+%2e%2e%2fetc                 no          no
+
+headers tried                    10
+written to a log file            4
+refused                          6
+```
+
+Two checks, and they answer different questions. The alphabet is a policy: it
+makes a separator, a dot, and a percent unrepresentable, so `..`, `a/b`, and
+`%2e%2e%2fetc` are not *rejected* — they cannot be written at all. Six of the ten
+headers are refused by it and four pass, and the four that pass are the four that
+were safe to begin with.
+
+The containment test is the second question, and it is the one that survives a
+mistake in the first. If the alphabet were widened later — to allow a dot, so a
+file extension could be kept — the canonical check would still refuse anything
+that resolved outside the log directory. That is why both are present: the
+alphabet keeps the common case impossible, and containment catches the case where
+the alphabet was too generous. A single check would have to be perfect; two
+checks only have to be independent.
 
 :::
 

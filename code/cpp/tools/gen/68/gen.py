@@ -176,6 +176,10 @@ def main() -> int:
         ("FUZZ", SOLO / "fuzz.cpp"),
         ("CANONICAL", SOLO / "canonical.cpp"),
         ("QUOTA", SOLO / "quota.cpp"),
+        # The two worked exercises. They are blocks rather than snippets so the
+        # reader can run the answers, which is what chapter 67's solutions do.
+        ("EX_DISPATCH", SOLO / "ex_dispatch.cpp"),
+        ("EX_SANITISE", SOLO / "ex_sanitise.cpp"),
     ]
     abort_jobs = [
         ("DEEP", PITFALL / "deep.cpp"),

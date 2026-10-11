@@ -584,19 +584,26 @@ that count; it was a bound on the damage the count could fail to prevent.
 
 :::solution Exercise 1
 
-The check is a range check between the field and the dispatch table:
+The check is a range check between the field and the dispatch table, and the
+program below is the whole answer — it applies the check to all 65,536 values the
+field can carry and counts what it accepts.
 
-```cpp
-if (type >= HANDLERS) return refuse();
-return HANDLERS[type]();
+```cpp run
+@@EX_DISPATCH@@
 ```
 
-Of the 65,533 values that are not defined, all 65,533 would reach the table if
-the check were absent — the distinction between "reaches a handler" and "is
-rejected" only exists once the check is there. What the count buys is the
-knowledge that the table has three entries and the field can name 65,536; the
-distance past the end for the highest value is 65,533 entries, which is 524,264
-bytes on a machine where a function pointer is eight bytes.
+```text
+@@EX_DISPATCH_OUT@@
+```
+
+Three of the 65,536 values name a handler that exists. The check accepts those
+three and refuses the other 65,533 — the same distance the chapter measured for a
+byte, scaled up: 65,533 entries past the end of a three-entry table, which is
+524,264 bytes on a machine where a pointer is eight bytes wide.
+
+The point of counting rather than asserting is the ratio. One comparison stands
+between 65,533 wrong answers and three right ones, and the number that makes the
+case is the 65,533 rather than the adjective "unsafe".
 
 :::
 
@@ -636,22 +643,30 @@ refuses to follow the final link removes the window entirely.
 
 :::solution Exercise 4
 
-The header value must not reach the file name at all:
+The header value must not reach the file name at all, and the program below is
+the answer with both checks in it.
 
-```cpp
-const std::string name = sanitise(header_value);   // to a fixed alphabet
-if (name.empty()) return refuse();
-const std::filesystem::path path = log_dir / (name + ".log");
-if (!inside(log_dir, std::filesystem::weakly_canonical(path))) return refuse();
-append_line(path, line);
+```cpp run
+@@EX_SANITISE@@
 ```
 
-Three things are being done and each is load-bearing. The value is restricted to
-an alphabet that cannot contain a separator, so `..` and `/` are not merely
-rejected but unrepresentable. The result is canonicalised and checked against the
-log directory, which catches the case where the alphabet was too generous. And
-the line that is written is passed as a value, never as a format string — a
-header value containing `%s` is otherwise a defect in the log call itself.
+```text
+@@EX_SANITISE_OUT@@
+```
+
+Two checks, and they answer different questions. The alphabet is a policy: it
+makes a separator, a dot, and a percent unrepresentable, so `..`, `a/b`, and
+`%2e%2e%2fetc` are not *rejected* — they cannot be written at all. Six of the ten
+headers are refused by it and four pass, and the four that pass are the four that
+were safe to begin with.
+
+The containment test is the second question, and it is the one that survives a
+mistake in the first. If the alphabet were widened later — to allow a dot, so a
+file extension could be kept — the canonical check would still refuse anything
+that resolved outside the log directory. That is why both are present: the
+alphabet keeps the common case impossible, and containment catches the case where
+the alphabet was too generous. A single check would have to be perfect; two
+checks only have to be independent.
 
 :::
 
