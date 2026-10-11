@@ -143,9 +143,9 @@
 > evidence. C++ is the right language for it because the reader can measure the constant factor,
 > not just the exponent.
 
-- ★ 60 Complexity and the Cost Model — *Big-O, Θ and Ω, growth rates, amortised cost, `std::chrono`
+- ✅ 60 Complexity and the Cost Model — *Big-O, Θ and Ω, growth rates, amortised cost, `std::chrono`
   benchmarking done properly, and the cache: why the same algorithm is an order of magnitude
-  faster here than in Python, and when it is not*
+  faster here than in Python, and when it is not* — 12/12 blocks
 - ★ 61 Core Data Structures — *`std::vector` growth and amortised push_back, linked lists and why
   they usually lose to vector, `deque`, hash tables by hand (chaining vs open addressing) and
   against `unordered_map`, binary heaps and `priority_queue`, balanced trees and `std::map` vs
