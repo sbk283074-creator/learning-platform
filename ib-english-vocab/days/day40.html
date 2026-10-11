@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 40</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 40 / 112 — Week 6, Day 5 — Descriptive Precision: Metaphorical &amp; Evaluative Adjectives</div>
+  <div class="date">Sunday, 11 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 6)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">36</div>
+      <div class="dot done">37</div>
+      <div class="dot done">38</div>
+      <div class="dot done">39</div>
+      <div class="dot today">40</div>
+      <div class="dot">41</div>
+      <div class="dot">42</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--gold);">Day 36:</strong></td><td><strong>Descriptive Precision — Setting &amp; Character Adjectives</strong> (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 37:</strong></td><td>Sensory &amp; Textural Adjectives — sight / touch / sound / smell / temperature (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 38:</strong></td><td>Tone &amp; Register Adjectives — candid, guarded, effusive, wry, earnest, flippant (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 39:</strong></td><td>Precision Verbs for Description — conjure, articulate, depict, epitomize, crystallize, manifest (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 40:</strong></td><td>Metaphorical &amp; Evaluative Adjectives — compressed judgement (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 41:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 42:</strong></td><td>Week 6 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 39 spaced review<br>(Precision Verbs for Description)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> This is the <em>+1 spaced pass</em> on Day 39 — the standard first review of whatever you learned yesterday. Yesterday you added the <em>verbs that perform description</em> (conjure, depict, embody, evince…). Today you add the <em>adjectives that compress judgement</em> — words that weigh a text's logic and tone in a single modifier. The two layers are designed to interlock: a passage may <em>conjure</em> an atmosphere that is <em>mordant</em>; a sentence may <em>encapsulate</em> an argument that is <em>specious</em>. Reviewing Day 39 now — one day later — locks the verb layer before you meet it again at the +2 gap on Day 41's consolidation.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 39 spaced review (the 12 precision verbs) &rarr; (2) 12 new metaphorical &amp; evaluative adjectives &rarr; (3) three distinction boxes (incisive/scathing, elliptical/oblique, equivocal/specious) &rarr; (4) practice. The review is short on purpose: at the +1 gap you should still recognise most of these; the goal is to re-activate them, not re-learn them.
+  </div>
+
+  <!-- ============ DAY 39 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 39 Spaced Review — 12 Precision Verbs for Description</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A one-day-later pass on the descriptive verbs from Day 39. Read each, <strong>recall its precise meaning before looking</strong>, then check. These verbs are the <em>engine</em> you will pair with today's evaluative adjectives — a "claustrophobic, scathing" passage (Days 36 &amp; 40) is only fully analysed when you also say the prose <em>conjures</em> it or <em>evinces</em> a buried contempt.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">conjure</div>
+      <div class="rdef"><em>To summon vividly</em> to the mind or senses; make something absent feel present.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">articulate</div>
+      <div class="rdef"><em>To express clearly and precisely</em>; give coherent voice to something inchoate.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">depict</div>
+      <div class="rdef"><em>To represent a scene / object</em> as a picture in words or image.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">portray</div>
+      <div class="rdef"><em>To represent a person / character</em> in a particular light or quality.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">epitomize</div>
+      <div class="rdef"><em>To be the perfect example</em> that captures an essence in one instance.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">encapsulate</div>
+      <div class="rdef"><em>To express the essential core</em> in a brief, concentrated form.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">crystallize</div>
+      <div class="rdef"><em>To make a vague idea definite</em>; bring an impression into sharp, settled form.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">manifest</div>
+      <div class="rdef"><em>To make an abstract quality perceptible</em>; cause it to become visible or felt.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">embody</div>
+      <div class="rdef"><em>To give concrete, living form</em> to an abstract idea or force.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">animate</div>
+      <div class="rdef"><em>To give life or movement</em> to; make a scene or idea vividly alive.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dramatize</div>
+      <div class="rdef"><em>To present as live conflict</em>; heighten stakes so an idea is viscerally felt.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">evince</div>
+      <div class="rdef"><em>To reveal a quality as evidence</em> (often in form/style) without stating it.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you still use each verb to name <em>how</em> a text makes something present or known? e.g. "The prologue <em>conjures</em> a world the narration then <em>dramatizes</em>"; "The clipped syntax <em>evinces</em> a numbness no adjective names." If 2–3 feel rusty, write one analytical sentence for each before moving on. These verbs are the active counterpart to today's adjectives — keep both layers fluent into the Week 6 assessment at Day 42.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Metaphorical &amp; Evaluative Adjectives (compressed judgement)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: METAPHORICAL &amp; EVALUATIVE ADJECTIVES"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">A judgement in a single word.</strong> Days 36–38 gave you adjectives for <em>what</em> is described (setting, sense, tone); Day 39 gave you verbs for <em>how</em> it is made present. Today's twelve adjectives do something sharper: they <em>compress an entire evaluative stance into one modifier</em>. Each is a metaphor doing double duty — <em>scathing</em> (burning), <em>mordant</em> (biting), <em>incisive</em> (cutting), <em>acerbic</em> (sour-sharp), <em>elliptical</em> (orbiting, leaving out) — so that "a <em>specious</em> argument" or "an <em>equivocal</em> ending" judges the text <em>and</em> names the mechanism in one stroke. Used well, these move you from describing a text to <em>weighing</em> it: is the logic sound (specious vs. sound), the tone clear (incisive) or evasive (equivocal, oblique), the close earned or bathetic? They are the bridge from Phase 2 description into Phase 4 evaluation.
+  </p>
+
+  <!-- Word 1: incisive -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">incisive</span>
+      <span class="ipa">/ɪnˈsaɪsɪv/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Penetrating, clear-sighted, and cutting directly to the heart of a matter; (of analysis or a mind) sharply perceptive rather than merely clever.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an incisive reading of…" · "the essay's incisive opening…" · "[X's] incisive social critique" · "an incisive eye for…"
+    </div>
+    <p class="example">
+      "The opening movement of A Room of One's Own — Woolf's incisive dismantling of the 'angel in the house' — slices through a century of polite assumption before the reader has finished the first page."
+      <span class="source">— Virginia Woolf, A Room of One's Own</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "sharp" or "clever." Incisive = penetrating <em>clarity</em> that cuts to the core (cf. Day 1's <em>deconstruct</em> — both cut, but incisive is the <em>quality of the reading/mind</em>, deconstruct is the <em>act</em>). Distinct from <em>scathing</em> (incisive = clear-sighted, not necessarily hostile). Pair with Day 31's <em>evaluate</em> (an incisive evaluation sees the structure at once). Connects to Day 22's <em>thesis</em> (an incisive essay states its contention with surgical clarity). Use for moments where a text, or a critic, sees through pretence in one stroke.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> incisive analysis · incisive critique · incisive observation · incisive mind · incisive opening</p>
+  </div>
+
+  <!-- Word 2: scathing -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">scathing</span>
+      <span class="ipa">/ˈskeɪðɪŋ/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Witheringly or bitterly critical; expressing harsh contempt that destroys the target rather than merely disagreeing with it.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a scathing indictment of…" · "scathing satire" · "a scathing review" · "scathing contempt for…"
+    </div>
+    <p class="example">
+      "A Modest Proposal — Swift's scathing indictment of indifference to the Irish poor — weaponises a calm, bureaucratic tone so the horror lands exactly as the reader realises the proposal was serious all along."
+      <span class="source">— Jonathan Swift, A Modest Proposal</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "very critical" or "harsh." Scathing = destructive, contempt-filled criticism (cf. Day 5's <em>satirical</em> — satire can be scathing; scathing names the <em>temperature</em>). Distinct from <em>incisive</em> (scathing = hostile, incisive = clear-sighted). Pair with Day 24's lenses (a scathing feminist or Marxist reading names the wound). Connects to Day 29's <em>refute</em> (a scathing passage refutes by destroying, not by reasoning). Use for invective, diatribe, and satire that aims to wound.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> scathing attack · scathing critique · scathing irony · scathing indictment · scathing review</p>
+  </div>
+
+  <!-- INCISIVE vs SCATHING distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: incisive vs. scathing</h4>
+    <p>Both mean <em>sharp judgement</em>, but they differ in aim and temperature:</p>
+    <p style="margin-top:8px;">
+      <strong>incisive</strong> — Penetrating <em>clarity</em>; cuts to the truth without necessarily attacking.<br>
+      &rarr; Connotes <em>perception</em> — the reader feels seen through.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>scathing</strong> — Withering <em>contempt</em>; cuts to destroy the target.<br>
+      &rarr; Connotes <em>hostility</em> — the target is meant to wound.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the text <em>see through</em> something (incisive), or <em>tear it down</em> (scathing)? Woolf is incisive about the angel in the house; Swift is scathing about Irish policy. Naming which you mean keeps your tone-analysis exact — and the pair is a clean top-band distinction for weighing a text's critical stance.
+    </p>
+  </div>
+
+  <!-- Word 3: mordant -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">mordant</span>
+      <span class="ipa">/ˈmɔːdənt/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Dry, biting, and sharply mocking; (of humour, wit, or tone) conveying grim or corrosive irony that exposes without warmth.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "mordant wit" · "a mordant portrait of…" · "mordant humour" · "a mordant edge to…"
+    </div>
+    <p class="example">
+      "The narrator of The Catcher in the Rye — Salinger arms him with mordant wit that flays every adult hypocrisy — turns adolescent disaffection into a controlled, comic scalpel."
+      <span class="source">— J.D. Salinger, The Catcher in the Rye</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "sarcastic" or "bitter." Mordant = dry, corrosive mockery (cf. Day 5's <em>ironic</em> — mordant is irony with bite; from Latin 'biting'). Distinct from <em>scathing</em> (mordant = mocking/witty, scathing = contemptuous). Pair with Day 38's tone adjectives (mordant is a tone register). Connects to Day 10's atmosphere (a mordant tone chills the mood). Use for comic indignation that exposes without ever raising its voice.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> mordant wit · mordant humour · mordant satire · mordant portrait · mordant tone</p>
+  </div>
+
+  <!-- Word 4: acerbic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">acerbic</span>
+      <span class="ipa">/əˈsɜːbɪk/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Sharp, bitter, and forthright in tone or temperament; harshly critical without being openly furious.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an acerbic voice" · "acerbic commentary" · "an acerbic exchange" · "an acerbic temperament"
+    </div>
+    <p class="example">
+      "The dramatic asides in Lysistrata — Aristophanes lets the women deploy acerbic commentary on male warmaking — sharpen the comedy into a pointed anti-war argument."
+      <span class="source">— Aristophanes, Lysistrata</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "harsh" or "bitter." Acerbic = sharp and sour in tone (cf. Day 5's <em>polemical</em> — both combative, but acerbic is about <em>tone/temperament</em>, polemical about <em>argument</em>). Distinct from <em>mordant</em> (acerbic = sour-sharp, mordant = mocking-biting). Pair with Day 38's <em>forthright</em> (acerbic is forthright with a sting). Connects to Day 32's <em>stance</em> (an acerbic stance signals open disapproval). Use for wit that stings without comedy.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> acerbic tone · acerbic wit · acerbic commentary · acerbic voice · acerbic exchange</p>
+  </div>
+
+  <!-- Word 5: pithy -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">pithy</span>
+      <span class="ipa">/ˈpɪθi/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Concise and forcefully expressive; saying a great deal in very few words, with the force intact.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a pithy line" · "pithy dialogue" · "a pithy summation" · "pithy to the point of…"
+    </div>
+    <p class="example">
+      "The stage directions in Top Girls — Churchill compresses a whole politics of interruption into pithy, overlapping lines — make the dramatic form itself carry the feminist argument."
+      <span class="source">— Caryl Churchill, Top Girls</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "short" or "brief." Pithy = compact <em>with force</em> (cf. Day 30's <em>compression</em> — pithy is compression with punch; from the 'pith', the core). Distinct from <em>aphoristic</em> (pithy = concise force, aphoristic = maxim-like). Pair with Day 22's <em>thesis</em> (a pithy opening states the contention in a stroke). Connects to Day 39's <em>encapsulate</em> (pithy is the quality of a well-encapsulated line). Use for dialogue or lines that do heavy work in few words.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> pithy line · pithy remark · pithy dialogue · pithy summary · pithy phrase</p>
+  </div>
+
+  <!-- Word 6: aphoristic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">aphoristic</span>
+      <span class="ipa">/ˌæfəˈrɪstɪk/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Expressed as a terse, pointed maxim or general truth; fond of or characterised by self-contained, quotable statements.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an aphoristic style" · "the novel's aphoristic asides" · "aphoristic wisdom" · "an aphoristic turn"
+    </div>
+    <p class="example">
+      "The essays of Emerson — his aphoristic habit ('a foolish consistency is the hobgoblin of little minds') — turn each sentence into a self-contained argument the reader must unpack."
+      <span class="source">— Ralph Waldo Emerson, essays</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "quotable" or "sayings." Aphoristic = maxim-like, packs a general truth into a tight form (cf. Day 30's <em>compression</em> — aphoristic is compression into a <em>rule</em>). Distinct from <em>pithy</em> (aphoristic = states a truth/maxim, pithy = just concise and forceful). Pair with Day 29's <em>assert</em> (an aphoristic line asserts boldly). Connects to Day 39's <em>epitomize</em> (an aphorism epitomizes a whole worldview). Use for writers who argue in maxims.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> aphoristic style · aphoristic passage · aphoristic aside · aphoristic quality · aphoristic turn</p>
+  </div>
+
+  <!-- Word 7: elliptical -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">elliptical</span>
+      <span class="ipa">/ɪˈlɪptɪkəl/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Compressed and allusive, leaving much unsaid; (of speech or writing) marked by deliberate omission that asks the reader to supply the rest.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an elliptical style" · "elliptical dialogue" · "an elliptical ending" · "deliberately elliptical"
+    </div>
+    <p class="example">
+      "The closing pages of The Road — McCarthy's elliptical prose withholds explanation, letting a glance or a silence carry the whole weight of loss — force the reader to supply the grief the narrator will not name."
+      <span class="source">— Cormac McCarthy, The Road</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "vague" or "incomplete." Elliptical = compressed <em>by omission</em>, rich in what is left out (cf. Day 23's <em>ellipsis</em> — the grammatical gap; elliptical is the adjective of that aesthetic). Distinct from <em>oblique</em> (elliptical = leaves the point out, oblique = hints around it). Pair with Day 26's <em>connotation</em> (elliptical writing makes the reader read the unsaid). Connects to Day 1's <em>problematize</em> (elliptical form problematizes the easy reading). Use for restraint, gaps, and quiet endings.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> elliptical style · elliptical prose · elliptical dialogue · elliptical ending · elliptical reference</p>
+  </div>
+
+  <!-- ELLIPTICAL vs OBLIQUE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: elliptical vs. oblique</h4>
+    <p>Both mean <em>indirect, not straight-stated</em>, but they differ in what the text does with the point:</p>
+    <p style="margin-top:8px;">
+      <strong>elliptical</strong> — Leaves the point <em>out</em>; compresses by omission, so the reader must fill the gap.<br>
+      &rarr; "The ending is elliptical — it simply stops, and the grief is implied."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>oblique</strong> — Approaches the point <em>at a slant</em>; hints around it without ever naming it directly.<br>
+      &rarr; "The critique is oblique — it circles empire without saying the word."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the point <em>absent</em> (elliptical), or <em>present but circled</em> (oblique)? Both reward an attentive reader, but they are different authorial moves — and different things to claim in an essay. Confusing them collapses a useful distinction into a vague "indirect."
+    </p>
+  </div>
+
+  <!-- Word 8: oblique -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">oblique</span>
+      <span class="ipa">/əˈbliːk/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Indirect, slanting; (of a comment, reference, or approach) hinted at or approached from the side rather than stated plainly.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an oblique critique" · "an oblique reference to…" · "an oblique angle" · "an oblique allusion"
+    </div>
+    <p class="example">
+      "The references to empire in Heart of Darkness — Conrad's oblique handling never names the scandal outright — implicate the reader in the very evasion the text performs."
+      <span class="source">— Joseph Conrad, Heart of Darkness</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "indirect" or "hinted." Oblique = approached at a slant, never straight (cf. Day 24's <em>subtext</em> — oblique is how subtext is delivered). Distinct from <em>elliptical</em> (oblique = hints around the point, elliptical = omits it). Pair with Day 26's <em>ambiguity</em> (an oblique comment trades on ambiguity). Connects to Day 23's <em>fronting</em> (the un-fronted, oblique construction withholds emphasis). Use for evasion, implication, and the unsaid that is nonetheless present.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> oblique reference · oblique critique · oblique angle · oblique allusion · oblique comment</p>
+  </div>
+
+  <!-- Word 9: equivocal -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">equivocal</span>
+      <span class="ipa">/ɪˈkwɪvəkəl/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Open to two or more interpretations; ambiguous, and therefore of uncertain or evasive meaning (often deliberately so).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an equivocal ending" · "an equivocal stance" · "equivocal evidence" · "deliberately equivocal"
+    </div>
+    <p class="example">
+      "The final tableau of The French Lieutenant's Woman — Fowles leaves the ending equivocal between two futures — refuses to resolve the question of the protagonist's agency, implicating the reader in the choice."
+      <span class="source">— John Fowles, The French Lieutenant's Woman</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "unclear" or "two-sided." Equivocal = genuinely <em>double-meaning</em>, often evasive (cf. Day 26's <em>ambiguity</em> — equivocal is ambiguity with a moral/evasive edge). Distinct from <em>specious</em> (equivocal = two real readings, specious = one false reading dressed as true). Pair with Day 32's <em>hedge</em> (an equivocal text hedges by design). Connects to Day 24's <em>the uncanny</em> (the equivocal uncannily unsettles). Use for endings and stances that withhold a single meaning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> equivocal ending · equivocal stance · equivocal evidence · equivocal tone · equivocal response</p>
+  </div>
+
+  <!-- EQUIVOCAL vs SPECIOUS distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: equivocal vs. specious</h4>
+    <p>Both qualify a text's <em>logic or meaning</em>, but they flag opposite problems:</p>
+    <p style="margin-top:8px;">
+      <strong>equivocal</strong> — Has <em>two (or more) genuine readings</em>; meaning is multiple or evasive, not false.<br>
+      &rarr; "The ending is equivocal — the reader must decide."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>specious</strong> — Has <em>one reading that is false</em>, merely dressed up to look plausible.<br>
+      &rarr; "The defence is specious — convincing at first, hollow on inspection."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the text <em>open</em> (equivocal — a richness to exploit) or <em>tricking you</em> (specious — a flaw to expose)? This is exactly the distinction an examiner wants when you weigh a text's argument: equivocal endings reward interpretation; specious arguments demand refutation (Day 29).
+    </p>
+  </div>
+
+  <!-- Word 10: specious -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">specious</span>
+      <span class="ipa">/ˈspiːʃəs/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Superficially plausible or attractive, but actually false; deceptive in appearance, convincing only until examined.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a specious argument" · "specious reasoning" · "a specious justification" · "specious logic"
+    </div>
+    <p class="example">
+      "The defence speeches in The Trial — Kafka lets authority offer specious justifications the protagonist cannot contest — expose how logic itself can be weaponised to conceal injustice."
+      <span class="source">— Franz Kafka, The Trial</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "wrong" or "fake." Specious = false but convincing at first glance (cf. Day 29's <em>problematic</em> — both flag a flaw, but specious names the <em>false-plausible trap</em>). Distinct from <em>equivocal</em> (specious = one false reading, equivocal = two real readings). Pair with Day 31's <em>caveat</em> (flag a specious claim before you rebut it). Connects to Day 29's <em>refute</em> (a specious argument is precisely what you refute). Use for rhetoric that seduces before it deceives.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> specious argument · specious reasoning · specious claim · specious justification · specious logic</p>
+  </div>
+
+  <!-- Word 11: pejorative -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">pejorative</span>
+      <span class="ipa">/pɪˈdʒɒrətɪv/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Expressing contempt or disapproval; tending to disparage, belittle, or lower the status of its target.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a pejorative term" · "pejorative language" · "a pejorative framing" · "a pejorative label"
+    </div>
+    <p class="example">
+      "The narrator's descriptions of the working class in The Ragged-Trousered Philanthropists — Tressell loads them with pejorative labels the narrative itself then critiques — expose how language naturalises contempt."
+      <span class="source">— Robert Tressell, The Ragged-Trousered Philanthropists</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "negative" or "insulting." Pejorative = explicitly <em>derogatory in force</em> (cf. Day 32's <em>stance</em> — pejorative names the negative stance; from Latin 'worse'). Distinct from <em>scathing</em> (pejorative = a single disparaging term, scathing = a whole contemptuous attack). Pair with Day 26's <em>register</em> (a pejorative word is a register choice). Connects to Day 24's <em>othering</em> (pejorative labelling is how othering is enacted in language). Use for the politics of naming.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> pejorative term · pejorative language · pejorative label · pejorative framing · pejorative tone</p>
+  </div>
+
+  <!-- Word 12: bathetic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">bathetic</span>
+      <span class="ipa">/bəˈθɛtɪk/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Anticlimactic; marked by a sudden lapse from the elevated or serious into the trivial, ridiculous, or flat — a fall in tone rather than a rise.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a bathetic fall" · "bathetic closure" · "a bathetic shift" · "deliberately bathetic"
+    </div>
+    <p class="example">
+      "The ending of Don Juan — Byron's bathetic slide from grand confession to a shrug about his laundry — collapses the heroic register and mocks the very convention of the serious close."
+      <span class="source">— Lord Byron, Don Juan</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "disappointing" or "let-down." Bathetic = a fall from high to low (cf. Day 18's <em>denouement</em> — a bathetic close is a failed denouement; from 'bathos', depth). Distinct from <em>comic</em> (bathetic is a structural lapse or mock-fall, not always deliberate humour). Pair with Day 17's structure (a bathetic ending breaks a cycle's symmetry). Connects to Day 38's tone adjectives (the bathetic shift is a tone collapse). Use for anticlimax, tonal control, and the serious-made-trivial.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> bathetic fall · bathetic ending · bathetic shift · bathetic closure · bathetic lapse</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Weigh the Text in One Word</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 40 adjective (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> incisive · scathing · mordant · acerbic · pithy · aphoristic · elliptical · oblique · equivocal · specious · pejorative · bathetic
+    </div>
+    <ol>
+      <li>Her closing couplet is ____________ — it states the poem's whole argument in eight syllables.</li>
+      <li>The essay's ____________ opening cuts through a century of received opinion in two sentences.</li>
+      <li>The novel's treatment of empire is ____________: it circles the scandal without ever naming it.</li>
+      <li>His defence rests on a ____________ premise that sounds reasonable until you test it.</li>
+      <li>The parody ends on a ____________ note, collapsing the epic register into a joke about laundry.</li>
+      <li>The critic's ____________ labelling of the working class reveals how contempt is naturalised in language.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini evaluative sentence</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence judging a text you know, using <strong>at least three</strong> Day 40 adjectives, and name the <em>effect</em> on the reader's judgement.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The passage is ____________ [adj] in its tone, ____________ [adj] in its logic, and ____________ [adj] in its close — which leaves the reader ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right adjective for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise adjective and say why.</p>
+    <ol>
+      <li>A satire that destroys its target with contemptuous wit. → ____________ (hostile, not just clever)</li>
+      <li>An ending that withholds the point and makes you supply the grief. → ____________ (leaves out)</li>
+      <li>A justification that sounds right but is hollow on inspection. → ____________ (false-plausible)</li>
+      <li>A text that hints around empire without saying the word. → ____________ (hints at a slant)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>incisive</strong> vs. <strong>scathing</strong> — show one sees through, one tears down.</li>
+      <li><strong>elliptical</strong> vs. <strong>oblique</strong> — show one omits the point, one circles it.</li>
+      <li><strong>equivocal</strong> vs. <strong>specious</strong> — show one is open, one is false.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Adjective as a Judgement</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>An evaluative adjective is a claim in miniature.</strong> "A <em>specious</em> argument" does two jobs at once: it describes the argument <em>and</em> judges it false. Reach for these words when you want to weigh a text, not merely describe it. The vague "the author is critical" caps you at band 4; "<em>scathing</em> indictment" or "<em>incisive</em> critique" earns the top band by naming the precise temperature of the judgement.
+    </li>
+    <li>
+      <strong>Evaluative adjective + analysis verb = a weighed claim.</strong> A descriptive verb only earns its marks when paired with what it <em>does</em>: the prose <em>conjures</em> (Day 39) a world that is <em>mordant</em> in tone; a line <em>encapsulates</em> (Day 39) a case that is <em>specious</em>. Train yourself to chain them — description says what is there; the evaluative adjective says whether it holds up.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> Incisive/scathing, elliptical/oblique, equivocal/specious — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> an ending is equivocal rather than merely unclear, or why a passage is elliptical rather than just oblique. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Compressed form rewards the reader who fills the gap.</strong> Pithy, aphoristic, and elliptical writing all do less on the page so the reader does more in the mind. When you call a text elliptical or aphoristic, you are also praising (or querying) its trust in the reader — a point that links straight to Day 26's connotation and Day 1's problematize.
+    </li>
+    <li>
+      <strong>Evaluative adjectives bridge to critical lenses.</strong> A pejorative label is how <em>othering</em> (Day 24) is enacted in language; a scathing passage is where a feminist or Marxist reading lives; an equivocal ending is where the <em>uncanny</em> (Day 24) unsettles. Naming the evaluative adjective is often the first step into a lens — judgement is where position becomes visible.
+    </li>
+    <li>
+      <strong>Phase 2 is now complete in its building blocks.</strong> Day 36 gave setting &amp; character; Day 37 the senses; Day 38 tone &amp; register; Day 39 the precision verbs; Day 40 the evaluative adjectives. Together they are a coherent descriptive-and-judgement palette. Day 41 consolidates the whole week (0 new), and Day 42 assesses it — by then you should describe, weigh, and locate a text with one precise vocabulary.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 41 (Next): Week 6, Day 6 — Mixed Consolidation (0 new words)</strong><br>
+    Today completed the descriptive-and-judgement armoury (settings, senses, tone, verbs, evaluative adjectives). Day 41 regroups all 60 Week 6 terms (Days 36–40) into functional grids, sharpens the week's distinction pairs, and runs a mixed practice — a consolidation pass before the assessment. No new words; this is the "lock it in" day.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 360 words learned (of ~1,300). Phase 2 — Descriptive Precision — reaches its capstone; the adjective-and-verb power phase that turns competent analysis into vivid, weighed analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 6, Day 40<br>
+  360 words learned so far (+12 today) · 940 to go · Phase 2 capstone 🏆
+</footer>
+
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
