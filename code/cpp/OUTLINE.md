@@ -187,9 +187,11 @@
   security, fuzzing by input count, and the mitigations measured rather than assumed: the stack
   protector, `-fsanitize=address`, the static analyzer, and `_FORTIFY_SOURCE`* — 14/14 blocks
 
-## Part XII · Where Next — 69 (1) ★
+## Part XII · Where Next — 69 (1) ✅
 
-- ★ 69 Where to Go Next — *rewritten to account for Parts VII–XI*
+- ✅ 69 Where to Go Next — *the one idea that ran through the book, the last measurement in it (a
+  framed parser with and without its four checks, five streams, and the 4,000 bytes the unguarded
+  walk travels past the end), what the book does not cover, and specific directions* — 1/1 block
 
 ---
 
