@@ -159,7 +159,7 @@
   subproblems, memoisation with a map vs a vector, top-down vs bottom-up, edit distance, knapsack,
   and stack depth as a real constraint in C++* — 12/12 blocks
 
-## Part X · Performance, Profiling and Scale — 65–66 (2) ★
+## Part X · Performance, Profiling and Scale — 65–66 (2) ✅
 
 > The performance layer. "It is fast enough" is a measurement, not an opinion, and the tools that
 > produce the measurement are the chapter.
@@ -167,9 +167,9 @@
 - ✅ 65 Performance and Profiling — *the frame budget and the request budget, the memory hierarchy
   and the cache, measure-don't-guess with `perf`/Instruments/`std::chrono`, branch prediction,
   aliasing, and the optimisations that are actually worth doing* — 13/13 blocks
-- ★ 66 Measuring and Scaling a Real Service — *load testing, throughput vs latency and why
+- ✅ 66 Measuring and Scaling a Real Service — *load testing, throughput vs latency and why
   percentiles beat averages, back-pressure, when one thread is not enough and when it is,
-  multi-process and `SO_REUSEPORT`, and profiling the capstone under load*
+  multi-process and `SO_REUSEPORT`, and profiling the capstone under load* — 15/15 blocks
 
 ## Part XI · Security and Hardening — 67–68 (2) ★
 
