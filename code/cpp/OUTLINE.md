@@ -153,8 +153,8 @@
 - ✅ 62 Sorting and Searching — *comparison sorts, introsort in `std::sort`, stability and
   `stable_sort`, partial sorting with `nth_element`, `lower_bound`/`upper_bound`, and the strict
   weak ordering bug that makes a comparator UB* — 12/12 blocks
-- ★ 63 Graphs — *adjacency list vs matrix and their cache behaviour, BFS, DFS, topological sort and
-  cycle detection, Dijkstra with a `priority_queue`, and A\* as Dijkstra plus a heuristic*
+- ✅ 63 Graphs — *adjacency list vs matrix and their cache behaviour, BFS, DFS, topological sort and
+  cycle detection, Dijkstra with a `priority_queue`, and A\* as Dijkstra plus a heuristic* — 12/12 blocks
 - ★ 64 Recursion, Memoisation and Dynamic Programming — *the recursion tree, overlapping
   subproblems, memoisation with a map vs a vector, top-down vs bottom-up, edit distance, knapsack,
   and stack depth as a real constraint in C++*
