@@ -150,9 +150,9 @@
   they usually lose to vector, `deque`, hash tables by hand (chaining vs open addressing) and
   against `unordered_map`, binary heaps and `priority_queue`, balanced trees and `std::map` vs
   `unordered_map`, tries; each chosen for a stated cost* — 12/12 blocks
-- ★ 62 Sorting and Searching — *comparison sorts, introsort in `std::sort`, stability and
+- ✅ 62 Sorting and Searching — *comparison sorts, introsort in `std::sort`, stability and
   `stable_sort`, partial sorting with `nth_element`, `lower_bound`/`upper_bound`, and the strict
-  weak ordering bug that makes a comparator UB*
+  weak ordering bug that makes a comparator UB* — 12/12 blocks
 - ★ 63 Graphs — *adjacency list vs matrix and their cache behaviour, BFS, DFS, topological sort and
   cycle detection, Dijkstra with a `priority_queue`, and A\* as Dijkstra plus a heuristic*
 - ★ 64 Recursion, Memoisation and Dynamic Programming — *the recursion tree, overlapping
