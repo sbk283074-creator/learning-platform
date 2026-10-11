@@ -177,10 +177,10 @@
 > escaping; this part is where UB becomes an attack surface and escaping becomes one control among
 > many.
 
-- ★ 67 Memory Safety and Undefined Behaviour as a Security Problem — *buffer overflows and off-by-one,
+- ✅ 67 Memory Safety and Undefined Behaviour as a Security Problem — *buffer overflows and off-by-one,
   signed/unsigned integer overflow, use-after-free and double free, format string bugs, uninitialised
   reads, `std::span` and bounds-checked access, and how each one becomes an exploit rather than a
-  crash*
+  crash* — 13/13 blocks
 - ★ 68 Hardening Real Programs — *parsing untrusted input safely, TOCTOU, path traversal, injection,
   constant-time comparison, what never to implement yourself (crypto), and the mitigations:
   `_FORTIFY_SOURCE`, stack canaries, ASLR, static analysis, and fuzzing with libFuzzer*
