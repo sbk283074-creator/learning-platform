@@ -5,7 +5,7 @@
 
 ### 0. 进度
 
-> **最后核对：2026-10-09。** 下表的章数由 `ls code/<lang>/chapters/` 实测，不是估算；
+> **最后核对：2026-10-12。** 下表的章数由 `ls code/<lang>/chapters/` 实测，不是估算；
 > 通过与否由 `_build/check-standard.py` 判定。**进度表是声明，实测才是事实。**
 
 | 阶段 | 内容 | 状态 |
@@ -13,16 +13,17 @@
 | **P0** | `code/` 骨架 + 泛化构建器（`_build/`，位置参数 + `languages.json` 注册表）+ 平台首页 | ✅ 完成 |
 | **P1** | Python 迁入 `code/python`（`git mv`，历史保留）+ Hub 接线 + `PYTHON/` 跳转页 + 搜索索引重建 | ✅ 完成 |
 | **P1.5** | Python 赛道本身 | ✅ **63 / 63 章**（ch00–62），全部机器验证；`check-standard.py` 全项通过 |
-| **P2** | C/C++ 赛道 | 🟡 **61 / 70 章**（ch00–60），全部机器验证（全赛道 844 blocks / 0 失败）。**Part VII（ch54–57，内部机制）与 Part VIII（ch58–59，设计与架构）已完成**，`internals` 4/3、`architecture` 2/2；**Part IX（ch60–64，算法与复杂度）已开笔**，`cost` 1/4。剩余 **ch61–69**（Part IX 余下 4 章 / 性能 X / 安全 XI / 下一步 XII）。`check-standard.py` 仍报 **FAIL**，但只剩 3 条、且全是同一件事：`cost 1/4`、`security 0/2`、`performance 0/2`；章数、中位字数、capstone、per-chapter depth 均已达标。权威清单见 `code/cpp/OUTLINE.md` |
-| **P3** | Java (+Kotlin) 赛道 | ✅ **61 / 61 章**（ch00–60，Kotlin 是第 60 章），全部机器验证；`check-standard.py` 全项通过 |
+| **P2** | C/C++ 赛道 | ✅ **70 / 70 章**（ch00–69），全部机器验证；`check-standard.py` 全项通过（ch65 的 maps 计时判决已改为计数比）。权威清单见 `code/cpp/OUTLINE.md` |
+| **P3** | Java (+Kotlin) 赛道 | ✅ **64 / 64 章**（ch00–63），全部机器验证；`check-standard.py` 全项通过。**Kotlin 不再是"第 60 章"，而是一个模块**（ch60–62 教学 + ch63 收尾），由**第二个校验器** `tools/verify_kotlin.py` 独立验证（22 blocks / 0 失败），Java 校验器只统计不评判 |
 | **P4** | TypeScript / C# / Go / Rust 赛道 + 迷你赛道 | ⬜ 未开始 |
 | **P5** | 终极项目 Nebula Arena（全栈多语言） | ⬜ 未开始 |
 
-**两条与部署有关的事实（2026-10-09 实测）：**
+**两条与部署有关的事实（2026-10-12 实测）：**
 
 1. **`main`（部署分支）落后于写作分支。** `code/` 的写作在 `aider-vocab` 上；`main` 的 `code/` 停在
-   **C++ 45 章（ch00–44）/ Java 37 章（ch00–36）**，工作树是 **C++ 54 / Java 61** ——
-   即 **9 章 C++ 与 24 章 Java 从未进入部署分支**。所以"写完"不等于"上线"，合并前不要假设。
+   **C++ 45 章（ch00–44）/ Java 37 章（ch00–36）**，工作树是 **C++ 70 / Java 64** ——
+   即 **25 章 C++（ch45–69）与 27 章 Java（ch37–63）从未进入部署分支**。所以"写完"不等于"上线"，
+   合并前不要假设。（Python 两分支都是 63 章。）
 2. **线上 404 与 `/code/` 路径无关。** `curl` 三条 URL（含站点根 `/dp-study-site/`）都返回
    GitHub Pages 的 **9115 字节 "Site not found"**，即整站没有被服务 —— 需要在仓库
    **Settings → Pages** 打开，而不是重新推送。`d524957` 已经是 `main` 的祖先，旧的
