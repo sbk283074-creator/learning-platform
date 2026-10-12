@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript & TypeScript Mastery</title>
+<style>:root {
+  --bg: #ffffff;
+  --bg-soft: #f7f8fa;
+  --bg-code: #f6f7f9;
+  --ink: #16181d;
+  --ink-soft: #55595f;
+  --ink-faint: #8b9099;
+  --line: #e3e6ea;
+  --accent: #2f6df6;
+  --accent-soft: #e8f0ff;
+  --green: #1a8f52;
+  --amber: #b37400;
+  --red: #c8382f;
+  --purple: #7a4bd0;
+  --sidebar: 290px;
+  --toc: 220px;
+  --radius: 10px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+}
+html[data-theme="dark"] {
+  --bg: #0f1115;
+  --bg-soft: #15181e;
+  --bg-code: #15181e;
+  --ink: #e6e8ec;
+  --ink-soft: #a2a8b3;
+  --ink-faint: #6f7683;
+  --line: #262b34;
+  --accent: #6b9bff;
+  --accent-soft: #17233c;
+  --green: #4ec98a;
+  --amber: #e0a63c;
+  --red: #f2746b;
+  --purple: #a98bec;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- layout ---------- */
+#app { display: flex; min-height: 100vh; }
+
+#sidebar {
+  width: var(--sidebar);
+  flex: 0 0 var(--sidebar);
+  border-right: 1px solid var(--line);
+  background: var(--bg-soft);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.side-head { padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+.brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.brand small { display: block; font-weight: 500; color: var(--ink-faint); font-size: 12px; letter-spacing: 0; }
+.search-wrap { margin-top: 12px; position: relative; }
+#search {
+  width: 100%; padding: 8px 10px 8px 30px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 13.5px; font-family: var(--sans);
+}
+#search:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.search-wrap::before {
+  content: "⌕"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--ink-faint); font-size: 15px;
+}
+.progress-wrap { margin-top: 12px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-faint); margin-bottom: 5px; }
+.progress-bar { height: 5px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
+
+#nav { padding: 10px 10px 40px; flex: 1; }
+.nav-part { margin-bottom: 4px; }
+.nav-part-btn {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  background: none; border: 0; cursor: pointer; padding: 7px 8px; border-radius: 7px;
+  font: 600 11.5px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.nav-part-btn:hover { background: var(--bg); color: var(--ink); }
+.nav-part.collapsed .nav-items { display: none; }
+.nav-part.collapsed .chev { transform: rotate(-90deg); }
+.chev { transition: transform .15s ease; font-size: 10px; }
+.nav-items { padding: 2px 0 6px; }
+.nav-link {
+  display: grid; grid-template-columns: 26px 1fr 16px; gap: 8px; align-items: start;
+  padding: 6px 8px; border-radius: 7px; color: var(--ink-soft); font-size: 13.6px; line-height: 1.4;
+}
+.nav-link:hover { background: var(--bg); text-decoration: none; color: var(--ink); }
+.nav-num { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); padding-top: 2px; }
+.nav-check { color: var(--green); font-size: 12px; opacity: 0; padding-top: 1px; }
+.nav-link.done .nav-check { opacity: 1; }
+.nav-link.done .nav-title { color: var(--ink-faint); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav-link.active .nav-num { color: var(--accent); }
+
+#main { flex: 1; min-width: 0; display: flex; justify-content: center; }
+#content { max-width: 780px; width: 100%; padding: 46px 40px 120px; }
+
+/* ---------- top bar ---------- */
+#topbar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px; border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(8px);
+}
+#menu-btn { display: none; }
+.tb-btn {
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft);
+  border-radius: 7px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; font-family: var(--sans);
+}
+.tb-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tb-spacer { flex: 1; }
+.tb-crumb { font-size: 12.5px; color: var(--ink-faint); }
+
+/* Links out of the book: back to the DP Learning hub, and to the Question Bank.
+   These were hand-added to the deployed file at some point and existed in neither
+   the template nor this stylesheet, which meant a rebuild silently dropped them.
+   They live here now so the build is reproducible. */
+.tb-site {
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft);
+  border-radius: 7px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; font-family: var(--sans);
+  text-decoration: none; white-space: nowrap; font-weight: 600;
+}
+.tb-site:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* ---------- chapter ---------- */
+.chapter-head { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 30px; }
+.chapter-eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.chapter h1 { font-size: 34px; line-height: 1.2; letter-spacing: -0.02em; margin: 10px 0 10px; }
+.chapter-summary { font-size: 17px; color: var(--ink-soft); margin: 0 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 11.5px; padding: 2px 9px; border-radius: 99px; background: var(--bg-soft);
+  border: 1px solid var(--line); color: var(--ink-faint);
+}
+.chapter h2 {
+  font-size: 23px; letter-spacing: -0.01em; margin: 44px 0 12px; padding-top: 6px;
+  scroll-margin-top: 70px;
+}
+.chapter h3 { font-size: 18px; margin: 30px 0 8px; scroll-margin-top: 70px; }
+.chapter h4 { font-size: 15.5px; margin: 22px 0 6px; color: var(--ink-soft); }
+.chapter p { margin: 0 0 16px; }
+.chapter hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.chapter blockquote {
+  margin: 0 0 18px; padding: 4px 0 4px 16px; border-left: 3px solid var(--line);
+  color: var(--ink-soft); font-style: italic;
+}
+.md-list { margin: 0 0 18px; padding-left: 22px; }
+.md-list li { margin: 5px 0; }
+.md-list li.task { list-style: none; margin-left: 0 !important; }
+.task-box { margin-right: 8px; accent-color: var(--accent); transform: translateY(1px); }
+.task label { cursor: pointer; }
+.task input:checked + span { color: var(--ink-faint); text-decoration: line-through; }
+
+/* ---------- code ---------- */
+code {
+  font-family: var(--mono); font-size: 0.88em;
+  background: var(--bg-code); border: 1px solid var(--line);
+  padding: 1px 5px; border-radius: 5px; color: var(--ink);
+}
+.code {
+  margin: 0 0 20px; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; background: var(--bg-code);
+}
+.code-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 8px 5px 12px; border-bottom: 1px solid var(--line); background: var(--bg-soft);
+}
+.code-lang { font: 600 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
+.copy-btn {
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink-faint);
+  font: 500 11.5px/1 var(--sans); padding: 4px 9px; border-radius: 6px; cursor: pointer;
+}
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+.copy-btn.copied { color: var(--green); border-color: var(--green); }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; }
+.code code {
+  background: none; border: 0; padding: 0; font-size: 13.6px; line-height: 1.65;
+  display: block; white-space: pre; color: var(--ink);
+}
+.tok-kw { color: var(--purple); font-weight: 600; }
+.tok-str { color: var(--green); }
+.tok-num { color: var(--amber); }
+.tok-com { color: var(--ink-faint); font-style: italic; }
+.tok-fn { color: var(--accent); }
+.tok-dec { color: var(--amber); }
+
+/* ---------- callouts ---------- */
+.callout {
+  border: 1px solid var(--line); border-left-width: 3px; border-radius: 8px;
+  padding: 12px 16px; margin: 0 0 20px; background: var(--bg-soft);
+}
+.callout-head { font-weight: 700; font-size: 13px; letter-spacing: .02em; margin-bottom: 4px; display: flex; gap: 8px; align-items: center; }
+.callout-icon { font-size: 11px; width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; color: #fff; flex: 0 0 18px; }
+.callout-body > :last-child { margin-bottom: 0; }
+.callout-body p { margin-bottom: 10px; }
+.callout-note { border-left-color: var(--accent); }
+.callout-note .callout-icon { background: var(--accent); }
+.callout-tip { border-left-color: var(--green); }
+.callout-tip .callout-icon { background: var(--green); }
+.callout-warning, .callout-pitfall { border-left-color: var(--amber); }
+.callout-warning .callout-icon, .callout-pitfall .callout-icon { background: var(--amber); }
+.callout-danger { border-left-color: var(--red); }
+.callout-danger .callout-icon { background: var(--red); }
+.callout-scenario { border-left-color: var(--purple); background: color-mix(in srgb, var(--purple) 6%, var(--bg-soft)); }
+.callout-scenario .callout-icon { background: var(--purple); }
+.callout-solution { border-left-color: var(--green); background: color-mix(in srgb, var(--green) 6%, var(--bg-soft)); }
+.callout-solution .callout-icon { background: var(--green); }
+.callout-try .callout-icon { background: var(--ink-faint); }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; margin: 0 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 11px; text-align: left; vertical-align: top; }
+th { background: var(--bg-soft); font-weight: 700; font-size: 13.5px; }
+td code { font-size: 12.8px; }
+
+/* ---------- figures ---------- */
+.fig {
+  margin: 0 0 24px; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; background: var(--bg-soft);
+}
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption {
+  padding: 9px 14px; font-size: 13px; color: var(--ink-faint);
+  border-top: 1px solid var(--line); background: var(--bg);
+}
+
+/* ---------- toc ---------- */
+#toc {
+  width: var(--toc); flex: 0 0 var(--toc); position: sticky; top: 0; height: 100vh;
+  overflow-y: auto; padding: 46px 20px 40px 0; border-left: 0;
+}
+.toc-title { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; margin-bottom: 8px; }
+.toc-link { display: block; font-size: 12.8px; color: var(--ink-faint); padding: 3px 0 3px 10px; border-left: 2px solid var(--line); line-height: 1.4; }
+.toc-link:hover { color: var(--accent); text-decoration: none; }
+.toc-link.toc-3 { padding-left: 22px; font-size: 12.2px; }
+.toc-link.active { color: var(--accent); border-left-color: var(--accent); }
+
+/* ---------- footer ---------- */
+.chapter-foot { margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line); }
+.done-btn {
+  width: 100%; padding: 11px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--bg-soft); color: var(--ink-soft); font: 600 14px var(--sans); cursor: pointer;
+  margin-bottom: 20px;
+}
+.done-btn:hover { border-color: var(--green); color: var(--green); }
+.done-btn.done { background: color-mix(in srgb, var(--green) 12%, transparent); border-color: var(--green); color: var(--green); }
+.pager { display: flex; justify-content: space-between; gap: 12px; }
+.pager-btn {
+  flex: 1; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px;
+  font-size: 13.5px; color: var(--ink-soft); background: var(--bg-soft); line-height: 1.4;
+}
+.pager-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pager-btn.next { text-align: right; }
+
+/* ---------- search results ---------- */
+#results { padding: 0 10px 20px; }
+.result {
+  display: block; padding: 8px 10px; border-radius: 7px; font-size: 13.4px; color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+}
+.result:hover { background: var(--bg); text-decoration: none; }
+.result b { color: var(--accent); }
+.result small { display: block; color: var(--ink-faint); font-size: 11.5px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) { #toc { display: none; } }
+@media (max-width: 900px) {
+  #sidebar {
+    position: fixed; left: 0; top: 0; z-index: 50; transform: translateX(-100%);
+    transition: transform .2s ease; box-shadow: 0 0 40px rgba(0,0,0,.18);
+  }
+  body.nav-open #sidebar { transform: translateX(0); }
+  #menu-btn { display: inline-block; }
+  #content { padding: 30px 20px 100px; }
+  .chapter h1 { font-size: 28px; }
+}
+@media print {
+  #sidebar, #toc, #topbar, .chapter-foot, .code-bar { display: none; }
+  #content { max-width: none; padding: 0; }
+  .chapter { display: block !important; page-break-before: always; }
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <button id="menu-btn" class="tb-btn" type="button">☰ Contents</button>
+  <span class="tb-crumb" id="crumb"></span>
+  <span class="tb-spacer"></span>
+  <!-- These three used to be hand-added to the deployed file after the build, so a
+       rebuild silently deleted them. They are part of the template now. -->
+  <a class="tb-site" href="../index.html" title="All languages">← All languages</a>
+  <a class="tb-site" href="../../index.html" title="Back to DP Learning">DP Learning</a>
+  <a class="tb-site" href="../../qbank/" title="Open the Question Bank">Question Bank</a>
+  <button id="theme-btn" class="tb-btn" type="button">Dark</button>
+</div>
+
+<div id="app">
+  <aside id="sidebar">
+    <div class="side-head">
+      <div class="brand"><span class="dot"></span>
+        <span>JavaScript / TypeScript<small>The browser's own language — full-stack web and canvas games</small></span>
+      </div>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search chapters  ( / )" autocomplete="off">
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">0 / 0 chapters</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+    </div>
+    <nav id="nav"><div class="nav-part"><button class="nav-part-btn" type="button"><span>Start Here</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/00-how-to-use-this-book" data-slug="00-how-to-use-this-book"><span class="nav-num">••</span><span class="nav-title">How to Use This Book</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div><div class="nav-part"><button class="nav-part-btn" type="button"><span>I · Foundations</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/01-your-first-program" data-slug="01-your-first-program"><span class="nav-num">01</span><span class="nav-title">Your First Program</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/02-values-and-types" data-slug="02-values-and-types"><span class="nav-num">02</span><span class="nav-title">Values and Types</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div></nav>
+    <div id="results"></div>
+  </aside>
+
+  <main id="main">
+    <div id="content"><section class="chapter" id="00-how-to-use-this-book" data-slug="00-how-to-use-this-book" hidden><header class="chapter-head"><div class="chapter-eyebrow">Start Here · 30 min</div><h1>How to Use This Book</h1><p class="chapter-summary">What this track teaches, why it teaches two languages instead of one, how to run every example, and what the word &quot;verified&quot; means on every page that follows.</p><div class="chips"><span class="chip">orientation</span><span class="chip">node</span><span class="chip">typescript</span><span class="chip">toolchain</span></div></header><div class="chapter-body"><p>Most programming books ask you to trust them. This one asks you to check them, and then hands you the means to do it: every piece of code in the chapters ahead was compiled and run before it was printed, and the output you see under each example is the output the program actually produced, not a transcription of what the author remembered it producing. That distinction sounds pedantic until you have lost an afternoon to a tutorial whose example does not compile — and then it stops sounding pedantic very quickly. The purpose of this opening chapter is to explain what you are about to learn, how to run it yourself, and precisely how far the guarantee goes.</p><h2 id="what-you-need">What you need</h2><p>Two things, both free, both already on most machines:</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Node.js 22 or newer.</strong> Node is the JavaScript runtime: it is the program that reads your code and</li></ul><p>executes it. Before Node existed, JavaScript ran only inside a web browser, which made it useless for the command-line tools and servers you will build here.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>The TypeScript compiler</strong>, which arrives as a single package called <code>typescript</code>. You will install</li></ul><p>it in the next chapter.</p><p>That is the entire list. There is no framework to install, no build system to configure, no package registry to reach across the network for. This is a deliberate choice and it shapes the whole book: every web service you write in Part V runs on the HTTP server built into Node, and every game in Part VII draws to the Canvas API that the browser has shipped for a decade. When a chapter mentions Express or Vite or Phaser — and some will, because you will meet them at work — it is telling you what a real project adds on top, not asking you to install it.</p><div class="callout callout-note"><div class="callout-head"><span class="callout-icon">i</span>Why no frameworks</div><div class="callout-body"><p>A framework is a large amount of code you did not write and cannot see. That is often a good trade: Express saves you a week of routing code. But a book cannot verify what it does not contain, and a reader cannot learn from a library whose internals are opaque. Everything here is built from the runtime upward, so every line is something you could have written yourself — and, more importantly, something the harness can check.</p></div></div><h2 id="two-languages-one-track">Two languages, one track</h2><p>The title says JavaScript <em>and</em> TypeScript, and that is not marketing. They are genuinely two different things, and the relationship between them is the single most useful fact in this book.</p><p>Here is a complete JavaScript program. It builds an array of three strings and prints them two ways:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const tasks = ["write", "check", "ship"];
+
+console.log("JavaScript says:", tasks.length, "tasks");
+console.log(tasks.join(" -&gt; "));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">JavaScript says: 3 tasks
+write -&gt; check -&gt; ship</code></pre></div><p>Here is the same idea in TypeScript. Read it before you read the explanation; the difference is smaller than you might expect:</p><div class="code" data-lang="ts" data-cmd="run"><div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-ts">type Task = { title: string; done: boolean };
+
+const tasks: Task[] = [
+  { title: "write", done: true },
+  { title: "check", done: false },
+  { title: "ship", done: false },
+];
+
+const done = tasks.filter((t) =&gt; t.done).length;
+console.log("TypeScript says:", done, "of", tasks.length, "done");</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">TypeScript says: 1 of 3 done</code></pre></div><p>Both programs print one or two lines and exit. The second one is longer, and the extra length is entirely made of things that vanish.</p><p>That <code>type Task = ...</code> line is not a value. It is not stored anywhere, it is not sent anywhere, and at runtime it does not exist. Neither does <code>: Task[]</code>, nor the <code>: string</code> and <code>: boolean</code> inside the object literals. The TypeScript compiler reads all of them, checks that the program is consistent with them, and then <strong>deletes them</strong>. What actually runs is JavaScript, and it is close to byte-for-byte the first program with the annotations stripped out.</p><p>So why write them? Because of what the checker does with them before deleting them.</p><h2 id="what-verified-means-here">What "verified" means here</h2><p>Consider a small mistake. Someone writes a task object and then reads a property that was never defined on it — <code>owner</code> instead of <code>title</code>, say. In JavaScript this is not an error. The property simply does not exist, the expression evaluates to <code>undefined</code>, and the program prints <code>undefined</code> and carries on. You discover the problem later, in production, from a user.</p><p>TypeScript refuses to compile it:</p><div class="code" data-lang="ts" data-cmd="bad"><div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-ts">type Task = { title: string; done: boolean };
+
+const task: Task = { title: "write", done: true };
+
+console.log(task.owner);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">error TS2339: Property 'owner' does not exist on type 'Task'.</code></pre></div><p>That message is quoted from a real run of the compiler, produced by the program directly above it. It is not a paraphrase and it is not typed from memory — the harness that builds this book compiles every TypeScript example and compares the diagnostic it gets against the one printed here. If they differ by a character, the chapter fails its build.</p><p>That is what "verified" means on these pages:</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">Every <code>js run</code> block is executed by Node, and its printed output is compared to the transcript</li></ul><p>underneath it, exactly.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">Every <code>ts run</code> block is compiled by <code>tsc</code> first — a type error is a failure even though the compiler</li></ul><p>would happily emit JavaScript anyway — and then executed.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">Every <code>bad</code> block is required to <em>fail</em>, in the way the surrounding prose claims it fails.</li></ul><p>Nothing in a <code>text</code> fence was typed by a human. The transcripts are captured from the programs.</p><div class="callout callout-warning"><div class="callout-head"><span class="callout-icon">▲</span>What the guarantee does not cover</div><div class="callout-body"><p>A verified example is one that compiles and produces the output shown. That is all. It is not a claim that the code is good style, that it is fast, or that it is the approach you should take at work — the prose around it argues those points, and you are free to disagree. And code inside a <code>:::solution</code> callout is not run unless it carries a directive of its own; where a solution's result matters, the chapter states the observed values so you can check them yourself.</p></div></div><h2 id="running-the-examples-yourself">Running the examples yourself</h2><p>Every block you can run is a complete program. Copy it into a file and run it — you never have to reconstruct the missing parts.</p><p>For a JavaScript block, save it as <code>main.js</code> and run:</p><div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">node main.js</code></pre></div><p>For a TypeScript block, save it as <code>main.ts</code> and run:</p><div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">tsc main.ts &amp;&amp; node main.js</code></pre></div><p>The first command type-checks and emits <code>main.js</code>; the second runs it. If <code>tsc</code> prints anything at all, the program has a type error and you should read it before running — though note that it will still have produced a <code>main.js</code>, because refusing to emit is off by default. Chapter 32 explains why that default is what it is, and how to change it.</p><div class="callout callout-tip"><div class="callout-head"><span class="callout-icon">★</span>The REPL is the fastest way to answer a question</div><div class="callout-body"><p>Run <code>node</code> with no arguments and you get a prompt where you can type JavaScript and see the result immediately. It is the right tool for "what does this expression actually evaluate to?" — which is a question you will ask constantly, because JavaScript's answers are frequently surprising. Every claim in this book that surprised me was checked this way first.</p></div></div><h2 id="how-a-chapter-is-built">How a chapter is built</h2><p>Every chapter from here follows the same shape, so you always know where to look:</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">Prose and worked examples, in the order you need them.</li><li class="ul-item" style="margin-left:0.0rem">A <strong>scenario</strong> — a realistic situation at work, with a solution you can read after trying it.</li><li class="ul-item" style="margin-left:0.0rem">A <strong>pitfall</strong> — a mistake people actually make, named plainly.</li><li class="ul-item" style="margin-left:0.0rem"><strong>Key takeaways</strong>, as short checkable statements rather than encouragement.</li><li class="ul-item" style="margin-left:0.0rem"><strong>Practice</strong> exercises, easiest first, solvable with what you have been taught so far.</li><li class="ul-item" style="margin-left:0.0rem"><strong>Solutions</strong>, with reasoning, not just code.</li></ul><p>The exercises are not optional decoration. Reading code and writing code are different skills, and the second one is the one you are here for.</p><h2 id="key-takeaways">Key takeaways</h2><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">This track teaches <strong>two languages in one order</strong>: JavaScript for ten chapters, then TypeScript on</li></ul><p>top of it. You cannot understand what the type checker adds until you have seen the language without it.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Node is the runtime.</strong> It is what turns a <code>.js</code> file into a running program outside a browser.</li><li class="ul-item" style="margin-left:0.0rem"><strong>TypeScript is a checker, not a runtime.</strong> Its annotations are deleted before your code runs. Every</li></ul><p>TypeScript program is a JavaScript program that was inspected first.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">The compiler catches <strong>whole classes of mistake before the program starts</strong> — a misspelled property,</li></ul><p>a wrong argument type, a value that might be missing — and is entirely silent about everything else.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Every example in this book is executed before it is printed</strong>, and the transcript under each block</li></ul><p>is captured from that run rather than typed.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>No third-party packages are used anywhere.</strong> Everything runs on Node's own standard library, which</li></ul><p>is why every example is reproducible on your machine.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">A <code>bad</code> block is a promise that the code fails in the stated way — and the build fails if it does</li></ul><p>not, so a "don't do this" example is never accidentally a working example.</p></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="00-how-to-use-this-book">Mark chapter complete</button><div class="pager"><span></span><a class="pager-btn next" href="#/01-your-first-program" data-slug="01-your-first-program">Your First Program →</a></div></div></section><section class="chapter" id="01-your-first-program" data-slug="01-your-first-program" hidden><header class="chapter-head"><div class="chapter-eyebrow">Chapter 01 · 45 min</div><h1>Your First Program</h1><p class="chapter-summary">Run a Node program, print from it, read the arguments it was given, and report success or failure to whatever called it — the four things every command-line tool depends on.</p><div class="chips"><span class="chip">node</span><span class="chip">console</span><span class="chip">typeof</span><span class="chip">argv</span><span class="chip">exit-codes</span></div></header><div class="chapter-body"><p>A program that cannot be run is not a program. Everything else in this book — the web service, the game, the command-line tools — is built on the same four things you will learn here: how to get code in front of the runtime, how to get information out of it, how to receive information from whoever ran you, and how to tell them whether you succeeded. They are unglamorous and they are the foundation, and getting them right is most of the difference between a script and a tool.</p><h2 id="running-a-file">Running a file</h2><p>Create a file called <code>hello.js</code> containing this:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The smallest useful Node program.
+console.log("Hello from Node.");
+console.log("Several values on one line:", 1, true, null);
+console.log("A template literal interpolates:", `${2 + 3}`);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Hello from Node.
+Several values on one line: 1 true null
+A template literal interpolates: 5</code></pre></div><p>Then run it:</p><div class="code" data-lang="bash"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">node hello.js</code></pre></div><p>Three lines appear. Nothing was compiled in advance and nothing was installed. <code>node</code> read the file, parsed it, and executed it, top to bottom, in a single pass.</p><p>That is worth pausing on, because it is the most important structural difference between this track and the compiled languages in this platform. There is no <code>javac</code> step, no <code>.class</code> file, no linker. Node reads JavaScript as text and runs it. The consequence you will meet constantly is that <strong>a mistake in a line of code may not be discovered until that line executes</strong>. In Java, a misspelled method name stops the build; here, it stops the program, halfway through, in front of a user. Hold that thought — it is exactly the gap TypeScript closes in Part IV.</p><h3 id="what-consolelog-actually-does">What <code>console.log</code> actually does</h3><p><code>console.log</code> takes any number of arguments, converts each to a string, joins them with a space, and writes the result to standard output. It is not a <code>print</code> statement with special formatting rules; it is a function call, and its arguments are evaluated before it is called.</p><p>That has two consequences you can see in the output above. Numbers, booleans and <code>null</code> print as themselves rather than being rejected or converted to <code>0</code>/<code>1</code>. And the template literal — the backtick string with <code>${...}</code> inside — is evaluated first, producing the string <code>5</code>, which is then handed to <code>console.log</code> as one already-finished value.</p><div class="callout callout-tip"><div class="callout-head"><span class="callout-icon">★</span>`console.log` versus `process.stdout.write`</div><div class="callout-body"><p><code>console.log</code> appends a newline and is what you want almost always. When you need exact control over the bytes written — no trailing newline, or a partial line you will finish later — <code>process.stdout.write</code> is the lower-level call underneath it. It is also asynchronous in ways <code>console.log</code> hides, which matters in Chapter 39 when you stream a large response.</p></div></div><h2 id="every-value-has-a-type-and-typeof-will-tell-you">Every value has a type, and <code>typeof</code> will tell you</h2><p>JavaScript has a small, fixed set of types, and <code>typeof</code> reports which one a value is:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const samples = [
+  ["a number", 42],
+  ["a string", "text"],
+  ["a boolean", true],
+  ["undefined", undefined],
+  ["null", null],
+  ["a BigInt", 42n],
+  ["a symbol", Symbol("tag")],
+];
+
+for (const [label, value] of samples) {
+  console.log(`${label.padEnd(12)} typeof -&gt; ${typeof value}`);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">a number     typeof -&gt; number
+a string     typeof -&gt; string
+a boolean    typeof -&gt; boolean
+undefined    typeof -&gt; undefined
+null         typeof -&gt; object
+a BigInt     typeof -&gt; bigint
+a symbol     typeof -&gt; symbol</code></pre></div><p>Read the table carefully, because two rows are the source of an enormous number of bugs.</p><p><strong><code>null</code> reports <code>"object"</code>.</strong> This is not a design decision anyone defends; it is a bug from the first version of the language, in 1995, and it can never be fixed because too much code in the world depends on it. When you check whether something is null, <code>typeof</code> will not help you — you have to compare directly.</p><p><strong><code>undefined</code> and <code>null</code> are different values</strong>, both of which mean roughly "nothing here". The distinction is conventional and worth learning early: <code>undefined</code> is what you get from a variable that was declared but never given a value, a property that does not exist, or a function argument nobody passed. <code>null</code> is a value a programmer assigned on purpose to mean "deliberately empty". Chapter 2 takes this apart properly.</p><p><code>Symbol</code> and <code>BigInt</code> are the two types most readers have not met. <code>Symbol</code> produces a guaranteed-unique value, used as a property key that cannot collide with anything else; <code>BigInt</code> is an integer of arbitrary size, written with a trailing <code>n</code>, for the cases where 64-bit floating point is not enough. You will meet both in this book.</p><h2 id="arguments-arrive-through-the-process">Arguments arrive through the process</h2><p>A command-line tool receives its input as a list of strings. JavaScript does not put them in a function parameter — there is no <code>main(String[] args)</code> here. They are a property of the running process:</p><div class="code" data-lang="bash" data-cmd="run"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cat &gt; args.js &lt;&lt;'JS'
+console.log("script :", process.argv[1].split("/").pop());
+console.log("args   :", process.argv.slice(2));
+console.log("count  :", process.argv.length - 2);
+JS
+
+node args.js alpha beta
+node args.js</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">script : args.js
+args   : [ 'alpha', 'beta' ]
+count  : 2
+script : args.js
+args   : []
+count  : 0</code></pre></div><p>The first two entries are not yours. <code>process.argv[0]</code> is the path to the <code>node</code> executable and <code>process.argv[1]</code> is the path to the script being run; your arguments start at index <code>2</code>. This is why <code>process.argv.slice(2)</code> is such a common sight in real code — it is the idiom for "just the arguments".</p><p>Note the shape of what you get back: <strong>an array of strings</strong>. <code>node args.js 3</code> gives you the string <code>"3"</code>, not the number <code>3</code>. Every argument is text until you convert it, and forgetting that is the subject of the practice exercises below.</p><h2 id="exit-codes-are-a-contract">Exit codes are a contract</h2><p>When a process finishes it returns a number to whoever started it, and by universal convention <strong>0 means success and anything else means failure</strong>. This is not decoration: it is how <code>make</code> decides whether to continue, how CI decides whether to turn red, and how a shell script decides whether to run the next step.</p><div class="code" data-lang="bash" data-cmd="run"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cat &gt; exit.js &lt;&lt;'JS'
+console.log("starting");
+process.exitCode = 3;
+console.log("finished, but the process will report failure");
+JS
+
+node exit.js
+echo "exit code: $?"</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">starting
+finished, but the process will report failure
+exit code: 3</code></pre></div><p>The program printed three lines and reported failure. Those are independent facts, and keeping them independent is the point: printing a message is for the human reading the log, and the exit code is for the machine deciding what to do next. A program that prints <code>Error: build failed</code> and then exits <code>0</code> has told the human one thing and the automation another.</p><p><code>process.exitCode = 3</code> is the polite way to report failure — it lets the program finish naturally, flushing whatever it was writing. <code>process.exit(3)</code> stops immediately, which can truncate output that was still being written. Prefer the first unless you have a reason.</p><h2 id="when-it-goes-wrong">When it goes wrong</h2><p>Here is a program with a mistake in it — a function that needs an argument and does not get one:</p><div class="code" data-lang="javascript" data-cmd="bad"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">function greet(name) {
+  return name.toUpperCase();
+}
+
+console.log(greet("Ada"));
+console.log(greet());</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">TypeError: Cannot read properties of undefined (reading 'toUpperCase')</code></pre></div><p><code>greet("Ada")</code> worked and printed <code>ADA</code>. The second call passed nothing, so <code>name</code> was <code>undefined</code>, and <code>undefined.toUpperCase()</code> is not a function — it is <code>undefined</code>. Node printed a <code>TypeError</code> and the process exited non-zero.</p><p>The important detail is <em>when</em> this was discovered: at the moment the second call executed. Node had already run the first line happily. Nothing inspected the program before it started, so nothing could have told you that <code>greet()</code> was called without an argument. That is the trade JavaScript makes — enormous flexibility, at the cost of finding out late. It is also, precisely, the trade TypeScript unwinds: the same program written in TypeScript does not compile at all, because the compiler can see that <code>greet</code> takes one argument and is being called with none.</p><div class="callout callout-scenario"><div class="callout-head"><span class="callout-icon">◈</span>The deploy script that always succeeded</div><div class="callout-body"><p>A team's deploy script runs three steps — build, test, publish — and prints a line for each. It has been in production for months. One Monday the tests fail, the script prints <code>FAIL tests</code>, and the pipeline reports success and ships the build anyway. Nobody notices until a customer does.</p><p>The bug is that the script never told anyone it had failed. It logged the failure beautifully and exited <code>0</code>, and the CI system — which reads exit codes, not log files — did exactly what it was told.</p><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Solution</div><div class="callout-body"><p>The fix is one line per failure path:</p><div class="code" data-lang="bash" data-cmd="run"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cat &gt; deploy.js &lt;&lt;'JS'
+const steps = [
+  ["build", true],
+  ["tests", false],
+  ["publish", true],
+];
+
+for (const [name, ok] of steps) {
+  console.log(`${ok ? "ok  " : "FAIL"} ${name}`);
+  if (!ok) {
+    process.exitCode = 1;
+  }
+}
+JS
+
+node deploy.js
+echo "exit code: $?"</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">ok   build
+FAIL tests
+ok   publish
+exit code: 1</code></pre></div><p>The step that failed now sets a non-zero exit code, and the process reports failure to whoever started it. Note that it does not <code>exit(1)</code> at the moment of failure: it records the failure and carries on, so the log shows all three steps rather than stopping at the first problem. For a three-step deploy that is the right trade; for a thirty-step one you would stop early, because running later steps against a broken build causes damage rather than producing information.</p></div></div></div></div><div class="callout callout-pitfall"><div class="callout-head"><span class="callout-icon">!</span>Assuming `typeof` can tell you whether a value is usable</div><div class="callout-body"><p>Because <code>typeof null</code> is <code>"object"</code>, a check like <code>if (typeof value === "object")</code> accepts <code>null</code>. The correct test names both cases:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">function isPlainObject(value) {
+  return value !== null &amp;&amp; typeof value === "object";
+}
+
+const samples = [
+  ["null", null],
+  ["{}", {}],
+  ["[]", []],
+  ["'text'", "text"],
+];
+
+for (const [label, value] of samples) {
+  console.log(`${label.padEnd(8)} -&gt; ${isPlainObject(value)}`);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">null     -&gt; false
+{}       -&gt; true
+[]       -&gt; true
+'text'   -&gt; false</code></pre></div><p>Note that <code>[]</code> passes too, because an array <em>is</em> an object — there is no separate <code>"array"</code> type for <code>typeof</code> to report. If you need to exclude arrays, <code>Array.isArray(value)</code> is the function that asks that question, and Chapter 8 covers when you would want to.</p><p>This is not a stylistic preference. <code>typeof value === "object"</code> followed by <code>value.name</code> throws the moment <code>value</code> is <code>null</code>, which is the single most common runtime error in JavaScript — the very <code>TypeError</code> you saw above.</p></div></div><h2 id="key-takeaways">Key takeaways</h2><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Node executes JavaScript directly.</strong> There is no compile step, so a mistake may not surface until</li></ul><p>the line containing it runs.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>console.log</code> is a function, not a statement.</strong> Its arguments are evaluated first, which is why a</li></ul><p>template literal appears in the output as its finished value.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>typeof</code> returns one of a small fixed set of strings</strong>, and <code>typeof null</code> is <code>"object"</code> — a bug</li></ul><p>that cannot be fixed and must be worked around.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>undefined</code> and <code>null</code> are different values.</strong> <code>undefined</code> means "no value was ever supplied";</li></ul><p><code>null</code> means "deliberately empty".</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Arguments arrive in <code>process.argv</code> as strings</strong>, with the interpreter path and script path in</li></ul><p>slots 0 and 1. Your arguments begin at index 2.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>The exit code is a contract with the caller.</strong> 0 means success; anything else means failure. A</li></ul><p>program that logs an error and exits 0 has lied to every automation that runs it.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Prefer <code>process.exitCode</code> to <code>process.exit()</code></strong>, so buffered output is not truncated.</li></ul><h2 id="practice">Practice</h2><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write a program that prints your name and the current chapter number using a template literal.</span></label></li><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write a program that prints the type of each of these values: <code>0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>NaN</code>,</span></label></li></ul><p><code>typeof undefined</code>. Predict each answer before you run it, then check which predictions were wrong.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write a program that takes two arguments and prints their sum. Run it as</span></label></li></ul><p><code>node main.js 2 3</code> and explain why the answer is not <code>5</code> until you fix something.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write a program that prints its own argument count, then exits with code <code>2</code> if it was given no</span></label></li></ul><p>arguments at all. Confirm the code with <code>echo $?</code>.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write a program that calls a function with too few arguments and catch the <code>TypeError</code>. Print</span></label></li></ul><p>the error's <code>message</code> property rather than letting the program crash.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Explain, in two sentences, why <code>typeof null === "object"</code> cannot be corrected today even though</span></label></li></ul><p>everyone agrees it is wrong.</p><h2 id="solutions">Solutions</h2><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 1</div><div class="callout-body"><p>A template literal is a backtick string with <code>${}</code> holes; the holes are evaluated and the results inserted.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const name = "Ada";
+console.log(`${name}, chapter ${0 + 1}`);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Ada, chapter 1</code></pre></div><p><code>0 + 1</code> is written deliberately: it shows that the hole holds an expression, not just a variable name.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 2</div><div class="callout-body"><p>Four of these surprise most people: <code>[]</code> and <code>{}</code> are both <code>"object"</code> (arrays are objects), <code>NaN</code> is <code>"number"</code> because it is a value of the number type that means "not a number", and <code>typeof undefined</code> is <code>"undefined"</code> — a string, as every result of <code>typeof</code> is.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const samples = [0, "", [], {}, NaN, undefined];
+
+for (const value of samples) {
+  console.log(typeof value);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">number
+string
+object
+object
+number
+undefined</code></pre></div><p>The outputs are <code>number</code>, <code>string</code>, <code>object</code>, <code>object</code>, <code>number</code>, <code>undefined</code>.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 3</div><div class="callout-body"><p>The answer is not <code>5</code> because arguments are strings, and <code>"2" + "3"</code> is <code>"23"</code>. The <code>+</code> operator is addition for numbers and concatenation for strings, and it decides based on the types it is given.</p><div class="code" data-lang="bash" data-cmd="run"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cat &gt; sol3.js &lt;&lt;'JS'
+const [a, b] = process.argv.slice(2);
+console.log(`${a} + ${b} = ${Number(a) + Number(b)}`);
+JS
+
+node sol3.js 2 3</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">2 + 3 = 5</code></pre></div><p><code>Number("2")</code> is <code>2</code>. Chapter 3 explains exactly which strings <code>Number</code> accepts and which produce <code>NaN</code>.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 4</div><div class="callout-body"><p>The count is <code>process.argv.length - 2</code>, and the failure path sets a non-zero exit code.</p><div class="code" data-lang="bash" data-cmd="run"><div class="code-bar"><span class="code-lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-bash">cat &gt; sol4.js &lt;&lt;'JS'
+const args = process.argv.slice(2);
+
+if (args.length === 0) {
+  console.error("usage: node main.js &lt;something&gt;");
+  process.exitCode = 2;
+} else {
+  console.log(`${args.length} argument(s)`);
+}
+JS
+
+node sol4.js
+echo "exit code: $?"
+
+node sol4.js one two
+echo "exit code: $?"</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">exit code: 2
+2 argument(s)
+exit code: 0</code></pre></div><p><code>console.error</code> writes to stderr rather than stdout, which is where diagnostics belong — it keeps a program's real output separate from its complaints, so <code>node main.js &gt; out.txt</code> captures the data and leaves the error visible on the terminal.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 5</div><div class="callout-body"><p>Wrap the call in <code>try</code>/<code>catch</code> and read <code>error.message</code>.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">function greet(name) {
+  return name.toUpperCase();
+}
+
+try {
+  greet();
+} catch (error) {
+  console.log("caught:", error.message);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">caught: Cannot read properties of undefined (reading 'toUpperCase')</code></pre></div><p>The message is <code>Cannot read properties of undefined (reading 'toUpperCase')</code>. Reading <code>.message</code> rather than printing the whole error avoids the stack trace, which contains file paths and is not stable between machines.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p><code>typeof null</code> returns <code>"object"</code> because the original implementation stored a type tag in the low bits of each value, and the tag for an object was <code>0</code> — which is also what a null pointer looks like. The bug shipped in 1995. Fixing it now would change the behaviour of an enormous amount of code that tests for objects this way, and a language cannot break working programs to correct a mistake in its own history.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="01-your-first-program">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/00-how-to-use-this-book" data-slug="00-how-to-use-this-book">← How to Use This Book</a><a class="pager-btn next" href="#/02-values-and-types" data-slug="02-values-and-types">Values and Types →</a></div></div></section><section class="chapter" id="02-values-and-types" data-slug="02-values-and-types" hidden><header class="chapter-head"><div class="chapter-eyebrow">Chapter 02 · 50 min</div><h1>Values and Types</h1><p class="chapter-summary">The seven primitives, the one structural type, why null and undefined are not the same thing, and the difference between copying a value and sharing an object — the distinction behind most bugs you will meet.</p><div class="chips"><span class="chip">types</span><span class="chip">typeof</span><span class="chip">null</span><span class="chip">undefined</span><span class="chip">references</span><span class="chip">const</span></div></header><div class="chapter-body"><p>Every value in JavaScript belongs to exactly one type, and there are only nine of them. That is a smaller number than most languages, and the smallness is a design position rather than an oversight: JavaScript was built to be embedded in a browser and to be learnable in an afternoon. The cost of that decision is that several of the nine behave in ways that surprise people who arrive from elsewhere, and two of them — <code>null</code> and <code>undefined</code> — look interchangeable until the moment they are not. This chapter is about getting those facts straight before they cost you an afternoon.</p><h2 id="seven-primitives-and-one-structural-type">Seven primitives, and one structural type</h2><p>A <strong>primitive</strong> is a value that is not an object: it has no properties of its own, it cannot be mutated, and it is copied wholesale whenever it is assigned. JavaScript has seven of them.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const primitives = [
+  ["string", "text"],
+  ["number", 42],
+  ["bigint", 42n],
+  ["boolean", true],
+  ["undefined", undefined],
+  ["symbol", Symbol("tag")],
+  ["null", null],
+];
+
+for (const [name, value] of primitives) {
+  console.log(`${name.padEnd(10)} typeof ${typeof value}`);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">string     typeof string
+number     typeof number
+bigint     typeof bigint
+boolean    typeof boolean
+undefined  typeof undefined
+symbol     typeof symbol
+null       typeof object</code></pre></div><p>Read the last line again. <code>typeof null</code> is <code>"object"</code>, and <code>null</code> is not an object. This is the bug from Chapter 1, and it is the reason the table above is worth printing rather than describing: the language's own reporting function lies about one of its nine types, and you have to remember which.</p><p>Everything that is not a primitive is an <strong>object</strong> — including arrays, functions, dates, regular expressions and maps. There is no <code>typeof</code> result for "array", which is why <code>Array.isArray</code> exists as a separate function. <code>typeof</code> returns only these strings:</p><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">"string"  "number"  "bigint"  "boolean"  "undefined"  "symbol"  "object"  "function"</code></pre></div><p>Eight possible answers for nine types, because <code>null</code> reports <code>"object"</code> and functions get their own result despite being objects. If you find yourself wanting <code>typeof</code> to distinguish more finely, the tool you actually want is <code>instanceof</code> or <code>Array.isArray</code>, and Chapter 10 explains how those work.</p><h2 id="null-and-undefined-are-different-and-the-difference-is-a-convention"><code>null</code> and <code>undefined</code> are different, and the difference is a convention</h2><p>Both mean "no value here". They are not interchangeable, and the language itself produces them under different circumstances:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const declared = undefined;
+const assigned = null;
+
+console.log("declared   :", declared);
+console.log("assigned   :", assigned);
+console.log("loosely    :", declared == assigned);
+console.log("strictly   :", declared === assigned);
+
+const bag = { a: 1 };
+console.log("missing    :", bag.b);
+console.log("has 'b'    :", "b" in bag);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">declared   : undefined
+assigned   : null
+loosely    : true
+strictly   : false
+missing    : undefined
+has 'b'    : false</code></pre></div><p><code>undefined</code> is the language's own word for absence. It is what you get from a variable that was declared but never assigned, a function parameter nobody passed, a property that does not exist, and the return value of a function that does not return anything. You rarely assign <code>undefined</code> yourself — it arrives.</p><p><code>null</code> is a value you assign on purpose to mean "deliberately empty". It carries intent that <code>undefined</code> does not: a field set to <code>null</code> is saying <em>I considered this and there is nothing</em>, while a missing field is saying <em>nobody has set this yet</em>.</p><p>Notice the two comparison results. <code>declared == assigned</code> is <code>true</code> and <code>declared === assigned</code> is <code>false</code>. This is the single case where the loose <code>==</code> is genuinely useful — it is the idiom for "is this either null or undefined", and you will see <code>value == null</code> in real code for exactly that reason. Everywhere else, <code>===</code> is what you want, and Chapter 5 explains the coercion rules that make <code>==</code> dangerous in the general case.</p><p>The last two lines show how to tell "the property is absent" from "the property is present and undefined". <code>bag.b</code> prints <code>undefined</code> either way; <code>"b" in bag</code> prints <code>false</code> only when the property genuinely does not exist. When the difference matters — and it does when you are merging configuration — <code>in</code> or <code>Object.hasOwn</code> is the test to reach for.</p><h2 id="values-copy-objects-are-shared">Values copy; objects are shared</h2><p>This is the most consequential fact in the chapter, and the one that produces the most bugs.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// A primitive copies its value.
+let a = 1;
+let b = a;
+b = 2;
+console.log("primitives:", a, b);
+
+// An object copies the reference.
+const first = { count: 1 };
+const second = first;
+second.count = 2;
+console.log("objects   :", first.count, second.count);
+
+// Arrays behave the same way.
+const xs = [1, 2, 3];
+const ys = xs;
+ys.push(4);
+console.log("arrays    :", xs.length, ys.length);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">primitives: 1 2
+objects   : 2 2
+arrays    : 4 4</code></pre></div><p>The first pair is what you expect. <code>b = a</code> copied the number, and changing <code>b</code> left <code>a</code> alone.</p><p>The second pair is not. <code>second = first</code> did <strong>not</strong> copy the object. It copied the <em>reference</em> — the address of the object — so <code>first</code> and <code>second</code> are two names for one thing. Writing through either name is visible through both, which is why both lines print <code>2</code>.</p><p>The third pair is the same fact in a different costume. Arrays are objects, so <code>ys = xs</code> gives you two names for one array, and pushing through one is visible through the other. <code>4 4</code>, not <code>3 4</code>.</p><div class="callout callout-note"><div class="callout-head"><span class="callout-icon">i</span>What &quot;reference&quot; means here</div><div class="callout-body"><p>The variable holds a value, and for an object that value is a reference — a pointer to where the object lives. Assigning it copies the pointer, not the object. This is the same model as Java objects and Python's mutable types, and it is <em>different</em> from C++'s value semantics, where <code>Widget b = a;</code> copies the whole thing unless you asked for a reference. If you are arriving from C++, this is the paragraph to re-read.</p></div></div><h2 id="const-does-not-make-an-object-immutable"><code>const</code> does not make an object immutable</h2><p>The keyword <code>const</code> prevents <em>reassignment of the binding</em>. It says nothing about the contents.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const config = { retries: 3 };
+config.retries = 5;
+console.log("retries:", config.retries);
+
+const numbers = [1, 2];
+numbers.push(3);
+console.log("length :", numbers.length);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">retries: 5
+length : 3</code></pre></div><p>Both mutations succeeded. <code>config</code> still refers to the same object it always did — <code>const</code> kept that promise — but the object itself was never frozen, so writing a property into it is allowed. The same holds for the array: <code>push</code> changes the array's contents, not the binding.</p><p>If you want the contents frozen too, that is a different tool with a different cost:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const config = Object.freeze({ retries: 3, tags: ["a"] });
+
+config.retries = 5;
+config.tags.push("b");
+
+console.log("retries:", config.retries);
+console.log("tags   :", config.tags.join(", "));
+console.log("frozen :", Object.isFrozen(config), Object.isFrozen(config.tags));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">retries: 3
+tags   : a, b
+frozen : true false</code></pre></div><p>The scalar write was silently ignored — <code>retries</code> is still <code>3</code>. The <code>push</code> succeeded, because <code>Object.freeze</code> freezes the object you hand it and nothing inside it. And the last line is the whole lesson in two booleans: the object is frozen, the array it holds is not.</p><div class="callout callout-warning"><div class="callout-head"><span class="callout-icon">▲</span>Silent in one mode, fatal in another</div><div class="callout-body"><p>That ignored write is a <em>sloppy-mode</em> behaviour. The same statement inside an ES module — or in any file that begins with <code>"use strict"</code> — throws a <code>TypeError</code> instead. Chapter 14 explains why modules are always strict. It is a good example of a general rule: when you are unsure how JavaScript will behave, check whether you are in strict mode, because the answer often differs.</p></div></div><p>Deep freezing requires walking the structure yourself. Most code does not bother; the discipline of not mutating shared objects is usually cheaper than enforcing it.</p><h2 id="what-the-language-refuses-and-what-it-does-not">What the language refuses, and what it does not</h2><p>Here is a program that reassigns a <code>const</code>, which JavaScript does refuse:</p><div class="code" data-lang="javascript" data-cmd="bad"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const limit = 10;
+
+limit = 20;
+
+console.log(limit);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">TypeError: Assignment to constant variable.</code></pre></div><p><code>TypeError: Assignment to constant variable.</code> — and note <em>when</em> that was discovered. The program parsed, started, and failed on the line where the assignment executed. Node never looked at the rest of the file in advance.</p><p>That is the shape of nearly every JavaScript error you will meet: correct until the moment it is not, at runtime, in front of whoever is using it. The type system cannot help because there is no type system yet. In Part IV you will write the same program in TypeScript and watch the compiler refuse it before the program is ever started — and this is the specific frustration TypeScript was invented to answer.</p><div class="callout callout-scenario"><div class="callout-head"><span class="callout-icon">◈</span>The configuration object that grew a field</div><div class="callout-body"><p>A service reads its defaults from one object and hands each caller a configured copy. The first version looks like this: <code>function configure(overrides) { Object.assign(DEFAULTS, overrides); return DEFAULTS; }</code>. It works, every test passes, and it ships.</p><p>Three weeks later a caller passes <code>{ verbose: true }</code> to get more logging. Now every other caller is verbose too, and the change persists for the lifetime of the process, because they were all handed <em>the same object</em> — the module-level <code>DEFAULTS</code> — and one of them wrote into it. The symptom appears in a different part of the system from the cause, which is what makes this class of bug expensive.</p><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Solution</div><div class="callout-body"><p>The fix is to build a new object per call instead of writing into the shared one:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">function withDefaults(options) {
+  return { retries: 3, ...options };
+}
+
+const base = { host: "localhost" };
+const a = withDefaults(base);
+const b = withDefaults({ ...base, retries: 5 });
+
+console.log("base:", JSON.stringify(base));
+console.log("a   :", JSON.stringify(a));
+console.log("b   :", JSON.stringify(b));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">base: {"host":"localhost"}
+a   : {"retries":3,"host":"localhost"}
+b   : {"retries":5,"host":"localhost"}</code></pre></div><p><code>base</code> is untouched, and each caller gets its own object. The spread (<code>...</code>) creates a new object and copies the properties into it; putting <code>...options</code> second means a caller's value wins over the default, which is the order you almost always want. Note that this is a <em>shallow</em> copy — the pitfall below is what that means in practice.</p></div></div></div></div><div class="callout callout-pitfall"><div class="callout-head"><span class="callout-icon">!</span>Believing a spread copy is a deep copy</div><div class="callout-body"><p><code>{ ...original }</code> copies the top level. A nested object is still shared, because the spread copies the <em>reference</em> to it:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const defaults = { retries: 3, headers: { accept: "json" } };
+const mine = { ...defaults };
+
+mine.retries = 5;
+mine.headers.accept = "text";
+
+console.log("mine.retries     :", mine.retries);
+console.log("defaults.retries :", defaults.retries);
+console.log("defaults.headers :", JSON.stringify(defaults.headers));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">mine.retries     : 5
+defaults.retries : 3
+defaults.headers : {"accept":"text"}</code></pre></div><p><code>mine.retries = 5</code> did not affect <code>defaults</code>, because <code>retries</code> is a number and the copy received its own copy of that value. But <code>mine.headers.accept = "text"</code> changed <code>defaults.headers</code> too — both objects hold the same nested object, so there was only ever one of them to change.</p><p>If you need a genuine deep copy and your data is plain JSON-shaped values, <code>structuredClone(value)</code> is built into Node and does the job correctly, including cycles that <code>JSON.parse(JSON.stringify(x))</code> cannot handle. It cannot copy functions or class instances, which is usually the right limitation.</p></div></div><h2 id="key-takeaways">Key takeaways</h2><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Seven primitives</strong> — string, number, bigint, boolean, undefined, symbol, null — and everything</li></ul><p>else is an object.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>typeof null</code> is <code>"object"</code></strong>, a bug from 1995 that cannot be fixed. <code>typeof</code> has only eight</li></ul><p>possible results, so it cannot distinguish an array from an object.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>undefined</code> is the language's absence</strong> and arrives on its own; <strong><code>null</code> is deliberate emptiness</strong></li></ul><p>and is assigned on purpose.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>value == null</code> is the one useful loose comparison</strong> — it is true for both <code>null</code> and <code>undefined</code></li></ul><p>and false for everything else.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Assigning an object copies the reference, not the object.</strong> Two names, one object; writing through</li></ul><p>either is visible through both. This is the single largest source of surprise in the language.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>const</code> prevents reassignment of the binding, not mutation of the contents.</strong> <code>Object.freeze</code> does</li></ul><p>the second, and only one level deep.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>A spread copy is shallow.</strong> Nested objects and arrays are still shared; <code>structuredClone</code> is the</li></ul><p>built-in deep copy.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>JavaScript finds these mistakes at runtime</strong>, on the line that executes — which is exactly the gap</li></ul><p>TypeScript closes in Part IV.</p><h2 id="practice">Practice</h2><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Predict the <code>typeof</code> result for each of these before running anything: <code>0</code>, <code>"0"</code>, <code>false</code>,</span></label></li></ul><p><code>[]</code>, <code>{}</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Then check which predictions were wrong.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Create two objects with identical contents and show that <code>===</code> reports them different, while</span></label></li></ul><p>comparing their <code>JSON.stringify</code> output reports them the same. Explain the difference.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Make a shallow copy of an object that contains an array. Change the copy's scalar property and</span></label></li></ul><p>push to the copy's array, and show which changes reached the original.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write a function that takes an options object and returns a new one with a default applied,</span></label></li></ul><p>without mutating the argument. Prove the argument is unchanged.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Given <code>const settings = { theme: "dark" }</code>, list three things that are legal and one that is</span></label></li></ul><p>not. Explain what <code>const</code> actually constrains.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Explain in two sentences why <code>bag.b</code> and <code>"b" in bag</code> can disagree.</span></label></li></ul><h2 id="solutions">Solutions</h2><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 1</div><div class="callout-body"><p>Four answers surprise most readers: <code>[]</code> and <code>{}</code> are both <code>"object"</code>, <code>null</code> is <code>"object"</code> too, and <code>NaN</code> is <code>"number"</code> — it is a value <em>of</em> the number type meaning "not a number", not a type of its own.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const samples = [
+  ["0", 0],
+  ["'0'", "0"],
+  ["false", false],
+  ["[]", []],
+  ["{}", {}],
+  ["null", null],
+  ["undefined", undefined],
+  ["NaN", NaN],
+];
+
+for (const [label, value] of samples) {
+  console.log(`${label.padEnd(10)} -&gt; ${typeof value}`);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">0          -&gt; number
+'0'        -&gt; string
+false      -&gt; boolean
+[]         -&gt; object
+{}         -&gt; object
+null       -&gt; object
+undefined  -&gt; undefined
+NaN        -&gt; number</code></pre></div><p>The lesson generalises: <code>typeof</code> answers a narrow question about the runtime representation of a value. It is not a type checker and was never meant to be one.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 2</div><div class="callout-body"><p><code>===</code> compares identity for objects, and two separately-created objects are never the same object even when they hold the same data.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const a = { id: 1 };
+const b = { id: 1 };
+
+console.log("same contents:", a.id === b.id);
+console.log("same object  :", a === b);
+console.log("same JSON    :", JSON.stringify(a) === JSON.stringify(b));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">same contents: true
+same object  : false
+same JSON    : true</code></pre></div><p><code>a.id === b.id</code> is <code>true</code> because <code>id</code> is a number and numbers compare by value. <code>a === b</code> is <code>false</code> because the two references point at different objects. The <code>JSON.stringify</code> comparison is <code>true</code> because it compares the <em>contents</em> — which is a useful trick for a quick check and a dangerous one in general, since it depends on key order and fails outright on cycles.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 3</div><div class="callout-body"><p>The scalar is copied; the array is shared.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const original = { name: "Ada", tags: ["math"] };
+const copy = { ...original };
+
+copy.name = "Grace";
+copy.tags.push("physics");
+
+console.log("original.name:", original.name);
+console.log("original.tags:", original.tags.join(", "));
+console.log("copy.name    :", copy.name);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">original.name: Ada
+original.tags: math, physics
+copy.name    : Grace</code></pre></div><p>This is the pitfall from earlier in the chapter, made concrete. <code>original.name</code> is still <code>Ada</code> because strings are primitives and the copy received its own value. <code>original.tags</code> gained <code>physics</code> because the spread copied the <em>reference</em> to the array, and there is only one array.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 4</div><div class="callout-body"><p>Build a new object rather than writing into the argument, and put the overrides second so the caller wins.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const DEFAULTS = { retries: 3, verbose: false };
+
+function configure(overrides) {
+  return { ...DEFAULTS, ...overrides };
+}
+
+const first = configure({ verbose: true });
+const second = configure({});
+
+console.log("defaults:", JSON.stringify(DEFAULTS));
+console.log("first   :", JSON.stringify(first));
+console.log("second  :", JSON.stringify(second));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">defaults: {"retries":3,"verbose":false}
+first   : {"retries":3,"verbose":true}
+second  : {"retries":3,"verbose":false}</code></pre></div><p><code>DEFAULTS</code> is unchanged after both calls, which is the property that matters: a module-level constant that any caller can mutate is not a constant in any useful sense. Chapter 9 takes the spread operator apart properly, including what happens when the same key appears on both sides.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 5</div><div class="callout-body"><p>Legal: <code>settings.theme = "light"</code>, <code>settings.locale = "en"</code>, and <code>delete settings.theme</code>. Illegal: <code>settings = {}</code> — reassigning the binding.</p><p><code>const</code> constrains the <em>name</em>, not the value the name refers to. It is a statement about which variable slot the identifier is bound to, which is why the contents of an object bound with <code>const</code> remain as mutable as any other object's. The one thing <code>const</code> buys you is the guarantee that the identifier will still refer to the same object later in the function, which is enough to make code easier to reason about — but it is not immutability.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>They disagree because they answer different questions. <code>bag.b</code> reads the value of a property, and reading a property that does not exist yields <code>undefined</code> rather than throwing. <code>"b" in bag</code> asks whether the key is present at all.</p><p>The two only differ when a property exists <em>and</em> holds <code>undefined</code>, as in <code>{ b: undefined }</code>. Then <code>bag.b</code> is <code>undefined</code> and <code>"b" in bag</code> is <code>true</code>. That distinction matters when you merge configuration, because "not specified" and "specified as nothing" often need different handling.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="02-values-and-types">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/01-your-first-program" data-slug="01-your-first-program">← Your First Program</a><span></span></div></div></section></div>
+  </main>
+
+  <aside id="toc">
+    <div class="toc-title">On this page</div>
+    <div id="toc-list"></div>
+  </aside>
+</div>
+
+<script>
+var PART_NAMES = {"0": "Start Here", "1": "I · Foundations", "2": "II · The Language in Depth", "3": "III · Project 1 · Tasker, a Command-Line Vault", "4": "IV · TypeScript — Types That Earn Their Keep", "5": "V · Track A · Dispatch, a Node Web Service", "6": "VI · Track A · Storage, Sessions and Hardening", "7": "VII · Track B · Lumen, a Canvas Game", "8": "VIII · Inside the Runtime — How Node and the Engine Actually Work", "9": "IX · Architecture, Patterns and Design", "10": "X · Performance, Profiling and Scale", "11": "XI · Algorithms, Complexity and Data Structures", "12": "XII · Security and Hardening", "13": "XIII · Where Next"};
+const CHAPTERS = [{"slug": "00-how-to-use-this-book", "title": "How to Use This Book", "number": 0, "part": 0, "minutes": 30, "summary": "What this track teaches, why it teaches two languages instead of one, how to run every example, and what the word \"verified\" means on every page that follows.", "tags": ["orientation", "node", "typescript", "toolchain"], "toc": [{"level": 2, "id": "what-you-need", "text": "What you need"}, {"level": 2, "id": "two-languages-one-track", "text": "Two languages, one track"}, {"level": 2, "id": "what-verified-means-here", "text": "What \"verified\" means here"}, {"level": 2, "id": "running-the-examples-yourself", "text": "Running the examples yourself"}, {"level": 2, "id": "how-a-chapter-is-built", "text": "How a chapter is built"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}]}, {"slug": "01-your-first-program", "title": "Your First Program", "number": 1, "part": 1, "minutes": 45, "summary": "Run a Node program, print from it, read the arguments it was given, and report success or failure to whatever called it — the four things every command-line tool depends on.", "tags": ["node", "console", "typeof", "argv", "exit-codes"], "toc": [{"level": 2, "id": "running-a-file", "text": "Running a file"}, {"level": 3, "id": "what-consolelog-actually-does", "text": "What console.log actually does"}, {"level": 2, "id": "every-value-has-a-type-and-typeof-will-tell-you", "text": "Every value has a type, and typeof will tell you"}, {"level": 2, "id": "arguments-arrive-through-the-process", "text": "Arguments arrive through the process"}, {"level": 2, "id": "exit-codes-are-a-contract", "text": "Exit codes are a contract"}, {"level": 2, "id": "when-it-goes-wrong", "text": "When it goes wrong"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "02-values-and-types", "title": "Values and Types", "number": 2, "part": 1, "minutes": 50, "summary": "The seven primitives, the one structural type, why null and undefined are not the same thing, and the difference between copying a value and sharing an object — the distinction behind most bugs you will meet.", "tags": ["types", "typeof", "null", "undefined", "references", "const"], "toc": [{"level": 2, "id": "seven-primitives-and-one-structural-type", "text": "Seven primitives, and one structural type"}, {"level": 2, "id": "null-and-undefined-are-different-and-the-difference-is-a-convention", "text": "null and undefined are different, and the difference is a convention"}, {"level": 2, "id": "values-copy-objects-are-shared", "text": "Values copy; objects are shared"}, {"level": 2, "id": "const-does-not-make-an-object-immutable", "text": "const does not make an object immutable"}, {"level": 2, "id": "what-the-language-refuses-and-what-it-does-not", "text": "What the language refuses, and what it does not"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}];
+</script>
+<script>/* Shared site behaviour for every language book: routing, progress, search, highlighting. */
+(function () {
+  "use strict";
+
+  // Substituted per language by _build/build.py. Python keeps "python-mastery-v1" so
+  // progress made before the platform existed is not lost.
+  var STORE = "code-mastery-javascript-v1";
+
+  // The book's display name, as substituted into <title> by _build/build.py. Captured
+  // here because the router rewrites document.title on every navigation and needs the
+  // book name to put back. Shared file: never hardcode a language name in it.
+  var BOOK_TITLE = document.title;
+
+  var state = { done: {}, tasks: {}, theme: "light", last: null, collapsed: {} };
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+    Object.keys(state).forEach(function (k) { if (saved[k]) state[k] = saved[k]; });
+  } catch (e) { /* first visit */ }
+
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- theme ---------------- */
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    var b = $("#theme-btn");
+    if (b) b.textContent = state.theme === "dark" ? "Light" : "Dark";
+  }
+
+  /* ---------------- routing ---------------- */
+  function slugFromHash() {
+    var h = (location.hash || "").replace(/^#\/?/, "");
+    if (h && document.getElementById(h)) return h;
+    return (window.CHAPTERS[0] || {}).slug;
+  }
+
+  function show(slug, opts) {
+    opts = opts || {};
+    $$(".chapter").forEach(function (s) { s.hidden = s.dataset.slug !== slug; });
+    var section = document.getElementById(slug);
+    if (!section) return;
+
+    $$(".nav-link").forEach(function (a) { a.classList.toggle("active", a.dataset.slug === slug); });
+    var crumb = $("#crumb");
+    var meta = CHAPTERS.filter(function (c) { return c.slug === slug; })[0];
+    if (crumb && meta) {
+      crumb.textContent = (PART_NAMES[meta.part] || "") + (meta.number ? " · Ch " + meta.number : "");
+    }
+
+    // build the right-hand TOC
+    var toc = $("#toc-list");
+    if (toc) {
+      toc.innerHTML = (meta && meta.toc.length)
+        ? meta.toc.map(function (t) {
+            return '<a class="toc-link toc-' + t.level + '" href="#' + t.id + '">' + escapeHtml(t.text) + "</a>";
+          }).join("")
+        : "";
+    }
+    $$(".toc-link").forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var el = document.getElementById(a.getAttribute("href").slice(1));
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Highlight this chapter's code blocks on first view. Doing it lazily keeps the
+    // initial paint fast even though the book carries 1400+ code blocks.
+    var blocks = section.querySelectorAll(".code code");
+    for (var b = 0; b < blocks.length; b++) highlight(blocks[b]);
+
+    state.last = slug;
+    save();
+    document.body.classList.remove("nav-open");
+    if (!opts.keepScroll) window.scrollTo(0, 0);
+    // The book's own name, taken from the <title> the build already substituted.
+    // Do NOT hardcode a language here: this file is shared by every book.
+    document.title = (meta ? meta.title + " — " : "") + BOOK_TITLE;
+    syncDone(slug);
+    highlightToc();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------------- progress ---------------- */
+  function syncDone(slug) {
+    var btn = $('.done-btn[data-slug="' + slug + '"]');
+    if (btn) {
+      var isDone = !!state.done[slug];
+      btn.classList.toggle("done", isDone);
+      btn.textContent = isDone ? "✓ Completed — click to reset" : "Mark chapter complete";
+    }
+    var link = $('.nav-link[data-slug="' + slug + '"]');
+    if (link) link.classList.toggle("done", !!state.done[slug]);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var total = CHAPTERS.length || 1;
+    var n = Object.keys(state.done).filter(function (k) { return state.done[k]; }).length;
+    var pct = Math.round((n / total) * 100);
+    var fill = $("#progress-fill");
+    if (fill) fill.style.width = pct + "%";
+    var label = $("#progress-label");
+    if (label) label.textContent = n + " / " + total + " chapters";
+    var pctLabel = $("#progress-pct");
+    if (pctLabel) pctLabel.textContent = pct + "%";
+  }
+
+  /* ---------------- TOC scrollspy ---------------- */
+  function highlightToc() {
+    var links = $$(".toc-link");
+    if (!links.length) return;
+    var best = null;
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute("href").slice(1));
+      if (el && el.getBoundingClientRect().top <= 120) best = a;
+    });
+    links.forEach(function (a) { a.classList.toggle("active", a === best); });
+  }
+
+  /* ---------------- lightweight keyword highlighter ---------------- */
+  var KEYWORDS = {
+    python: "def class return if elif else for while in is not and or None True False lambda try except finally raise with as import from pass break continue yield global nonlocal assert del async await match case",
+    javascript: "const let var function return if else for while class new await async import from export try catch finally typeof instanceof",
+    sql: "SELECT FROM WHERE JOIN LEFT INNER GROUP BY ORDER LIMIT INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE PRIMARY KEY",
+    bash: "cd ls echo printf mkdir rm cp mv cat touch sleep kill wait trap make cc clang gcc pip python python3 git export source curl chmod grep sed awk",
+    // C keywords. `_Bool`/`_Static_assert` are C99/C11; bool/true/false come from
+    // <stdbool.h>. A language with no entry here gets no keyword colouring at all,
+    // so adding a book means adding its list.
+    c: "auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while _Bool _Static_assert bool true false NULL size_t",
+    // C++ keywords, including the ones with no C equivalent that this book teaches.
+    cpp: "alignas alignof and auto bool break case catch char class const constexpr const_cast continue decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept nullptr operator override private protected public register reinterpret_cast return short signed sizeof static static_cast struct switch template this throw true try typedef typename union unsigned using virtual void volatile while bool size_t",
+    html: "",
+  };
+
+  function highlight(node) {
+    if (node.dataset.hl === "1") return;
+    node.dataset.hl = "1";
+    var lang = (node.className.match(/language-([\w-]+)/) || [])[1] || "text";
+    var words = (KEYWORDS[lang] || "").split(" ");
+    if (!words.length) return;
+    var kw = new RegExp("\\b(" + words.join("|") + ")\\b", "g");
+    var src = node.textContent;
+
+    // Split into tokens in one pass: comments, strings, numbers, decorators, words.
+    var pattern = /(#[^\n]*|\/\/[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@[\w.]+)|\b(\d+\.?\d*)\b|([A-Za-z_]\w*)/g;
+    var out = "", last = 0, m;
+    function put(text, cls) {
+      out += cls ? '<span class="tok-' + cls + '">' + escapeHtml(text) + "</span>" : escapeHtml(text);
+    }
+    while ((m = pattern.exec(src)) !== null) {
+      put(src.slice(last, m.index));
+      last = m.index + m[0].length;
+      if (m[1]) put(m[0], "com");
+      else if (m[2]) put(m[0], "str");
+      else if (m[3]) put(m[0], "dec");
+      else if (m[4]) put(m[0], "num");
+      else if (m[5]) {
+        var followed = src[pattern.lastIndex] === "(";
+        var isKw = words.indexOf(m[0]) !== -1;
+        put(m[0], isKw ? "kw" : (followed ? "fn" : null));
+      }
+    }
+    put(src.slice(last));
+    node.innerHTML = out;
+  }
+
+  /* ---------------- search ---------------- */
+  function runSearch(q) {
+    var box = $("#results");
+    var nav = $("#nav");
+    q = (q || "").trim().toLowerCase();
+    if (q.length < 2) { box.innerHTML = ""; nav.style.display = ""; return; }
+    nav.style.display = "none";
+    var hits = [];
+    CHAPTERS.forEach(function (c) {
+      var hay = (c.title + " " + c.summary + " " + (c.tags || []).join(" ")).toLowerCase();
+      var idx = hay.indexOf(q);
+      if (idx === -1) return;
+      hits.push({ c: c, snippet: c.summary });
+    });
+    box.innerHTML = hits.length
+      ? hits.map(function (h) {
+          return '<a class="result" href="#/' + h.c.slug + '" data-slug="' + h.c.slug + '">' +
+            escapeHtml(h.c.title) + "<small>" + escapeHtml(h.c.summary.slice(0, 90)) + "</small></a>";
+        }).join("")
+      : '<div class="result">No matches.</div>';
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    applyTheme();
+
+    $("#theme-btn").addEventListener("click", function () {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(); save();
+    });
+
+    $("#menu-btn").addEventListener("click", function () {
+      document.body.classList.toggle("nav-open");
+    });
+
+    // collapsible parts
+    $$(".nav-part-btn").forEach(function (btn) {
+      var part = btn.parentNode;
+      var key = btn.textContent.trim();
+      if (state.collapsed[key]) part.classList.add("collapsed");
+      btn.addEventListener("click", function () {
+        part.classList.toggle("collapsed");
+        state.collapsed[key] = part.classList.contains("collapsed");
+        save();
+      });
+    });
+
+    $("#search").addEventListener("input", function (e) { runSearch(e.target.value); });
+
+    // navigation (delegated)
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest ? ev.target.closest("[data-slug]") : null;
+      if (a && (a.classList.contains("nav-link") || a.classList.contains("result") ||
+                a.classList.contains("pager-btn"))) {
+        location.hash = "#/" + a.dataset.slug;
+        return;
+      }
+      var copy = ev.target.closest ? ev.target.closest(".copy-btn") : null;
+      if (copy) {
+        var code = copy.closest(".code").querySelector("code");
+        var text = code ? code.textContent : "";
+        var done = function () {
+          copy.textContent = "Copied";
+          copy.classList.add("copied");
+          setTimeout(function () { copy.textContent = "Copy"; copy.classList.remove("copied"); }, 1200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      }
+    });
+
+    // mark complete
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".done-btn") : null;
+      if (!b) return;
+      var slug = b.dataset.slug;
+      state.done[slug] = !state.done[slug];
+      save(); syncDone(slug);
+    });
+
+    // exercise checkboxes
+    $$(".task-box").forEach(function (box, i) {
+      var key = box.closest(".chapter").dataset.slug + ":" + i;
+      box.checked = !!state.tasks[key];
+      box.addEventListener("change", function () { state.tasks[key] = box.checked; save(); });
+    });
+
+    window.addEventListener("hashchange", function () { show(slugFromHash()); });
+    window.addEventListener("scroll", highlightToc, { passive: true });
+    document.addEventListener("keydown", function (e) {
+      if (/input|textarea/i.test((e.target.tagName || ""))) return;
+      var i = CHAPTERS.findIndex(function (c) { return c.slug === slugFromHash(); });
+      if (e.key === "ArrowRight" && i < CHAPTERS.length - 1) location.hash = "#/" + CHAPTERS[i + 1].slug;
+      if (e.key === "ArrowLeft" && i > 0) location.hash = "#/" + CHAPTERS[i - 1].slug;
+      if (e.key === "/") { e.preventDefault(); $("#search").focus(); }
+    });
+
+    var start = (location.hash || "").replace(/^#\/?/, "");
+    show(document.getElementById(start) ? start : (state.last && document.getElementById(state.last)
+      ? state.last : CHAPTERS[0].slug), { keepScroll: false });
+    updateProgress();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else { init(); }
+})();
+</script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>
