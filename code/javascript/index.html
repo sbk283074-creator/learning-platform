@@ -332,7 +332,7 @@ td code { font-size: 12.8px; }
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
     </div>
-    <nav id="nav"><div class="nav-part"><button class="nav-part-btn" type="button"><span>Start Here</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/00-how-to-use-this-book" data-slug="00-how-to-use-this-book"><span class="nav-num">••</span><span class="nav-title">How to Use This Book</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div><div class="nav-part"><button class="nav-part-btn" type="button"><span>I · Foundations</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/01-your-first-program" data-slug="01-your-first-program"><span class="nav-num">01</span><span class="nav-title">Your First Program</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/02-values-and-types" data-slug="02-values-and-types"><span class="nav-num">02</span><span class="nav-title">Values and Types</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div></nav>
+    <nav id="nav"><div class="nav-part"><button class="nav-part-btn" type="button"><span>Start Here</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/00-how-to-use-this-book" data-slug="00-how-to-use-this-book"><span class="nav-num">••</span><span class="nav-title">How to Use This Book</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div><div class="nav-part"><button class="nav-part-btn" type="button"><span>I · Foundations</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/01-your-first-program" data-slug="01-your-first-program"><span class="nav-num">01</span><span class="nav-title">Your First Program</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/02-values-and-types" data-slug="02-values-and-types"><span class="nav-num">02</span><span class="nav-title">Values and Types</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/03-numbers" data-slug="03-numbers"><span class="nav-num">03</span><span class="nav-title">Numbers</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div></nav>
     <div id="results"></div>
   </aside>
 
@@ -621,7 +621,356 @@ console.log("defaults:", JSON.stringify(DEFAULTS));
 console.log("first   :", JSON.stringify(first));
 console.log("second  :", JSON.stringify(second));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">defaults: {"retries":3,"verbose":false}
 first   : {"retries":3,"verbose":true}
-second  : {"retries":3,"verbose":false}</code></pre></div><p><code>DEFAULTS</code> is unchanged after both calls, which is the property that matters: a module-level constant that any caller can mutate is not a constant in any useful sense. Chapter 9 takes the spread operator apart properly, including what happens when the same key appears on both sides.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 5</div><div class="callout-body"><p>Legal: <code>settings.theme = "light"</code>, <code>settings.locale = "en"</code>, and <code>delete settings.theme</code>. Illegal: <code>settings = {}</code> — reassigning the binding.</p><p><code>const</code> constrains the <em>name</em>, not the value the name refers to. It is a statement about which variable slot the identifier is bound to, which is why the contents of an object bound with <code>const</code> remain as mutable as any other object's. The one thing <code>const</code> buys you is the guarantee that the identifier will still refer to the same object later in the function, which is enough to make code easier to reason about — but it is not immutability.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>They disagree because they answer different questions. <code>bag.b</code> reads the value of a property, and reading a property that does not exist yields <code>undefined</code> rather than throwing. <code>"b" in bag</code> asks whether the key is present at all.</p><p>The two only differ when a property exists <em>and</em> holds <code>undefined</code>, as in <code>{ b: undefined }</code>. Then <code>bag.b</code> is <code>undefined</code> and <code>"b" in bag</code> is <code>true</code>. That distinction matters when you merge configuration, because "not specified" and "specified as nothing" often need different handling.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="02-values-and-types">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/01-your-first-program" data-slug="01-your-first-program">← Your First Program</a><span></span></div></div></section></div>
+second  : {"retries":3,"verbose":false}</code></pre></div><p><code>DEFAULTS</code> is unchanged after both calls, which is the property that matters: a module-level constant that any caller can mutate is not a constant in any useful sense. Chapter 9 takes the spread operator apart properly, including what happens when the same key appears on both sides.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 5</div><div class="callout-body"><p>Legal: <code>settings.theme = "light"</code>, <code>settings.locale = "en"</code>, and <code>delete settings.theme</code>. Illegal: <code>settings = {}</code> — reassigning the binding.</p><p><code>const</code> constrains the <em>name</em>, not the value the name refers to. It is a statement about which variable slot the identifier is bound to, which is why the contents of an object bound with <code>const</code> remain as mutable as any other object's. The one thing <code>const</code> buys you is the guarantee that the identifier will still refer to the same object later in the function, which is enough to make code easier to reason about — but it is not immutability.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>They disagree because they answer different questions. <code>bag.b</code> reads the value of a property, and reading a property that does not exist yields <code>undefined</code> rather than throwing. <code>"b" in bag</code> asks whether the key is present at all.</p><p>The two only differ when a property exists <em>and</em> holds <code>undefined</code>, as in <code>{ b: undefined }</code>. Then <code>bag.b</code> is <code>undefined</code> and <code>"b" in bag</code> is <code>true</code>. That distinction matters when you merge configuration, because "not specified" and "specified as nothing" often need different handling.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="02-values-and-types">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/01-your-first-program" data-slug="01-your-first-program">← Your First Program</a><a class="pager-btn next" href="#/03-numbers" data-slug="03-numbers">Numbers →</a></div></div></section><section class="chapter" id="03-numbers" data-slug="03-numbers" hidden><header class="chapter-head"><div class="chapter-eyebrow">Chapter 03 · 55 min</div><h1>Numbers</h1><p class="chapter-summary">Read a number in JavaScript as what it actually is — a 64-bit double — so you can predict why 0.1 + 0.2 is not 0.3, which integers silently round, when BigInt is the right tool, and how NaN defeats the equality test you just wrote.</p><div class="chips"><span class="chip">numbers</span><span class="chip">ieee754</span><span class="chip">bigint</span><span class="chip">nan</span><span class="chip">parsing</span></div></header><div class="chapter-body"><p>Every number in JavaScript is a 64-bit floating-point value, and there is exactly one type for all of them. That single decision explains a set of behaviours that otherwise look like defects: the sum of two tenths is not three tenths, the integer 9007199254740993 does not exist, and <code>NaN</code> is not equal to itself. None of these is a bug you can report — they are the arithmetic you are actually using. Getting the model right costs one chapter and saves an afternoon.</p><h2 id="one-type-and-it-is-a-double">One type, and it is a double</h2><p>Start with the fact that removes the most confusion: there is no integer type to convert to.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// JavaScript has exactly one number type. There is no int, no float,
+// no double, no long. Every numeric literal you write is the same type.
+console.log(typeof 42, typeof 42.5, typeof -0, typeof 1e100);
+
+// So division is never integer division, and 7 / 2 is not 3.
+console.log(7 / 2, 6 / 2, 1 / 3);
+
+// 42.0 and 42 are the same value, and both are integers in the only
+// sense that matters here: they have no fractional part.
+console.log(Number.isInteger(42), Number.isInteger(42.5), Number.isInteger(42.0));
+
+// Every numeric literal is a 64-bit IEEE 754 double, which means every
+// whole number above 2^53 is a guess. A later section is about that gap.
+console.log(2 ** 53, Number.MAX_SAFE_INTEGER);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">number number number number
+3.5 3 0.3333333333333333
+true false true
+9007199254740992 9007199254740991</code></pre></div><p>All four literals report <code>number</code>, including <code>1e100</code>. Division is never integer division, so <code>7 / 2</code> is <code>3.5</code> and <code>6 / 2</code> is <code>3</code> — the same type in both cases.</p><p><code>Number.isInteger(42.0)</code> is <code>true</code> for the same reason. <code>42.0</code> and <code>42</code> are not two values that happen to compare equal; they are one value written two ways, so "is this an integer" is a question about the <em>value</em> and not its type.</p><p>The last line is the doorway to everything below. <code>2 ** 53</code> is <code>9007199254740992</code>, but <code>Number.MAX_SAFE_INTEGER</code> is one less, because the fraction field has 52 bits.</p><h2 id="why-01-02-is-not-03">Why <code>0.1 + 0.2</code> is not <code>0.3</code></h2><p>A double is three fields: one sign bit, eleven exponent bits and fifty-two fraction bits. The fraction is a sum of negative powers of two, so a number whose denominator is a power of two is stored exactly, and a number whose denominator has any other prime factor is not. Ten is <code>2 × 5</code>, so one tenth cannot be written as a finite binary fraction — exactly as one third cannot be written as a finite decimal fraction. What you get is the nearest double.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// A double stores a sign, an 11-bit exponent and a 52-bit fraction. A
+// fraction with a denominator that is a power of two is exact. 0.1 has a
+// denominator of 10, which is 2 x 5, so it is not exact -- it is the
+// closest double to 0.1 and nothing more.
+console.log(0.1 + 0.2);
+console.log(0.1 + 0.2 === 0.3);
+
+// toFixed(20) is the microscope: it prints the double that is actually
+// stored, to more digits than the shortest round-trip form shows.
+console.log((0.1).toFixed(20));
+console.log((0.2).toFixed(20));
+console.log((0.3).toFixed(20));
+
+// Whole numbers are exact while they fit. 0.5, 0.25 and 0.125 are exact
+// because their denominators are powers of two.
+console.log(0.5 + 0.25, 0.5 + 0.25 === 0.75);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">0.30000000000000004
+false
+0.10000000000000000555
+0.20000000000000001110
+0.29999999999999998890
+0.75 true</code></pre></div><p><code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>, and the comparison against <code>0.3</code> is <code>false</code>. The <code>toFixed(20)</code> lines are the microscope: they print the stored double to more digits than the shortest round-trip form shows, so you can see the error sitting in the last places. <code>0.1</code> is a hair above one tenth, <code>0.3</code> is a hair below three tenths, and two errors in the same direction do not cancel.</p><p>The last line is the control. <code>0.5 + 0.25</code> is exactly <code>0.75</code>, because both denominators are powers of two. Floating-point is not unreliable; it is exact on a set of values that is dense in some places and sparse in others.</p><h2 id="comparing-floats">Comparing floats</h2><p>If <code>===</code> is the wrong question, the right one is "are these closer together than the noise floor".</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The error in 0.1 + 0.2 is one unit in the last place, roughly. So the
+// test for "these are the same number" is "are they closer together than
+// the noise floor", not "are they equal".
+const sum = 0.1 + 0.2;
+const expected = 0.3;
+
+console.log(sum - expected);
+console.log(Math.abs(sum - expected) &lt; Number.EPSILON);
+
+// Number.EPSILON is the gap between 1 and the next double up. It is the
+// smallest relative difference two doubles can have at that magnitude.
+console.log(Number.EPSILON);
+console.log(1 + Number.EPSILON &gt; 1);
+console.log(1 + Number.EPSILON / 2 &gt; 1);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">5.551115123125783e-17
+true
+2.220446049250313e-16
+true
+false</code></pre></div><p>The difference is about <code>5.55e-17</code>, and <code>Number.EPSILON</code> is about <code>2.22e-16</code>, so the tolerance test succeeds. <code>Number.EPSILON</code> is the gap between <code>1</code> and the next double up. The last two lines show it working: adding a full epsilon to <code>1</code> changes the value, and adding half of one does not.</p><div class="callout callout-warning"><div class="callout-head"><span class="callout-icon">▲</span>A scaled epsilon, not a constant one</div><div class="callout-body"><p><code>Math.abs(a - b) &lt; Number.EPSILON</code> is only correct when <code>a</code> and <code>b</code> are near 1, because epsilon is a <em>relative</em> gap. Near a million the absolute noise is around <code>1e-10</code>, and a constant epsilon would call two different numbers equal. Scale it: <code>Math.abs(a - b) &lt;= Number.EPSILON * Math.max(Math.abs(a), Math.abs(b))</code>. And for money, skip the tolerance and use integers, as the scenario below does.</p></div></div><p>TypeScript does not rescue you here, and it is worth being precise about why, because "use TypeScript and stop worrying about this" is a common and wrong belief.</p><div class="code" data-lang="ts" data-cmd="run"><div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-ts">// TypeScript's number type is JavaScript's number type. It cannot tell
+// you that this comparison is false, because both sides are number and
+// the type is the same on both sides. Types catch the wrong *kind* of
+// value, never the wrong *representation* of the right kind.
+const sum: number = 0.1 + 0.2;
+const expected: number = 0.3;
+
+console.log(sum);
+console.log(sum === expected);
+console.log(Number.isInteger(sum));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">0.30000000000000004
+false
+false</code></pre></div><p>Both sides are <code>number</code>. The checker catches a value of the wrong <em>kind</em> — a string where a number belongs — and does that well. A wrong <em>representation</em> of the right kind is invisible to it, because at the level of types nothing is wrong. Types eliminate one class of bug; this chapter's runtime model eliminates another.</p><h2 id="the-integers-that-do-not-fit">The integers that do not fit</h2><p>With 52 fraction bits you get 53 bits of integer precision, and that is the whole budget.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// 2^53 - 1 is the largest integer a double can hold with every integer
+// below it also representable. Past it the gaps between representable
+// numbers become wider than 1.
+console.log(Number.MAX_SAFE_INTEGER);
+console.log(2 ** 53);
+console.log(Number.isSafeInteger(Number.MAX_SAFE_INTEGER));
+console.log(Number.isSafeInteger(2 ** 53));
+
+// So these two different expressions are the same number. The addition
+// did not overflow; it rounded to the nearest representable value, which
+// is the value it already had.
+console.log(Number.MAX_SAFE_INTEGER + 1);
+console.log(Number.MAX_SAFE_INTEGER + 2);
+console.log(Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2);
+
+// And this literal cannot be stored at all. It is not a syntax error and
+// it is not Infinity. It is quietly the wrong number.
+console.log(9007199254740993);
+console.log(9007199254740993 === 9007199254740992);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">9007199254740991
+9007199254740992
+true
+false
+9007199254740992
+9007199254740992
+true
+9007199254740992
+true</code></pre></div><p><code>Number.MAX_SAFE_INTEGER</code> is <code>2^53 - 1</code>, the largest integer <code>n</code> such that every integer up to <code>n</code> is representable and <code>n + 1</code> is distinct from <code>n</code>. Past it the spacing between representable values exceeds one, so consecutive integers collide.</p><p>The middle three lines are the collision. <code>MAX_SAFE_INTEGER + 1</code> and <code>MAX_SAFE_INTEGER + 2</code> are the same number, and they compare equal. Nothing overflowed and nothing threw; each addition rounded to the nearest representable value, which was the one it already had.</p><p>The last pair is worse, because it does not look like arithmetic at all. The literal <code>9007199254740993</code> is read by the parser, rounded, and stored as <code>9007199254740992</code>. A number that is wrong on the line it was written on is hard to see in review.</p><p><code>Number.isSafeInteger</code> is the guard: <code>true</code> only for integers inside the dense range, and therefore the right assertion before you handle an identifier, a microsecond timestamp, or a counter that could grow.</p><h2 id="bigint-when-the-integers-really-do-not-fit">BigInt, when the integers really do not fit</h2><p><code>BigInt</code> is arbitrary-precision integer arithmetic. It is a distinct type with its own arithmetic, not a bigger double.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// A BigInt is an arbitrary-precision integer. Write it with a trailing n,
+// or call BigInt(). It is a different type, not a bigger double.
+const huge = 9007199254740993n;
+
+console.log(huge);
+console.log(huge + 1n);
+console.log(typeof huge);
+console.log(2n ** 64n);
+console.log(2n ** 128n);
+
+// Comparison against a number works, because there is nothing to lose.
+console.log(huge &gt; Number.MAX_SAFE_INTEGER);
+
+// A double can hold 2^53 exactly. Add one as a BigInt and you reach the
+// value a double cannot.
+console.log(BigInt(9007199254740992) + 1n);
+console.log(Number(huge));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">9007199254740993n
+9007199254740994n
+bigint
+18446744073709551616n
+340282366920938463463374607431768211456n
+true
+9007199254740993n
+9007199254740992</code></pre></div><p>Write a literal with a trailing <code>n</code>, or call <code>BigInt(...)</code>. <code>9007199254740993n</code> holds all sixteen digits, <code>2n ** 128n</code> is exact, and <code>console.log</code> prints the <code>n</code> suffix so you can tell the two types apart in output. Comparison against a <code>number</code> works, because comparing cannot lose information.</p><p>The last two lines are the important pair. <code>BigInt(9007199254740992) + 1n</code> is exactly <code>9007199254740993n</code>, so the arithmetic is recoverable — but <code>Number(huge)</code> is <code>9007199254740992</code>, because converting back re-applies the rounding. BigInt does not make <code>number</code> bigger; it gives you somewhere else to do the arithmetic.</p><h2 id="bigint-and-number-do-not-mix"><code>BigInt</code> and <code>number</code> do not mix</h2><p>Here is a mistake you will make within the first hour of using BigInt.</p><div class="code" data-lang="javascript" data-cmd="bad"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// BigInt and number are separate types with separate arithmetic. There is
+// no implicit conversion in either direction, because either conversion
+// would silently lose information in some cases.
+const total = 1n + 1;
+console.log(total);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">TypeError: Cannot mix BigInt and other types, use explicit conversions</code></pre></div><p>Node refuses at runtime, with <code>TypeError: Cannot mix BigInt and other types, use explicit conversions</code>. The refusal is deliberate. Either implicit direction would be wrong in some case: converting <code>number</code> to <code>BigInt</code> silently truncates a fraction, and converting <code>BigInt</code> to <code>number</code> silently rounds above <code>2^53</code>. Rather than pick one, the language makes you write <code>BigInt(x)</code> or <code>Number(x)</code> and take responsibility for the loss.</p><p>In TypeScript, the same one-line mistake never reaches runtime.</p><div class="code" data-lang="ts" data-cmd="bad"><div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-ts">// The same mistake, caught before the program ever runs. TypeScript knows
+// bigint and number are different types and refuses the operator outright.
+const total: bigint = 1n + 1;
+console.log(total);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Main.ts(3,23): error TS2365: Operator '+' cannot be applied to types '1n' and '1'.</code></pre></div><p>The message names the <em>literal</em> types, <code>'1n'</code> and <code>'1'</code>, because TypeScript narrowed the operands before looking at the operator. <code>tsc</code> exits non-zero and prints nothing else. This is the pairing the whole book is built on: the runtime tells you what went wrong on the line that ran, and the checker tells you before the program starts.</p><h2 id="nan-and-the-equality-test-that-cannot-work"><code>NaN</code>, and the equality test that cannot work</h2><p><code>NaN</code> is a value of type <code>number</code> meaning "this arithmetic had no numeric answer". It is produced by <code>0 / 0</code>, by <code>Math.sqrt(-1)</code>, and by any failed string-to-number conversion.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// NaN is a number-type value meaning "this arithmetic had no numeric
+// answer". It is the only value in the language that is not equal to
+// itself, which makes it un-findable with ===.
+console.log(NaN);
+console.log(typeof NaN);
+console.log(NaN === NaN, NaN !== NaN);
+
+// Three ordinary ways to make one: a bad division, a bad root, and a
+// failed string-to-number conversion.
+console.log(0 / 0, Math.sqrt(-1), Number("hello"));
+
+// Object.is is the same-value test. It is true for NaN, and it separates
+// +0 from -0, which === does not.
+console.log(Object.is(NaN, NaN));
+
+// indexOf uses ===, so it cannot find a NaN; includes uses same-value
+// semantics, so it can.
+console.log([NaN].indexOf(NaN), [NaN].includes(NaN));
+
+// Number.isNaN asks the right question: is this value the NaN value?
+// The global isNaN asks a different one: does this coerce to NaN?
+console.log(Number.isNaN(NaN), Number.isNaN("hello"), Number.isNaN(undefined));
+console.log(isNaN("hello"), isNaN(undefined), isNaN(""));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">NaN
+number
+false true
+NaN NaN NaN
+true
+-1 true
+true false false
+true true false</code></pre></div><p><code>typeof NaN</code> is <code>"number"</code>, which surprises people until they read <code>NaN</code> as "not a number" the <em>value</em> rather than the <em>type</em>. It is what arithmetic returns when it cannot return a number, and it needs a type.</p><p><code>NaN === NaN</code> is <code>false</code>, as IEEE 754 requires. <code>Object.is</code> is the same-value test and reports <code>true</code>. The consequence for collections is the next line: <code>indexOf</code> uses <code>===</code>, so it cannot find a <code>NaN</code> and returns <code>-1</code>, while <code>includes</code> uses same-value semantics and finds it.</p><p>Then the two functions that look interchangeable and are not. <code>Number.isNaN</code> asks "is this the NaN value" and answers <code>false</code> for <code>"hello"</code>. The global <code>isNaN</code> asks "does this coerce to NaN" and answers <code>true</code>, because <code>Number("hello")</code> is <code>NaN</code>. Use <code>Number.isNaN</code>.</p><h2 id="infinity-and-the-two-zeros">Infinity, and the two zeros</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The three values that are not ordinary numbers.
+console.log(1 / 0, -1 / 0, 0 / 0);
+console.log(Number.isFinite(Infinity), Number.isFinite(1 / 0));
+
+// There are two zeros. They compare equal but behave differently, and
+// Object.is is the only built-in test that separates them.
+console.log(0 === -0);
+console.log(Object.is(0, -0));
+console.log(1 / 0 === Infinity, 1 / -0 === -Infinity);
+
+// Both of these produce the negative zero that === cannot see.
+console.log(Object.is(-1 * 0, -0), Object.is(Math.round(-0.5), -0));
+
+// Infinity absorbs anything finite, so Infinity + 1 is still Infinity.
+// NaN contaminates instead: subtracting two infinities yields a NaN.
+console.log(Infinity + 1, Infinity - Infinity, Infinity * 0);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Infinity -Infinity NaN
+false false
+true
+false
+true true
+true true
+Infinity NaN NaN</code></pre></div><p><code>1 / 0</code> is <code>Infinity</code> rather than an error, because IEEE 754 defines it that way. <code>0 / 0</code> is <code>NaN</code>, and <code>Infinity - Infinity</code> is <code>NaN</code> too — infinities do not cancel into a number. <code>Number.isFinite</code> is the test for "an ordinary value", and it is <code>false</code> for both infinities and for <code>NaN</code>.</p><p>There are two zeros, and <code>===</code> cannot see the difference. <code>0 === -0</code> is <code>true</code>, but <code>Object.is(0, -0)</code> is <code>false</code>, and <code>1 / -0</code> is <code>-Infinity</code>. The sixth line shows where negative zero comes from: <code>-1 * 0</code> and <code>Math.round(-0.5)</code> both produce it. It is almost always harmless, and worth knowing about for the day it is not.</p><h2 id="reading-numbers-out-of-text">Reading numbers out of text</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Number() converts a whole string or gives up. It trims whitespace and
+// understands the usual numeric prefixes.
+console.log(Number("42"), Number("  42  "), Number("42px"));
+console.log(Number(""), Number(" "), Number("0x1f"), Number("1e3"));
+
+// parseInt and parseFloat read as far as they can and then stop, which is
+// a different contract: a valid prefix is enough to succeed.
+console.log(parseInt("42px"), parseFloat("3.5rem"), parseFloat("1e3"));
+console.log(parseInt("0x1f"), parseInt("1f", 16), parseInt("11111111", 2));
+
+// Always pass the radix. Without it a leading 0x means hex and everything
+// else is decimal -- a rule that is easy to misremember, and the reason
+// the second argument is not optional in careful code.
+console.log(parseInt("08"), parseInt("08", 8), parseInt("08", 10));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">42 42 NaN
+0 0 31 1000
+42 3.5 1000
+31 31 255
+8 0 8</code></pre></div><p><code>Number</code> converts the <em>whole</em> string or fails. It trims whitespace, so <code>Number("  42  ")</code> is <code>42</code>, and it returns <code>NaN</code> for <code>Number("42px")</code>. <code>Number("")</code> and <code>Number(" ")</code> are both <code>0</code> — a special case worth remembering, because an empty form field is a likely input.</p><p><code>parseInt</code> and <code>parseFloat</code> read as far as they can and then stop, so a valid prefix is enough. That is what you want when you are reading <code>12px</code> out of a stylesheet, and exactly wrong when you are validating user input, because <code>"42abc"</code> passes.</p><p>The radix argument is not optional in careful code. <code>parseInt("08")</code> happens to be <code>8</code> in modern engines, but <code>parseInt("08", 8)</code> is <code>0</code> — it parses the leading <code>0</code>, then stops at <code>8</code>, which is not an octal digit. A leading <code>0x</code> still means hexadecimal without a radix. Passing the radix every time removes a rule you would otherwise have to remember.</p><p>Numbers convert the other way too, and the radix argument works there as well.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// toString takes a radix, which makes base conversion a one-liner.
+console.log((255).toString(16));
+console.log((255).toString(2));
+console.log((255).toString(36));
+console.log((0.5).toString(2));
+
+// parseInt is the inverse, and a round trip through base 36 is how short
+// URL-safe identifiers are usually made.
+console.log(parseInt("ff", 16), parseInt("11111111", 2), parseInt("73", 36));
+
+// Past 1e21 the default printing switches to exponential form. That is a
+// display decision -- but this value is also far above 2^53, so the double
+// has genuinely been rounded, and toFixed(0) does not expand it back.
+console.log(1e21);
+console.log(123456789012345678901234567890);
+console.log((123456789012345678901234567890).toFixed(0));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">ff
+11111111
+73
+0.1
+255 255 255
+1e+21
+1.2345678901234568e+29
+1.2345678901234568e+29</code></pre></div><p><code>toString(radix)</code> covers bases 2 to 36, and <code>(0.5).toString(2)</code> is <code>"0.1"</code> — the binary fraction you would write by hand. Round-tripping through base 36 is how short URL-safe identifiers are usually generated.</p><p>The last three lines show two separate things. At <code>1e21</code> and above, printing switches to exponential form — that part is only formatting. But <code>123456789012345678901234567890</code> is also far above <code>2^53</code>, so the stored double has genuinely been rounded to <code>1.2345678901234568e+29</code>, and <code>toFixed(0)</code> does not expand it back into the digits you wrote. Exponential output is a hint that a value is large, not proof that it survived intact.</p><div class="callout callout-scenario"><div class="callout-head"><span class="callout-icon">◈</span>The invoice that was one cent short</div><div class="callout-body"><p>A metered service bills by usage: 1,000 units at $0.008575 each. The exact line total is $8.575, and the company's rule is to round half-up, so the customer should be charged 858 cents. The code does the obvious thing — holds the rate as a floating-point dollar amount, multiplies, and converts to cents with <code>Math.round(total * 100)</code>.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// A metered service bills 1,000 units at $0.008575 each. The exact line
+// total is $8.575, which rounds half-up to $8.58 -- 858 cents.
+const rate = 0.008575;
+const units = 1000;
+
+// The double nearest to 0.008575 is a hair below it, and multiplying by
+// 1,000 does not repair that. The product prints as 8.575; it is not.
+const lineTotal = rate * units;
+console.log(lineTotal);
+console.log(lineTotal * 100);
+
+// So the customer is charged 857 cents. One cent short, on every invoice,
+// for as long as nobody reconciles the two systems.
+console.log(Math.round(lineTotal * 100));
+
+// Adding a cent ten times does not reach ten cents either.
+let cents = 0;
+for (let i = 0; i &lt; 10; i += 1) cents += 0.01;
+
+console.log(cents);
+console.log(cents === 0.1);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">8.575
+857.4999999999999
+857
+0.09999999999999999
+false</code></pre></div><p><code>lineTotal</code> prints as <code>8.575</code> and is not <code>8.575</code>. Multiply by 100 and the error surfaces: <code>857.4999999999999</code>, which rounds to <code>857</code>. The customer is undercharged by a cent on every invoice at this rate. The second half of the output is the same disease in a smaller dose — adding a cent ten times gives <code>0.09999999999999999</code>, so the accumulated total is not even equal to a tenth of a dollar.</p><p>Nothing here is exotic. The rate came from a pricing table, the arithmetic is two operations, and the bug is a systematic one-cent error that a reconciliation report finds months later.</p><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Solution</div><div class="callout-body"><p>Stop doing arithmetic in dollars. Pick the smallest unit you will ever need and hold every value as a whole number of it — here, micro-dollars — then convert once, at the boundary, with an explicit rounding rule.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The rate is stored in micro-dollars -- millionths of a dollar -- so
+// every value in the pipeline stays a whole number.
+const rateMicros = 8575; // $0.008575
+const units = 1000;
+
+const totalMicros = rateMicros * units;
+console.log(totalMicros);
+
+// One conversion, one rounding rule, applied exactly once. Adding 5,000
+// micros before the floor is half-up written in integers.
+const cents = Math.floor((totalMicros + 5000) / 10000);
+console.log(cents);
+console.log((cents / 100).toFixed(2));
+
+// The same loop, in cents, lands exactly where it should.
+let acc = 0;
+for (let i = 0; i &lt; 10; i += 1) acc += 1;
+
+console.log(acc, acc === 10);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">8575000
+858
+8.58
+10 true</code></pre></div><p>Every value in the pipeline is an integer, so there is nothing to round until the single division at the end, and <code>Math.floor((totalMicros + 5000) / 10000)</code> is half-up written in integers: add half a unit before truncating. The result is <code>858</code> cents, <code>$8.58</code>, and the same for every run on every machine.</p><p>The choice of unit is the design decision: pick the one that makes the <em>smallest</em> quantity in your domain an integer, and never mix units in one expression. Cents suffice for retail; fractional-cent rates need micro-dollars.</p></div></div></div></div><div class="callout callout-pitfall"><div class="callout-head"><span class="callout-icon">!</span>Three rounding functions that do not do what the name says</div><div class="callout-body"><p><code>toFixed</code> looks like the money tool and is not one.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// toFixed rounds the double you actually have, not the decimal you wrote.
+// 1.005 is not 1.005 in binary; it is a hair below it, so it rounds down.
+console.log((1.005).toFixed(2));
+console.log((1.005).toFixed(20));
+
+// It also returns a string. The type is the easy half of the trap; the
+// rounding is the half that reaches production.
+console.log(typeof (1.5).toFixed(0));
+console.log((1.5).toFixed(0), (2.5).toFixed(0));
+
+// Math.round breaks ties toward +Infinity, so it is not symmetric about
+// zero. Both of these are "half", and they go opposite ways.
+console.log(Math.round(2.5), Math.round(-2.5));
+
+// parseInt takes a string, so a number is stringified first. Below 1e-6
+// that string is in exponential form, and parseInt reads the mantissa.
+console.log((0.0000005).toString());
+console.log(parseInt(0.0000005));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">1.00
+1.00499999999999989342
+string
+2 3
+3 -2
+5e-7
+5</code></pre></div><p><code>(1.005).toFixed(2)</code> returns <code>"1.00"</code>, not <code>"1.01"</code>. The reason is the same binary error as everywhere else: <code>1.005</code> is stored a hair <em>below</em> 1.005, so rounding to two places rounds down. The second line shows the stored value at full precision. <code>toFixed</code> rounds the double you have, never the decimal you wrote — which is why it is the wrong tool for prices, where the decimal you wrote is the number that matters.</p><p>It also returns a <code>string</code>. <code>typeof (1.5).toFixed(0)</code> is <code>"string"</code>, so <code>total.toFixed(2) + tax</code> is string concatenation and the <code>+</code> will not warn you.</p><p><code>Math.round</code> is asymmetric: it breaks ties toward positive infinity, so <code>Math.round(2.5)</code> is <code>3</code> and <code>Math.round(-2.5)</code> is <code>-2</code>. A refund and a charge of the same magnitude can round opposite ways, which is how a ledger stops balancing.</p><p>And <code>parseInt</code> takes a string, so a number argument is stringified first. Below <code>1e-6</code> that string is in exponential form, so <code>parseInt(0.0000005)</code> reads <code>"5e-7"</code>, parses the <code>5</code>, and stops at the <code>e</code>. The answer is <code>5</code>. <code>parseInt</code> is for strings; use <code>Math.trunc</code> or <code>Math.floor</code> for numbers.</p></div></div><h2 id="key-takeaways">Key takeaways</h2><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>There is one number type</strong>, a 64-bit IEEE 754 double. Integers and floats are the same type, so</li></ul><p>there is nothing to convert between and no integer division.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>A fraction with a power-of-two denominator is exact; anything else is the nearest double.</strong></li></ul><p><code>0.1 + 0.2</code> is <code>0.30000000000000004</code> and never equal to <code>0.3</code>.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Compare floats with a scaled tolerance</strong>, not <code>===</code> — and for money, do not use floats at all.</li><li class="ul-item" style="margin-left:0.0rem"><strong>Integers are exact only up to <code>Number.MAX_SAFE_INTEGER</code></strong> (<code>2^53 - 1</code>). Past it,</li></ul><p><code>MAX_SAFE_INTEGER + 1 === MAX_SAFE_INTEGER + 2</code>, and a too-large literal is silently rounded. <code>Number.isSafeInteger</code> is the guard.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>BigInt</code> is a separate type</strong>, not a wider double. It does not mix with <code>number</code> implicitly:</li></ul><p><code>1n + 1</code> throws at runtime and is rejected by <code>tsc</code> before that.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>NaN !== NaN</code>.</strong> Use <code>Object.is</code> for same-value equality and <code>Number.isNaN</code> — never the global</li></ul><p><code>isNaN</code> — to test for it.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>Number()</code> converts the whole string or fails; <code>parseInt</code> accepts a prefix.</strong> Always pass the</li></ul><p>radix to <code>parseInt</code>.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>toFixed</code> rounds the stored double, returns a string, and prints exponential form at <code>1e21</code>.</strong></li></ul><p><code>Math.round</code> breaks ties toward <code>+Infinity</code>, so it is not symmetric about zero.</p><h2 id="practice">Practice</h2><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Predict, before running anything, what these print: <code>0.1 + 0.2</code>, <code>0.1 + 0.2 === 0.3</code>,</span></label></li></ul><p><code>Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2</code>, <code>Number.isNaN("hello")</code> beside <code>isNaN("hello")</code>, and <code>0.1 + 0.7</code>. Then check which predictions were wrong.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write <code>roundTo(value, places)</code> and test it on <code>1.005</code>, <code>2.675</code>, <code>0.1 + 0.2</code> and <code>1.0049</code> at two</span></label></li></ul><p>places. Say in one sentence what the helper does <em>not</em> fix.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Show that <code>9007199254740993</code> and <code>9007199254740993n</code> are different numbers. Prove it with an</span></label></li></ul><p>equality test, and show what <code>Number(bigint)</code> and <code>BigInt(number)</code> each do to the value.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write <code>parseMoney(text)</code> that turns <code>"19.99"</code>, <code>"4.9"</code>, <code>"25"</code> and <code>"-0.05"</code> into whole cents</span></label></li></ul><p>without doing floating-point arithmetic on the value, and sum the first three.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Find a value for which <code>Number.isNaN</code> and the global <code>isNaN</code> disagree. Print both results and</span></label></li></ul><p>explain which one you would ship.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Without running it first, work out how many cents 1,000 units at $0.008575 comes to under a</span></label></li></ul><p>half-up rule, and then explain in three sentences why the naive <code>Math.round(total * 100)</code> version gets it wrong.</p><h2 id="solutions">Solutions</h2><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 1</div><div class="callout-body"><p>The last four are the ones that catch people: the safe-integer collision is <code>true</code> rather than a larger number, the two <code>NaN</code> tests disagree, and <code>0.1 + 0.7</code> misses its target as well.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 1: five expressions, predicted first and then measured.
+console.log(0.1 + 0.2);
+console.log(0.1 + 0.2 === 0.3);
+console.log(Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2);
+console.log(Number.isNaN("hello"), isNaN("hello"));
+console.log(0.1 + 0.7);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">0.30000000000000004
+false
+true
+false true
+0.7999999999999999</code></pre></div><p><code>0.1 + 0.7</code> is <code>0.7999999999999999</code>, so the error does not require three terms or a loop. Note that <code>Number.isNaN("hello")</code> is <code>false</code> while <code>isNaN("hello")</code> is <code>true</code> — the first asks whether the value <em>is</em> <code>NaN</code>, the second whether it <em>coerces</em> to <code>NaN</code>.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 2</div><div class="callout-body"><p>Nudge toward the nearest representable value before rounding, so a value stored a hair below a half rounds the way the decimal you wrote would.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 2: a rounding helper. Nudging by Number.EPSILON before
+// rounding fixes the common cases, but it is a patch and not a cure --
+// for money the cure is integer cents, shown in the scenario above.
+function roundTo(value, places) {
+  const factor = 10 ** places;
+  return Math.round((value + Number.EPSILON) * factor) / factor;
+}
+
+console.log(roundTo(1.005, 2));
+console.log(roundTo(2.675, 2));
+console.log(roundTo(0.1 + 0.2, 2));
+console.log(roundTo(1.0049, 2));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">1.01
+2.68
+0.3
+1</code></pre></div><p><code>1.005</code> and <code>2.675</code> both round up now, which they did not before. What it does not fix is scale: <code>Number.EPSILON</code> is the right nudge near 1 and far too small near a million, where the absolute gap between doubles is larger. It is a patch over a representation choice; the honest fix for money is the integer pipeline above.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 3</div><div class="callout-body"><p>The literal is rounded on the way in; the BigInt is not.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 3: the integer that does not fit in a double, and the type
+// that holds it exactly.
+const asNumber = 9007199254740993;
+const asBigInt = 9007199254740993n;
+
+console.log(asNumber);
+console.log(asBigInt);
+
+// Converting the rounded double back to a BigInt does not recover the
+// digits that were lost on the way in.
+console.log(BigInt(asNumber) === asBigInt);
+console.log(asBigInt - 1n);
+
+console.log(Number.isSafeInteger(asNumber));
+console.log(Number.isSafeInteger(Number(asBigInt)));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">9007199254740992
+9007199254740993n
+false
+9007199254740992n
+false
+false</code></pre></div><p><code>9007199254740993</code> is stored as <code>9007199254740992</code>, so <code>BigInt(asNumber)</code> cannot recover the digit — the information was gone before the conversion. <code>Number(asBigInt)</code> rounds again on the way out, and <code>Number.isSafeInteger</code> is <code>false</code> on both sides of the round trip. The two types are not two views of one value; they hold different values.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 4</div><div class="callout-body"><p>Split the string and build the integer from its parts. No floating-point value is ever constructed.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 4: parse a decimal price string into whole cents, without ever
+// doing floating-point arithmetic on the value. Splitting the string and
+// working in integers is what makes this exact.
+function parseMoney(text) {
+  const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(text.trim());
+  if (m === null) throw new Error(`not a price: ${text}`);
+  const [, sign, whole, frac = ""] = m;
+  const cents = Number(whole) * 100 + Number(frac.padEnd(2, "0"));
+  return sign === "-" ? -cents : cents;
+}
+
+console.log(parseMoney("19.99"));
+console.log(parseMoney("4.9"));
+console.log(parseMoney("25"));
+console.log(parseMoney("-0.05"));
+console.log(parseMoney("19.99") + parseMoney("4.99") + parseMoney("25"));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">1999
+490
+2500
+-5
+4998</code></pre></div><p>The regex captures the sign, the whole part and up to two fractional digits, and <code>padEnd(2, "0")</code> turns <code>"9"</code> into <code>"90"</code> — so <code>"4.9"</code> is 490 cents rather than 49 or 4900. <code>"25"</code> has no fractional group, and the default <code>""</code> handles that. <code>"-0.05"</code> is <code>-5</code>. The three prices sum to <code>4998</code>, and every intermediate value was an integer, so there was nothing to round.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 5</div><div class="callout-body"><p>They disagree whenever the value is not a number to begin with, because only the global coerces.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 5: the two NaN tests disagree exactly when the value is not a
+// number to begin with. Number.isNaN is the one you want.
+const values = ["hello", "", undefined, null, NaN, 0];
+
+for (const v of values) {
+  console.log(typeof v, Number.isNaN(v), isNaN(v));
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">string false true
+string false false
+undefined false true
+object false false
+number true true
+number false false</code></pre></div><p><code>Number.isNaN</code> is <code>true</code> for exactly one row — the <code>NaN</code> itself. The global is <code>true</code> for <code>"hello"</code>, <code>""</code> and <code>undefined</code> too, because <code>Number("")</code> and <code>Number(undefined)</code> are both <code>NaN</code>. Ship <code>Number.isNaN</code>. And <code>null</code> is the trap in the other direction: <code>Number(null)</code> is <code>0</code>, so the global reports <code>false</code> for a value that is not a number at all.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>858 cents.</p><p>The exact product is $8.575, and half-up sends the half-cent up. The naive version fails because <code>0.008575</code> is stored slightly below the decimal, and multiplying by 1,000 scales that error rather than cancelling it: the product is <code>857.4999999999999</code>, below the half-cent boundary, so <code>Math.round</code> goes down instead of up. Holding the rate in micro-dollars fixes it — <code>Math.floor((totalMicros + 5000) / 10000)</code> is <code>858</code>. Chapter 4 turns to text, where "what is actually stored" has a different answer.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="03-numbers">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/02-values-and-types" data-slug="02-values-and-types">← Values and Types</a><span></span></div></div></section></div>
   </main>
 
   <aside id="toc">
@@ -632,7 +981,7 @@ second  : {"retries":3,"verbose":false}</code></pre></div><p><code>DEFAULTS</cod
 
 <script>
 var PART_NAMES = {"0": "Start Here", "1": "I · Foundations", "2": "II · The Language in Depth", "3": "III · Project 1 · Tasker, a Command-Line Vault", "4": "IV · TypeScript — Types That Earn Their Keep", "5": "V · Track A · Dispatch, a Node Web Service", "6": "VI · Track A · Storage, Sessions and Hardening", "7": "VII · Track B · Lumen, a Canvas Game", "8": "VIII · Inside the Runtime — How Node and the Engine Actually Work", "9": "IX · Architecture, Patterns and Design", "10": "X · Performance, Profiling and Scale", "11": "XI · Algorithms, Complexity and Data Structures", "12": "XII · Security and Hardening", "13": "XIII · Where Next"};
-const CHAPTERS = [{"slug": "00-how-to-use-this-book", "title": "How to Use This Book", "number": 0, "part": 0, "minutes": 30, "summary": "What this track teaches, why it teaches two languages instead of one, how to run every example, and what the word \"verified\" means on every page that follows.", "tags": ["orientation", "node", "typescript", "toolchain"], "toc": [{"level": 2, "id": "what-you-need", "text": "What you need"}, {"level": 2, "id": "two-languages-one-track", "text": "Two languages, one track"}, {"level": 2, "id": "what-verified-means-here", "text": "What \"verified\" means here"}, {"level": 2, "id": "running-the-examples-yourself", "text": "Running the examples yourself"}, {"level": 2, "id": "how-a-chapter-is-built", "text": "How a chapter is built"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}]}, {"slug": "01-your-first-program", "title": "Your First Program", "number": 1, "part": 1, "minutes": 45, "summary": "Run a Node program, print from it, read the arguments it was given, and report success or failure to whatever called it — the four things every command-line tool depends on.", "tags": ["node", "console", "typeof", "argv", "exit-codes"], "toc": [{"level": 2, "id": "running-a-file", "text": "Running a file"}, {"level": 3, "id": "what-consolelog-actually-does", "text": "What console.log actually does"}, {"level": 2, "id": "every-value-has-a-type-and-typeof-will-tell-you", "text": "Every value has a type, and typeof will tell you"}, {"level": 2, "id": "arguments-arrive-through-the-process", "text": "Arguments arrive through the process"}, {"level": 2, "id": "exit-codes-are-a-contract", "text": "Exit codes are a contract"}, {"level": 2, "id": "when-it-goes-wrong", "text": "When it goes wrong"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "02-values-and-types", "title": "Values and Types", "number": 2, "part": 1, "minutes": 50, "summary": "The seven primitives, the one structural type, why null and undefined are not the same thing, and the difference between copying a value and sharing an object — the distinction behind most bugs you will meet.", "tags": ["types", "typeof", "null", "undefined", "references", "const"], "toc": [{"level": 2, "id": "seven-primitives-and-one-structural-type", "text": "Seven primitives, and one structural type"}, {"level": 2, "id": "null-and-undefined-are-different-and-the-difference-is-a-convention", "text": "null and undefined are different, and the difference is a convention"}, {"level": 2, "id": "values-copy-objects-are-shared", "text": "Values copy; objects are shared"}, {"level": 2, "id": "const-does-not-make-an-object-immutable", "text": "const does not make an object immutable"}, {"level": 2, "id": "what-the-language-refuses-and-what-it-does-not", "text": "What the language refuses, and what it does not"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}];
+const CHAPTERS = [{"slug": "00-how-to-use-this-book", "title": "How to Use This Book", "number": 0, "part": 0, "minutes": 30, "summary": "What this track teaches, why it teaches two languages instead of one, how to run every example, and what the word \"verified\" means on every page that follows.", "tags": ["orientation", "node", "typescript", "toolchain"], "toc": [{"level": 2, "id": "what-you-need", "text": "What you need"}, {"level": 2, "id": "two-languages-one-track", "text": "Two languages, one track"}, {"level": 2, "id": "what-verified-means-here", "text": "What \"verified\" means here"}, {"level": 2, "id": "running-the-examples-yourself", "text": "Running the examples yourself"}, {"level": 2, "id": "how-a-chapter-is-built", "text": "How a chapter is built"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}]}, {"slug": "01-your-first-program", "title": "Your First Program", "number": 1, "part": 1, "minutes": 45, "summary": "Run a Node program, print from it, read the arguments it was given, and report success or failure to whatever called it — the four things every command-line tool depends on.", "tags": ["node", "console", "typeof", "argv", "exit-codes"], "toc": [{"level": 2, "id": "running-a-file", "text": "Running a file"}, {"level": 3, "id": "what-consolelog-actually-does", "text": "What console.log actually does"}, {"level": 2, "id": "every-value-has-a-type-and-typeof-will-tell-you", "text": "Every value has a type, and typeof will tell you"}, {"level": 2, "id": "arguments-arrive-through-the-process", "text": "Arguments arrive through the process"}, {"level": 2, "id": "exit-codes-are-a-contract", "text": "Exit codes are a contract"}, {"level": 2, "id": "when-it-goes-wrong", "text": "When it goes wrong"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "02-values-and-types", "title": "Values and Types", "number": 2, "part": 1, "minutes": 50, "summary": "The seven primitives, the one structural type, why null and undefined are not the same thing, and the difference between copying a value and sharing an object — the distinction behind most bugs you will meet.", "tags": ["types", "typeof", "null", "undefined", "references", "const"], "toc": [{"level": 2, "id": "seven-primitives-and-one-structural-type", "text": "Seven primitives, and one structural type"}, {"level": 2, "id": "null-and-undefined-are-different-and-the-difference-is-a-convention", "text": "null and undefined are different, and the difference is a convention"}, {"level": 2, "id": "values-copy-objects-are-shared", "text": "Values copy; objects are shared"}, {"level": 2, "id": "const-does-not-make-an-object-immutable", "text": "const does not make an object immutable"}, {"level": 2, "id": "what-the-language-refuses-and-what-it-does-not", "text": "What the language refuses, and what it does not"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "03-numbers", "title": "Numbers", "number": 3, "part": 1, "minutes": 55, "summary": "Read a number in JavaScript as what it actually is — a 64-bit double — so you can predict why 0.1 + 0.2 is not 0.3, which integers silently round, when BigInt is the right tool, and how NaN defeats the equality test you just wrote.", "tags": ["numbers", "ieee754", "bigint", "nan", "parsing"], "toc": [{"level": 2, "id": "one-type-and-it-is-a-double", "text": "One type, and it is a double"}, {"level": 2, "id": "why-01-02-is-not-03", "text": "Why 0.1 + 0.2 is not 0.3"}, {"level": 2, "id": "comparing-floats", "text": "Comparing floats"}, {"level": 2, "id": "the-integers-that-do-not-fit", "text": "The integers that do not fit"}, {"level": 2, "id": "bigint-when-the-integers-really-do-not-fit", "text": "BigInt, when the integers really do not fit"}, {"level": 2, "id": "bigint-and-number-do-not-mix", "text": "BigInt and number do not mix"}, {"level": 2, "id": "nan-and-the-equality-test-that-cannot-work", "text": "NaN, and the equality test that cannot work"}, {"level": 2, "id": "infinity-and-the-two-zeros", "text": "Infinity, and the two zeros"}, {"level": 2, "id": "reading-numbers-out-of-text", "text": "Reading numbers out of text"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}];
 </script>
 <script>/* Shared site behaviour for every language book: routing, progress, search, highlighting. */
 (function () {
