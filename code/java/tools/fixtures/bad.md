@@ -51,3 +51,13 @@ echo one
 ```text
 two
 ```
+
+```kotlin run
+fun main() {
+    println("this fence would fail if this harness compiled it")
+}
+```
+
+```text
+wrong on purpose, so a failure here would mean the skip is broken
+```

@@ -1,12 +1,15 @@
 # Java Mastery — the chapter outline
 
-> **61 chapters (ch00–60), all written and machine-verified.** ✅ = written and machine-verified · ★ = to write.
+> **64 chapters (ch00–63), all written and machine-verified.** ✅ = written and machine-verified · ★ = to write.
 >
 > Held to the same standard as `code/cpp/OUTLINE.md`. The written chapters keep their numbers, so
 > nothing already published moves.
 >
-> `tools/verify_examples.py` is in place and gates every block. Every ★ chapter arrives with its own
-> `tools/gen/<NN>/` generator, driven by the shared `tools/gen/javagen.py`. The harness is the
+> **Two harnesses gate this track.** `tools/verify_examples.py` compiles every `java` and `sh`
+> fence; `tools/verify_kotlin.py` compiles every `kotlin` fence in Part XII and skips the Java, while
+> the Java harness skips the Kotlin. Each counts what it hands over, so neither language can hide
+> behind the other. Every ★ chapter arrives with its own `tools/gen/<NN>/` generator, driven by the
+> shared `tools/gen/javagen.py` for Java and `tools/gen/ktgen.py` for Kotlin. The harness is the
 > arbiter: no output in a `text` fence was typed by hand.
 
 ## Part 0 · Start Here — 00–01 (2)
@@ -238,14 +241,30 @@
   counted too, and A* expanding 19 cells where Dijkstra expanded 100 for the same
   18-step path*
 
-## Part XII · Where Next — Kotlin and Beyond — 60 (1) ✅ complete
+## Part XII · Kotlin, Measured — the JVM's Second Language — 60–62 (3) ✅ complete
 
-- ✅ 60 Where Next — Kotlin for a Java Developer, and What to Read Afterwards -- *the
-  feature map one-to-one against what the reader owns, nullability as the one feature with
-  no Java twin, coroutines against virtual threads, the verified Java contract Kotlin
-  callers see, the reading list with reasons, three briefs that break the book's rules on
-  purpose, and the disclosure that nothing Kotlin here was compiled because kotlinc is not
-  on this machine and the book claims nothing it did not run*
+- ✅ 60 Kotlin on the JVM — the Same Bytecode, a Second Spelling -- *the claim settled
+  first, by reading the program's own class-file header: major 65, the same as `javac
+  --release 21`; the `-jvm-target` default that silently gives Java 8; `greet$default`
+  and the compiler machinery behind default arguments; `val` as a fixed reference; and
+  the `==`/`===` inversion that makes hand-porting dangerous*
+- ✅ 61 Null Safety and Data Classes — What the Compiler Refuses -- *`String` and
+  `String?` as different types, the four moves (`?.`, `?:`, `!!`, smart cast), the
+  diagnostic that declines to guess, and a data class's generated members read back off
+  the JVM beside the record's, with both accessor conventions and the shared `equals`
+  pitfall*
+- ✅ 62 Extension Functions, the Interop Boundary, and Coroutines -- *extensions as static
+  methods proven by reflection; a real two-compiler interop pair, Java to Kotlin; the
+  `public/*package*/` visibility error that sends you back to edit the Java; platform
+  types and the null-safety hole at the seam; and coroutines measured against Chapter 55's
+  virtual threads*
+
+## Part XIII · Where Next — 63 (1) ✅ complete
+
+- ✅ 63 Where Next — What to Read Afterwards, and Three Briefs to Build -- *the reading
+  list with a reason for every entry, the three briefs that each break a rule of the book
+  on purpose, and a closing measurement that ends the book where it began: on a number the
+  reader can check*
 
 ---
 
@@ -265,8 +284,14 @@
 1. **No Spring, and no Maven Central dependency in the web track.** The JDK's own
    `com.sun.net.httpserver` is used instead, so chapters 25–39 are gated exactly like the rest of
    the book. Spring is named in prose as the industry default, not taught as the foundation.
-2. **Kotlin gets one chapter, not two.** The extension is kept to a single chapter (60) so it does
-   not dilute the Java material, and it is placed last rather than as a second track.
+2. **Kotlin gets a module, not a chapter — and it is verified.** Chapters 60–62 teach the
+   second language on the same runtime, and they are compiled: `kotlinc` is installed under
+   `~/.workbuddy/binaries/kotlin/` (outside the repository, like the JDK), and
+   `tools/verify_kotlin.py` gates every Kotlin fence. The earlier version of this outline
+   promised the module and shipped one orientation chapter whose Kotlin was, by its own
+   admission, never compiled — because the compiler was not on the machine. Installing the
+   compiler removed the excuse rather than the promise, and the chapter that disclosed the
+   gap is now the first chapter of the module that closes it.
 3. **The database chapters build the engine.** There is no JDBC driver in the JDK, and this track
    takes no third-party jars, so chapters 32–33 implement a small in-memory engine behind the JDBC
    interfaces by hand. The lesson that matters most — that `?` placeholders are what prevent SQL
@@ -274,7 +299,10 @@
 4. **Parts are named so that the six layers in `TRACK-STANDARD.md` have a home.** The layer audit
    matches on the *part title*, not on chapter names, so `VIII · Inside the JVM — How the Runtime
    Actually Works` is internals, `XI · Algorithms, Complexity and Data Structures` is cost, and so
-   on. Renaming a part silently re-scores the whole track, so part titles are load-bearing.
+   on. Renaming a part silently re-scores the whole track, so part titles are load-bearing. The
+   corollary bit twice: a part titled "Where Next" is graded as an *appendix*, exempt from Practice
+   and scenario, so the Kotlin module needed a part title of its own before it could be graded as
+   teaching material.
 
 ## Optional further additions if wanted later
 

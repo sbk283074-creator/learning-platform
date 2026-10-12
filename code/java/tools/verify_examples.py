@@ -39,6 +39,12 @@ Java has no separate link step; unlike the C++ harness there is nothing to link.
                         of the most recent multi-file listing in the chapter and
                         that listing is compiled into out/.
 
+Kotlin is the track's extension module, and its fences are **not** this file's
+business. A `kotlin` fence is counted and handed to `tools/verify_kotlin.py`,
+which reads the same chapters and skips every `java` fence in return. Two
+harnesses, one chapter, no overlap -- so a `kotlin run` block here is neither
+compiled nor graded, and a bare ```` ```kotlin ```` fence is invisible.
+
 Usage:
     python3 tools/verify_examples.py                  # every chapter
     python3 tools/verify_examples.py 03-strings       # one chapter (slug orNN-slug)
@@ -257,6 +263,9 @@ class Runner:
         self.passed = 0
         self.failed = 0
         self.skipped = 0
+        # Kotlin fences seen and handed to the sibling harness. Reported in the
+        # summary so the two-harness split is visible rather than assumed.
+        self.kotlin_blocks = 0
 
     def ok(self, msg: str = "") -> None:
         self.passed += 1
@@ -455,6 +464,15 @@ class Runner:
                 if b["directive"] not in SH_DIRECTIVES:
                     continue
                 self.sh_block(b, project_files)
+            elif b["lang"] == "kotlin":
+                # Kotlin is this track's extension module, and its blocks are owned
+                # by tools/verify_kotlin.py -- which in turn skips every `java`
+                # fence, so neither harness grades the other's language. Counted
+                # here, not compiled here: dropping the block in silence would make
+                # a chapter full of Kotlin look like a chapter with nothing to
+                # verify, which is the one reading that must never be possible.
+                self.kotlin_blocks += 1
+                continue
             else:
                 self.fail(f"{b['lang']} {b['directive']}: unsupported language for a directive")
         return (self.passed - before[0], self.failed - before[1], self.skipped - before[2])
@@ -539,6 +557,16 @@ echo "shell works"
 ```text
 shell works
 ```
+
+```kotlin run
+fun main() {
+    println("owned by tools/verify_kotlin.py, not by this harness")
+}
+```
+
+```text
+this fence is deliberately never compared here
+```
 """
 
 BAD = """```java bad
@@ -594,6 +622,16 @@ echo one
 ```text
 two
 ```
+
+```kotlin run
+fun main() {
+    println("this fence would fail if this harness compiled it")
+}
+```
+
+```text
+wrong on purpose, so a failure here would mean the skip is broken
+```
 """
 
 
@@ -617,6 +655,13 @@ def self_test() -> int:
         if f:
             print("self-test FAILED: good.md must pass completely")
             return 1
+        # The Kotlin fence in good.md must be *counted*, not silently dropped and
+        # not compiled. Counting is the assertion: a skip that also stops counting
+        # would let a chapter of Kotlin read as a chapter of nothing to verify.
+        if r.kotlin_blocks != 1:
+            print(f"self-test FAILED: good.md's Kotlin fence must be counted and "
+                  f"handed to verify_kotlin.py, but {r.kotlin_blocks} were counted")
+            return 1
 
         r2 = Runner()
         p2, f2, s2 = r2.chapter(bad)
@@ -624,6 +669,10 @@ def self_test() -> int:
         if f2 != EXPECTED_BAD_FAILURES:
             print(f"self-test FAILED: expected {EXPECTED_BAD_FAILURES} failures in "
                   f"bad.md, got {f2}")
+            return 1
+        if r2.kotlin_blocks != 1:
+            print(f"self-test FAILED: bad.md's Kotlin fence must be counted too, "
+                  f"but {r2.kotlin_blocks} were counted")
             return 1
         print("self-test PASSED")
         return 0
@@ -670,6 +719,9 @@ def main() -> int:
     total = runner.passed + runner.failed + runner.skipped
     print()
     print("-" * 60)
+    if runner.kotlin_blocks:
+        print(f"{runner.kotlin_blocks} Kotlin block(s) in these chapters are checked by "
+              f"tools/verify_kotlin.py")
     print(f"{runner.passed}/{total} blocks behaved as declared"
           + (f"  [{runner.skipped} skipped]" if runner.skipped else ""))
     if runner.failed:

@@ -276,6 +276,38 @@ def check_track(entry: dict, run_harness: bool) -> Report:
     else:
         rep.add(True, "harness checks", "skipped (--no-verify)")
 
+    # A track may carry a second harness for a second language. The Java track
+    # does: its Kotlin extension module is compiled by kotlinc, not javac, and
+    # `tools/verify_kotlin.py` reads the same chapters while skipping every `java`
+    # fence. It is reported as its own criterion rather than folded into the first
+    # one, because "the Java half is green" and "the Kotlin half is green" are
+    # different claims and a reader of this report should be able to tell them
+    # apart. A missing kotlinc fails here on purpose: a track that promises
+    # verified Kotlin cannot be certified by a machine that never compiled any.
+    kt_harness = lang_dir / "tools" / "verify_kotlin.py"
+    if kt_harness.exists():
+        if run_harness:
+            py = sys.executable
+            try:
+                st = subprocess.run([py, str(kt_harness), "--self-test"],
+                                    capture_output=True, text=True, timeout=900,
+                                    cwd=lang_dir)
+                rep.add(st.returncode == 0, "kotlin harness --self-test passes",
+                        "" if st.returncode == 0
+                        else st.stdout.strip().split("\n")[-1][:70])
+            except subprocess.TimeoutExpired:
+                rep.add(False, "kotlin harness --self-test passes", "timed out")
+            try:
+                run = subprocess.run([py, str(kt_harness)], capture_output=True,
+                                     text=True, timeout=1800, cwd=lang_dir)
+                tail = run.stdout.strip().split("\n")[-1] if run.stdout.strip() else ""
+                rep.add(run.returncode == 0, "kotlin harness reports 0 failures",
+                        tail[:80])
+            except subprocess.TimeoutExpired:
+                rep.add(False, "kotlin harness reports 0 failures", "timed out")
+        else:
+            rep.add(True, "kotlin harness checks", "skipped (--no-verify)")
+
     return rep
 
 

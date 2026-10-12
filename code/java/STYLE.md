@@ -48,8 +48,17 @@ Part numbers (parts.json is the source of truth; the layer audit in
 6  = VI · Track A · Build, Test and the Capstone         7  = VII · Track B · Ironhold
 8  = VIII · Inside the JVM                               9  = IX · Architecture, Patterns and Design
 10 = X · Performance, Profiling and Scale                11 = XI · Algorithms, Complexity and Data
-12 = XII · Where Next — Kotlin and Beyond
+12 = XII · Kotlin, Measured — the JVM's Second Language  13 = XIII · Where Next
 ```
+
+Part XII is a **teaching** part, and it is worth knowing why the title is not
+"Where Next — Kotlin and Beyond" any more. `_build/check-standard.py` decides a
+chapter's role from its part *title*: a part matching `appendices|where next` is
+graded as an appendix, which is exempt from Practice, scenario and pitfall. A
+Kotlin module that taught a language and demanded no exercises would have been
+graded as reference material by accident. The send-off therefore moved to its own
+part, XIII, where "Where Next" is the correct description and the appendix
+template is the correct one.
 
 ## The fence contract
 
@@ -155,6 +164,69 @@ Rules for writing one:
   `javac` error whose text depends on a **file name**: the harness always names a program file after
   its type, so a file-name mismatch can only be shown from a shell block.
 
+### Kotlin blocks — the second harness
+
+Part XII teaches Kotlin, so its chapters carry two languages. Two harnesses read
+them, and the division is exact:
+
+| Harness | Reads | Ignores |
+|---|---|---|
+| `tools/verify_examples.py` | every `java` and `sh` fence | every `kotlin` fence |
+| `tools/verify_kotlin.py` | every `kotlin` fence | every `java` and `sh` fence |
+
+Neither grades the other's language, and each **counts** the blocks it handed
+over, so a chapter of Kotlin can never read as a chapter of nothing to verify.
+The Java harness prints the count in its summary; the Kotlin harness prints both
+its own fragment census and the Java track's, because the Java harness has never
+reported its fragments and 48 of them are sitting in this book.
+
+Kotlin directives, all honoured by `verify_kotlin.py`:
+
+| Fence | Meaning |
+|---|---|
+| ` ```kotlin run ` | compile with `-Werror`, run, stdout must equal the `text` fence |
+| ` ```kotlin compile ` | must build, is never run |
+| ` ```kotlin bad ` | kotlinc must **reject** it with a real `error:` line, quoted in the `text` fence |
+| ` ```kotlin warn ` | compiles **without** `-Werror`; the `text` fence must appear in the diagnostic |
+| ` ```kotlin ` | a fragment; not compiled |
+
+Two suffixes, in any order: `-files` (a `// ===== Foo.kt =====` listing) and
+`-java` (compiled against the most recent `java` block in the same chapter).
+`run-java` is the interop directive and the reason the module can claim anything
+about the boundary; `bad-java` is the same machinery for the visibility mistakes,
+which only exist when both languages are present.
+
+Rules that are not obvious:
+
+- **A single-file Kotlin block is always written as `Main.kt` and launched as
+  `MainKt`.** The file name is not derivable from the source, and Kotlin does not
+  require a file to be named after its class, so the harness fixes the name and
+  `tools/gen/ktgen.py` fixes it the same way. A source that needs a stable class
+  name pins one with `@file:JvmName("VaultKt")` — that is the supported way to
+  ask, and it is a real language feature worth teaching rather than a harness
+  concession.
+- **`bad` compiles without `-Werror`.** A `bad` block claims the code is *wrong*;
+  promoting a warning to an error would let a merely-untidy block masquerade as a
+  broken one, so the harness requires a genuine `error:` line.
+- **Kotlin's default `-jvm-target` is 1.8**, giving class-file major 52. The
+  harness passes `-jvm-target=21` so the output is major 65, identical in version
+  to `javac --release 21`. That is what makes "the same class files" a measurement.
+- **`kotlinc` will not start without `JAVA_HOME`.** It prints "Unable to locate a
+  Java Runtime" and exits, so both the harness and the generator set it from the
+  same JDK probe the Java harness uses. A toolchain that exists but cannot compile
+  is worse than none, and `find_kotlinc` accepts a candidate only after running
+  `kotlinc -version` for real.
+- **Compiling Java that calls Kotlin needs `kotlin-stdlib.jar` on the *javac*
+  classpath.** Kotlin stamps `@kotlin.Metadata` on every class it emits; without
+  the stdlib, javac cannot resolve the annotation, warns, and `-Werror` fails the
+  build with a message about `Metadata` that names neither Kotlin nor the fix.
+- **Coroutines ship inside the compiler distribution.** `lib/kotlinx-coroutines-core-jvm.jar`
+  is present in `kotlin-compiler-2.4.21`, so the module teaches coroutines with no
+  third-party download and the track's JDK-only position survives intact.
+- **A coroutine's thread name is not reproducible.** `DefaultDispatcher-worker-3`
+  moves between runs, so it can never appear in a `text` fence — the same rule as
+  identity hash codes and `Date:` headers. Print a count or a result instead.
+
 ### Fragments and solutions are not verified, so you must verify them
 
 A bare ` ```java ` fence is never compiled, and neither is anything inside a `:::solution` callout
@@ -214,6 +286,29 @@ cannot run something.
 | JUnit | **not installed** | Testing chapters build a tiny assertion harness by hand. That is honest here: it is verifiable, and it teaches what JUnit does. Say in prose what a real project would use. |
 | JDBC drivers | **not installed** | The JDK ships `java.sql` (the API) and no driver, and this track takes no third-party jars. Database chapters build a small in-memory engine behind the JDBC interfaces by hand. That is verifiable offline, it teaches what a driver actually does, and the `?`-placeholder lesson — the one that prevents SQL injection — survives intact. Name SQLite, H2 and PostgreSQL in prose as what a real project would use. |
 | JavaFX / LibGDX | **not installed** | Do not make them load-bearing. Track B uses Swing/AWT, which is in the JDK. |
+
+Measured on **kotlin-compiler-2.4.21**, installed under
+`~/.workbuddy/binaries/kotlin/` — outside the repository, alongside the JDK, so
+the toolchain never becomes a tracked dependency. Every row below was observed,
+not assumed.
+
+| Capability | Status | Consequence for writing |
+|---|---|---|
+| `kotlinc` / `kotlin` | **present**, needs `JAVA_HOME` | Without it the launcher cannot find a JRE and exits non-zero, which would look like every Kotlin block failing. Both harnesses set it. |
+| Default `-jvm-target` | **1.8** (major 52) | Always pass `-jvm-target=21`. The default silently produces Java 8 class files. |
+| `-jvm-target=21` | major **65** | Identical to `javac --release 21`. This is the module's founding measurement. |
+| `-Werror` | works | The default for `run` and `compile`. |
+| Unused local | **no warning** | kotlinc is quieter than javac here; do not build a `warn` block on it. |
+| Deprecated call | **warning**: `'fun old(): Int' is deprecated. use something else.` | The reliable `warn` block. |
+| Shadowed extension | **warning**: `this extension is shadowed by a member` | Not an error. The build succeeds and the extension stops being reachable by normal call syntax. |
+| `@JvmStatic` on a top-level function | **error**: `only members in named objects and companion objects can be annotated with '@JvmStatic'` | Top-level functions are already static; the annotation belongs on a companion. |
+| Public function exposing a package-private Java type | **error**: `'public' function exposes its 'public/*package*/' parameter type 'Shape'` | The interop lesson of Part XII. The fix is in the *Java*. |
+| `java.util.List::class.java` | **warning**: `this class is not recommended for use in Kotlin` | Use `List::class.java`; `java.util.X::class` is discouraged in Kotlin source. |
+| Diagnostic format | `Main.kt:2:16: error: ...` — a **relative** path | Unlike javac, kotlinc needs no path stripping; only the line:column prefix goes. |
+| Compile time | ~1.5–2 s for a small file, including JVM start | `COMPILE_TIMEOUT` is 300 s; `RUN_TIMEOUT` is 20 s, as for Java. |
+| Coroutines | **present**, `lib/kotlinx-coroutines-core-jvm.jar` | No third-party download. Verified in 2.4.21. |
+| Thread names under `Dispatchers.Default` | **unstable** | `DefaultDispatcher-worker-N` varies. Never put one in a `text` fence. |
+| `javap` on a data class | **stable** | Accessors are `getTitle()`; a record's are `title()`. Both generate `equals`/`hashCode`/`toString`; only the data class generates `copy` and `componentN`. |
 
 **Never write a fragment when a program will do.** A fragment teaches the shape; a program teaches
 the shape *and* proves it. Reserve bare ` ```java ` for things that genuinely cannot stand alone,
