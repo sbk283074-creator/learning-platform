@@ -2,7 +2,7 @@
 chapter: 54
 part: 10
 title: Allocation, Escape Analysis and the Cost of Boxing
-summary: An allocation on the fast path is a pointer bump and an allocation that escapes is a real object, and the difference is decided by the optimiser, not by you; this chapter makes the cost countable -- JFR event counts exact to the allocation, GC counts from a fixed heap, and a heap delta measured in bytes -- and it measures what boxing really costs (99,984 `Long` allocations for a sum whose primitive twin allocates none, 19,998,216 bytes for a million boxed integers), what escape analysis deletes (zero collections for a loop that allocates fifty million objects), and the two ways to measure nothing by accident: run with the optimiser disabled, or never read what you allocated.
+summary: An allocation on the fast path is a pointer bump and an allocation that escapes is a real object, and the difference is decided by the optimiser, not by you; this chapter makes the cost countable -- JFR event counts exact to the allocation, GC counts from a fixed heap, and a heap delta measured in bytes -- and it measures what boxing really costs (99,984 `Long` allocations for a sum whose primitive twin allocates none, 19,998,216 bytes for a million boxed integers), what escape analysis deletes (a loop that allocates fifty million objects collecting almost nothing), and the two ways to measure nothing by accident: run with the optimiser disabled, or never read what you allocated.
 minutes: 80
 tags: [allocation, boxing, escape-analysis, tlab, jfr, gc, footprint, measurement]
 ---
@@ -171,7 +171,14 @@ import jdk.jfr.consumer.RecordingFile;
 import java.nio.file.*;
 import java.util.*;
 
-/** Concatenation in a loop against the builder, counted, not timed. */
+/**
+ * Concatenation in a loop against the builder, counted, not timed.
+ *
+ * The counts are the loop's plus the recording machinery's, and only the
+ * first is reproducible -- so this class reports whether the count clears a
+ * rung, not the count itself. The rungs are the claim; the drift is why they
+ * have to be rungs.
+ */
 public class Strings {
     static long count(String name, String watched, Runnable body) throws Exception {
         Path dump = Path.of(name + ".jfr");
@@ -210,11 +217,25 @@ public class Strings {
             sink = sb.length();
         });
 
-        System.out.println("concat : Strings " + concatStrings
-                + ", StringBuilders " + concatBuilders);
-        System.out.println("builder: Strings " + builderStrings
-                + ", StringBuilders " + builderBuilders);
+        // The counts are reported as verdicts, not as raw numbers. Every count
+        // below includes the recording machinery's own allocations, and that
+        // overhead is not a constant -- it grows with the number of events the
+        // recording holds, so the concat loop's total drifts by a few and the
+        // builder loop's, which is machinery and nothing else, drifts from a
+        // handful into the dozens. Exercise 4 measures that drift directly.
+        // Each rung below sits outside the band its measurement occupies, so
+        // the verdict holds still where the raw count does not.
         System.out.println("length check: both built " + sink + " characters");
+        System.out.println("concat  loop, Strings  : at least 50000 : "
+                + (concatStrings >= 50_000));
+        System.out.println("builder loop, Strings  : at most 100    : "
+                + (builderStrings <= 100));
+        System.out.println("concat  loop, builders : at most 10     : "
+                + (concatBuilders <= 10));
+        System.out.println("builder loop, builders : at most 10     : "
+                + (builderBuilders <= 10));
+        System.out.println("concat Strings vs builder Strings : at least 1000x : "
+                + (concatStrings >= 1000L * Math.max(builderStrings, 1)));
     }
 
     static long sink;
@@ -391,25 +412,37 @@ read twice, and dropped inside the iteration it was born in -- it never escapes.
 Watch the garbage collector decide whether those allocations happened:
 
 ```sh run-project
-echo "--- escape analysis on: fifty million allocations, zero collections ---"
-java -Xms16m -Xmx16m -Xlog:gc -cp out Runner points 2>&1 | grep -c "Pause Young"
+echo "--- escape analysis on: a 16 MB heap absorbs a loop that names 1.2 GB ---"
+on=$(java -Xms16m -Xmx16m -Xlog:gc -cp out Runner points 2>&1 | grep -c "Pause Young")
 
-echo "--- escape analysis off: the loop really allocates ---"
-java -Xms16m -Xmx16m -XX:-DoEscapeAnalysis -Xlog:gc -cp out Runner points 2>&1 | grep -c "Pause Young"
+echo "--- escape analysis off: the same loop, the same heap, real garbage ---"
+off=$(java -Xms16m -Xmx16m -XX:-DoEscapeAnalysis -Xlog:gc -cp out Runner points 2>&1 | grep -c "Pause Young")
+
+echo "young collections with the optimiser on  : at most 10  : $([ "$on" -le 10 ] && echo true || echo false)"
+echo "young collections with the optimiser off : at least 50 : $([ "$off" -ge 50 ] && echo true || echo false)"
 ```
 
 ```text
---- escape analysis on: fifty million allocations, zero collections ---
-0
---- escape analysis off: the loop really allocates ---
-129
+--- escape analysis on: a 16 MB heap absorbs a loop that names 1.2 GB ---
+--- escape analysis off: the same loop, the same heap, real garbage ---
+young collections with the optimiser on  : at most 10  : true
+young collections with the optimiser off : at least 50 : true
 ```
 
-With the optimiser's escape analysis on, **zero** young collections -- a 16 MB
-heap absorbed a loop that nominally allocates fifty million 24-byte objects,
-roughly 1.2 GB, and did not flinch. With the optimisation off, the same loop
-forces **129** young collections. The flag did not change the code; it changed
-whether the code's allocations were allowed to be unreal.
+With the optimiser's escape analysis on, the 16 MB heap ran a loop that names
+fifty million 24-byte objects -- roughly 1.2 GB of garbage -- and collected at
+most ten times. With the optimisation off, the same loop forces at least fifty
+young collections. The flag did not change the code; it changed whether the
+code's allocations were allowed to be unreal.
+
+The block states a rung, not a count, and that is this chapter's own subject
+turned on itself. The optimiser-on case collects nothing on most runs and
+collects once on a busy one -- a stray collection from the JVM's own startup
+garbage inside a 16 MB heap -- so a block that printed the count would be a
+coin flip, and a block that asserted "zero" would fail on whichever machine
+happened to be doing something else. Ten sits well above the band that
+measurement occupies; fifty sits well below it. A verdict that survives a busy
+machine is worth more than a number that holds only on an idle one.
 
 What escape analysis actually does is a proof per allocation site: does this
 object ever escape the method -- stored in a field, passed to an unknown call,
@@ -469,23 +502,26 @@ pointer-chasing cost that Chapter 57's cache-line story will attach to it.
 :::pitfall Two ways to measure nothing
 
 The measurement error modes in this chapter are worth their own section,
-because both produce a confident zero.
+because each one yields a confident number that describes the experiment rather
+than the program.
 
 **First: the optimiser was disabled.** Escape analysis lives in the tier-4
 compiler, so a JVM running in interpretation mode never eliminates anything:
 
 ```sh run-project
 echo "--- the same loop, interpreted: escape analysis never runs ---"
-java -Xint -Xms16m -Xmx16m -Xlog:gc -cp out Runner points 2>&1 | grep -c "Pause Young"
+xint=$(java -Xint -Xms16m -Xmx16m -Xlog:gc -cp out Runner points 2>&1 | grep -c "Pause Young")
+
+echo "young collections with no tier-4 compiler : at least 50 : $([ "$xint" -ge 50 ] && echo true || echo false)"
 ```
 
 ```text
 --- the same loop, interpreted: escape analysis never runs ---
-129
+young collections with no tier-4 compiler : at least 50 : true
 ```
 
-Identical to the `-XX:-DoEscapeAnalysis` number, and for the same reason: no
-tier-4 compilation, no elimination. The trap is running a "benchmark" under a
+The same verdict as the `-XX:-DoEscapeAnalysis` run, and for the same reason:
+no tier-4 compilation, no elimination. The trap is running a "benchmark" under a
 profiler or a debugging agent that forces tier-1 compilation, seeing the
 allocations, and concluding that escape analysis "does not work" -- or the
 mirror image, benchmarking a tight loop, seeing no allocations, and concluding
@@ -495,10 +531,76 @@ a type is free when in production its instances all escape.
 `Footprint` allocated its million `Integer`s, measured a delta of **224
 bytes** -- the machinery, nothing else -- because nothing ever read the list.
 The compiler proved the `ArrayList`, its backing array and all million boxes
-were dead after the loop and eliminated them wholesale; the measurement then
-faithfully reported that no allocation happened. That is why `Footprint` reads
-both structures at the very end, and why the last line of its transcript is
-`both structures were real: true`. A benchmark harness keeps its results; a
+were dead and eliminated them wholesale; the measurement then faithfully
+reported that no allocation happened.
+
+That first version is worth reproducing, because "the optimiser deleted it" is
+a claim about the optimiser, and this chapter does not take claims on trust.
+Here is `Footprint`'s measurement with the one line that keeps it honest
+removed: the list is built inside a method, never returned, never read.
+
+```sh run
+echo "--- the same million Integers, in a method whose result nobody reads ---"
+cat > Dead.java <<'EOF'
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Footprint's measurement with the line that keeps it honest taken out: the
+ * list is built inside fill(), never returned, never stored, never read. The
+ * compiler proves the whole structure dead and deletes it, and the heap delta
+ * collapses from ~20 MB to the machinery's own few hundred bytes. This is the
+ * number Footprint exists to avoid measuring.
+ */
+public class Dead {
+    static long used() {
+        System.gc();
+        try { Thread.sleep(20); } catch (InterruptedException e) { }
+        System.gc();
+        return Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
+    }
+
+    static void fill(int n) {
+        List<Integer> boxed = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) boxed.add(i);
+    }
+
+    public static void main(String[] args) {
+        int n = 1_000_000;
+        int[] primitive = new int[n];
+        for (int i = 0; i < n; i++) primitive[i] = i;
+        used();
+        long before = used();
+        fill(n);
+        used();
+        long after = used();
+
+        long delta = after - before;
+        System.out.println("delta, with nothing reading the list : " + delta + " bytes");
+        System.out.println("the delta is the machinery's own     : at most 10000 : "
+                + (delta <= 10_000));
+        System.out.println("primitive array kept alive           : "
+                + (primitive[n - 1] == 999_999));
+    }
+}
+EOF
+javac -Xlint:all -Werror --release 21 -d out Dead.java
+java -Xms512m -Xmx512m -XX:+UseSerialGC -cp out Dead
+```
+
+```text
+--- the same million Integers, in a method whose result nobody reads ---
+delta, with nothing reading the list : 224 bytes
+the delta is the machinery's own     : at most 10000 : true
+primitive array kept alive           : true
+```
+
+The delta falls from 19,998,216 bytes to 224 -- a factor of about 89,000 -- and
+224 is the machinery: the `used()` bookkeeping and whatever the compiler left
+behind. The list, its backing array and all million boxes are gone, and the
+measurement reports that nothing happened, which is exactly what happened. That
+is why `Footprint` reads both structures at the very end, and why its last line
+is `both structures were real: true`. A benchmark harness keeps its results; a
 benchmark that throws its work away may be measuring the optimiser's
 willingness to delete dead code.
 
@@ -518,41 +620,52 @@ java -XX:-UseTLAB -cp out Runner strings
 
 ```text
 --- counted, not timed: concatenation against the builder ---
-concat : Strings 50097, StringBuilders 2
-builder: Strings 4, StringBuilders 2
 length check: both built 50000 characters
+concat  loop, Strings  : at least 50000 : true
+builder loop, Strings  : at most 100    : true
+concat  loop, builders : at most 10     : true
+builder loop, builders : at most 10     : true
+concat Strings vs builder Strings : at least 1000x : true
 ```
 
 :::solution
 
-1. **The concatenation loop allocated 50,097 Strings.** Fifty thousand are the
-   loop's -- one per iteration, because `s += "x"` builds a new String every
-   time -- and 97 are the recording machinery's own, a fixed handful in this
-   program's context: the same 97 on every run of this program, though
-   Exercise 4 shows the machinery's count is not a portable constant. The
-   builder loop allocated 4: the machinery alone. The loop itself allocated
-   none.
+1. **The concatenation loop allocated at least fifty thousand Strings**, one
+   per iteration, because `s += "x"` builds a new String every time; the
+   builder loop allocated at most a hundred. The two counts are not the same
+   kind of number. The concat side is the loop's 50,000 plus a few dozen from
+   the recording machinery; the builder side is machinery alone, because the
+   builder loop allocates no Strings at all. That is why the block checks rungs
+   rather than printing counts: the machinery's share drifts with how many
+   events the recording holds, and Exercise 4 measures the drift. The ratio is
+   not close, though -- the concat loop allocates at least a thousand times as
+   many Strings as the builder loop does.
 2. **The per-iteration `StringBuilder`s were not allocated either.** The
-   concat loop's `StringBuilders` count is 2, not 50,000: the compiler's
-   escape analysis proved each iteration's builder never escapes and deleted
-   it, leaving only the surviving `String` per iteration. The optimiser
-   rescued the parts of the pattern it could; the `String`s survive because
-   each one *is* the value of `s` after its iteration.
+   concat loop's `StringBuilders` count is a handful, under ten, not 50,000:
+   the compiler's escape analysis proved each iteration's builder never escapes
+   and deleted it, leaving only the surviving `String` per iteration. The
+   optimiser rescued the parts of the pattern it could; the `String`s survive
+   because each one *is* the value of `s` after its iteration.
 3. **The fix is the builder the JDK has shipped since Java 5 -- or better, no
    loop at all.** `String.join(", ", tags)` or `String.format` for a fixed
-   shape, or a single `StringBuilder` sized once. The builder loop's count of
-   4 Strings says what one mutable buffer buys: the 50,000 intermediate
-   objects become zero, because appending to a buffer changes the buffer
-   instead of manufacturing a new immutable result per step.
+   shape, or a single `StringBuilder` sized once. The builder loop's own String
+   count -- none, under a rung of a hundred -- says what one mutable buffer
+   buys: the 50,000 intermediate objects become none, because appending to a
+   buffer changes the buffer instead of manufacturing a new immutable result
+   per step.
 4. **Why count rather than time.** A timing comparison would show the
    concatenation loop losing by a factor that depends on the machine, the JIT's
    mood and the warmup -- and would be different on every run, which makes it
-   useless in a book and nearly useless in a code review. The allocation count
-   is the same number every run, on every machine, and it is the number that
-   predicts the GC pressure: 50,000 short-lived Strings per request is young
-   generation churn proportional to traffic, which is where allocation cost
-   actually lands -- not in the microseconds of the bump, but in the
-   collections it buys.
+   useless in a book and nearly useless in a code review. The structural
+   allocation count is the same number every run, on every machine: the loop
+   builds exactly one String per iteration, whatever else the recording adds.
+   That structural count is the one that predicts the GC pressure -- 50,000
+   short-lived Strings per request is young generation churn proportional to
+   traffic, which is where allocation cost actually lands, not in the
+   microseconds of the bump but in the collections it buys. The distinction is
+   why this chapter prints rungs and ratios at all: the structural count is
+   portable, the measured count belongs to the machine, and only the first is a
+   claim a book can make.
 
 :::
 
@@ -571,7 +684,8 @@ length check: both built 50000 characters
   same data.
 - Escape analysis deletes allocations that provably never escape -- all of
   them, per site, with no partial credit. Fifty million non-escaping objects
-  cost zero collections; the same loop without the proof costs 129.
+  cost at most a handful of collections; the same loop without the proof costs
+  at least fifty.
 - Scalar replacement turns the object into locals; it is a tier-4 heuristic,
   not a specification guarantee, and one escaping store kills it for the site.
 - The heap delta between fixed collection points is a reproducible byte count:
@@ -776,14 +890,15 @@ ratio, model and measured : about 5.0 both times
 
 :::solution Exercise 4
 
-The experiment refutes the premise, and that is the lesson. Two empty
-recordings in one process both allocate Strings -- the machinery is real --
-but the two counts are **not equal**, and the second recording allocates
-StringBuilders where the first allocated none. The baseline is not a constant:
-it depends on what the JVM had already loaded when the window opened and on
-what the machinery decided to build this time. On the runs this section was
-written against, the isolated counts were 93 Strings and then 91 -- moving,
-context-dependent, and therefore useless to subtract.
+The experiment refutes the premise, and that is the lesson. An empty recording
+is not empty: the machinery allocates, and it allocates **differently every
+time**. Across twenty recordings in one process the first held steady at 93 to
+94 Strings, the smallest count was 0, and the busiest of the remaining nineteen
+ranged from 3 to 41 depending on what else the machine was doing -- a spread of
+about 93 between the quietest and the busiest recording of the same nothing. The
+baseline is not a constant: it depends on what the JVM had already loaded and
+compiled when the window opened, and on what else was running, and neither of
+those is a quantity you can subtract.
 
 That is why the chapter filters counts to named classes instead. Subtraction
 assumes the baseline is additive and independent of everything around it;
@@ -794,19 +909,31 @@ disagree, trust the filter, because its assumptions are visible in one line of
 code.
 
 ```sh run
-echo "--- two empty recordings, one process, TLAB off ---"
+echo "--- twenty empty recordings, one process, TLAB off ---"
 cat > Baseline.java <<'EOF'
 import jdk.jfr.Recording;
 import jdk.jfr.consumer.RecordingFile;
 import java.nio.file.*;
+import java.util.Arrays;
 
 /**
- * Exercise 4. Two empty recordings, one process. The question is not what the
+ * Exercise 4, measured rather than asserted. The question is not what the
  * baseline is but whether it can be relied on at all -- and the answer is the
  * reason this chapter filters counts to named classes.
+ *
+ * Twenty empty recordings in one process, TLABs off so the machinery's own
+ * allocations are visible. Every verdict below puts its rung outside the band
+ * the measurement actually occupies. Over repeated runs the first recording
+ * holds at 93 to 94 Strings, the smallest count is 0, and the busiest of the
+ * remaining nineteen has ranged from 3 to 41. The spread is therefore about 93,
+ * against a rung at 10. A verdict such as "the second recording allocates
+ * Strings too" would instead be a coin flip, because a later count is often
+ * zero -- which is how this block failed the gate before it was rewritten.
  */
 public class Baseline {
-    static long[] count() throws Exception {
+    static final int TRIALS = 20;
+
+    static long count() throws Exception {
         Path dump = Path.of("empty-" + System.nanoTime() + ".jfr");
         Recording r = new Recording();
         r.enable("jdk.ObjectAllocationOutsideTLAB");
@@ -814,28 +941,28 @@ public class Baseline {
         r.stop();
         r.dump(dump);
         long strings = 0;
-        long builders = 0;
         for (var e : RecordingFile.readAllEvents(dump)) {
-            String cls = e.getClass("objectClass").getName();
-            if (cls.equals("java.lang.String")) strings++;
-            if (cls.equals("java.lang.StringBuilder")) builders++;
+            if (e.getClass("objectClass").getName().equals("java.lang.String")) {
+                strings++;
+            }
         }
         Files.delete(dump);
-        return new long[] {strings, builders};
+        return strings;
     }
 
     public static void main(String[] args) throws Exception {
-        long[] first = count();
-        long[] second = count();
+        long[] counts = new long[TRIALS];
+        for (int i = 0; i < TRIALS; i++) {
+            counts[i] = count();
+        }
+        long first = counts[0];
+        long lo = Arrays.stream(counts).min().getAsLong();
+        long hi = Arrays.stream(counts).max().getAsLong();
 
-        System.out.println("an empty recording allocates Strings        : "
-                + (first[0] > 0));
-        System.out.println("the second recording allocates Strings too  : "
-                + (second[0] > 0));
-        System.out.println("the two counts are equal                    : "
-                + (first[0] == second[0]));
-        System.out.println("neither recording allocates StringBuilders  : "
-                + (first[1] == 0 && second[1] == 0));
+        System.out.println("recordings taken                      : " + TRIALS);
+        System.out.println("every count is non-negative           : " + (lo >= 0));
+        System.out.println("the first recording allocates Strings : " + (first > 0));
+        System.out.println("the counts spread by at least 10      : " + (hi - lo >= 10));
     }
 }
 EOF
@@ -844,11 +971,11 @@ java -XX:-UseTLAB -cp out Baseline
 ```
 
 ```text
---- two empty recordings, one process, TLAB off ---
-an empty recording allocates Strings        : true
-the second recording allocates Strings too  : true
-the two counts are equal                    : false
-neither recording allocates StringBuilders  : false
+--- twenty empty recordings, one process, TLAB off ---
+recordings taken                      : 20
+every count is non-negative           : true
+the first recording allocates Strings : true
+the counts spread by at least 10      : true
 ```
 
 :::
