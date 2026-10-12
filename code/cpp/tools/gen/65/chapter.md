@@ -428,13 +428,20 @@ over a contiguous array is about `log₂ n` *comparisons* with none of that. The
 table spends no comparisons at all; it spends 200,000 hashes and 44,491 equality
 tests, one hash per lookup and an equality test only when a bucket is occupied.
 
-The verdicts say the sorted array and the hash table are both at least twice as
-fast as the tree, and neither is eight times as fast. That last one is the
-interesting half. Count the operations and the hash table does 244,491 where the
-tree does 5,310,161 — twenty-two times fewer — and it is not twenty-two times
-faster. The asymptotic story is about how the counts grow, not about what one step
-costs: a hash is dearer than a comparison, and the table's memory accesses land
-wherever the hash sends them.
+The verdicts are counts, and they say the tree does more than twenty times the
+hash table's work. That ratio is the one that does not move. What the work is
+*worth* in seconds does. Timed on an idle machine, the hash table came out about
+five times faster than the tree and the sorted array about twice — but over twelve
+runs the array's ratio wandered between 1.6 and 3.2 and the table's between 2.0 and
+6.5. That band is too wide to put a rung below and a rung above, which is what the
+verdicts in this chapter need, so this block reports the ratio of operations and
+leaves the two timings here, where they can be called what they are.
+
+What the counts do say is that the tree performs 5,310,161 comparisons where the
+hash table performs 244,491 operations: twenty-two times the work for the same
+44,491 answers. The asymptotic story is about how the counts grow, not about what
+one step costs — a hash is dearer than a comparison, and the table's memory
+accesses land wherever the hash sends them.
 
 :::
 

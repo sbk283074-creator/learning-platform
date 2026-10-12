@@ -1,8 +1,9 @@
 // Three ways to look a key up, compared by the operation each one actually
 // performs: comparisons for the tree, a hash and an equality test for the table,
 // comparisons again for the sorted array -- but over a much smaller range.
+// Only counts are printed. A timing would make this block's output -- and so
+// the fence that holds it -- a property of whatever else the machine was doing.
 #include <algorithm>
-#include <chrono>
 #include <cstddef>
 #include <cstdio>
 #include <map>
@@ -51,20 +52,6 @@ struct Xorshift {
 
 std::vector<int> g_keys;
 std::vector<int> g_queries;
-
-double best_millis(int reps, long long (*job)()) {
-    using clock = std::chrono::steady_clock;
-    double best = 1e18;
-    for (int r = 0; r < reps; ++r) {
-        const auto t0 = clock::now();
-        const long long found = job();
-        const auto t1 = clock::now();
-        if (found < 0) std::printf("impossible\n");
-        const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
-        if (ms < best) best = ms;
-    }
-    return best;
-}
 
 std::map<int, int, CountingLess> g_map;
 std::unordered_map<int, int, CountingHash, CountingEqual> g_table;
@@ -153,13 +140,16 @@ int main() {
     std::printf("the sorted array needed fewer comparisons: %s\n",
                 array_comparisons < map_comparisons ? "yes" : "no");
 
-    const double ms_map = best_millis(5, by_map);
-    const double ms_table = best_millis(5, by_table);
-    const double ms_array = best_millis(5, by_sorted_array);
-    for (const double threshold : {2.0, 8.0}) {
-        std::printf("the sorted array is at least %.0fx faster than the tree: %s\n",
-                    threshold, ms_map / ms_array >= threshold ? "yes" : "no");
-        std::printf("the hash table is at least %.0fx faster than the tree: %s\n",
-                    threshold, ms_map / ms_table >= threshold ? "yes" : "no");
+    // How much work each structure does, in the one currency that does not
+    // depend on the machine. Timed instead, these ratios move by a factor of
+    // two or more from run to run on an idle machine, so the timings stay out
+    // of the fence and in the prose, where they can be called compiler- and
+    // machine-dependent -- which is exactly what they are.
+    const long long table_operations = table_hashes + table_equalities;
+    const double work_ratio =
+        static_cast<double>(map_comparisons) / static_cast<double>(table_operations);
+    for (const double threshold : {10.0, 20.0, 50.0}) {
+        std::printf("the tree does at least %.0fx the hash table's operations: %s\n",
+                    threshold, work_ratio >= threshold ? "yes" : "no");
     }
 }

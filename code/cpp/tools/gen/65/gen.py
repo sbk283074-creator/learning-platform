@@ -12,10 +12,15 @@ Re-run it after touching anything under `cache/`, `layout/`, `branch/`, `alloc/`
 
 Everything measured here is a count -- accesses, misses, transitions, allocations,
 copies, moves, operations -- because a count is reproducible and a duration is not.
-The durations this chapter does take are used only as thresholds, and only their
-verdicts reach a fence. The `pitfall` block is asserted here as well as in the
-harness: a `run-san-catch` block that stops being caught is a chapter that now
-teaches the opposite of what it says.
+Where a verdict rests on a duration, its two rungs must sit *outside* the band the
+measurement actually occupies -- and the band has to be measured, not assumed. The
+maps block is the cautionary case: its rungs were 2x and 8x, but across twelve runs
+on an idle machine the array's ratio occupied 1.6x to 3.2x and the table's 2.0x to
+6.5x, so the lower rung sat inside the noise and the verdict flipped on a busy
+machine. The block now reports the ratio of operations, which no machine can move.
+The `pitfall` block is asserted here as well as in the harness: a `run-san-catch`
+block that stops being caught is a chapter that now teaches the opposite of what it
+says.
 """
 from __future__ import annotations
 

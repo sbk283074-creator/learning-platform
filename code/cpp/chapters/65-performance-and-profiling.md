@@ -1689,8 +1689,9 @@ Three structures, one query, and the columns are what each one actually does:
 // Three ways to look a key up, compared by the operation each one actually
 // performs: comparisons for the tree, a hash and an equality test for the table,
 // comparisons again for the sorted array -- but over a much smaller range.
+// Only counts are printed. A timing would make this block's output -- and so
+// the fence that holds it -- a property of whatever else the machine was doing.
 #include <algorithm>
-#include <chrono>
 #include <cstddef>
 #include <cstdio>
 #include <map>
@@ -1739,20 +1740,6 @@ struct Xorshift {
 
 std::vector<int> g_keys;
 std::vector<int> g_queries;
-
-double best_millis(int reps, long long (*job)()) {
-    using clock = std::chrono::steady_clock;
-    double best = 1e18;
-    for (int r = 0; r < reps; ++r) {
-        const auto t0 = clock::now();
-        const long long found = job();
-        const auto t1 = clock::now();
-        if (found < 0) std::printf("impossible\n");
-        const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
-        if (ms < best) best = ms;
-    }
-    return best;
-}
 
 std::map<int, int, CountingLess> g_map;
 std::unordered_map<int, int, CountingHash, CountingEqual> g_table;
@@ -1841,14 +1828,17 @@ int main() {
     std::printf("the sorted array needed fewer comparisons: %s\n",
                 array_comparisons < map_comparisons ? "yes" : "no");
 
-    const double ms_map = best_millis(5, by_map);
-    const double ms_table = best_millis(5, by_table);
-    const double ms_array = best_millis(5, by_sorted_array);
-    for (const double threshold : {2.0, 8.0}) {
-        std::printf("the sorted array is at least %.0fx faster than the tree: %s\n",
-                    threshold, ms_map / ms_array >= threshold ? "yes" : "no");
-        std::printf("the hash table is at least %.0fx faster than the tree: %s\n",
-                    threshold, ms_map / ms_table >= threshold ? "yes" : "no");
+    // How much work each structure does, in the one currency that does not
+    // depend on the machine. Timed instead, these ratios move by a factor of
+    // two or more from run to run on an idle machine, so the timings stay out
+    // of the fence and in the prose, where they can be called compiler- and
+    // machine-dependent -- which is exactly what they are.
+    const long long table_operations = table_hashes + table_equalities;
+    const double work_ratio =
+        static_cast<double>(map_comparisons) / static_cast<double>(table_operations);
+    for (const double threshold : {10.0, 20.0, 50.0}) {
+        std::printf("the tree does at least %.0fx the hash table's operations: %s\n",
+                    threshold, work_ratio >= threshold ? "yes" : "no");
     }
 }
 ```
@@ -1862,10 +1852,9 @@ int main() {
 
 per lookup: 26.6 comparisons for the tree, 17.7 for the sorted array
 the sorted array needed fewer comparisons: yes
-the sorted array is at least 2x faster than the tree: yes
-the hash table is at least 2x faster than the tree: yes
-the sorted array is at least 8x faster than the tree: no
-the hash table is at least 8x faster than the tree: no
+the tree does at least 10x the hash table's operations: yes
+the tree does at least 20x the hash table's operations: yes
+the tree does at least 50x the hash table's operations: no
 ```
 
 All three find the same 44,491 keys. The tree spends 5,310,161 comparisons — 26.6
@@ -1876,13 +1865,20 @@ over a contiguous array is about `log₂ n` *comparisons* with none of that. The
 table spends no comparisons at all; it spends 200,000 hashes and 44,491 equality
 tests, one hash per lookup and an equality test only when a bucket is occupied.
 
-The verdicts say the sorted array and the hash table are both at least twice as
-fast as the tree, and neither is eight times as fast. That last one is the
-interesting half. Count the operations and the hash table does 244,491 where the
-tree does 5,310,161 — twenty-two times fewer — and it is not twenty-two times
-faster. The asymptotic story is about how the counts grow, not about what one step
-costs: a hash is dearer than a comparison, and the table's memory accesses land
-wherever the hash sends them.
+The verdicts are counts, and they say the tree does more than twenty times the
+hash table's work. That ratio is the one that does not move. What the work is
+*worth* in seconds does. Timed on an idle machine, the hash table came out about
+five times faster than the tree and the sorted array about twice — but over twelve
+runs the array's ratio wandered between 1.6 and 3.2 and the table's between 2.0 and
+6.5. That band is too wide to put a rung below and a rung above, which is what the
+verdicts in this chapter need, so this block reports the ratio of operations and
+leaves the two timings here, where they can be called what they are.
+
+What the counts do say is that the tree performs 5,310,161 comparisons where the
+hash table performs 244,491 operations: twenty-two times the work for the same
+44,491 answers. The asymptotic story is about how the counts grow, not about what
+one step costs — a hash is dearer than a comparison, and the table's memory
+accesses land wherever the hash sends them.
 
 :::
 
