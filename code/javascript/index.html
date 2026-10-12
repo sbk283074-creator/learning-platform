@@ -332,7 +332,7 @@ td code { font-size: 12.8px; }
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
     </div>
-    <nav id="nav"><div class="nav-part"><button class="nav-part-btn" type="button"><span>Start Here</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/00-how-to-use-this-book" data-slug="00-how-to-use-this-book"><span class="nav-num">••</span><span class="nav-title">How to Use This Book</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div><div class="nav-part"><button class="nav-part-btn" type="button"><span>I · Foundations</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/01-your-first-program" data-slug="01-your-first-program"><span class="nav-num">01</span><span class="nav-title">Your First Program</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/02-values-and-types" data-slug="02-values-and-types"><span class="nav-num">02</span><span class="nav-title">Values and Types</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/03-numbers" data-slug="03-numbers"><span class="nav-num">03</span><span class="nav-title">Numbers</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div></nav>
+    <nav id="nav"><div class="nav-part"><button class="nav-part-btn" type="button"><span>Start Here</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/00-how-to-use-this-book" data-slug="00-how-to-use-this-book"><span class="nav-num">••</span><span class="nav-title">How to Use This Book</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div><div class="nav-part"><button class="nav-part-btn" type="button"><span>I · Foundations</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/01-your-first-program" data-slug="01-your-first-program"><span class="nav-num">01</span><span class="nav-title">Your First Program</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/02-values-and-types" data-slug="02-values-and-types"><span class="nav-num">02</span><span class="nav-title">Values and Types</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/03-numbers" data-slug="03-numbers"><span class="nav-num">03</span><span class="nav-title">Numbers</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/04-strings" data-slug="04-strings"><span class="nav-num">04</span><span class="nav-title">Strings</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div></nav>
     <div id="results"></div>
   </aside>
 
@@ -970,7 +970,333 @@ string false false
 undefined false true
 object false false
 number true true
-number false false</code></pre></div><p><code>Number.isNaN</code> is <code>true</code> for exactly one row — the <code>NaN</code> itself. The global is <code>true</code> for <code>"hello"</code>, <code>""</code> and <code>undefined</code> too, because <code>Number("")</code> and <code>Number(undefined)</code> are both <code>NaN</code>. Ship <code>Number.isNaN</code>. And <code>null</code> is the trap in the other direction: <code>Number(null)</code> is <code>0</code>, so the global reports <code>false</code> for a value that is not a number at all.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>858 cents.</p><p>The exact product is $8.575, and half-up sends the half-cent up. The naive version fails because <code>0.008575</code> is stored slightly below the decimal, and multiplying by 1,000 scales that error rather than cancelling it: the product is <code>857.4999999999999</code>, below the half-cent boundary, so <code>Math.round</code> goes down instead of up. Holding the rate in micro-dollars fixes it — <code>Math.floor((totalMicros + 5000) / 10000)</code> is <code>858</code>. Chapter 4 turns to text, where "what is actually stored" has a different answer.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="03-numbers">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/02-values-and-types" data-slug="02-values-and-types">← Values and Types</a><span></span></div></div></section></div>
+number false false</code></pre></div><p><code>Number.isNaN</code> is <code>true</code> for exactly one row — the <code>NaN</code> itself. The global is <code>true</code> for <code>"hello"</code>, <code>""</code> and <code>undefined</code> too, because <code>Number("")</code> and <code>Number(undefined)</code> are both <code>NaN</code>. Ship <code>Number.isNaN</code>. And <code>null</code> is the trap in the other direction: <code>Number(null)</code> is <code>0</code>, so the global reports <code>false</code> for a value that is not a number at all.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>858 cents.</p><p>The exact product is $8.575, and half-up sends the half-cent up. The naive version fails because <code>0.008575</code> is stored slightly below the decimal, and multiplying by 1,000 scales that error rather than cancelling it: the product is <code>857.4999999999999</code>, below the half-cent boundary, so <code>Math.round</code> goes down instead of up. Holding the rate in micro-dollars fixes it — <code>Math.floor((totalMicros + 5000) / 10000)</code> is <code>858</code>. Chapter 4 turns to text, where "what is actually stored" has a different answer.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="03-numbers">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/02-values-and-types" data-slug="02-values-and-types">← Values and Types</a><a class="pager-btn next" href="#/04-strings" data-slug="04-strings">Strings →</a></div></div></section><section class="chapter" id="04-strings" data-slug="04-strings" hidden><header class="chapter-head"><div class="chapter-eyebrow">Chapter 04 · 55 min</div><h1>Strings</h1><p class="chapter-summary">Treat a JavaScript string as what it actually is — a sequence of UTF-16 code units — so you can count, slice and compare text without splitting a character in half, and know which of the forty string methods you actually need.</p><div class="chips"><span class="chip">strings</span><span class="chip">unicode</span><span class="chip">utf-16</span><span class="chip">template-literals</span><span class="chip">immutability</span></div></header><div class="chapter-body"><p>Text is the one type every program touches and almost every program gets slightly wrong. A JavaScript string looks like a list of characters and is not: it is a sequence of UTF-16 code units, and <code>length</code> counts those. The difference is invisible until a user pastes an emoji or writes their name in a script that needs two code units for one letter — and then it appears as corrupted data rather than as an error. This chapter closes that gap deliberately, and covers the method set you will actually use.</p><h2 id="a-string-is-a-sequence-of-code-units">A string is a sequence of code units</h2><p><code>length</code> is the first thing anyone reaches for and the first thing that lies.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// A JavaScript string is a sequence of UTF-16 code units. `length` counts
+// those -- not characters, and not Unicode code points.
+const ascii = "hello";
+const emoji = "👍";
+
+console.log(ascii.length);
+console.log(emoji.length);
+
+// The emoji is one character to you and one code point to Unicode. It is
+// two code units, because its code point is above U+FFFF.
+console.log(emoji.codePointAt(0) &gt; 0xffff);
+console.log([...emoji].length);
+
+// So `length` is the wrong number for a character counter, and `split("")`
+// is the wrong way to walk a string.
+console.log(emoji.split("").length);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">5
+2
+true
+1
+2</code></pre></div><p>For <code>"hello"</code> the answer is the obvious one, because every ASCII character is one code unit. For <code>"👍"</code> it is <code>2</code> — not because the string holds two characters, but because the one character it holds needs two units. Unicode assigns the emoji code point U+1F44D, which is above U+FFFF, and UTF-16 has no single unit for anything above U+FFFF. It uses a <strong>surrogate pair</strong>: two units whose values are reserved for exactly this purpose.</p><p>So <code>length</code> is a count of code units, <code>[..."👍"].length</code> is a count of code points, and <code>split("")</code> returns the two halves of the pair as if they were characters.</p><p>The two accessors make the same distinction. <code>charCodeAt</code> returns a code <em>unit</em>, <code>codePointAt</code> reads the pair and returns the real code point.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const rocket = "🚀";
+
+// Indexing and charCodeAt read code units, so the "first character" is
+// really the first half of one.
+console.log(rocket.length);
+console.log(rocket.charCodeAt(0).toString(16));
+console.log(rocket.charCodeAt(1).toString(16));
+
+// codePointAt reads the pair and returns the real code point.
+console.log(rocket.codePointAt(0).toString(16));
+
+// Spreading and for..of iterate code points, not code units.
+console.log([...rocket].length);
+
+let count = 0;
+for (const ch of rocket) {
+  count += 1;
+  console.log(ch === rocket, ch.codePointAt(0).toString(16));
+}
+console.log(count);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">2
+d83d
+de80
+1f680
+1
+true 1f680
+1</code></pre></div><p><code>charCodeAt(0)</code> gives <code>d83d</code> and <code>charCodeAt(1)</code> gives <code>de80</code> — the two halves. <code>codePointAt(0)</code> gives <code>1f680</code>, the actual character. And the loop at the end runs once, because <code>for..of</code> iterates code points. That is the rule to remember: <strong>indexing and <code>length</code> work in code units; spreading, <code>for..of</code> and <code>Array.from</code> work in code points.</strong> When you want characters, use one of the last three.</p><h2 id="two-spellings-of-the-same-character">Two spellings of the same character</h2><p>There is a second trap, and it is not about size at all.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// "é" can be written two ways: one code point (U+00E9), or "e" followed by
+// a combining acute accent (U+0301). They look identical and are not equal.
+const composed = "\u00e9";
+const decomposed = "e\u0301";
+
+console.log(composed.length, decomposed.length);
+console.log(composed === decomposed);
+
+// normalize() puts both into the same form, and then they are equal.
+// NFC composes, NFD decomposes; the rule is to normalise both sides.
+console.log(composed.normalize("NFC") === decomposed.normalize("NFC"));
+console.log(decomposed.normalize("NFC").length);
+console.log(composed.normalize("NFD").length);
+
+// Case conversion is not length-preserving either: the German eszett
+// uppercases into two characters.
+console.log("ß".toUpperCase(), "ß".toUpperCase().length);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">1 2
+false
+true
+1
+2
+SS 2</code></pre></div><p><code>"é"</code> has two perfectly valid encodings. As a single code point U+00E9 it is one unit; as <code>"e"</code> followed by a combining acute accent U+0301 it is two. They render identically, they have the same meaning, and <code>composed === decomposed</code> is <code>false</code>.</p><p><code>normalize</code> is the fix, and the rule is to normalise <em>both</em> sides before comparing. NFC composes into the shortest form and NFD decomposes; either works as long as you are consistent, and NFC is the one most systems expect. This is why a username that "already exists" can slip past a uniqueness check, and why search that does not normalise misses accented input.</p><p>The last line is a related surprise: case conversion is not length-preserving. The German eszett uppercases into <code>SS</code>, two characters for one.</p><h2 id="strings-are-immutable">Strings are immutable</h2><p>Every method that sounds like it modifies a string returns a new one.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Strings are immutable. Every method that looks like it changes one
+// returns a new string and leaves the original alone.
+const original = "hello";
+const upper = original.toUpperCase();
+
+console.log(original, upper);
+
+// Padding, replacing and slicing all behave the same way.
+const padded = original.padEnd(8, "!");
+console.log(original, padded);
+
+const replaced = original.replace("l", "L");
+console.log(original, replaced);
+
+// replace() takes the first match only, so a second call moves on.
+console.log(replaced.replace("l", "L"));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">hello HELLO
+hello hello!!!
+hello heLlo
+heLLo</code></pre></div><p><code>original</code> is still <code>hello</code> on each of the first three lines. <code>toUpperCase</code>, <code>padEnd</code> and <code>replace</code> each built a new string and left the old one untouched — which is also why <code>replace</code> looks like it does nothing when you forget to keep the result. The fourth line is a different variable: <code>replaced</code> was <code>heLlo</code>, and replacing the next <code>l</code> gives <code>heLLo</code>.</p><p>Because a string cannot change, writing into one is not possible either. In strict mode it is an error rather than a silent no-op:</p><div class="code" data-lang="javascript" data-cmd="bad"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">"use strict";
+
+// A string is immutable, and in strict mode an attempt to write through an
+// index is an error rather than a silent no-op.
+const s = "abc";
+s[0] = "X";
+console.log(s);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">TypeError: Cannot assign to read only property '0' of string 'abc'</code></pre></div><p><code>TypeError: Cannot assign to read only property '0' of string 'abc'</code>. The <code>"use strict"</code> at the top matters: without it the assignment is silently ignored and <code>s</code> is still <code>abc</code>. ES modules and class bodies are always strict, so in modern code you get the error — but a plain script does not, and that difference is worth knowing when you meet code that mysteriously "does not stick".</p><h2 id="reading-one-character">Reading one character</h2><p>Three ways to read a character, with three different edge behaviours.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const s = "abc";
+
+// Three ways to read a character, with three different edge behaviours.
+console.log(s[0], s[3]);
+console.log(s.charAt(0), JSON.stringify(s.charAt(3)));
+console.log(s.at(0), s.at(-1), s.at(3));
+
+// Bracket notation and charAt() cannot count from the end. at() can.
+console.log(s[s.length - 1], s.at(-1));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">a undefined
+a ""
+a c undefined
+c c</code></pre></div><p><code>s[3]</code> is <code>undefined</code> and <code>s.charAt(3)</code> is the empty string, so a bracket read and a <code>charAt</code> read disagree about what "nothing there" means. <code>at()</code> fixes the more common complaint: it accepts a negative index counted from the end, so <code>s.at(-1)</code> is the last character without the <code>s.length - 1</code> dance.</p><p>One warning that belongs with this section rather than the last one: indexing returns a <strong>code unit</strong>, so <code>rocket[0]</code> from the previous section is half a character. <code>at()</code> has the same problem — it is a convenience over indexing, not a fix for Unicode.</p><h2 id="slicing">Slicing</h2><p><code>slice</code> and <code>substring</code> look interchangeable and are not.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const s = "abcdef";
+
+// slice() accepts negative indices, counted from the end.
+console.log(s.slice(2), s.slice(2, 4), s.slice(-2));
+
+// substring() does not: a negative index is clamped to 0.
+console.log(s.substring(2), s.substring(2, 4), s.substring(-2));
+
+// And when the arguments are the wrong way round the two disagree
+// completely: slice returns nothing, substring swaps them.
+console.log(JSON.stringify(s.slice(4, 2)), JSON.stringify(s.substring(4, 2)));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">cdef cd ef
+cdef cd abcdef
+"" "cd"</code></pre></div><p><code>slice</code> counts negative indices from the end, so <code>s.slice(-2)</code> is the last two characters. <code>substring</code> clamps a negative index to <code>0</code>, so <code>s.substring(-2)</code> returns the whole string — a difference that turns a "last two characters" bug into a "the entire input" bug.</p><p>The last line is worse. When the start is after the end, <code>slice</code> returns <code>""</code> and <code>substring</code> silently <strong>swaps the arguments</strong> and returns the characters in between. Neither is wrong; they are different functions that happen to share a calling convention. Prefer <code>slice</code>, which is also the one that works on arrays, and treat <code>substring</code> as the one you read rather than write.</p><h2 id="searching">Searching</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const path = "/api/v1/users/42";
+
+// Position, presence, and the two ends.
+console.log(path.indexOf("v1"), path.indexOf("v2"));
+console.log(path.includes("users"), path.includes("admin"));
+console.log(path.startsWith("/api"), path.endsWith("42"));
+
+// lastIndexOf searches backwards from the end.
+console.log(path.lastIndexOf("/"));
+
+// A missing substring gives -1, which is truthy -- so this branch runs.
+console.log(path.indexOf("admin"), Boolean(path.indexOf("admin")));
+if (path.indexOf("admin")) console.log("this runs, and it should not");</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">5 -1
+true false
+true true
+13
+-1 true
+this runs, and it should not</code></pre></div><p><code>indexOf</code> returns a position or <code>-1</code>; <code>includes</code> returns a boolean; <code>startsWith</code> and <code>endsWith</code> test the ends. For "is this substring present", <code>includes</code> is the right answer and reads better.</p><p>The last two lines are a bug worth recognising on sight. <code>path.indexOf("admin")</code> is <code>-1</code> because <code>"/api/v1/users/42"</code> does not contain <code>admin</code> — and <code>-1</code> is truthy, so the branch runs. <strong>Every <code>if (str.indexOf(x))</code> is wrong</strong>; it is true exactly when the substring is missing. Write <code>if (str.includes(x))</code> or compare against <code>-1</code> explicitly.</p><h2 id="padding-repeating-and-trimming">Padding, repeating and trimming</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// padStart and padEnd fill to a target length. A string that is already
+// long enough is returned unchanged.
+console.log("7".padStart(3, "0"));
+console.log("42".padStart(5, "0"));
+console.log("42".padEnd(5, "."));
+console.log("12345".padStart(3, "0"));
+
+// repeat, and the three trims.
+console.log("ab".repeat(3));
+console.log(JSON.stringify("  hi  ".trim()));
+console.log(JSON.stringify("  hi  ".trimStart()), JSON.stringify("  hi  ".trimEnd()));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">007
+00042
+42...
+12345
+ababab
+"hi"
+"hi  " "  hi"</code></pre></div><p><code>padStart</code> and <code>padEnd</code> fill to a target <em>length</em>, not by a number of repetitions, and a string that is already long enough comes back unchanged — the <code>"12345"</code> line. That makes <code>padStart</code> the right tool for zero-padded identifiers and timestamps, where <code>"7".padStart(3, "0")</code> gives <code>"007"</code>.</p><p><code>repeat</code> takes a count, and there are three trims. <code>trimStart</code> and <code>trimEnd</code> matter when you are stripping indentation from one side only; <code>trim</code> removes whitespace from both, including newlines and tabs, which is why it is the usual first step for user input.</p><h2 id="splitting-joining-and-replacing">Splitting, joining and replacing</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// split and join are inverses for a simple separator. Note the empty
+// string between the two commas -- split does not drop empty fields.
+console.log("a,b,,c".split(","));
+console.log("a,b,,c".split(",").join("|"));
+
+// A second argument caps the number of pieces, not the length.
+console.log("a,b,,c".split(",", 2));
+
+// replace() takes a string or a regex and replaces the FIRST match.
+// replaceAll() replaces every one, and a /g regex does the same.
+console.log("a-b-c".replace("-", "+"));
+console.log("a-b-c".replaceAll("-", "+"));
+console.log("a1b2".replace(/\d/g, "#"));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">[ 'a', 'b', '', 'c' ]
+a|b||c
+[ 'a', 'b' ]
+a+b-c
+a+b+c
+a#b#</code></pre></div><p><code>split</code> does not drop empty fields, so <code>"a,b,,c".split(",")</code> has four elements and the third is <code>""</code>. That is usually what you want for CSV-shaped data and occasionally a surprise. Its second argument caps the number of pieces returned, not their length.</p><p><code>replace</code> takes the <strong>first</strong> match only. This is the single most common string bug in JavaScript: <code>"a-b-c".replace("-", "+")</code> gives <code>"a+b-c"</code>, and the fix is <code>replaceAll</code> or a <code>/g</code> regex. Before <code>replaceAll</code> existed the <code>g</code> flag was the idiom, and you will still see it in older code.</p><h2 id="template-literals">Template literals</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">const name = "Ada";
+const n = 3;
+
+// A template literal interpolates any expression and can span lines.
+const greeting = `Hello, ${name}. You have ${n * 2} messages.`;
+console.log(greeting);
+
+const report = `
+name: ${name}
+count: ${n}
+`;
+console.log(JSON.stringify(report));
+
+// A tagged template receives the literal parts and the values separately.
+// That split is how a library escapes or formats interpolated input,
+// and it is what makes template tags safe for SQL and HTML.
+function tag(strings, ...values) {
+  return strings
+    .map((part, i) =&gt; (i &lt; values.length ? part + `&lt;${values[i]}&gt;` : part))
+    .join("");
+}
+console.log(tag`Hello, ${name}. You have ${n * 2} messages.`);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Hello, Ada. You have 6 messages.
+"\nname: Ada\ncount: 3\n"
+Hello, &lt;Ada&gt;. You have &lt;6&gt; messages.</code></pre></div><p>Backticks interpolate any expression and span lines, which removes the <code>+</code>-concatenation and <code>"\n"</code> noise from building messages. The multi-line case shows the one gotcha: the newline after the opening backtick is part of the string, so a template laid out for readability carries a leading and trailing newline. <code>JSON.stringify</code> is the honest way to look at it.</p><p>A <strong>tagged</strong> template is the more interesting half. The tag receives the literal pieces and the interpolated values as separate arguments, which means the tag can escape the values before joining them. That separation is the mechanism behind safe SQL and HTML builders: the library knows which parts were written by the developer and which came from a user, and it can treat them differently. Without tags, interpolation is just concatenation with better syntax.</p><h2 id="comparing-and-sorting">Comparing and sorting</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// &lt; and &gt; compare UTF-16 code units, which is not alphabetical order for
+// anything outside ASCII: every capital sorts before every lowercase.
+console.log("Z" &lt; "a");
+console.log("apple" &lt; "banana");
+console.log("apple" &lt; "Apple");
+
+// localeCompare compares the way a reader would.
+console.log("apple".localeCompare("banana", "en"));
+console.log("Z".localeCompare("a", "en"));
+
+// The default sort uses code-unit order, so it is wrong for numbers held
+// as text. A numeric collation is the fix.
+console.log(["10", "9", "100"].sort());
+console.log(["10", "9", "100"].sort((a, b) =&gt; a.localeCompare(b, "en", { numeric: true })));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">true
+true
+false
+-1
+1
+[ '10', '100', '9' ]
+[ '9', '10', '100' ]</code></pre></div><p><code>&lt;</code> and <code>&gt;</code> compare UTF-16 code units. For ASCII that is not alphabetical order: <code>"Z" &lt; "a"</code> is <code>true</code>, because <code>Z</code> is code unit 90 and <code>a</code> is 97. Capital letters sort before lowercase ones, always.</p><p><code>localeCompare</code> compares the way a reader would, and it returns a negative number, zero or a positive number — the contract <code>sort</code> wants. The last two lines show why this matters for data rather than theory: the default sort puts <code>"100"</code> before <code>"9"</code>, because it compares text. A numeric collation sorts them as numbers, which is almost always what a table of counts wants.</p><h2 id="what-the-checker-knows-about-a-string">What the checker knows about a string</h2><p>TypeScript's <code>string</code> is JavaScript's <code>string</code>, and the checker's knowledge stops at the same place.</p><div class="code" data-lang="ts" data-cmd="bad"><div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-ts">// Indexing a string can be undefined, because the string might be empty.
+// --noUncheckedIndexedAccess makes the checker say so instead of assuming
+// that every index holds a character.
+const s: string = "abc";
+const c: string = s[0];
+console.log(c);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Main.ts(5,7): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.</code></pre></div><p>Indexing a string can be <code>undefined</code>, because the string might be empty — <code>"".at(0)</code> and <code>"".charCodeAt(0)</code> have no sensible answer either. <code>--noUncheckedIndexedAccess</code> makes the checker say so instead of assuming every index holds a character, which is the flag that catches the largest class of real JavaScript bugs. The fix is to narrow: check the value, or use <code>?? ""</code>, or handle the empty case explicitly.</p><p>What the checker <em>is</em> good at is the wrong kind of value.</p><div class="code" data-lang="ts" data-cmd="bad"><div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-ts">// Types catch the wrong kind of value. This is a number method on a string,
+// and the checker names the mistake before the program runs.
+const raw: string = "42";
+console.log(raw.toFixed(2));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Main.ts(4,17): error TS2551: Property 'toFixed' does not exist on type 'string'. Did you mean 'fixed'?</code></pre></div><p><code>toFixed</code> is a number method and <code>raw</code> is a string, so the program cannot run. Note the diagnostic code: it is <code>TS2551</code>, not the <code>TS2339</code> you get for a property that does not exist at all. The difference is that <code>String.prototype.fixed</code> exists — a legacy HTML method — so the compiler has a suggestion to offer. Two different codes for what feels like the same mistake, and the message tells you which one you hit.</p><p>The division of labour is now familiar. The checker catches the wrong kind of value; it cannot catch a <code>slice</code> that split a surrogate pair, because the result is still a perfectly good <code>string</code>. That is what the rest of this chapter is for.</p><div class="callout callout-scenario"><div class="callout-head"><span class="callout-icon">◈</span>The preview that ended in half a character</div><div class="callout-body"><p>A messaging service stores a 40-character preview beside every notification. The obvious implementation takes the first 40 characters with <code>slice(0, 40)</code>.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// A notification preview is capped at 40 characters before it is stored.
+const message = "a".repeat(39) + "👍" + " and the rest";
+const preview = message.slice(0, 40);
+
+console.log(message.length);
+console.log(preview.length);
+
+// The last code unit is a high surrogate with no partner. It is not a
+// character, and the string is not valid text any more.
+console.log(preview.charCodeAt(39).toString(16));
+console.log(preview.isWellFormed());
+console.log(JSON.stringify(preview));
+
+// Encoding it to UTF-8 replaces the orphan with three bytes of U+FFFD.
+console.log(Buffer.from(preview, "utf8").length);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">54
+40
+d83d
+false
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d"
+42</code></pre></div><p>The message is 54 code units long. The preview is 40, as asked. The trouble is the last one: it is <code>d83d</code>, the high half of the emoji's surrogate pair, with nothing following it. The preview is no longer valid text — <code>isWellFormed()</code> is <code>false</code>, <code>JSON.stringify</code> has to escape the orphan as <code>\ud83d</code>, and encoding it to UTF-8 substitutes three bytes of U+FFFD. In a browser it renders as <code>�</code>; in a database that rejects invalid UTF-8 it is a write error; in a log it is a mystery.</p><p>Nothing threw. <code>slice</code> did exactly what it promises, on the unit it was told to count.</p><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Solution</div><div class="callout-body"><p>Count code points, not code units. Spreading gives an array of code points, and slicing that array cannot land in the middle of a character.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Count code points, not code units. Spreading gives an array of code
+// points, and slicing that array cannot split a character in half.
+const message = "a".repeat(39) + "👍" + " and the rest";
+
+function truncate(text, limit) {
+  const points = [...text];
+  if (points.length &lt;= limit) return text;
+  return points.slice(0, limit).join("") + "…";
+}
+
+const preview = truncate(message, 40);
+
+console.log(preview.length);
+console.log(preview.isWellFormed());
+console.log(JSON.stringify(preview));
+console.log(Buffer.from(preview, "utf8").length);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">42
+true
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa👍…"
+46</code></pre></div><p>The preview is now 42 code units — the emoji survived whole, and the ellipsis is appended after the slice rather than counted inside it. <code>isWellFormed()</code> is <code>true</code> and the UTF-8 encoding is 46 bytes of valid text.</p><p>Two refinements worth knowing about. Truncating on code points is right for emoji but still wrong for a combining accent, which is its own code point; if the text can contain those, <code>Intl.Segmenter</code> with <code>granularity: "grapheme"</code> is the correct tool and is built into Node. And the ellipsis is appended <em>after</em> the slice, so the result is one character longer than <code>limit</code>; if <code>limit</code> has to be a hard cap on the result, reserve room for the ellipsis before slicing.</p></div></div></div></div><div class="callout callout-pitfall"><div class="callout-head"><span class="callout-icon">!</span>Counting characters with `.length`, and iterating with `split(&quot;&quot;)`</div><div class="callout-body"><p>Both mistakes come from the same wrong model, and both are silent.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The classic "reverse a string" one-liner splits on code units.
+const s = "a👍b";
+
+// Spreading gives code points, so the emoji survives.
+console.log([...s].reverse().join(""));
+
+// split("") gives code units, so the two halves are swapped and the result
+// is two lone surrogates that no longer form a character.
+console.log(JSON.stringify(s.split("").reverse().join("")));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">b👍a
+"b\udc4d\ud83da"</code></pre></div><p>The first line spreads the string, so it reverses code points and the emoji survives. The second splits on code units, reverses the four halves, and rejoins them — which swaps the two halves of the pair and leaves two orphaned surrogates. <code>JSON.stringify</code> shows the damage as <code>"b\udc4d\ud83da"</code>.</p><p>The counting version is the same bug in a different costume. A <code>maxlength="20"</code> check implemented as <code>name.length &lt;= 20</code> accepts 10 emoji where the user meant to allow 20 characters, and rejects 20 accented characters when the accent is stored as its own code point — the same text passes or fails depending on how the input method encoded it. If you mean characters, count code points: <code>[...name].length</code>. If you mean graphemes — what a reader would call a character, accents included — reach for <code>Intl.Segmenter</code>.</p><p>And note that reversing by code point is not enough for accented text either: the accent is its own code point, so reversing <code>"cafe\u0301"</code> moves it to the front and puts it on the wrong letter. The exercise below prints the code points so you can see it happen.</p></div></div><h2 id="key-takeaways">Key takeaways</h2><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>A string is a sequence of UTF-16 code units.</strong> <code>length</code> counts those, not characters, so <code>"👍".length</code></li></ul><p>is <code>2</code> while <code>[..."👍"].length</code> is <code>1</code>.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">**Indexing and <code>length</code> work in code units; spreading, <code>for..of</code> and <code>Array.from</code> work in code</li></ul><p>points.** Use the second group whenever you mean characters.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>One character can have two encodings.</strong> <code>"é"</code> as U+00E9 is not <code>===</code> to <code>"e"</code> plus U+0301;</li></ul><p><code>normalize("NFC")</code> both sides before comparing.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>Strings are immutable.</strong> Every method returns a new string, and <code>s[0] = "X"</code> throws in strict mode</li></ul><p>but is silently ignored in a plain script.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem">**<code>slice</code> counts negative indices from the end and returns <code>""</code> for a reversed range; <code>substring</code></li></ul><p>clamps negatives to <code>0</code> and swaps the arguments.** Prefer <code>slice</code>.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>replace</code> replaces only the first match.</strong> Use <code>replaceAll</code> or a <code>/g</code> regex.</li><li class="ul-item" style="margin-left:0.0rem"><strong><code>if (str.indexOf(x))</code> is always a bug</strong> — <code>-1</code> is truthy, so the branch runs when the substring is</li></ul><p>missing. Use <code>includes</code>.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>&lt;</code> compares code units, so capitals sort before lowercase and <code>"100" &lt; "9"</code>.</strong> Use <code>localeCompare</code>,</li></ul><p>with <code>{ numeric: true }</code> for numbers held as text.</p><h2 id="practice">Practice</h2><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Predict, before running anything: <code>"👍".length</code>, <code>[..."👍"].length</code>, <code>"é" === "e\u0301"</code>,</span></label></li></ul><p><code>"Z" &lt; "a"</code>, and <code>["10", "9", "100"].sort()</code>. Then check which predictions were wrong.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write <code>charCount(text)</code> and <code>byteLength(text)</code> and compare all three numbers — <code>length</code>, code</span></label></li></ul><p>points, UTF-8 bytes — for <code>"hello"</code>, <code>"héllo"</code> and <code>"hello👍"</code>. Say in one sentence when you would want each.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write <code>reverse(text)</code> that does not split characters, and show what it does to <code>"cafe\u0301"</code>.</span></label></li></ul><p>Explain why the result is still wrong even though no surrogate was split.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Explain why <code>if (path.indexOf("/admin"))</code> runs when the path contains no <code>admin</code>, and write the</span></label></li></ul><p>same test correctly in two ways.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write <code>fold(text)</code> that compares two strings case-insensitively and ignoring accent encoding, and</span></label></li></ul><p>show one pair that still does not match afterwards.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>A field stores at most 40 characters. Write <code>truncate(text, limit)</code> that counts code points, never</span></label></li></ul><p>splits a character, and appends an ellipsis — then work out how many characters the result actually occupies and decide whether that is acceptable.</p><h2 id="solutions">Solutions</h2><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 1</div><div class="callout-body"><p>Three of the five surprise people: <code>length</code> is <code>2</code> where the character count is <code>1</code>, the two spellings of <code>"é"</code> are not equal, and the sort is in code-unit order.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 1: five expressions, predicted first and then measured.
+console.log("👍".length);
+console.log([..."👍"].length);
+console.log("é" === "e\u0301");
+console.log("Z" &lt; "a");
+console.log(["10", "9", "100"].sort());</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">2
+1
+false
+true
+[ '10', '100', '9' ]</code></pre></div><p><code>"Z" &lt; "a"</code> is <code>true</code> because <code>Z</code> is code unit 90 and <code>a</code> is 97 — every capital sorts before every lowercase letter. And <code>[ '10', '100', '9' ]</code> is the sort result, not the input: as text, <code>"100"</code> comes before <code>"9"</code>.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 2</div><div class="callout-body"><p>Three numbers, and they only agree for ASCII.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 2: code points against UTF-8 bytes. Three different numbers for
+// the same string, and only one of them is what you usually want.
+function charCount(text) {
+  return [...text].length;
+}
+function byteLength(text) {
+  return Buffer.byteLength(text, "utf8");
+}
+
+for (const s of ["hello", "héllo", "hello👍"]) {
+  console.log(JSON.stringify(s), s.length, charCount(s), byteLength(s));
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">"hello" 5 5 5
+"héllo" 5 5 6
+"hello👍" 7 6 9</code></pre></div><p><code>"héllo"</code> is 5 code units, 5 code points and 6 bytes, because the é is one unit stored as two UTF-8 bytes. <code>"hello👍"</code> is 7, 6 and 9 — the emoji costs two units, one code point and four bytes. <code>length</code> is what a fixed-width buffer or a <code>maxlength</code> attribute cares about; code points are what a reader calls characters; bytes are what storage and network limits are measured in.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 3</div><div class="callout-body"><p>Spread, reverse the array, join. No surrogate is split.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 3: reverse without splitting characters.
+function reverse(text) {
+  return [...text].reverse().join("");
+}
+
+console.log(reverse("hello"));
+console.log(reverse("a👍b"));
+
+// Code points are not graphemes. A combining accent is its own code point,
+// so reversing by code point moves it to the front of the word and the
+// accent lands on the wrong letter. Printed as code points, because the
+// broken form is hard to see in a terminal.
+const accented = "cafe\u0301";
+const hex = (t) =&gt; [...t].map((c) =&gt; c.codePointAt(0).toString(16)).join(" ");
+
+console.log(hex(accented));
+console.log(hex(reverse(accented)));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">olleh
+b👍a
+63 61 66 65 301
+301 65 66 61 63</code></pre></div><p>The last two lines are the point. <code>"cafe\u0301"</code> is five code points — <code>c</code>, <code>a</code>, <code>f</code>, <code>e</code>, and the accent U+0301 — and reversing them puts the accent first, where it attaches to nothing and renders as a stray mark. A surrogate pair cannot be split by code-point arithmetic, but a combining mark can still be separated from its base letter. Grapheme clusters are the level at which a human would call this one character, and <code>Intl.Segmenter</code> is the API that knows about them.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 4</div><div class="callout-body"><p><code>indexOf</code> returns <code>-1</code> for a missing substring, and <code>-1</code> is truthy, so the branch runs exactly when the test should fail.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 4: the indexOf-in-an-if bug. A missing substring gives -1, and
+// -1 is truthy, so the test passes exactly when it should fail.
+const path = "/api/v1/users";
+
+console.log(path.indexOf("/admin"), Boolean(path.indexOf("/admin")));
+
+if (path.indexOf("/admin")) console.log("this runs, and it should not");
+
+// Both of these are correct.
+if (path.includes("/admin")) console.log("this does not run");
+if (path.indexOf("/admin") &gt;= 0) console.log("neither does this");</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">-1 true
+this runs, and it should not</code></pre></div><p><code>path.indexOf("/admin")</code> is <code>-1</code>, and <code>Boolean(-1)</code> is <code>true</code>. The two correct forms are <code>path.includes("/admin")</code>, which reads best, and <code>path.indexOf("/admin") &gt;= 0</code>, which is what you write if you need the position anyway. The same trap applies to <code>search</code>, which also returns <code>-1</code> on failure.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 5</div><div class="callout-body"><p>Normalise, fold case, compare — in that order.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 5: case- and accent-insensitive comparison. Normalise first,
+// then fold case, then compare.
+function fold(text) {
+  return text.normalize("NFC").toLowerCase();
+}
+
+console.log(fold("Café") === fold("café"));
+console.log(fold("CAFÉ") === fold("cafe\u0301"));
+
+// Not everything folds. The eszett lowercases to itself, so "Straße" and
+// "Strasse" stay different -- while toUpperCase() would have expanded it.
+console.log(fold("Straße") === fold("strasse"));
+console.log("Straße".toUpperCase());</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">true
+true
+false
+STRASSE</code></pre></div><p><code>fold("CAFÉ")</code> and <code>fold("cafe\u0301")</code> are equal because NFC first composes the accent into U+00E9 and then <code>toLowerCase</code> gives the same result from both spellings. The eszett is the case that does not fold: <code>"ß".toLowerCase()</code> is <code>"ß"</code>, so <code>"Straße"</code> and <code>"Strasse"</code> stay different — while <code>toUpperCase</code> would have expanded it into <code>SS</code>, which is why uppercase and lowercase comparisons do not always agree. Locale-aware folding has its own rules, and this is where <code>localeCompare</code> earns its keep.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>Count code points, slice the array, append the ellipsis after.</p><p>The result of the scenario's <code>truncate(message, 40)</code> is 42 code units: 39 <code>a</code>s, the emoji (2 units, 1 code point) and the ellipsis. So the function honoured "40 characters" and returned 42 units — the right trade, because the alternative is 40 units of corrupted text.</p><p>What it cannot do is promise a unit count. If the storage column is a fixed 40 units, the budget has to leave room for the ellipsis, and since a single code point can cost two units the result's length depends on the content — 40 code points of ASCII is 40 units, and 40 code points of emoji is 80. So <code>limit</code> counts code points, the caller checks the encoded length afterwards if the column is fixed, and the function returns <code>text</code> unchanged when it already fits. Chapter 5 turns to truthiness and equality, where <code>-1</code> being truthy is one case among many.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="04-strings">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/03-numbers" data-slug="03-numbers">← Numbers</a><span></span></div></div></section></div>
   </main>
 
   <aside id="toc">
@@ -981,7 +1307,7 @@ number false false</code></pre></div><p><code>Number.isNaN</code> is <code>true<
 
 <script>
 var PART_NAMES = {"0": "Start Here", "1": "I · Foundations", "2": "II · The Language in Depth", "3": "III · Project 1 · Tasker, a Command-Line Vault", "4": "IV · TypeScript — Types That Earn Their Keep", "5": "V · Track A · Dispatch, a Node Web Service", "6": "VI · Track A · Storage, Sessions and Hardening", "7": "VII · Track B · Lumen, a Canvas Game", "8": "VIII · Inside the Runtime — How Node and the Engine Actually Work", "9": "IX · Architecture, Patterns and Design", "10": "X · Performance, Profiling and Scale", "11": "XI · Algorithms, Complexity and Data Structures", "12": "XII · Security and Hardening", "13": "XIII · Where Next"};
-const CHAPTERS = [{"slug": "00-how-to-use-this-book", "title": "How to Use This Book", "number": 0, "part": 0, "minutes": 30, "summary": "What this track teaches, why it teaches two languages instead of one, how to run every example, and what the word \"verified\" means on every page that follows.", "tags": ["orientation", "node", "typescript", "toolchain"], "toc": [{"level": 2, "id": "what-you-need", "text": "What you need"}, {"level": 2, "id": "two-languages-one-track", "text": "Two languages, one track"}, {"level": 2, "id": "what-verified-means-here", "text": "What \"verified\" means here"}, {"level": 2, "id": "running-the-examples-yourself", "text": "Running the examples yourself"}, {"level": 2, "id": "how-a-chapter-is-built", "text": "How a chapter is built"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}]}, {"slug": "01-your-first-program", "title": "Your First Program", "number": 1, "part": 1, "minutes": 45, "summary": "Run a Node program, print from it, read the arguments it was given, and report success or failure to whatever called it — the four things every command-line tool depends on.", "tags": ["node", "console", "typeof", "argv", "exit-codes"], "toc": [{"level": 2, "id": "running-a-file", "text": "Running a file"}, {"level": 3, "id": "what-consolelog-actually-does", "text": "What console.log actually does"}, {"level": 2, "id": "every-value-has-a-type-and-typeof-will-tell-you", "text": "Every value has a type, and typeof will tell you"}, {"level": 2, "id": "arguments-arrive-through-the-process", "text": "Arguments arrive through the process"}, {"level": 2, "id": "exit-codes-are-a-contract", "text": "Exit codes are a contract"}, {"level": 2, "id": "when-it-goes-wrong", "text": "When it goes wrong"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "02-values-and-types", "title": "Values and Types", "number": 2, "part": 1, "minutes": 50, "summary": "The seven primitives, the one structural type, why null and undefined are not the same thing, and the difference between copying a value and sharing an object — the distinction behind most bugs you will meet.", "tags": ["types", "typeof", "null", "undefined", "references", "const"], "toc": [{"level": 2, "id": "seven-primitives-and-one-structural-type", "text": "Seven primitives, and one structural type"}, {"level": 2, "id": "null-and-undefined-are-different-and-the-difference-is-a-convention", "text": "null and undefined are different, and the difference is a convention"}, {"level": 2, "id": "values-copy-objects-are-shared", "text": "Values copy; objects are shared"}, {"level": 2, "id": "const-does-not-make-an-object-immutable", "text": "const does not make an object immutable"}, {"level": 2, "id": "what-the-language-refuses-and-what-it-does-not", "text": "What the language refuses, and what it does not"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "03-numbers", "title": "Numbers", "number": 3, "part": 1, "minutes": 55, "summary": "Read a number in JavaScript as what it actually is — a 64-bit double — so you can predict why 0.1 + 0.2 is not 0.3, which integers silently round, when BigInt is the right tool, and how NaN defeats the equality test you just wrote.", "tags": ["numbers", "ieee754", "bigint", "nan", "parsing"], "toc": [{"level": 2, "id": "one-type-and-it-is-a-double", "text": "One type, and it is a double"}, {"level": 2, "id": "why-01-02-is-not-03", "text": "Why 0.1 + 0.2 is not 0.3"}, {"level": 2, "id": "comparing-floats", "text": "Comparing floats"}, {"level": 2, "id": "the-integers-that-do-not-fit", "text": "The integers that do not fit"}, {"level": 2, "id": "bigint-when-the-integers-really-do-not-fit", "text": "BigInt, when the integers really do not fit"}, {"level": 2, "id": "bigint-and-number-do-not-mix", "text": "BigInt and number do not mix"}, {"level": 2, "id": "nan-and-the-equality-test-that-cannot-work", "text": "NaN, and the equality test that cannot work"}, {"level": 2, "id": "infinity-and-the-two-zeros", "text": "Infinity, and the two zeros"}, {"level": 2, "id": "reading-numbers-out-of-text", "text": "Reading numbers out of text"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}];
+const CHAPTERS = [{"slug": "00-how-to-use-this-book", "title": "How to Use This Book", "number": 0, "part": 0, "minutes": 30, "summary": "What this track teaches, why it teaches two languages instead of one, how to run every example, and what the word \"verified\" means on every page that follows.", "tags": ["orientation", "node", "typescript", "toolchain"], "toc": [{"level": 2, "id": "what-you-need", "text": "What you need"}, {"level": 2, "id": "two-languages-one-track", "text": "Two languages, one track"}, {"level": 2, "id": "what-verified-means-here", "text": "What \"verified\" means here"}, {"level": 2, "id": "running-the-examples-yourself", "text": "Running the examples yourself"}, {"level": 2, "id": "how-a-chapter-is-built", "text": "How a chapter is built"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}]}, {"slug": "01-your-first-program", "title": "Your First Program", "number": 1, "part": 1, "minutes": 45, "summary": "Run a Node program, print from it, read the arguments it was given, and report success or failure to whatever called it — the four things every command-line tool depends on.", "tags": ["node", "console", "typeof", "argv", "exit-codes"], "toc": [{"level": 2, "id": "running-a-file", "text": "Running a file"}, {"level": 3, "id": "what-consolelog-actually-does", "text": "What console.log actually does"}, {"level": 2, "id": "every-value-has-a-type-and-typeof-will-tell-you", "text": "Every value has a type, and typeof will tell you"}, {"level": 2, "id": "arguments-arrive-through-the-process", "text": "Arguments arrive through the process"}, {"level": 2, "id": "exit-codes-are-a-contract", "text": "Exit codes are a contract"}, {"level": 2, "id": "when-it-goes-wrong", "text": "When it goes wrong"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "02-values-and-types", "title": "Values and Types", "number": 2, "part": 1, "minutes": 50, "summary": "The seven primitives, the one structural type, why null and undefined are not the same thing, and the difference between copying a value and sharing an object — the distinction behind most bugs you will meet.", "tags": ["types", "typeof", "null", "undefined", "references", "const"], "toc": [{"level": 2, "id": "seven-primitives-and-one-structural-type", "text": "Seven primitives, and one structural type"}, {"level": 2, "id": "null-and-undefined-are-different-and-the-difference-is-a-convention", "text": "null and undefined are different, and the difference is a convention"}, {"level": 2, "id": "values-copy-objects-are-shared", "text": "Values copy; objects are shared"}, {"level": 2, "id": "const-does-not-make-an-object-immutable", "text": "const does not make an object immutable"}, {"level": 2, "id": "what-the-language-refuses-and-what-it-does-not", "text": "What the language refuses, and what it does not"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "03-numbers", "title": "Numbers", "number": 3, "part": 1, "minutes": 55, "summary": "Read a number in JavaScript as what it actually is — a 64-bit double — so you can predict why 0.1 + 0.2 is not 0.3, which integers silently round, when BigInt is the right tool, and how NaN defeats the equality test you just wrote.", "tags": ["numbers", "ieee754", "bigint", "nan", "parsing"], "toc": [{"level": 2, "id": "one-type-and-it-is-a-double", "text": "One type, and it is a double"}, {"level": 2, "id": "why-01-02-is-not-03", "text": "Why 0.1 + 0.2 is not 0.3"}, {"level": 2, "id": "comparing-floats", "text": "Comparing floats"}, {"level": 2, "id": "the-integers-that-do-not-fit", "text": "The integers that do not fit"}, {"level": 2, "id": "bigint-when-the-integers-really-do-not-fit", "text": "BigInt, when the integers really do not fit"}, {"level": 2, "id": "bigint-and-number-do-not-mix", "text": "BigInt and number do not mix"}, {"level": 2, "id": "nan-and-the-equality-test-that-cannot-work", "text": "NaN, and the equality test that cannot work"}, {"level": 2, "id": "infinity-and-the-two-zeros", "text": "Infinity, and the two zeros"}, {"level": 2, "id": "reading-numbers-out-of-text", "text": "Reading numbers out of text"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "04-strings", "title": "Strings", "number": 4, "part": 1, "minutes": 55, "summary": "Treat a JavaScript string as what it actually is — a sequence of UTF-16 code units — so you can count, slice and compare text without splitting a character in half, and know which of the forty string methods you actually need.", "tags": ["strings", "unicode", "utf-16", "template-literals", "immutability"], "toc": [{"level": 2, "id": "a-string-is-a-sequence-of-code-units", "text": "A string is a sequence of code units"}, {"level": 2, "id": "two-spellings-of-the-same-character", "text": "Two spellings of the same character"}, {"level": 2, "id": "strings-are-immutable", "text": "Strings are immutable"}, {"level": 2, "id": "reading-one-character", "text": "Reading one character"}, {"level": 2, "id": "slicing", "text": "Slicing"}, {"level": 2, "id": "searching", "text": "Searching"}, {"level": 2, "id": "padding-repeating-and-trimming", "text": "Padding, repeating and trimming"}, {"level": 2, "id": "splitting-joining-and-replacing", "text": "Splitting, joining and replacing"}, {"level": 2, "id": "template-literals", "text": "Template literals"}, {"level": 2, "id": "comparing-and-sorting", "text": "Comparing and sorting"}, {"level": 2, "id": "what-the-checker-knows-about-a-string", "text": "What the checker knows about a string"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}];
 </script>
 <script>/* Shared site behaviour for every language book: routing, progress, search, highlighting. */
 (function () {
