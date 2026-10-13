@@ -143,6 +143,24 @@ class Gen:
         finally:
             shutil.rmtree(work, ignore_errors=True)
 
+    def bad_files(self, files: dict[str, str], entry: str = "Main.ts") -> str:
+        """A multi-file listing that must FAIL; return the diagnostic verbatim.
+
+        `bad()` handles a single file.  A module error -- a missing export, a
+        circular import that reads a binding during evaluation -- only exists
+        once there is more than one file, so the listing needs its own capture."""
+        work = self._stage(files)
+        try:
+            if entry.endswith(".ts"):
+                r = self._compile_ts(work, sorted(files), emit=False)
+            else:
+                r = self._run_js(work, entry)
+            if r.returncode == 0:
+                raise GenError(f"listing {entry} exited 0 but is declared `bad`")
+            return r.stdout + r.stderr
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+
     def compile_only(self, name: str, lang: str | None = None) -> None:
         src = self.read(name)
         ext = lang or Path(name).suffix.lstrip(".")

@@ -24,19 +24,19 @@
 - ✅ 03 Numbers — *IEEE 754, why `0.1 + 0.2` is not `0.3`, safe integers, `BigInt`, `NaN`*
 - ✅ 04 Strings — *UTF-16 and code points, template literals, the method set, immutability*
 - ✅ 05 Truthiness, Equality and `==` — *the coercion table, `Object.is`, why `===` is the default*
-- ★ 06 Control Flow — *`if`, `switch`, the loops, `for..of` against `for..in`*
-- ★ 07 Functions — *declarations, expressions, arrow functions, default and rest parameters, `this`*
-- ★ 08 Arrays — *the mutating/non-mutating split, `map`/`filter`/`reduce`, `sort` and its comparator*
-- ★ 09 Objects — *literals, shorthand, spread, destructuring, computed keys*
-- ★ 10 Classes and Prototypes — *the prototype chain, `class`, private fields, `static`*
+- ✅ 06 Control Flow — *`if`, `switch`, the loops, `for..of` against `for..in`*
+- ✅ 07 Functions — *declarations, expressions, arrow functions, default and rest parameters, `this`*
+- ✅ 08 Arrays — *the mutating/non-mutating split, `map`/`filter`/`reduce`, `sort` and its comparator*
+- ✅ 09 Objects — *literals, shorthand, spread, destructuring, computed keys*
+- ✅ 10 Classes and Prototypes — *the prototype chain, `class`, private fields, `static`*
 
 ## Part II · The Language in Depth — 11–19 (9)
 
-- ★ 11 Scope, Hoisting and the Temporal Dead Zone
-- ★ 12 Closures — *and the loop-variable bug they exist to explain*
-- ★ 13 Iterators and Generators
-- ★ 14 Modules — *ESM, `import`/`export`, and how resolution actually works*
-- ★ 15 The Event Loop, Timers and Callbacks
+- ✅ 11 Scope, Hoisting and the Temporal Dead Zone
+- ✅ 12 Closures — *and the loop-variable bug they exist to explain*
+- ✅ 13 Iterators and Generators
+- ✅ 14 Modules — *ESM, `import`/`export`, and how resolution actually works*
+- ✅ 15 The Event Loop, Timers and Callbacks
 - ★ 16 Promises
 - ★ 17 `async`/`await` and Error Handling
 - ★ 18 Regular Expressions
