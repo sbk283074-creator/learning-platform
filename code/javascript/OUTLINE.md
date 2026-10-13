@@ -23,7 +23,7 @@
 - ✅ 02 Values and Types — *the primitives, `typeof`, `null` vs `undefined`, and the one lie `typeof` tells*
 - ✅ 03 Numbers — *IEEE 754, why `0.1 + 0.2` is not `0.3`, safe integers, `BigInt`, `NaN`*
 - ✅ 04 Strings — *UTF-16 and code points, template literals, the method set, immutability*
-- ★ 05 Truthiness, Equality and `==` — *the coercion table, `Object.is`, why `===` is the default*
+- ✅ 05 Truthiness, Equality and `==` — *the coercion table, `Object.is`, why `===` is the default*
 - ★ 06 Control Flow — *`if`, `switch`, the loops, `for..of` against `for..in`*
 - ★ 07 Functions — *declarations, expressions, arrow functions, default and rest parameters, `this`*
 - ★ 08 Arrays — *the mutating/non-mutating split, `map`/`filter`/`reduce`, `sort` and its comparator*

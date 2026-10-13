@@ -332,7 +332,7 @@ td code { font-size: 12.8px; }
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
     </div>
-    <nav id="nav"><div class="nav-part"><button class="nav-part-btn" type="button"><span>Start Here</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/00-how-to-use-this-book" data-slug="00-how-to-use-this-book"><span class="nav-num">••</span><span class="nav-title">How to Use This Book</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div><div class="nav-part"><button class="nav-part-btn" type="button"><span>I · Foundations</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/01-your-first-program" data-slug="01-your-first-program"><span class="nav-num">01</span><span class="nav-title">Your First Program</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/02-values-and-types" data-slug="02-values-and-types"><span class="nav-num">02</span><span class="nav-title">Values and Types</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/03-numbers" data-slug="03-numbers"><span class="nav-num">03</span><span class="nav-title">Numbers</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/04-strings" data-slug="04-strings"><span class="nav-num">04</span><span class="nav-title">Strings</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div></nav>
+    <nav id="nav"><div class="nav-part"><button class="nav-part-btn" type="button"><span>Start Here</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/00-how-to-use-this-book" data-slug="00-how-to-use-this-book"><span class="nav-num">••</span><span class="nav-title">How to Use This Book</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div><div class="nav-part"><button class="nav-part-btn" type="button"><span>I · Foundations</span><span class="chev">▾</span></button><div class="nav-items"><a class="nav-link" href="#/01-your-first-program" data-slug="01-your-first-program"><span class="nav-num">01</span><span class="nav-title">Your First Program</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/02-values-and-types" data-slug="02-values-and-types"><span class="nav-num">02</span><span class="nav-title">Values and Types</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/03-numbers" data-slug="03-numbers"><span class="nav-num">03</span><span class="nav-title">Numbers</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/04-strings" data-slug="04-strings"><span class="nav-num">04</span><span class="nav-title">Strings</span><span class="nav-check" aria-hidden="true">✓</span></a><a class="nav-link" href="#/05-equality" data-slug="05-equality"><span class="nav-num">05</span><span class="nav-title">Truthiness, Equality and ==</span><span class="nav-check" aria-hidden="true">✓</span></a></div></div></nav>
     <div id="results"></div>
   </aside>
 
@@ -1296,7 +1296,477 @@ console.log(fold("Straße") === fold("strasse"));
 console.log("Straße".toUpperCase());</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">true
 true
 false
-STRASSE</code></pre></div><p><code>fold("CAFÉ")</code> and <code>fold("cafe\u0301")</code> are equal because NFC first composes the accent into U+00E9 and then <code>toLowerCase</code> gives the same result from both spellings. The eszett is the case that does not fold: <code>"ß".toLowerCase()</code> is <code>"ß"</code>, so <code>"Straße"</code> and <code>"Strasse"</code> stay different — while <code>toUpperCase</code> would have expanded it into <code>SS</code>, which is why uppercase and lowercase comparisons do not always agree. Locale-aware folding has its own rules, and this is where <code>localeCompare</code> earns its keep.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>Count code points, slice the array, append the ellipsis after.</p><p>The result of the scenario's <code>truncate(message, 40)</code> is 42 code units: 39 <code>a</code>s, the emoji (2 units, 1 code point) and the ellipsis. So the function honoured "40 characters" and returned 42 units — the right trade, because the alternative is 40 units of corrupted text.</p><p>What it cannot do is promise a unit count. If the storage column is a fixed 40 units, the budget has to leave room for the ellipsis, and since a single code point can cost two units the result's length depends on the content — 40 code points of ASCII is 40 units, and 40 code points of emoji is 80. So <code>limit</code> counts code points, the caller checks the encoded length afterwards if the column is fixed, and the function returns <code>text</code> unchanged when it already fits. Chapter 5 turns to truthiness and equality, where <code>-1</code> being truthy is one case among many.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="04-strings">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/03-numbers" data-slug="03-numbers">← Numbers</a><span></span></div></div></section></div>
+STRASSE</code></pre></div><p><code>fold("CAFÉ")</code> and <code>fold("cafe\u0301")</code> are equal because NFC first composes the accent into U+00E9 and then <code>toLowerCase</code> gives the same result from both spellings. The eszett is the case that does not fold: <code>"ß".toLowerCase()</code> is <code>"ß"</code>, so <code>"Straße"</code> and <code>"Strasse"</code> stay different — while <code>toUpperCase</code> would have expanded it into <code>SS</code>, which is why uppercase and lowercase comparisons do not always agree. Locale-aware folding has its own rules, and this is where <code>localeCompare</code> earns its keep.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>Count code points, slice the array, append the ellipsis after.</p><p>The result of the scenario's <code>truncate(message, 40)</code> is 42 code units: 39 <code>a</code>s, the emoji (2 units, 1 code point) and the ellipsis. So the function honoured "40 characters" and returned 42 units — the right trade, because the alternative is 40 units of corrupted text.</p><p>What it cannot do is promise a unit count. If the storage column is a fixed 40 units, the budget has to leave room for the ellipsis, and since a single code point can cost two units the result's length depends on the content — 40 code points of ASCII is 40 units, and 40 code points of emoji is 80. So <code>limit</code> counts code points, the caller checks the encoded length afterwards if the column is fixed, and the function returns <code>text</code> unchanged when it already fits. Chapter 5 turns to truthiness and equality, where <code>-1</code> being truthy is one case among many.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="04-strings">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/03-numbers" data-slug="03-numbers">← Numbers</a><a class="pager-btn next" href="#/05-equality" data-slug="05-equality">Truthiness, Equality and == →</a></div></div></section><section class="chapter" id="05-equality" data-slug="05-equality" hidden><header class="chapter-head"><div class="chapter-eyebrow">Chapter 05 · 55 min</div><h1>Truthiness, Equality and ==</h1><p class="chapter-summary">Learn the eight falsy values, the coercion table behind ==, why === is the default, when Object.is is the only correct answer, and the single comparison == gets right.</p><div class="chips"><span class="chip">truthiness</span><span class="chip">equality</span><span class="chip">coercion</span><span class="chip">object-is</span><span class="chip">strict-equality</span></div></header><div class="chapter-body"><p>Chapter 4 ended on a bug that is really this chapter's subject: <code>if (path.indexOf("/admin"))</code> runs when the substring is <em>missing</em>, because <code>-1</code> is truthy. Every <code>if</code> in JavaScript asks one question — "is this value truthy?" — and the answer is not the one most languages give. This chapter is about that question, and about its twin: "are these two values equal?", which JavaScript answers two different ways, neither of them <code>Object.is</code> unless you ask for it by name.</p><h2 id="the-eight-falsy-values">The eight falsy values</h2><p><code>if (x)</code> converts <code>x</code> to a boolean. There is no hook, no <code>valueOf</code>, no per-class truthiness: the rule is a fixed list, and everything not on it is true.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The complete list of falsy values.  There are exactly eight, and no
+// object is among them -- not even an empty one.
+const falsy = [
+  ["false", false],
+  ["0", 0],
+  ["-0", -0],
+  ["0n", 0n],
+  ['""', ""],
+  ["null", null],
+  ["undefined", undefined],
+  ["NaN", NaN],
+];
+
+for (const [label, value] of falsy) {
+  console.log(`Boolean(${label})`.padEnd(20), Boolean(value));
+}
+console.log("how many".padEnd(20), falsy.length);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Boolean(false)       false
+Boolean(0)           false
+Boolean(-0)          false
+Boolean(0n)          false
+Boolean("")          false
+Boolean(null)        false
+Boolean(undefined)   false
+Boolean(NaN)         false
+how many             8</code></pre></div><p>Eight values. It is short enough to memorise, and it is the whole rule: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Everything else in the language is truthy — which is why the next block is longer than this one.</p><h2 id="everything-else-is-truthy">Everything else is truthy</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Everything not on the previous list is truthy, including values people
+// expect to be false.
+const truthy = [
+  ["[]", []],
+  ["{}", {}],
+  ['"0"', "0"],
+  ['" "', " "],
+  ['"false"', "false"],
+  ["-1", -1],
+  ["Infinity", Infinity],
+  ["new Boolean(false)", new Boolean(false)],
+  ["() =&gt; {}", () =&gt; {}],
+  ['Symbol("x")', Symbol("x")],
+];
+
+for (const [label, value] of truthy) {
+  console.log(`Boolean(${label})`.padEnd(28), Boolean(value));
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Boolean([])                  true
+Boolean({})                  true
+Boolean("0")                 true
+Boolean(" ")                 true
+Boolean("false")             true
+Boolean(-1)                  true
+Boolean(Infinity)            true
+Boolean(new Boolean(false))  true
+Boolean(() =&gt; {})            true
+Boolean(Symbol("x"))         true</code></pre></div><p>Two of these facts bite hardest. An empty array and an empty object are truthy, so <code>if (items)</code> is <code>true</code> for <code>[]</code> — the correct emptiness test is <code>items.length === 0</code>. And <code>"0"</code> and <code>" "</code> are truthy, so text is truthy whenever it is non-empty, whatever it says. Every value from a form, a query string, a file or an environment variable is text, and all of it is truthy except <code>""</code>.</p><p><code>new Boolean(false)</code> is an <em>object</em> wrapping <code>false</code>, and every object is truthy — so the wrapper is truthy even though the value it wraps is not, which is a good reason never to construct one.</p><h2 id="abstract-equality">Abstract equality</h2><p><code>==</code> is not "equals". It is "equals after coercion", where the coercion is a specification algorithm with its own order of operations. The table is the shortest honest way to know it.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The abstract equality algorithm, exercised.  Every row is a real
+// comparison, not a description of one.
+const rows = [
+  ["null == undefined", null == undefined],
+  ["null == 0", null == 0],
+  ["undefined == 0", undefined == 0],
+  ["null == false", null == false],
+  ['0 == ""', 0 == ""],
+  ['0 == "0"', 0 == "0"],
+  ['"" == "0"', "" == "0"],
+  ['false == "0"', false == "0"],
+  ['false == "false"', false == "false"],
+  ['"1" == 1', "1" == 1],
+  ['" 1 " == 1', " 1 " == 1],
+  ['"1e2" == 100', "1e2" == 100],
+  ['"abc" == 0', "abc" == 0],
+  ["[] == false", [] == false],
+  ["[1] == 1", [1] == 1],
+  ["[null] == 0", [null] == 0],
+  ["[] == ![]", [] == ![]],
+  ["NaN == NaN", NaN == NaN],
+];
+
+for (const [label, value] of rows) {
+  console.log(label.padEnd(20), value);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">null == undefined    true
+null == 0            false
+undefined == 0       false
+null == false        false
+0 == ""              true
+0 == "0"             true
+"" == "0"            false
+false == "0"         true
+false == "false"     false
+"1" == 1             true
+" 1 " == 1           true
+"1e2" == 100         true
+"abc" == 0           false
+[] == false          true
+[1] == 1             true
+[null] == 0          true
+[] == ![]            true
+NaN == NaN           false</code></pre></div><p>Read it in three groups rather than as a list.</p><p><strong><code>null</code> and <code>undefined</code>.</strong> They are equal to each other and to nothing else: not to <code>0</code>, not to <code>""</code>, not to <code>false</code>. That is a deliberate carve-out in the algorithm, and it is what makes <code>x == null</code> a reliable test for "absent".</p><p><strong>String against number.</strong> When the types differ and one side is a number, the other is converted with <code>Number()</code>. So <code>"1" == 1</code> is <code>true</code>, <code>" 1 " == 1</code> is <code>true</code> because <code>Number</code> trims, and <code>"1e2" == 100</code> is <code>true</code> because scientific notation is a number. <code>"abc" == 0</code> is <code>false</code> — <code>Number("abc")</code> is <code>NaN</code>, and <code>NaN</code> equals nothing.</p><p>But <code>"" == "0"</code> is <code>false</code>, and that is the row people get wrong. Both sides are strings, so the algorithm compares them <em>as strings</em> and converts nothing; the conversion rule fires only when the types differ. It is also why <code>false == "0"</code> is <code>true</code> while <code>false == "false"</code> is <code>false</code>: the first turns both sides into <code>0</code>, the second turns <code>"false"</code> into <code>NaN</code>.</p><p><strong>Objects.</strong> An object compared to a primitive is converted to a primitive first — <code>valueOf</code> if it returns one, <code>toString</code> otherwise. An array's <code>valueOf</code> returns the array itself, so <code>toString</code> wins and joins the elements with commas; a plain object gives <code>"[object Object]"</code>. So <code>[]</code> becomes <code>""</code> and then <code>0</code>, which is why <code>[] == false</code> is <code>true</code>. <code>[1] == 1</code> is <code>true</code> because <code>String([1])</code> is <code>"1"</code>, and <code>[null] == 0</code> is <code>true</code> because <code>String([null])</code> is <code>""</code> — a <code>null</code> inside an array stringifies to nothing, not to <code>"null"</code>.</p><p>That is also the answer to the party trick. <code>[] == ![]</code> is <code>true</code>: <code>![]</code> is <code>false</code> because an array is truthy, so the comparison is <code>[] == false</code>, which is <code>0 == 0</code>. Three coercions in a row, not a paradox — and a fair illustration of why this table should be read rather than recalled.</p><h2 id="strict-equality-and-objectis">Strict equality, and <code>Object.is</code></h2><p><code>===</code> compares without converting, so it has almost no surprises. It has exactly two.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// === and Object.is agree on everything except NaN and -0.  Those two
+// exceptions are the entire difference between them.
+const rows = [
+  ["NaN === NaN", NaN === NaN],
+  ["Object.is(NaN, NaN)", Object.is(NaN, NaN)],
+  ["0 === -0", 0 === -0],
+  ["Object.is(0, -0)", Object.is(0, -0)],
+  ["1 / 0", 1 / 0],
+  ["1 / -0", 1 / -0],
+];
+
+for (const [label, value] of rows) {
+  console.log(label.padEnd(22), String(value));
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">NaN === NaN            false
+Object.is(NaN, NaN)    true
+0 === -0               true
+Object.is(0, -0)       false
+1 / 0                  Infinity
+1 / -0                 -Infinity</code></pre></div><p><code>NaN === NaN</code> is <code>false</code>. Chapter 3 met the reason: <code>NaN</code> is the one value not equal to itself, and that is required by IEEE 754 rather than chosen. The practical consequence is that <code>===</code> cannot be used to <em>search</em> for a <code>NaN</code>. <code>0 === -0</code> is <code>true</code>, so <code>===</code> cannot tell the two zeros apart either — and the last two lines show the only way to see which one you hold, since <code>1 / -0</code> is <code>-Infinity</code>.</p><p><code>Object.is</code> is <code>===</code> except for those two cases, and they are the entire difference: it reports <code>true</code> for two <code>NaN</code>s and <code>false</code> for <code>0</code> against <code>-0</code>. Reach for it when "the same value" has to include which zero and which <code>NaN</code>.</p><p>Nor do the language's own searching APIs agree with each other. <code>switch</code> and <code>Array.prototype.indexOf</code> use <code>===</code>; <code>Map</code>, <code>Set</code> and <code>Array.prototype.includes</code> use a variant that treats <code>-0</code> and <code>0</code> as one value but keeps <code>NaN</code> findable. The difference shows the moment you search for a <code>NaN</code>:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// === and the rule that Map, Set and includes use are not the same rule.
+// The difference is visible only for NaN and for -0.
+const rows = [
+  ["[NaN].indexOf(NaN)", [NaN].indexOf(NaN)],
+  ["[NaN].includes(NaN)", [NaN].includes(NaN)],
+  ["new Set([NaN]).has(NaN)", new Set([NaN]).has(NaN)],
+  ["new Map([[NaN, 1]]).get(NaN)", new Map([[NaN, 1]]).get(NaN)],
+  ["new Set([-0]).has(0)", new Set([-0]).has(0)],
+  ["[0].indexOf(-0)", [0].indexOf(-0)],
+];
+
+for (const [label, value] of rows) {
+  console.log(label.padEnd(30), value);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">[NaN].indexOf(NaN)             -1
+[NaN].includes(NaN)            true
+new Set([NaN]).has(NaN)        true
+new Map([[NaN, 1]]).get(NaN)   1
+new Set([-0]).has(0)           true
+[0].indexOf(-0)                0</code></pre></div><p><code>indexOf</code> uses <code>===</code>, so it cannot find the <code>NaN</code> and returns <code>-1</code>; <code>includes</code> uses the other rule and finds it. Same array, same argument, two answers — and the only way to know which you get is to know which method you called. The last rows show the <code>-0</code> half of the same rule.</p><h2 id="the-one-comparison-gets-right">The one comparison <code>==</code> gets right</h2><p>Given the table above, the sensible rule is "use <code>===</code>, except here".</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The one comparison where == is the right tool: it is true for exactly
+// null and undefined, and for nothing else -- not even for 0 or "".
+function describe(value) {
+  if (value == null) return "absent";
+  if (typeof value === "string") return `text, length ${value.length}`;
+  return `present: ${String(value)}`;
+}
+
+const cases = [
+  ["null", null],
+  ["undefined", undefined],
+  ['""', ""],
+  ["0", 0],
+  ["NaN", NaN],
+  ["false", false],
+];
+
+for (const [label, value] of cases) {
+  console.log(label.padEnd(14), "-&gt;", describe(value));
+}
+console.log("(no argument)".padEnd(14), "-&gt;", describe());
+
+console.log("null === undefined".padEnd(24), null === undefined);
+console.log("null == undefined".padEnd(24), null == undefined);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">null           -&gt; absent
+undefined      -&gt; absent
+""             -&gt; text, length 0
+0              -&gt; present: 0
+NaN            -&gt; present: NaN
+false          -&gt; present: false
+(no argument)  -&gt; absent
+null === undefined       false
+null == undefined        true</code></pre></div><p><code>value == null</code> is <code>true</code> for <code>null</code> and for <code>undefined</code> and for nothing else — not for <code>0</code>, not for <code>""</code>, not for <code>NaN</code>, not for <code>false</code>. That makes it the idiomatic test for "the caller did not supply this", and it is shorter and harder to get wrong than <code>value === null || value === undefined</code>. The final two lines show why the obvious alternative fails: <code>null === undefined</code> is <code>false</code>, so a test written as <code>=== undefined</code> silently misses <code>null</code>, and a function with an omitted argument passes <code>undefined</code> while a function with an explicit <code>null</code> passes <code>null</code>. <code>== null</code> catches both.</p><p>Use it deliberately, and put the comment beside it saying why. It is the one place <code>==</code> earns its keep.</p><h2 id="where-strictness-hides-switch">Where strictness hides: <code>switch</code></h2><p><code>switch</code> looks like it might use <code>==</code>, because it feels like a chain of <code>if</code>. It uses <code>===</code>.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// switch compares its cases with ===, not with ==.  That difference is
+// visible in exactly one place here: `true`.
+function kind(value) {
+  switch (value) {
+    case 1:
+      return "number 1";
+    case "1":
+      return "string 1";
+    default:
+      return "neither";
+  }
+}
+
+for (const value of [1, "1", true, 1.0]) {
+  console.log(JSON.stringify(value).padEnd(10), "-&gt;", kind(value));
+}
+console.log("true == 1".padEnd(10), "-&gt;", true == 1);
+console.log("true === 1".padEnd(10), "-&gt;", true === 1);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">1          -&gt; number 1
+"1"        -&gt; string 1
+true       -&gt; neither
+1          -&gt; number 1
+true == 1  -&gt; true
+true === 1 -&gt; false</code></pre></div><p>Three of the four lines are the normal case: <code>1</code> matches <code>case 1</code>, <code>"1"</code> matches <code>case "1"</code>, and <code>1.0</code> is the same value as <code>1</code>. The fourth is the point. <code>true</code> matches <em>neither</em> case, and falls through to <code>default</code>, even though <code>true == 1</code> is <code>true</code>. A <code>switch</code> that receives a boolean where it expected a number will not coerce; it takes the branch nobody tested.</p><p>The last pair states the rule once: <code>true == 1</code> is <code>true</code> and <code>true === 1</code> is <code>false</code>. Where <code>==</code> and <code>===</code> disagree, the difference is a coercion — and a coercion is where intent and behaviour part company.</p><h2 id="a-falsy-value-in-a-cache">A falsy value in a cache</h2><p>Truthiness shows up outside <code>if</code> too, wherever a value doubles as a signal.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// A memo that caches a falsy result.  The bug is invisible until the
+// cached value is 0, and then the cache silently stops working for it.
+const cache = new Map();
+let computed = 0;
+
+function wordCount(text) {
+  if (cache.get(text)) {
+    return cache.get(text);
+  }
+  computed += 1;
+  const n = text.trim().split(/\s+/).filter(Boolean).length;
+  cache.set(text, n);
+  return n;
+}
+
+for (const text of ["one two", "   ", "one two", "   "]) {
+  console.log(JSON.stringify(text).padEnd(12), "-&gt;", wordCount(text),
+              "  computed so far:", computed);
+}
+console.log("entries in cache".padEnd(26), cache.size);
+console.log("cache.get('   ')".padEnd(26), cache.get("   "));
+console.log("cache.has('   ')".padEnd(26), cache.has("   "));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">"one two"    -&gt; 2   computed so far: 1
+"   "        -&gt; 0   computed so far: 2
+"one two"    -&gt; 2   computed so far: 2
+"   "        -&gt; 0   computed so far: 3
+entries in cache           2
+cache.get('   ')           0
+cache.has('   ')           true</code></pre></div><p>The logic is one line: if the cache has an answer, return it. The first call computes <code>2</code> and caches it; the second caches <code>0</code>; the third hits the cache and returns without recomputing, so <code>computed</code> stays at <code>2</code>. The fourth asks for <code>"   "</code> again and <code>computed</code> goes to <code>3</code> — the cached <code>0</code> was falsy, so a real answer was treated as a miss.</p><p>The fix is <code>cache.has(text)</code> instead of <code>cache.get(text)</code>, because "is there an entry" and "is the entry truthy" are different questions. Anywhere a <code>Map</code> or object stores a value that can be <code>0</code>, <code>""</code>, <code>false</code> or <code>NaN</code>, <code>get</code> cannot be an existence test. The same mistake appears as <code>if (results[key])</code> on an object; there the fix is <code>Object.hasOwn(results, key)</code>.</p><h2 id="the-1-problem-again">The <code>-1</code> problem, again</h2><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Chapter 4 met this bug.  Here is the reason it happens: -1 is not a
+// missing value, it is a number, and every number except zero is truthy.
+const path = "/api/v1/users/42";
+const at = path.indexOf("admin");
+
+console.log("indexOf".padEnd(22), at);
+console.log("Boolean(at)".padEnd(22), Boolean(at));
+console.log("includes".padEnd(22), path.includes("admin"));
+
+if (at) {
+  console.log("the admin branch runs");
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">indexOf                -1
+Boolean(at)            true
+includes               false
+the admin branch runs</code></pre></div><p>This is chapter 4's bug with its cause attached. <code>indexOf</code> returns <code>-1</code> for "not found", and <code>-1</code> is a number, and the only falsy number is zero. So <code>if (path.indexOf("admin"))</code> is <code>true</code> precisely when the path does <em>not</em> contain <code>admin</code>. The last line of output is the admin branch running on a path that has no admin in it.</p><p>Two correct spellings, and either is fine: <code>path.includes("admin")</code>, which reads best, or <code>path.indexOf("admin") &gt;= 0</code> when you want the position anyway. What is never fine is letting a sentinel value decide a branch.</p><h2 id="the-conversions-underneath">The conversions underneath</h2><p>The <code>==</code> table is not magic; it is <code>Number</code> and <code>String</code> applied in a defined order. Seeing those two functions on their own explains most of the rows.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The conversions that the == table is built out of.  Number() on an
+// object goes through its string form first, which is why [] behaves
+// like "" and [7] behaves like "7".
+const rows = [
+  ['Number("")', Number("")],
+  ['Number(" ")', Number(" ")],
+  ['Number("0x10")', Number("0x10")],
+  ['Number("12px")', Number("12px")],
+  ["Number(null)", Number(null)],
+  ["Number(undefined)", Number(undefined)],
+  ["Number([])", Number([])],
+  ["Number([7])", Number([7])],
+  ["Number([1,2])", Number([1, 2])],
+  ["String([])", JSON.stringify(String([]))],
+  ["String([1,2])", JSON.stringify(String([1, 2]))],
+  ["String({})", JSON.stringify(String({}))],
+];
+
+for (const [label, value] of rows) {
+  console.log(label.padEnd(20), String(value));
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Number("")           0
+Number(" ")          0
+Number("0x10")       16
+Number("12px")       NaN
+Number(null)         0
+Number(undefined)    NaN
+Number([])           0
+Number([7])          7
+Number([1,2])        NaN
+String([])           ""
+String([1,2])        "1,2"
+String({})           "[object Object]"</code></pre></div><p><code>Number("")</code> and <code>Number(" ")</code> are both <code>0</code>, which is why an empty string and a space compare equal to zero. <code>Number("12px")</code> is <code>NaN</code>, which is why a string that is <em>almost</em> a number compares equal to nothing. And <code>Number(null)</code> is <code>0</code> while <code>Number(undefined)</code> is <code>NaN</code> — an asymmetry that is in the specification, and one more reason to prefer <code>== null</code> over coercing.</p><p>The object rows are the table's third group. <code>Number([])</code> is <code>0</code> because <code>String([])</code> is <code>""</code>; <code>Number([7])</code> is <code>7</code> because <code>String([7])</code> is <code>"7"</code>; <code>Number([1,2])</code> is <code>NaN</code> because <code>"1,2"</code> is not a number. <code>String({})</code> is <code>"[object Object]"</code>, the default behind that string in every log you have read.</p><p>The practical rule: convert at the boundary, once, with <code>Number()</code> and an explicit check. A conversion you wrote is a conversion you can see.</p><h2 id="what-the-checker-knows-about-a-comparison">What the checker knows about a comparison</h2><p>TypeScript's rule for comparisons is about <em>overlap</em>, not about <code>===</code>.</p><div class="code" data-lang="ts" data-cmd="bad"><div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-ts">// `raw` is text, because input is always text.  The checker refuses to
+// compare it to a number -- and it refuses the same way whether the
+// operator is === or ==.
+const raw: string = process.argv[2] ?? "1";
+
+console.log(raw === 1);
+console.log(raw == 1);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">Main.ts(6,13): error TS2367: This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.
+Main.ts(7,13): error TS2367: This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.</code></pre></div><p><code>raw</code> is a <code>string</code>, because input is always text, and the checker refuses to compare it to a <code>number</code>: <code>TS2367</code>, "the types 'string' and 'number' have no overlap". It reports this for <strong>both</strong> operators, <code>===</code> and <code>==</code>, with the identical message. The checker is not enforcing <code>===</code>; it is enforcing that the two sides <em>could</em> be equal, and in its model a <code>string</code> and a <code>number</code> cannot be.</p><p>That model is narrower than the runtime's. <code>"1" == 1</code> is <code>true</code> at runtime, as the table above shows, and the checker rejects the comparison anyway — refusing code that would have worked, in order to catch the mistake that is almost always there: a missing <code>Number(raw)</code>.</p><p>What it cannot do is the other half.</p><div class="code" data-lang="ts" data-cmd="run"><div class="code-bar"><span class="code-lang">ts</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-ts">// The same truthiness bug, in TypeScript, with every strict flag on.
+// The checker has nothing to say about it.
+const env = {
+  FEATURE_NEW_UI: "false",
+  DEBUG: "false",
+};
+
+console.log("newUi", Boolean(env.FEATURE_NEW_UI));
+console.log("debug", Boolean(env.DEBUG));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">newUi true
+debug true</code></pre></div><p>This is the scenario's bug, in TypeScript, with every strict flag on. It compiles, it runs, and it prints <code>true</code> twice — a non-empty string is a perfectly valid condition as far as the type system is concerned. <code>string</code> is the right type for <code>"false"</code>; the mistake is about the <em>value</em>, not the type.</p><p>The division of labour is familiar by now. Types catch the wrong kind of value, and they are excellent at it; they say nothing about the wrong value of the right kind.</p><div class="callout callout-scenario"><div class="callout-head"><span class="callout-icon">◈</span>The flag that was off and turned itself on</div><div class="callout-body"><p>A service reads its configuration from a <code>.env</code> file. Every value in that file is text — there are no booleans and no numbers in an environment, only their spellings. The obvious loader keeps the strings and tests them directly.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// A .env file read into strings.  Every value is text -- including the
+// ones that look like booleans and the one that looks like a number.
+const raw = {
+  FEATURE_NEW_UI: "false",
+  FEATURE_BETA: "true",
+  DEBUG: "false",
+  MAX_UPLOAD_MB: "25",
+};
+
+// The obvious loader: keep the values as they are and test them directly.
+function report(label, actual, wanted) {
+  const mark = actual === wanted ? "ok   " : "WRONG";
+  console.log(mark, label.padEnd(16), String(actual).padEnd(6), "wanted " + wanted);
+}
+
+report("new UI", Boolean(raw.FEATURE_NEW_UI), false);
+report("beta", Boolean(raw.FEATURE_BETA), true);
+report("debug", Boolean(raw.DEBUG), false);
+report("cap is 25 MB", raw.MAX_UPLOAD_MB === 25, true);
+report("cap over 10 MB", raw.MAX_UPLOAD_MB &gt; 10, true);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">WRONG new UI           true   wanted false
+ok    beta             true   wanted true
+WRONG debug            true   wanted false
+WRONG cap is 25 MB     false  wanted true
+ok    cap over 10 MB   true   wanted true</code></pre></div><p>Three of the five checks are wrong, and the two that are right are right by accident. <code>FEATURE_NEW_UI</code> is <code>"false"</code>, a non-empty string, so <code>Boolean("false")</code> is <code>true</code> and the new UI ships to production. <code>DEBUG</code> is the same story. And <code>MAX_UPLOAD_MB === 25</code> is <code>false</code> because <code>"25"</code> is a string — though <code>"25" &gt; 10</code> is <code>true</code>, because <code>&gt;</code> coerces and <code>Boolean</code> does not.</p><p>That last pair is why the bug survives testing: the numeric check passes because <code>&gt;</code> coerces, the flag spelled <code>"true"</code> passes by luck, and the two broken flags look exactly like it — until someone turns a feature off and watches it stay on.</p><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Solution</div><div class="callout-body"><p>Convert once, at the boundary, and refuse anything you do not understand. After this function the rest of the program never sees a string.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The fix: convert once, at the boundary, and refuse anything you do not
+// understand.  Past this function the rest of the program never sees text.
+function parseBool(name, value) {
+  if (value === "true") return true;
+  if (value === "false") return false;
+  throw new Error(`${name}: expected "true" or "false", got ${JSON.stringify(value)}`);
+}
+
+function parseNumber(name, value, min, max) {
+  if (value.trim() === "") throw new Error(`${name}: empty`);
+  const n = Number(value);
+  if (!Number.isFinite(n)) throw new Error(`${name}: not a number: ${JSON.stringify(value)}`);
+  if (n &lt; min || n &gt; max) throw new Error(`${name}: ${n} is outside ${min}..${max}`);
+  return n;
+}
+
+const raw = {
+  FEATURE_NEW_UI: "false",
+  FEATURE_BETA: "true",
+  DEBUG: "false",
+  MAX_UPLOAD_MB: "25",
+};
+
+const config = {
+  newUi: parseBool("FEATURE_NEW_UI", raw.FEATURE_NEW_UI),
+  beta: parseBool("FEATURE_BETA", raw.FEATURE_BETA),
+  debug: parseBool("DEBUG", raw.DEBUG),
+  maxUploadMb: parseNumber("MAX_UPLOAD_MB", raw.MAX_UPLOAD_MB, 1, 500),
+};
+
+console.log("newUi".padEnd(14), config.newUi);
+console.log("beta".padEnd(14), config.beta);
+console.log("debug".padEnd(14), config.debug);
+console.log("maxUploadMb".padEnd(14), config.maxUploadMb);
+
+// And the boundary now rejects the values the old code accepted in silence.
+for (const bad of ["0", "yes", ""]) {
+  try {
+    parseBool("DEBUG", bad);
+  } catch (err) {
+    console.log("rejected".padEnd(14), err.message);
+  }
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">newUi          false
+beta           true
+debug          false
+maxUploadMb    25
+rejected       DEBUG: expected "true" or "false", got "0"
+rejected       DEBUG: expected "true" or "false", got "yes"
+rejected       DEBUG: expected "true" or "false", got ""</code></pre></div><p>Every flag is now a real boolean and the number a real number. The last three lines matter more than the fix: <code>"0"</code>, <code>"yes"</code> and <code>""</code> are rejected with a message naming the setting, where the old code accepted all three silently — <code>"0"</code> and <code>"yes"</code> as <code>true</code>, <code>""</code> as <code>false</code>. A value that cannot be understood is a deployment mistake, and it should stop the process at startup rather than become a flag that is on when it says off.</p><p>The shape is worth copying: parse into a typed object once, at the edge, and let everything downstream assume the types are right. It is the discipline that makes the <code>==</code> table something you read about rather than something you rely on.</p></div></div></div></div><div class="callout callout-pitfall"><div class="callout-head"><span class="callout-icon">!</span>An empty id is not id zero</div><div class="callout-body"><p>An id that arrives from a query string or a path segment is always text, and a <em>missing</em> one is the empty string rather than <code>undefined</code>.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// An id from a query string or a path segment is always text, and a
+// missing one is the empty string rather than undefined.
+function findUser(id) {
+  if (id == 0) {
+    return { name: "root", role: "admin" };
+  }
+  return { name: `user ${id}`, role: "member" };
+}
+
+const label = (v) =&gt; JSON.stringify(v) ?? "undefined";
+for (const id of ["", "0", "42", null, undefined]) {
+  const user = findUser(id);
+  console.log(label(id).padEnd(12), "-&gt;", user.name, `(${user.role})`);
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">""           -&gt; root (admin)
+"0"          -&gt; root (admin)
+"42"         -&gt; user 42 (member)
+null         -&gt; user null (member)
+undefined    -&gt; user undefined (member)</code></pre></div><p><code>findUser("")</code> returns the admin record. The test was <code>id == 0</code>, and <code>"" == 0</code> is <code>true</code> — the table's third group, applied to the one input an attacker controls most easily. Dropping the <code>?id=</code> parameter is enough to request record zero, which in a great many schemas is the first user or the system account.</p><p>Note which inputs are safe, because it is not the ones you would guess: <code>null == 0</code> and <code>undefined == 0</code> are both <code>false</code>, so an id that is genuinely absent is handled correctly. It is the empty <em>string</em> — the value a URL parser actually produces — that walks through the door.</p><p>The fix is to stop comparing text to a number. Parse the id, check that the parse succeeded, and compare the result:</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// The fix for the pitfall: parse the id, then compare two numbers.
+function findUser(id) {
+  if (typeof id !== "string") {
+    throw new Error(`invalid id: ${JSON.stringify(id) ?? "undefined"}`);
+  }
+  const n = Number(id);
+  if (id.trim() === "" || !Number.isSafeInteger(n)) {
+    throw new Error(`invalid id: ${JSON.stringify(id)}`);
+  }
+  if (n === 0) return { name: "root", role: "admin" };
+  return { name: `user ${n}`, role: "member" };
+}
+
+const label = (v) =&gt; JSON.stringify(v) ?? "undefined";
+for (const id of ["", "0", "42", "12px", null, undefined]) {
+  try {
+    const user = findUser(id);
+    console.log(label(id).padEnd(12), "-&gt;", user.name, `(${user.role})`);
+  } catch (err) {
+    console.log(label(id).padEnd(12), "-&gt; rejected:", err.message);
+  }
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">""           -&gt; rejected: invalid id: ""
+"0"          -&gt; root (admin)
+"42"         -&gt; user 42 (member)
+"12px"       -&gt; rejected: invalid id: "12px"
+null         -&gt; rejected: invalid id: null
+undefined    -&gt; rejected: invalid id: undefined</code></pre></div><p><code>""</code> is now rejected rather than escalated, and so is <code>"12px"</code>. <code>Number.isSafeInteger</code> is chapter 3's guard and rejects <code>"12px"</code>, <code>NaN</code> and <code>Infinity</code> in one line; the explicit empty-string check is there because <code>Number("")</code> is <code>0</code> and would otherwise slip through as a valid zero. <code>===</code> then compares two numbers, where <code>===</code> and <code>==</code> finally agree.</p><p>Two details for the next lookup you write. A <code>null</code> or <code>undefined</code> id is rejected by the type check rather than crashing on <code>.trim()</code> — the difference between a 400 and a 500. And if zero should never be a valid id, that is a schema rule, not a branch: it belongs in the validation layer.</p></div></div><h2 id="key-takeaways">Key takeaways</h2><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>There are exactly eight falsy values:</strong> <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>.</li></ul><p>Everything else — including <code>[]</code>, <code>{}</code>, <code>"0"</code>, <code>" "</code> and <code>"false"</code> — is truthy.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>Boolean("false")</code> is <code>true</code>.</strong> Text is truthy whenever it is non-empty, so an environment variable</li></ul><p>or a form field is never a boolean until you parse it.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>==</code> converts; <code>===</code> does not.</strong> When the types differ, the algorithm converts with <code>Number()</code> or</li></ul><p><code>toString()</code>; when they are the same, it does not convert at all, which is why <code>"" == "0"</code> is <code>false</code>.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>x == null</code> is the one <code>==</code> worth keeping.</strong> It is <code>true</code> for exactly <code>null</code> and <code>undefined</code>, which</li></ul><p>is what <code>=== undefined</code> fails to do.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>Object.is</code> differs from <code>===</code> in exactly two cases:</strong> <code>NaN</code> and <code>-0</code>. <code>Map</code>, <code>Set</code> and <code>includes</code></li></ul><p>use a third rule, which is why <code>includes</code> finds a <code>NaN</code> that <code>indexOf</code> cannot.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong><code>switch</code> compares with <code>===</code>.</strong> <code>true</code> does not match <code>case 1</code>, even though <code>true == 1</code> is <code>true</code>.</li><li class="ul-item" style="margin-left:0.0rem"><strong>Never use a value's truthiness as an existence test.</strong> <code>if (cache.get(k))</code> treats a cached <code>0</code> as a</li></ul><p>miss; use <code>cache.has(k)</code> or <code>Object.hasOwn(obj, k)</code>.</p><ul class="md-list"><li class="ul-item" style="margin-left:0.0rem"><strong>TypeScript checks type overlap, not <code>===</code>.</strong> It rejects <code>raw == 1</code> and <code>raw === 1</code> with the same</li></ul><p><code>TS2367</code> — and says nothing at all about <code>Boolean("false")</code>.</p><h2 id="practice">Practice</h2><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write down the eight falsy values from memory, then list five values you expected to be falsy and</span></label></li></ul><p>check each with <code>Boolean(...)</code>. Predict <code>[]</code>, <code>{}</code>, <code>"0"</code>, <code>" "</code> and <code>-1</code> before running anything.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Chapter 4 showed that <code>if (str.indexOf(x))</code> is always wrong. Explain why in one sentence, then</span></label></li></ul><p>write the same test correctly in two ways and say which you would put in a code review.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write <code>isPresent(x)</code>, true for everything except <code>null</code> and <code>undefined</code>. Show that</span></label></li></ul><p><code>x === undefined</code> is not equivalent, and say which value it misses.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Unwind <code>[] == ![]</code> one coercion at a time, printing each intermediate value. Then explain why</span></label></li></ul><p><code>[] == false</code> is <code>true</code> while <code>[] == "false"</code> is <code>false</code>.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Write <code>parseFlag(name, value)</code> that accepts only <code>"true"</code> and <code>"false"</code> and throws for anything</span></label></li></ul><p>else. Show it rejecting <code>"0"</code>, <code>"1"</code> and <code>""</code>, and say what the old <code>Boolean(value)</code> code did with each.</p><ul class="md-list"><li class="task" style="margin-left:0.0rem"><label><input type="checkbox" class="task-box"><span>Take the scenario's <code>report</code> function and add a third column: the value each setting <em>should</em></span></label></li></ul><p>have. Then rewrite the loader so the table is correct, and confirm every row reads <code>ok</code>.</p><h2 id="solutions">Solutions</h2><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 1</div><div class="callout-body"><p>The list is <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code> — and of the five predictions, three are wrong.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 1: check the predictions rather than trusting them.
+function check(label, value, expected) {
+  const actual = Boolean(value);
+  console.log(actual === expected ? "ok   " : "WRONG", label.padEnd(10), actual);
+}
+
+check("0", 0, false);
+check("-0", -0, false);
+check("0n", 0n, false);
+check('""', "", false);
+check("NaN", NaN, false);
+check("null", null, false);
+check('"0"', "0", true);
+check('" "', " ", true);
+check("[]", [], true);
+check("{}", {}, true);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">ok    0          false
+ok    -0         false
+ok    0n         false
+ok    ""         false
+ok    NaN        false
+ok    null       false
+ok    "0"        true
+ok    " "        true
+ok    []         true
+ok    {}         true</code></pre></div><p><code>[]</code> and <code>{}</code> are objects, and every object is truthy, empty or not. <code>"0"</code> and <code>" "</code> are non-empty strings. <code>-1</code> is a number, and the only falsy numbers are <code>0</code>, <code>-0</code> and <code>NaN</code>. The <code>0n</code> row is the one people forget.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 2</div><div class="callout-body"><p><code>indexOf</code> returns <code>-1</code> for "not found", and <code>-1</code> is truthy, so the branch runs exactly when the test should fail.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 2: two correct spellings, and the bug for contrast.
+const path = "/api/v1/users/42";
+
+console.log("indexOf".padEnd(12), path.indexOf("/admin"));
+console.log("form A".padEnd(12), path.indexOf("/admin") &gt;= 0);
+console.log("form B".padEnd(12), path.includes("/admin"));
+console.log("the bug".padEnd(12), Boolean(path.indexOf("/admin")));</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">indexOf      -1
+form A       false
+form B       false
+the bug      true</code></pre></div><p>Both correct forms print <code>false</code> here, because the path really does not contain <code>/admin</code> — which is precisely the case the buggy version gets wrong. <code>includes</code> reads better and is the one to write; <code>indexOf(...) &gt;= 0</code> is what you use when you need the position anyway. The rule generalises to every sentinel-returning API: compare against the sentinel explicitly, or use the boolean-returning variant.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 3</div><div class="callout-body"><p>One test for both absent values.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 3: one test for both absent values.
+const isPresent = (x) =&gt; x != null;
+
+const cases = [
+  ["null", null],
+  ["undefined", undefined],
+  ["0", 0],
+  ['""', ""],
+  ["false", false],
+  ["NaN", NaN],
+];
+
+for (const [label, value] of cases) {
+  console.log(label.padEnd(12), isPresent(value));
+}
+
+console.log("null === undefined".padEnd(22), null === undefined);
+console.log("null === null".padEnd(22), null === null);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">null         false
+undefined    false
+0            true
+""           true
+false        true
+NaN          true
+null === undefined     false
+null === null          true</code></pre></div><p><code>isPresent</code> is <code>false</code> for <code>null</code> and <code>undefined</code> and <code>true</code> for everything else — including <code>0</code>, <code>""</code>, <code>false</code> and <code>NaN</code>, which is what "present" should mean. The last two lines are why the exercise exists: <code>null === undefined</code> is <code>false</code>, so a helper written with <code>=== undefined</code> would report <code>null</code> as present.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 4</div><div class="callout-body"><p>Follow the coercions in order.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 4: [] == ![] unwound one step at a time.
+console.log("![]".padEnd(16), ![]);
+console.log("[] == false".padEnd(16), [] == false);
+console.log("String([])".padEnd(16), JSON.stringify(String([])));
+console.log("Number([])".padEnd(16), Number([]));
+console.log("Number(false)".padEnd(16), Number(false));
+console.log("[] == 0".padEnd(16), [] == 0);
+console.log("[] == ![]".padEnd(16), [] == ![]);</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">![]              false
+[] == false      true
+String([])       ""
+Number([])       0
+Number(false)    0
+[] == 0          true
+[] == ![]        true</code></pre></div><p><code>![]</code> is <code>false</code>, because an empty array is truthy. So the comparison is <code>[] == false</code>, which sends the object down the <code>toString</code> path: <code>String([])</code> is <code>""</code>, and <code>Number("")</code> is <code>0</code>. <code>Number(false)</code> is <code>0</code> as well. <code>0 == 0</code>, so the answer is <code>true</code>.</p><p>The second question falls out of the same table. <code>[] == false</code> converts <em>both</em> sides to numbers, so it is <code>0 == 0</code>. <code>[] == "false"</code> converts only the object — the string is already a primitive — giving <code>"" == "false"</code>, and now both sides are strings, so nothing further converts and the comparison is <code>false</code>. Same left-hand side, two right-hand types, two rules.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 5</div><div class="callout-body"><p>A parser that refuses what it does not recognise.</p><div class="code" data-lang="javascript" data-cmd="run"><div class="code-bar"><span class="code-lang">javascript</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-javascript">// Exercise 5: a flag parser that refuses anything it does not recognise.
+function parseFlag(name, value) {
+  if (value === "true") return true;
+  if (value === "false") return false;
+  throw new Error(`${name}: expected "true" or "false", got ${JSON.stringify(value)}`);
+}
+
+for (const value of ["true", "false", "0", "1", ""]) {
+  try {
+    console.log(JSON.stringify(value).padEnd(10), "-&gt;", parseFlag("DEBUG", value));
+  } catch (err) {
+    console.log(JSON.stringify(value).padEnd(10), "-&gt; rejected:", err.message);
+  }
+}</code></pre></div><div class="code" data-lang="text"><div class="code-bar"><span class="code-lang">output</span><button class="copy-btn" type="button">Copy</button></div><pre><code class="language-text">"true"     -&gt; true
+"false"    -&gt; false
+"0"        -&gt; rejected: DEBUG: expected "true" or "false", got "0"
+"1"        -&gt; rejected: DEBUG: expected "true" or "false", got "1"
+""         -&gt; rejected: DEBUG: expected "true" or "false", got ""</code></pre></div><p>The first two rows convert. The last three throw, and each is a value the old code accepted in silence: <code>Boolean("0")</code> and <code>Boolean("1")</code> were <code>true</code>, and <code>Boolean("")</code> was <code>false</code>. So the old behaviour was not merely wrong but wrong <em>inconsistently</em> — a typo turned a flag on, a missing value turned a different flag off, and neither produced a message. Throwing at startup turns a silent misconfiguration into a failed deploy, which is the cheapest place to find it.</p></div></div><div class="callout callout-solution"><div class="callout-head"><span class="callout-icon">✔</span>Exercise 6</div><div class="callout-body"><p>The scenario's <code>report</code> already takes a <code>wanted</code> argument, so the third column is free — and the table prints <code>WRONG</code> three times. The fix is the boundary parse from the scenario's solution: <code>parseBool</code> for the flags and <code>parseNumber</code> for the cap, each rejecting what it cannot convert.</p><p>Two details are worth keeping. <code>parseNumber</code> checks <code>value.trim() === ""</code> before <code>Number(value)</code>, because <code>Number("")</code> is <code>0</code> and a blank setting would otherwise become a valid zero. And the range check is where <code>MAX_UPLOAD_MB: "99999"</code> gets caught — a value that parses perfectly well and is still wrong. Parsing proves the <em>type</em>; only a range proves the <em>value</em>. Chapter 6 turns to control flow, where these branches get a chapter of their own.</p></div></div></div><div class="chapter-foot"><button class="done-btn" type="button" data-slug="05-equality">Mark chapter complete</button><div class="pager"><a class="pager-btn" href="#/04-strings" data-slug="04-strings">← Strings</a><span></span></div></div></section></div>
   </main>
 
   <aside id="toc">
@@ -1307,7 +1777,7 @@ STRASSE</code></pre></div><p><code>fold("CAFÉ")</code> and <code>fold("cafe\u03
 
 <script>
 var PART_NAMES = {"0": "Start Here", "1": "I · Foundations", "2": "II · The Language in Depth", "3": "III · Project 1 · Tasker, a Command-Line Vault", "4": "IV · TypeScript — Types That Earn Their Keep", "5": "V · Track A · Dispatch, a Node Web Service", "6": "VI · Track A · Storage, Sessions and Hardening", "7": "VII · Track B · Lumen, a Canvas Game", "8": "VIII · Inside the Runtime — How Node and the Engine Actually Work", "9": "IX · Architecture, Patterns and Design", "10": "X · Performance, Profiling and Scale", "11": "XI · Algorithms, Complexity and Data Structures", "12": "XII · Security and Hardening", "13": "XIII · Where Next"};
-const CHAPTERS = [{"slug": "00-how-to-use-this-book", "title": "How to Use This Book", "number": 0, "part": 0, "minutes": 30, "summary": "What this track teaches, why it teaches two languages instead of one, how to run every example, and what the word \"verified\" means on every page that follows.", "tags": ["orientation", "node", "typescript", "toolchain"], "toc": [{"level": 2, "id": "what-you-need", "text": "What you need"}, {"level": 2, "id": "two-languages-one-track", "text": "Two languages, one track"}, {"level": 2, "id": "what-verified-means-here", "text": "What \"verified\" means here"}, {"level": 2, "id": "running-the-examples-yourself", "text": "Running the examples yourself"}, {"level": 2, "id": "how-a-chapter-is-built", "text": "How a chapter is built"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}]}, {"slug": "01-your-first-program", "title": "Your First Program", "number": 1, "part": 1, "minutes": 45, "summary": "Run a Node program, print from it, read the arguments it was given, and report success or failure to whatever called it — the four things every command-line tool depends on.", "tags": ["node", "console", "typeof", "argv", "exit-codes"], "toc": [{"level": 2, "id": "running-a-file", "text": "Running a file"}, {"level": 3, "id": "what-consolelog-actually-does", "text": "What console.log actually does"}, {"level": 2, "id": "every-value-has-a-type-and-typeof-will-tell-you", "text": "Every value has a type, and typeof will tell you"}, {"level": 2, "id": "arguments-arrive-through-the-process", "text": "Arguments arrive through the process"}, {"level": 2, "id": "exit-codes-are-a-contract", "text": "Exit codes are a contract"}, {"level": 2, "id": "when-it-goes-wrong", "text": "When it goes wrong"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "02-values-and-types", "title": "Values and Types", "number": 2, "part": 1, "minutes": 50, "summary": "The seven primitives, the one structural type, why null and undefined are not the same thing, and the difference between copying a value and sharing an object — the distinction behind most bugs you will meet.", "tags": ["types", "typeof", "null", "undefined", "references", "const"], "toc": [{"level": 2, "id": "seven-primitives-and-one-structural-type", "text": "Seven primitives, and one structural type"}, {"level": 2, "id": "null-and-undefined-are-different-and-the-difference-is-a-convention", "text": "null and undefined are different, and the difference is a convention"}, {"level": 2, "id": "values-copy-objects-are-shared", "text": "Values copy; objects are shared"}, {"level": 2, "id": "const-does-not-make-an-object-immutable", "text": "const does not make an object immutable"}, {"level": 2, "id": "what-the-language-refuses-and-what-it-does-not", "text": "What the language refuses, and what it does not"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "03-numbers", "title": "Numbers", "number": 3, "part": 1, "minutes": 55, "summary": "Read a number in JavaScript as what it actually is — a 64-bit double — so you can predict why 0.1 + 0.2 is not 0.3, which integers silently round, when BigInt is the right tool, and how NaN defeats the equality test you just wrote.", "tags": ["numbers", "ieee754", "bigint", "nan", "parsing"], "toc": [{"level": 2, "id": "one-type-and-it-is-a-double", "text": "One type, and it is a double"}, {"level": 2, "id": "why-01-02-is-not-03", "text": "Why 0.1 + 0.2 is not 0.3"}, {"level": 2, "id": "comparing-floats", "text": "Comparing floats"}, {"level": 2, "id": "the-integers-that-do-not-fit", "text": "The integers that do not fit"}, {"level": 2, "id": "bigint-when-the-integers-really-do-not-fit", "text": "BigInt, when the integers really do not fit"}, {"level": 2, "id": "bigint-and-number-do-not-mix", "text": "BigInt and number do not mix"}, {"level": 2, "id": "nan-and-the-equality-test-that-cannot-work", "text": "NaN, and the equality test that cannot work"}, {"level": 2, "id": "infinity-and-the-two-zeros", "text": "Infinity, and the two zeros"}, {"level": 2, "id": "reading-numbers-out-of-text", "text": "Reading numbers out of text"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "04-strings", "title": "Strings", "number": 4, "part": 1, "minutes": 55, "summary": "Treat a JavaScript string as what it actually is — a sequence of UTF-16 code units — so you can count, slice and compare text without splitting a character in half, and know which of the forty string methods you actually need.", "tags": ["strings", "unicode", "utf-16", "template-literals", "immutability"], "toc": [{"level": 2, "id": "a-string-is-a-sequence-of-code-units", "text": "A string is a sequence of code units"}, {"level": 2, "id": "two-spellings-of-the-same-character", "text": "Two spellings of the same character"}, {"level": 2, "id": "strings-are-immutable", "text": "Strings are immutable"}, {"level": 2, "id": "reading-one-character", "text": "Reading one character"}, {"level": 2, "id": "slicing", "text": "Slicing"}, {"level": 2, "id": "searching", "text": "Searching"}, {"level": 2, "id": "padding-repeating-and-trimming", "text": "Padding, repeating and trimming"}, {"level": 2, "id": "splitting-joining-and-replacing", "text": "Splitting, joining and replacing"}, {"level": 2, "id": "template-literals", "text": "Template literals"}, {"level": 2, "id": "comparing-and-sorting", "text": "Comparing and sorting"}, {"level": 2, "id": "what-the-checker-knows-about-a-string", "text": "What the checker knows about a string"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}];
+const CHAPTERS = [{"slug": "00-how-to-use-this-book", "title": "How to Use This Book", "number": 0, "part": 0, "minutes": 30, "summary": "What this track teaches, why it teaches two languages instead of one, how to run every example, and what the word \"verified\" means on every page that follows.", "tags": ["orientation", "node", "typescript", "toolchain"], "toc": [{"level": 2, "id": "what-you-need", "text": "What you need"}, {"level": 2, "id": "two-languages-one-track", "text": "Two languages, one track"}, {"level": 2, "id": "what-verified-means-here", "text": "What \"verified\" means here"}, {"level": 2, "id": "running-the-examples-yourself", "text": "Running the examples yourself"}, {"level": 2, "id": "how-a-chapter-is-built", "text": "How a chapter is built"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}]}, {"slug": "01-your-first-program", "title": "Your First Program", "number": 1, "part": 1, "minutes": 45, "summary": "Run a Node program, print from it, read the arguments it was given, and report success or failure to whatever called it — the four things every command-line tool depends on.", "tags": ["node", "console", "typeof", "argv", "exit-codes"], "toc": [{"level": 2, "id": "running-a-file", "text": "Running a file"}, {"level": 3, "id": "what-consolelog-actually-does", "text": "What console.log actually does"}, {"level": 2, "id": "every-value-has-a-type-and-typeof-will-tell-you", "text": "Every value has a type, and typeof will tell you"}, {"level": 2, "id": "arguments-arrive-through-the-process", "text": "Arguments arrive through the process"}, {"level": 2, "id": "exit-codes-are-a-contract", "text": "Exit codes are a contract"}, {"level": 2, "id": "when-it-goes-wrong", "text": "When it goes wrong"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "02-values-and-types", "title": "Values and Types", "number": 2, "part": 1, "minutes": 50, "summary": "The seven primitives, the one structural type, why null and undefined are not the same thing, and the difference between copying a value and sharing an object — the distinction behind most bugs you will meet.", "tags": ["types", "typeof", "null", "undefined", "references", "const"], "toc": [{"level": 2, "id": "seven-primitives-and-one-structural-type", "text": "Seven primitives, and one structural type"}, {"level": 2, "id": "null-and-undefined-are-different-and-the-difference-is-a-convention", "text": "null and undefined are different, and the difference is a convention"}, {"level": 2, "id": "values-copy-objects-are-shared", "text": "Values copy; objects are shared"}, {"level": 2, "id": "const-does-not-make-an-object-immutable", "text": "const does not make an object immutable"}, {"level": 2, "id": "what-the-language-refuses-and-what-it-does-not", "text": "What the language refuses, and what it does not"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "03-numbers", "title": "Numbers", "number": 3, "part": 1, "minutes": 55, "summary": "Read a number in JavaScript as what it actually is — a 64-bit double — so you can predict why 0.1 + 0.2 is not 0.3, which integers silently round, when BigInt is the right tool, and how NaN defeats the equality test you just wrote.", "tags": ["numbers", "ieee754", "bigint", "nan", "parsing"], "toc": [{"level": 2, "id": "one-type-and-it-is-a-double", "text": "One type, and it is a double"}, {"level": 2, "id": "why-01-02-is-not-03", "text": "Why 0.1 + 0.2 is not 0.3"}, {"level": 2, "id": "comparing-floats", "text": "Comparing floats"}, {"level": 2, "id": "the-integers-that-do-not-fit", "text": "The integers that do not fit"}, {"level": 2, "id": "bigint-when-the-integers-really-do-not-fit", "text": "BigInt, when the integers really do not fit"}, {"level": 2, "id": "bigint-and-number-do-not-mix", "text": "BigInt and number do not mix"}, {"level": 2, "id": "nan-and-the-equality-test-that-cannot-work", "text": "NaN, and the equality test that cannot work"}, {"level": 2, "id": "infinity-and-the-two-zeros", "text": "Infinity, and the two zeros"}, {"level": 2, "id": "reading-numbers-out-of-text", "text": "Reading numbers out of text"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "04-strings", "title": "Strings", "number": 4, "part": 1, "minutes": 55, "summary": "Treat a JavaScript string as what it actually is — a sequence of UTF-16 code units — so you can count, slice and compare text without splitting a character in half, and know which of the forty string methods you actually need.", "tags": ["strings", "unicode", "utf-16", "template-literals", "immutability"], "toc": [{"level": 2, "id": "a-string-is-a-sequence-of-code-units", "text": "A string is a sequence of code units"}, {"level": 2, "id": "two-spellings-of-the-same-character", "text": "Two spellings of the same character"}, {"level": 2, "id": "strings-are-immutable", "text": "Strings are immutable"}, {"level": 2, "id": "reading-one-character", "text": "Reading one character"}, {"level": 2, "id": "slicing", "text": "Slicing"}, {"level": 2, "id": "searching", "text": "Searching"}, {"level": 2, "id": "padding-repeating-and-trimming", "text": "Padding, repeating and trimming"}, {"level": 2, "id": "splitting-joining-and-replacing", "text": "Splitting, joining and replacing"}, {"level": 2, "id": "template-literals", "text": "Template literals"}, {"level": 2, "id": "comparing-and-sorting", "text": "Comparing and sorting"}, {"level": 2, "id": "what-the-checker-knows-about-a-string", "text": "What the checker knows about a string"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}, {"slug": "05-equality", "title": "Truthiness, Equality and ==", "number": 5, "part": 1, "minutes": 55, "summary": "Learn the eight falsy values, the coercion table behind ==, why === is the default, when Object.is is the only correct answer, and the single comparison == gets right.", "tags": ["truthiness", "equality", "coercion", "object-is", "strict-equality"], "toc": [{"level": 2, "id": "the-eight-falsy-values", "text": "The eight falsy values"}, {"level": 2, "id": "everything-else-is-truthy", "text": "Everything else is truthy"}, {"level": 2, "id": "abstract-equality", "text": "Abstract equality"}, {"level": 2, "id": "strict-equality-and-objectis", "text": "Strict equality, and Object.is"}, {"level": 2, "id": "the-one-comparison-gets-right", "text": "The one comparison == gets right"}, {"level": 2, "id": "where-strictness-hides-switch", "text": "Where strictness hides: switch"}, {"level": 2, "id": "a-falsy-value-in-a-cache", "text": "A falsy value in a cache"}, {"level": 2, "id": "the-1-problem-again", "text": "The -1 problem, again"}, {"level": 2, "id": "the-conversions-underneath", "text": "The conversions underneath"}, {"level": 2, "id": "what-the-checker-knows-about-a-comparison", "text": "What the checker knows about a comparison"}, {"level": 2, "id": "key-takeaways", "text": "Key takeaways"}, {"level": 2, "id": "practice", "text": "Practice"}, {"level": 2, "id": "solutions", "text": "Solutions"}]}];
 </script>
 <script>/* Shared site behaviour for every language book: routing, progress, search, highlighting. */
 (function () {
