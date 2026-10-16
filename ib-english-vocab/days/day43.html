@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 43</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 43 / 112 — Week 7, Day 1 — Descriptive Precision: Movement, Motion &amp; Gesture Verbs</div>
+  <div class="date">Tuesday, 13 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 7)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot today">43</div>
+      <div class="dot">44</div>
+      <div class="dot">45</div>
+      <div class="dot">46</div>
+      <div class="dot">47</div>
+      <div class="dot">48</div>
+      <div class="dot">49</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 43:</strong></td><td><strong>Descriptive Precision — Movement, Motion &amp; Gesture Verbs</strong> (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 44:</strong></td><td>Verbs of Speech &amp; Voice — how characters utter (mutter, stammer, declaim, whisper)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 45:</strong></td><td>Verbs of Looking &amp; Perception — gaze, glance, peer, glimpse, scan</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 46:</strong></td><td>Verbs of Emotion &amp; Interiority — the body's feeling (flush, pale, wince, bristle)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 47:</strong></td><td>Verbs of Change &amp; Flux — shift, dissolve, harden, thaw, erode</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 48:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 49:</strong></td><td>Week 7 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 9 spaced review<br>(Character Adjectives)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Weeks 2 and 6 built the <em>adjectives</em> of description — what a place, a person, a mood, a voice, and a texture <em>are</em>. Day 39 gave the <em>verbs that perform description</em> (conjure, depict, embody…). Today you add the <em>verbs of the body in motion</em>: the words for how a character <em>moves, recoils, glides, lingers</em>. A "volatile, taciturn" figure (Day 9) becomes fully analysed only when you also say the prose makes him <em>stride</em> with command or <em>recoil</em> in disgust. Movement verbs are the bridge between <em>character</em> (who) and <em>action</em> (what they do) — and in close reading, how a body moves is often the most honest clue to what a character cannot say.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 9 spaced review (the 12 character adjectives — who moves) &rarr; (2) 12 new movement / motion / gesture verbs (how they move) &rarr; (3) three distinction boxes (stride/saunter, recoil/shudder, linger/waver) &rarr; (4) practice. The Day 9 review is deliberate: today's verbs are the <em>kinetic</em> counterpart to Day 9's <em>dispositional</em> adjectives — a <em>mercurial</em> character restless in gesture, a <em>stoic</em> one still; matching the adjective to the movement is top-band character analysis.
+  </div>
+
+  <!-- ============ DAY 9 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 9 Spaced Review — 12 Character Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~42-day spaced pass on the <em>character</em> toolkit from Day 9 — the adjectives you use to say <em>who</em> a figure is. Read each, <strong>recall its precise shade before looking</strong>, then check. These pair directly with today's movement verbs: a disposition (Day 9) expressed through a gait or gesture (Day 43) is a complete character reading. After 34 days they should be firm, but the spaced pass re-locks them before Week 7's verb work.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">mercurial</div>
+      <div class="rdef"><em>Mood swings</em>; rapidly reactive in feeling.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stoic</div>
+      <div class="rdef"><em>Endures silently</em>; bears without complaint (inward).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">inscrutable</div>
+      <div class="rdef"><em>Unreadable, mysterious</em>; resists interpretation.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">indomitable</div>
+      <div class="rdef"><em>Unconquerable will</em>; cannot be broken.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">saturnine</div>
+      <div class="rdef"><em>Gloomy, bitter, sardonic</em>; dark-tempered.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sanguine</div>
+      <div class="rdef"><em>Optimistic, cheerful</em>; hopeful by temperament.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">taciturn</div>
+      <div class="rdef"><em>Reserved, says little</em>; sparing with words.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">gregarious</div>
+      <div class="rdef"><em>Sociable, seeks company</em>; drawn to the group.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pugnacious</div>
+      <div class="rdef"><em>Eager to fight</em>; aggressive, combative.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">circumspect</div>
+      <div class="rdef"><em>Cautious, prudent</em>; wary before acting.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">capricious</div>
+      <div class="rdef"><em>Acts on whims</em>; unpredictable by choice.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">magnanimous</div>
+      <div class="rdef"><em>Noble, forgiving, generous</em>; above pettiness.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you match each disposition to a likely <em>movement</em>? e.g. a <em>pugnacious</em> man <em>strides</em> or squares up; a <em>stoic</em> one stands still or <em>wavers</em> only inwardly; a <em>capricious</em> one <em>saunters</em> then suddenly <em>pivots</em>. If 2–3 adjectives feel fuzzy, write one character sentence for each before moving on — these are the words that turn "he is angry" into "he is <em>pugnacious</em>, and the prose makes him <em>stride</em>." They are the backbone of your character analysis (Paper 2 / IO / Paper 1). Note that <em>taciturn</em> (review) and today's gesture verbs are close kin — a taciturn character often <em>gesticulates</em> little; naming the stillness <em>and</em> the word is exactly the distinction examiners reward.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Movement, Motion &amp; Gesture Verbs</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: MOVEMENT, MOTION &amp; GESTURE VERBS"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing a person to describing how they move.</strong> Analysis earns its top band when you can say not only <em>who</em> a character is (Day 9) but <em>how their body behaves under pressure</em>. Twelve verbs today, grouped by what the body does: <em>gait &amp; posture</em> (stride, saunter, stagger, scuttle), <em>reaction</em> (recoil, shudder, lurch→) and <em>flow &amp; hesitation</em> (glide, sway, waver, pivot, linger). Each is a precision upgrade on "walk" or "move" — "he walked" &rarr; <em>he strode</em> (command) vs. <em>he sauntered</em> (nonchalance) vs. <em>he staggered</em> (collapse). Used well, a single movement verb carries an argument about control, threat, or desire — and links straight back to Day 9's character adjectives and Day 39's descriptive verbs. A character does not merely <em>appear</em>; they <em>stride, recoil, linger</em>.
+  </p>
+
+  <!-- Word 1: gesticulate -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">gesticulate</span>
+      <span class="ipa">/dʒɛˈstɪkjʊleɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To make gestures with the hands and arms, especially while speaking, in order to emphasise, illustrate, or express; to accompany speech with visible bodily motion.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[gesticulate] [wildly / expansively / impatiently] as [he speaks]…" · "[gesticulate] [toward the empty chair]" · "she [gesticulates] her refusal"
+    </div>
+    <p class="example">
+      "In Act 1 of A Streetcar Named Desire — Williams has Blanche gesticulate a little too much, her hands sketching the lies she cannot quite voice — the excess of gesture betrays the panic beneath the charm."
+      <span class="source">— A Streetcar Named Desire analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "wave" or "move hands." Gesticulate means gesture tied to <em>speech</em> — the body finishing the sentence the mouth cannot (cf. Day 9's <em>taciturn</em> — a taciturn character gesticulates little; the contrast is itself analysis). Distinct from "gesture" (noun/standalone) and from "signal" (gesticulate is expressive, not instrumental). Pair with Day 11's <em>strident</em> (a strident speaker often gesticulates) and Day 38's <em>effusive</em>. Connects to Day 39's <em>articulate</em> — what the voice articulates, the hands gesticulate. Use for moments where the body leaks what the person suppresses.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> gesticulate wildly · gesticulate as he speaks · gesticulate toward · gesticulate in denial · gesticulate with (a) flourish</p>
+  </div>
+
+  <!-- Word 2: stride -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">stride</span>
+      <span class="ipa">/straɪd/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To walk with long, decisive steps; to move with purpose, confidence, or command of the space one moves through.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[stride] [into the room] [as if he owns it]…" · "[stride] [away, shoulders squared]" · "[stride] [to the window and back]"
+    </div>
+    <p class="example">
+      "In Jane Eyre — Brontë lets Mr Rochester stride across the threshold of every scene he enters — the length of his step is a measure of the power he assumes over the house and everyone in it."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "walk" or "march." Stride connotes <em>directed confidence and control of space</em> (cf. Day 9's <em>indomitable</em> / <em>pugnacious</em> — such a figure strides). Distinct from <em>saunter</em> (stride = purposeful/directed; saunter = relaxed/unhurried) and from "march" (stride need not be military or collective). Pair with Day 36's <em>austere</em> (an austere figure strides without flourish). Connects to Day 24's lenses (a feminist reading asks whose stride takes up the room). Use: "he strides in" to flag asserted dominance — and contrast it with a woman who must <em>saunter</em> or <em>recoil</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> stride into · stride across · stride away · stride with confidence · stride purposefully</p>
+  </div>
+
+  <!-- Word 3: saunter -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">saunter</span>
+      <span class="ipa">/ˈsɔːntə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To walk in a slow, relaxed way; to move without hurry or urgency, often conveying ease, nonchalance, or a quiet sense of entitlement.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[saunter] [in as though the place belongs to him]…" · "[saunter] [past, unhurried]" · "[saunter] [away from the wreckage]"
+    </div>
+    <p class="example">
+      "In The Great Gatsby — Fitzgerald has Tom saunter through his own mansions and affairs with the same lazy confidence — the unhurried step is the body's proof of a privilege that never has to hurry."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "stroll" or "walk slowly." Saunter connotes <em>unhurried nonchalance, often laced with entitlement</em> (cf. Day 38's <em>candid</em> / Day 9's <em>magnanimous</em> — ease of manner). Distinct from <em>stride</em> (saunter = relaxed/aimless; stride = directed/purposeful) and from "stroll" (saunter carries attitude; stroll is neutral leisure). Pair with Day 37's <em>visceral</em> — the saunter is the calm a visceral scene lacks. Connects to Day 29's <em>privilege</em> reading (who gets to saunter). Use: "he saunters" to flag complacent power; set it against a marginal figure who must <em>scuttle</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> saunter in · saunter past · saunter away · saunter as if · saunter with (an) air</p>
+  </div>
+
+  <!-- STRIDE vs SAUNTER distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: stride vs. saunter</h4>
+    <p>Both are walks, but they encode opposite relations to space and purpose:</p>
+    <p style="margin-top:8px;">
+      <strong>stride</strong> — Long, <em>decisive</em> steps; the walker is <em>going somewhere with intent</em> and asserts control of the space.<br>
+      &rarr; "He strides into the room as if he owns it."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>saunter</strong> — Slow, <em>relaxed</em> steps; the walker has <em>nowhere pressing to be</em> and radiates ease or entitlement.<br>
+      &rarr; "He saunters in as though the place already belongs to him."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the body <em>aimed</em> (stride) or <em>at ease</em> (saunter)? They can share the same confidence — a stride claims space by direction, a saunter by the luxury of not needing to hurry. Naming which you mean, and what it reveals about status or mood, is exactly the kind of kinetic distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 4: stagger -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">stagger</span>
+      <span class="ipa">/ˈstæɡə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To walk or move unsteadily, as if about to fall; to lurch from side to side under the weight of fatigue, injury, intoxication, or emotion.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[stagger] [under the blow / the news]…" · "[stagger] [from the room]" · "[stagger] [to his feet]"
+    </div>
+    <p class="example">
+      "In A Kestrel for a Knave — Hines lets Billy's father stagger home from the pub, the unsteady feet doing more than any dialоgue could to name the family's exhaustion and defeat."
+      <span class="source">— A Kestrel for a Knave analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "stumble" or "wobble." Stagger means <em>loss of bodily control</em> — physical or emotional overwhelm made visible (cf. Day 9's <em>capricious</em> — no; rather a figure overwhelmed, opposed to <em>indomitable</em>). Distinct from <em>lurch</em> (stagger = sustained unsteady walk; lurch = one sudden jerk) and from "stumble" (stagger implies ongoing instability, not a single trip). Pair with Day 40's <em>bathetic</em> (a stagger can puncture grandeur). Connects to Day 23's <em>ellipsis</em> (a staggered exit can stand for what is left unsaid). Use: "he staggers" to show the body bearing a weight the character won't name.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> stagger under · stagger from · stagger to his feet · stagger back · stagger into</p>
+  </div>
+
+  <!-- Word 5: scuttle -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">scuttle</span>
+      <span class="ipa">/ˈskʌtl/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To move quickly with short, hurried steps, especially to escape, hide, or avoid notice; to hurry furtively, often conveying fear, guilt, or shame.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[scuttle] [away from the light]…" · "[scuttle] [into the shadows]" · "[scuttle] [off before he is seen]"
+    </div>
+    <p class="example">
+      "In 1984 — Orwell has Winston scuttle back to his alcove whenever a telescreen flickers — the scurrying step is the body's daily confession that surveillance has already won."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "scurry" or "run." Scuttle means <em>furtive, small-stepped hurry</em> — motion driven by fear of being seen (cf. Day 9's <em>circumspect</em> — a circumspect character scuttles; opposed to a <em>pugnacious</em> one who strides). Distinct from <em>stagger</em> (scuttle = quick/fearful; stagger = slow/unsteady from weight) and from "flee" (scuttle is evasive, not outright escape). Pair with Day 17's <em>unreliable narrator</em> (a scuttling character hides something). Connects to Day 24's <em>subaltern</em> — the scuttle is often the movement of the marginalised. Use: "she scuttles" to show power asymmetries written on the body.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> scuttle away · scuttle into · scuttle off · scuttle from sight · scuttle back</p>
+  </div>
+
+  <!-- Word 6: recoil -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">recoil</span>
+      <span class="ipa">/rɪˈkɔɪl/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To draw back suddenly, as if struck, in fear, shock, disgust, or aversion; a whole-body retreat from a threat, sight, or touch.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[recoil] [from the touch / the sight]…" · "[recoil] [as though burned]" · "[recoil] [in disgust]"
+    </div>
+    <p class="example">
+      "In The Bell Jar — Plath has Esther recoil from the maternity ward window, the abrupt step back speaking the dread no therapy-hour could caption."
+      <span class="source">— The Bell Jar analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "step back" or "flinch." Recoil is a <em>visceral retreat from threat or aversion</em> — the body refuses contact (cf. Day 10's <em>visceral</em> / Day 40's <em>specious</em> — recoil can expose a reaction the character disowns). Distinct from <em>shudder</em> (recoil = whole-body withdrawal from a source; shudder = convulsive tremble in place) and from "retreat" (recoil is involuntary, not strategic). Pair with Day 39's <em>evince</em> — the recoil evinces an attitude the voice denies. Connects to Day 24's <em>the uncanny</em> (we recoil from what should be familiar). Use: "he recoils" to locate disgust or terror in the body.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> recoil from · recoil at · recoil in disgust · recoil as if · recoil against</p>
+  </div>
+
+  <!-- Word 7: shudder -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">shudder</span>
+      <span class="ipa">/ˈʃʌdə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To tremble or shake convulsively, especially from fear, aversion, cold, or revulsion; a sudden, involuntary vibration of the body in place.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[shudder] [at the thought of]…" · "[shudder] [and look away]" · "the room [shudders] with [sound]"
+    </div>
+    <p class="example">
+      "In Beloved — Morrison makes Sethe shudder at the memory of the scar-tree, the convulsion carrying the trauma that forty pages of exposition could not."
+      <span class="source">— Beloved analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "shake" or "tremble." Shudder is an <em>inward convulsion</em> — the body betraying feeling without moving away (cf. Day 10's <em>haunting</em> / Day 23's <em>illocutionary act</em> — the shudder is what the words refuse to do). Distinct from <em>recoil</em> (shudder = tremble in place; recoil = draw back from a source) and from "tremble" (shudder implies a sharper, often visceral revulsion). Pair with Day 39's <em>evince</em> and Day 26's <em>connotation</em> (the shudder reads the unspoken). Connects to Day 40's <em>equivocal</em> — a body that shudders while the mouth stays calm is a site of contradiction. Use: "she shudders" to show feeling surfacing against the will.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> shudder at · shudder with · shudder to think · shudder and · shudder from</p>
+  </div>
+
+  <!-- RECOIL vs SHUDDER distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: recoil vs. shudder</h4>
+    <p>Both are physical reactions to something aversive, but they differ in <em>direction</em> and <em>shape</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>recoil</strong> — A <em>withdrawal</em>; the whole body <em>draws back</em> from a source of threat or disgust.<br>
+      &rarr; "He recoils from the corpse as though burned."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>shudder</strong> — A <em>convulsion in place</em>; the body <em>trembles</em> without moving away, often from a memory or feeling.<br>
+      &rarr; "She shudders at the memory, unable to look away."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the body <em>retreat</em> (recoil) or <em>tremble where it stands</em> (shudder)? Recoil is spatial — distance from a thing; shudder is internal — a feeling that will not leave. Naming which you mean keeps your bodily analysis exact, and the pair is a clean top-band distinction for any scene of horror, desire, or shame.
+    </p>
+  </div>
+
+  <!-- Word 8: glide -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">glide</span>
+      <span class="ipa">/ɡlaɪd/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To move smoothly and effortlessly, without abrupt motion or sound; to pass with grace, ghostliness, or detached calm.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[glide] [through the crowd unnoticed]…" · "[glide] [across the floor like a shadow]" · "[glide] [out of the room]"
+    </div>
+    <p class="example">
+      "In Wuthering Heights — Brontë has Cathy glide rather than walk through the house, the frictionless motion marking her as somehow not wholly of the mortal, quarrelsome world around her."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "move smoothly" or "float." Glide connotes <em>effortless, often uncanny grace</em> — the body with no friction (cf. Day 10's <em>ethereal</em> / Day 12's <em>luminous</em> — a gliding figure feels otherworldly). Distinct from <em>saunter</em> (glide = weightless/smooth; saunter = relaxed but earthbound) and from "float" (glide implies directed, if silent, motion). Pair with Day 39's <em>animate</em> (the prose glides a figure into presence). Connects to Day 24's <em>the uncanny</em> — to glide is to be subtly not-quite-human. Use: "she glides" to suggest detachment, privilege, or the spectral.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> glide through · glide across · glide past · glide out of · glide like</p>
+  </div>
+
+  <!-- Word 9: sway -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">sway</span>
+      <span class="ipa">/sweɪ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To move or cause to move slowly and rhythmically from side to side; to rock without firm footing, often conveying hesitation, seduction, or lack of stability.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[sway] [on her feet, unsure]…" · "[sway] [to the music / the rhythm]" · "[sway] [between two choices]"
+    </div>
+    <p class="example">
+      "In Othello — Shakespeare lets Desdemona sway slightly as she pleads, the unsteady balance mirroring a reason that is being rhetorically rocked out of true."
+      <span class="source">— Othello analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "rock" or "wobble." Sway means <em>rhythmic, off-centre motion</em> — physical or metaphorical unsteadiness (cf. Day 9's <em>mercurial</em> — a mercurial mood sways; opposed to <em>stoic</em> stillness). Distinct from <em>waver</em> (sway = side-to-side rock; waver = falter in standing or resolve) and from "swing" (sway is gentler, often involuntary). Pair with Day 38's <em>guarded</em> vs <em>candid</em> — a swaying figure is not yet decided. Connects to Day 30's <em>dialectic</em> (to sway between positions is the dialectic made bodily). Use: "he sways" to show persuasion, doubt, or seduction in motion.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> sway on (one's) feet · sway to · sway between · sway slightly · sway with</p>
+  </div>
+
+  <!-- Word 10: waver -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">waver</span>
+      <span class="ipa">/ˈweɪvə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To move or stand unsteadily; also, to hesitate or begin to give way in resolve, voice, or purpose; to flicker between firmness and doubt.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "his voice [wavers]…" · "[waver] [on the threshold, undecided]" · "[waver] [between loyalty and truth]"
+    </div>
+    <p class="example">
+      "In Hamlet — the prince's voice wavers at 'To be or not to be', the quaver in the soloлoquy externalising a mind that cannot yet choose."
+      <span class="source">— Hamlet analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "hesitate" or "wobble." Waver bridges <em>physical unsteadiness</em> and <em>mental indecision</em> — the body and the will falter together (cf. Day 9's <em>circumspect</em> — a circumspect mind wavers before acting). Distinct from <em>sway</em> (waver = falter/hesitate; sway = rhythmic rock) and from "falter" (waver covers both posture and resolve; falter is usually speech/step). Pair with Day 31's <em>tenable</em> (a position begins to waver when no longer tenable). Connects to Day 29's <em>reconcile</em> (to stop wavering is to reconcile). Use: "his voice wavers" to show the exact moment conviction slips.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> voice wavers · waver on · waver between · waver in · waver at</p>
+  </div>
+
+  <!-- Word 11: pivot -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">pivot</span>
+      <span class="ipa">/ˈpɪvət/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To turn on a central point or axis; also, to make a sudden, decisive shift of direction, attention, or stance — a reorientation around a fixed hinge.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[pivot] [on his heel to face her]…" · "[pivot] [from grief to rage]" · "the scene [pivots] on [a single line]"
+    </div>
+    <p class="example">
+      "In A Doll's House — Ibsen has Nora pivot on the word 'miracle' and walk out, the single physical turn casing the play's whole moral reversal."
+      <span class="source">— A Doll's House analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "turn" or "shift." Pivot is a <em>sharp reorientation around a hinge</em> — physical or argumentative (cf. Day 29's <em>dialectic</em> / <em>negotiate</em> — a pivot is the turn within a dialectic). Distinct from <em>turn</em> (pivot implies a fixed point and suddenness; turn is general) and from "reverse" (pivot swings around, not backs out). Pair with Day 33's <em>paradigm</em> (a pivot can mark a paradigm shift). Connects to Day 22's <em>contention</em> (a paragraph pivots when the contention flips). Use: "she pivots" to mark a decisive change of direction — in body or argument.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> pivot on (his) heel · pivot from · pivot toward · pivot around · pivot to</p>
+  </div>
+
+  <!-- Word 12: linger -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">linger</span>
+      <span class="ipa">/ˈlɪŋɡə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To stay on or remain longer than necessary; to refuse to leave a place, a glance, or a memory — conveying attachment, hesitation, or a haunting persistence.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[linger] [in the doorway, reluctant to go]…" · "[linger] [on her face / the detail]" · "[linger] [in the mind long after]"
+    </div>
+    <p class="example">
+      "In The Handmaid's Tale — Atwood lets Offred linger at the window after the van has gone, the withheld departure making the memory of the lost child occupy the room more densely than any grief scene could."
+      <span class="source">— The Handmaid's Tale analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "stay" or "remain." Linger is <em>presence that will not release</em> — spatial, visual, or memorial (cf. Day 10's <em>haunting</em> — to linger is the verb of haunting; a lingering image is a haunting one). Distinct from <em>waver</em> (linger = stays on; waver = falters/hesitates) and from "loiter" (linger carries feeling — attachment or dread — not idleness). Pair with Day 39's <em>evoke</em> (what lingers is what the text evokes). Connects to Day 24's <em>the uncanny</em> — the past lingers where it should have ended. Use: "his gaze lingers" to show desire, grief, or obsession made visible.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> linger in · linger on · linger at · linger over · linger in the mind</p>
+  </div>
+
+  <!-- LINGER vs WAVER distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: linger vs. waver</h4>
+    <p>Both describe a kind of staying, but one is <em>presence</em> and the other is <em>instability</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>linger</strong> — Stays <em>on</em>, longer than expected; presence that refuses to leave (a gaze, a memory, a ghost).<br>
+      &rarr; "His eyes linger on her face long after she has gone."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>waver</strong> — Stays <em>unsteady</em>; falters in standing, voice, or resolve (a mind or body about to give way).<br>
+      &rarr; "Her voice wavers, then steadies into the lie."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the thing <em>remain present</em> (linger) or <em>threaten to fall / decide</em> (waver)? A gaze lingers; a conviction wavers. They often co-occur — a look lingers because the person has not yet decided to look away, and the body wavers on the edge of leaving. Naming which you mean keeps your analysis of presence vs. hesitation exact.
+    </p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Put the Body in Motion</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 43 verb (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> gesticulate · stride · saunter · stagger · scuttle · recoil · shudder · glide · sway · waver · pivot · linger
+    </div>
+    <ol>
+      <li>The detective ____________ into the room as though the case were already solved.</li>
+      <li>At the sound of the slur, she ____________ from his hand as if it had burned her.</li>
+      <li>The servant ____________ into the shadows before his master could notice the broken vase.</li>
+      <li>His confident tone began to ____________ only when the second witness contradicted him.</li>
+      <li>The ghost is said to ____________ through the ruined hall without a sound.</li>
+      <li>Offred's eyes ____________ on the empty chair long after the monitor has left the room.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini character-reading paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing how a character you know moves, using <strong>at least three</strong> Day 43 verbs, and name the <em>effect</em> on our reading of that character.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "[Character] ____________ [verb] into the scene, then ____________ [verb] from the touch that [verb] would name — so we read him as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right verb for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise verb and say why.</p>
+    <ol>
+      <li>A confident man enters a room with long, directed steps. → ____________ (purposeful gait)</li>
+      <li>A frightened servant hurries into hiding with small, quick steps. → ____________ (furtive hurry)</li>
+      <li>A body trembles in place at a memory it cannot escape. → ____________ (convulsion, no retreat)</li>
+      <li>A character turns sharply on a word and walks out. → ____________ (sudden reorientation)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>stride</strong> vs. <strong>saunter</strong> — show one aimed, one at ease.</li>
+      <li><strong>recoil</strong> vs. <strong>shudder</strong> — show one withdraws, one trembles in place.</li>
+      <li><strong>linger</strong> vs. <strong>waver</strong> — show one stays present, one falters.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Body as Evidence</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Disposition (Day 9) + movement (Day 43) = full character.</strong> "He is pugnacious" (Day 9) is a claim; "he strides and squares up" (Day 43) is evidence. Each movement verb today is a lever that <em>proves</em> a Day 9 adjective — reach for the precise verb and the vague "he is angry" caps you at band 4.
+    </li>
+    <li>
+      <strong>Movement verb + analysis verb = embodied effect.</strong> A movement verb only earns its marks when paired with what it <em>does</em>: a figure staggers under a blow that <em>foregrounds</em> (Day 1) his vulnerability; she recoils from a touch that <em>evokes</em> (Day 1) a buried trauma; the gaze lingers, which <em>evinces</em> (Day 39) an obsession. Train yourself to chain them.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> Stride/saunter, recoil/shudder, linger/waver — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a body recoils rather than merely shudders, or lingers rather than wavers. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Motion reveals what speech hides.</strong> Recoil, shudder, and waver are precisely the verbs for moments where the <em>body contradicts the mouth</em> — the character who says "I'm fine" but whose voice wavers. This is Day 23's <em>illocutionary act</em> made visible: what the prose <em>does</em> outweighs what the character <em>says</em>.
+    </li>
+    <li>
+      <strong>Movement verbs bridge to critical lenses.</strong> A man who strides through a room (gendered, classed space) is where a feminist or Marxist reading lives; a servant who scuttles is where the subaltern (Day 24) is written on the body. Naming the movement verb is often the first step into a lens — embodiment is where position becomes visible.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Week 2 gave the adjectives (place, person, mood, voice, texture); Week 6 gave setting/character, senses, tone, precision verbs, and metaphorical adjectives; Week 7 now gives the <em>verbs of the moving body</em> (Day 43) and will extend to speech, looking, feeling, and flux (Days 44–47). Each layer slots into the others — by Day 49 you will describe, judge, and locate a character's every gesture with one coherent, precise vocabulary.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 44 (Next): Week 7, Day 2 — Verbs of Speech &amp; Voice (how characters utter)</strong><br>
+    Today gave you the verbs of the moving body. Day 44 adds the <em>verbs of speech and voice</em> — words that capture <em>how</em> a character utters (e.g. <em>mutter, stammer, declaim, whisper, retort, interject</em>), so you can analyse not just what is said but the manner and power of saying it. These complete the "kinetic + vocal" character toolkit before the Week 7 consolidation and assessment.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 372 words learned (of ~1,300). Phase 2 — Descriptive Precision — continues; the movement-verb phase that turns competent character analysis into vivid, embodied analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 7, Day 43<br>
+  372 words learned so far (+12 today) · 928 to go · Phase 2 continues 🏆
+</footer>
+
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
