@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 44</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 44 / 112 — Week 7, Day 2 — Descriptive Precision: Verbs of Speech &amp; Voice</div>
+  <div class="date">Wednesday, 14 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 7)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">43</div>
+      <div class="dot today">44</div>
+      <div class="dot">45</div>
+      <div class="dot">46</div>
+      <div class="dot">47</div>
+      <div class="dot">48</div>
+      <div class="dot">49</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 43:</strong></td><td>Descriptive Precision — Movement, Motion &amp; Gesture Verbs</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 44:</strong></td><td><strong>Verbs of Speech &amp; Voice — how characters utter (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 45:</strong></td><td>Verbs of Looking &amp; Perception — gaze, glance, peer, glimpse, scan</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 46:</strong></td><td>Verbs of Emotion &amp; Interiority — the body's feeling (flush, pale, wince, bristle)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 47:</strong></td><td>Verbs of Change &amp; Flux — shift, dissolve, harden, thaw, erode</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 48:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 49:</strong></td><td>Week 7 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 11 spaced review<br>(Tone &amp; Register Adjectives)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 6 built the <em>adjectives</em> of description and Week 7 now builds the <em>verbs</em>. Yesterday (Day 43) you took the body in motion — how a character <em>strides, recoils, lingers</em>. Today you take the voice: how a character <em>utters</em>. A "strident" figure (Day 11) becomes fully analysed only when you can also say the prose makes him <em>declaim</em> to the rafters or <em>mutter</em> under his breath — the adjective names the <em>quality</em> of speech, the verb names the <em>act</em>. Voice verbs are the bridge between <em>tone</em> (what attitude) and <em>embodiment</em> (what the body does when it speaks) — and in close reading, <em>how</em> a line is delivered is often the most honest clue to who holds the power in a scene.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 11 spaced review (the 12 tone &amp; register adjectives — the <em>quality</em> of speech) &rarr; (2) 12 new speech &amp; voice verbs (the <em>act</em> of speaking) &rarr; (3) three distinction boxes (declaim/whisper, mutter/murmur, stammer/babble) &rarr; (4) practice. The Day 11 review is deliberate: today's verbs are the <em>kinetic counterpart</em> to Day 11's <em>dispositional</em> voice words — a <em>strident</em> speaker declaims; a <em>laconic</em> one mutters little; matching the adjective to the verb is top-band speech analysis.
+  </div>
+
+  <!-- ============ DAY 11 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 11 Spaced Review — 12 Tone &amp; Register Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~33-day spaced pass on the <em>voice-quality</em> toolkit from Day 11 — the words you use to say <em>how</em> a text speaks. Read each, <strong>recall its precise shade before looking</strong>, then check. These pair directly with today's speech verbs: a tone (Day 11) performed through a delivery (Day 44) is a complete analysis of voice. After 33 days they should be firm, but the spaced pass re-locks them before Week 7's verb work.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">lyrical</div>
+      <div class="rdef"><em>Musical, emotionally elevated</em>; song-like prose or poetry.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sparse</div>
+      <div class="rdef"><em>Minimal, restrained</em>; few words on the page (text-level).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ornate</div>
+      <div class="rdef"><em>Elaborately decorated</em>; maximalist, dense style.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">colloquial</div>
+      <div class="rdef"><em>Informal, conversational</em>; everyday language.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">laconic</div>
+      <div class="rdef"><em>Terse, economical speech</em>; few words spoken (character-level).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sardonic</div>
+      <div class="rdef"><em>Grimly mocking, wry</em>; distanced irony.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">caustic</div>
+      <div class="rdef"><em>Biting, corrosive</em>; attacking mockery that burns.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">euphemistic</div>
+      <div class="rdef"><em>Mild words disguising</em> a harsh or unpleasant truth.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">vernacular</div>
+      <div class="rdef"><em>A group's own dialect</em>; region- or class-coded language.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">formal</div>
+      <div class="rdef"><em>Elevated, standard</em>; conventional high register.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dispassionate</div>
+      <div class="rdef"><em>Unemotional, objective</em>; neutral, cool distance.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">strident</div>
+      <div class="rdef"><em>Loud, forceful, insistent</em>; harshly emphatic tone.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you match each tone/register to a likely <em>delivery verb</em>? e.g. a <em>strident</em> character <em>declaims</em> or <em>snarls</em>; a <em>laconic</em> one <em>mutters</em> little and rarely <em>interjects</em>; a <em>dispassionate</em> voice <em>intones</em> rather than <em>exclaims</em>; a <em>colloquial</em> narrator may <em>drawl</em> or <em>babble</em>. If 2–3 adjectives feel fuzzy, write one voice sentence for each before moving on — these are the words that turn "he is angry" into "he is <em>strident</em>, and the prose makes him <em>declaim</em>." They are the backbone of your style analysis (Paper 1 / IO / Paper 2). Note that <em>sparse</em> (review) and today's speech verbs are close kin — a sparse text gives its characters little room to <em>declaim</em>; naming the restraint <em>and</em> the verb is exactly the distinction examiners reward.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Verbs of Speech &amp; Voice</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: VERBS OF SPEECH &amp; VOICE"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing how a voice sounds to describing what the voice does.</strong> Analysis earns its top band when you can say not only the <em>quality</em> of a character's speech (Day 11: strident, laconic, sardonic) but the <em>act</em> of uttering it. Twelve verbs today, grouped by what the voice does: <em>quiet &amp; private</em> (mutter, whisper, murmur), <em>broken &amp; hesitant</em> (stammer), <em>loud &amp; public</em> (declaim, exclaim, snarl, retort), and <em>manner &amp; texture</em> (interject, drawl, intone, babble). Each is a precision upgrade on "say" or "talk" — "he said" &rarr; <em>he declaimed</em> (oratory) vs. <em>he muttered</em> (discontent) vs. <em>he whispered</em> (secrecy). Used well, a single speech verb carries an argument about power, intimacy, or self-control — and links straight back to Day 11's tone words and Day 43's movement verbs. A character does not merely <em>speak</em>; they <em>declaim, mutter, whisper</em>.
+  </p>
+
+  <!-- Word 1: mutter -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">mutter</span>
+      <span class="ipa">/ˈmʌtə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To speak in a low, grumbling voice, often indistinctly and to oneself, expressing discontent, resentment, or private thought not meant to be heard.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[mutter] [under his breath]…" · "[mutter] [a complaint about]…" · "she [muttered] something [inaudible]"
+    </div>
+    <p class="example">
+      "In Great Expectations — Dickens has Pip mutter apologies he cannot quite voice to the convict, the low grumble externalising a guilt that politeness forbids him to name aloud."
+      <span class="source">— Great Expectations analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "complain quietly." Mutter means low, <em>discontented, irritable</em> speech directed nowhere in particular (cf. Day 11's colloquial / laconic — a muttering character is the opposite of strident, and says little that is audible). Distinct from <em>murmur</em> (mutter = grumbling/negative; murmur = gentle/affectionate) and from <em>whisper</em> (mutter is not secretive, it is irritable and undirected). Pair with Day 43's <em>gesticulate</em> — a muttering character often gesticulates little. Connects to Day 24's <em>the subaltern</em> — the mutter is the speech of the disempowered, the words that cannot be spoken plainly. Use: "he mutters" to show resentment or private feeling that dares not be voiced.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> mutter under (one's) breath · mutter a complaint · mutter about · mutter to himself · mutter inaudibly</p>
+  </div>
+
+  <!-- Word 2: stammer -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">stammer</span>
+      <span class="ipa">/ˈstæmə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To speak with involuntary halts, repetitions, or blocks, usually from nervousness, fear, or strong emotion; to struggle to get words out.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[stammer] [out an apology]…" · "[stammer] [through the lie]" · "his confidence [stammers]"
+    </div>
+    <p class="example">
+      "In To Kill a Mockingbird — Lee lets Mayella stammer through her testimony, the broken speech betraying the coercion that no rehearsed sentence could hide."
+      <span class="source">— To Kill a Mockingbird analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "stutter" / "hesitate." Stammer means speech <em>broken by emotion or fear</em> — the dam, not the spill (cf. Day 43's <em>waver</em> — a voice that wavers often stammers; cf. Day 11's <em>laconic</em>, the opposite poverty of words). Distinct from "stutter" (in literary analysis stammer is preferred for the psychological/emotional cause; stutter reads more clinical) and from "hesitate" (stammer is the <em>sound</em> of hesitation, not the choice). Pair with Day 43's <em>recoil</em> — a character may recoil and stammer together. Connects to Day 24's <em>psychoanalytic</em> lens — the stammer is the return of the repressed. Use: "she stammers" to show powerlessness or buried feeling breaking through.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> stammer out · stammer through · stammer an apology · stammer a reply · stammer with fear</p>
+  </div>
+
+  <!-- Word 3: declaim -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">declaim</span>
+      <span class="ipa">/dɪˈkleɪm/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To speak rhetorically and emphatically, as if addressing an audience; to deliver set-piece, oratorical speech.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[declaim] [to the empty room]…" · "[declaim] [against injustice]" · "he [declaims] [his principles]"
+    </div>
+    <p class="example">
+      "In A Tale of Two Cities — Dickens has Madame Defarge declaim her knitting-list of the condemned, the public, ritual cadence turning private vengeance into civic spectacle."
+      <span class="source">— A Tale of Two Cities analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "declare" / "speak loudly." Declaim means <em>oratorical, performative delivery</em> — speech that performs itself (cf. Day 11's <em>strident</em> — a declaiming voice is loud and insistent; the performative kin of formal register). Distinct from "declare" (declaim = theatrically performed; declare = simply states) and from "lecture" (declaim is rhetorical flourish, not instruction). Pair with Day 39's <em>dramatize</em> — declaiming is speech that dramatizes itself. Connects to Day 24's <em>hegemony</em> — who is allowed to declaim to the room is a question of power. Use: "he declaims" to flag performative, public utterance, often masking private doubt.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> declaim against · declaim to · declaim (one's) views · declaim with · declaim aloud</p>
+  </div>
+
+  <!-- Word 4: whisper -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">whisper</span>
+      <span class="ipa">/ˈwɪspə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To speak very softly and closely, usually in secrecy, intimacy, or conspiracy; to confide in near-silence.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[whisper] [in his ear]…" · "[whisper] [a secret]" · "the wind [whispers]"
+    </div>
+    <p class="example">
+      "In Wuthering Heights — Brontë has Cathy whisper her name to the moor as she dies, the near-silent address making the intimacy private even from the living room."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "say quietly." Whisper means <em>soft, secret, intimate</em> utterance — directed at a single ear (cf. Day 11's colloquial / intimate voice — whisper is the extreme of low register). Distinct from <em>mutter</em> (whisper = directed at a hearer, secret; mutter = undirected, discontented) and from <em>murmur</em> (whisper is near-silent and intentional; murmur is a soft continuous sound). Pair with Day 43's <em>linger</em> — a whisper lingers in the ear. Connects to Day 24's <em>the uncanny</em> — the whisper from beyond. Use: "she whispers" to mark intimacy, secrecy, or a power asymmetry (who is allowed to be heard).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> whisper in (one's) ear · whisper a secret · whisper to · whisper softly · whisper that</p>
+  </div>
+
+  <!-- DECLAIM vs WHISPER distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: declaim vs. whisper</h4>
+    <p>Both are about how loudly the voice projects, but they sit at opposite ends of the volume / register axis:</p>
+    <p style="margin-top:8px;">
+      <strong>declaim</strong> — <em>Loud, public, oratorical</em> delivery; the voice projects outward to claim a space and an audience.<br>
+      &rarr; "He declaims his principles to the empty hall, performing outrage for no one."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>whisper</strong> — <em>Near-silent, secret, intimate</em>; the voice folds inward to a single ear and withholds itself from all others.<br>
+      &rarr; "She whispers the secret in my ear, and suddenly it is ours alone."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the voice <em>project outward to claim space</em> (declaim) or <em>fold inward to one hearer</em> (whisper)? They mark opposite relations to power and exposure — and the same character who declaims to a crowd may whisper to a confidant. Naming which you mean, and what it reveals about status or intimacy, is exactly the kind of vocal distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 5: retort -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">retort</span>
+      <span class="ipa">/rɪˈtɔːt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To reply quickly and sharply, often in contradiction or defence; a swift, cutting response.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[retort] [that…]…" · "[retort] [with a question]" · "she [retorts] [before he finishes]"
+    </div>
+    <p class="example">
+      "In Pride and Prejudice — Austen has Elizabeth retort to Darcy mid-sentence, the rapid parry turning drawing-room sparring into a duel of intellect."
+      <span class="source">— Pride and Prejudice analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "reply" / "snap back." Retort means a <em>quick, sharp, often witty contradiction</em> (cf. Day 11's <em>caustic</em> / <em>sardonic</em> — a retort is the verbal form of caustic wit). Distinct from "reply" (retort = sharp/defensive; reply = neutral) and from <em>snarl</em> (retort is verbal wit; snarl is hostile tone). Pair with Day 29's <em>refute</em> — a retort refutes in the moment. Connects to Day 22's <em>contention</em> — the retort is where contention clashes. Use: "he retorts" to show quick intelligence or defensiveness — the verbal slap.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> retort that · retort with · retort sharply · retort in turn · retort angrily</p>
+  </div>
+
+  <!-- Word 6: interject -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">interject</span>
+      <span class="ipa">/ˌɪntəˈdʒekt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To insert a remark or question abruptly into a conversation or speech; to break in with a contribution.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[interject] [that…]…" · "[interject] [a warning]" · "she [interjects], '[…]'"
+    </div>
+    <p class="example">
+      "In The History Boys — Bennett has the boys interject with corrections that quietly undermine the teacher's certainties, the interruptions doing more argumentative work than any set speech."
+      <span class="source">— The History Boys analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "interrupt" / "cut in." Interject means <em>insert a remark into discourse</em> — a specific speech-act move (cf. Day 22's <em>discourse marker</em> — interjection is a discourse move; cf. Day 11's colloquial). Distinct from "interrupt" (interject = add a remark, often brief; interrupt = stop the other speaker's flow) and from "intrude" (interject is verbal, not physical). Pair with Day 43's <em>gesticulate</em> — a character may gesticulate while interjecting. Connects to Day 23's <em>illocutionary act</em> (the interjection's force). Use: "she interjects" to show who has the right to enter the conversation — a marker of power.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> interject that · interject a remark · interject here · interject with · interject (one's) view</p>
+  </div>
+
+  <!-- Word 7: murmur -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">murmur</span>
+      <span class="ipa">/ˈmɜːmə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To speak or make a soft, low, continuous sound, gentle and often affectionate, soothing, or ambient; to say something in a quiet, flowing voice.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[murmur] [approval]…" · "[murmur] [a lullaby]" · "the crowd [murmurs]"
+    </div>
+    <p class="example">
+      "In Jane Eyre — Brontë has the girls murmur their lessons in the Lowood classroom, the soft collective hum marking the only warmth in an institution built to chill."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "say softly." Murmur means a <em>gentle, continuous, often affectionate</em> sound (cf. Day 11's <em>lyrical</em> — a murmuring voice is the sonic cousin of lyrical prose). Distinct from <em>mutter</em> (murmur = gentle/positive; mutter = discontented/irritable) and from <em>whisper</em> (murmur is flowing/ambient; whisper is directed/secret). Pair with Day 43's <em>sway</em> — a murmuring crowd sways. Connects to Day 24's <em>the uncanny</em> — a murmur from the walls. Use: "they murmur" to show collective feeling or tenderness.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> murmur approval · murmur a lullaby · murmur softly · murmur in agreement · murmur to</p>
+  </div>
+
+  <!-- MUTTER vs MURMUR distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: mutter vs. murmur</h4>
+    <p>Both are quiet, low speech, but they carry opposite feeling:</p>
+    <p style="margin-top:8px;">
+      <strong>mutter</strong> — Low, <em>discontented, irritable</em> grumbling, usually to oneself; the sound of resentment.<br>
+      &rarr; "He mutters a complaint under his breath that no one is meant to hear."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>murmur</strong> — Low, <em>gentle, continuous, often affectionate</em> sound; the sound of tenderness or a collective hum.<br>
+      &rarr; "She murmurs a lullaby, and the room softens."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the quiet speech <em>hostile or irritable</em> (mutter) or <em>soothing and tender</em> (murmur)? Both are soft, but their emotional charge is opposite — and naming which you mean keeps your analysis of tone exact. They are a clean top-band pair for any scene of intimacy, discontent, or collective mood.
+    </p>
+  </div>
+
+  <!-- Word 8: snarl -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">snarl</span>
+      <span class="ipa">/snɑːl/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To speak with a harsh, guttural, hostile tone, like an animal baring teeth; to utter in anger or contempt.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[snarl] [an order]…" · "[snarl] [at him]" · "he [snarls], '[…]'"
+    </div>
+    <p class="example">
+      "In Of Mice and Men — Steinbeck has Curley snarl his challenges across the bunkhouse, the animalistic rasp encoding a masculinity that can only assert itself through threat."
+      <span class="source">— Of Mice and Men analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "say angrily." Snarl means <em>hostile, guttural, dehumanised</em> speech (cf. Day 11's <em>caustic</em> / <em>strident</em> — snarl is the bodily, animal form of hostile tone). Distinct from <em>retort</em> (snarl = hostile tone; retort = sharp wit) and from "growl" (snarl is verbal and articulated; growl is more bestial sound). Pair with Day 43's <em>recoil</em> — a character may recoil from a snarl. Connects to Day 24's <em>Marxist</em> / <em>patriarchal</em> readings — the snarl is often power performing dominance. Use: "he snarls" to show aggression stripped of civility.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> snarl at · snarl an order · snarl a reply · snarl back · snarl with contempt</p>
+  </div>
+
+  <!-- Word 9: exclaim -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">exclaim</span>
+      <span class="ipa">/ɪkˈskleɪm/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To cry out suddenly and loudly, expressing strong feeling — surprise, joy, horror, or protest.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[exclaim] [in shock]…" · "[exclaim] [that…]" · "she [exclaims], '[…]'"
+    </div>
+    <p class="example">
+      "In A Christmas Carol — Dickens has Scrooge's nephew exclaim against the coldness of business, the sudden loud feeling puncturing the old man's calculated calm."
+      <span class="source">— A Christmas Carol analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "shout" / "cry out." Exclaim means a <em>sudden, emotion-driven outburst</em> (cf. Day 11's <em>strident</em> — an exclamation is strident by definition; cf. Day 43's <em>waver</em> — the voice that wavers may suddenly exclaim). Distinct from "declare" (exclaim = feeling-driven; declare = statement-driven) and from "shout" (exclaim carries sudden emotion, not just volume). Pair with Day 39's <em>dramatize</em> — exclamation dramatizes feeling. Connects to Day 24's lenses (gendered readings of who is allowed to exclaim). Use: "she exclaims" to mark a feeling that breaks composure.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> exclaim in shock · exclaim that · exclaim with · exclaim aloud · exclaim at</p>
+  </div>
+
+  <!-- Word 10: drawl -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">drawl</span>
+      <span class="ipa">/drɔːl/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To speak slowly, with prolonged, lazy vowels; to draw out words, often signalling relaxation, arrogance, or regional identity.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[drawl] [in reply]…" · "[drawl] [a single word]" · "he [drawls], '[…]'"
+    </div>
+    <p class="example">
+      "In The Sound and the Fury — Faulkner lets Jason drawl his insults, the stretched syllables performing a Southern white superiority that barely bothers to conceal its contempt."
+      <span class="source">— The Sound and the Fury analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "speak slowly." Drawl means <em>prolonged, lazy, often class- or region-coded</em> speech (cf. Day 11's <em>vernacular</em> — a drawl is a regional voice made visible in tempo; cf. Day 11's <em>colloquial</em>). Distinct from <em>stammer</em> (drawl = slow by choice/temperament; stammer = broken by emotion) and from "lisp" (drawl is tempo, not sound-substitution). Pair with Day 43's <em>saunter</em> — a drawling character often saunters; both signal entitlement. Connects to Day 24's <em>postcolonial</em> lens — the drawl as marker of hegemonic identity. Use: "he drawls" to flag arrogance, region, or power-at-ease.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> drawl in reply · drawl a word · drawl slowly · drawl with · drawl (one's) contempt</p>
+  </div>
+
+  <!-- Word 11: intone -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">intone</span>
+      <span class="ipa">/ɪnˈtəʊn/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To speak in a monotonous, chant-like, or ritual rhythm; to utter with a flat, sing-song, often solemn cadence.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[intone] [the liturgy]…" · "[intone] [a warning]" · "the priest [intones]"
+    </div>
+    <p class="example">
+      "In The Handmaid's Tale — Atwood has the Aunts intone the regime's sermons, the flat, repeated cadence draining language of meaning until obedience sounds like prayer."
+      <span class="source">— The Handmaid's Tale analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "recite" / "chant." Intone means <em>monotone, ritual, often sinister repetition</em> (cf. Day 11's <em>formal</em> — intoning is the extreme of formal/ritual register; cf. Day 40's <em>bathetic</em> — intoning can be undercut). Distinct from <em>declaim</em> (intone = flat/monotone ritual; declaim = emphatic oratory) and from "chant" (intone is the verb of chanting, often solo and solemn). Pair with Day 39's <em>encapsulate</em> — intoning encapsulates dogma. Connects to Day 24's <em>ideology</em> — intoned liturgy is ideology made routine. Use: "she intones" to show ritual, indoctrination, or the eerie flattening of speech.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> intone the liturgy · intone a warning · intone solemnly · intone (one's) lines · intone in unison</p>
+  </div>
+
+  <!-- Word 12: babble -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">babble</span>
+      <span class="ipa">/ˈbæbl/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To talk rapidly and incoherently, often from nervousness, excitement, or confusion; to pour out words without clear sense.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[babble] [apologies]…" · "[babble] [on about]" · "she [babbles], '[…]'"
+    </div>
+    <p class="example">
+      "In Notes from Underground — Dostoevsky has the narrator babble his self-justifications, the flood of words betraying the very insecurity the monologue denies."
+      <span class="source">— Notes from Underground analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "chatter" / "ramble." Babble means <em>rapid, incoherent overflow</em> (cf. Day 11's <em>colloquial</em> — babble is colloquial speech unmoored; the opposite of laconic/sparse). Distinct from <em>stammer</em> (babble = too many words, uncontrolled; stammer = too few, blocked) and from "chatter" (babble implies incoherence, not just speed). Pair with Day 43's <em>gesticulate</em> — a babbling character often gesticulates wildly. Connects to Day 24's <em>the uncanny</em> / <em>psychoanalytic</em> — the babble that reveals the repressed. Use: "he babbles" to show a mind unseated by feeling it cannot contain.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> babble apologies · babble on · babble about · babble incoherently · babble (one's) fears</p>
+  </div>
+
+  <!-- STAMMER vs BABBLE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: stammer vs. babble</h4>
+    <p>Both are broken, uncontrolled speech, but they fail in opposite directions:</p>
+    <p style="margin-top:8px;">
+      <strong>stammer</strong> — Speech <em>blocked</em>: too few words, stopped by fear or emotion (the dam).<br>
+      &rarr; "He stammered out a denial he could barely get past his throat."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>babble</strong> — Speech <em>flooded</em>: too many words, poured out without control (the spill).<br>
+      &rarr; "She babbled apologies no one could follow, the words tumbling over one another."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the broken speech a <em>dam</em> (stammer — can't get it out) or a <em>spill</em> (babble — can't stop it)? Both mark a loss of composure, but in opposite quantities of words. Naming which you mean keeps your analysis of a character's self-control exact — and the pair is a clean top-band distinction for any scene of pressure, fear, or exposed feeling.
+    </p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Voice the Character</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 44 verb (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> mutter · stammer · declaim · whisper · retort · interject · murmur · snarl · exclaim · drawl · intone · babble
+    </div>
+    <ol>
+      <li>The priest ____________ the regime's slogans in a flat, ritual cadence that made obedience sound like prayer.</li>
+      <li>Before the bully could finish, the smaller boy ____________ a denial he could barely get out.</li>
+      <li>"I won't," she ____________, her tone guttural and threatening.</li>
+      <li>He ____________ his protest to the empty hall, performing outrage for an audience that wasn't there.</li>
+      <li>The crowd ____________ its approval as the hero stepped forward.</li>
+      <li>"Quiet," she ____________ in my ear, and suddenly the whole secret was ours alone.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini voice-reading paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing how a character speaks, using <strong>at least three</strong> Day 44 verbs, and name the <em>effect</em> on our reading of that character.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "[Character] ____________ [verb] his reply, then ____________ [verb] a confession no one was meant to hear, while the crowd behind him ____________ [verb] — so we read him as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right verb for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise verb and say why.</p>
+    <ol>
+      <li>A character speaks slowly with stretched, lazy vowels, signalling arrogance. → ____________ (region/class-coded tempo)</li>
+      <li>A person cries out suddenly in shock at a sight. → ____________ (sudden emotion-driven outburst)</li>
+      <li>Someone inserts a quick correction into another's speech. → ____________ (intervention in discourse)</li>
+      <li>A servant grumbles a complaint under his breath, not meant to be heard. → ____________ (low, discontented, undirected)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>declaim</strong> vs. <strong>whisper</strong> — show one projects to a crowd, one folds to one ear.</li>
+      <li><strong>mutter</strong> vs. <strong>murmur</strong> — show one is irritable, one is tender.</li>
+      <li><strong>stammer</strong> vs. <strong>babble</strong> — show one is a dam, one is a spill.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Voice as Evidence</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Tone adjective (Day 11) + speech verb (Day 44) = full voice analysis.</strong> "He is strident" (Day 11) is a claim; "he declaims" (Day 44) is how it <em>sounds</em>. Each speech verb today is a lever that <em>proves</em> a Day 11 adjective — reach for the precise verb and the vague "he is angry" caps you at band 4.
+    </li>
+    <li>
+      <strong>Map the volume axis.</strong> whisper &rarr; murmur &rarr; mutter &rarr; declaim &rarr; snarl / exclaim marks the loudness spectrum. A character's place on it is a direct index of their <em>power</em>: who may declaim (entitled, public) versus who must whisper or mutter (marginalised, hidden).
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> declaim/whisper, mutter/murmur, stammer/babble — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a voice declaims rather than merely whispers, or stammers rather than babbles. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Speech reveals power and identity.</strong> Who may declaim (public, entitled), who must whisper or mutter (disempowered) connects straight to Day 24's lenses — a drawl or vernacular-coded voice (Day 11) is identity made audible. Naming the delivery verb is often the first step into a critical reading; embodiment is where position becomes visible.
+    </li>
+    <li>
+      <strong>Voice verb + movement verb = embodied character.</strong> A character who strides in and declaims versus one who scuttles and mutters — pair today's speech verbs with Day 43's movement verbs and the combination is a complete, embodied reading of who holds the room.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Week 2 gave the adjectives (place, person, mood, tone); Week 6 gave setting/character, senses, tone, precision verbs, and metaphorical adjectives; Week 7 now gives the <em>verbs of the body in motion</em> (Day 43) and the <em>verbs of speech and voice</em> (Day 44), and will extend to looking, feeling, and flux (Days 45–47). Each layer slots into the others — by Day 49 you will describe, judge, and locate a character's every gesture and utterance with one coherent, precise vocabulary.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 45 (Next): Week 7, Day 3 — Verbs of Looking &amp; Perception (how characters see)</strong><br>
+    Today gave you the verbs of speech and voice. Day 45 adds the <em>verbs of looking and perception</em> — words that capture <em>how</em> a character sees (e.g. <em>gaze, glance, peer, glimpse, scan</em>), so you can analyse not just what is seen but the quality and power of seeing it. These complete the "kinetic + vocal + visual" character toolkit before the Week 7 consolidation and assessment.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 384 words learned (of ~1,300). Phase 2 — Descriptive Precision — continues; the speech-verb phase that turns competent voice analysis into vivid, embodied analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 7, Day 44<br>
+  384 words learned so far (+12 today) · 916 to go · Phase 2 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
