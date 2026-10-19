@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 45</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 45 / 112 — Week 7, Day 3 — Descriptive Precision: Verbs of Looking &amp; Perception</div>
+  <div class="date">Monday, 19 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 7)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">43</div>
+      <div class="dot done">44</div>
+      <div class="dot today">45</div>
+      <div class="dot">46</div>
+      <div class="dot">47</div>
+      <div class="dot">48</div>
+      <div class="dot">49</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 43:</strong></td><td>Descriptive Precision — Movement, Motion &amp; Gesture Verbs</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 44:</strong></td><td>Verbs of Speech &amp; Voice — how characters utter</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 45:</strong></td><td><strong>Verbs of Looking &amp; Perception — gaze, glance, peer, glimpse, scan (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 46:</strong></td><td>Verbs of Emotion &amp; Interiority — the body's feeling (flush, pale, wince, bristle)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 47:</strong></td><td>Verbs of Change &amp; Flux — shift, dissolve, harden, thaw, erode</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 48:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 49:</strong></td><td>Week 7 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 8 spaced review<br>(Descriptive Precision — Place Adjectives)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 6 built the <em>adjectives</em> of description; Week 7 now builds the <em>verbs of the body</em>. Day 43 gave the body in motion (stride, recoil, linger), Day 44 gave the body's voice (declaim, mutter, whisper), and today you take the <em>eye</em> — the verbs of looking and perception. Sight is the last sense most students learn to verbalise, yet in close reading it is often the most telling: <em>how</em> a character looks (a steady <em>gaze</em> vs. a hostile <em>glare</em> vs. a furtive <em>glance</em>) is a direct index of desire, power, and self-control.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 8 spaced review (the 12 place adjectives — the <em>what</em> the eye lands on: desolate, claustrophobic, bucolic…) &rarr; (2) 12 new looking &amp; perception verbs (the <em>how</em> of seeing) &rarr; (3) three distinction boxes (gaze/glance, stare/glare, scan/survey) &rarr; (4) practice. The Day 8 review is deliberate: a character can only <em>gaze</em> at what the prose has first made <em>desolate</em> or <em>bucolic</em> — the adjective names the scene, the verb names the eye upon it, and together they are a complete analysis of perception. After ~51 days these foundational place words are past the 30-day mastery window, so the spaced pass re-locks them before the Week 7 consolidation.
+  </div>
+
+  <!-- ============ DAY 8 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 8 Spaced Review — 12 Descriptive Precision: Place Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~51-day spaced pass on the <em>setting</em> toolkit from Day 8 — the words you use to say what a place <em>is</em> before any character looks at it. Read each, <strong>recall its precise shade before looking</strong>, then check. These pair directly with today's looking verbs: a <em>desolate</em> moor is what Heathcliff <em>gazes</em> across; a <em>claustrophobic</em> room is what the eye <em>scans</em> for an exit. Naming the place <em>and</em> the look is the full perception analysis examiners reward. After 51 days these should be firm, but the spaced pass re-locks them before Week 7's verb work.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">oppressive</div>
+      <div class="rdef"><em>Heavy, weighing-down</em>; an atmosphere that smothers or controls.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">desolate</div>
+      <div class="rdef"><em>Empty, bleak, abandoned</em>; without life or hope.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bleak</div>
+      <div class="rdef"><em>Bare, exposed, cheerless</em>; harsh and unwelcoming.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">forbidding</div>
+      <div class="rdef"><em>Threatening, unwelcoming</em>; discouraging approach.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stark</div>
+      <div class="rdef"><em>Harsh, bare, severe</em>; unsoftened contrast or exposure.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">austere</div>
+      <div class="rdef"><em>Severe, plain, restrained</em>; without ornament or comfort.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">claustrophobic</div>
+      <div class="rdef"><em>Cramped, enclosing</em>; inducing a trapped, suffocating feeling.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">labyrinthine</div>
+      <div class="rdef"><em>Maze-like, intricate</em>; confusing, hard to navigate.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sepulchral</div>
+      <div class="rdef"><em>Tomb-like, gloomy</em>; associated with death or the grave.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">verdant</div>
+      <div class="rdef"><em>Lush, green, flourishing</em>; abundant vegetation.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bucolic</div>
+      <div class="rdef"><em>Rustic, pastoral, country</em>; the calm of rural life.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">tranquil</div>
+      <div class="rdef"><em>Calm, peaceful, undisturbed</em>; free from agitation.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you map each place to the <em>kind of look</em> it invites? A <em>desolate</em> or <em>bleak</em> landscape is <em>gazed</em> at in longing or <em>surveyed</em> in despair; a <em>claustrophobic</em> room is <em>scanned</em> for escape; a <em>forbidding</em> facade is <em>squinted</em> at through weather; a <em>verdant</em> or <em>bucolic</em> view is <em>glimpsed</em> with relief. If 2–3 adjectives feel fuzzy, write one sentence pairing each with a Day 45 verb before moving on — "he <em>gazed</em> across the <em>desolate</em> moor" is already a top-band perception clause. Note the kinship with Day 12's texture words (luminous, muted, suffused): place (Day 8) + light/texture (Day 12) + the look (Day 45) = the complete seen scene. These place adjectives are the backbone of your setting analysis (Paper 1 / IO).
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Verbs of Looking &amp; Perception</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: VERBS OF LOOKING &amp; PERCEPTION"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing what a place is to describing how the eye takes it in.</strong> Analysis earns its top band when you can say not only the <em>scene</em> (Day 8: desolate, claustrophobic) but the <em>act of seeing</em> it. Twelve verbs today, grouped by what the eye does: <em>the sustained look</em> (gaze, stare, glare), <em>the straining / close look</em> (peer, scrutinise, squint), <em>the brief / partial look</em> (glance, glimpse), and <em>the broad / receptive look</em> (scan, survey, observe, witness). Each is a precision upgrade on "look" or "see" — "he looked" &rarr; <em>he gazed</em> (absorbed) vs. <em>he glared</em> (hostile) vs. <em>he scrutinised</em> (assessing). Used well, a single looking verb carries an argument about desire, surveillance, or power — and links straight back to Day 8's place words and Day 43's movement verbs. A character does not merely <em>see</em>; they <em>gaze, glance, peer, witness</em>.
+  </p>
+
+  <!-- Word 1: gaze -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">gaze</span>
+      <span class="ipa">/ɡeɪz/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To look long and steadily, often with admiration, intensity, absorption, or unseeing longing; a sustained, fixed regard.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[gaze] [across the bay]…" · "[gaze] [into the fire]…" · "she [gazed] [at him, unseeing]"
+    </div>
+    <p class="example">
+      "In The Great Gatsby — Fitzgerald has Gatsby gaze across the bay at the green light, the steady, unseeing look encoding a longing aimed at an idea more than at a person."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "look at" / "stare". Gaze means a <em>sustained, often admiring or dreaming</em> look — the eye held, not merely pointed (cf. Day 8's <em>desolate</em> / <em>bucolic</em> — a gaze lands on a place made worth gazing at; cf. Day 43's <em>linger</em> — a gaze is the eye's form of lingering). Distinct from <em>stare</em> (gaze = absorbed/admiring; stare = fixed, often rude or unseeing) and from <em>glance</em> (gaze = long; glance = brief). Pair with Day 24's <em>the uncanny</em> — the gaze that will not let go. Connects to Day 43's <em>recoil</em> — the recoil is the refusal to gaze. Use: "he gazes" to show absorption, longing, or a desire that outlasts its object.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> gaze at · gaze into · gaze across · gaze upon · gaze unseeing</p>
+  </div>
+
+  <!-- Word 2: glance -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">glance</span>
+      <span class="ipa">/ɡlɑːns/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To take a brief, passing look; a quick flick of the eyes that registers without dwelling.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[glance] [at the clock]…" · "[glance] [up from the page]…" · "he [glanced] [away, embarrassed]"
+    </div>
+    <p class="example">
+      "In Hamlet — Shakespeare has Hamlet glance at the skull in his hand, the quick flick of the eye registering mortality without letting it settle."
+      <span class="source">— Hamlet analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "look quickly". Glance means a <em>brief, partial, often averted</em> look — the eye that touches and leaves (cf. Day 8's <em>forbidding</em> — one glances at what one does not want to face; cf. Day 44's <em>mutter</em> — a glance away often accompanies a muttered evasion). Distinct from <em>gaze</em> (glance = fleeting; gaze = sustained) and from <em>glimpse</em> (glance = a deliberate quick look; glimpse = catching sight unintentionally). Pair with Day 43's <em>waver</em> — a glance is often followed by a waver of the eyes. Connects to Day 24's lenses — who may glance away is a question of shame or power. Use: "she glances" to show evasion, brevity, or a feeling too sharp to hold.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> glance at · glance up · glance away · glance over · glance back</p>
+  </div>
+
+  <!-- GAZE vs GLANCE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: gaze vs. glance</h4>
+    <p>Both are directed looks, but they sit at opposite ends of the <em>duration</em> axis:</p>
+    <p style="margin-top:8px;">
+      <strong>gaze</strong> — <em>Long, sustained, absorbed</em>; the eye held on its object, often with feeling.<br>
+      &rarr; "He gazes at the green light until it dissolves into the dark."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>glance</strong> — <em>Brief, passing, averted</em>; the eye touches and leaves at once.<br>
+      &rarr; "She glances at the clock, then looks away."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the eye <em>stay</em> (gaze) or <em>flee</em> (glance)? They mark opposite relations to the object — absorption versus evasion — and the same character who gazes at a beloved face may glance away from a wound. Naming which you mean, and what it reveals about desire or shame, is exactly the kind of perceptual distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 3: peer -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">peer</span>
+      <span class="ipa">/pɪə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To look intently, straining to make out something unclear, distant, or half-hidden; to squint with effort at the unseen.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[peer] [into the dark]…" · "[peer] [through the fog]…" · "she [peered] [to read the small print]"
+    </div>
+    <p class="example">
+      "In Frankenstein — Shelley has Walton peer into the Arctic dark, straining to make out the creature's sled at the edge of the ice."
+      <span class="source">— Frankenstein analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "look hard" / "strain to see". Peer means a <em>deliberate, effortful</em> look into obscurity (cf. Day 8's <em>labyrinthine</em> / <em>sepulchral</em> — one peers into what is maze-like or tomb-dark; cf. Day 43's <em>recoil</em> — peer is the lean-in before a possible recoil). Distinct from <em>gaze</em> (peer = struggling to see; gaze = already seeing, absorbed) and from <em>scrutinise</em> (peer = distance/obscurity; scrutinise = closeness/clarity). Pair with Day 12's <em>muted</em> — one peers where the light is muted. Connects to Day 24's <em>the subaltern</em> — the peer is the look of one denied clear sight. Use: "he peers" to show effort, uncertainty, or a truth only partly available.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> peer into · peer through · peer at · peer out · peer closely</p>
+  </div>
+
+  <!-- Word 4: glimpse -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">glimpse</span>
+      <span class="ipa">/ɡlɪmps/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To catch sight of something briefly or partially, often by chance; to register a fragment without full view.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[glimpse] [a figure through the trees]…" · "[glimpse] [the truth]…" · "he [glimpsed] [her before she turned]"
+    </div>
+    <p class="example">
+      "In The Bell Jar — Plath has Esther glimpse a woman through the hedges, the partial sight capturing a self she cannot yet name."
+      <span class="source">— The Bell Jar analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "see briefly". Glimpse means a <em>chance, partial catch</em> of something — the eye receives, it does not seek (cf. Day 8's <em>verdant</em> — a glimpse of green through grey; cf. Day 44's <em>whisper</em> — a glimpse is the visual cousin of a whisper, both half-given). Distinct from <em>glance</em> (glimpse = unintentional catching; glance = deliberate quick look) and from <em>peer</em> (glimpse = passive receipt; peer = active straining). Pair with Day 1's <em>foreground</em> — a glimpse is what the text foregrounds for a split second. Connects to Day 24's <em>psychoanalytic</em> — the glimpse of the repressed. Use: "she glimpses" to show a truth surfacing before it can be grasped.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> glimpse of · glimpse through · glimpse (someone) · catch a glimpse · glimpse the truth</p>
+  </div>
+
+  <!-- Word 5: scan -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">scan</span>
+      <span class="ipa">/skæn/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To pass the eyes systematically over a surface or scene, searching methodically for something specific; to read or sweep in order.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[scan] [the page]…" · "[scan] [the crowd for a face]…" · "his eyes [scanned] [the horizon]"
+    </div>
+    <p class="example">
+      "In 1984 — Orwell has Winston scan the page of the book, the systematic eye-movement mirroring the Party's own surveillance of the reader."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "look over" / "read quickly". Scan means a <em>methodical, line-by-line sweep</em> — order imposed by the eye (cf. Day 8's <em>claustrophobic</em> — one scans an enclosed room for an exit; cf. Day 22's <em>deixis</em> — the scan is a spatial pointing of the eye). Distinct from <em>survey</em> (scan = detailed, item-by-item search; survey = broad, take-in-the-whole) and from <em>glance</em> (scan = thorough; glance = hasty). Pair with Day 43's <em>pivot</em> — a scan pivots from point to point. Connects to Day 24's <em>panopticon</em> / Marxist discipline — the scan is surveillance made visible. Use: "he scans" to show search, control, or the disciplined eye.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> scan the page · scan the crowd · scan for · scan the horizon · scan quickly</p>
+  </div>
+
+  <!-- Word 6: stare -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">stare</span>
+      <span class="ipa">/steə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To look fixedly, often with intensity, rudeness, shock, or unseeing absorption; a held look that may violate the other's space.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[stare] [in disbelief]…" · "[stare] [through him]…" · "they [stared], [uncomprehending]"
+    </div>
+    <p class="example">
+      "In The Metamorphosis — Kafka has the family stare at Gregor, the fixed, uncomprehending look marking the collapse of recognition between them."
+      <span class="source">— The Metamorphosis analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "gaze" / "look hard". Stare means a <em>fixed, often rude or unseeing</em> look — the eye that will not release the object (cf. Day 8's <em>sepulchral</em> — a stare at the tomb-like; cf. Day 11's <em>strident</em> — a stare is the visual form of strident attention). Distinct from <em>gaze</em> (stare = fixed/possibly violating; gaze = absorbed/admiring) and from <em>glare</em> (stare = neutral intensity; glare = hostile). Pair with Day 43's <em>recoil</em> — the watched figure may recoil from a stare. Connects to Day 24's <em>the male gaze</em> — the stare as an act of possession. Use: "they stare" to show shock, objectification, or the failure of recognition.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> stare at · stare in disbelief · stare through · stare blankly · stare unseeing</p>
+  </div>
+
+  <!-- Word 7: squint -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">squint</span>
+      <span class="ipa">/skwɪnt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To narrow the eyes in order to see more clearly, against bright light, or at something small or distant; a physical, straining look.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[squint] [into the sun]…" · "[squint] [to read the sign]…" · "she [squinted], [eyes narrowed]"
+    </div>
+    <p class="example">
+      "In A Kestrel for a Knave — Hines has Billy squint at the kestrel in the sky, the narrowed eyes a child's effort to hold onto something beautiful in a grey day."
+      <span class="source">— A Kestrel for a Knave analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "narrow one's eyes". Squint means a <em>physical, body-involved</em> look — the eye narrows against the world (cf. Day 8's <em>forbidding</em> / <em>bleak</em> — one squints into the harsh, unwelcoming scene; cf. Day 12's <em>muted</em> — squinting where light is muted). Distinct from <em>peer</em> (squint = the physical narrowing; peer = the intent effort, not always physical) and from <em>stare</em> (squint = eyes narrowed; stare = eyes wide and fixed). Pair with Day 43's <em>shudder</em> — a squint against light can become a shudder at what is seen. Connects to Day 24's lenses — the squint as the look of the disadvantaged, straining for sight. Use: "he squints" to show physical effort, harsh conditions, or a small hope held at a distance.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> squint at · squint into · squint to read · squint up · squint against the light</p>
+  </div>
+
+  <!-- Word 8: glare -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">glare</span>
+      <span class="ipa">/ɡleə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To look fixedly and angrily; a hostile, bright, challenging stare that confronts the other.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[glare] [at him across the table]…" · "[glare] [defiance]…" · "she [glared], [refusing to look away]"
+    </div>
+    <p class="example">
+      "In Lord of the Flies — Golding has Jack glare at Ralph, the hostile fixed look staging the break in the group's fragile order."
+      <span class="source">— Lord of the Flies analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "stare angrily". Glare means a <em>fixed, hostile, challenging</em> look — the stare charged with anger (cf. Day 8's <em>oppressive</em> — a glare can make a room oppressive; cf. Day 44's <em>snarl</em> — a glare is the look that accompanies a snarl). Distinct from <em>stare</em> (glare = angry/hostile; stare = neutral intensity) and from <em>gaze</em> (glare = confrontational; gaze = absorbed). Pair with Day 43's <em>recoil</em> — the target of a glare recoils. Connects to Day 24's <em>patriarchal</em> / power readings — the glare is domination performed through the eyes. Use: "he glares" to show confrontation, dominance, or refused submission.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> glare at · glare across · glare defiance · glare back · glare in silence</p>
+  </div>
+
+  <!-- STARE vs GLARE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: stare vs. glare</h4>
+    <p>Both are fixed, held looks, but they differ in <em>feeling</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>stare</strong> — <em>Fixed, neutral intensity</em>; often shock, rudeness, or unseeing absorption. The look itself carries no stated emotion.<br>
+      &rarr; "The family stares at Gregor, unable to take in what he has become."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>glare</strong> — <em>Fixed and hostile</em>; the same held look, now charged with anger and challenge.<br>
+      &rarr; "Jack glares at Ralph, daring him to speak."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the fixed look <em>emotionally neutral</em> (stare — shock, awe, rudeness) or <em>actively hostile</em> (glare — anger, challenge)? Both hold the eye, but glare adds aggression. Naming which you mean keeps your analysis of a confrontation exact — and the pair is a clean top-band distinction for any scene of power, conflict, or refused recognition.
+    </p>
+  </div>
+
+  <!-- Word 9: scrutinise -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">scrutinise</span>
+      <span class="ipa">/ˈskruːtənaɪz/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To examine closely and critically; to look with careful, judging attention, often to assess, doubt, or control.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[scrutinise] [his face for a lie]…" · "[scrutinise] [the contract]…" · "the court [scrutinised] [every word]"
+    </div>
+    <p class="example">
+      "In The Handmaid's Tale — Atwood has the Commander scrutinise Offred's face, the close, assessing look exposing how surveillance disciplines the body."
+      <span class="source">— The Handmaid's Tale analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "examine" / "study closely". Scrutinise means a <em>critical, judging, often suspicious</em> close look (cf. Day 8's <em>austere</em> — the scrutinising eye strips ornament to find fault; cf. Day 31's <em>evaluate</em> — scrutinise is the look that evaluates). Distinct from <em>peer</em> (scrutinise = closeness/clarity; peer = distance/obscurity) and from <em>observe</em> (scrutinise = judging; observe = attentive but neutral). Pair with Day 43's <em>pivot</em> — scrutiny moves point to point in search of a flaw. Connects to Day 24's <em>panopticon</em> / <em>ideology</em> — scrutiny is the mechanism of control. Use: "she scrutinises" to show assessment, suspicion, or the disciplinary eye.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> scrutinise (someone) · scrutinise for · scrutinise closely · scrutinise the face · scrutinise every word</p>
+  </div>
+
+  <!-- Word 10: survey -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">survey</span>
+      <span class="ipa">/səˈveɪ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To look at or consider broadly, taking in the whole before naming any part; to view a scene or situation from a distance.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[survey] [the room]…" · "[survey] [the damage]…" · "he [surveyed] [them, calm]"
+    </div>
+    <p class="example">
+      "In Heart of Darkness — Conrad has Marlow survey the river, the broad look framing the whole imperial scene before he names any single part of it."
+      <span class="source">— Heart of Darkness analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "look over" / "take in". Survey means a <em>broad, distancing, often assessing</em> overview — the eye steps back to see the whole (cf. Day 8's <em>verdant</em> / <em>desolate</em> — a survey takes in the whole place at once; cf. Day 30's <em>synthesis</em> — survey is the visual form of synthesis). Distinct from <em>scan</em> (survey = whole-at-once; scan = item-by-item search) and from <em>observe</em> (survey = overview; observe = attentive notice of detail). Pair with Day 43's <em>stride</em> — one surveys from a position of standing above. Connects to Day 24's <em>hegemony</em> — the survey is the look of one who commands the view. Use: "he surveys" to show mastery, overview, or cold assessment.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> survey the room · survey the scene · survey the damage · survey (someone) · survey calmly</p>
+  </div>
+
+  <!-- SCAN vs SURVEY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: scan vs. survey</h4>
+    <p>Both are broad looks, but they move in opposite directions of <em>attention</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>scan</strong> — <em>Methodical, item-by-item</em>; the eye sweeps in order, searching for a specific thing.<br>
+      &rarr; "He scans the crowd for her face, row by row."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>survey</strong> — <em>Broad, whole-at-once</em>; the eye steps back to take in the entire scene before naming parts.<br>
+      &rarr; "He surveys the room, and only then speaks."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the eye <em>search part by part</em> (scan) or <em>grasp the whole</em> (survey)? Both are wide, but scan is the detective's sweep and survey is the commander's overview — and the difference often tracks who holds power in the scene. Naming which you mean is a clean top-band distinction for any moment of looking.
+    </p>
+  </div>
+
+  <!-- Word 11: observe -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">observe</span>
+      <span class="ipa">/əbˈzɜːv/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To watch attentively and register; to notice with care, often as a witness who may later report or judge.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[observe] [the ritual in silence]…" · "[observe] [that she flinched]…" · "the narrator [observes] [without intervening]"
+    </div>
+    <p class="example">
+      "In To Kill a Mockingbird — Lee has Scout observe the courtroom, the attentive watching letting a child register the injustice the adults will not name."
+      <span class="source">— To Kill a Mockingbird analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "watch" / "notice". Observe means <em>attentive, registered</em> looking — the eye that notices and may judge (cf. Day 8's <em>tranquil</em> — one observes the tranquil scene to mark its fragility; cf. Day 31's <em>discern</em> — observe is the act, discern the insight drawn from it). Distinct from <em>scrutinise</em> (observe = neutral attention; scrutinise = critical suspicion) and from <em>witness</em> (observe = watch and note; witness = be present at an event). Pair with Day 43's <em>linger</em> — observation lingers on detail. Connects to Day 24's <em>feminist</em> / <em>postcolonial</em> readings — the observer's position shapes what is seen. Use: "she observes" to show careful notice, detachment, or the child's clear eye.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> observe that · observe in silence · observe (someone) · observe closely · observe without intervening</p>
+  </div>
+
+  <!-- Word 12: witness -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">witness</span>
+      <span class="ipa">/ˈwɪtnəs/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To see an event happen; to be present at and register something, often with the weight of having been there as it occurred.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[witness] [the bombing]…" · "[witness] [the collapse of order]…" · "he [witnessed] [what others denied]"
+    </div>
+    <p class="example">
+      "In Persepolis — Satrapi has the child witness the bombing, the verb placing her inside history rather than safely outside it."
+      <span class="source">— Persepolis analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "see" / "be there". Witness means seeing that carries <em>presence and consequence</em> — the eye that cannot un-see (cf. Day 8's <em>sepulchral</em> — to witness the tomb-like is to be marked by it; cf. Day 1's <em>foreground</em> — the text foregrounds the witness to make us complicit). Distinct from <em>observe</em> (witness = present at the event; observe = watch and note) and from <em>glimpse</em> (witness = full, consequential; glimpse = partial, chance). Pair with Day 43's <em>shudder</em> — the body that witnesses may shudder. Connects to Day 24's <em>the subaltern</em> / testimony — the witness is the one whose seeing counts as evidence. Use: "she witnesses" to show being made present at history, atrocity, or turning-point.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> witness the event · witness (something) · witness firsthand · bear witness · witness the collapse</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Look the Scene</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 45 verb (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> gaze · glance · peer · glimpse · scan · stare · squint · glare · scrutinise · survey · observe · witness
+    </div>
+    <ol>
+      <li>The child ____________ the kestrel in the bright sky, narrowing her eyes to hold the small shape.</li>
+      <li>He ____________ the page line by line, hunting for the one phrase that gave the lie away.</li>
+      <li>From the hill, the general ____________ the valley, taking in the whole field before he spoke.</li>
+      <li>She ____________ at him across the table, the hostile fixed look daring him to contradict her.</li>
+      <li>The narrator ____________ the bombing, and the verb places him inside history, not outside it.</li>
+      <li>"Look away," he said, but she could not help a ____________ at the wound before turning.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini looking paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing how a character looks, using <strong>at least three</strong> Day 45 verbs, and name the <em>effect</em> on our reading of that character.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "[Character] ____________ [verb] the room, then ____________ [verb] a figure in the corner, while the crowd behind ____________ [verb] — so we read him as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right verb for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise verb and say why.</p>
+    <ol>
+      <li>A person looks long and with longing at a distant light. → ____________ (sustained, absorbed)</li>
+      <li>Someone catches sight of a face through a train window by chance. → ____________ (brief, partial, unintentional)</li>
+      <li>A guard examines a prisoner's face closely and suspiciously. → ____________ (critical close look)</li>
+      <li>A character's eyes water as he strains to read a sign in bright sun. → ____________ (physical narrowing)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>gaze</strong> vs. <strong>glance</strong> — show one stays, one flees.</li>
+      <li><strong>stare</strong> vs. <strong>glare</strong> — show one is neutral, one is hostile.</li>
+      <li><strong>scan</strong> vs. <strong>survey</strong> — show one searches part by part, one takes in the whole.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Eye as Evidence</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Place adjective (Day 8) + looking verb (Day 45) = full scene analysis.</strong> "The moor is desolate" (Day 8) is a claim; "he gazes across the desolate moor" (Day 45) is the eye upon it. Each looking verb today is a lever that <em>activates</em> a Day 8 adjective — reach for the precise verb and the vague "he looked at the place" caps you at band 4.
+    </li>
+    <li>
+      <strong>Map the gaze axis — who may look, who is looked at = power.</strong> gaze &rarr; glance &rarr; peer &rarr; scrutinise &rarr; glare marks the spectrum from absorbed to hostile. Who is allowed to <em>survey</em> a room (entitled, commanding) versus who must only <em>glimpse</em> or <em>squint</em> from the margin (disempowered) connects straight to Day 24's lenses — the gaze is where position becomes visible.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> gaze/glance, stare/glare, scan/survey — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a look gazes rather than merely glances, or stares rather than glares. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Looking verb + movement verb + speech verb = embodied character.</strong> A character who strides in, declaims, and surveys the room versus one who scuttles, mutters, and glances away (Day 43 + Day 44 + Day 45) — the combination is a complete, embodied reading of who holds the scene.
+    </li>
+    <li>
+      <strong>Scrutinise / observe / witness = narrative surveillance and testimony.</strong> These three link looking to knowledge and power: scrutinise is the disciplinary eye (Day 24 panopticon), observe is the detached register (Day 32), witness is testimony that makes us complicit (Day 1 foreground). Naming which kind of seeing you mean turns a description of "watching" into an argument about control.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Week 2 gave the adjectives (place, person, mood, tone); Week 6 gave setting/character, senses, tone, precision verbs, and metaphorical adjectives; Week 7 now gives the <em>verbs of the body in motion</em> (Day 43), the <em>verbs of speech</em> (Day 44), and the <em>verbs of looking and perception</em> (Day 45), and will extend to feeling and flux (Days 46–47). Each layer slots into the others — by Day 49 you will describe, judge, and locate a character's every gesture, utterance, and glance with one coherent, precise vocabulary.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 46 (Next): Week 7, Day 4 — Verbs of Emotion &amp; Interiority (how the body feels)</strong><br>
+    Today gave you the verbs of looking and perception. Day 46 adds the <em>verbs of emotion and interiority</em> — words that capture how feeling shows in the body (e.g. <em>flush, pale, wince, bristle</em>), so you can analyse not just what a character sees but the somatic trace of what they feel. These complete the "kinetic + vocal + visual + felt" character toolkit before the Week 7 consolidation and assessment.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 396 words learned (of ~1,300). Phase 2 — Descriptive Precision — continues; the looking-verb phase that turns competent scene description into vivid, embodied analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 7, Day 45<br>
+  396 words learned so far (+12 today) · 904 to go · Phase 2 continues 🏆
+</footer>
+
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
