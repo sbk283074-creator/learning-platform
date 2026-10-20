@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 46</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 46 / 112 — Week 7, Day 4 — Descriptive Precision: Verbs of Emotion &amp; Interiority</div>
+  <div class="date">Tuesday, 20 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 7)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">43</div>
+      <div class="dot done">44</div>
+      <div class="dot done">45</div>
+      <div class="dot today">46</div>
+      <div class="dot">47</div>
+      <div class="dot">48</div>
+      <div class="dot">49</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 43:</strong></td><td>Descriptive Precision — Movement, Motion &amp; Gesture Verbs</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 44:</strong></td><td>Verbs of Speech &amp; Voice — how characters utter</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 45:</strong></td><td>Verbs of Looking &amp; Perception — gaze, glance, peer, glimpse, scan</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 46:</strong></td><td><strong>Verbs of Emotion &amp; Interiority — the body's feeling (flush, blush, blanch, wince, bristle) (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 47:</strong></td><td>Verbs of Change &amp; Flux — shift, dissolve, harden, thaw, erode</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 48:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 49:</strong></td><td>Week 7 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 12 spaced review<br>(Descriptive Precision — Texture &amp; Quality)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 6 gave you the <em>adjectives</em> of description and Week 7 is now giving you the <em>verbs of the body</em>. Day 43 gave the body in motion (stride, recoil, linger), Day 44 gave the body's voice (declaim, mutter, whisper), Day 45 gave the eye (gaze, glance, peer). Today you take the <em>felt</em> body — the verbs of emotion and interiority: how feeling shows on the surface of a character. The somatic verb is the leak of the inner life: instead of telling us "he was afraid," a writer lets him <em>blanch</em>, <em>tremble</em>, or <em>wince</em>. These are the words that turn competent character description into embodied, exam-ready analysis.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 12 spaced review (the 12 texture &amp; quality adjectives — the <em>light and surface</em> toolkit: luminous, muted, suffused, palpable…) &rarr; (2) 12 new verbs of emotion &amp; interiority (the <em>body's colour and reflex</em>) &rarr; (3) three distinction boxes (flush/blush, wince/flinch, tremble/quiver) &rarr; (4) practice. The Day 12 review is deliberate: a face <em>flushes</em> with <em>luminous</em> colour, a <em>suffused</em> room of dread makes someone <em>blanch</em> — the texture adjective (Day 12) and the somatic verb (Day 46) are two views of the same surface. After ~46 days these foundational texture words are well past the 30-day mastery window, so the spaced pass re-locks them before the Week 7 consolidation.
+  </div>
+
+  <!-- ============ DAY 12 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 12 Spaced Review — 12 Descriptive Precision: Texture &amp; Quality Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~46-day spaced pass on the <em>texture and surface</em> toolkit from Day 12 — the words you use to say how something <em>lands</em> on the senses and the mind. Read each, <strong>recall its precise shade before looking</strong>, then check. These pair directly with today's somatic verbs: a face that <em>flushes</em> carries <em>luminous</em> colour; a room <em>suffused</em> with dread makes the body <em>blanch</em>; a <em>palpable</em> tension makes the hands <em>tremble</em>. Naming the surface (Day 12) and the body upon it (Day 46) is the complete somatic analysis examiners reward.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">poignant</div>
+      <div class="rdef"><em>Keenly, bittersweetly moving</em>; strikes the reader with sharp sorrow (feel).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">evocative</div>
+      <div class="rdef"><em>Strongly suggestive</em>; calls up images, memories, feelings (remember).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">incongruous</div>
+      <div class="rdef"><em>Out of place</em>; not fitting the surrounding context or expectation.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">jarring</div>
+      <div class="rdef"><em>Sudden, shocking contrast</em>; a harsh jolt of dissonance (one moment).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">luminous</div>
+      <div class="rdef"><em>Glowing, radiant clarity</em>; literal or metaphorical light.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">muted</div>
+      <div class="rdef"><em>Softened, subdued intensity</em>; understated, restrained.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scintillating</div>
+      <div class="rdef"><em>Brilliantly lively, sparkling</em>; witty, intellectually alive.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">suffused</div>
+      <div class="rdef"><em>Thoroughly pervaded / filled</em> with a quality, feeling, or light.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">discordant</div>
+      <div class="rdef"><em>Clashing, unresolved</em>; sustained dissonance (coexisting).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">palpable</div>
+      <div class="rdef"><em>Tangible, almost touchable</em>; unmistakably, pressingly present.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ephemeral</div>
+      <div class="rdef"><em>Fleeting, transient</em>; here and gone in a breath.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">redolent</div>
+      <div class="rdef"><em>Strongly reminiscent</em> of; richly expressive of a quality.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you map each texture word to the <em>somatic trace</em> it invites? A <em>palpable</em> tension makes the body <em>tremble</em>; a <em>suffused</em> dread makes the face <em>blanch</em>; a <em>luminous</em> moment of relief lets the face <em>flush</em>; an <em>incongruous</em>, <em>jarring</em> event makes the body <em>stiffen</em>. If 2–3 adjectives feel fuzzy, write one sentence pairing each with a Day 46 verb before moving on — "the <em>palpable</em> silence made his hands <em>tremble</em>" is already a top-band somatic clause. Note the kinship with Day 45's looking verbs: a <em>luminous</em> detail is what the eye <em>lingers</em> on (Day 43) or <em>gazes</em> at (Day 45). Texture (Day 12) + light/place (Day 8) + the body (Day 43/44/45/46) = the complete felt scene.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Verbs of Emotion &amp; Interiority</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: VERBS OF EMOTION &amp; INTERIORITY"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing the surface to describing the feeling that breaks it.</strong> Close reading is half about what a character shows and half about how the <em>body betrays</em> what they will not say. Twelve verbs today, grouped by what the body does with feeling: <em>the colour of feeling</em> (flush, blush, blanch), <em>the reflex of defence</em> (wince, flinch, bristle), <em>the loss of composure</em> (tremble, quiver), and <em>the breath and voice giving way</em> (gasp, choke, falter, stiffen). Each is a precision upgrade on "he felt" or "he was scared" — "he felt afraid" &rarr; <em>he blanched</em> (colour drain) vs. <em>he trembled</em> (shake) vs. <em>he winced</em> (flinch of the face). Used well, a single somatic verb carries an argument about control, vulnerability, or power — and links straight back to Day 12's texture words and Day 45's looking verbs. A character does not merely <em>feel</em>; they <em>flush, blanch, wince, bristle, tremble</em>.
+  </p>
+
+  <!-- Word 1: flush -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">flush</span>
+      <span class="ipa">/flʌʃ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To become red in the face, typically from heat, exertion, embarrassment, or a sudden rush of feeling; blood rising to the surface of the body.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[flush] [with anger/shame/pride]…" · "[flush] [crimson]…" · "his face [flushed] [at the accusation]"
+    </div>
+    <p class="example">
+      "In Pride and Prejudice — Austen has Elizabeth flush at Darcy's first proposal, the sudden colour on her face encoding anger she will not yet name in words."
+      <span class="source">— Pride and Prejudice analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "go red" / "blush". Flush means blood <em>rising</em> — heat, anger, exertion, or a feeling that surfaces (cf. Day 12's <em>luminous</em> — a flushed face catches light; cf. Day 45's <em>glare</em> — a flush often accompanies a hostile look). Distinct from <em>blush</em> (flush = any rising colour — anger/heat/exertion; blush = specifically shame/embarrassment/modest pleasure) and from <em>blanch</em> (flush = colour up; blanch = colour drain). Pair with Day 11's <em>strident</em> — a flush of anger can accompany a strident outburst. Connects to Day 24's lenses — who is allowed to flush with anger is a question of entitlement. Use: "she flushes" to show feeling surfacing against the character's will.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> flush with anger · flush crimson · flush with shame · flush with pride · flush hot</p>
+  </div>
+
+  <!-- Word 2: blush -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">blush</span>
+      <span class="ipa">/blʌʃ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To become red in the face specifically from shame, embarrassment, or modest pleasure; the visible colour of self-consciousness.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[blush] [at the compliment]…" · "[blush] [to the roots of her hair]…" · "he [blushed], [unable to meet her eye]"
+    </div>
+    <p class="example">
+      "In Jane Eyre — Brontë has Jane blush when Rochester praises her, the colour marking the gap between her feelings and her social position."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "go red". Blush means colour rising from <em>shame, embarrassment, or modest pleasure</em> — the self-conscious blush (cf. Day 12's <em>muted</em> — a blush is a feeling that cannot stay muted; cf. Day 9's <em>inscrutable</em> — the blush betrays the face the character tries to keep inscrutable). Distinct from <em>flush</em> (blush = specifically shame/pleasure; flush = any rising colour including anger/heat). Pair with Day 44's <em>mutter</em> — a blush and a muttered evasion often arrive together. Connects to Day 24's <em>the male gaze</em> / feminist readings — the blush as the body's confession under another's look. Use: "he blushes" to show the body confessing what the character denies.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> blush at · blush with · blush to · blush crimson · blush furiously</p>
+  </div>
+
+  <!-- FLUSH vs BLUSH distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: flush vs. blush</h4>
+    <p>Both redden the face, but they differ in <em>what rises</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>flush</strong> — <em>Blood rising from any cause</em>; heat, anger, exertion, or a rush of feeling.<br>
+      &rarr; "She flushed with anger at the insult."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>blush</strong> — <em>Blood rising from shame, embarrassment, or modest pleasure</em>; the colour of self-consciousness.<br>
+      &rarr; "He blushed at the unexpected compliment."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the colour about <em>anger/heat/exertion</em> (flush) or about <em>shame/pleasure</em> (blush)? Both are rising colour, but blush is the more specific, more vulnerable word — it names the self caught off guard. Naming which you mean, and what it reveals about power or desire, is exactly the kind of somatic distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 3: blanch -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">blanch</span>
+      <span class="ipa">/blɑːntʃ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To become pale or white, typically from fear, shock, or the sudden draining of blood from the face; the colour of dread or loss.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[blanch] [at the news]…" · "[blanch] [white]…" · "his face [blanched] [as the door opened]"
+    </div>
+    <p class="example">
+      "In Macbeth — Shakespeare has Macbeth blanch at the sight of Banquo's ghost, the drained colour staging the collapse of his composure before the court."
+      <span class="source">— Macbeth analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "go pale" / "turn white". Blanch means blood <em>draining</em> — fear, shock, horror, or sudden realisation (cf. Day 12's <em>suffused</em> — blanch is the opposite of a suffused, colour-filled face; cf. Day 10's <em>foreboding</em> — a blanch is the body's response to foreboding made flesh). Distinct from <em>flush</em>/<em>blush</em> (blanch = colour down; they = colour up) and from <em>pale</em> (adjective — blanch is the verb of the moment the colour leaves). Pair with Day 43's <em>recoil</em> — the blanch often precedes the bodily recoil. Connects to Day 24's <em>the uncanny</em> — the blanch at what should not be there. Use: "she blanches" to show dread, shock, or a truth arriving too fast.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> blanch at · blanch white · blanch with fear · blanch visibly · blanch at the sight</p>
+  </div>
+
+  <!-- Word 4: wince -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">wince</span>
+      <span class="ipa">/wɪns/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To make a slight, involuntary facial movement — a grimace or recoil — in reaction to pain, discomfort, or a hurtful remark; the small, visible flinch of the face.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[wince] [at the blow]…" · "[wince] [at the words]…" · "she [winced], [as if struck]"
+    </div>
+    <p class="example">
+      "In Never Let Me Go — Ishiguro has Kathy wince at the casual cruelty of a remark, the tiny facial recoil exposing the wound she will not voice."
+      <span class="source">— Never Let Me Go analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "react with pain" / "flinch". Wince means a <em>small, local, facial</em> recoil — at a blow, a sound, or a cutting word (cf. Day 12's <em>muted</em> — a wince is feeling that cannot stay muted; cf. Day 44's <em>mutter</em> — the wince and the muttered hurt often pair). Distinct from <em>flinch</em> (wince = the face's small grimace; flinch = the whole body's withdrawal from a threat) and from <em>blanch</em> (wince = the face contracts; blanch = the face drains). Pair with Day 43's <em>recoil</em> — a wince is the facial cousin of a full recoil. Connects to Day 24's <em>the subaltern</em> — the wince of one who cannot answer back. Use: "he winces" to show a wound registering on the body before the mind decides what to do.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> wince at · wince involuntarily · wince in pain · wince at the words · wince visibly</p>
+  </div>
+
+  <!-- Word 5: flinch -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">flinch</span>
+      <span class="ipa">/flɪntʃ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To draw back or shrink, physically or mentally, from a threat, blow, or unwelcome reality; the whole-body reflex of self-protection.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[flinch] [from the blow]…" · "[flinch] [away]…" · "he did not [flinch] [from the truth]"
+    </div>
+    <p class="example">
+      "In 1984 — Orwell has Winston flinch from the rat, the full bodily shrink exposing the limit of his resistance."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "shrink back" / "cower". Flinch means a <em>whole-body withdrawal</em> from a threat — and can be figurative ("he did not flinch from the truth"), a test of courage (cf. Day 9's <em>indomitable</em> — the indomitable character does not flinch; cf. Day 43's <em>scuttle</em> — the flinch can become a scuttling retreat). Distinct from <em>wince</em> (flinch = the body's large withdrawal; wince = the face's small grimace) and from <em>recoil</em> (flinch = a shrink; recoil = a forced spring-back). Pair with Day 24's <em>alienation</em> — the flinch from the world one no longer trusts. Connects to Day 24's Marxist readings — who is permitted to flinch, and who must not, is structural. Use: "she flinches" to show vulnerability, fear, or, in the negative, principled steadiness.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> flinch from · flinch away · flinch at · do not flinch · flinch involuntarily</p>
+  </div>
+
+  <!-- WINCE vs FLINCH distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: wince vs. flinch</h4>
+    <p>Both are involuntary protective reactions, but they differ in <em>scale</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>wince</strong> — <em>Small, local, facial</em>; a grimace or tiny recoil of the face at pain or a cutting remark.<br>
+      &rarr; "She winced at the cruelty of his words."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>flinch</strong> — <em>Whole-body withdrawal</em>; drawing back from a threat, blow, or unwelcome reality (also figurative).<br>
+      &rarr; "He flinched from the raised hand, then from the memory of it."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the reaction stay in the <em>face</em> (wince) or involve the <em>whole body</em> (flinch)? Both are the body defending itself, but wince is the micro-signal and flinch the macro-one — and flinch carries the extra, figurative sense of moral steadiness ("he did not flinch from the truth"). Naming which you mean keeps your reading of a character's vulnerability exact.
+    </p>
+  </div>
+
+  <!-- Word 6: bristle -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">bristle</span>
+      <span class="ipa">/ˈbrɪsl/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To stiffen (hair, body, or demeanour) with sudden anger, defensiveness, or dread; to react with raised hackles, as if the body prepares to meet a threat.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[bristle] [at the suggestion]…" · "[bristle] [with anger]…" · "he [bristled], [every muscle tense]"
+    </div>
+    <p class="example">
+      "In Wuthering Heights — Brontë has Heathcliff bristle at the mention of Hareton's name, the stiffened body staging a defence the words refuse to make."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "get angry" / "stiffen". Bristle means the body <em>raising its guard</em> — anger, defensiveness, or dread made physical (cf. Day 9's <em>pugnacious</em> — bristling is the body of a pugnacious temperament; cf. Day 10's <em>febrile</em> — a bristling scene is febrile with tension). Distinct from <em>stiffen</em> (bristle = reactive, hackles-up, with anger/dread; stiffen = the body hardening with resolve/pride/alarm, not necessarily hostile) and from <em>blanch</em> (bristle = body taut with fight; blanch = face drained with fright). Pair with Day 44's <em>snarl</em> — a bristle often precedes a snarl. Connects to Day 24's <em>patriarchal</em> / power readings — the bristle as territorial defence. Use: "she bristles" to show anger or wounded pride rising into the posture.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> bristle at · bristle with anger · bristle with · bristle defensively · bristle visibly</p>
+  </div>
+
+  <!-- Word 7: tremble -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">tremble</span>
+      <span class="ipa">/ˈtrembl/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To shake involuntarily, typically from fear, cold, weakness, or strong emotion; a broad, visible loss of bodily control.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[tremble] [with fear]…" · "[tremble] [all over]…" · "her voice [trembled]"
+    </div>
+    <p class="example">
+      "In The Handmaid's Tale — Atwood has Offred tremble as she steps into the Commander's study, the whole-body shake exposing the terror the regime has trained her to suppress."
+      <span class="source">— The Handmaid's Tale analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "shake" / "shiver". Tremble means a <em>broad, coarse, often whole-body</em> shake — from fear, cold, weakness, or overwhelm (cf. Day 12's <em>palpable</em> — a tremble makes tension palpable; cf. Day 10's <em>visceral</em> — trembling is the visceral body breaking composure). Distinct from <em>quiver</em> (tremble = large, coarse, whole-body; quiver = fine, localised, often a voice/lip/wing) and from <em>shudder</em> (tremble = from fear/cold/weakness; shudder = a single convulsive shiver, often revulsion — and shudder was Day 43's movement verb). Pair with Day 43's <em>shudder</em> — both are the body's loss of control, tremble being the sustained form. Connects to Day 24's <em>the subaltern</em> — the trembling body as the subject of power. Use: "he trembled" to show the body breaking under fear, cold, or feeling.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> tremble with · tremble at · tremble all over · tremble visibly · her voice trembled</p>
+  </div>
+
+  <!-- Word 8: quiver -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">quiver</span>
+      <span class="ipa">/ˈkwɪvə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To shake with a slight, rapid, often fine motion, typically from emotion, tension, or suppressed feeling; the delicate tremor of something held in check.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[quiver] [with emotion]…" · "[quiver] [in her voice]…" · "his lip [quivered]"
+    </div>
+    <p class="example">
+      "In A Kestrel for a Knave — Hines has Billy's lip quiver as he holds back tears, the fine tremor carrying feeling he has been taught not to release."
+      <span class="source">— A Kestrel for a Knave analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "shake slightly" / "tremble". Quiver means a <em>fine, localised</em> tremor — a lip, a voice, a wing — from emotion or tension held in check (cf. Day 12's <em>muted</em> — a quiver is feeling straining against mutedness; cf. Day 9's <em>stoic</em> — the stoic's quivering lip betrays the composure they perform). Distinct from <em>tremble</em> (quiver = small, fine, local; tremble = large, coarse, whole-body) and from <em>flutter</em> (quiver = tension/emotion; flutter = lighter, often wings or a pulse). Pair with Day 44's <em>mutter</em> — a quivering voice and a muttered line both withhold the full feeling. Connects to Day 24's <em>psychoanalytic</em> — the quiver as the return of the repressed. Use: "his voice quivered" to show emotion barely contained.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> quiver with · quiver in the voice · quiver at · his lip quivered · quiver with tension</p>
+  </div>
+
+  <!-- TREMBLE vs QUIVER distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: tremble vs. quiver</h4>
+    <p>Both are shaking, but they differ in <em>size and location</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>tremble</strong> — <em>Broad, coarse, often whole-body</em>; the visible shake of fear, cold, weakness, or overwhelm.<br>
+      &rarr; "Her hands trembled as she read the verdict."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>quiver</strong> — <em>Fine, rapid, localised</em>; the delicate tremor of a lip, a voice, or a wing held in check.<br>
+      &rarr; "His lip quivered with the words he would not say."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the shake <em>large and bodily</em> (tremble) or <em>small and local</em> (quiver)? Tremble shows the body losing control; quiver shows feeling barely held — and the quiver, because it is suppressed, is often the more poignant signal of a character's inner life. Naming which you mean is a clean top-band distinction for any moment of a body under pressure.
+    </p>
+  </div>
+
+  <!-- Word 9: gasp -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">gasp</span>
+      <span class="ipa">/ɡɑːsp/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To take a sudden, sharp breath, typically from shock, surprise, pain, or relief; the breath catching at the body's limit.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[gasp] [at the sight]…" · "[gasp] [for air]…" · "she [gasped], [hand flying to her mouth]"
+    </div>
+    <p class="example">
+      "In The Great Gatsby — Fitzgerald has the crowd gasp as the shirts cascade from Gatsby's drawers, the sharp collective breath marking wonder and the failure of words."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "breathe in sharply" / "be shocked". Gasp means a <em>sudden intake of breath</em> — shock, surprise, pain, or relief (cf. Day 12's <em>palpable</em> — a gasp makes a room's silence palpable; cf. Day 44's <em>exclaim</em> — a gasp is the breath, an exclaim is the voice, both the body startled into sound). Distinct from <em>choke</em> (gasp = breath in, sharp; choke = breath/voice obstructed, blocked) and from <em>wheeze</em> (gasp = sudden; wheeze = laboured, chronic). Pair with Day 43's <em>recoil</em> — a gasp and a recoil are the two halves of being startled. Connects to Day 24's lenses — the gasp of the crowd is the body of collective response. Use: "he gasps" to show the body caught at the edge of speech or air.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> gasp at · gasp for air · gasp in shock · gasp with · gasp involuntarily</p>
+  </div>
+
+  <!-- Word 10: choke -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">choke</span>
+      <span class="ipa">/tʃəʊk/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To have the breath or voice obstructed; to be unable to speak or breathe freely from emotion, obstruction, or a tightening throat — the throat closing under feeling.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[choke] [on the words]…" · "[choke] [back a sob]…" · "his voice [choked]"
+    </div>
+    <p class="example">
+      "In Of Mice and Men — Steinbeck has Lennie choke on his own apology, the obstructed voice staging the gulf between his feeling and his capacity to say it."
+      <span class="source">— Of Mice and Men analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "be unable to speak" / "be overcome". Choke means the <em>throat closing</em> — emotion, obstruction, or a feeling too big for the voice (cf. Day 12's <em>suffused</em> — feeling that suffuses can also choke; cf. Day 44's <em>stammer</em> — choke is the throat blocked, stammer is the speech broken). Distinct from <em>gasp</em> (choke = breath/voice obstructed, blocked; gasp = breath sharply taken, released) and from <em>falter</em> (choke = the throat's block; falter = the voice's weakening). Pair with Day 9's <em>taciturn</em> — the taciturn character may choke rather than speak. Connects to Day 24's <em>the unconscious</em> — the choke as feeling refusing articulation. Use: "her voice choked" to show feeling too large for speech.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> choke on · choke back · choke with emotion · his voice choked · choke up</p>
+  </div>
+
+  <!-- Word 11: falter -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">falter</span>
+      <span class="ipa">/ˈfɔːltə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To lose strength or steadiness; of a voice, step, or resolve, to weaken, hesitate, or break down — the inward version of a body giving way.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[faltering] [voice]…" · "[faltered], [then recovered]…" · "his resolve [faltered]"
+    </div>
+    <p class="example">
+      "In A Doll's House — Ibsen has Nora's voice falter as she reads the letter, the weakening speech exposing the ground shifting under her performance of certainty."
+      <span class="source">— A Doll's House analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "weaken" / "hesitate". Falter means losing <em>steadiness</em> — a voice that breaks, a step that hesitates, a resolve that gives (cf. Day 9's <em>indomitable</em> — faltering is the temporary lapse of the indomitable; cf. Day 44's <em>stammer</em> — a faltering voice and a stammer both show speech under strain, but falter is the weakening, stammer the repetition). Distinct from <em>choke</em> (falter = voice weakening/hesitating; choke = voice blocked) and from <em>tremble</em> (falter = loss of steadiness in voice/step/resolve; tremble = physical shake). Pair with Day 43's <em>waver</em> — to falter and to waver are the inner and the outer forms of losing certainty (waver was Day 43). Connects to Day 24's lenses — the faltering voice is where the character's position becomes visible. Use: "his voice faltered" to show resolve or certainty breaking inwardly.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> falter in · falter at · faltering voice · his step faltered · resolve faltered</p>
+  </div>
+
+  <!-- Word 12: stiffen -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">stiffen</span>
+      <span class="ipa">/ˈstɪfn/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To become rigid or taut; of the body or bearing, to harden with tension, resolve, pride, or alarm — the body bracing itself.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[stiffen] [at the sound]…" · "[stiffen] [with resolve]…" · "she [stiffened], [refusing to turn]"
+    </div>
+    <p class="example">
+      "In Beloved — Morrison has Sethe stiffen at the approach of the young woman, the body hardening into the posture of a mother who will not be undone again."
+      <span class="source">— Beloved analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "become rigid" / "brace". Stiffen means the body <em>hardening</em> — with tension, resolve, pride, or alarm (cf. Day 9's <em>stoic</em> / <em>indomitable</em> — stiffening is the body of held resolve; cf. Day 12's <em>austere</em> — a stiffened bearing can be austere restraint). Distinct from <em>bristle</em> (stiffen = hardening with resolve/pride/alarm, not necessarily hostile; bristle = hackles-up with anger/dread, defensive) and from <em>tremble</em> (stiffen = body held rigid; tremble = body losing control). Pair with Day 43's <em>pivot</em> — a stiffen often precedes a pivot into action. Connects to Day 24's <em>the male gaze</em> / power — the stiffen as the body drawing its boundary. Use: "he stiffened" to show resolve, pride, or the refusal to yield.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> stiffen at · stiffen with · stiffen in resolve · stiffen visibly · stiffen against</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Read the Body</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 46 verb (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> flush · blush · blanch · wince · flinch · bristle · tremble · quiver · gasp · choke · falter · stiffen
+    </div>
+    <ol>
+      <li>At the insult, the colour drained from his face and he ____________ white.</li>
+      <li>She could not meet his eye; instead she ____________ at the unexpected compliment.</li>
+      <li>The child made a small face and ____________ at the sting of the antiseptic.</li>
+      <li>When the door splintered, the whole household ____________ from the noise.</li>
+      <li>He ____________ at the mention of the debt, every muscle bracing for a fight.</li>
+      <li>Her hands ____________ with cold as she read the letter aloud.</li>
+      <li>His lip ____________ with the apology he could not bring himself to finish.</li>
+      <li>The crowd ____________ as the curtain fell on the final, impossible scene.</li>
+      <li>Emotion rose in her throat and her voice ____________ on the last word.</li>
+      <li>Her step ____________ at the top of the stairs, then she recovered and went on.</li>
+      <li>He would not ____________ from the truth, even when it cost him everything.</li>
+      <li>With pride she ____________ at the sound of her name read out wrong.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini somatic paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing a character's bodily reaction, using <strong>at least three</strong> Day 46 verbs, and name the <em>effect</em> on our reading of that character.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "[Character] ____________ [verb] at the sound, then ____________ [verb] as the truth arrived, while his voice ____________ [verb] — so we read him as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right verb for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise verb and say why.</p>
+    <ol>
+      <li>A character's face goes red with anger at an insult. → ____________ (colour rising, not shame)</li>
+      <li>Someone's face goes white with fear at sudden news. → ____________ (colour draining)</li>
+      <li>A person makes a small facial grimace at a cutting remark. → ____________ (local, facial)</li>
+      <li>A character's whole body draws back from a raised hand. → ____________ (whole-body withdrawal)</li>
+      <li>A lip shakes finely with held-back tears. → ____________ (fine, localised)</li>
+      <li>A voice weakens and breaks mid-sentence. → ____________ (loss of steadiness)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>flush</strong> vs. <strong>blush</strong> — show one is any rising colour, one is specifically shame/pleasure.</li>
+      <li><strong>wince</strong> vs. <strong>flinch</strong> — show one is the face, one is the whole body.</li>
+      <li><strong>tremble</strong> vs. <strong>quiver</strong> — show one is large/whole-body, one is fine/localised.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Body as Evidence</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>The body is the leak of the inner life.</strong> "He was afraid" is a telling statement; "he blanched and trembled" is a showing one. Each Day 46 verb converts a vague emotion into a concrete, observable somatic event — the difference between a band-4 "he felt" and a top-band "the body betrays".
+    </li>
+    <li>
+      <strong>Map the colour axis — up vs. down.</strong> flush / blush = blood <em>rising</em> (heat, anger, shame, pleasure); blanch / pale = blood <em>draining</em> (fear, shock, dread). The face is a gauge of feeling; naming which way the blood moves tells the examiner exactly what the character is experiencing.
+    </li>
+    <li>
+      <strong>Reflex vs. composure.</strong> wince, flinch, and bristle are the body's <em>defensive reflex</em> (it guards itself); tremble, quiver, stiffen are the body <em>losing or holding</em> composure. Distinguishing a bristling defence from a trembling collapse, or a stiffened resolve from a faltering one, is a direct reading of a character's power and vulnerability.
+    </li>
+    <li>
+      <strong>The breath and voice give way — links to Day 44.</strong> gasp (breath in, sharp), choke (throat blocked), and falter (voice weakening) are the sounds of a body under feeling. They pair with Day 44's speech verbs: a stammer is an outward speech break, a choke or falter is the inward one — together they let you analyse a character who cannot say what they feel.
+    </li>
+    <li>
+      <strong>Texture (Day 12) + body (Day 46) = one surface.</strong> A face that <em>flushes</em> catches <em>luminous</em> light; a room <em>suffused</em> with dread makes someone <em>blanch</em>; a <em>palpable</em> tension makes the hands <em>tremble</em>. The adjective names the surface, the verb names the body upon it — deploy both in one clause for a complete somatic reading.
+    </li>
+    <li>
+      <strong>Phase 2 is building your embodied character palette.</strong> Week 6 gave the adjectives (place, person, mood, tone, precision, metaphor); Week 7 now gives the <em>verbs of the body</em> — motion (Day 43), speech (Day 44), looking (Day 45), feeling (Day 46), and flux (Day 47). Movement + voice + eye + feeling = a fully embodied character before Week 7's consolidation and assessment.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 47 (Next): Week 7, Day 5 — Verbs of Change &amp; Flux (how things shift)</strong><br>
+    Today gave you the verbs of emotion and interiority — the body's feeling. Day 47 completes the Week 7 verb spine with the <em>verbs of change and flux</em> — words that capture how states shift over time (e.g. <em>shift, dissolve, harden, thaw, erode</em>), so you can analyse not just what a character is but what they become. These complete the "kinetic + vocal + visual + felt + fluxing" character toolkit before the Week 7 consolidation and assessment.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 408 words learned (of ~1,300). Phase 2 — Descriptive Precision — continues; the emotion-verb phase that turns competent character description into vivid, embodied analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 7, Day 46<br>
+  408 words learned so far (+12 today) · 892 to go · Phase 2 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
