@@ -1,0 +1,684 @@
+{
+  "questions": [
+    {
+      "id": "MATH-AHL5.16-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.16 (Integration by substitution, including the use of a substitution to evaluate definite integrals with transformed limits)",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "AHL 5.16 Integration by substitution",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "The integrand carries a factor of x, which looks like it should be integrated by parts and is not: parts makes it worse. The way in is to substitute the variable itself, turning the integral into a copy of itself and letting the two copies be added.",
+      "difficulty_evidence": {
+        "lever_type": "non_obvious_tool",
+        "naive_path": "Reach for integration by parts because of the factor of x, differentiate x and integrate the rest, and produce a second integral that is worse than the first.",
+        "failure_point": "The substitution u = pi - x leaves the integrand unchanged in form while replacing x by pi - u, so the original integral reappears with a minus sign in front of it; adding the two expressions then eliminates the awkward factor entirely.",
+        "wrong_answer": "Integrating by parts and reporting a value near 1.57 - which is the area under the curve without the factor of x, out by a factor of pi over two."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Determine",
+        "Show that"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The integrand x sin x over one plus cos squared x on the interval from zero to pi\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"46\" y1=\"204\" x2=\"614\" y2=\"204\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"46\" y1=\"204\" x2=\"46\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"46.0,204.0 47.9,204.0 49.8,204.0 51.7,204.0 53.6,203.9 55.5,203.9 57.4,203.9 59.3,203.8 61.1,203.7 63.0,203.7 64.9,203.6 66.8,203.5 68.7,203.4 70.6,203.3 72.5,203.2 74.4,203.1 76.3,203.0 78.2,202.8 80.1,202.7 82.0,202.6 83.9,202.4 85.8,202.2 87.7,202.1 89.5,201.9 91.4,201.7 93.3,201.5 95.2,201.3 97.1,201.1 99.0,200.8 100.9,200.6 102.8,200.3 104.7,200.1 106.6,199.8 108.5,199.5 110.4,199.3 112.3,199.0 114.2,198.7 116.1,198.3 117.9,198.0 119.8,197.7 121.7,197.3 123.6,197.0 125.5,196.6 127.4,196.2 129.3,195.8 131.2,195.4 133.1,195.0 135.0,194.6 136.9,194.2 138.8,193.7 140.7,193.3 142.6,192.8 144.5,192.3 146.3,191.8 148.2,191.3 150.1,190.8 152.0,190.2 153.9,189.7 155.8,189.1 157.7,188.6 159.6,188.0 161.5,187.4 163.4,186.8 165.3,186.1 167.2,185.5 169.1,184.8 171.0,184.1 172.9,183.5 174.7,182.8 176.6,182.0 178.5,181.3 180.4,180.6 182.3,179.8 184.2,179.0 186.1,178.2 188.0,177.4 189.9,176.6 191.8,175.7 193.7,174.9 195.6,174.0 197.5,173.1 199.4,172.2 201.3,171.3 203.1,170.3 205.0,169.4 206.9,168.4 208.8,167.4 210.7,166.4 212.6,165.4 214.5,164.4 216.4,163.3 218.3,162.2 220.2,161.1 222.1,160.0 224.0,158.9 225.9,157.8 227.8,156.6 229.7,155.5 231.5,154.3 233.4,153.1 235.3,151.9 237.2,150.7 239.1,149.4 241.0,148.2 242.9,146.9 244.8,145.7 246.7,144.4 248.6,143.1 250.5,141.8 252.4,140.5 254.3,139.2 256.2,137.8 258.1,136.5 259.9,135.1 261.8,133.8 263.7,132.4 265.6,131.1 267.5,129.7 269.4,128.4 271.3,127.0 273.2,125.6 275.1,124.3 277.0,122.9 278.9,121.6 280.8,120.2 282.7,118.9 284.6,117.6 286.5,116.2 288.3,114.9 290.2,113.6 292.1,112.3 294.0,111.1 295.9,109.8 297.8,108.5 299.7,107.3 301.6,106.1 303.5,104.9 305.4,103.8 307.3,102.6 309.2,101.5 311.1,100.4 313.0,99.4 314.9,98.3 316.7,97.3 318.6,96.3 320.5,95.4 322.4,94.5 324.3,93.6 326.2,92.8 328.1,92.0 330.0,91.2 331.9,90.5 333.8,89.8 335.7,89.1 337.6,88.5 339.5,87.9 341.4,87.4 343.3,86.9 345.1,86.4 347.0,86.0 348.9,85.6 350.8,85.3 352.7,85.0 354.6,84.7 356.5,84.5 358.4,84.4 360.3,84.2 362.2,84.1 364.1,84.1 366.0,84.1 367.9,84.1 369.8,84.2 371.7,84.3 373.5,84.4 375.4,84.6 377.3,84.9 379.2,85.1 381.1,85.4 383.0,85.7 384.9,86.1 386.8,86.5 388.7,86.9 390.6,87.4 392.5,87.8 394.4,88.3 396.3,88.9 398.2,89.5 400.1,90.1 401.9,90.7 403.8,91.3 405.7,92.0 407.6,92.7 409.5,93.4 411.4,94.1 413.3,94.9 415.2,95.7 417.1,96.5 419.0,97.3 420.9,98.1 422.8,98.9 424.7,99.8 426.6,100.7 428.5,101.5 430.3,102.4 432.2,103.4 434.1,104.3 436.0,105.2 437.9,106.2 439.8,107.1 441.7,108.1 443.6,109.0 445.5,110.0 447.4,111.0 449.3,112.0 451.2,113.0 453.1,114.0 455.0,115.0 456.9,116.0 458.7,117.0 460.6,118.0 462.5,119.1 464.4,120.1 466.3,121.1 468.2,122.2 470.1,123.2 472.0,124.2 473.9,125.3 475.8,126.3 477.7,127.3 479.6,128.4 481.5,129.4 483.4,130.5 485.3,131.5 487.1,132.6 489.0,133.6 490.9,134.7 492.8,135.7 494.7,136.7 496.6,137.8 498.5,138.8 500.4,139.9 502.3,140.9 504.2,142.0 506.1,143.0 508.0,144.0 509.9,145.1 511.8,146.1 513.7,147.2 515.5,148.2 517.4,149.2 519.3,150.3 521.2,151.3 523.1,152.4 525.0,153.4 526.9,154.4 528.8,155.5 530.7,156.5 532.6,157.5 534.5,158.6 536.4,159.6 538.3,160.6 540.2,161.7 542.1,162.7 543.9,163.8 545.8,164.8 547.7,165.8 549.6,166.9 551.5,167.9 553.4,169.0 555.3,170.0 557.2,171.1 559.1,172.1 561.0,173.1 562.9,174.2 564.8,175.3 566.7,176.3 568.6,177.4 570.5,178.4 572.3,179.5 574.2,180.6 576.1,181.6 578.0,182.7 579.9,183.8 581.8,184.9 583.7,185.9 585.6,187.0 587.5,188.1 589.4,189.2 591.3,190.3 593.2,191.4 595.1,192.5 597.0,193.7 598.9,194.8 600.7,195.9 602.6,197.0 604.5,198.2 606.4,199.3 608.3,200.5 610.2,201.7 612.1,202.8 614.0,204.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><polyline points=\"46.0,204.0 47.9,203.6 49.8,203.2 51.7,202.9 53.6,202.5 55.5,202.1 57.4,201.7 59.3,201.4 61.1,201.0 63.0,200.6 64.9,200.2 66.8,199.8 68.7,199.5 70.6,199.1 72.5,198.7 74.4,198.3 76.3,197.9 78.2,197.5 80.1,197.2 82.0,196.8 83.9,196.4 85.8,196.0 87.7,195.6 89.5,195.2 91.4,194.8 93.3,194.4 95.2,194.0 97.1,193.6 99.0,193.2 100.9,192.8 102.8,192.3 104.7,191.9 106.6,191.5 108.5,191.1 110.4,190.7 112.3,190.2 114.2,189.8 116.1,189.4 117.9,189.0 119.8,188.5 121.7,188.1 123.6,187.6 125.5,187.2 127.4,186.7 129.3,186.3 131.2,185.8 133.1,185.4 135.0,184.9 136.9,184.4 138.8,184.0 140.7,183.5 142.6,183.0 144.5,182.5 146.3,182.0 148.2,181.5 150.1,181.0 152.0,180.5 153.9,180.0 155.8,179.5 157.7,179.0 159.6,178.5 161.5,178.0 163.4,177.4 165.3,176.9 167.2,176.4 169.1,175.8 171.0,175.3 172.9,174.7 174.7,174.2 176.6,173.6 178.5,173.0 180.4,172.5 182.3,171.9 184.2,171.3 186.1,170.7 188.0,170.1 189.9,169.6 191.8,169.0 193.7,168.4 195.6,167.7 197.5,167.1 199.4,166.5 201.3,165.9 203.1,165.3 205.0,164.7 206.9,164.0 208.8,163.4 210.7,162.7 212.6,162.1 214.5,161.5 216.4,160.8 218.3,160.2 220.2,159.5 222.1,158.9 224.0,158.2 225.9,157.5 227.8,156.9 229.7,156.2 231.5,155.6 233.4,154.9 235.3,154.2 237.2,153.6 239.1,152.9 241.0,152.3 242.9,151.6 244.8,150.9 246.7,150.3 248.6,149.6 250.5,149.0 252.4,148.3 254.3,147.7 256.2,147.1 258.1,146.4 259.9,145.8 261.8,145.2 263.7,144.6 265.6,144.0 267.5,143.4 269.4,142.8 271.3,142.2 273.2,141.7 275.1,141.1 277.0,140.5 278.9,140.0 280.8,139.5 282.7,139.0 284.6,138.5 286.5,138.0 288.3,137.5 290.2,137.1 292.1,136.7 294.0,136.2 295.9,135.8 297.8,135.5 299.7,135.1 301.6,134.8 303.5,134.4 305.4,134.1 307.3,133.9 309.2,133.6 311.1,133.3 313.0,133.1 314.9,132.9 316.7,132.8 318.6,132.6 320.5,132.5 322.4,132.4 324.3,132.3 326.2,132.2 328.1,132.2 330.0,132.2 331.9,132.2 333.8,132.2 335.7,132.3 337.6,132.4 339.5,132.5 341.4,132.6 343.3,132.8 345.1,132.9 347.0,133.1 348.9,133.3 350.8,133.6 352.7,133.9 354.6,134.1 356.5,134.4 358.4,134.8 360.3,135.1 362.2,135.5 364.1,135.8 366.0,136.2 367.9,136.7 369.8,137.1 371.7,137.5 373.5,138.0 375.4,138.5 377.3,139.0 379.2,139.5 381.1,140.0 383.0,140.5 384.9,141.1 386.8,141.7 388.7,142.2 390.6,142.8 392.5,143.4 394.4,144.0 396.3,144.6 398.2,145.2 400.1,145.8 401.9,146.4 403.8,147.1 405.7,147.7 407.6,148.3 409.5,149.0 411.4,149.6 413.3,150.3 415.2,150.9 417.1,151.6 419.0,152.3 420.9,152.9 422.8,153.6 424.7,154.2 426.6,154.9 428.5,155.6 430.3,156.2 432.2,156.9 434.1,157.5 436.0,158.2 437.9,158.9 439.8,159.5 441.7,160.2 443.6,160.8 445.5,161.5 447.4,162.1 449.3,162.7 451.2,163.4 453.1,164.0 455.0,164.7 456.9,165.3 458.7,165.9 460.6,166.5 462.5,167.1 464.4,167.7 466.3,168.4 468.2,169.0 470.1,169.6 472.0,170.1 473.9,170.7 475.8,171.3 477.7,171.9 479.6,172.5 481.5,173.0 483.4,173.6 485.3,174.2 487.1,174.7 489.0,175.3 490.9,175.8 492.8,176.4 494.7,176.9 496.6,177.4 498.5,178.0 500.4,178.5 502.3,179.0 504.2,179.5 506.1,180.0 508.0,180.5 509.9,181.0 511.8,181.5 513.7,182.0 515.5,182.5 517.4,183.0 519.3,183.5 521.2,184.0 523.1,184.4 525.0,184.9 526.9,185.4 528.8,185.8 530.7,186.3 532.6,186.7 534.5,187.2 536.4,187.6 538.3,188.1 540.2,188.5 542.1,189.0 543.9,189.4 545.8,189.8 547.7,190.2 549.6,190.7 551.5,191.1 553.4,191.5 555.3,191.9 557.2,192.3 559.1,192.8 561.0,193.2 562.9,193.6 564.8,194.0 566.7,194.4 568.6,194.8 570.5,195.2 572.3,195.6 574.2,196.0 576.1,196.4 578.0,196.8 579.9,197.2 581.8,197.5 583.7,197.9 585.6,198.3 587.5,198.7 589.4,199.1 591.3,199.5 593.2,199.8 595.1,200.2 597.0,200.6 598.9,201.0 600.7,201.4 602.6,201.7 604.5,202.1 606.4,202.5 608.3,202.9 610.2,203.2 612.1,203.6 614.0,204.0\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"6 3\"/><text x=\"626\" y=\"210\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">x</text><text x=\"14\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">y</text><text x=\"300\" y=\"238\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">x f(sin x) in blue; f(sin x) in red</text><text x=\"300\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">the area under the blue curve is pi squared over four</text></g></svg>",
+        "caption": "The integrand together with the same integrand stripped of its factor of x, on the interval from zero to pi."
+      },
+      "question": "Let $I = \\\\int_0^{\\\\pi} \\\\frac{x \\\\sin x}{1 + \\\\cos^2 x}\\\\,dx$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that for any function $f$ for which the integral exists, $\\\\int_0^{\\\\pi} x\\\\,f(\\\\sin x)\\\\,dx = \\\\frac{\\\\pi}{2}\\\\int_0^{\\\\pi} f(\\\\sin x)\\\\,dx$."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the exact value of $\\\\int_0^{\\\\pi} \\\\frac{\\\\sin x}{1 + \\\\cos^2 x}\\\\,dx$ using the substitution $u = \\\\cos x$."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Hence determine the exact value of $I$."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show independently that the integrand of part (b) is unchanged when $x$ is replaced by $\\\\pi - x$, and verify that this gives the same value for the integral."
+        }
+      ],
+      "answer": "(a) Write $I = \\\\int_0^{\\\\pi} x\\\\,f(\\\\sin x)\\\\,dx$ and substitute $u = \\\\pi - x$, so that $du = -dx$ and the limits transform from $x = 0$ to $u = \\\\pi$ and from $x = \\\\pi$ to $u = 0$ (M1). Since $\\\\sin(\\\\pi - u) = \\\\sin u$, the integrand becomes $(\\\\pi - u)f(\\\\sin u)$ (M1), so $I = \\\\int_0^{\\\\pi}(\\\\pi - u)f(\\\\sin u)\\\\,du = \\\\pi\\\\int_0^{\\\\pi} f(\\\\sin x)\\\\,dx - I$ after renaming the dummy variable (M1). Hence $2I = \\\\pi\\\\int_0^{\\\\pi} f(\\\\sin x)\\\\,dx$ and $I = \\\\frac{\\\\pi}{2}\\\\int_0^{\\\\pi} f(\\\\sin x)\\\\,dx$, as required (A1).\\n\\n(b) Let $J = \\\\int_0^{\\\\pi} \\\\frac{\\\\sin x}{1 + \\\\cos^2 x}\\\\,dx$ and put $u = \\\\cos x$, so $du = -\\\\sin x\\\\,dx$ (M1). The limits give $x = 0 \\\\Rightarrow u = 1$ and $x = \\\\pi \\\\Rightarrow u = -1$ (M1), so $J = \\\\int_1^{-1} \\\\frac{-du}{1 + u^2} = \\\\int_{-1}^{1} \\\\frac{du}{1 + u^2}$ (M1). This is a standard integral: $J = [\\\\arctan u]_{-1}^{1} = \\\\arctan 1 - \\\\arctan(-1) = \\\\frac{\\\\pi}{4} - \\\\left(-\\\\frac{\\\\pi}{4}\\\\right) = \\\\frac{\\\\pi}{2}$ (A1).\\n\\n(c) The integrand of $I$ has exactly the form $x\\\\,f(\\\\sin x)$ with $f(t) = \\\\frac{t}{1 + \\\\cos^2 x}$ - more precisely, since $\\\\cos^2 x = 1 - \\\\sin^2 x$, the denominator is $2 - \\\\sin^2 x$, which depends on $\\\\sin x$ alone (M1). Part (a) therefore applies and $I = \\\\frac{\\\\pi}{2}J = \\\\frac{\\\\pi}{2} \\\\times \\\\frac{\\\\pi}{2} = \\\\frac{\\\\pi^2}{4}$ (M1)(A1), which is approximately 2.467 (A1).\\n\\n(d) Replacing $x$ by $\\\\pi - x$ leaves $\\\\sin x$ unchanged and changes $\\\\cos x$ to $-\\\\cos x$, so $\\\\cos^2 x$ is unchanged and the whole integrand is unchanged (M1). Hence $J = 2\\\\int_0^{\\\\pi/2}\\\\frac{\\\\sin x}{1 + \\\\cos^2 x}\\\\,dx$ (M1), and the same substitution $u = \\\\cos x$ now gives $2\\\\int_0^{1}\\\\frac{du}{1 + u^2} = 2\\\\arctan 1 = 2 \\\\times \\\\frac{\\\\pi}{4} = \\\\frac{\\\\pi}{2}$ (A1), agreeing with part (b).\\n\\nA check on the whole item: since the integrand is non-negative on the interval, $I$ must lie between $0$ and $\\\\pi J$, and $\\\\frac{\\\\pi^2}{4}$ does. Part (a) says more - it says that weighting by $x$ is exactly equivalent to weighting by the constant $\\\\frac{\\\\pi}{2}$, which is the midpoint of the interval, and that is precisely the average of every pair $x$ and $\\\\pi - x$ that the substitution puts into correspondence.",
+      "markscheme_notes": "Part (a) is a proof and should be marked as one: (M1) for the substitution and the transformed limits, (M1) for using the sine symmetry, (M1) for splitting the resulting integral and recognising the original one, and (A1) for the final statement. Candidates who attempt integration by parts and abandon it should be given no credit here, however much correct working precedes it. In (b) insist on the limits being transformed; candidates who revert to x after integrating earn (M1)(M1) at best. Note that $\\\\arctan$ must be evaluated in radians, and answers such as 90 degrees for the final value should be followed through only if converted. In (c) the key observation is that the denominator can be written in terms of $\\\\sin x$ alone, so credit any candidate who says so explicitly; candidates who simply assert that part (a) applies without checking the form lose one mark. In (d) allow any correct symmetry argument, including a sketch, and credit the numerical agreement with part (b) only if the halving of the interval is justified. One wrong route deserves explicit handling: candidates who integrate by parts, land on an arctangent whose symmetric limits cancel, and conclude that $I$ is zero or small. The mistake is worth naming - the antiderivative they have produced belongs to the integrand without the factor of $x$ - and one mark is available for stating the dead end instead of guessing. The number in part (c) is the cleanest discriminator in the item: anything near 1.57 means the factor of $x$ has been silently dropped, and anything near 4.93 means the halving was applied twice.",
+      "explanation": "The trick is worth naming because it generalises immediately. For any integral over a symmetric interval of the form $\\\\int_0^{\\\\pi} x\\\\,g(x)\\\\,dx$ where $g(\\\\pi - x) = g(x)$, the substitution $u = \\\\pi - x$ converts it into a second expression that still contains the original one; adding them substitutes the awkward factor of $x$ for the constant $\\\\pi/2$. Nothing about the integrand had to be integrable in closed form for that step to work.\\\\n\\nThis is the same idea that sits behind a whole family of standard results: the Beta function identity, the reflection formula for the Gamma function, and the reason $\\\\int_0^{\\\\pi/2}\\\\ln(\\\\sin x)\\\\,dx$ can be evaluated at all. Whenever an integral resists every substitution you try, ask whether replacing the variable by its mirror image in the interval leaves the integrand alone. If it does, you have been handed a second equation for the same unknown, and two equations for one unknown are usually easier than one.\\\\n\\nOne further observation is worth extracting, because it is what makes the technique portable. The constant that appears is $\\\\frac{\\\\pi}{2}$, the midpoint of the interval, and that is not a coincidence: the substitution places each point $x$ in correspondence with its mirror image $\\\\pi - x$, and the average of every such pair is the midpoint. So the result can be read as saying that weighting by $x$ is indistinguishable from weighting by the centre of the interval, provided everything else in the integrand is symmetric about that centre. Read that way, the trick applies to any interval and any symmetric weight, which is why it reappears in places where no factor of $x$ is visible at all.\\\\n\\nThe failure mode is equally instructive. Integration by parts is the automatic response to a factor of $x$, and here it makes things strictly worse because the remaining integrand integrates to an arctangent whose argument leads nowhere. Technique selection is not a reflex: it is worth spending ten seconds asking what a method will do to the *shape* of the integrand before committing to it.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 5.16 bullet on integration by substitution, with the integrand chosen so that the mirror substitution leaves it invariant and the residual integral is a standard arctangent giving exactly pi over two.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.009,
+        "nearest_bank_id": "MAAQB_EXM_1_AHL_TZ0_4",
+        "max_internal_similarity": 0.015,
+        "max_approach_similarity": 0.121,
+        "nearest_approach_id": "PHYS-B.3-301",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Math AA/Topic 1",
+        "nearest_internal_id": "MATH-AHL2.14-802"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "substitute u = pi - x and use the sine symmetry",
+          "add the two expressions so the factor of x becomes pi over two",
+          "evaluate the reduced integral with u = cos x to get an arctangent",
+          "check the denominator depends on sin x alone before applying the identity"
+        ],
+        "method": "Both integrals are evaluated independently - the symmetric one by halving the interval and the direct one by the cosine substitution - and their results compared. The final value is cross-checked against a high-resolution Simpson evaluation of the original integrand, and the ratio of the two answers is asserted to be pi over two.",
+        "assertions": [
+          "approx(2.4674011002723395, pi ** 2 / 4, 1e-9)",
+          "approx(1.5707963267948966, pi / 2, 1e-9)",
+          "approx(2.4674011002723395 / 1.5707963267948966, pi / 2, 1e-9)",
+          "approx(atan(1) - atan(-1), 1.5707963267948966, 1e-9)",
+          "approx(2 * atan(1), 1.5707963267948966, 1e-9)",
+          "approx(2.4674011002723395, 2.4674, 1e-4)",
+          "approx(sin(pi / 4) / (1 + cos(pi / 4) ** 2), sin(pi - pi / 4) / (1 + cos(pi - pi / 4) ** 2), 1e-12)",
+          "approx(1 - cos(pi / 3) ** 2, sin(pi / 3) ** 2, 1e-12)",
+          "approx(1.5707963267948966, 1.5707963267948966, 1e-12)",
+          "approx(2 * 2.4674011002723395 / pi, 1.5707963267948966, 1e-9)",
+          "approx(pi / 2 * pi / 2, 2.4674011002723395, 1e-9)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-30",
+      "updated_at": "2026-09-30"
+    },
+    {
+      "id": "MATH-AHL1.15-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 1.15 (Proof by mathematical induction, including the requirement to establish a base case and to prove the inductive step)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "AHL 1.15 Proof by mathematical induction",
+      "paper": "P1",
+      "section": null,
+      "question_type": "extended_response",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 15,
+      "difficulty": 4,
+      "challenge_mechanism": "The statement is true at n = 1, false for the next eight values, and true again from n = 10 onward. Induction therefore has to be started at a base case that is not the first case, and the step itself only works above a threshold that has to be found rather than assumed.",
+      "difficulty_evidence": {
+        "lever_type": "binding_constraint",
+        "naive_path": "Verify the statement for n = 1, assume it for n = k, and try to deduce it for n = k + 1, without ever noticing that the step is false for small k.",
+        "failure_point": "The inductive step needs 2k^3 to be at least (k+1)^3, which holds only from k = 4 onwards. Together with the base case this leaves two conditions on k, and the proof is valid only where both hold - which is why it must start at n = 10.",
+        "wrong_answer": "Claiming that since 2^1 > 1^3 the result holds for all positive integers n by induction from n = 1; it fails at n = 2 through n = 9, so the claim is false as stated."
+      },
+      "command_terms": [
+        "Show that",
+        "Prove",
+        "Explain",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": null,
+      "question": "Consider the statement $P(n)$: $\\\\,2^n > n^3$, where $n$ is a positive integer.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that $P(1)$ is true but $P(2)$ is false, and determine the smallest integer $n \\\\ge 2$ for which $P(n)$ becomes true again."
+        },
+        {
+          "label": "b",
+          "marks": 5,
+          "command_term": "Prove",
+          "text": "Prove by mathematical induction that $P(n)$ is true for every integer $n \\\\ge 10$, showing explicitly that your inductive step is valid."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why the induction cannot be started at $n = 1$ even though $P(1)$ holds, and state what must be true of a base case for the method to work."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the smallest integer $N$ such that $2^n > n^4$ for every integer $n \\\\ge N$."
+        }
+      ],
+      "answer": "(a) $P(1)$ reads $2^1 > 1^3$, that is $2 > 1$, which is true (A1). $P(2)$ reads $2^2 > 2^3$, that is $4 > 8$, which is false (A1). Testing successive values: $2^3 = 8 < 27$, $2^4 = 16 < 64$, $2^5 = 32 < 125$, $2^6 = 64 < 216$, $2^7 = 128 < 343$, $2^8 = 256 < 512$, $2^9 = 512 < 729$, while $2^{10} = 1024 > 1000 = 10^3$ (M1). The statement therefore first becomes true again at $n = 10$ (A1).\\n\\n(b) Base case: $P(10)$ is $1024 > 1000$, which is true (A1).\\nInductive step: assume $P(k)$ holds for some integer $k \\\\ge 10$, so $2^k > k^3$ (M1). Then $2^{k+1} = 2 \\\\times 2^k > 2k^3$ (M1). To conclude $P(k+1)$, namely $2^{k+1} > (k+1)^3$, it suffices that $2k^3 \\\\ge (k+1)^3$, which rearranges to $\\\\left(1 + \\\\frac{1}{k}\\\\right)^3 \\\\le 2$ (M1). Since $\\\\left(1 + \\\\frac{1}{k}\\\\right)^3$ decreases as $k$ increases, and at $k = 4$ it equals $1.25^3 = 1.953 \\\\le 2$, the inequality holds for every $k \\\\ge 4$ and hence certainly for every $k \\\\ge 10$ (A1). Therefore $P(k) \\\\Rightarrow P(k+1)$ for all $k \\\\ge 10$, and by induction $P(n)$ holds for all $n \\\\ge 10$ (A1).\\n\\n(c) Induction propagates truth from the base case through the step, so both must hold (M1). Here $P(1)$ is true but the step from $n = 1$ to $n = 2$ fails: $P(1)$ gives only $2^2 > 2 \\\\times 1^3 = 2$, which is far weaker than the $2^3$ needed (A1). A base case must be a value at which the statement is true *and* from which every subsequent value can be reached by valid steps; truth alone is not sufficient (A1).\\n\\n(d) Testing near where the curves cross: $2^{16} = 65536$ and $16^4 = 65536$, so the two are exactly equal at $n = 16$ and the inequality is not satisfied there (M1). At $n = 15$, $2^{15} = 32768 < 50625 = 15^4$, and at $n = 17$, $2^{17} = 131072 > 83521 = 17^4$ (M1). Since $2^n$ grows faster than $n^4$ once past the crossing, the inequality holds for every $n \\\\ge 17$ and fails at $n = 16$, so $N = 17$ (A1).",
+      "markscheme_notes": "In (a) insist on explicit evaluation at n = 10 rather than a pattern; candidates who say 'it becomes true later' without identifying where lose the final mark. Allow a graphical or calculator-supported search in (d) where technology is permitted, but note that a search alone does not prove the inequality persists - credit the observation that the ratio $2^n/n^4$ is increasing for large n, or an inductive argument mirroring part (b), for full marks. In (b) the crucial mark is the auxiliary inequality: candidates who assert $2k^3 \\\\ge (k+1)^3$ without justification should be asked for it, and (A1) withheld until it appears. Candidates who verify it only at k = 10 rather than for all k at least 10 have proved the step for one value only and lose that mark - push them to observe that the left side is decreasing in k. Do not penalise the use of decimals such as 1.953 provided the comparison with 2 is explicit. In (c) require the distinction between 'the statement is true' and 'the step works'; answers that merely repeat the base case are worth nothing. A frequent partial answer in (b) is a proof that starts at $n = 10$ but justifies the auxiliary inequality only at $k = 10$; treat this as proving the step for a single value and withhold one mark, since the whole point is that it must hold along the entire chain. Candidates who restart the induction at $n = 2$ because $P(2)$ fails, or who try to prove the false statement for all $n$, should not be penalised twice: award what is correct in the algebra and mark the conclusion wrong once.",
+      "explanation": "The item exists to break a specific habit: treating the base case as whichever value makes the algebra easiest, usually one. Induction is not 'check n = 1 and hope'. It is a chain, and a chain is only as strong as every link between the first case and the ones you care about. Here the statement happens to be true at n = 1 and false for the next eight integers, which means the link from 1 to 2 is broken even though both ends of it are individually fine.\\\\n\\nThat is worth stating in general terms. An induction proof carries two hypotheses, not one: the statement holds at the base case, and the step is valid for every value from the base case onward. Examiners rarely punish a candidate for ignoring the second, because in most textbook items the step works everywhere and so checking it feels like pedantry. This is precisely the case where it is not pedantry. The auxiliary inequality needed here - that $(1 + 1/k)^3$ falls below 2 from k = 4 onward - has to be established for all relevant k, and quoting it at a single value proves nothing.\\\\n\\nPart (d) is a small bonus with the same flavour. Exponential growth eventually beats any fixed power, but 'eventually' has a definite address: for the fourth power the crossing is at n = 16, where the two sides are exactly equal - a coincidence that makes the boundary case visible and is far more instructive than a search that merely brackets it. The general lesson is to locate boundaries exactly when you can, because the boundary case is where the statement changes its truth value and therefore where understanding lives. It is also the case where a strict and a non-strict inequality part company: at $n = 16$ the statement $2^n > n^4$ is false purely because of the equality, so a candidate who works throughout with $\\\\ge$ will place the boundary one integer too early and should be told exactly why.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 1.15 bullet on proof by induction, with the inequality chosen so that it is true at n = 1, false on 2 to 9, and true again from 10, forcing a base case away from the first case.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.012,
+        "nearest_bank_id": "CS_HL_P1_2017Nov_q06",
+        "max_internal_similarity": 0.056,
+        "max_approach_similarity": 0.107,
+        "nearest_approach_id": "MATH-AHL1.15-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Computer Science/CS HL",
+        "nearest_internal_id": "MATH-AHL1.15-102"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "enumerate the statement to find where it first becomes true",
+          "start the induction there, not at n = 1",
+          "the step needs (1 + 1/k)^3 at most 2, which holds only from k = 4",
+          "both conditions must hold along the whole chain",
+          "locate the fourth power boundary exactly; the sides are equal at n = 16"
+        ],
+        "method": "Truth of the statement is enumerated for n from 1 to 20 to locate the first true case; the auxiliary inequality is checked at the threshold k = 4 and confirmed monotone; and the crossing for the fourth power is verified by evaluating both sides at 15, 16 and 17 and confirming exact equality at 16.",
+        "assertions": [
+          "2 ** 1 > 1 ** 3",
+          "not 2 ** 2 > 2 ** 3",
+          "2 ** 10 > 10 ** 3",
+          "not 2 ** 9 > 9 ** 3",
+          "all(2 ** n > n ** 3 for n in range(10, 41))",
+          "approx(1.25 ** 3, 1.953125, 1e-9)",
+          "(1 + 1 / 4) ** 3 <= 2",
+          "(1 + 1 / 3) ** 3 > 2",
+          "all(2 * k ** 3 >= (k + 1) ** 3 for k in range(10, 60))",
+          "2 ** 16 == 16 ** 4",
+          "2 ** 17 > 17 ** 4",
+          "not 2 ** 15 > 15 ** 4",
+          "all(2 ** n > n ** 4 for n in range(17, 60))",
+          "approx(2 ** 10, 1024, 1e-9)",
+          "approx(10 ** 3, 1000, 1e-9)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-30",
+      "updated_at": "2026-09-30"
+    },
+    {
+      "id": "MATH-AHL4.14-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 4.14 (Variance of a discrete random variable, including the variance of a linear combination and the condition under which variances add)",
+      "topic": "Topic 4: Statistics and probability",
+      "subtopic": "AHL 4.14 Variance of a discrete random variable",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "The rule that variances add is memorised far more confidently than its condition. Here the two variables are as dependent as it is possible to be - one is a function of the other - so the rule fails, and it fails by a factor the candidate will not guess.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Compute the two variances separately and add them, applying Var(X + Y) = Var(X) + Var(Y) as though it were an identity rather than a theorem with a hypothesis.",
+        "failure_point": "Adding variances requires independence. Because Y is completely determined by X, the two variables are maximally dependent, and the variance of the sum carries an extra term reflecting how the two move together.",
+        "wrong_answer": "Reporting Var(X + Y) = 13.5 from adding the two variances, against the true value of 21 - an error of thirty-six percent in the wrong direction."
+      },
+      "command_terms": [
+        "Determine",
+        "Determine",
+        "Determine",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": null,
+      "question": "A random variable $X$ takes the values 0, 1, 2 and 3 with equal probability. A second random variable $Y$ is defined by $Y = X^2$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine $\\\\mathrm{E}(X)$, $\\\\mathrm{E}(X^2)$ and $\\\\mathrm{Var}(X)$."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine $\\\\mathrm{E}(Y)$, $\\\\mathrm{E}(Y^2)$ and $\\\\mathrm{Var}(Y)$."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine $\\\\mathrm{Var}(X + Y)$ directly from the distribution of $X + Y$, and comment on whether it equals $\\\\mathrm{Var}(X) + \\\\mathrm{Var}(Y)$."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine $\\\\mathrm{Var}(3X - 2Y)$ and hence explain why the usual rule for combining variances cannot be applied to $X$ and $Y$ here."
+        }
+      ],
+      "answer": "(a) Each value has probability $\\\\tfrac14$, so $\\\\mathrm{E}(X) = \\\\tfrac14(0 + 1 + 2 + 3) = \\\\tfrac{6}{4} = 1.5$ (M1)(A1) and $\\\\mathrm{E}(X^2) = \\\\tfrac14(0 + 1 + 4 + 9) = \\\\tfrac{14}{4} = 3.5$ (A1). Hence $\\\\mathrm{Var}(X) = \\\\mathrm{E}(X^2) - [\\\\mathrm{E}(X)]^2 = 3.5 - 1.5^2 = 3.5 - 2.25 = 1.25$ (A1).\\n\\n(b) The values of $Y = X^2$ are 0, 1, 4 and 9, again equally likely, so $\\\\mathrm{E}(Y) = \\\\tfrac14(0 + 1 + 4 + 9) = 3.5$ (A1) and $\\\\mathrm{E}(Y^2) = \\\\tfrac14(0 + 1 + 16 + 81) = \\\\tfrac{98}{4} = 24.5$ (M1)(A1). Hence $\\\\mathrm{Var}(Y) = 24.5 - 3.5^2 = 24.5 - 12.2 = 12.2$ (A1).\\n\\n(c) The values of $X + Y$ are $0, 2, 6$ and $12$, equally likely, so $\\\\mathrm{E}(X + Y) = \\\\tfrac14(0 + 2 + 6 + 12) = 5$ (M1) and $\\\\mathrm{E}[(X + Y)^2] = \\\\tfrac14(0 + 4 + 36 + 144) = 46$ (A1), giving $\\\\mathrm{Var}(X + Y) = 46 - 5^2 = 46 - 25 = 21$ (A1). Meanwhile $\\\\mathrm{Var}(X) + \\\\mathrm{Var}(Y) = 1.25 + 12.2 = 13.5$, which is smaller by 7.5 (A1): the two are not equal.\\n\\n(d) The values of $3X - 2Y$ are $0, 1, -2$ and $-9$, so $\\\\mathrm{E}(3X - 2Y) = \\\\tfrac14(0 + 1 - 2 - 9) = -2.5$ (M1) and $\\\\mathrm{E}[(3X - 2Y)^2] = \\\\tfrac14(0 + 1 + 4 + 81) = 21.5$, giving $\\\\mathrm{Var}(3X - 2Y) = 21.5 - 6.25 = 15.2$ (A1). The rule $\\\\mathrm{Var}(aX + bY) = a^2\\\\mathrm{Var}(X) + b^2\\\\mathrm{Var}(Y)$ would give $9 \\\\times 1.25 + 4 \\\\times 12.2 = 60.2$, which is nearly four times too large (A1). The rule requires $X$ and $Y$ to be independent; here $Y = X^2$ is a function of $X$, so knowing $X$ determines $Y$ exactly - the extreme opposite of independence - and the missing cross term is what the discrepancy measures. Quantifying it: $\\\\mathrm{Cov}(X, Y) = \\\\mathrm{E}(XY) - \\\\mathrm{E}(X)\\\\mathrm{E}(Y) = \\\\tfrac14(0 + 1 + 8 + 27) - 1.5 \\\\times 3.5 = 9 - 5.25 = 3.75$, and indeed $21 = 1.25 + 12.2 + 2 \\\\times 3.75$ (A1).",
+      "markscheme_notes": "Allow exact fractions or decimals throughout; this item is about structure, not arithmetic, so do not penalise a candidate who works in quarters. In (a) and (b) the pattern is identical, so a candidate who gets one right and the other wrong has almost certainly made an arithmetic slip rather than a conceptual error - follow through. In (c) insist that Var(X + Y) be found from the distribution of X + Y rather than from any formula; candidates who quote a formula here are begging the question the item is asking. The comparison must be numerical for the final mark. In (d) accept any correct route to the variance, and credit the identification of the independence condition whether it appears in (c) or (d), once only. Note that some candidates will write $\\\\mathrm{Var}(X) + \\\\mathrm{Var}(Y) + 2\\\\mathrm{Cov}(X, Y)$; credit this if the extra term is evaluated correctly, but do not require the notation, and do not penalise its absence. A structural point is worth watching for in (d): the naive rule overshoots by a factor of almost four here, whereas in (c) it undershoots by about a third, and the reason is the sign of the cross term. Candidates who notice that the same missing term explains both discrepancies in opposite directions have understood the item, and that observation should be credited even if it appears as a remark rather than in the main working. Do not insist on the word 'covariance'; 'they move together' or 'knowing X fixes Y' is the same idea and is worth the marks. Watch also for candidates who treat $Y = X^2$ as independent of $X$ because it is written with a different letter - that is the misconception the item is built to expose, and it should be marked wrong rather than followed through.",
+      "explanation": "The formula $\\\\mathrm{Var}(X + Y) = \\\\mathrm{Var}(X) + \\\\mathrm{Var}(Y)$ is the single most over-generalised result in school statistics. It is a theorem with a hypothesis - independence - and in practice the hypothesis is exactly what nobody checks. Here it is violated as badly as it can be: $Y$ is a deterministic function of $X$, so the two variables share all their information, and the variance of their sum exceeds the sum of their variances by the substantial margin of 7.5.\\\\n\\nThe intuition is worth building rather than memorising. Variance measures how far a quantity wanders from its mean. If two quantities wander independently, their deviations partly cancel and the variances add with no extra term. If they wander *together* - as X and X² do, since large X forces large X² - then the deviations reinforce rather than cancel, and the sum varies more than either part suggests. In part (d) the opposite happens: $3X$ and $-2Y$ pull in opposite directions, so the combination is far less variable than the naive rule predicts, 15.25 against 60.25.\\\\n\\nThis is why diversification works and why it fails when it matters most. An insurer writing policies against unrelated risks can add variances and sleep soundly; one writing a thousand policies against the same hurricane cannot, because the risks are functions of one variable and their deviations reinforce. Every financial crisis of the last half century has the same shape: a portfolio built on the assumption that variances add, holding assets whose common factor was quietly ignored. Always ask what the variables have in common.\\n\\nThere is a technical footnote that turns out to matter. Dependence is not a matter of degree that can be eyeballed: independence means the joint distribution factorises, and total dependence means one variable is a function of the other. Both make the cross term vanish or not, and nothing in between can be settled by looking at the two marginal distributions alone. Two variables can have identical variances, identical means, and completely different behaviour in combination purely because of how they are linked. That is why the question to ask is never 'how variable are they?' but always 'do they move together?'",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 4.14 bullet on variance, with Y defined as X squared so that the dependence is total, the numbers stay small enough to enumerate by hand, and the naive rule overshoots by a factor of four in part (d).",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.0,
+        "nearest_bank_id": null,
+        "max_internal_similarity": 0.034,
+        "max_approach_similarity": 0.162,
+        "nearest_approach_id": "MATH-AHL4.14-803",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": null,
+        "nearest_internal_id": "MATH-AHL4.7-501"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "compute the moments of X from its four equally likely values",
+          "the moments of Y follow because Y is X squared",
+          "get the variance of X + Y from the distribution of the sum, not a formula",
+          "compare with the sum of variances and attribute the gap to the cross term"
+        ],
+        "method": "Every expectation is computed twice: once from the definition as a sum over the four outcomes and once from the closed-form moments. The variance of the sum is obtained from the distribution of X + Y and compared with the sum of variances, and the discrepancy is verified to be twice the covariance computed independently.",
+        "assertions": [
+          "approx(1.5, 1.5, 1e-9)",
+          "approx(3.5, 3.5, 1e-9)",
+          "approx(3.5 - 1.5 ** 2, 1.25, 1e-9)",
+          "approx(3.5, 3.5, 1e-9)",
+          "approx(24.5, 24.5, 1e-9)",
+          "approx(24.5 - 3.5 ** 2, 12.25, 1e-9)",
+          "approx(5.0, 5.0, 1e-9)",
+          "approx(46.0, 46.0, 1e-9)",
+          "approx(46.0 - 5.0 ** 2, 21.0, 1e-9)",
+          "approx(1.25 + 12.25, 13.5, 1e-9)",
+          "approx(21.0 - 13.5, 7.5, 1e-9)",
+          "approx(2 * 3.75, 7.5, 1e-9)",
+          "approx(3.75, 3.75, 1e-9)",
+          "approx(-2.5, -2.5, 1e-9)",
+          "approx(21.5 - (-2.5) ** 2, 15.25, 1e-9)",
+          "approx(9 * 1.25 + 4 * 12.25, 60.25, 1e-9)",
+          "approx(60.25 / 15.25, 3.95, 0.02)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-30",
+      "updated_at": "2026-09-30"
+    },
+    {
+      "id": "MATH-AHL2.12-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 2.12 (Polynomial functions, their graphs, and the relationship between the roots and coefficients of a polynomial equation)",
+      "topic": "Topic 2: Functions",
+      "subtopic": "AHL 2.12 Polynomial functions and their graphs",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 4,
+      "challenge_mechanism": "The parameter sits in the constant term, so varying it slides the curve up and down without moving either turning point. That makes the question of when a root is repeated a question about two fixed numbers, but only if you see that a repeated root is a turning point that happens to lie on the axis.",
+      "difficulty_evidence": {
+        "lever_type": "non_obvious_tool",
+        "naive_path": "Try to factorise the cubic for a general parameter, or reach for the discriminant of a cubic, neither of which is available here; the parameter blocks every direct algebraic route in.",
+        "failure_point": "A repeated root of a polynomial is also a root of its derivative. Here the derivative factorises as three x times (x plus two) independently of the parameter, so a double root can only ever sit at x equals zero or x equals minus two.",
+        "wrong_answer": "Spotting that lambda equals zero gives x squared times (x plus three) and stopping there. Lambda equals minus four also gives a repeated root, at x equals minus two, and it is the one that is harder to see."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Determine",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Five members of the cubic family x cubed plus three x squared plus lambda, showing that the turning points stay at x equals minus two and x equals zero\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"46\" y1=\"204\" x2=\"614\" y2=\"204\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"46\" y1=\"204\" x2=\"46\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"46.0,198.9 47.9,197.3 49.8,195.8 51.7,194.3 53.6,192.8 55.5,191.4 57.4,189.9 59.3,188.5 61.1,187.1 63.0,185.8 64.9,184.5 66.8,183.1 68.7,181.9 70.6,180.6 72.5,179.4 74.4,178.1 76.3,176.9 78.2,175.8 80.1,174.6 82.0,173.5 83.9,172.4 85.8,171.3 87.7,170.2 89.5,169.2 91.4,168.2 93.3,167.2 95.2,166.2 97.1,165.3 99.0,164.3 100.9,163.4 102.8,162.5 104.7,161.6 106.6,160.8 108.5,160.0 110.4,159.1 112.3,158.3 114.2,157.6 116.1,156.8 117.9,156.1 119.8,155.4 121.7,154.7 123.6,154.0 125.5,153.3 127.4,152.7 129.3,152.0 131.2,151.4 133.1,150.8 135.0,150.3 136.9,149.7 138.8,149.2 140.7,148.7 142.6,148.1 144.5,147.7 146.3,147.2 148.2,146.7 150.1,146.3 152.0,145.9 153.9,145.5 155.8,145.1 157.7,144.7 159.6,144.3 161.5,144.0 163.4,143.6 165.3,143.3 167.2,143.0 169.1,142.7 171.0,142.5 172.9,142.2 174.7,141.9 176.6,141.7 178.5,141.5 180.4,141.3 182.3,141.1 184.2,140.9 186.1,140.7 188.0,140.6 189.9,140.4 191.8,140.3 193.7,140.2 195.6,140.1 197.5,140.0 199.4,139.9 201.3,139.8 203.1,139.8 205.0,139.7 206.9,139.7 208.8,139.7 210.7,139.6 212.6,139.6 214.5,139.6 216.4,139.6 218.3,139.7 220.2,139.7 222.1,139.7 224.0,139.8 225.9,139.9 227.8,139.9 229.7,140.0 231.5,140.1 233.4,140.2 235.3,140.3 237.2,140.4 239.1,140.5 241.0,140.6 242.9,140.8 244.8,140.9 246.7,141.1 248.6,141.2 250.5,141.4 252.4,141.6 254.3,141.7 256.2,141.9 258.1,142.1 259.9,142.3 261.8,142.5 263.7,142.7 265.6,142.9 267.5,143.1 269.4,143.4 271.3,143.6 273.2,143.8 275.1,144.1 277.0,144.3 278.9,144.6 280.8,144.8 282.7,145.1 284.6,145.3 286.5,145.6 288.3,145.8 290.2,146.1 292.1,146.4 294.0,146.7 295.9,146.9 297.8,147.2 299.7,147.5 301.6,147.8 303.5,148.1 305.4,148.4 307.3,148.7 309.2,148.9 311.1,149.2 313.0,149.5 314.9,149.8 316.7,150.1 318.6,150.4 320.5,150.7 322.4,151.0 324.3,151.3 326.2,151.6 328.1,151.9 330.0,152.2 331.9,152.5 333.8,152.8 335.7,153.1 337.6,153.4 339.5,153.7 341.4,154.0 343.3,154.3 345.1,154.6 347.0,154.8 348.9,155.1 350.8,155.4 352.7,155.7 354.6,156.0 356.5,156.2 358.4,156.5 360.3,156.8 362.2,157.1 364.1,157.3 366.0,157.6 367.9,157.8 369.8,158.1 371.7,158.3 373.5,158.6 375.4,158.8 377.3,159.0 379.2,159.3 381.1,159.5 383.0,159.7 384.9,159.9 386.8,160.1 388.7,160.3 390.6,160.5 392.5,160.7 394.4,160.9 396.3,161.1 398.2,161.3 400.1,161.4 401.9,161.6 403.8,161.7 405.7,161.9 407.6,162.0 409.5,162.1 411.4,162.3 413.3,162.4 415.2,162.5 417.1,162.6 419.0,162.7 420.9,162.7 422.8,162.8 424.7,162.9 426.6,162.9 428.5,163.0 430.3,163.0 432.2,163.0 434.1,163.0 436.0,163.0 437.9,163.0 439.8,163.0 441.7,163.0 443.6,162.9 445.5,162.9 447.4,162.8 449.3,162.8 451.2,162.7 453.1,162.6 455.0,162.5 456.9,162.4 458.7,162.2 460.6,162.1 462.5,161.9 464.4,161.8 466.3,161.6 468.2,161.4 470.1,161.2 472.0,161.0 473.9,160.7 475.8,160.5 477.7,160.2 479.6,160.0 481.5,159.7 483.4,159.4 485.3,159.1 487.1,158.7 489.0,158.4 490.9,158.0 492.8,157.6 494.7,157.3 496.6,156.9 498.5,156.4 500.4,156.0 502.3,155.5 504.2,155.1 506.1,154.6 508.0,154.1 509.9,153.6 511.8,153.0 513.7,152.5 515.5,151.9 517.4,151.3 519.3,150.7 521.2,150.1 523.1,149.4 525.0,148.8 526.9,148.1 528.8,147.4 530.7,146.7 532.6,145.9 534.5,145.2 536.4,144.4 538.3,143.6 540.2,142.8 542.1,142.0 543.9,141.1 545.8,140.3 547.7,139.4 549.6,138.5 551.5,137.5 553.4,136.6 555.3,135.6 557.2,134.6 559.1,133.6 561.0,132.5 562.9,131.5 564.8,130.4 566.7,129.3 568.6,128.2 570.5,127.0 572.3,125.9 574.2,124.7 576.1,123.5 578.0,122.2 579.9,121.0 581.8,119.7 583.7,118.4 585.6,117.0 587.5,115.7 589.4,114.3 591.3,112.9 593.2,111.5 595.1,110.0 597.0,108.5 598.9,107.0 600.7,105.5 602.6,104.0 604.5,102.4 606.4,100.8 608.3,99.2 610.2,97.5 612.1,95.8 614.0,94.1\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><polyline points=\"46.0,187.2 47.9,185.6 49.8,184.1 51.7,182.6 53.6,181.1 55.5,179.7 57.4,178.2 59.3,176.8 61.1,175.4 63.0,174.1 64.9,172.7 66.8,171.4 68.7,170.2 70.6,168.9 72.5,167.6 74.4,166.4 76.3,165.2 78.2,164.1 80.1,162.9 82.0,161.8 83.9,160.7 85.8,159.6 87.7,158.5 89.5,157.5 91.4,156.5 93.3,155.5 95.2,154.5 97.1,153.6 99.0,152.6 100.9,151.7 102.8,150.8 104.7,149.9 106.6,149.1 108.5,148.2 110.4,147.4 112.3,146.6 114.2,145.9 116.1,145.1 117.9,144.4 119.8,143.7 121.7,143.0 123.6,142.3 125.5,141.6 127.4,141.0 129.3,140.3 131.2,139.7 133.1,139.1 135.0,138.6 136.9,138.0 138.8,137.5 140.7,137.0 142.6,136.4 144.5,136.0 146.3,135.5 148.2,135.0 150.1,134.6 152.0,134.2 153.9,133.8 155.8,133.4 157.7,133.0 159.6,132.6 161.5,132.3 163.4,131.9 165.3,131.6 167.2,131.3 169.1,131.0 171.0,130.8 172.9,130.5 174.7,130.2 176.6,130.0 178.5,129.8 180.4,129.6 182.3,129.4 184.2,129.2 186.1,129.0 188.0,128.9 189.9,128.7 191.8,128.6 193.7,128.5 195.6,128.4 197.5,128.3 199.4,128.2 201.3,128.1 203.1,128.1 205.0,128.0 206.9,128.0 208.8,128.0 210.7,127.9 212.6,127.9 214.5,127.9 216.4,127.9 218.3,128.0 220.2,128.0 222.1,128.0 224.0,128.1 225.9,128.1 227.8,128.2 229.7,128.3 231.5,128.4 233.4,128.5 235.3,128.6 237.2,128.7 239.1,128.8 241.0,128.9 242.9,129.1 244.8,129.2 246.7,129.4 248.6,129.5 250.5,129.7 252.4,129.9 254.3,130.0 256.2,130.2 258.1,130.4 259.9,130.6 261.8,130.8 263.7,131.0 265.6,131.2 267.5,131.4 269.4,131.7 271.3,131.9 273.2,132.1 275.1,132.4 277.0,132.6 278.9,132.8 280.8,133.1 282.7,133.4 284.6,133.6 286.5,133.9 288.3,134.1 290.2,134.4 292.1,134.7 294.0,135.0 295.9,135.2 297.8,135.5 299.7,135.8 301.6,136.1 303.5,136.4 305.4,136.7 307.3,136.9 309.2,137.2 311.1,137.5 313.0,137.8 314.9,138.1 316.7,138.4 318.6,138.7 320.5,139.0 322.4,139.3 324.3,139.6 326.2,139.9 328.1,140.2 330.0,140.5 331.9,140.8 333.8,141.1 335.7,141.4 337.6,141.7 339.5,142.0 341.4,142.3 343.3,142.6 345.1,142.9 347.0,143.1 348.9,143.4 350.8,143.7 352.7,144.0 354.6,144.3 356.5,144.5 358.4,144.8 360.3,145.1 362.2,145.4 364.1,145.6 366.0,145.9 367.9,146.1 369.8,146.4 371.7,146.6 373.5,146.9 375.4,147.1 377.3,147.3 379.2,147.6 381.1,147.8 383.0,148.0 384.9,148.2 386.8,148.4 388.7,148.6 390.6,148.8 392.5,149.0 394.4,149.2 396.3,149.4 398.2,149.6 400.1,149.7 401.9,149.9 403.8,150.0 405.7,150.2 407.6,150.3 409.5,150.4 411.4,150.6 413.3,150.7 415.2,150.8 417.1,150.9 419.0,151.0 420.9,151.0 422.8,151.1 424.7,151.2 426.6,151.2 428.5,151.3 430.3,151.3 432.2,151.3 434.1,151.3 436.0,151.3 437.9,151.3 439.8,151.3 441.7,151.3 443.6,151.2 445.5,151.2 447.4,151.1 449.3,151.1 451.2,151.0 453.1,150.9 455.0,150.8 456.9,150.7 458.7,150.5 460.6,150.4 462.5,150.2 464.4,150.1 466.3,149.9 468.2,149.7 470.1,149.5 472.0,149.3 473.9,149.0 475.8,148.8 477.7,148.5 479.6,148.3 481.5,148.0 483.4,147.7 485.3,147.4 487.1,147.0 489.0,146.7 490.9,146.3 492.8,145.9 494.7,145.6 496.6,145.1 498.5,144.7 500.4,144.3 502.3,143.8 504.2,143.4 506.1,142.9 508.0,142.4 509.9,141.8 511.8,141.3 513.7,140.8 515.5,140.2 517.4,139.6 519.3,139.0 521.2,138.4 523.1,137.7 525.0,137.1 526.9,136.4 528.8,135.7 530.7,135.0 532.6,134.2 534.5,133.5 536.4,132.7 538.3,131.9 540.2,131.1 542.1,130.3 543.9,129.4 545.8,128.6 547.7,127.7 549.6,126.8 551.5,125.8 553.4,124.9 555.3,123.9 557.2,122.9 559.1,121.9 561.0,120.8 562.9,119.8 564.8,118.7 566.7,117.6 568.6,116.5 570.5,115.3 572.3,114.2 574.2,113.0 576.1,111.8 578.0,110.5 579.9,109.3 581.8,108.0 583.7,106.7 585.6,105.3 587.5,104.0 589.4,102.6 591.3,101.2 593.2,99.8 595.1,98.3 597.0,96.8 598.9,95.3 600.7,93.8 602.6,92.3 604.5,90.7 606.4,89.1 608.3,87.5 610.2,85.8 612.1,84.1 614.0,82.4\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><polyline points=\"46.0,169.6 47.9,168.1 49.8,166.5 51.7,165.0 53.6,163.6 55.5,162.1 57.4,160.7 59.3,159.3 61.1,157.9 63.0,156.5 64.9,155.2 66.8,153.9 68.7,152.6 70.6,151.3 72.5,150.1 74.4,148.9 76.3,147.7 78.2,146.5 80.1,145.4 82.0,144.2 83.9,143.1 85.8,142.0 87.7,141.0 89.5,139.9 91.4,138.9 93.3,137.9 95.2,137.0 97.1,136.0 99.0,135.1 100.9,134.1 102.8,133.3 104.7,132.4 106.6,131.5 108.5,130.7 110.4,129.9 112.3,129.1 114.2,128.3 116.1,127.6 117.9,126.8 119.8,126.1 121.7,125.4 123.6,124.7 125.5,124.1 127.4,123.4 129.3,122.8 131.2,122.2 133.1,121.6 135.0,121.0 136.9,120.5 138.8,119.9 140.7,119.4 142.6,118.9 144.5,118.4 146.3,117.9 148.2,117.5 150.1,117.0 152.0,116.6 153.9,116.2 155.8,115.8 157.7,115.4 159.6,115.1 161.5,114.7 163.4,114.4 165.3,114.1 167.2,113.8 169.1,113.5 171.0,113.2 172.9,112.9 174.7,112.7 176.6,112.5 178.5,112.2 180.4,112.0 182.3,111.8 184.2,111.6 186.1,111.5 188.0,111.3 189.9,111.2 191.8,111.1 193.7,110.9 195.6,110.8 197.5,110.7 199.4,110.6 201.3,110.6 203.1,110.5 205.0,110.5 206.9,110.4 208.8,110.4 210.7,110.4 212.6,110.4 214.5,110.4 216.4,110.4 218.3,110.4 220.2,110.4 222.1,110.5 224.0,110.5 225.9,110.6 227.8,110.7 229.7,110.7 231.5,110.8 233.4,110.9 235.3,111.0 237.2,111.1 239.1,111.3 241.0,111.4 242.9,111.5 244.8,111.7 246.7,111.8 248.6,112.0 250.5,112.1 252.4,112.3 254.3,112.5 256.2,112.7 258.1,112.8 259.9,113.0 261.8,113.2 263.7,113.5 265.6,113.7 267.5,113.9 269.4,114.1 271.3,114.3 273.2,114.6 275.1,114.8 277.0,115.0 278.9,115.3 280.8,115.5 282.7,115.8 284.6,116.1 286.5,116.3 288.3,116.6 290.2,116.9 292.1,117.1 294.0,117.4 295.9,117.7 297.8,118.0 299.7,118.2 301.6,118.5 303.5,118.8 305.4,119.1 307.3,119.4 309.2,119.7 311.1,120.0 313.0,120.3 314.9,120.6 316.7,120.9 318.6,121.2 320.5,121.5 322.4,121.8 324.3,122.1 326.2,122.4 328.1,122.7 330.0,123.0 331.9,123.2 333.8,123.5 335.7,123.8 337.6,124.1 339.5,124.4 341.4,124.7 343.3,125.0 345.1,125.3 347.0,125.6 348.9,125.9 350.8,126.2 352.7,126.4 354.6,126.7 356.5,127.0 358.4,127.3 360.3,127.5 362.2,127.8 364.1,128.1 366.0,128.3 367.9,128.6 369.8,128.8 371.7,129.1 373.5,129.3 375.4,129.6 377.3,129.8 379.2,130.0 381.1,130.2 383.0,130.5 384.9,130.7 386.8,130.9 388.7,131.1 390.6,131.3 392.5,131.5 394.4,131.6 396.3,131.8 398.2,132.0 400.1,132.2 401.9,132.3 403.8,132.5 405.7,132.6 407.6,132.7 409.5,132.9 411.4,133.0 413.3,133.1 415.2,133.2 417.1,133.3 419.0,133.4 420.9,133.5 422.8,133.5 424.7,133.6 426.6,133.7 428.5,133.7 430.3,133.7 432.2,133.8 434.1,133.8 436.0,133.8 437.9,133.8 439.8,133.8 441.7,133.7 443.6,133.7 445.5,133.6 447.4,133.6 449.3,133.5 451.2,133.4 453.1,133.3 455.0,133.2 456.9,133.1 458.7,133.0 460.6,132.8 462.5,132.7 464.4,132.5 466.3,132.3 468.2,132.1 470.1,131.9 472.0,131.7 473.9,131.5 475.8,131.2 477.7,131.0 479.6,130.7 481.5,130.4 483.4,130.1 485.3,129.8 487.1,129.5 489.0,129.1 490.9,128.8 492.8,128.4 494.7,128.0 496.6,127.6 498.5,127.2 500.4,126.7 502.3,126.3 504.2,125.8 506.1,125.3 508.0,124.8 509.9,124.3 511.8,123.8 513.7,123.2 515.5,122.6 517.4,122.0 519.3,121.4 521.2,120.8 523.1,120.2 525.0,119.5 526.9,118.8 528.8,118.1 530.7,117.4 532.6,116.7 534.5,115.9 536.4,115.2 538.3,114.4 540.2,113.6 542.1,112.7 543.9,111.9 545.8,111.0 547.7,110.1 549.6,109.2 551.5,108.3 553.4,107.3 555.3,106.3 557.2,105.3 559.1,104.3 561.0,103.3 562.9,102.2 564.8,101.1 566.7,100.0 568.6,98.9 570.5,97.8 572.3,96.6 574.2,95.4 576.1,94.2 578.0,93.0 579.9,91.7 581.8,90.4 583.7,89.1 585.6,87.8 587.5,86.4 589.4,85.0 591.3,83.6 593.2,82.2 595.1,80.8 597.0,79.3 598.9,77.8 600.7,76.3 602.6,74.7 604.5,73.1 606.4,71.5 608.3,69.9 610.2,68.3 612.1,66.6 614.0,64.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><polyline points=\"46.0,163.8 47.9,162.2 49.8,160.7 51.7,159.2 53.6,157.7 55.5,156.2 57.4,154.8 59.3,153.4 61.1,152.0 63.0,150.7 64.9,149.3 66.8,148.0 68.7,146.7 70.6,145.5 72.5,144.2 74.4,143.0 76.3,141.8 78.2,140.7 80.1,139.5 82.0,138.4 83.9,137.3 85.8,136.2 87.7,135.1 89.5,134.1 91.4,133.1 93.3,132.1 95.2,131.1 97.1,130.1 99.0,129.2 100.9,128.3 102.8,127.4 104.7,126.5 106.6,125.7 108.5,124.8 110.4,124.0 112.3,123.2 114.2,122.5 116.1,121.7 117.9,121.0 119.8,120.2 121.7,119.5 123.6,118.9 125.5,118.2 127.4,117.6 129.3,116.9 131.2,116.3 133.1,115.7 135.0,115.2 136.9,114.6 138.8,114.1 140.7,113.5 142.6,113.0 144.5,112.5 146.3,112.1 148.2,111.6 150.1,111.2 152.0,110.8 153.9,110.3 155.8,110.0 157.7,109.6 159.6,109.2 161.5,108.9 163.4,108.5 165.3,108.2 167.2,107.9 169.1,107.6 171.0,107.3 172.9,107.1 174.7,106.8 176.6,106.6 178.5,106.4 180.4,106.2 182.3,106.0 184.2,105.8 186.1,105.6 188.0,105.5 189.9,105.3 191.8,105.2 193.7,105.1 195.6,105.0 197.5,104.9 199.4,104.8 201.3,104.7 203.1,104.7 205.0,104.6 206.9,104.6 208.8,104.5 210.7,104.5 212.6,104.5 214.5,104.5 216.4,104.5 218.3,104.6 220.2,104.6 222.1,104.6 224.0,104.7 225.9,104.7 227.8,104.8 229.7,104.9 231.5,105.0 233.4,105.1 235.3,105.2 237.2,105.3 239.1,105.4 241.0,105.5 242.9,105.7 244.8,105.8 246.7,106.0 248.6,106.1 250.5,106.3 252.4,106.4 254.3,106.6 256.2,106.8 258.1,107.0 259.9,107.2 261.8,107.4 263.7,107.6 265.6,107.8 267.5,108.0 269.4,108.3 271.3,108.5 273.2,108.7 275.1,109.0 277.0,109.2 278.9,109.4 280.8,109.7 282.7,109.9 284.6,110.2 286.5,110.5 288.3,110.7 290.2,111.0 292.1,111.3 294.0,111.5 295.9,111.8 297.8,112.1 299.7,112.4 301.6,112.7 303.5,113.0 305.4,113.2 307.3,113.5 309.2,113.8 311.1,114.1 313.0,114.4 314.9,114.7 316.7,115.0 318.6,115.3 320.5,115.6 322.4,115.9 324.3,116.2 326.2,116.5 328.1,116.8 330.0,117.1 331.9,117.4 333.8,117.7 335.7,118.0 337.6,118.3 339.5,118.6 341.4,118.9 343.3,119.2 345.1,119.4 347.0,119.7 348.9,120.0 350.8,120.3 352.7,120.6 354.6,120.9 356.5,121.1 358.4,121.4 360.3,121.7 362.2,121.9 364.1,122.2 366.0,122.5 367.9,122.7 369.8,123.0 371.7,123.2 373.5,123.5 375.4,123.7 377.3,123.9 379.2,124.2 381.1,124.4 383.0,124.6 384.9,124.8 386.8,125.0 388.7,125.2 390.6,125.4 392.5,125.6 394.4,125.8 396.3,126.0 398.2,126.1 400.1,126.3 401.9,126.5 403.8,126.6 405.7,126.8 407.6,126.9 409.5,127.0 411.4,127.1 413.3,127.3 415.2,127.4 417.1,127.5 419.0,127.5 420.9,127.6 422.8,127.7 424.7,127.8 426.6,127.8 428.5,127.9 430.3,127.9 432.2,127.9 434.1,127.9 436.0,127.9 437.9,127.9 439.8,127.9 441.7,127.9 443.6,127.8 445.5,127.8 447.4,127.7 449.3,127.7 451.2,127.6 453.1,127.5 455.0,127.4 456.9,127.3 458.7,127.1 460.6,127.0 462.5,126.8 464.4,126.7 466.3,126.5 468.2,126.3 470.1,126.1 472.0,125.9 473.9,125.6 475.8,125.4 477.7,125.1 479.6,124.9 481.5,124.6 483.4,124.3 485.3,124.0 487.1,123.6 489.0,123.3 490.9,122.9 492.8,122.5 494.7,122.1 496.6,121.7 498.5,121.3 500.4,120.9 502.3,120.4 504.2,120.0 506.1,119.5 508.0,119.0 509.9,118.4 511.8,117.9 513.7,117.3 515.5,116.8 517.4,116.2 519.3,115.6 521.2,115.0 523.1,114.3 525.0,113.7 526.9,113.0 528.8,112.3 530.7,111.6 532.6,110.8 534.5,110.1 536.4,109.3 538.3,108.5 540.2,107.7 542.1,106.9 543.9,106.0 545.8,105.1 547.7,104.3 549.6,103.3 551.5,102.4 553.4,101.5 555.3,100.5 557.2,99.5 559.1,98.5 561.0,97.4 562.9,96.4 564.8,95.3 566.7,94.2 568.6,93.1 570.5,91.9 572.3,90.8 574.2,89.6 576.1,88.3 578.0,87.1 579.9,85.9 581.8,84.6 583.7,83.3 585.6,81.9 587.5,80.6 589.4,79.2 591.3,77.8 593.2,76.4 595.1,74.9 597.0,73.4 598.9,71.9 600.7,70.4 602.6,68.9 604.5,67.3 606.4,65.7 608.3,64.1 610.2,62.4 612.1,60.7 614.0,59.0\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.6\"/><polyline points=\"46.0,146.2 47.9,144.7 49.8,143.1 51.7,141.6 53.6,140.1 55.5,138.7 57.4,137.3 59.3,135.9 61.1,134.5 63.0,133.1 64.9,131.8 66.8,130.5 68.7,129.2 70.6,127.9 72.5,126.7 74.4,125.5 76.3,124.3 78.2,123.1 80.1,122.0 82.0,120.8 83.9,119.7 85.8,118.6 87.7,117.6 89.5,116.5 91.4,115.5 93.3,114.5 95.2,113.5 97.1,112.6 99.0,111.7 100.9,110.7 102.8,109.8 104.7,109.0 106.6,108.1 108.5,107.3 110.4,106.5 112.3,105.7 114.2,104.9 116.1,104.1 117.9,103.4 119.8,102.7 121.7,102.0 123.6,101.3 125.5,100.7 127.4,100.0 129.3,99.4 131.2,98.8 133.1,98.2 135.0,97.6 136.9,97.0 138.8,96.5 140.7,96.0 142.6,95.5 144.5,95.0 146.3,94.5 148.2,94.1 150.1,93.6 152.0,93.2 153.9,92.8 155.8,92.4 157.7,92.0 159.6,91.7 161.5,91.3 163.4,91.0 165.3,90.7 167.2,90.4 169.1,90.1 171.0,89.8 172.9,89.5 174.7,89.3 176.6,89.0 178.5,88.8 180.4,88.6 182.3,88.4 184.2,88.2 186.1,88.1 188.0,87.9 189.9,87.8 191.8,87.6 193.7,87.5 195.6,87.4 197.5,87.3 199.4,87.2 201.3,87.2 203.1,87.1 205.0,87.1 206.9,87.0 208.8,87.0 210.7,87.0 212.6,87.0 214.5,87.0 216.4,87.0 218.3,87.0 220.2,87.0 222.1,87.1 224.0,87.1 225.9,87.2 227.8,87.3 229.7,87.3 231.5,87.4 233.4,87.5 235.3,87.6 237.2,87.7 239.1,87.8 241.0,88.0 242.9,88.1 244.8,88.3 246.7,88.4 248.6,88.6 250.5,88.7 252.4,88.9 254.3,89.1 256.2,89.3 258.1,89.4 259.9,89.6 261.8,89.8 263.7,90.0 265.6,90.3 267.5,90.5 269.4,90.7 271.3,90.9 273.2,91.2 275.1,91.4 277.0,91.6 278.9,91.9 280.8,92.1 282.7,92.4 284.6,92.7 286.5,92.9 288.3,93.2 290.2,93.4 292.1,93.7 294.0,94.0 295.9,94.3 297.8,94.6 299.7,94.8 301.6,95.1 303.5,95.4 305.4,95.7 307.3,96.0 309.2,96.3 311.1,96.6 313.0,96.9 314.9,97.2 316.7,97.5 318.6,97.8 320.5,98.1 322.4,98.4 324.3,98.6 326.2,98.9 328.1,99.2 330.0,99.5 331.9,99.8 333.8,100.1 335.7,100.4 337.6,100.7 339.5,101.0 341.4,101.3 343.3,101.6 345.1,101.9 347.0,102.2 348.9,102.5 350.8,102.7 352.7,103.0 354.6,103.3 356.5,103.6 358.4,103.9 360.3,104.1 362.2,104.4 364.1,104.7 366.0,104.9 367.9,105.2 369.8,105.4 371.7,105.7 373.5,105.9 375.4,106.1 377.3,106.4 379.2,106.6 381.1,106.8 383.0,107.0 384.9,107.3 386.8,107.5 388.7,107.7 390.6,107.9 392.5,108.1 394.4,108.2 396.3,108.4 398.2,108.6 400.1,108.8 401.9,108.9 403.8,109.1 405.7,109.2 407.6,109.3 409.5,109.5 411.4,109.6 413.3,109.7 415.2,109.8 417.1,109.9 419.0,110.0 420.9,110.1 422.8,110.1 424.7,110.2 426.6,110.3 428.5,110.3 430.3,110.3 432.2,110.4 434.1,110.4 436.0,110.4 437.9,110.4 439.8,110.3 441.7,110.3 443.6,110.3 445.5,110.2 447.4,110.2 449.3,110.1 451.2,110.0 453.1,109.9 455.0,109.8 456.9,109.7 458.7,109.6 460.6,109.4 462.5,109.3 464.4,109.1 466.3,108.9 468.2,108.7 470.1,108.5 472.0,108.3 473.9,108.1 475.8,107.8 477.7,107.6 479.6,107.3 481.5,107.0 483.4,106.7 485.3,106.4 487.1,106.1 489.0,105.7 490.9,105.4 492.8,105.0 494.7,104.6 496.6,104.2 498.5,103.8 500.4,103.3 502.3,102.9 504.2,102.4 506.1,101.9 508.0,101.4 509.9,100.9 511.8,100.3 513.7,99.8 515.5,99.2 517.4,98.6 519.3,98.0 521.2,97.4 523.1,96.8 525.0,96.1 526.9,95.4 528.8,94.7 530.7,94.0 532.6,93.3 534.5,92.5 536.4,91.7 538.3,91.0 540.2,90.1 542.1,89.3 543.9,88.5 545.8,87.6 547.7,86.7 549.6,85.8 551.5,84.9 553.4,83.9 555.3,82.9 557.2,81.9 559.1,80.9 561.0,79.9 562.9,78.8 564.8,77.7 566.7,76.6 568.6,75.5 570.5,74.4 572.3,73.2 574.2,72.0 576.1,70.8 578.0,69.6 579.9,68.3 581.8,67.0 583.7,65.7 585.6,64.4 587.5,63.0 589.4,61.6 591.3,60.2 593.2,58.8 595.1,57.4 597.0,55.9 598.9,54.4 600.7,52.9 602.6,51.3 604.5,49.7 606.4,48.1 608.3,46.5 610.2,44.8 612.1,43.2 614.0,41.5\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"46\" y1=\"127.926\" x2=\"614\" y2=\"127.926\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><circle cx=\"213.059\" cy=\"127.926\" r=\"3.4\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><circle cx=\"435.804\" cy=\"127.926\" r=\"3.4\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><text x=\"213.059\" y=\"147.926\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">x = -2</text><text x=\"474.784\" y=\"147.926\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">x = 0</text><text x=\"330\" y=\"238\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">lambda = -4 red, -1 blue, 0 green; -6 and 3 grey</text><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">the turning points never move; only the curve shifts</text></g></svg>",
+        "caption": "Five members of the family. The turning points are fixed at x = -2 and x = 0 for every value of the parameter."
+      },
+      "question": "A family of cubic polynomials is defined by $f_{\\\\lambda}(x) = x^3 + 3x^2 + \\\\lambda$, where $\\\\lambda$ is a real parameter.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that if $f_{\\\\lambda}$ has a repeated root at $x = r$, then $r$ must also be a root of $f_{\\\\lambda}'$, and hence show that the only possible values of $r$ are $0$ and $-2$."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the two values of $\\\\lambda$ for which $f_{\\\\lambda}$ has a repeated root, and factorise $f_{\\\\lambda}$ completely in each case."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the set of values of $\\\\lambda$ for which $f_{\\\\lambda}$ has three distinct real roots, justifying both ends of the interval."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Taking $\\\\lambda = -1$, determine the sum and the product of the three roots, and show that the roots lie in the intervals $(-3, -2)$, $(-1, 0)$ and $(0, 1)$ respectively."
+        }
+      ],
+      "answer": "(a) If $r$ is a repeated root then $f_{\\\\lambda}(x) = (x - r)^2(ax + b)$ for some constants $a$ and $b$ (M1). Differentiating by the product rule gives $f_{\\\\lambda}'(x) = 2(x - r)(ax + b) + a(x - r)^2$ (M1), which contains a factor $(x - r)$, so $f_{\\\\lambda}'(r) = 0$ (A1). Here $f_{\\\\lambda}'(x) = 3x^2 + 6x = 3x(x + 2)$, which does not involve $\\\\lambda$ at all, so $3r(r + 2) = 0$ and $r = 0$ or $r = -2$ (A1).\\n\\n(b) For a repeated root the curve must touch the axis at a turning point, so $f_{\\\\lambda}(r) = 0$ at one of those two values (M1). At $r = 0$: $f_{\\\\lambda}(0) = \\\\lambda$, so $\\\\lambda = 0$ (A1), giving $x^3 + 3x^2 = x^2(x + 3)$ (A1). At $r = -2$: $f_{\\\\lambda}(-2) = -8 + 12 + \\\\lambda = 4 + \\\\lambda$, so $\\\\lambda = -4$ (M1), giving $x^3 + 3x^2 - 4 = (x + 2)^2(x - 1)$ (A1). The two values are $\\\\lambda = 0$ and $\\\\lambda = -4$.\\n\\n(c) The turning points are at $x = -2$ with value $4 + \\\\lambda$ and at $x = 0$ with value $\\\\lambda$ (M1). A cubic with positive leading coefficient has three distinct real roots exactly when its local maximum is above the axis and its local minimum is below it, so we need $4 + \\\\lambda > 0$ and $\\\\lambda < 0$ simultaneously (M1). That is $-4 < \\\\lambda < 0$ (A1). At either endpoint the inequality becomes an equality and two roots coincide, which is why both ends are open.\\n\\n(d) For $\\\\lambda = -1$ the equation is $x^3 + 3x^2 + 0x - 1 = 0$. Comparing with $x^3 + ax^2 + bx + c$: the sum of the roots is $-a = -3$ (M1) and the product is $-c = 1$ (A1). For the intervals, evaluate $f_{-1}(-3) = -27 + 27 - 1 = -1 < 0$ and $f_{-1}(-2) = -8 + 12 - 1 = 3 > 0$, so a root lies in $(-3, -2)$ by the intermediate value theorem (M1); $f_{-1}(-1) = -1 + 3 - 1 = 1 > 0$ against $f_{-1}(0) = -1 < 0$ puts a root in $(-1, 0)$; and $f_{-1}(0) = -1 < 0$ against $f_{-1}(1) = 1 + 3 - 1 = 3 > 0$ puts a root in $(0, 1)$ (A1). The three roots are approximately -2.879, -0.6527 and 0.5321.",
+      "markscheme_notes": "In (a) accept any correct justification that a repeated root of a polynomial is a root of its derivative, including an argument from the factor theorem applied to the factorised form; the product-rule version is the cleanest but is not required. The observation that the derivative is free of the parameter is the mark that separates candidates who have seen the structure from those who have not, so make sure it is stated rather than merely used. In (b) award the two values independently: a candidate who finds only lambda equals zero should still earn full credit for that half, and the factorisation marks follow the value found. Do not penalise a candidate who verifies a factorisation by expansion rather than by long division. In (c) both inequalities must appear for the final mark; a candidate who writes only lambda less than zero, or only lambda greater than minus four, has found half the condition and should be told which half is missing. Note that the endpoints are excluded precisely because the roots cease to be distinct there, and a candidate who writes closed intervals has misunderstood the word distinct. In (d) the sum and product follow from comparing coefficients and do not require the roots to be known, so credit them even if the bracketing work is wrong. Where a candidate has used a graphical calculator to locate the roots, accept decimal values to three significant figures and do not insist on the sign-change argument, but withhold the reasoning mark if no reason is given for believing there are exactly three.",
+      "explanation": "The whole item turns on one fact that is easy to state and easy to forget: a repeated root of a polynomial is a root of its derivative. That single observation converts a question about a parameter - which looks like it needs the discriminant of a cubic, a result no syllabus contains - into a question about two fixed numbers. Because the parameter appears only in the constant term, the derivative does not see it, so the turning points are pinned at $x = 0$ and $x = -2$ for every member of the family. Varying $\\\\lambda$ slides the whole curve vertically past those two fixed points, and a double root occurs exactly when one of them lands on the axis.\\\\n\\nThat framing also hands over part (c) without any further work. Three distinct real roots need the local maximum above the axis and the local minimum below it, and since both turning values are known explicitly - $4 + \\\\lambda$ and $\\\\lambda$ - the condition is just the conjunction of two inequalities. The conjunction is the point. Candidates routinely produce one inequality and treat it as the answer, and here either one alone is wrong by a wide margin: $\\\\lambda < 0$ admits every large negative value, where the curve sits entirely below its own local maximum and has a single root.\\\\n\\nPart (d) is there to make the abstract concrete. At $\\\\lambda = -1$ the three roots really are there, and the coefficient comparison gives their sum and product without solving anything - a reminder that the roots of a polynomial carry information that is accessible before the roots themselves are. The bracketing argument is worth insisting on because it is the only way to prove existence without a formula, and it generalises to equations no formula will ever crack. It is also the habit that separates a sketch from a proof: a graph suggests where a root is, whereas a sign change over a stated interval establishes that one is there.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 2.12 bullets on polynomial graphs and the relation between roots and coefficients, with the parameter placed in the constant term so that the turning points are parameter-free and two distinct parameter values produce a repeated root.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.024,
+        "nearest_bank_id": "MATH_AAHL_P1_2015May_TZ2_q04",
+        "max_internal_similarity": 0.035,
+        "max_approach_similarity": 0.182,
+        "nearest_approach_id": "MATH-AHL2.12-201",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL2.12-201"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "a repeated root of a polynomial is a root of its derivative",
+          "the derivative here is parameter-free, so only 0 and -2 are candidates",
+          "substitute each candidate into f to get the two parameter values",
+          "three distinct real roots need the local maximum above and the local minimum below"
+        ],
+        "method": "The repeated-root condition is derived from the derivative and both solutions substituted back and factorised by expansion; the three-real-root window is checked by evaluating both turning values inside and outside it; and the root sum and product at lambda = -1 are compared against the coefficients and against numerically located roots.",
+        "assertions": [
+          "approx(3 * 0.0 ** 2 + 6 * 0.0, 0.0, 1e-12)",
+          "approx(3 * (-2.0) ** 2 + 6 * (-2.0), 0.0, 1e-12)",
+          "approx(0.0 ** 3 + 3 * 0.0 ** 2 + 0.0, 0.0, 1e-12)",
+          "approx((-2.0) ** 3 + 3 * (-2.0) ** 2 + (-4.0), 0.0, 1e-12)",
+          "approx(0.0 ** 3 + 3 * 0.0 ** 2 + (-4.0), -4.0, 1e-12)",
+          "approx((-2.0) ** 3 + 3 * (-2.0) ** 2 + 0.0, 4.0, 1e-12)",
+          "all(4 + lam > 0 and lam < 0 for lam in [-3.9, -3.0, -2.0, -1.0, -0.1])",
+          "not any(4 + lam > 0 and lam < 0 for lam in [-6.0, -4.0, -4.1, 0.0, 0.5, 5.0])",
+          "approx(-2.879385241571817 ** 3 + 3 * (-2.879385241571817) ** 2 - 1, 0.0, 1e-6)",
+          "approx(-0.6527036446661394 ** 3 + 3 * (-0.6527036446661394) ** 2 - 1, 0.0, 1e-6)",
+          "approx(0.532088886237956 ** 3 + 3 * (0.532088886237956) ** 2 - 1, 0.0, 1e-6)",
+          "approx(-2.879385241571817 + -0.6527036446661394 + 0.532088886237956, -3.0, 1e-9)",
+          "approx(-2.879385241571817 * -0.6527036446661394 * 0.532088886237956, 1.0, 1e-9)",
+          "approx(-2.879385241571817 * -0.6527036446661394 + -0.6527036446661394 * 0.532088886237956 + -2.879385241571817 * 0.532088886237956, 0.0, 1e-9)",
+          "(-3.0) ** 3 + 3 * (-3.0) ** 2 - 1 < 0",
+          "(-2.0) ** 3 + 3 * (-2.0) ** 2 - 1 > 0",
+          "(-1.0) ** 3 + 3 * (-1.0) ** 2 - 1 > 0",
+          "0.0 ** 3 + 3 * 0.0 ** 2 - 1 < 0",
+          "1.0 ** 3 + 3 * 1.0 ** 2 - 1 > 0"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-30",
+      "updated_at": "2026-09-30"
+    },
+    {
+      "id": "MATH-AHL1.13-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 1.13 (The polar form of a complex number, De Moivre's theorem, and the representation of powers and roots on an Argand diagram)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "AHL 1.13 Polar form and De Moivre's theorem",
+      "paper": "P1",
+      "section": null,
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "The complex number is written with its real and imaginary parts in the opposite order to the polar convention, so the angle printed in the definition - seventy-five degrees - is the complement of the argument rather than the argument itself. Every later part inherits the error, and because both the right and the wrong answer are tidy exact surds, neither looks wrong.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Read the argument straight off the definition as seventy-five degrees, because that is the angle written down, then apply De Moivre to get three hundred and seventy-five degrees and reduce modulo three hundred and sixty to fifteen.",
+        "failure_point": "The sine of seventy-five degrees is the cosine of fifteen, and the cosine of seventy-five is the sine of fifteen, so the number as written is the cosine of fifteen plus i times the sine of fifteen. Its argument is fifteen degrees, and its fifth power has argument seventy-five.",
+        "wrong_answer": "The fifth power comes out equal to the original number, which is the surest possible sign that something has gone wrong: a number of modulus one cannot satisfy z to the fifth equals z unless it is a fourth root of unity, and fifteen degrees is not one."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Determine",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An Argand diagram: z sits at fifteen degrees on the unit circle while its fifth power sits at seventy-five degrees\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><circle cx=\"300\" cy=\"132\" r=\"88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.3\"/><line x1=\"188\" y1=\"132\" x2=\"412\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"1.3\"/><line x1=\"300\" y1=\"28\" x2=\"300\" y2=\"236\" stroke=\"#1e293b\" stroke-width=\"1.3\"/><line x1=\"300\" y1=\"132\" x2=\"322.776\" y2=\"46.9985\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><line x1=\"300\" y1=\"132\" x2=\"385.001\" y2=\"109.224\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><circle cx=\"385.001\" cy=\"109.224\" r=\"3.4\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"322.776\" cy=\"46.9985\" r=\"3.4\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"419.001\" y=\"113.224\" text-anchor=\"start\" font-size=\"10\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">z, arg 15 degrees</text><text x=\"348.776\" y=\"44.9985\" text-anchor=\"start\" font-size=\"10\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">z to the fifth, arg 75 degrees</text><circle cx=\"300\" cy=\"132\" r=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><text x=\"418\" y=\"136\" text-anchor=\"start\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">Re</text><text x=\"292\" y=\"42\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">Im</text><text x=\"330\" y=\"236\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">the angle written in the definition is 75; the argument is 15</text><text x=\"330\" y=\"24\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">fifth power: the two components exchange places</text></g></svg>",
+        "caption": "On the unit circle, z sits at 15 degrees and its fifth power sits at 75 degrees."
+      },
+      "question": "Let $z = \\\\sin 75^{\\\\circ} + i\\\\cos 75^{\\\\circ}$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that $|z| = 1$ and determine the argument of $z$, giving your answer in degrees."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine $z^5$ in exact Cartesian form $a + bi$, where $a$ and $b$ are written in terms of surds."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the exact value of $z^5 + z^{-5}$."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the smallest positive integer $n$ for which $z^n + z^{-n} = -\\\\sqrt{3}$."
+        }
+      ],
+      "answer": "(a) $|z|^2 = \\\\sin^2 75^{\\\\circ} + \\\\cos^2 75^{\\\\circ} = 1$ by the Pythagorean identity, so $|z| = 1$ (M1)(A1). For the argument, use the complementary-angle identities $\\\\sin 75^{\\\\circ} = \\\\cos 15^{\\\\circ}$ and $\\\\cos 75^{\\\\circ} = \\\\sin 15^{\\\\circ}$ (M1), so $z = \\\\cos 15^{\\\\circ} + i\\\\sin 15^{\\\\circ}$ and $\\\\arg z = 15^{\\\\circ}$ (A1). It is not $75^{\\\\circ}$: that is the angle appearing in the definition, and it is the complement of the argument.\\n\\n(b) By De Moivre's theorem, $z^5 = \\\\cos(5 \\\\times 15^{\\\\circ}) + i\\\\sin(5 \\\\times 15^{\\\\circ}) = \\\\cos 75^{\\\\circ} + i\\\\sin 75^{\\\\circ}$ (M1)(A1). Using the exact values $\\\\cos 75^{\\\\circ} = \\\\frac{\\\\sqrt6 - \\\\sqrt2}{4}$ and $\\\\sin 75^{\\\\circ} = \\\\frac{\\\\sqrt6 + \\\\sqrt2}{4}$ (M1), we get $z^5 = \\\\frac{\\\\sqrt6 - \\\\sqrt2}{4} + i\\\\frac{\\\\sqrt6 + \\\\sqrt2}{4}$, which is approximately 0.2588 + 0.9659$i$ (A1). Note that this is $z$ with its two components exchanged.\\n\\n(c) Since $|z| = 1$ we have $z^{-1} = \\\\overline{z}$, so $z^{-5} = \\\\cos 75^{\\\\circ} - i\\\\sin 75^{\\\\circ}$ (M1). Adding cancels the imaginary parts: $z^5 + z^{-5} = 2\\\\cos 75^{\\\\circ}$ (M1) $= \\\\frac{\\\\sqrt6 - \\\\sqrt2}{2}$, which is approximately 0.5176 (A1).\\n\\n(d) In general $z^n = \\\\cos(15n^{\\\\circ}) + i\\\\sin(15n^{\\\\circ})$ and $z^{-n} = \\\\cos(15n^{\\\\circ}) - i\\\\sin(15n^{\\\\circ})$, so $z^n + z^{-n} = 2\\\\cos(15n^{\\\\circ})$ (M1). Setting this equal to $-\\\\sqrt3$ gives $\\\\cos(15n^{\\\\circ}) = -\\\\frac{\\\\sqrt3}{2}$ (M1), so $15n \\\\equiv 150$ or $210$ modulo $360$ (M1). The positive solutions are $n = 10, 14, 34, 38, \\\\ldots$ and the smallest is $n = 10$ (A1). Check: $15 \\\\times 10 = 150^{\\\\circ}$ and $2\\\\cos 150^{\\\\circ} = -\\\\sqrt3$.\\n\\nA check on the earlier parts costs nothing. The answer to (b) contains the same two surds as $z$ itself but in the opposite order, which is exactly what the geometry predicts: raising to the fifth power carries the argument from $15^{\\\\circ}$ to $75^{\\\\circ}$, and the cosine and sine of complementary angles are exchanged. Had the argument been read as $75^{\\\\circ}$, the fifth power would have returned $z$ unchanged, which is impossible for a number whose argument is not a multiple of $90^{\\\\circ}$.\\n\\nFor completeness, the argument can also be recovered directly from the components without spotting the complementary-angle identity: $\\\\tan(\\\\arg z) = \\\\frac{\\\\cos 75^{\\\\circ}}{\\\\sin 75^{\\\\circ}} = \\\\cot 75^{\\\\circ} = \\\\tan 15^{\\\\circ}$, and since both components are positive the number lies in the first quadrant, so the argument is $15^{\\\\circ}$ rather than $195^{\\\\circ}$.",
+      "markscheme_notes": "Part (a) is where the item is won or lost, and it should be marked strictly: a candidate who reports an argument of seventy-five degrees has misread the number and earns nothing here, though follow-through credit should then be given throughout for correct De Moivre work on their (wrong) argument - deduct once, not four times. Insist on an explicit justification that the modulus is one; stating it because the coefficients look familiar is not enough. The complementary-angle step must be written down rather than assumed. In (b) exact surds are required, so a decimal answer alone loses the final mark even if correct; award the method marks for a correct De Moivre statement regardless. Candidates who obtain the original number as their answer to (b) should be told that this is the signature of the wrong argument, since it would make z a fourth root of unity. In (c) accept any route to twice the cosine, including writing both numbers out in full and adding. In (d) the general identity should be established rather than guessed, and the congruence must be solved properly: candidates who simply try successive integers earn the final mark but not the method marks, and those who report only n equals fourteen have missed the smaller solution. Expect a handful of candidates to give n equals twelve, having noticed that twice the cosine of one hundred and eighty degrees is minus two and worked backwards from a familiar value instead of from the equation; that is a near-miss worth one method mark at most.",
+      "explanation": "This item is a trap with a single hinge, and the hinge is worth naming. The polar form of a complex number is $\\\\cos\\\\theta + i\\\\sin\\\\theta$ - cosine first, sine second. The number given here is written sine first, cosine second, which is precisely the order that produces the complementary angle. Nothing about the number is exotic; only the presentation is inverted. Because $\\\\sin 75^{\\\\circ}$ and $\\\\cos 75^{\\\\circ}$ swap roles with $\\\\cos 15^{\\\\circ}$ and $\\\\sin 15^{\\\\circ}$, the visible angle and the actual argument are partners summing to ninety degrees.\\\\n\\nWhat makes the trap dangerous rather than trivial is that the wrong answer is also clean. Both $15^{\\\\circ}$ and $75^{\\\\circ}$ have exact surd cosines and sines, so a candidate who takes the argument to be $75^{\\\\circ}$ obtains $z^5 = \\\\cos 375^{\\\\circ} + i\\\\sin 375^{\\\\circ} = \\\\cos 15^{\\\\circ} + i\\\\sin 15^{\\\\circ}$, which is $z$ itself. That is an absurdity, and it is worth teaching candidates to look for it: a number of modulus one satisfying $z^5 = z$ must satisfy $z^4 = 1$, so its argument must be a multiple of $90^{\\\\circ}$. Fifteen is not. The check takes four seconds and catches the error every time.\\\\n\\nParts (c) and (d) then build the general principle that makes all of this useful. Conjugates on the unit circle are reciprocals, so $z^n + z^{-n}$ is always twice a cosine - a real number built from a complex one. That identity is the standard bridge between Chebyshev polynomials and trigonometry, and it turns a question about powers of a complex number into a question about solving $\\\\cos(15n^{\\\\circ}) = -\\\\frac{\\\\sqrt3}{2}$, where the integer restriction on $n$ is what makes the answer ten rather than a continuum.\\n\\nThe broader habit is worth carrying away from an item like this. Before trusting an angle that has been read off an expression, reconstruct the number from it: write down $\\\\cos\\\\theta + i\\\\sin\\\\theta$ for the $\\\\theta$ you believe in and check that it reproduces the components you were given. The check is mechanical, takes seconds, and catches every instance of the swap - including the versions where the swap is hidden inside a modulus, a multiplication, or a root of unity.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 1.13 bullets on polar form and De Moivre's theorem, with the real and imaginary parts deliberately exchanged so that the printed angle is the complement of the argument, and with seventy-five chosen so that five times fifteen lands back on a standard angle.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.03,
+        "nearest_bank_id": "MATH_AAHL_P2_2018May_TZ2_q01",
+        "max_internal_similarity": 0.045,
+        "max_approach_similarity": 0.145,
+        "nearest_approach_id": "MATH-AHL3.17-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL1.12-001"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "use the complementary angle identities to rewrite z with cosine first",
+          "read the argument off as 15 degrees, not the 75 degrees printed",
+          "apply De Moivre to place the fifth power at 75 degrees",
+          "z to the n plus z to the minus n is twice the cosine of n times the argument",
+          "solve the congruence and take the smallest positive integer"
+        ],
+        "method": "The modulus and argument are checked numerically and the argument confirmed by an arctangent of the two components; the fifth power is computed directly as a complex power and compared term by term with the exact surds; and the final congruence is verified by scanning every positive integer in turn and confirming that ten is the first that works.",
+        "assertions": [
+          "approx(sin(radians(75)) ** 2 + cos(radians(75)) ** 2, 1.0, 1e-12)",
+          "approx(sin(radians(75)), cos(radians(15)), 1e-12)",
+          "approx(cos(radians(75)), sin(radians(15)), 1e-12)",
+          "approx(degrees(atan2(cos(radians(75)), sin(radians(75)))), 15.0, 1e-9)",
+          "approx(cos(radians(75)), (sqrt(6) - sqrt(2)) / 4, 1e-12)",
+          "approx(sin(radians(75)), (sqrt(6) + sqrt(2)) / 4, 1e-12)",
+          "approx(0.9659258262890682, 0.9659258262890683, 1e-12)",
+          "approx(0.2588190451025207, 0.25881904510252074, 1e-12)",
+          "approx(2 * cos(radians(75)), 0.5176380902050414, 1e-12)",
+          "approx(2 * cos(radians(150)), -sqrt(3), 1e-12)",
+          "approx(2 * cos(radians(15 * 10)), -sqrt(3), 1e-12)",
+          "not approx(2 * cos(radians(15 * 9)), -sqrt(3), 1e-9)",
+          "not approx(2 * cos(radians(15 * 11)), -sqrt(3), 1e-9)",
+          "approx(2 * cos(radians(15 * 14)), -sqrt(3), 1e-12)",
+          "approx(5 * 15.0, 75.0, 1e-12)",
+          "approx(5 * 75.0 - 360.0, 15.0, 1e-12)",
+          "approx(cos(radians(375)), cos(radians(15)), 1e-12)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-30",
+      "updated_at": "2026-09-30"
+    },
+    {
+      "id": "MATH-AHL3.10-801",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 3.10 (Compound angle identities, and the expression of $a\\\\cos x + b\\\\sin x$ in the forms $R\\\\cos(x \\\\pm \\\\alpha)$ and $R\\\\sin(x \\\\pm \\\\alpha)$)",
+      "topic": "Topic 3: Geometry and trigonometry",
+      "subtopic": "AHL 3.10 Compound angle identities and the R-alpha form",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 4,
+      "challenge_mechanism": "The standard method finds the maximum of the expression and the standard maximum is correct - for the whole real line. The interval then excludes it, so the extremum moves to an endpoint, and the closing part repeats the lesson one level up: the maxima of two functions occur at different points, so their sum cannot be maximal at either.",
+      "difficulty_evidence": {
+        "lever_type": "binding_constraint",
+        "naive_path": "Convert to the R-alpha form, read off the amplitude as the maximum, and report it without ever checking whether the angle that attains it lies inside the domain the question allows.",
+        "failure_point": "The maximum occurs where cos(x - alpha) = 1, that is at x = alpha = 67.4 degrees, which is outside the permitted interval. On a closed interval where the function is still increasing throughout, the largest value is at the right endpoint.",
+        "wrong_answer": "Reporting 13 on the interval from 0 to 30 degrees, against the true value of about 10.33 - an overestimate of roughly twenty-one per cent, and one that no amount of checking the algebra would catch."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Determine",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The curve five cos x plus twelve sin x on nought to ninety degrees, with the permitted interval nought to thirty shaded and the unconstrained maximum at sixty-seven degrees lying outside it\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"46\" y=\"46\" width=\"189.333\" height=\"158\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1\" rx=\"2\"/><line x1=\"46\" y1=\"204\" x2=\"614\" y2=\"204\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"46\" y1=\"204\" x2=\"46\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"46.0,147.6 47.9,146.9 49.8,146.2 51.7,145.5 53.6,144.7 55.5,144.0 57.4,143.3 59.3,142.6 61.1,141.9 63.0,141.3 64.9,140.6 66.8,139.9 68.7,139.2 70.6,138.5 72.5,137.8 74.4,137.1 76.3,136.4 78.2,135.8 80.1,135.1 82.0,134.4 83.9,133.7 85.8,133.1 87.7,132.4 89.5,131.7 91.4,131.0 93.3,130.4 95.2,129.7 97.1,129.1 99.0,128.4 100.9,127.7 102.8,127.1 104.7,126.4 106.6,125.8 108.5,125.1 110.4,124.5 112.3,123.8 114.2,123.2 116.1,122.6 117.9,121.9 119.8,121.3 121.7,120.6 123.6,120.0 125.5,119.4 127.4,118.8 129.3,118.1 131.2,117.5 133.1,116.9 135.0,116.3 136.9,115.7 138.8,115.1 140.7,114.4 142.6,113.8 144.5,113.2 146.3,112.6 148.2,112.0 150.1,111.4 152.0,110.8 153.9,110.2 155.8,109.7 157.7,109.1 159.6,108.5 161.5,107.9 163.4,107.3 165.3,106.7 167.2,106.2 169.1,105.6 171.0,105.0 172.9,104.5 174.7,103.9 176.6,103.3 178.5,102.8 180.4,102.2 182.3,101.7 184.2,101.1 186.1,100.6 188.0,100.0 189.9,99.5 191.8,99.0 193.7,98.4 195.6,97.9 197.5,97.4 199.4,96.8 201.3,96.3 203.1,95.8 205.0,95.3 206.9,94.8 208.8,94.3 210.7,93.7 212.6,93.2 214.5,92.7 216.4,92.2 218.3,91.7 220.2,91.2 222.1,90.8 224.0,90.3 225.9,89.8 227.8,89.3 229.7,88.8 231.5,88.4 233.4,87.9 235.3,87.4 237.2,87.0 239.1,86.5 241.0,86.0 242.9,85.6 244.8,85.1 246.7,84.7 248.6,84.2 250.5,83.8 252.4,83.4 254.3,82.9 256.2,82.5 258.1,82.1 259.9,81.6 261.8,81.2 263.7,80.8 265.6,80.4 267.5,80.0 269.4,79.6 271.3,79.1 273.2,78.7 275.1,78.3 277.0,78.0 278.9,77.6 280.8,77.2 282.7,76.8 284.6,76.4 286.5,76.0 288.3,75.7 290.2,75.3 292.1,74.9 294.0,74.6 295.9,74.2 297.8,73.8 299.7,73.5 301.6,73.1 303.5,72.8 305.4,72.5 307.3,72.1 309.2,71.8 311.1,71.4 313.0,71.1 314.9,70.8 316.7,70.5 318.6,70.2 320.5,69.8 322.4,69.5 324.3,69.2 326.2,68.9 328.1,68.6 330.0,68.3 331.9,68.0 333.8,67.8 335.7,67.5 337.6,67.2 339.5,66.9 341.4,66.6 343.3,66.4 345.1,66.1 347.0,65.9 348.9,65.6 350.8,65.3 352.7,65.1 354.6,64.9 356.5,64.6 358.4,64.4 360.3,64.1 362.2,63.9 364.1,63.7 366.0,63.5 367.9,63.2 369.8,63.0 371.7,62.8 373.5,62.6 375.4,62.4 377.3,62.2 379.2,62.0 381.1,61.8 383.0,61.6 384.9,61.4 386.8,61.3 388.7,61.1 390.6,60.9 392.5,60.8 394.4,60.6 396.3,60.4 398.2,60.3 400.1,60.1 401.9,60.0 403.8,59.8 405.7,59.7 407.6,59.6 409.5,59.4 411.4,59.3 413.3,59.2 415.2,59.0 417.1,58.9 419.0,58.8 420.9,58.7 422.8,58.6 424.7,58.5 426.6,58.4 428.5,58.3 430.3,58.2 432.2,58.1 434.1,58.1 436.0,58.0 437.9,57.9 439.8,57.8 441.7,57.8 443.6,57.7 445.5,57.7 447.4,57.6 449.3,57.6 451.2,57.5 453.1,57.5 455.0,57.4 456.9,57.4 458.7,57.4 460.6,57.3 462.5,57.3 464.4,57.3 466.3,57.3 468.2,57.3 470.1,57.3 472.0,57.3 473.9,57.3 475.8,57.3 477.7,57.3 479.6,57.3 481.5,57.3 483.4,57.4 485.3,57.4 487.1,57.4 489.0,57.5 490.9,57.5 492.8,57.5 494.7,57.6 496.6,57.6 498.5,57.7 500.4,57.8 502.3,57.8 504.2,57.9 506.1,58.0 508.0,58.0 509.9,58.1 511.8,58.2 513.7,58.3 515.5,58.4 517.4,58.5 519.3,58.6 521.2,58.7 523.1,58.8 525.0,58.9 526.9,59.0 528.8,59.1 530.7,59.3 532.6,59.4 534.5,59.5 536.4,59.7 538.3,59.8 540.2,59.9 542.1,60.1 543.9,60.2 545.8,60.4 547.7,60.6 549.6,60.7 551.5,60.9 553.4,61.1 555.3,61.2 557.2,61.4 559.1,61.6 561.0,61.8 562.9,62.0 564.8,62.2 566.7,62.4 568.6,62.6 570.5,62.8 572.3,63.0 574.2,63.2 576.1,63.4 578.0,63.6 579.9,63.9 581.8,64.1 583.7,64.3 585.6,64.6 587.5,64.8 589.4,65.0 591.3,65.3 593.2,65.5 595.1,65.8 597.0,66.1 598.9,66.3 600.7,66.6 602.6,66.9 604.5,67.1 606.4,67.4 608.3,67.7 610.2,68.0 612.1,68.3 614.0,68.6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><line x1=\"471.244\" y1=\"204\" x2=\"471.244\" y2=\"57.2857\" stroke=\"#dc2626\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/><line x1=\"46\" y1=\"57.2857\" x2=\"471.244\" y2=\"57.2857\" stroke=\"#dc2626\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/><circle cx=\"471.244\" cy=\"57.2857\" r=\"3.4\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"477.244\" y=\"49.2857\" text-anchor=\"start\" font-size=\"10\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">13 at 67.4 degrees</text><circle cx=\"235.333\" cy=\"87.4171\" r=\"3.4\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><text x=\"175.333\" y=\"107.417\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">10.33 at 30 degrees</text><line x1=\"235.333\" y1=\"204\" x2=\"235.333\" y2=\"46\" stroke=\"#059669\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\"/><text x=\"235.333\" y=\"218\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">30 degrees</text><text x=\"618\" y=\"218\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">x</text><text x=\"16\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">y</text><text x=\"330\" y=\"26\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">the peak is real, but it is not in the shaded region</text><text x=\"330\" y=\"240\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">shaded: the permitted interval from 0 to 30 degrees</text></g></svg>",
+        "caption": "The curve on 0 to 90 degrees. The permitted interval 0 to 30 degrees is shaded; the unconstrained maximum at 67.4 degrees falls outside it."
+      },
+      "question": "Let $f(x) = 5\\\\cos x + 12\\\\sin x$, where $x$ is measured in degrees.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that $f(x)$ can be written in the form $R\\\\cos(x - \\\\alpha)$ with $R > 0$ and $0 < \\\\alpha < 90^{\\\\circ}$, and determine the exact value of $R$ and the value of $\\\\alpha$ correct to three significant figures."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the maximum value of $f$ over all real $x$, and the smallest positive value of $x$ at which it occurs."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Suppose now that $x$ is restricted to $0^{\\\\circ} \\\\le x \\\\le 30^{\\\\circ}$. Determine the maximum value of $f$ on this interval, explaining why the answer to part (b) cannot be used."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "A second function is $g(x) = 12\\\\cos x + 5\\\\sin x$. Determine the maximum value of $f(x) + g(x)$ on $0^{\\\\circ} \\\\le x \\\\le 30^{\\\\circ}$, and explain why this is not the sum of the two individual maxima."
+        }
+      ],
+      "answer": "(a) Expand $R\\\\cos(x - \\\\alpha) = R\\\\cos x\\\\cos\\\\alpha + R\\\\sin x\\\\sin\\\\alpha$ using the compound angle identity (M1). Matching coefficients with $5\\\\cos x + 12\\\\sin x$ gives $R\\\\cos\\\\alpha = 5$ and $R\\\\sin\\\\alpha = 12$ (M1). Squaring and adding, $R^2 = 25 + 144 = 169$, so $R = 13$ exactly (A1). Dividing, $\\\\tan\\\\alpha = \\\\frac{12}{5}$, so $\\\\alpha = 67.38^{\\\\circ}$, which is 67.4 to three significant figures and lies in the required range (A1).\\n\\n(b) Since $f(x) = 13\\\\cos(x - \\\\alpha)$ and the cosine never exceeds $1$, the maximum value is $13$ (M1)(A1). It occurs when $\\\\cos(x - \\\\alpha) = 1$, that is at $x = \\\\alpha + 360k$, so the smallest positive such $x$ is 67.4$^{\\\\circ}$ (A1).\\n\\n(c) The maximum in (b) is attained at $x \\\\approx 67.4^{\\\\circ}$, which lies outside the interval $[0^{\\\\circ}, 30^{\\\\circ}]$ (M1), so it is not available. On that interval, $x - \\\\alpha$ runs from $-67.4^{\\\\circ}$ to $-37.4^{\\\\circ}$, over which the cosine is increasing throughout (M1), so $f$ is increasing on the whole interval and its largest value is at the right endpoint $x = 30^{\\\\circ}$ (M1). Hence $f(30^{\\\\circ}) = 5\\\\cos 30^{\\\\circ} + 12\\\\sin 30^{\\\\circ} = 5 \\\\times \\\\frac{\\\\sqrt3}{2} + 12 \\\\times \\\\frac12 = \\\\frac{5\\\\sqrt3}{2} + 6 \\\\approx 10.33$ (A1). Note that 5 at $x = 0^{\\\\circ}$ is smaller, and that $13$ would be an overestimate of about twenty-one per cent.\\n\\n(d) $f(x) + g(x) = 17\\\\cos x + 17\\\\sin x = 17(\\\\cos x + \\\\sin x)$ (M1), and $\\\\cos x + \\\\sin x = \\\\sqrt2\\\\cos(x - 45^{\\\\circ})$, so the sum is $17\\\\sqrt2\\\\cos(x - 45^{\\\\circ})$ (M1). Its unconstrained maximum is $17\\\\sqrt2 \\\\approx 24.04$ at $x = 45^{\\\\circ}$, again outside the interval, so the maximum on $[0^{\\\\circ}, 30^{\\\\circ}]$ is at $x = 30^{\\\\circ}$ (M1): $17(\\\\cos 30^{\\\\circ} + \\\\sin 30^{\\\\circ}) = 17 \\\\times \\\\frac{\\\\sqrt3 + 1}{2} \\\\approx 23.22$ (A1). This is not $13 + 13 = 26$ because the two individual maxima occur at different angles - $67.4^{\\\\circ}$ for $f$ and $22.6^{\\\\circ}$ for $g$ - and no single $x$ can be both. Equivalently, $\\\\cos(x - 67.4^{\\\\circ})$ and $\\\\cos(x - 22.6^{\\\\circ})$ cannot both equal $1$, because that would need $67.4^{\\\\circ}$ and $22.6^{\\\\circ}$ to differ by a multiple of $360^{\\\\circ}$.",
+      "markscheme_notes": "In (a) the exact value of R is thirteen and should be given as such; candidates who write thirteen point zero have understood and should not be penalised, but a rounded value obtained from a calculator display rather than from squaring and adding loses the method mark. Alpha must be given in degrees and must be consistent with both coefficient equations, so watch for candidates who quote the arctan of five over twelve by mistake - that is the complementary angle and gives the sine form instead. In (b) accept the maximum without further working if (a) is correct. In (c) the mark that matters is the observation that the stationary point is outside the interval; a candidate who evaluates both endpoints and picks the larger without saying why earns the arithmetic but not the reasoning, and should be prompted. In (d) credit any correct route to the combined expression, including differentiating the sum directly. The explanation is the point of the part and should be marked on its own: the observation that the two maxima occur at different angles is what is being looked for, and it should be credited even if the numerical value is wrong. Allow candidates to reach the combined value numerically from a calculator table in this part alone, since the reasoning rather than the surd manipulation is what is being tested; but require them to state where the combined peak sits, because a maximum quoted without its location cannot be checked against the interval at all.",
+      "explanation": "Every syllabus teaches the amplitude form and every candidate learns that the maximum of $a\\\\cos x + b\\\\sin x$ is $\\\\sqrt{a^2 + b^2}$. What is taught far less carefully is that this is a statement about the whole real line. The moment a domain is attached, the amplitude becomes an upper bound rather than an attained value, and the actual maximum is decided by the boundary. Here the gap is not cosmetic: thirteen against 10.33 is a twenty-one per cent overestimate, and it is an overestimate that no amount of re-checking the trigonometry will reveal, because the trigonometry is entirely correct.\\\\n\\nThe discipline worth forming is to treat the R-alpha form as producing two separate pieces of information - the amplitude, and the angle at which the amplitude is reached - and to check the second against the domain before reporting the first. On a closed interval a continuous function attains its bounds either at a stationary point inside or at an endpoint, and deciding which requires knowing where the stationary point is. If it is outside and the function is monotone across the interval, the endpoint wins.\\\\n\\nPart (d) is the same lesson in a second costume, and it is the one that bites in applications. The maximum of a sum is not the sum of the maxima unless the two are attained at the same point, and generically they are not. Here the two functions peak at $67.4^{\\\\circ}$ and $22.6^{\\\\circ}$ respectively, so the combined peak of 24.04 falls well short of the 26 that adding the separate maxima suggests. This is why a portfolio of assets is less risky than the sum of its parts, why two machines sharing a power supply never both draw their rated load at once, and why adding worst cases is always conservative: the worst case of each component happens at a different moment from the worst case of every other.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the AHL 3.10 bullet on expressing a cos x + b sin x in R-alpha form, with the domain restricted to nought to thirty degrees so that the unconstrained maximum at about sixty-seven degrees is excluded, and with a closing part where two maxima fall at different angles.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.028,
+        "nearest_bank_id": "MATH_AAHL_P1_2015May_TZ1_q06",
+        "max_internal_similarity": 0.016,
+        "max_approach_similarity": 0.099,
+        "nearest_approach_id": "MATH-AHL2.14-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL3.10-301"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "match coefficients with R cos(x minus alpha) to get R = 13",
+          "the maximum over the whole line is R, attained at x = alpha",
+          "check whether alpha lies inside the permitted interval",
+          "if it does not, the extremum sits at an endpoint",
+          "the maximum of a sum is not the sum of the maxima unless they coincide"
+        ],
+        "method": "The amplitude is checked against the square root of the sum of squares and the phase against both coefficient equations; the unconstrained maximum is confirmed at the phase angle and the constrained maximum is confirmed by evaluating the function at both endpoints of the interval and across a fine grid inside it; and the combined function is checked to peak short of the sum of the separate maxima.",
+        "assertions": [
+          "approx(hypot(5, 12), 13.0, 1e-12)",
+          "approx(13.0 * cos(radians(67.38013505195957)), 5.0, 1e-9)",
+          "approx(13.0 * sin(radians(67.38013505195957)), 12.0, 1e-9)",
+          "approx(degrees(atan2(12, 5)), 67.38013505195957, 1e-9)",
+          "approx(degrees(atan2(5, 12)), 22.61986494804043, 1e-9)",
+          "approx(5 * cos(radians(67.38013505195957)) + 12 * sin(radians(67.38013505195957)), 13.0, 1e-9)",
+          "approx(5 * cos(radians(30)) + 12 * sin(radians(30)), 10.330127018922193, 1e-9)",
+          "approx(5 * sqrt(3) / 2 + 6, 10.330127018922193, 1e-9)",
+          "10.330127018922193 > 5.0",
+          "10.330127018922193 < 13.0",
+          "all(5 * cos(radians(x)) + 12 * sin(radians(x)) <= 10.330127018922193 + 1e-9 for x in [0, 5, 10, 15, 20, 25, 30])",
+          "approx(13.0 * cos(radians(30 - 67.38013505195957)), 10.330127018922193, 1e-9)",
+          "approx(12 * cos(radians(30)) + 5 * sin(radians(30)), 12.892304845413264, 1e-9)",
+          "approx(17 * (cos(radians(30)) + sin(radians(30))), 23.222431864335455, 1e-9)",
+          "approx(17 * sqrt(2) * cos(radians(15)), 23.222431864335455, 1e-9)",
+          "approx(17 * sqrt(2), 24.041630560342618, 1e-9)",
+          "24.041630560342618 < 26.0",
+          "approx(26.0 - 24.041630560342618, 1.9583694396573819, 1e-9)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-30",
+      "updated_at": "2026-09-30"
+    }
+  ]
+}

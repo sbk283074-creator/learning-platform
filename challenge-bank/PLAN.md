@@ -19,13 +19,14 @@ items that carry a self-authored graph to 75 of 301 = 25%; Batch 26 took it to 8
 to 89 of 315 = 28.3%; Batch 28 to 94 of 320 = 29.4%; Batch 29 to 98 of 325 = 30.2%; Batch 30 to
 104 of 331 = 31.4%; Batch 31 took it to 110 of 337 = 32.6% and raised the bank-wide ratchet
 `FIGURE_COVERAGE_FLOOR` from 0.31 to **0.32** — the floor may rise and may never fall, so a later batch
-cannot quietly spend the coverage. Batch 32 took it to 112 of 339 = 33.0% and Batch 33 to
-**114 of 341 = 33.4%**, and **the floor has been left at 0.32 through both waves, deliberately**: raising
-it to 0.33 would leave only four plain-text items of headroom, and a ratchet that tight would fail a wave
-whose items genuinely do not need a drawing — which is the failure §0.1 forbids ("don't generate a graph
-for generating a graph"). The floor is still nearly double where it started (0.17), so it binds; it just
-does not dictate. No subject prints a gap: CS 52%, Physics 40%, Maths 23%, BM 21%, against a 15% target,
-and fifteen plain-text items of headroom remain (114/356 = 32.02% passes, 114/357 = 31.93% fails). Every figure is drawn by hand as a plain-Python SVG
+cannot quietly spend the coverage. Batch 32 took it to 112 of 339 = 33.0%; Batch 33 to
+**114 of 341 = 33.4%**; and the waves after those carried it to **188 of 427 = 44.0%** while the floor sat
+unmoved at 0.32. That was the wrong call, and Batch 42 corrected it: **the floor is reset to 0.44**, the
+measured share at 192 of 435 = 44.1%. A floor that a wave of plain-text items clears by eleven points is
+not a ratchet; "the floor may rise and may never fall" only means something when the floor is near the
+share. At 0.44 an eight-item wave with no figures at all fails (192/443 = 43.34%), while a wave that
+carries figures in the bank's own proportion passes. No subject prints a gap: CS 57%, Physics 54%,
+Maths 35%, BM 21%, against a 15% target. Every figure is drawn by hand as a plain-Python SVG
 string builder,
 most of them inline in the batch generator that wrote the item and the named set in
 `tools/make_figures.py`: no charting library, no plotting package, no
@@ -1545,8 +1546,12 @@ similarity score, and no BM item ships containing HL-only content.
     student working through the answer booklet would read the letter A twenty-five times in a row — the same
     class of defect the BPhO wave found, in a different bank. The spread is a fixed rotation applied in the
     assembler (**A6 B6 C7 D6** over the 25 questions), with a check that the letter stated in the answer
-    matches the keyed option, and the option texts, rationales and arithmetic are untouched. Whether the
-    existing fourteen should be redistributed too is a follow-up worth doing; it is noted in `STANDARD.md`.
+    matches the keyed option, and the option texts, rationales and arithmetic are untouched.
+    **The existing fourteen were redistributed on 2026-10-08**, once the letter-versus-key assertion had
+    been in place long enough to trust: `tools/redistribute_mcq_keys.py` transposes two options in each
+    question whose key is not already where it should be and transposes the same two letters in that
+    question's prose, 53 questions moved, A fell from 79/105 to 26/105 and the single-letter clusters from
+    14 to 0. The two ceilings were then reset to the measured state (0.80 → 0.27 and 14 → 0) so they bind.
   - **Two gates bit, both fixed at the item.** The `PHYS-B.3-501` distractor written as "0.2407 mol" was
     wrong physics, not wrong arithmetic: dividing by 900 K instead of 300 K gives **0.0267 mol** —
     a *smaller* answer, because a higher temperature means fewer moles for the same pV. 0.2407 mol is the
@@ -1715,7 +1720,9 @@ similarity score, and no BM item ships containing HL-only content.
   - **The ratchet moved again.** Coverage went **104/331 = 31.4% → 110/337 = 32.6%**, so
     `FIGURE_COVERAGE_FLOOR` moves **0.31 → 0.32**. That leaves **6 non-figure items of headroom**
     (110/343 = 32.07% still passes, 110/344 = 31.98% fails). **Maths is still the thinnest at 30/136 =
-    22%** and the only subject under 25%, so the next figure wave has its target.
+    22%** and the only subject under 25%, so the next figure wave has its target. *(Superseded by
+    Batch 42, which reset the floor to 0.44 once coverage had climbed to 44% and the 0.32 value could no
+    longer be tripped by a plain-text wave.)*
   - **The generator's own self-check caught two mechanical defects before the gate did.** The first run
     passed the generator and then failed all six items twice under `validate.py`:
     `difficulty_evidence.lever_type` was absent (the field is required and the taxonomy is closed), and
@@ -1908,14 +1915,136 @@ similarity score, and no BM item ships containing HL-only content.
     `tools/batch32/` and `tools/batch33/` generators, whose figures passed the older anchor-only
     test — they rendered clean when looked at, but the check that cleared them was weaker than this
     one.
+- **Batch 46 — DONE (12 items, 464 → 476; four per subject, all difficulty 4, all figure-bearing).**
+  Waves 42 and 43 were aimed by a measured gap in the bank's shape (figure coverage, then CS Paper 1
+  Section A). Batch 46 was aimed by the node table read one level down: which nodes carry several items
+  on one paper component and none on another, and which nodes carry no item whose difficulty is earned
+  at the level the node actually supports. Twelve briefs were cut from that reading, four per subject,
+  every one at difficulty 4 with a full `difficulty_evidence` block and a hand-authored SVG figure.
+  - **Maths** — `MATH-AHL1.14-951` (P1 §B, 15, `non_obvious_tool`): a quartic with real coefficients
+    is forced to have one conjugate pair of non-real roots by a single coefficient condition, and the
+    remaining quadratic is solved without ever writing the quartic down.
+    `MATH-AHL1.16-951` (P2 §B, 16, `exceptional_parameter`): a system that is linear in the parameter
+    but quadratic in the unknowns, where the parameter value that makes the system consistent is not
+    the one that makes it determinate. `MATH-AHL3.1-951` (P1 §B, 16, `non_obvious_tool`): the
+    Apollonius sphere of a right tetrahedron, reached by recognising that the sphere's centre is the
+    point equidistant from four mutually perpendicular edges. `MATH-AHL4.12-951` (P2 §B, 16,
+    `decoy_technique`): a two-tailed normal question whose entire content is the symmetry
+    $P(X>30) = P(X<20)$, so the ratio of the two tail probabilities is one and the standard deviation
+    follows from the separation alone.
+  - **Physics** — `PHYS-E.1-951` (P2, 16, `derived_limit`): nuclear radius from $R = r_0A^{1/3}$, the
+    density $\rho = 3u/(4\pi r_0^3) = 2.29 \times 10^{17}$ kg m$^{-3}$ derived so that the mass number
+    cancels, and the distance of closest approach of a 5.50 MeV alpha to gold-197, which is 41.4 fm
+    against a radius of 6.98 fm — a 34.4 fm gap, so the strong force never enters and the whole item is
+    electromagnetism. `PHYS-E.5-951` (P2, 16, `binding_constraint`): the solar mass ledger, where the
+    naive $M/\dot m$ lifetime is $1.48 \times 10^{13}$ years, exceeding the age of the universe by
+    $1.07 \times 10^3$, and where the two corrections — 143 from the mass-to-energy fraction and 14.3
+    from the core hydrogen fraction — multiply to $2.04 \times 10^3$ and give a main-sequence lifetime
+    of $7.26 \times 10^9$ years. `PHYS-B.1-951` (P2, 18, `decoy_technique`): a composite wall whose four
+    resistances are in series, where the arithmetic mean of the two conductivities overstates the heat
+    loss by 4.39 and where halving the total resistance requires 2.16 times the insulation, not twice
+    it. `PHYS-C.1-951` (P2, 16, `variable_swap`): a pendulum and a spring-mass system carried from the
+    Earth to the Moon and then released into free fall, where $g$ swaps role between the two systems
+    and then swaps again, so the two periods move in opposite directions at each step.
+  - **Computer Science** — `CS-A2.1-951` (P1 §A, 16, `binding_constraint`): the bandwidth-delay product
+    of 1.5 × 10⁷ bits against a 64 KiB window, which caps throughput at 3.50 Mbit/s and makes the
+    window, not the link, the binding constraint. `CS-A4.1-951` (P1 §A, 16, `binding_constraint`): the
+    cost-optimal training-set size where $e(n) = 0.05 + 60/n$ and labelling costs 2.50 per example —
+    the accuracy break-even is $n = 240$ but the cost optimum is $n = 1314.5$, and the U-shaped cost
+    curve crosses the baseline a second time at $n = 6951$, so neither the smallest nor the largest
+    training set is right. `CS-B2.5-951` (P2, 16, `seeded_anomaly`): a UTF-8 byte order mark that
+    renames the first `csv.DictReader` key to `U+FEFFtotal`, so `dict.get("total", 0)` returns its
+    default for all five rows and the program prints 0.0 against a true total of 687.50 with no
+    exception and no warning. `CS-A3.4-951` (P1 §A, 16, `binding_constraint`): a denormalised warehouse
+    whose 1.5 GB fact table grows to 2.2 GB when the dimension is denormalised in, and whose 282 MB
+    rewrite is repaid only above 6.4 × 10⁶ rows.
+  - **Numbers after the wave, measured from the data.** 476 items — Maths 183 / 2558 marks,
+    Physics 157 / 2017, CS 97 / 1455, BM SL 39 / 563; 6593 marks. Difficulty 5 at 221, 4 at 250,
+    3 at 5. Evidence on 391 / 476, `difficulty 5 with no evidence` 0, all 13 levers in use.
+    Assertions 5758. Figures 232 / 476 = 48.7% (Maths 38%, Physics 58%, CS 65%, BM 21%).
+    `validate.py` 0 failures, `difficulty_audit --check` exit 0, `coverage.py` 166/166 nodes,
+    `prove_difficulty_gates.py` 10/10, `similarity_check.py --write` 0 above threshold (highest
+    external 0.132, highest internal 0.073, highest approach 0.414).
+  - **Two defects the machine caught in this wave, both in the generator rather than the item.**
+    (1) `similarity_check.py` compares prose fields with a raw `$` count, and seven currency amounts
+    written `$\$10170$` made the count odd in `CS-A4.1-951` — the LaTeX was correct and rendered
+    correctly, but the gate could not see that. No item in the bank had ever used an escaped dollar,
+    so the house style is now to state the currency once in the question and write bare numbers; the
+    batch records that. (2) Three items shipped a seven-step `solution_skeleton` against the 3–6 rule,
+    which is a schema violation the `_check` in the generator does not run but `validate.py` does —
+    the per-item checks and the bank-level checks are not the same checks, and this wave relied on the
+    wrong one for two hours.
+- **Batch 47 — DONE (12 items, 498 → 510; four per subject, all figure-bearing).** Batch 46 read the
+  node table one level down; Batch 47 read the *component* table one level below that. Physics Paper 2
+  carries 126 items against 18 on Paper 1 Section B, so seven HL nodes — D.1, D.2, D.4, B.1, B.3, A.5,
+  C.5 — have four to six items on the component that never asks for data and exactly one on the
+  component that does. Maths Paper 1 Section A holds 16 items against 66 on Paper 1 Section B, and four
+  AHL nodes — 4.8, 5.8, 3.15, 2.13 — carry no short-response item at all. CS Paper 1 Section A holds 31
+  items, but four Theme A nodes — A1.4, A2.4, A3.1, A4.3 — carry a single one each. Twelve briefs, four
+  per subject, cut from those three readings.
+  - **Maths** — `MATH-AHL4.8-955` (P1 §A, 6, `decoy_technique`): three inspectors with detection rates
+    0.9 / 0.8 / 0.3, a defect confirmed when at least two see it, and the decoy of averaging the three
+    rates into $p = 2/3$ and running a binomial with $n = 3$, which gives $20/27 = 0.7407$ against the
+    correct $0.582 + 0.216 = 0.798$. `MATH-AHL5.8-955` (P1 §A, 6, `non_obvious_tool`): a cubic through
+    $(1,0)$ with $x = 1$ an inflection point, so $y'' = 6x - 6a$ forces $a = 1$ and $b = 2/3$ without
+    any use of the first derivative; the naive move treats $(1,0)$ as a stationary point and gets
+    $a = 2/3$, at which $y''(1) = 2 \ne 0$. `MATH-AHL3.15-955` (P1 §B, 15, `exceptional_parameter`):
+    two lines that intersect for every $k \ne 2$ and are parallel and disjoint at $k = 2$, where the
+    parameter value that makes the system singular is not the one that makes it inconsistent.
+    `MATH-AHL2.13-955` (P2 §B, 15, `partial_cancellation`): $f(x) = (x^2-5x+6)/(x^2-4)$ reduces to
+    $(x-3)/(x+2)$ for $x \ne 2$, so the range excludes $1$ and $-1/4$ and $f^{-1}(-1/4) = 2$ is
+    precisely the input the reduced form hides.
+  - **Physics** — all four are Paper 1 Section B `data_based` items with explicit uncertainty, the
+    component the bank was thinnest on. `PHYS-D.2-955` (15, `variable_swap`): a velocity selector where
+    $v = E/B = 5.0 \times 10^4$ m/s and doubling $B$ halves both the selected speed and the radius, so
+    the same variable moves the two outcomes together. `PHYS-D.4-955` (15, `derived_limit`): a rod
+    falling down rails reaches a terminal speed of 24.5 m/s from a force balance rather than from a
+    constraint, and a 5% resistor tolerance propagates linearly into a 5% uncertainty on that speed.
+    `PHYS-B.3-955` (15, `binding_constraint`): a loaded piston whose regime boundary is derived rather
+    than given — the column doubles at 580 K and the piston then locks, so 870 K sits on a different
+    isochore. `PHYS-A.5-955` (15, `decoy_technique`): a spacecraft at 0.600c launching a probe forward
+    at 0.600c, where the Galilean 1.20c violates the second postulate and the relativistic sum is
+    exactly $15/17 = 0.882c$.
+  - **Computer Science** — all four are Paper 1 Section A, doubling four nodes that carried one item
+    each. `CS-A2.4-955` (16, `seeded_anomaly`): a credential-store migration that rehashed 62% of a
+    4.2-million-account base and left the legacy PBKDF2 verifier live for the other 38%, so the quoted
+    "17,300 years to exhaust" describes only the migrated cohort while the legacy one falls in 64
+    seconds and 91% of it inside a day. `CS-A4.3-955` (16, `binding_constraint`): a 100 GPU-hour error
+    budget split between capacity and labelled data, where the unconstrained optimum wants 8,000
+    examples against a pool of 4,000, so the achievable optimum is the corner at 87.33 rather than the
+    reported 54.0, and doubling the compute buys 0.83 while doubling the pool buys 33.33.
+    `CS-A1.4-955` (16, `non_governing_variable`): a linker that resolves one dependency level per pass,
+    where six passes over a 4.6 MiB input cost 0.122 s of which the 4,860 relocations account for
+    1.6 ms — the relocation count is conserved between linkers and governs nothing. `CS-A3.1-955` (16,
+    `implicit_dependence`): four counts over the same 12,000 orders returning 12,000, 11,660, 1,730 and
+    12,000, where the only difference between two of them is whether a predicate sits in the WHERE
+    clause or in the ON clause, and the 340 NULL `customer_id` rows decide every answer while appearing
+    nowhere in the SQL.
+  - **Numbers after the wave, measured from the data.** 510 items — Maths 195 / 2728 marks,
+    Physics 169 / 2205, CS 107 / 1615, BM SL 39 / 563; 7111 marks. Difficulty 5 at 223, 4 at 282,
+    3 at 5. Evidence on 425 / 510, `difficulty 5 with no evidence` 0, all 13 levers in use.
+    Assertions 6302. Figures 266 / 510 = 52.2% (Maths 42%, Physics 61%, CS 68%, BM 21%).
+    `validate.py` 0 failures, `difficulty_audit --check` exit 0, `coverage.py` 166/166 nodes,
+    `prove_difficulty_gates.py` 10/10, `similarity_check.py --write` 0 above threshold (highest
+    external 0.132, highest internal 0.126, highest approach 0.414).
+  - **Three defects the machine caught in this wave, all in the generator rather than the item.**
+    (1) The four Physics items shipped `technology="not allowed"` on Paper 1, which `TECHNOLOGY_RULES`
+    forbids for *both* Physics papers — the value must be `permitted`. (2) All twelve items shipped a
+    seven-step `solution_skeleton` against the 3–6 rule, which is the same class of defect Batch 46
+    recorded: the generator's `_check` does not run the schema rules that `validate.py` does, and this
+    wave trusted the wrong one again. (3) `MATH-AHL`/`PHYS` items shipped without
+    `verification.method`, which `validate.py` fails on and the generator does not check at all. The
+    recurring lesson is now recorded in the authoring skill: run `validate.py` on the batch, not only
+    the generator's own `_check`, before declaring a wave done.
 - **Priority-3 ("stretch") tail:** optional deeper items beyond the must/should nodes — open when there is
   appetite; the four subjects are otherwise complete for priority-1 and priority-2 coverage.
 - **Printables — DONE.** `site/papers/` holds a printable question paper and a matching answer booklet
   for each subject (8 files), regenerated by `build.py` on every build. The question paper prints no
   answers and no markscheme notes; the answer booklet carries the full answers. Current headers: maths
-  137 questions / 1953 marks, physics 96 / 1144, CS 67 / 997, BM SL 39 / 563 — all difficulty 3–5, May
-  2028 cohort. Since 2026-09-23 the paper also prints the four options of every MCQ part: `build.py` had
-  never rendered `parts[].options` anywhere, so 95 Physics P1A questions were unanswerable as printed.
+  195 questions / 2728 marks, physics 169 / 2205, CS 107 / 1615, BM SL 39 / 563 — all difficulty 3–5,
+  May 2028 cohort. Since 2026-09-23 the paper also prints the four options of every MCQ part: `build.py`
+  had never rendered `parts[].options` anywhere, so 95 Physics P1A questions were unanswerable as
+  printed.
 
 Quality over quantity is explicit: a batch ships only when every item in it passes all gates. If that
 means a batch of three, it ships three.

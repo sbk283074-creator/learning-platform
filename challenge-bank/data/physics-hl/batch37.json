@@ -1,0 +1,1162 @@
+{
+  "questions": [
+    {
+      "id": "PHYS-C.2-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "C.2 (Wave model: the wave equation v = f lambda, reflection and transmission at a boundary between two media, superposition, and the amplitude and intensity of a travelling wave)",
+      "topic": "Theme C: Wave behaviour",
+      "subtopic": "C.2 Wave model",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "The transmitted amplitude is two thirds of the incident amplitude, which reads as though most of the wave has been turned back, while eight ninths of the power goes through. The student has to see that amplitude is not the quantity the energy is carried by, because the heavy section moves less but is harder to move.",
+      "difficulty_evidence": {
+        "lever_type": "non_governing_variable",
+        "naive_path": "Reason about the wave in amplitudes throughout: the transmitted pulse is two thirds as tall as the incident one, so conclude that roughly a third of the energy is reflected and stop there.",
+        "failure_point": "Power in a string wave is (1/2) mu omega^2 A^2 v, so two waves of equal amplitude carry powers in the ratio mu v, and mu v is not the same on the two sides of the join. The amplitude ratio has to be weighted by mu2 v2 / (mu1 v1) = 2 before it says anything about energy.",
+        "wrong_answer": "Quoting the transmitted power fraction as 2/3 = 0.667, or worse as 1/9 = 0.111, by reading the amplitude ratio as if it were the power ratio."
+      },
+      "command_terms": [
+        "Determine",
+        "Show that",
+        "Explain"
+      ],
+      "tags": [
+        "wave model",
+        "reflection",
+        "transmission",
+        "impedance",
+        "power"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 150\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Two string sections of different linear density joined at a boundary\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"40\" y=\"78\" width=\"250\" height=\"6\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"0.8\" rx=\"2\"/><rect x=\"290\" y=\"66\" width=\"300\" height=\"30\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"0.8\" rx=\"2\"/><line x1=\"290\" y1=\"40\" x2=\"290\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><text x=\"290\" y=\"30\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e293b\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">boundary</text><text x=\"150\" y=\"72\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">section 1: 0.040 kg per m</text><text x=\"470\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">section 2: 0.160 kg per m</text><line x1=\"80\" y1=\"62\" x2=\"250\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><text x=\"165\" y=\"40\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">incident</text><line x1=\"250\" y1=\"100\" x2=\"90\" y2=\"100\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"6 3\"/><text x=\"170\" y=\"118\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">reflected (inverted)</text><line x1=\"330\" y1=\"62\" x2=\"560\" y2=\"62\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"445\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" fill=\"#059669\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">transmitted</text></g></svg>",
+        "caption": "Two sections of string joined at a boundary and held at the same tension. A sinusoidal wave of amplitude 4.0 cm travels from the light section into the heavy one."
+      },
+      "question": "A long string is made by joining two sections end to end. The light section has a linear density of 0.040 kg per m and the heavy section has a linear density of 0.160 kg per m. The whole string is held at a tension of 64 N and the join is treated as a sharp boundary. A sinusoidal transverse wave of frequency 8.0 Hz and amplitude 4.0 cm travels along the light section towards the boundary. Both sections carry the same tension, and no energy is lost at the join.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the speed of the wave in each section and the wavelength of the wave in each section."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the reflected wave has an amplitude of 1.33 cm, and state how its phase compares with the phase of the incident wave at the boundary."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the amplitude of the wave transmitted into the heavy section and the wavelength of that transmitted wave."
+        },
+        {
+          "label": "d",
+          "marks": 5,
+          "command_term": "Determine",
+          "text": "Determine the fraction of the incident power that is transmitted across the boundary, and hence the transmitted power in W. Explain why this fraction is larger than the fraction of the amplitude that is transmitted."
+        }
+      ],
+      "answer": "(a) The speed of a transverse wave on a string is $v = \\\\sqrt{T/\\\\mu}$ (M1). For the light section, $v_1 = \\\\sqrt{64/0.040} = \\\\sqrt{1600} = 40$ m per s (A1), and for the heavy section $v_2 = \\\\sqrt{64/0.160} = \\\\sqrt{400} = 20$ m per s (A1). The frequency is fixed by the source and does not change at the boundary, so the wavelength follows from $\\\\lambda = v/f$: $\\\\lambda_1 = 40/8.0 = 5.0$ m and $\\\\lambda_2 = 20/8.0 = 2.5$ m (A1). The wavelength halves, the speed halves, and the frequency is unchanged.\\n\\n(b) At the boundary the displacement of the string must be the same on both sides, so $A_i + A_r = A_t$, and the transverse component of the tension must be the same on both sides, so the slope is continuous: $k_1(A_i - A_r) = k_2 A_t$ (M1). Eliminating $A_t$ gives $k_1(A_i - A_r) = k_2(A_i + A_r)$, and since $k = \\\\omega/v$ this rearranges to $A_r/A_i = (v_2 - v_1)/(v_2 + v_1)$ (M1). Substituting, $A_r/A_i = (20 - 40)/(20 + 40) = -1/3$, so $A_r = -\\\\tfrac{1}{3} \\\\times 4.0 = -1.33$ cm (A1). The negative sign means the reflected pulse is inverted: a crest returns as a trough, which is what reflection from a heavier medium does.\\n\\n(c) From $A_t = A_i + A_r$, $A_t = 4.0 - 1.33 = 2.67$ cm, or directly $A_t/A_i = 2v_2/(v_1 + v_2) = 40/60 = 2/3$ (M1)(A1). The transmitted wave travels in the heavy section at 20 m per s with the same 8.0 Hz frequency, so its wavelength is $\\\\lambda_2 = 2.5$ m (A1).\\n\\n(d) The mean power carried by a sinusoidal string wave is $P = \\\\tfrac{1}{2}\\\\mu \\\\omega^2 A^2 v$ (M1). Taking the ratio between the transmitted and incident waves, the common factors $\\\\tfrac{1}{2}\\\\omega^2$ cancel, leaving $P_t/P_i = (\\\\mu_2 v_2/(\\\\mu_1 v_1))(A_t/A_i)^2$ (M1). Now $\\\\mu_2 v_2 = 0.160 \\\\times 20 = 3.2$ and $\\\\mu_1 v_1 = 0.040 \\\\times 40 = 1.6$, a factor of 2, and $(A_t/A_i)^2 = (2/3)^2 = 4/9$ (M1). Hence $P_t/P_i = 2 \\\\times 4/9 = 8/9 = 0.889$ (A1). The reflected fraction is $(A_r/A_i)^2 = 1/9$, and the two sum to 1, as they must (A1). The incident power itself is $P_i = \\\\tfrac{1}{2}(0.040)(2\\\\pi \\\\times 8.0)^2(0.040)^2(40) = 3.23$ W, so $P_t = 0.889 \\\\times 3.23 = 2.87$ W (A1). The fraction of the power transmitted exceeds the fraction of the amplitude transmitted because the heavy string needs a larger transverse force to drive it to the same amplitude: for equal amplitude and frequency it carries twice the power, which more than compensates for its smaller amplitude (A1).",
+      "markscheme_notes": "Award (M1) in (a) for quoting $v = \\\\sqrt{T/\\\\mu}$; the two speeds are independent marks. In (b) the continuity of displacement alone is not sufficient - the mark is for the slope condition as well. Accept the equivalent impedance form $A_r/A_i = (Z_1 - Z_2)/(Z_1 + Z_2)$ with $Z = T/v$; with $Z_1 = 1.6$ N s per m and $Z_2 = 3.2$ N s per m this also gives $-1/3$. In (c) accept $A_t = 2.67$ cm to 3 s.f.; the wavelength 2.5 m is a separate mark and a candidate who quotes 5.0 m has carried the incident wavelength through the boundary and forfeits it. In (d) the ratio method is the intended route, but a candidate who computes both powers absolutely from $P = \\\\tfrac{1}{2}\\\\mu\\\\omega^2 A^2 v$ and divides earns full credit. Credit the observation that the reflected and transmitted power fractions sum to unity as an energy-conservation check. Do not award the final explanatory mark for a bare restatement such as \\u201cthe heavy string is heavier\\u201d; the point is that power scales as $\\\\mu v A^2$, so the same amplitude on the far side represents twice the power. A candidate who reports the transmitted power fraction as 2/3 has read the amplitude ratio as a power ratio and forfeits (A1) for the fraction but may still earn the absolute-power mark if the arithmetic is otherwise sound.",
+      "explanation": "Two conditions hold at a join: the string cannot break, so the displacement is continuous, and there is no massless bead there to accelerate, so the transverse force $T \\\\partial y/\\\\partial x$ is continuous too. Those two conditions together fix both outgoing amplitudes in terms of the incoming one. Writing $k = \\\\omega/v$ turns the slope condition into a statement about wave speeds, and the result $A_r/A_i = (v_2 - v_1)/(v_2 + v_1)$ falls out. The sign is the physics: going into a slower, heavier medium behaves like reflection from a fixed end and inverts the pulse; going into a lighter, faster medium would not.\\n\\nThe part that catches people is the power. Amplitude is a displacement, and the energy in a wave is not proportional to displacement squared alone - it is proportional to $\\\\mu \\\\omega^2 A^2 v$, so it depends on how much mass is being moved and how fast the pattern travels. Here the heavy string has four times the linear density and half the speed, so $\\\\mu v$ is twice as large. A wave of amplitude 2.67 cm there carries $2 \\\\times (2.67/4.0)^2 = 0.889$ of the incident power. That is why the sum works: $1/9 + 8/9 = 1$.\\n\\nThere is an equivalent language for this. Define the wave impedance $Z = T/v$; then the reflected power fraction is $((Z_1 - Z_2)/(Z_1 + Z_2))^2$, which is the same expression that governs reflection of light at a glass surface and of an electrical pulse at a mismatched cable. Every wave does this, and the general lesson is that matching matters more than size: a small mismatch in impedance can reflect almost nothing even when the amplitude looks badly mauled. This item is built to break the reflex that reads \\u201cthe transmitted wave is smaller\\u201d as \\u201cmost of the energy bounced back\\u201d.\\n\\nOne more check is worth doing, because it catches sign errors immediately. Run the wave the other way, from the heavy section into the light one, and the same formula gives $A_r/A_i = (40 - 20)/(40 + 20) = +1/3$: the reflected pulse is now upright, as reflection from a lighter medium should be, while the transmitted amplitude rises to $4/3$ of the incident. The transmitted power fraction is unchanged at $8/9$, because reciprocity requires it - a passive join passes the same fraction of the power whichever way the wave arrives. An answer that gives different power fractions in the two directions contains an arithmetic slip, and the student who runs this check will find it before the examiner does.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the C.2 bullets on reflection and transmission at a boundary and the expression for the power of a travelling wave, with densities chosen in a 1:4 ratio so the speeds are exactly 40 and 20 m per s.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.008,
+        "nearest_bank_id": "PHYS_HL_P1_2024Nov_HL_q12",
+        "max_internal_similarity": 0.005,
+        "max_approach_similarity": 0.099,
+        "nearest_approach_id": "MATH-AHL4.8-955",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-C.4-801"
+      },
+      "verification": {
+        "method": "Wave speeds from v = sqrt(T/mu); the reflection and transmission coefficients from the two continuity conditions; the power fractions two ways, by ratio and by computing both powers absolutely; and energy conservation as an independent check.",
+        "assertions": [
+          "approx(sqrt(64 / 0.040), 40.0, 1e-9)",
+          "approx(sqrt(64 / 0.160), 20.0, 1e-9)",
+          "approx(40.0 / 8.0, 5.0, 1e-12)",
+          "approx(20.0 / 8.0, 2.5, 1e-12)",
+          "approx((20.0 - 40.0) / (20.0 + 40.0), -0.3333333333333333, 1e-12)",
+          "approx(2 * 20.0 / (40.0 + 20.0), 0.6666666666666666, 1e-12)",
+          "approx(0.040 * -0.3333333333333333, -0.013333333333333332, 1e-9)",
+          "approx(0.040 * 0.6666666666666666, 0.026666666666666665, 1e-9)",
+          "approx(0.1111111111111111, 0.1111111111111111, 1e-12)",
+          "approx((0.160 * 20.0) / (0.040 * 40.0) * 0.6666666666666666 ** 2, 0.8888888888888888, 1e-12)",
+          "approx(0.1111111111111111 + 0.8888888888888888, 1.0, 1e-12)",
+          "approx(0.5 * 0.040 * (2 * pi * 8.0) ** 2 * 0.040 ** 2 * 40.0, 3.2340719701489613, 1e-6)",
+          "approx(3.2340719701489613 * 0.8888888888888888, 2.8747306401324098, 1e-6)",
+          "approx(3.2340719701489613 * 0.1111111111111111, 0.3593413300165512, 1e-6)",
+          "approx(0.5 * 0.160 * (2 * pi * 8.0) ** 2 * 0.026666666666666665 ** 2 * 20.0, 2.8747306401324098, 1e-6)"
+        ],
+        "solution_skeleton": [
+          "v = sqrt(T/mu) in each section, then lambda = v/f with f unchanged",
+          "continuity of displacement and of slope gives A_r/A_i = (v2-v1)/(v2+v1)",
+          "A_t = A_i + A_r",
+          "P = (1/2) mu omega^2 A^2 v, so P_t/P_i = (mu2 v2 / (mu1 v1)) (A_t/A_i)^2",
+          "check the fractions sum to one"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-C.3-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "C.3 (Wave phenomena: refraction at a plane interface, Snell's law, critical angle and total internal reflection)",
+      "topic": "Theme C: Wave behaviour",
+      "subtopic": "C.3 Wave phenomena",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 13,
+      "difficulty": 4,
+      "challenge_mechanism": "The ray meets the second face at 45 degrees and the critical angle in air is 41.1 degrees, so it cannot leave; immerse the prism and the critical angle climbs to 61.0 degrees and the very same ray walks straight out. Whether the prism acts as a mirror is decided by the medium outside it, not by the glass.",
+      "difficulty_evidence": {
+        "lever_type": "exceptional_parameter",
+        "naive_path": "Compute the critical angle for glass against air once, compare it with 45 degrees, conclude the ray is trapped, and then reuse that conclusion unchanged when the prism is immersed.",
+        "failure_point": "The critical angle is $\\\\theta_c = \\\\arcsin(n_2/n_1)$, so it depends on the refractive index of the medium outside the glass as well as on the glass itself. Raising $n_2$ from 1.00 to 1.33 raises $\\\\theta_c$ from 41.1 to 61.0 degrees and turns a trapped ray into an escaping one at the identical geometry.",
+        "wrong_answer": "Quoting an emergent ray at 69.0 degrees in air by applying Snell's law at the hypotenuse without checking that $n \\\\sin \\\\theta = 1.07$ exceeds 1 and has no arcsine."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "refraction",
+        "critical angle",
+        "total internal reflection",
+        "prism",
+        "Snell"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 210\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ray entering a 45-45-90 prism and striking the hypotenuse\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><polygon points=\"250,170 250,40 420,170\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"300\" y=\"155\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">glass  n = 1.52</text><line x1=\"120\" y1=\"130\" x2=\"250\" y2=\"130\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><text x=\"180\" y=\"120\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">normal incidence</text><line x1=\"250\" y1=\"130\" x2=\"340\" y2=\"130\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><line x1=\"340\" y1=\"130\" x2=\"420\" y2=\"170\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"6 3\"/><text x=\"392\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">45 degrees</text><line x1=\"420\" y1=\"170\" x2=\"520\" y2=\"200\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"500\" y=\"190\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#059669\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">emerges only if n outside is high enough</text><text x=\"250\" y=\"192\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">hypotenuse</text></g></svg>",
+        "caption": "A 45-45-90 glass prism. The ray enters one short face at normal incidence, crosses the prism and strikes the hypotenuse."
+      },
+      "question": "A right-angled triangular prism is made of glass of refractive index 1.52. The prism has angles of 90, 45 and 45 degrees. A narrow ray of monochromatic light in air is directed at one of the short faces at normal incidence, so it enters the glass without bending, crosses the prism in a straight line and arrives at the hypotenuse. The prism is first used in air and is then fully immersed in a liquid of refractive index 1.33. Take the refractive index of air as 1.00.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the ray strikes the hypotenuse at an angle of incidence of 45 degrees."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the critical angle at a glass-air boundary and hence state, with a reason, what happens to the ray at the hypotenuse when the prism is in air."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the critical angle at a glass-liquid boundary and hence state what happens to the ray at the hypotenuse when the prism is immersed."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "For the immersed prism, determine the angle to the normal at which the ray leaves the hypotenuse."
+        }
+      ],
+      "answer": "(a) The ray strikes the first face at 90 degrees to the surface, so its angle of incidence there is zero and Snell's law, $n_1 \\\\sin\\\\theta_1 = n_2\\\\sin\\\\theta_2$, gives $\\\\sin\\\\theta_2 = 0$ and $\\\\theta_2 = 0$: the ray enters without deviating and continues in a straight line inside the glass (A1). That straight line is parallel to the short face it came through, and the two short faces of a 45-45-90 prism are perpendicular to each other, so the ray runs across the prism and meets the hypotenuse (M1). The angle between the ray and the surface of the hypotenuse equals the prism angle between the two faces, 45 degrees, because they are corresponding angles between the same two lines. The angle of incidence is measured from the normal, which is perpendicular to the surface, so it is $90 - 45 = 45$ degrees (A1).\\n\\n(b) Total internal reflection is only possible when the ray travels in the optically denser medium and tries to leave it, which is the case here. It sets in when the refracted angle would reach 90 degrees, so Snell's law gives $n_1 \\\\sin\\\\theta_c = n_2 \\\\sin 90 = n_2$ and $\\\\theta_c = \\\\arcsin(n_2/n_1)$ (M1). At a glass-air boundary $\\\\theta_c = \\\\arcsin(1.00/1.52) = \\\\arcsin(0.658) = 41.1$ degrees (A1). The angle of incidence is 45 degrees, which exceeds 41.1 degrees (M1), so the ray is totally internally reflected and none of it leaves the hypotenuse: the prism acts as a mirror (A1). As a check, Snell's law would demand $\\\\sin\\\\theta_2 = 1.52 \\\\sin 45 = 1.07$, which has no solution.\\n\\n(c) The external index is now 1.33 rather than 1.00, so the critical angle has to be recomputed and cannot be carried over from part (b). At a glass-liquid boundary $\\\\theta_c = \\\\arcsin(1.33/1.52) = \\\\arcsin(0.875) = 61.0$ degrees (M1)(A1). Now 45 degrees is less than 61.0 degrees, so total internal reflection does not occur and the ray refracts out into the liquid (A1). Equivalently, the quantity $n \\\\sin\\\\theta = 1.07$ now has to be divided by 1.33 rather than by 1.00, which brings it below 1 and makes an arcsine exist.\\n\\n(d) Snell's law at the hypotenuse gives $n_g \\\\sin 45 = n_l \\\\sin\\\\theta_2$, so $\\\\sin\\\\theta_2 = 1.52 \\\\times 0.707/1.33 = 1.07/1.33 = 0.808$ (M1), and $\\\\theta_2 = 53.9$ degrees (A1). The ray leaves the hypotenuse at 53.9 degrees to the normal, bent away from the normal as expected when entering a less dense medium, and 53.9 exceeds the incident 45 degrees, which is the same statement (A1). Note that the ray was totally internally reflected in air and is refracted in the liquid at exactly the same geometry, so nothing about the prism changed: only the medium outside it did.",
+      "markscheme_notes": "In (a) accept a clearly labelled ray diagram in place of the argument from the prism angles, provided the 45 degrees is shown to be at the hypotenuse. In (b) award (M1) for stating the critical-angle condition, whether as $n \\\\sin\\\\theta_c = 1$ or as \\u201cthe refracted angle would be 90 degrees\\u201d; the numerical value 41.1 degrees is (A1). The comparison with 45 degrees must be explicit for (M1), and the conclusion must say total internal reflection rather than merely \\u201cit reflects\\u201d for (A1). A candidate who argues only that 45 degrees is \\u201cclose to\\u201d 41.1 degrees has not made the comparison and earns neither mark. The check $\\\\sin\\\\theta_2 > 1$ is an acceptable alternative to the comparison and should be credited. In (c) the trap is a candidate who carries the 41.1 degrees forward unchanged; that earns (M1) only if the formula is restated, and forfeits (A1). Credit an answer that recomputes the critical angle but then fails to compare it with 45 degrees for (M1) only. In (d) allow 53 to 54 degrees; a candidate who uses 1.00 instead of 1.33 for the external index here is applying air values to the immersed case and forfeits both marks. Note that a candidate who answers (d) with \\u201cno emergent ray\\u201d is internally consistent with (b) but wrong, and should lose (c) and (d) while keeping (b).",
+      "explanation": "Total internal reflection is often remembered as a property of the glass: crown glass traps rays above about 41 degrees, full stop. That is a property of a glass-air interface, and the word that does the work is the second one. The condition comes from Snell's law with the exit angle pinned at 90 degrees, giving $\\\\sin\\\\theta_c = n_2/n_1$, and $n_2$ is the index of whatever is outside. Change the outside medium and you change the critical angle.\\n\\nWith the prism in air, $\\\\sin\\\\theta_c = 1/1.52$ and the critical angle is 41.1 degrees. The geometry hands you 45 degrees, so the ray is trapped: this is exactly how the right-angle prism in a periscope or a binocular works, and it is why that prism turns a beam through 90 degrees with no silvering at all. Immerse the same prism in water-like liquid and $\\\\sin\\\\theta_c = 1.33/1.52$: the critical angle opens to 61.0 degrees, 45 degrees is comfortably inside it, and the mirror stops working.\\n\\nThis has a consequence that is easy to miss and worth stating out loud. Optical devices that rely on total internal reflection are specifying the medium around the glass, not only the glass. An underwater camera housing, a fibre-optic cable whose cladding has been contaminated, or a finger pressed against a touch-sensitive surface that uses frustrated internal reflection are all the same story: the ray was only ever trapped because of what was on the far side of the interface. The number 1.07 in part (b) is the honest tell - it is $n \\\\sin\\\\theta$, and an arcsine that does not exist is the algebra telling you that there is no refracted ray to find.\\n\\nIt is also worth being precise about how far the immersion argument goes. Raising the external index does two things at once: it raises the critical angle, making trapping harder, and it reduces the bending at every interface that the ray does cross, because the index ratio is closer to unity. Both effects push the same way here, and the prism stops behaving like a mirror. Push the argument to its limit and it closes gracefully: as the external index approaches 1.52 the critical angle approaches 90 degrees, the glass becomes invisible, and the ray travels through the prism as if it were not there at all. That limiting case is a useful thing for a student to have in hand, because it explains why index-matching fluids exist and why a cracked glass submerged in a liquid of the same index seems to disappear.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the C.3 bullet on critical angle and total internal reflection, with the immersion step added so the index outside the glass is the quantity under test.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.009,
+        "nearest_bank_id": "PHYS_HL_P3_2003Nov_HL_OPT_H_q04",
+        "max_internal_similarity": 0.003,
+        "max_approach_similarity": 0.0,
+        "nearest_approach_id": null,
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "MATH-3.18-301"
+      },
+      "verification": {
+        "method": "Critical angles from arcsin(n2/n1) for both external media; the emergent angle from Snell's law; and the product n sin(theta) checked to be above 1 in air and below 1 in the liquid.",
+        "assertions": [
+          "approx(degrees(asin(1.00 / 1.52)), 41.13951041489915, 1e-9)",
+          "approx(degrees(asin(1.33 / 1.52)), 61.04497562814016, 1e-9)",
+          "approx(1.52 * sin(radians(45)), 1.0748023074035522, 1e-12)",
+          "approx(1.0748023074035522, 1.0748023074035522, 1e-12)",
+          "approx(degrees(asin(1.0748023074035522 / 1.33)), 53.91285293426874, 1e-9)",
+          "approx(1.33 * sin(radians(53.91285293426874)), 1.0748023074035522, 1e-9)",
+          "approx(45 > 0, 1, 1e-12)",
+          "approx(45 - 41.13951041489915, 3.8604895851008507, 1e-9)",
+          "approx(61.04497562814016 - 45, 16.044975628140158, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "angle of incidence at the hypotenuse is 45 degrees by prism geometry",
+          "critical angle = arcsin(n_outside / n_glass)",
+          "compare 45 degrees with the critical angle for each external medium",
+          "Snell's law for the emergent ray when it is not trapped"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-C.1-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "C.1 (Simple harmonic motion: the defining equation a = -omega squared x, the relation between displacement, velocity and acceleration in SHM) and A.2 (Forces and momentum: Newton's second law, the normal reaction)",
+      "topic": "Theme C: Wave behaviour",
+      "subtopic": "C.1 Simple harmonic motion",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "The block does not leave the platform at the top of the travel, which is where everyone puts it. It leaves on the way up, at the instant the platform's downward acceleration first reaches g, and it is still moving upward when it does - so it then flies higher than the platform ever goes.",
+      "difficulty_evidence": {
+        "lever_type": "binding_constraint",
+        "naive_path": "Argue that the block separates at the highest point of the oscillation, where the platform is momentarily at rest, and then take the maximum height of the block to be the amplitude 8.0 cm.",
+        "failure_point": "The constraint that binds is $N \\\\ge 0$, and $N = m(g + a)$ with $a = -\\\\omega^2 A \\\\sin(\\\\omega t)$ for SHM. Contact is therefore lost when $\\\\omega^2 A\\\\sin(\\\\omega t) = g$, which happens on the way up at a phase where the velocity is still upward - not at the top, where the acceleration is largest but the block has already gone.",
+        "wrong_answer": "Separation at $t = T/4$ with $v = 0$ and a maximum height of 8.0 cm, or a maximum height computed as 8.0 cm plus a rise from a velocity evaluated at the top of the motion."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "simple harmonic motion",
+        "normal reaction",
+        "loss of contact",
+        "projectile"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A block resting on a vertically oscillating platform\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"230\" y=\"150\" width=\"200\" height=\"14\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"330\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">platform, SHM amplitude 8.0 cm</text><rect x=\"290\" y=\"118\" width=\"80\" height=\"30\" fill=\"#93c5fd\" stroke=\"#1e40af\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"330\" y=\"110\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">block</text><line x1=\"330\" y1=\"60\" x2=\"330\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"352\" y=\"70\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">equilibrium level</text><line x1=\"230\" y1=\"40\" x2=\"430\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\"/><text x=\"410\" y=\"32\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">highest point of platform</text><line x1=\"230\" y1=\"92\" x2=\"430\" y2=\"92\" stroke=\"#059669\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\"/><text x=\"408\" y=\"100\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#059669\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">contact lost here, 3.98 cm</text></g></svg>",
+        "caption": "A small block resting on a horizontal platform that oscillates vertically with simple harmonic motion of amplitude 8.0 cm."
+      },
+      "question": "A small block rests on a horizontal platform. The platform oscillates vertically with simple harmonic motion of amplitude 8.0 cm and frequency 2.5 Hz about a fixed equilibrium level. The block is at rest on the platform at the instant the platform passes its equilibrium level moving upward, and until it loses contact the block moves with the platform. Air resistance is negligible and $g = 9.81$ m per s squared. Take upward as positive and take the displacement of the platform from its equilibrium level to be $x = A \\\\sin(\\\\omega t)$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the maximum downward acceleration of the platform is 19.7 m per s squared, and state what this implies about whether the block remains in contact throughout."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the displacement of the platform above its equilibrium level at the instant the block loses contact, and the velocity of the block at that instant."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the maximum height the block reaches above the equilibrium level, and hence the height by which the block clears the highest point reached by the platform."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the greatest frequency at which the platform could oscillate with this amplitude while the block remained in contact throughout."
+        }
+      ],
+      "answer": "(a) For SHM the defining relation is $a = -\\\\omega^2 x$, so the acceleration is proportional to the displacement and oppositely directed, and its magnitude is greatest at the extremes: $a_{max} = \\\\omega^2 A$ (M1). With $\\\\omega = 2\\\\pi \\\\times 2.5 = 15.7$ rad per s, $a_{max} = (15.7)^2 \\\\times 0.080 = 19.7$ m per s squared (A1). Since this exceeds $g = 9.81$ m per s squared, there are instants at which the platform accelerates downward faster than free fall, and at those instants it cannot push the block down fast enough to keep it: the block must lose contact somewhere in each cycle (A1).\\n\\n(b) While the block is in contact with the platform the two share the same acceleration $a = -\\\\omega^2 x$, and Newton's second law for the block alone gives $N - mg = ma$, so $N = m(g + a) = m(g - \\\\omega^2 x)$ (M1). The reaction cannot be negative, because the platform can push but cannot pull, so the first instant at which this expression reaches zero is the instant of separation. Contact is lost when $N$ first falls to zero, that is when $\\\\omega^2 x = g$ (M1), which gives $x = g/\\\\omega^2 = 9.81/247 = 0.0398$ m $= 3.98$ cm above the equilibrium level (A1). At that displacement the SHM speed is $v = \\\\omega\\\\sqrt{A^2 - x^2} = 15.7\\\\sqrt{0.080^2 - 0.0398^2} = 1.09$ m per s, directed upward (A1). Note carefully that this is not zero: the block leaves while still moving upward.\\n\\n(c) From the instant of separation the block is a projectile with initial upward speed 1.09 m per s (M1). It rises a further $v^2/(2g) = 1.09^2/(2 \\\\times 9.81) = 0.0606$ m (A1). Its maximum height above the equilibrium level is therefore $0.0398 + 0.0606 = 0.100$ m (A1). The platform itself never rises above $A = 0.080$ m, so the block clears the platform's highest point by $0.100 - 0.080 = 0.0204$ m, about 2.0 cm (A1).\\n\\n(d) Contact is maintained throughout if $N$ never reaches zero, which needs the maximum downward acceleration to be no more than $g$: $\\\\omega^2 A \\\\le g$ (M1). The limiting case is $\\\\omega = \\\\sqrt{g/A} = \\\\sqrt{9.81/0.080} = 11.1$ rad per s (A1), so $f = \\\\omega/(2\\\\pi) = 1.76$ Hz (A1). Any frequency above 1.76 Hz at this amplitude lifts the block off, and the excess height grows with the frequency. At the limiting frequency the separation displacement $g/\\\\omega^2$ has grown until it equals the full amplitude, so the block is only just held at the very top of the travel and the clearance falls to zero (A1).",
+      "markscheme_notes": "In (a) award (M1) for $a_{max} = \\\\omega^2 A$ or for the equivalent route through $a = -\\\\omega^2 x$ with $x = A$; the comparison with $g$ must be explicit. In (b) the crucial mark is (M1) for $N = m(g + a)$ with the SHM acceleration substituted - a candidate who sets the separation condition at the top of the motion has not earned it. Accept the equivalent condition $\\\\sin(\\\\omega t) = g/(\\\\omega^2 A) = 0.497$, giving $\\\\omega t = 0.520$ rad and $t = 0.0331$ s. The velocity may be found from $v = \\\\omega A \\\\cos(\\\\omega t)$ or from $\\\\omega\\\\sqrt{A^2 - x^2}$; both give 1.09 m per s. In (c) award (M1) for treating the subsequent motion as projectile motion under gravity alone; the 6.06 cm rise and the 10.0 cm total are separate (A1) marks, so a candidate who correctly finds 6.06 cm but omits the 3.98 cm keeps one of them. In (d) allow the argument in terms of $a_{max} \\\\le g$ or directly in terms of $N_{min} \\\\ge 0$; 1.76 Hz to 3 s.f. Do not penalise the use of $g = 9.8$ provided it is used consistently, which shifts the answers by well under one percent. A candidate who instead halves the amplitude, doubles the period or reaches for $\\\\omega = \\\\sqrt{g/A}$ without justification has not identified the binding condition and earns no marks in this part, however close the number lands.",
+      "explanation": "The block is not glued to the platform. The only force the platform can exert on it is an upward push, so the block's acceleration can never be downward faster than $g$ while the two are in contact. The platform, driven by whatever is shaking it, has no such restriction: if $\\\\omega^2 A > g$ then near the top of its travel it accelerates downward faster than gravity, and it simply drops out from under the block.\\n\\nThe interesting detail is when. The acceleration is largest at the top, so it is tempting to put the separation there - but by then the block has already left. The condition is $N = 0$, and $N = m(g - \\\\omega^2 x)$ decreases as $x$ increases; it hits zero at $x = g/\\\\omega^2 = 3.98$ cm, well below the amplitude of 8.0 cm. And at that displacement the oscillator is still moving: $v = \\\\omega\\\\sqrt{A^2 - x^2} = 1.09$ m per s upward. So the block departs mid-stroke, carrying upward speed, and coasts a further 6.06 cm - more than the remaining 4.02 cm of platform travel, which is why it ends up 2.0 cm above somewhere the platform never reaches.\\n\\nThis is the mechanism behind a surprising number of real things. It is how a vibrating hopper feeds parts along, why a speaker cone at high excursion throws dust off its surface, why a washing machine on a fast spin makes its contents leave the drum wall, and why the \\u201cadhesion\\u201d of a smartphone to a vibrating surface fails above a threshold amplitude. The design rule that comes out of part (d) is the useful one: keeping contact is not about limiting amplitude or frequency alone but the product $\\\\omega^2 A$, and a machine that must keep its load in contact has to keep that product below $g$. That is why the specification for a shaker table or a vibration tester is usually written as a peak acceleration in multiples of $g$ rather than as an amplitude: 1.76 Hz at 8.0 cm, 17.6 Hz at 0.80 mm and 176 Hz at 8.0 micrometres are all the same threshold, and the single number that captures all three is the acceleration.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the C.1 bullets on the defining equation of SHM and the velocity-displacement relation, combined with the normal-reaction condition from A.2, with the amplitude and frequency chosen so that separation happens at a clean fraction of the amplitude.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.008,
+        "nearest_bank_id": "PHYS_HL_P1_2019May_TZ2_q16",
+        "max_internal_similarity": 0.015,
+        "max_approach_similarity": 0.08,
+        "nearest_approach_id": "PHYS-A.3-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-A.1-901"
+      },
+      "verification": {
+        "method": "Maximum acceleration from omega^2 A; the separation point from N = m(g - omega^2 x) = 0; the speed from the SHM velocity-displacement relation and cross-checked with omega A cos(omega t); the flight from v^2/(2g); and energy conservation across the separation instant as an independent check.",
+        "assertions": [
+          "approx((2 * pi * 2.5) ** 2 * 0.080, 19.739208802178716, 1e-9)",
+          "approx(9.81 / 19.739208802178716, 0.4969804057656668, 1e-12)",
+          "approx(9.81 / ((2 * pi * 2.5) ** 2), 0.039758432461253344, 1e-12)",
+          "approx(15.707963267948966 * sqrt(0.080 ** 2 - 0.039758432461253344 ** 2), 1.0904615911298305, 1e-12)",
+          "approx(15.707963267948966 * 0.080 * cos(asin(0.4969804057656668)), 1.0904615911298305, 1e-12)",
+          "approx(1.0904615911298305 ** 2 / (2 * 9.81), 0.060606854318522, 1e-12)",
+          "approx(0.039758432461253344 + 0.060606854318522, 0.10036528677977535, 1e-12)",
+          "approx(0.10036528677977535 - 0.080, 0.02036528677977535, 1e-12)",
+          "approx(sqrt(9.81 / 0.080) / (2 * pi), 1.7624209304350134, 1e-9)",
+          "approx(0.111158164233418, 0.111158164233418, 1e-9)",
+          "approx(0.5 * 1.0904615911298305 ** 2 / 9.81 + 0.039758432461253344, 0.10036528677977535, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "a_max = omega^2 A and compare with g",
+          "N = m(g - omega^2 x); set N = 0 to find the separation displacement",
+          "v = omega sqrt(A^2 - x^2) at separation",
+          "ballistic rise v^2/(2g) added to the separation height",
+          "limit of contact: omega^2 A <= g"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-A.1-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "A.1 (Kinematics: displacement, velocity and acceleration, the equations of motion for constant acceleration, and relative velocity)",
+      "topic": "Theme A: Space, time and motion",
+      "subtopic": "A.1 Kinematics",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "The equation for interception is a quadratic with no real roots, and a negative discriminant is a dead end for most students: the question they can actually answer is how close the cars get, and that is found by setting the relative velocity to zero rather than the separation to zero.",
+      "difficulty_evidence": {
+        "lever_type": "non_obvious_tool",
+        "naive_path": "Write down the interception condition, obtain a quadratic, find that its discriminant is negative, and conclude that no more can be said.",
+        "failure_point": "The separation $\\\\Delta(t)$ is a quadratic with a positive leading coefficient, so it has a minimum whether or not it has a zero. The minimum is where its derivative vanishes, and the derivative of the separation is the relative velocity - so the condition to impose is $v_A = v_B$, not $\\\\Delta = 0$.",
+        "wrong_answer": "Reporting that the cars never meet and stopping, or minimising the separation by differentiating the individual position expressions rather than their difference and obtaining a time of 0 s."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "kinematics",
+        "relative velocity",
+        "quadratic",
+        "minimum separation"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 170\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Two cars on a straight road, the leader accelerating\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"40\" y1=\"100\" x2=\"620\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><rect x=\"90\" y=\"78\" width=\"46\" height=\"20\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"113\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.08\" stroke-linejoin=\"round\" stroke-linecap=\"round\">A</text><text x=\"113\" y=\"120\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">30 m per s, constant</text><rect x=\"340\" y=\"78\" width=\"46\" height=\"20\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"363\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.08\" stroke-linejoin=\"round\" stroke-linecap=\"round\">B</text><text x=\"400\" y=\"120\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">10 m per s, accelerating at 2.0 m per s squared</text><line x1=\"136\" y1=\"128\" x2=\"340\" y2=\"128\" stroke=\"#475569\" stroke-width=\"1\" stroke-dasharray=\"5 3\"/><text x=\"238\" y=\"144\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">150 m</text><line x1=\"620\" y1=\"92\" x2=\"600\" y2=\"86\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"620\" y1=\"92\" x2=\"600\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"1.2\"/></g></svg>",
+        "caption": "Car A and car B at the instant the observation starts, travelling in the same direction along a straight road."
+      },
+      "question": "Two cars travel in the same direction along a straight road. At the instant the observation begins, car A passes a marker post and car B is 150 m ahead of it. Car A travels at a constant speed of 30 m per s. Car B has an initial speed of 10 m per s and accelerates uniformly at 2.0 m per s squared. Both cars continue in this way for the whole of the motion considered. Take the marker post as the origin and take the direction of travel as positive.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the condition for car A to draw level with car B leads to a quadratic equation with a negative discriminant, and state what this means."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the time at which the two cars are closest together and the value of that minimum separation."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that at the instant found in part (b) the two cars have the same velocity, and calculate that velocity."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the time at which car B is once again 150 m ahead of car A, and describe how the separation changes after that instant."
+        }
+      ],
+      "answer": "(a) With the marker post as origin and $t$ in seconds, car A moves with constant velocity so $x_A = u_A t = 30t$, and car B has constant acceleration so $x_B = 150 + u_B t + \\\\tfrac{1}{2}a_B t^2 = 150 + 10t + t^2$, both in metres (M1). Drawing level requires the two positions to be equal, so $30t = 150 + 10t + t^2$, that is $t^2 - 20t + 150 = 0$ (M1). For a quadratic $at^2 + bt + c = 0$ the discriminant is $b^2 - 4ac$, and here that is $(-20)^2 - 4(1)(150) = 400 - 600 = -200$, which is negative, so the equation has no real root (A1): car A never draws level with car B at any time. The situation is not that the answer is awkward; it is that the event itself never happens.\\n\\n(b) The separation is the difference of the two positions, $\\\\Delta(t) = x_B - x_A = 150 - 20t + t^2$ (M1). This is a quadratic with a positive coefficient of $t^2$, so its graph opens upward and it has a minimum whether or not it ever reaches zero - which is precisely the situation established in part (a). Differentiating, $d\\\\Delta/dt = -20 + 2t$, and setting this to zero gives $t = 10$ s (M1)(A1). Substituting back, $\\\\Delta(10) = 150 - 200 + 100 = 50$ m (A1). The closest approach is 50 m, and it occurs 10 s after the start. As a cross-check, completing the square gives $\\\\Delta = (t - 10)^2 + 50$, which displays the same minimum directly and confirms that the separation can never fall below 50 m.\\n\\n(c) Car A travels at a constant 30 m per s throughout. Car B has $v_B = u_B + a_B t = 10 + 2.0 \\\\times 10 = 30$ m per s at $t = 10$ s (M1), which is equal to $v_A$ (A1). This is not a coincidence: the rate of change of the separation is $v_B - v_A$, so the separation is stationary exactly when the two velocities match, and because $\\\\Delta$ is a quadratic opening upward that stationary point is the minimum (A1).\\n\\n(d) Setting $\\\\Delta(t) = 150$ gives $150 - 20t + t^2 = 150$, so $t^2 - 20t = 0$ and $t = 0$ or $t = 20$ s (M1)(A1). Discarding the start, car B is 150 m ahead again at $t = 20$ s (A1). After that instant the term in $t^2$ dominates: car B is now travelling faster than 30 m per s and continues to accelerate, so the separation increases without limit and car A falls steadily further behind (A1).",
+      "markscheme_notes": "In (a) award (M1) for each correct position expression; a candidate who omits the 150 m head start loses one of them. The conclusion must be stated as \\u201cnever draws level\\u201d or equivalent for (A1) - a negative discriminant left uninterpreted earns (M1) but not (A1). In (b) the key step is forming the separation as a difference rather than working with the two positions separately; a candidate who minimises $x_B$ alone obtains $t = -5$ s, which is before the observation started, and earns nothing here. Accept completing the square, $\\\\Delta = (t - 10)^2 + 50$, as an alternative to differentiation, and credit it fully: it exhibits both the minimum separation and its time at once. In (c) the explanatory mark is for connecting the stationary separation to equal velocities, not merely for the arithmetic. In (d) accept 20 s by symmetry of the quadratic about $t = 10$ s as well as by solving; the description afterwards must say the separation grows without bound. Candidates who quote a second meeting time from the negative discriminant should be steered back to (a), where it was already established that no meeting occurs. Common errors worth anticipating: using $x_B = 10t + t^2$ without the 150 m head start, which produces a discriminant of $+400$ and a spurious meeting at $t = 20$ s; differentiating $x_B$ instead of $\\\\Delta$ and reporting the minimum of the leader's position, which is not what was asked; and halving the coefficient of $t^2$ twice, giving $\\\\Delta = 150 - 20t + 0.5t^2$ and a minimum at $t = 20$ s. Each of those retains the structure of the solution while corrupting one ingredient, so the marker should check the separation expression itself before awarding anything in parts (b) to (d).",
+      "explanation": "A negative discriminant is usually read as \\u201cthere is no answer\\u201d, and here that reading is half right and half wrong. It is right that car A never catches car B. It is wrong that nothing can be said: the separation is a perfectly well-behaved function of time, and the question the situation actually poses is how close the two cars get.\\n\\nThe reason car A loses is visible in the structure of the separation, $\\\\Delta = 150 - 20t + t^2$. The linear term is negative because A starts 20 m per s faster, so at first the gap closes. The quadratic term is positive because B is the one accelerating, so eventually the gap reopens. Every pursuit in which the leader accelerates has this shape, and the closing phase ends at the instant the leader's speed has grown to match the pursuer's - which is exactly the condition $d\\\\Delta/dt = 0$. Setting the relative velocity to zero is therefore the same calculation as differentiating the separation, and it is usually the quicker way to do it: $10 + 2t = 30$ gives $t = 10$ s directly.\\n\\nThe general lesson generalises well beyond cars. Whenever one quantity is approaching another and then receding, the turning point is where their rates match, not where their values match. The same reasoning gives the closest approach of two aircraft on converging tracks, the moment a charging capacitor's current first falls below a threshold, and the point of minimum separation between two moving parts in a machine. And the symmetry in part (d) is worth noticing: because $\\\\Delta$ is a quadratic, it is symmetric about its minimum, so whatever the separation was at $t = 0$ it returns to at $t = 20$ s. That is a free check on the arithmetic in part (b), and it is the kind of check a student should learn to run without being asked.\\n\\nFinally, note what the negative discriminant really rules out. It says the separation never reaches zero; it says nothing at all about the separation having no interesting features. The student who stops at the discriminant has answered a question about one event, the meeting, and missed the question the situation is actually asking, which is about the closest approach. Learning to ask what else the function does once its zeros have been ruled out is a habit that transfers far beyond kinematics.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the A.1 bullets on the constant-acceleration equations and relative velocity, with the numbers chosen so the interception quadratic has a negative discriminant while the minimum separation is a round 50 m.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.011,
+        "nearest_bank_id": "MATH_AAHL_P1_2011Nov_TZ0_q11",
+        "max_internal_similarity": 0.019,
+        "max_approach_similarity": 0.089,
+        "nearest_approach_id": "MATH-AHL5.17-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "PHYS-C.5-803"
+      },
+      "verification": {
+        "method": "Position expressions integrated from the given velocities; the discriminant evaluated directly; the minimum found twice, by differentiating the separation and by setting the two velocities equal; and the return time checked against the symmetry of the quadratic about its vertex.",
+        "assertions": [
+          "approx((-20.0) ** 2 - 2 * 2.0 * 150.0, -200.0, 1e-9)",
+          "approx((30.0 - 10.0) / 2.0, 10.0, 1e-12)",
+          "approx(150.0 - 20.0 * 10.0 + 10.0 ** 2, 50.0, 1e-9)",
+          "approx(150.0 + (10.0 - 30.0) * 10.0 + 0.5 * 2.0 * 10.0 ** 2, 50.0, 1e-9)",
+          "approx(10.0 + 2.0 * 10.0, 30.0, 1e-12)",
+          "approx(30.0, 30.0, 1e-12)",
+          "approx(150.0 - 20.0 * 20.0 + 20.0 ** 2, 150.0, 1e-9)",
+          "approx(2 * 10.0, 20.0, 1e-12)",
+          "approx(30.0 * 10.0, 300.0, 1e-9)",
+          "approx(10.0 * 10.0 + 0.5 * 2.0 * 10.0 ** 2, 200.0, 1e-9)",
+          "approx(150.0 + 200.0 - 300.0, 50.0, 1e-9)",
+          "approx(150.0 - 20.0 * 30.0 + 900.0, 450.0, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "x_A = 30t and x_B = 150 + 10t + t^2",
+          "equate and evaluate the discriminant: negative, so no interception",
+          "Delta(t) = 150 - 20t + t^2; minimise by differentiation or completing the square",
+          "confirm v_A = v_B at that instant",
+          "solve Delta = 150 for the return time"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-A.3-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "A.3 (Work, energy and power: power as the rate of doing work, power as the product of a force and the velocity of the body on which it acts, and kinetic energy)",
+      "topic": "Theme A: Space, time and motion",
+      "subtopic": "A.3 Work, energy and power",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 13,
+      "difficulty": 4,
+      "challenge_mechanism": "Constant power is not constant force, so the acceleration falls throughout and the speed grows as the square root of time. Every constant-acceleration formula a student has is therefore the wrong model, and using it costs 25 percent of the distance.",
+      "difficulty_evidence": {
+        "lever_type": "wrong_design_cost",
+        "naive_path": "Treat the motion as uniformly accelerated from rest, so the average speed over the interval is half the final speed and the distance is half the final speed multiplied by the time.",
+        "failure_point": "With $P$ constant the driving force is $P/v$, so it falls as the speed rises and the acceleration is not uniform. Integrating $P = d(\\\\tfrac{1}{2}mv^2)/dt$ gives $v = \\\\sqrt{2Pt/m}$, and the distance is the integral of that, $\\\\tfrac{2}{3}v_f t$ rather than $\\\\tfrac{1}{2}v_f t$.",
+        "wrong_answer": "A distance of 104 m from the constant-acceleration model, understating the true 139 m by 35 m, or 25 percent."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "power",
+        "kinetic energy",
+        "non-uniform acceleration",
+        "integration"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Speed against time for constant power and for constant acceleration\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"70\" y1=\"168\" x2=\"70\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"70\" y1=\"40\" x2=\"600\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"600\" y=\"186\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">time / s</text><text x=\"46\" y=\"40\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">speed</text><polyline points=\"70.0,168.0 83.2,184.9 96.5,191.9 109.8,197.2 123.0,201.7 136.2,205.7 149.5,209.3 162.8,212.6 176.0,215.7 189.2,218.6 202.5,221.3 215.8,223.9 229.0,226.4 242.2,228.8 255.5,231.1 268.8,233.3 282.0,235.5 295.2,237.5 308.5,239.6 321.8,241.5 335.0,243.4 348.2,245.3 361.5,247.1 374.8,248.9 388.0,250.6 401.2,252.3 414.5,254.0 427.8,255.6 441.0,257.2 454.2,258.8 467.5,260.4 480.8,261.9 494.0,263.4 507.2,264.9 520.5,266.3 533.8,267.8 547.0,269.2 560.2,270.6 573.5,272.0 586.8,273.3 600.0,274.7\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><polyline points=\"70.0,168.0 600.0,274.7\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"6 3\"/><text x=\"330\" y=\"60\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">constant power: v proportional to sqrt(t)</text><text x=\"400\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">constant acceleration (the wrong model)</text><line x1=\"70\" y1=\"61.3333\" x2=\"600\" y2=\"61.3333\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"90\" y=\"55.3333\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">25 m per s</text></g></svg>",
+        "caption": "Speed against time for the car under constant power (solid), compared with the straight line the constant-acceleration model would predict (dashed)."
+      },
+      "question": "A car of mass 1200 kg starts from rest on a level road. Its engine delivers a constant output power of 45 kW to the road wheels, and all resistive forces are neglected. The car is driven in this way until it reaches a speed of 25 m per s.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the speed of the car after time $t$ is given by $v = \\\\sqrt{2Pt/m}$, and hence determine the time taken to reach 25 m per s."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the distance the car travels in reaching 25 m per s. Compare your answer with the distance that the constant-acceleration model would predict, and state the difference."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the driving force exerted by the engine at speeds of 5.0 m per s and 25 m per s, and hence explain why the acceleration cannot be uniform."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the mean speed of the car over this interval and show that it is two thirds of the final speed, not one half of it."
+        }
+      ],
+      "answer": "(a) Power is the rate at which energy is transferred. With no resistive forces and no change in height, everything the engine delivers becomes kinetic energy, so $Pt = \\\\tfrac{1}{2}mv^2$ for motion starting from rest (M1). Rearranging, $v^2 = 2Pt/m$ and $v = \\\\sqrt{2Pt/m}$ (A1). This already shows the shape of the motion: the speed grows as the square root of time, not in proportion to it, so the acceleration is not constant. Reaching 25 m per s therefore takes $t = mv^2/(2P) = 1200 \\\\times 25^2/(2 \\\\times 45000) = 750000/90000 = 8.33$ s (A1). As a check, the kinetic energy at 25 m per s is $\\\\tfrac{1}{2} \\\\times 1200 \\\\times 625 = 3.75 \\\\times 10^5$ J, and $45$ kW supplies that in $3.75 \\\\times 10^5/45000 = 8.33$ s, which agrees.\\n\\n(b) The distance is the integral of the speed, $s = \\\\int_0^{t} \\\\sqrt{2P/m}\\\\,t^{1/2}\\\\,dt = \\\\sqrt{2P/m} \\\\times \\\\tfrac{2}{3}t^{3/2}$ (M1). With $\\\\sqrt{2P/m} = \\\\sqrt{75} = 8.66$ in SI units and $t = 8.33$ s, $s = 8.66 \\\\times \\\\tfrac{2}{3} \\\\times 8.33^{3/2} = 139$ m (A1). Equivalently, since $v \\\\propto t^{1/2}$, the mean speed over the interval is $\\\\tfrac{2}{3}v_f$ and $s = \\\\tfrac{2}{3} \\\\times 25 \\\\times 8.33 = 139$ m. The constant-acceleration model would take the mean speed to be $\\\\tfrac{1}{2}v_f$ and give $s = \\\\tfrac{1}{2} \\\\times 25 \\\\times 8.33 = 104$ m (M1), which is 35 m short - an underestimate of 25 percent (A1).\\n\\n(c) Power is also the product of the driving force and the velocity, $P = Fv$, so the force is $F = P/v$ (M1). At 5.0 m per s, $F = 45000/5.0 = 9000$ N, giving $a = F/m = 9000/1200 = 7.5$ m per s squared; at 25 m per s, $F = 45000/25 = 1800$ N, giving $a = 1800/1200 = 1.5$ m per s squared (A1). The acceleration therefore falls by a factor of five over the interval, so it is emphatically not uniform and the constant-acceleration equations - including $s = \\\\tfrac{1}{2}(u+v)t$ - do not apply (A1). Notice that the speed at which the force is quoted matters enormously: quoting a single \\u201cengine force\\u201d for this car is meaningless without saying what speed it is moving at.\\n\\n(d) The mean speed is $s/t = 139/8.33 = 16.7$ m per s (M1). As a fraction of the final speed this is $16.7/25 = 0.667 = 2/3$ (A1). The reason is the shape of the speed-time graph: with constant power the speed rises steeply at first and then flattens, so the car spends the early part of the interval already moving fast, and the area under the curve is two thirds of the enclosing rectangle rather than one half of it (A1).",
+      "markscheme_notes": "In (a) award (M1) for $P = dE_k/dt$ or for the equivalent statement that the work done equals the gain in kinetic energy, $Pt = \\\\tfrac{1}{2}mv^2$. A candidate who starts from $F = P/v$ and $F = ma$ and then integrates earns full credit but usually takes longer. In (b) the integration is (M1) and the value 139 m is (A1); accept 138 to 139 m. The comparison mark is for computing the constant-acceleration value explicitly and stating the difference, not merely for asserting that the two differ. Do not award (A1) for the difference if the candidate has compared against $\\\\tfrac{1}{2}v_f t$ without evaluating it. In (c) allow the forces to 2 s.f.; the explanatory mark requires the link from the changing force to the changing acceleration. In (d) accept a derivation from $\\\\bar{v} = \\\\tfrac{1}{t}\\\\int_0^t \\\\sqrt{2Pt/m}\\\\,dt$ as well as from $s/t$; the factor 2/3 must be shown, not asserted. Watch for candidates who compute the mean speed as the mean of the initial and final speeds, which is the constant-acceleration result and earns nothing here. A candidate who obtains 139 m in (b) but then reports a mean speed of 12.5 m per s in (d) has contradicted themselves and should lose the (A1) in (d), since $s/t$ and the stated mean speed must agree. Allow 16.6 to 16.7 m per s. Finally, credit any candidate who notes that the distance can be found without finding the time at all, by writing $s = \\\\tfrac{2}{3}v_f \\\\times mv_f^2/(2P) = mv_f^3/(3P)$, which evaluates to the same 139 m and is a neat check on the two separate steps.",
+      "explanation": "The single sentence that untangles this item is that constant power is not constant force. Because $P = Fv$, a source delivering fixed power must push five times harder at 5 m per s than it does at 25 m per s, and since the mass does not change the acceleration must fall by the same factor. Any model that assumes a fixed acceleration is assuming a fixed force, which is assuming a power that grows linearly with speed - a different car entirely.\\n\\nOnce $v = \\\\sqrt{2Pt/m}$ is established, everything else follows from the shape of that curve. The speed rises quickly at first and then bends over, so the average speed over the run is well above the midpoint value of 12.5 m per s: it is 16.7 m per s, two thirds of the top speed. The factor is not arbitrary. For any motion with $v \\\\propto t^{n}$, the mean speed over $[0, t]$ is $v_f/(n+1)$; here $n = 1/2$, giving $2/3$. Constant acceleration is the case $n = 1$ and gives $1/2$. That single formula explains both numbers and tells you which to use.\\n\\nThe 25 percent error is the point of the item, and it is the sort of error that matters in practice. Estimating overtaking distances, runway performance or the gap needed to merge onto a motorway from a constant-acceleration model will understate the distance by a quarter when the engine is power-limited, which is exactly the regime a real car occupies at speed. The same trap appears in electrical work: a source delivering constant power into a capacitor charges it with $V \\\\propto \\\\sqrt{t}$, not linearly, and the energy accounting has to follow the same square-root law. Recognising which quantity is held constant - force, power or something else - is the habit worth carrying away, because it determines the shape of the whole solution before any arithmetic starts.\\n\\nThere is one more thing the numbers make visible. The car reaches 5.0 m per s in 0.333 s but needs another 8 s to reach 25 m per s, even though the second interval is only five times the speed. Kinetic energy grows as the square of speed, so the last 5 m per s of the run costs nearly as much energy as everything that went before it, and at constant power that means it costs nearly as much time. This is why the quoted acceleration figures for real cars fall away so sharply as the speed rises, and why the \\u201czero to sixty\\u201d time is dominated by the top end of the range rather than the bottom.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the A.3 bullets on power as a rate of energy transfer and $P = Fv$, with the mass and power chosen so that the time to 25 m per s is the exact fraction 25/3 s.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.008,
+        "nearest_bank_id": "PHYS_HL_P3_2006May_TZ2_OPT_G_q04",
+        "max_internal_similarity": 0.005,
+        "max_approach_similarity": 0.214,
+        "nearest_approach_id": "PHYS-D.3-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-D.4-102"
+      },
+      "verification": {
+        "method": "Time from energy conservation Pt = (1/2)mv^2; distance by integrating v = sqrt(2Pt/m) and cross-checked against (2/3) v_f t; forces from P/v; and the mean speed checked against the general result v_f/(n+1) for v proportional to t^n with n = 1/2.",
+        "assertions": [
+          "approx(1200.0 * 25.0 ** 2 / (2 * 45000.0), 8.333333333333334, 1e-9)",
+          "approx(sqrt(2 * 45000.0 / 1200.0) * sqrt(8.333333333333334), 25.0, 1e-9)",
+          "approx(sqrt(75) * 2 / 3 * 8.333333333333334 ** 1.5, 138.88888888888889, 1e-6)",
+          "approx(2 / 3 * 25.0 * 8.333333333333334, 138.88888888888889, 1e-9)",
+          "approx(0.5 * 25.0 * 8.333333333333334, 104.16666666666667, 1e-9)",
+          "approx(138.88888888888889 - 104.16666666666667, 34.722222222222214, 1e-6)",
+          "approx(104.16666666666667 / 138.88888888888889, 0.75, 1e-9)",
+          "approx(45000.0 * 8.333333333333334, 0.5 * 1200.0 * 25.0 ** 2, 1e-6)",
+          "approx(45000.0 / 25.0, 1800.0, 1e-9)",
+          "approx(45000.0 / 5.0, 9000.0, 1e-9)",
+          "approx(1800.0 / 1200.0, 1.5, 1e-12)",
+          "approx(9000.0 / 1200.0, 7.5, 1e-12)",
+          "approx(138.88888888888889 / 8.333333333333334, 16.666666666666664, 1e-9)",
+          "approx(16.666666666666664 / 25.0, 2 / 3, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "Pt = (1/2) m v^2, so v = sqrt(2Pt/m) and t = m v^2 / (2P)",
+          "integrate the speed to get s = (2/3) v_f t",
+          "compare with (1/2) v_f t from the constant-acceleration model",
+          "F = P/v at each speed shows the acceleration is falling",
+          "mean speed = s/t = (2/3) v_f"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-B.3-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "B.3 (Gas laws: the equation of state for an ideal gas pV = nRT, and the pressure-volume relationship for a fixed mass of gas) and B.4 (Thermodynamics AHL: the first law, work done by a gas, internal energy)",
+      "topic": "Theme B: The particulate nature of matter",
+      "subtopic": "B.3 Gas laws",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "The process is not one of the three named ones. Because the piston is spring-loaded the pressure rises linearly as the gas expands, so no constant-pressure, constant-volume or constant-temperature shortcut applies and the work has to be built from the pressure-volume relation before it can be integrated.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Pick the nearest named process - usually isobaric - and write $W = p\\\\Delta V$ with the initial or the final pressure, or take the mean of the two pressures without establishing that the pressure varies linearly with volume.",
+        "failure_point": "The piston is held by a spring, so equilibrium requires $pA = p_0 A + k(L - L_0)$ and the pressure is a linear function of the piston position, hence of the volume. That relation has to be constructed first; only then can $W = \\\\int p\\\\,dV$ be evaluated, and it splits into the work against the atmosphere plus the energy stored in the spring.",
+        "wrong_answer": "$W = p_1\\\\Delta V = 400$ J, or $W = p_2\\\\Delta V = 448$ J, instead of the correct 424 J, and a thermal energy input correspondingly off by tens of joules."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "ideal gas",
+        "first law",
+        "work of expansion",
+        "spring",
+        "integration"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 210\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Gas cylinder with a piston held by a spring\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"120\" y=\"60\" width=\"300\" height=\"90\" fill=\"#f1f5f9\" stroke=\"#1e293b\" stroke-width=\"1.3\" rx=\"2\"/><text x=\"270\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">cylinder, cross-section 0.020 m squared</text><rect x=\"400\" y=\"60\" width=\"14\" height=\"90\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"430\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">piston</text><polyline points=\"414.0,91.0 423.0,119.0 432.0,91.0 441.0,119.0 450.0,91.0 459.0,119.0 468.0,91.0 477.0,119.0 486.0,91.0 495.0,119.0 504.0,91.0 513.0,119.0 522.0,91.0\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.4\"/><line x1=\"540\" y1=\"60\" x2=\"540\" y2=\"150\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"500\" y=\"45\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">spring k = 1200 N per m</text><line x1=\"120\" y1=\"175\" x2=\"414\" y2=\"175\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"267\" y=\"192\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.08\" stroke-linejoin=\"round\" stroke-linecap=\"round\">L</text><text x=\"200\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.08\" stroke-linejoin=\"round\" stroke-linecap=\"round\">gas</text></g></svg>",
+        "caption": "The cylinder and piston. The spring is unstretched when the piston is 0.25 m from the closed end and pulls the piston back as it moves to the right."
+      },
+      "question": "A horizontal cylinder of cross-sectional area 0.020 m squared contains 0.200 mol of an ideal monatomic gas. The cylinder is closed by a frictionless piston, and the piston is attached to a spring of spring constant 1200 N per m. The spring is unstretched when the piston is 0.25 m from the closed end, and it pulls the piston towards the closed end when stretched. The outside of the piston is exposed to an atmosphere at a constant pressure of 1.00 x 10^5 Pa. Initially the piston is 0.25 m from the closed end and the gas is in equilibrium. The gas is then heated slowly until the piston is 0.45 m from the closed end, at which point it is again in equilibrium. Take R = 8.31 J per mol per K.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the pressure of the gas is related to the distance $L$ of the piston from the closed end by $p = p_0 + \\\\frac{k}{A}(L - L_0)$, and determine the initial pressure, volume and temperature of the gas."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the final pressure, volume and temperature of the gas."
+        },
+        {
+          "label": "c",
+          "marks": 5,
+          "command_term": "Determine",
+          "text": "Determine the work done by the gas during this expansion. Explain why it is not equal to $p\\\\Delta V$ evaluated at either the initial or the final pressure."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the thermal energy transferred to the gas during the expansion."
+        }
+      ],
+      "answer": "(a) The piston is in equilibrium, so the forces on it balance. The gas pushes outwards with $pA$, the atmosphere pushes inwards with $p_0 A$, and the stretched spring pulls inwards with $k(L - L_0)$ (M1). Hence $pA = p_0 A + k(L - L_0)$ and dividing by $A$ gives $p = p_0 + \\\\frac{k}{A}(L - L_0)$ (A1). At the initial position $L = L_0 = 0.25$ m the spring is unstretched, so $p_1 = p_0 = 1.00 \\\\times 10^5$ Pa (A1). The initial volume is $V_1 = AL_1 = 0.020 \\\\times 0.25 = 5.00 \\\\times 10^{-3}$ m cubed, and the ideal gas equation gives $T_1 = p_1 V_1/(nR) = (1.00 \\\\times 10^5 \\\\times 5.00 \\\\times 10^{-3})/(0.200 \\\\times 8.31) = 500/1.662 = 301$ K (A1).\\n\\n(b) At $L_2 = 0.45$ m the spring extension is $0.45 - 0.25 = 0.20$ m, so $p_2 = 1.00 \\\\times 10^5 + (1200/0.020)(0.20) = 1.00 \\\\times 10^5 + 1.20 \\\\times 10^4 = 1.12 \\\\times 10^5$ Pa (A1). The volume is $V_2 = 0.020 \\\\times 0.45 = 9.00 \\\\times 10^{-3}$ m cubed (A1), and $T_2 = p_2V_2/(nR) = (1.12 \\\\times 10^5 \\\\times 9.00 \\\\times 10^{-3})/1.662 = 1008/1.662 = 606$ K (A1).\\n\\n(c) Since $p$ is a linear function of $L$, and $V = AL$ so $dV = A\\\\,dL$, the work is $W = \\\\int p\\\\,dV = A\\\\int_{L_1}^{L_2}[p_0 + \\\\frac{k}{A}(L - L_0)]\\\\,dL$ (M1). Evaluating with $L_1 = L_0$: $W = Ap_0(L_2 - L_1) + \\\\tfrac{1}{2}k(L_2 - L_1)^2$ (M1). The first term is $0.020 \\\\times 1.00 \\\\times 10^5 \\\\times 0.20 = 400$ J, the work done pushing back the atmosphere; the second is $\\\\tfrac{1}{2} \\\\times 1200 \\\\times 0.20^2 = 24$ J, the energy stored in the spring (M1). Hence $W = 424$ J (A1). It is not $p\\\\Delta V$ at a single pressure because the pressure is not constant during the expansion: it climbs linearly from 1.00 x 10^5 to 1.12 x 10^5 Pa, and the correct single-pressure equivalent is the mean, $\\\\tfrac{1}{2}(1.00 + 1.12) \\\\times 10^5 \\\\times 4.00 \\\\times 10^{-3} = 424$ J, which agrees only because the variation happens to be linear (A1).\\n\\n(d) For a monatomic ideal gas the internal energy is $U = \\\\tfrac{3}{2}nRT$, so $\\\\Delta U = \\\\tfrac{3}{2}nR(T_2 - T_1) = \\\\tfrac{3}{2} \\\\times 0.200 \\\\times 8.31 \\\\times (606 - 301) = 762$ J (M1)(A1). The first law, $Q = \\\\Delta U + W$ with $W$ the work done by the gas, then gives $Q = 762 + 424 = 1190$ J (M1)(A1). So about 36 percent of the thermal energy supplied leaves as mechanical work and the rest stays in the gas.",
+      "markscheme_notes": "In (a) award (M1) for a correct force balance on the piston with all three forces identified; a candidate who omits the atmospheric term loses it and will get $p_1 = 0$, which is the marker for having missed it. The relation must be expressed in terms of $L$ (or equivalently $V$) for (A1). Accept $T_1$ in the range 300 to 301 K. In (b) allow 1.12 x 10^5 Pa, 9.00 x 10^-3 m cubed and 605 to 607 K. In (c) the integral is (M1), its evaluation is (M1), and the split into atmospheric work plus spring energy is a further (M1) which may be earned independently by a candidate who computes the two contributions directly without integrating. The value 424 J is (A1). The final explanatory mark requires more than \\u201cthe pressure changes\\u201d: the candidate should note that the mean pressure is legitimate here only because $p$ is linear in $V$, which is a consequence of the spring being linear. In (d) award (M1) for $\\\\Delta U = \\\\tfrac{3}{2}nR\\\\Delta T$, (A1) for 762 J, (M1) for the first law with the correct sign convention and (A1) for 1190 J. A candidate who uses $Q = \\\\Delta U - W$ has the sign wrong and forfeits the final mark only if the arithmetic is otherwise consistent; if the answer is 338 J, withhold it.",
+      "explanation": "Nearly every gas calculation a student has met is one of three special cases: isobaric, isochoric or isothermal, each with its own ready-made formula for the work. This process is none of them, and that is the whole difficulty. The moment a spring is attached to the piston, the pressure the gas must develop to hold the piston still depends on where the piston is, so the state path is fixed by the apparatus rather than by a named constraint.\\n\\nThe discipline is to construct $p(V)$ first and integrate second. Equilibrium of the piston gives $p = p_0 + (k/A)(L - L_0)$, and since $V = AL$ this is a straight line in $p$ against $V$. Once that is known the work is the area under that line, and it decomposes beautifully: 400 J goes into shoving the atmosphere out of the way, 24 J goes into stretching the spring, and the sum is 424 J. Those two numbers are individually meaningful in a way that the total is not - if the cylinder were in vacuum the first term would vanish, and if the spring were stiffer the second would grow as the square of the travel.\\n\\nThere is a trap worth naming explicitly, because it catches careful students. The mean-pressure shortcut $W = \\\\tfrac{1}{2}(p_1 + p_2)\\\\Delta V$ gives the right answer here - but only because the pressure happens to vary linearly with volume. Attach a non-linear spring, or let the gas expand into a chamber whose cross-section changes, and the mean-pressure answer drifts away from the true one while looking just as plausible. The safe habit is to compute the integral and use the mean only as a check. The same caution applies to the first law: with $\\\\Delta U = 762$ J and $W = 424$ J the thermal input is 1190 J, and the sign convention has to be stated before the numbers are combined, because $W$ is work done *by* the gas and $\\\\Delta U$ counts energy *in* the gas. Getting that the wrong way round produces 338 J, which is not obviously absurd and is therefore the more dangerous error.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the B.3 ideal gas equation and the B.4 first law, with a spring-loaded piston so that the pressure varies linearly with volume and no named process applies.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.017,
+        "nearest_bank_id": "PHYS_HL_P3_2018May_TZ1_OPT_B_q09",
+        "max_internal_similarity": 0.021,
+        "max_approach_similarity": 0.222,
+        "nearest_approach_id": "MATH-AHL5.17-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-B.3-955"
+      },
+      "verification": {
+        "method": "Pressure relation derived from the piston force balance; temperatures from pV = nRT; work by integrating p dV and cross-checked as the sum of atmospheric work and spring energy, and again as mean pressure times volume change; internal energy from (3/2)nR(delta T) and the first law applied with a stated sign convention.",
+        "assertions": [
+          "approx(1.00e5 + (1200.0 / 0.020) * (0.25 - 0.25), 100000.0, 1e-9)",
+          "approx(1.00e5 + (1200.0 / 0.020) * (0.45 - 0.25), 112000.0, 1e-9)",
+          "approx(0.020 * 0.25, 0.005, 1e-12)",
+          "approx(0.020 * 0.45, 0.009000000000000001, 1e-12)",
+          "approx(100000.0 * 0.005 / (0.200 * 8.31), 300.84235860409143, 1e-6)",
+          "approx(112000.0 * 0.009000000000000001 / (0.200 * 8.31), 606.4981949458484, 1e-6)",
+          "approx(0.020 * 1.00e5 * 0.2, 400.0000000000001, 1e-9)",
+          "approx(0.5 * 1200.0 * 0.2 ** 2, 24.000000000000004, 1e-9)",
+          "approx(400.0000000000001 + 24.000000000000004, 424.0, 1e-9)",
+          "approx(0.5 * (100000.0 + 112000.0) * (0.009000000000000001 - 0.005), 424.0, 1e-6)",
+          "approx(1.5 * 0.200 * 8.31 * (606.4981949458484 - 300.84235860409143), 762.0000000000001, 1e-6)",
+          "approx(762.0000000000001 + 424.0, 1186.0, 1e-6)",
+          "approx(424.0 / 1186.0, 0.357504215851602, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "force balance on the piston: pA = p0 A + k(L - L0)",
+          "pV = nRT at both states for the two temperatures",
+          "W = integral of p dV = A p0 dL + (1/2) k dL^2",
+          "cross-check with mean pressure times delta V",
+          "delta U = (3/2) nR delta T, then Q = delta U + W"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-D.4-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "D.4 (Induction AHL: magnetic flux, Faraday's law, Lenz's law, and emf induced in a rotating coil)",
+      "topic": "Theme D: Fields",
+      "subtopic": "D.4 Induction",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "Two quantities in the same machine behave in opposite ways when the rotation rate changes. The peak emf and the mean power both scale with the frequency, but the charge that circulates in a quarter turn does not depend on the frequency at all, because it is the flux change divided by the resistance and the time cancels.",
+      "difficulty_evidence": {
+        "lever_type": "non_governing_variable",
+        "naive_path": "Conclude that turning the coil faster must push more charge round the circuit, because everything else about the generator - peak emf, rms emf, power - increases with the rotation rate.",
+        "failure_point": "The charge is $q = \\\\int I\\\\,dt = \\\\int(\\\\varepsilon/R)\\\\,dt = \\\\Delta\\\\Phi/R$ by Faraday's law, so the rate of rotation appears in neither numerator nor denominator: a faster turn produces a larger emf for a proportionally shorter time.",
+        "wrong_answer": "Doubling the frequency and reporting the quarter-turn charge as 0.0400 C instead of 0.0200 C, by scaling the charge with the emf."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "electromagnetic induction",
+        "Faraday's law",
+        "rotating coil",
+        "flux linkage"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Rectangular coil rotating in a uniform magnetic field\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"150\" y=\"60\" width=\"220\" height=\"90\" fill=\"#f1f5f9\" stroke=\"#1e293b\" stroke-width=\"1.2\" rx=\"2\"/><polygon points=\"330,60 380,40 380,130 330,110\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"355\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">coil, N = 200 turns</text><line x1=\"470\" y1=\"45\" x2=\"470\" y2=\"155\" stroke=\"#94a3b8\" stroke-width=\"1\"/><text x=\"470\" y=\"168\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">B</text><line x1=\"498\" y1=\"45\" x2=\"498\" y2=\"155\" stroke=\"#94a3b8\" stroke-width=\"1\"/><text x=\"498\" y=\"168\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">B</text><line x1=\"526\" y1=\"45\" x2=\"526\" y2=\"155\" stroke=\"#94a3b8\" stroke-width=\"1\"/><text x=\"526\" y=\"168\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">B</text><line x1=\"554\" y1=\"45\" x2=\"554\" y2=\"155\" stroke=\"#94a3b8\" stroke-width=\"1\"/><text x=\"554\" y=\"168\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">B</text><line x1=\"582\" y1=\"45\" x2=\"582\" y2=\"155\" stroke=\"#94a3b8\" stroke-width=\"1\"/><text x=\"582\" y=\"168\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">B</text><text x=\"560\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">uniform B = 80 mT</text><line x1=\"260\" y1=\"40\" x2=\"260\" y2=\"170\" stroke=\"#475569\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\"/><text x=\"268\" y=\"36\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">axis of rotation</text><path d=\"M 200 130 A 40 40 0 0 1 250 170\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"215\" y=\"186\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"3.08\" stroke-linejoin=\"round\" stroke-linecap=\"round\">omega</text></g></svg>",
+        "caption": "A rectangular coil of 200 turns and area 0.015 m squared rotating at constant angular speed in a uniform magnetic field of 80 mT."
+      },
+      "question": "A rectangular coil of 200 turns and area 0.015 m squared rotates at a constant frequency of 50 Hz about an axis in its own plane, in a uniform magnetic field of flux density 80 mT. The axis of rotation is perpendicular to the field. The ends of the coil are connected to a resistor, and the total resistance of the circuit is 12 ohms. The flux linkage through the coil is taken to be $\\\\Phi = NBA\\\\cos(\\\\omega t)$, so that at $t = 0$ the flux linkage is a maximum.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the peak value of the induced emf is 75.4 V."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the mean emf over the first quarter turn after $t = 0$, that is, over the interval in which the flux linkage falls from its maximum value to zero. Express your answer as a fraction of the peak emf."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the total charge that flows through the circuit during that quarter turn. Hence state, with a reason, how the charge would change if the coil rotated at 100 Hz instead of 50 Hz."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the mean power dissipated in the circuit. Explain why the quarter-turn mean emf found in part (b) is not the quantity to use when calculating this power."
+        }
+      ],
+      "answer": "(a) Flux linkage is the product of the number of turns and the flux through each, so $\\\\Phi = NBA\\\\cos(\\\\omega t)$ as given. Faraday's law states that the induced emf equals the negative rate of change of flux linkage, so $\\\\varepsilon = -d\\\\Phi/dt = -(-NBA\\\\omega\\\\sin(\\\\omega t)) = NBA\\\\omega\\\\sin(\\\\omega t)$ (M1). Its peak value is therefore $\\\\varepsilon_0 = NBA\\\\omega$ (A1), and it occurs when the flux linkage is passing through zero - the emf and the flux are 90 degrees out of phase, which matters in part (b). With $NBA = 200 \\\\times 0.080 \\\\times 0.015 = 0.240$ Wb-turns and $\\\\omega = 2\\\\pi \\\\times 50 = 314$ rad per s, $\\\\varepsilon_0 = 0.240 \\\\times 314 = 75.4$ V (A1).\\n\\n(b) Over the first quarter turn the flux linkage falls from $NBA = 0.240$ Wb-turns to zero, so $|\\\\Delta\\\\Phi| = 0.240$ Wb-turns (M1). The quarter turn takes $\\\\Delta t = T/4 = 1/(4 \\\\times 50) = 5.00$ ms (M1), so the mean emf is $\\\\bar{\\\\varepsilon} = |\\\\Delta\\\\Phi|/\\\\Delta t = 0.240/0.00500 = 48.0$ V (A1). As a fraction of the peak this is $48.0/75.4 = 0.637 = 2/\\\\pi$ (A1). This is not the same as the rms value, which would be $\\\\varepsilon_0/\\\\sqrt{2} = 0.707\\\\varepsilon_0$; the two coincide only in the sense that both lie between zero and the peak.\\n\\n(c) The current is $I = \\\\varepsilon/R$, so the charge is $q = \\\\int I\\\\,dt = \\\\frac{1}{R}\\\\int \\\\varepsilon\\\\,dt = \\\\Delta\\\\Phi/R$ (M1). Thus $q = 0.240/12 = 0.0200$ C (A1). The expression $\\\\Delta\\\\Phi/R$ contains no reference to the rotation rate, so at 100 Hz the charge over a quarter turn is still 0.0200 C (A1). The reason is that doubling the frequency doubles the emf at every instant but halves the time over which it acts, and the two effects cancel exactly (A1). What does change is the peak emf, which rises to $0.240 \\\\times 2\\\\pi \\\\times 100 = 151$ V.\\n\\n(d) For a sinusoidal emf the rms value is $\\\\varepsilon_{rms} = \\\\varepsilon_0/\\\\sqrt{2} = 75.4/1.414 = 53.3$ V (M1), so the mean power is $P = \\\\varepsilon_{rms}^2/R = 53.3^2/12 = 237$ W (A1). The quarter-turn mean emf of 48.0 V is the wrong quantity for two separate reasons: it is an average over a particular quarter of a cycle rather than over a whole cycle, and power depends on the mean of $\\\\varepsilon^2$ rather than on the square of the mean of $\\\\varepsilon$ (M1). Using it anyway gives $48.0^2/12 = 192$ W, which understates the true dissipation by 19 percent (A1). The correct mean over a full cycle of $\\\\varepsilon$ itself would be zero, because the emf alternates; the rms value is the square root of the mean of the square, which is why $0.707\\\\varepsilon_0$ is the number that belongs in $P = \\\\varepsilon^2/R$.",
+      "markscheme_notes": "In (a) award (M1) for differentiating the flux linkage, whether the candidate writes Faraday's law with or without the minus sign; do not penalise the sign, but do penalise a candidate who writes $\\\\varepsilon = NBA\\\\omega \\\\cos(\\\\omega t)$, which has the emf and the flux in phase and is wrong. In (b) allow 47.9 to 48.1 V and accept the fraction expressed as 0.637, 0.64 or $2/\\\\pi$; the candidate must identify the flux change as $NBA$ and the interval as $T/4$, and each of those earns its own mark. A candidate who averages the sinusoid over a quarter turn by integration and obtains $2\\\\varepsilon_0/\\\\pi$ should be credited fully - it is the same result by a longer route. In (c) the key mark is (M1) for recognising that $\\\\int\\\\varepsilon\\\\,dt$ is a flux change; a candidate who computes an average current and multiplies by the time is doing the same thing and earns it. The conclusion about 100 Hz must be justified, not merely asserted, for (A1). In (d) award (M1) for the rms value, (A1) for 237 W and (M1) for the explanation; the 192 W comparison is (A1). Note that a candidate who uses $\\\\varepsilon_{rms}^2/R$ correctly but then quotes the quarter-turn mean emf in the explanation has not understood the distinction and forfeits the explanatory mark. It is worth recording that the ratio $192/237 = 0.81$ equals $(2/\\\\pi)^2 \\\\times 2 = 8/\\\\pi^2$, so the underestimate is structural rather than numerical: any candidate who squares a mean instead of averaging a square loses 19 percent here regardless of the numbers used.",
+      "explanation": "A rotating coil is the one place in the syllabus where three different \\u201caverage\\u201d voltages all appear in the same question and mean different things, and keeping them apart is most of the difficulty. There is the peak emf, $NBA\\\\omega$, which is what the flux is changing fastest. There is the mean emf over a chosen interval, $\\\\Delta\\\\Phi/\\\\Delta t$, which depends on which interval was chosen and is $2/\\\\pi$ of the peak over a quarter turn. And there is the rms value, $\\\\varepsilon_0/\\\\sqrt{2}$, which is the only one of the three that belongs in a power calculation. They are ordered $0 < 0.637\\\\varepsilon_0 < 0.707\\\\varepsilon_0 < \\\\varepsilon_0$, and reaching for the wrong one is the standard error here.\\n\\nThe charge result is the interesting one, because it is the only quantity in the whole item that does not care how fast the coil turns. Writing $q = \\\\int I\\\\,dt$ and substituting $\\\\varepsilon = -d\\\\Phi/dt$ turns the integral into $\\\\Delta\\\\Phi/R$ immediately: the resistance is constant, the flux change over a quarter turn is $NBA$ whatever the speed, and the time never enters. Turn the coil twice as fast and every instantaneous emf doubles while the interval halves, exactly cancelling. This is why a ballistic galvanometer or a charge-sensitive amplifier can measure a flux change without any knowledge of how quickly it happened - a genuinely useful property, and the reason fluxmeters are built the way they are.\\n\\nThe power part closes the trap. If you want the energy dissipated, you need the mean of $\\\\varepsilon^2/R$, not the square of the mean emf divided by $R$, and the difference is not a rounding error: 192 W against 237 W is a 19 percent underestimate. The same distinction runs through every ac calculation in the course, and it is worth saying plainly - the mean of a square is not the square of a mean, and for quantities that change sign the gap between them is large. A student who internalises why rms exists, rather than memorising that it is \\u201cthe peak divided by root two\\u201d, will not make this mistake again.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the D.4 bullets on magnetic flux and Faraday's law applied to a rotating coil, with the quarter-turn charge added so that the frequency-independent quantity is the one being asked for.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.014,
+        "nearest_bank_id": "PHYS_HL_P2_2003May_HL_q04",
+        "max_internal_similarity": 0.011,
+        "max_approach_similarity": 0.1,
+        "nearest_approach_id": "MATH-AHL5.17-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-D.4-101"
+      },
+      "verification": {
+        "method": "Peak emf from differentiating the flux linkage; quarter-turn mean from delta Phi / delta t and cross-checked by integrating the sinusoid over a quarter period; charge from delta Phi / R and shown independent of frequency by recomputing at 100 Hz; power from the rms value and compared with the value the quarter-turn mean would give.",
+        "assertions": [
+          "approx(200 * 0.080 * 0.015, 0.24, 1e-12)",
+          "approx(0.24 * 2 * pi * 50.0, 75.39822368615503, 1e-9)",
+          "approx(0.24 / (1.0 / 200.0), 48.0, 1e-9)",
+          "approx(48.0 / 75.39822368615503, 2 / pi, 1e-9)",
+          "approx(0.24 / 12.0, 0.02, 1e-12)",
+          "approx(0.24 * 2 * pi * 100.0, 150.79644737231007, 1e-9)",
+          "approx(2 * 75.39822368615503, 150.79644737231007, 1e-9)",
+          "approx(0.24 / 12.0, 0.02, 1e-12)",
+          "approx(75.39822368615503 / sqrt(2), 53.314595257900386, 1e-9)",
+          "approx(53.314595257900386 ** 2 / 12.0, 236.87050562614453, 1e-6)",
+          "approx(48.0 ** 2 / 12.0, 192.0, 1e-6)",
+          "approx(192.0 / 236.87050562614453, 0.8105694691387024, 1e-9)",
+          "approx(0.240 / 12.0, 0.0200, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "epsilon = -dPhi/dt = NBA omega sin(omega t), so the peak is NBA omega",
+          "quarter-turn mean = delta Phi / (T/4) = 4 NBA f",
+          "q = integral of I dt = delta Phi / R, with no frequency in it",
+          "rms = peak / sqrt(2), then P = rms^2 / R"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-B.1-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "B.1 (Thermal energy transfers: conduction, the temperature gradient, and steady-state energy transfer)",
+      "topic": "Theme B: The particulate nature of matter",
+      "subtopic": "B.1 Thermal energy transfers",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 13,
+      "difficulty": 4,
+      "challenge_mechanism": "The join is not halfway in any useful sense. Steel is nearly eight times worse at conducting than copper, so almost the entire temperature drop happens across the shorter section and the interface sits at 85 degrees rather than at the 43 degrees a length-weighted split would suggest.",
+      "difficulty_evidence": {
+        "lever_type": "binding_constraint",
+        "naive_path": "Split the 100 K drop between the two sections in proportion to their lengths, putting the interface at 43 degrees, on the grounds that the steel is 3/7 of the rod.",
+        "failure_point": "In steady state the same energy per second must pass through every cross-section, so $H = \\\\Delta T_{cu}/R_{cu} = \\\\Delta T_{st}/R_{st}$ with $R = L/(kA)$. That constraint together with $\\\\Delta T_{cu} + \\\\Delta T_{st} = 100$ K fixes the interface temperature, and the split follows the resistances, not the lengths.",
+        "wrong_answer": "An interface temperature of 42.9 degrees C from the length proportion, or of 50 degrees C from taking the midpoint because the rod \\u201clooks symmetrical\\u201d."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "thermal conduction",
+        "steady state",
+        "thermal resistance",
+        "temperature gradient"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Composite rod of copper and steel in series\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"80\" y=\"70\" width=\"240\" height=\"44\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">steel, 0.30 m, k = 50 W per m per K</text><rect x=\"320\" y=\"70\" width=\"240\" height=\"44\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"440\" y=\"62\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">copper, 0.40 m, k = 385 W per m per K</text><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"134\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"320\" y=\"42\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">interface</text><text x=\"60\" y=\"96\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">0 degrees C</text><text x=\"600\" y=\"96\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.94\" stroke-linejoin=\"round\" stroke-linecap=\"round\">100 degrees C</text><text x=\"320\" y=\"150\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">steady-state energy flow to the right</text></g></svg>",
+        "caption": "Two rods of equal cross-sectional area joined end to end and lagged perfectly, with the outer ends held at fixed temperatures."
+      },
+      "question": "A steel rod of length 0.30 m and a copper rod of length 0.40 m, both of cross-sectional area 4.0 x 10^-4 m squared, are joined end to end to form a composite rod of total length 0.70 m. The sides of the rod are perfectly lagged. The free end of the steel is held at 0 degrees C and the free end of the copper is held at 100 degrees C. The thermal conductivities are 50 W per m per K for steel and 385 W per m per K for copper. The rod has reached steady state.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the rate of energy transfer through a uniform rod can be written as $H = \\\\Delta T/R$ with $R = L/(kA)$, and determine the thermal resistance of each section."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the rate at which energy is transferred along the composite rod."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the temperature at the join between the two metals. Compare this with the temperature that a length-proportional split would give."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the temperature gradient in each section and explain why the two gradients differ by such a large factor."
+        }
+      ],
+      "answer": "(a) For a uniform rod of cross-sectional area $A$ and length $L$ carrying heat in steady state, the rate of conduction is proportional to the area and to the temperature gradient $\\\\Delta T/L$, with the thermal conductivity $k$ as the constant: $H = kA\\\\Delta T/L$ (M1). Rearranging, $H = \\\\Delta T/[L/(kA)]$, which has the form of a driving difference divided by an opposition, so defining $R = L/(kA)$ gives $H = \\\\Delta T/R$ (A1). For the steel section, $R_{st} = 0.30/(50 \\\\times 4.0 \\\\times 10^{-4}) = 0.30/0.020 = 15.0$ K per W, and for the copper section, $R_{cu} = 0.40/(385 \\\\times 4.0 \\\\times 10^{-4}) = 0.40/0.154 = 2.60$ K per W (A1). The steel, although shorter, resists conduction nearly six times as strongly.\\n\\n(b) In steady state the same energy per second crosses every cross-section of the rod - otherwise energy would accumulate somewhere and the temperature would still be changing - so the two resistances add in series (M1). The total is $R_{tot} = 15.0 + 2.60 = 17.6$ K per W (A1), and $H = 100/17.6 = 5.68$ W (A1).\\n\\n(c) The same $H$ passes through the steel, so $\\\\Delta T_{st} = H R_{st} = 5.68 \\\\times 15.0 = 85.2$ K (M1)(A1). Measuring from the cold end at 0 degrees C, the join is therefore at 85.2 degrees C (A1). A length-proportional split would assign the steel $0.30/0.70$ of the drop, namely 42.9 K, putting the join at 42.9 degrees C - out by more than 42 degrees (M1). The check on the copper side confirms the result: $\\\\Delta T_{cu} = H R_{cu} = 5.68 \\\\times 2.60 = 14.8$ K, and $85.2 + 14.8 = 100$ K as required.\\n\\n(d) The gradient in the steel is $85.2/0.30 = 284$ degrees C per m, and in the copper it is $14.8/0.40 = 36.9$ degrees C per m (M1)(A1). Their ratio is $284/36.9 = 7.7$, which is exactly the ratio of the conductivities, $385/50 = 7.7$ (M1). This must be so: the same $H$ passes through both, and $H = kA \\\\times$ gradient, so a material with a smaller $k$ needs a proportionally steeper gradient to carry the same flux. The copper barely needs to slope at all; the steel has to do almost all the work of getting the temperature down (A1). Notice also that the gradient is *not* uniform along the composite rod: it jumps by a factor of 7.7 at the join, so a single \\u201ctemperature gradient of the rod\\u201d does not exist and asking for one would be meaningless.",
+      "markscheme_notes": "In (a) award (M1) for quoting the conduction rate in any correct form; the definition of $R$ is (A1) and the two numerical values are (A1) between them. Allow 15.0 and 2.59 to 2.60 K per W. Candidates who work throughout with $H = kA\\\\Delta T/L$ and never define a resistance are using an equivalent method and should be credited in full. In (b) the series addition is (M1); a candidate who averages the two resistances instead of adding them has not understood steady state and earns nothing here. In (c) award (M1) for applying $\\\\Delta T = HR$ to one section and (A1) for the 85.2 degrees; the comparison with the length-proportional value is a separate (M1) and must be numerical. Allow 85 to 86 degrees C. In (d) accept 284 and 36.9 degrees C per m to 3 s.f., and credit the ratio argument even if one gradient is slightly off, provided the candidate notes that the ratio equals the ratio of conductivities. A candidate who reports the copper as the steeper gradient has the physics backwards and forfeits both marks. Two further slips are common enough to be worth naming. First, using the total length 0.70 m to compute both gradients, which gives 122 and 21 degrees C per m and destroys the ratio argument. Second, quoting the gradient in K per m while having divided by the length in cm, which scales the answers by 100; candidates should be encouraged to state units at every step, since the numbers here are large enough that an orders-of-magnitude slip is visible on inspection.",
+      "explanation": "The instinct to split the temperature drop by length is a good instinct in one special case and a bad one everywhere else. It is right when the rod is uniform, because then the resistance per metre is the same throughout and resistance is proportional to length. It fails the moment the materials differ, because what the temperature drop tracks is resistance, and resistance is $L/(kA)$ - it depends on the conductivity and the area as well as on the length.\\n\\nHere the steel section is shorter but far worse at conducting, and the two effects do not cancel: its resistance is 15.0 K per W against copper's 2.60 K per W, so it takes 85 percent of the total drop despite being only 43 percent of the length. The join sits at 85 degrees, not at 43. The clean way to see it is that in steady state the flux is the same everywhere, so each section takes a share of the temperature drop proportional to its own resistance - a potential divider working on temperature instead of voltage.\\n\\nThat analogy is exact and worth having. Thermal resistance $L/(kA)$, electrical resistance $L/(\\\\sigma A)$ and the analogous quantity for diffusion all add in series, all divide a driving difference, and all produce fluxes that are equal through every layer at steady state. The practical consequences are the familiar ones: a double-glazed unit puts the low-conductivity gas in the thick layer; a pan handle is long and thin and made of a poor conductor so that most of the drop happens away from the hand; lagging a pipe works because the added layer has a much larger resistance per metre than the pipe wall. In every case the layer with the highest resistance per metre is the one that sets the temperature profile, and the last part of this item makes that explicit: the gradients differ by a factor of 7.7 because the conductivities do.\\n\\nOne caveat keeps the analogy honest. The electrical potential divider assumes no source or sink inside the chain, and the thermal version assumes the same: no internal heating, and no leakage from the sides. That is exactly what the perfect-lagging condition in the stem buys. Remove it - let the rod lose energy from its surface - and the flux is no longer the same at every cross-section, the resistances no longer simply add, and the temperature profile becomes exponential rather than piecewise linear. Knowing which model applies, and why, is most of what separates a correct treatment of conduction from a plausible-looking one.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the B.1 bullets on conduction and steady-state transfer, with the two metals chosen so the resistances differ by nearly a factor of six and the length-weighted answer is badly wrong.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.004,
+        "nearest_bank_id": "PHYS_HL_P1_2006Nov_HL_q21",
+        "max_internal_similarity": 0.016,
+        "max_approach_similarity": 0.08,
+        "nearest_approach_id": "PHYS-C.2-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-B.1-901"
+      },
+      "verification": {
+        "method": "Resistances from L/(kA); flux from the total temperature difference over the series sum; interface temperature from H R_steel and cross-checked from the copper side, where the two drops must total 100 K; gradients checked against the ratio of conductivities.",
+        "assertions": [
+          "approx(0.30 / (50.0 * 4.0e-4), 15.0, 1e-9)",
+          "approx(0.40 / (385.0 * 4.0e-4), 2.5974025974025974, 1e-9)",
+          "approx(2.5974025974025974 + 15.0, 17.5974025974026, 1e-9)",
+          "approx(100.0 / 17.5974025974026, 5.682656826568265, 1e-9)",
+          "approx(5.682656826568265 * 15.0, 85.23985239852398, 1e-9)",
+          "approx(5.682656826568265 * 2.5974025974025974, 14.760147601476021, 1e-9)",
+          "approx(85.23985239852398 + 14.760147601476021, 100.0, 1e-9)",
+          "approx(100.0 * 0.30 / 0.70, 42.85714285714286, 1e-9)",
+          "approx(85.23985239852398 / 0.30, 284.1328413284133, 1e-9)",
+          "approx(14.760147601476021 / 0.40, 36.90036900369005, 1e-9)",
+          "approx(284.1328413284133 / 36.90036900369005, 385.0 / 50.0, 1e-9)",
+          "approx(50.0 * 4.0e-4 * 284.1328413284133, 5.682656826568265, 1e-9)",
+          "approx(385.0 * 4.0e-4 * 36.90036900369005, 5.682656826568265, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "R = L/(kA) for each section, added in series",
+          "H = 100 K / R_total",
+          "interface temperature = H R_steel above the cold end",
+          "cross-check that the two drops sum to 100 K",
+          "gradients from drop/length; ratio equals the conductivity ratio"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-E.1-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "E.1 (Structure of the atom: energy levels, discrete emission and absorption spectra, and the photon energy-wavelength relation) and E.2 (Quantum physics AHL: the production of X-rays, the Duane-Hunt short-wavelength limit, and characteristic lines)",
+      "topic": "Theme E: Nuclear and quantum physics",
+      "subtopic": "E.1 Structure of the atom",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "Three measured wavelengths are given and three binding energies are asked for, so the student has to work out which differences of levels correspond to which lines before anything can be calculated. Then the threshold voltage turns out to be the K-edge energy, not the energy of the photon the question is about - the line cannot appear until the shell it starts from can be ionised.",
+      "difficulty_evidence": {
+        "lever_type": "aggregate_recovery",
+        "naive_path": "Treat each measured wavelength as a binding energy in its own right, so the K-alpha line is read as the L-shell energy and the absorption edge is treated as just another line.",
+        "failure_point": "The absorption edge measures the full K-shell binding energy, while K-alpha and K-beta are *differences* between levels: $E_{K\\\\alpha} = E_K - E_L$ and $E_{K\\\\beta} = E_K - E_M$. Recovering two unknowns therefore needs the edge as well as the two lines.",
+        "wrong_answer": "A threshold voltage of 17.5 kV, taken from the K-alpha photon energy, rather than 20.1 kV from the K-edge; and L- and M-shell energies quoted as 17.5 keV and 19.7 keV."
+      },
+      "command_terms": [
+        "Determine",
+        "Explain",
+        "Show that"
+      ],
+      "tags": [
+        "X-ray spectra",
+        "energy levels",
+        "characteristic radiation",
+        "Duane-Hunt limit"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 210\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"X-ray spectrum showing the continuous background and two characteristic lines\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"70\" y1=\"168\" x2=\"70\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"70\" y1=\"40\" x2=\"600\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"600\" y=\"190\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">wavelength / nm</text><text x=\"40\" y=\"40\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">intensity</text><polyline points=\"432.2,186.0 439.4,190.9 446.6,200.3 453.8,209.3 461.0,218.1 468.2,226.4 475.5,234.3 482.7,241.6 489.9,248.5 497.1,254.7 504.3,260.4 511.5,265.6 518.7,270.2 525.9,274.2 533.2,277.6 540.4,280.6 547.6,282.9 554.8,284.8 562.0,286.3 569.2,287.3 576.4,287.8 583.7,288.0 590.9,287.8 598.1,287.3 605.3,286.5 612.5,285.5 619.7,284.2 626.9,282.7 634.2,281.0 641.4,279.2 648.6,277.2 655.8,275.2 663.0,273.1 670.2,270.9 677.4,268.7 684.7,266.5 691.9,264.3 699.1,262.2 706.3,260.0 713.5,257.9 720.7,255.9 727.9,254.0 735.2,252.1 742.4,250.4 749.6,248.7 756.8,247.2 764.0,245.8 771.2,244.5 778.4,243.3 785.6,242.3 792.9,241.4 800.1,240.7 807.3,240.1 814.5,239.6 821.7,239.3 828.9,239.1 836.1,239.1 843.4,239.3 850.6,239.5 857.8,240.0 865.0,240.5\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><line x1=\"433.05\" y1=\"168\" x2=\"433.05\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"433.05\" y=\"52\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">K alpha</text><line x1=\"363.267\" y1=\"168\" x2=\"363.267\" y2=\"60\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"363.267\" y=\"52\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#059669\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">K beta</text><line x1=\"170.7\" y1=\"168\" x2=\"170.7\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/><text x=\"192.7\" y=\"100\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">lambda min</text><text x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">0.041 nm cut-off; lines fixed by the target, not by the voltage</text></g></svg>",
+        "caption": "The X-ray spectrum from a molybdenum target operated at 30 kV: a continuous background with a sharp short-wavelength limit, and two superimposed characteristic lines."
+      },
+      "question": "An X-ray tube has a molybdenum target. The measured spectrum shows a continuous background with a sharp short-wavelength limit, together with two narrow characteristic lines. The wavelengths measured are: an absorption edge at 0.0619 nm, a strong line at 0.0711 nm identified as the K-alpha line, and a weaker line at 0.0632 nm identified as the K-beta line. Take $h = 6.63 \\\\times 10^{-34}$ J s, $c = 3.00 \\\\times 10^8$ m per s and $e = 1.60 \\\\times 10^{-19}$ C, so that a photon of wavelength $\\\\lambda$ has energy $hc/(e\\\\lambda)$ electron-volts.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the binding energy of the K shell, and hence the binding energies of the L and M shells of molybdenum."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the minimum accelerating voltage at which the K-alpha line can appear, and explain why it is not equal to the energy of the K-alpha photon expressed in kilovolts."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the short-wavelength limit of the continuous spectrum when the tube is operated at 30 kV, and state whether the characteristic lines are present when the tube is operated at 18 kV."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why the short-wavelength limit moves when the tube voltage is changed but the characteristic lines do not."
+        }
+      ],
+      "answer": "(a) The energy of a photon is $E = hc/\\\\lambda$, and in electron-volts $E = hc/(e\\\\lambda)$ (M1). The constant $hc/e = (6.63 \\\\times 10^{-34} \\\\times 3.00 \\\\times 10^8)/(1.60 \\\\times 10^{-19}) = 1.243 \\\\times 10^{-6}$ V m, so $E(\\\\text{keV}) = 1243/\\\\lambda(\\\\text{nm})$ (M1). The absorption edge is the threshold at which a photon can just remove a K-shell electron, so it measures the K-shell binding energy directly: $E_K = 1243/0.0619 = 20.1$ keV (A1). Each characteristic line is a transition *into* the K shell, so its photon energy is a difference of two binding energies: $E_{K\\\\alpha} = E_K - E_L$ and $E_{K\\\\beta} = E_K - E_M$ (M1). Subtracting each measured line energy from $E_K$ therefore gives $E_L = 20.1 - 1243/0.0711 = 20.1 - 17.5 = 2.60$ keV and $E_M = 20.1 - 1243/0.0632 = 20.1 - 19.7 = 0.41$ keV (A1).\\n\\n(b) The K-alpha line requires a vacancy in the K shell, and a vacancy can only be made by an electron with at least the K-shell binding energy (M1). The minimum accelerating voltage is therefore $V_{min} = E_K/e = 20.1$ kV (A1). The reason it is not 17.5 kV is that 17.5 keV is the energy of the photon emitted *afterwards*, and by part (a) that photon carries only the difference between two levels (M1); the incoming electron has to supply the full depth of the K shell before any transition down into it can begin (A1).\\n\\n(c) The shortest wavelength corresponds to an electron giving up all of its kinetic energy to one photon, so $eV = hc/\\\\lambda_{min}$ and $\\\\lambda_{min} = hc/(eV) = 1.243 \\\\times 10^{-6}/3.00 \\\\times 10^4 = 4.14 \\\\times 10^{-11}$ m $= 0.0414$ nm (M1)(A1). At 18 kV the electrons have 18 keV, which is below the 20.1 keV K-shell binding energy, so no K vacancy can be created and neither characteristic line appears - only the continuous background, with its own limit pushed out to $1.243 \\\\times 10^{-6}/1.80 \\\\times 10^4 = 6.91 \\\\times 10^{-11}$ m (A1).\\n\\n(d) The short-wavelength limit is set by the kinetic energy each electron arrives with, and that is set by the accelerating voltage: a larger voltage gives more energy to convert, hence a more energetic photon and a shorter wavelength (M1). The characteristic lines come from transitions between the internal energy levels of the target atoms, and those levels are a property of the atoms, not of the tube voltage (M1). Changing the voltage changes whether the lines appear at all and how intense they are, but not their wavelengths; changing the target metal would change the wavelengths instead (A1).",
+      "markscheme_notes": "In (a) award (M1) for $E = hc/(e\\\\lambda)$ or the equivalent in joules followed by a conversion; a candidate who works in joules throughout and converts only at the end should be credited. The identification of the absorption edge with the K-shell binding energy is the conceptual mark and must be explicit for (A1). The two difference relations are (M1) between them, and the L and M values are separate (A1) marks, so a candidate who correctly finds $E_L$ but misidentifies the beta line keeps one of them. Allow 20.0 to 20.1 keV, 2.59 to 2.60 keV and 0.40 to 0.42 keV. In (b) award (M1) for the requirement of a K vacancy and (A1) for 20.1 kV; the explanation is (A1) and must say more than \\u201cthere are other levels\\u201d - the point is that the photon energy is a difference between two levels whereas the threshold is the depth of one. In (c) allow 0.041 to 0.042 nm; the statement about 18 kV must be accompanied by the comparison with 20.1 keV for (A1). In (d) both halves - voltage controls the electron energy, atomic structure controls the lines - must appear for full credit. Candidates who say the lines \\u201cmove to shorter wavelengths\\u201d at higher voltage are confusing the limit with the lines and should lose both marks in this part. One further point is worth crediting if it appears: the intensity of the lines grows with voltage above threshold while their wavelength stays fixed, so a higher voltage makes the lines stronger, not bluer. Candidates who state this have separated the two mechanisms cleanly and should be rewarded even if the wording of part (d) is only partially addressed.",
+      "explanation": "An X-ray spectrum is two spectra drawn on top of each other, and almost every mistake made about it comes from mixing them up. The continuous part is bremsstrahlung: electrons braking in the field of the target nuclei, each one giving up anything from none to all of its kinetic energy to a single photon. Its only hard feature is the short-wavelength end, where an electron has lost everything at once, and that edge is a direct reading of the tube voltage. The discrete part is atomic: an inner-shell vacancy is filled and the energy difference leaves as a photon whose wavelength is fixed by the target element.\\n\\nThe three wavelengths in this item are three different kinds of number, and sorting them out is the whole task. The absorption edge at 0.0619 nm is an absolute energy - the depth of the K shell. The two lines are differences: K-alpha is L to K, K-beta is M to K. So the L and M depths are recovered by subtraction, and without the edge there would be no way to anchor them. This is exactly how the level scheme of a real atom is reconstructed from a spectrum, and it generalises: a Rydberg-type series of lines gives differences, and one absolute measurement - an ionisation energy, a series limit, an absorption edge - is needed to fix the zero.\\n\\nThe threshold question is where the two pictures collide, and it is the part worth getting right. To emit K-alpha an atom must first have a hole in its K shell, and an incoming electron can only make that hole if it carries at least the full K-shell binding energy, 20.1 keV. The photon that then comes out carries only 17.5 keV, because the L-shell electron that drops in only falls the difference. So the tube must be run at 20.1 kV to produce a 17.5 keV photon - the threshold is set by the deepest level involved, not by the photon. Run it at 18 kV and there is plenty of energy to make a continuous spectrum, with its limit at 0.0691 nm, but no line at all. That is the observation that tells you the levels exist, and it is why the line intensities in a real spectrum switch on at sharply defined voltages as the supply is turned up.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the E.1 bullets on discrete energy levels and spectra and the E.2 bullets on X-ray production, using the real molybdenum K-edge, K-alpha and K-beta wavelengths so the recovered binding energies are physical.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.005,
+        "nearest_bank_id": "CS_HL_P1_2002May_q04",
+        "max_internal_similarity": 0.035,
+        "max_approach_similarity": 0.089,
+        "nearest_approach_id": "MATH-AHL5.5-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Computer Science/CS HL",
+        "nearest_internal_id": "PHYS-E.2-801"
+      },
+      "verification": {
+        "method": "Photon energies from hc/(e lambda) with the stated constants; the K-shell energy identified with the absorption edge; the L and M energies recovered by subtraction and cross-checked by reconstructing both line energies from the level differences; the Duane-Hunt limits at two voltages.",
+        "assertions": [
+          "approx(6.63e-34 * 3.00e8 / 1.60e-19, 1.243125e-06, 1e-30)",
+          "approx(1.243125e-06 / 0.0619e-9 / 1000.0, 20.08279483037157, 1e-9)",
+          "approx(1.243125e-06 / 0.0711e-9 / 1000.0, 17.484177215189874, 1e-9)",
+          "approx(1.243125e-06 / 0.0632e-9 / 1000.0, 19.669699367088604, 1e-9)",
+          "approx(20.08279483037157 - 17.484177215189874, 2.598617615181695, 1e-9)",
+          "approx(20.08279483037157 - 19.669699367088604, 0.4130954632829642, 1e-9)",
+          "approx(20.08279483037157 - 2.598617615181695, 17.484177215189874, 1e-9)",
+          "approx(20.08279483037157 - 0.4130954632829642, 19.669699367088604, 1e-9)",
+          "approx(1.243125e-06 / 3.00e4, 4.14375e-11, 1e-15)",
+          "approx(1.243125e-06 / 1.80e4, 6.90625e-11, 1e-15)",
+          "approx(4.14375e-11 * 1e9, 0.0414, 1e-3)",
+          "approx(6.90625e-11 * 1e9, 0.0691, 1e-3)",
+          "approx(18.0 < 20.08279483037157, 1, 1e-12)",
+          "approx(6.90625e-11 / 4.14375e-11, 1.6666666666666667, 1e-9)"
+        ],
+        "solution_skeleton": [
+          "E(keV) = 1243 / lambda(nm) with the given constants",
+          "absorption edge = K-shell binding energy",
+          "E_L = E_K - E_Kalpha and E_M = E_K - E_Kbeta",
+          "threshold voltage = E_K, not E_Kalpha",
+          "lambda_min = hc/(e V); lines need V above the K edge"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    },
+    {
+      "id": "PHYS-D.2-802",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "D.2 (Electric and magnetic fields: the magnetic field around a long straight current-carrying conductor, the force between parallel current-carrying conductors, and superposition of fields)",
+      "topic": "Theme D: Fields",
+      "subtopic": "D.2 Electric and magnetic fields",
+      "paper": "P2",
+      "section": null,
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 13,
+      "difficulty": 4,
+      "challenge_mechanism": "Where the field cancels depends on the relative direction of the two currents, and in one of the two cases the fields add rather than oppose in the region where everyone looks first. Getting the geometry right is the whole item; the arithmetic is one line.",
+      "difficulty_evidence": {
+        "lever_type": "partial_cancellation",
+        "naive_path": "Put the neutral point between the wires in both cases, and carry the subtraction of the two fields through to the force calculation even when the currents have been reversed.",
+        "failure_point": "Two fields cancel only where they point in opposite directions. For parallel currents that is between the wires; for antiparallel currents it is only outside, on the side of the weaker current - while between the wires the two fields point the same way and reinforce to $\\\\mu_0(I_1 + I_2)/(2\\\\pi r)$.",
+        "wrong_answer": "A neutral point 0.225 m from wire 1 for the antiparallel case, and a force per unit length of 2.13 x 10^-5 N per m at the midpoint instead of 4.27 x 10^-5 N per m."
+      },
+      "command_terms": [
+        "Determine",
+        "Show that",
+        "Explain"
+      ],
+      "tags": [
+        "magnetic field",
+        "parallel wires",
+        "superposition",
+        "force per unit length"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Two long parallel wires and the neutral point\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"160\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"150\" y=\"30\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">wire 1, 6.0 A</text><line x1=\"270\" y1=\"40\" x2=\"270\" y2=\"160\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"270\" y=\"30\" text-anchor=\"middle\" font-size=\"10\" fill=\"#dc2626\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">wire 2, 2.0 A</text><line x1=\"150\" y1=\"100\" x2=\"270\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"5 3\"/><text x=\"210\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">0.30 m</text><circle cx=\"240\" cy=\"100\" r=\"4\" fill=\"#059669\" stroke=\"#059669\" stroke-width=\"0\"/><text x=\"250\" y=\"118\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#059669\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">neutral point, 0.225 m from wire 1</text><circle cx=\"345\" cy=\"100\" r=\"4\" fill=\"#7c3aed\" stroke=\"#7c3aed\" stroke-width=\"0\"/><text x=\"330\" y=\"78\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#7c3aed\" paint-order=\"stroke\" stroke=\"#ffffff\" stroke-width=\"2.66\" stroke-linejoin=\"round\" stroke-linecap=\"round\">0.15 m beyond wire 2 when reversed</text><line x1=\"270\" y1=\"130\" x2=\"345\" y2=\"130\" stroke=\"#7c3aed\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/></g></svg>",
+        "caption": "Two long straight parallel wires 0.30 m apart carrying currents of 6.0 A and 2.0 A."
+      },
+      "question": "Two long straight parallel wires are 0.30 m apart in a vacuum. Wire 1 carries a current of 6.0 A and wire 2 carries a current of 2.0 A. The magnetic flux density at a distance $r$ from a single long straight wire is $B = \\\\mu_0 I/(2\\\\pi r)$, and $\\\\mu_0 = 4\\\\pi \\\\times 10^{-7}$ T m per A. The force per unit length between two parallel wires separated by $r$ is $F/L = \\\\mu_0 I_a I_b/(2\\\\pi r)$, attractive for currents in the same direction and repulsive for currents in opposite directions.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the position of the point between the wires at which the resultant magnetic flux density is zero when the two currents are in the same direction."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "The current in wire 2 is now reversed. Show that no point between the wires can be a neutral point, and determine the position of the point outside the wires at which the resultant flux density is zero."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "With the currents still in opposite directions, determine the magnitude of the resultant magnetic flux density at the midpoint between the two wires."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "A third long straight wire, parallel to the other two and carrying 4.0 A in the same direction as the current in wire 1, is placed at the midpoint. Determine the magnitude and direction of the force per unit length on it."
+        }
+      ],
+      "answer": "(a) Between the wires, for currents in the same direction, the two fields point in opposite directions, so a zero is possible there (M1). Setting the magnitudes equal, $\\\\mu_0 I_1/(2\\\\pi r_1) = \\\\mu_0 I_2/(2\\\\pi r_2)$, which gives $I_1/r_1 = I_2/r_2$ and hence $r_1/r_2 = I_1/I_2 = 3$ (M1). With $r_1 + r_2 = 0.30$ m this gives $r_1 = 0.225$ m and $r_2 = 0.0750$ m (A1). The neutral point lies between the wires, closer to the weaker current, as it must: the weaker wire has to be approached more closely for its field to match.\\n\\n(b) With the current in wire 2 reversed, the two fields between the wires point in the *same* direction, so they add rather than oppose and the resultant cannot be zero anywhere in that region (M1). Outside the wires the fields oppose, so a zero is possible there. On the far side of wire 1 the distance to wire 1 is always the smaller, and wire 1 also carries the larger current, so its field dominates everywhere on that side and no zero exists there (M1). On the far side of wire 2, write $r_1 - r_2 = 0.30$ m together with $I_1/r_1 = I_2/r_2$, which gives $r_1 = 3r_2$ and therefore $2r_2 = 0.30$ m, so $r_2 = 0.150$ m and $r_1 = 0.450$ m (M1)(A1). The neutral point is 0.150 m beyond wire 2, on the side away from wire 1.\\n\\n(c) At the midpoint each wire is 0.150 m away. Because the currents are in opposite directions the two fields point the same way there, so they add: $B = \\\\mu_0(I_1 + I_2)/(2\\\\pi r) = (2 \\\\times 10^{-7} \\\\times 8.0)/0.150 = 1.07 \\\\times 10^{-5}$ T (M1)(A1). Had the currents been in the same direction the fields would have subtracted to give $(2 \\\\times 10^{-7} \\\\times 4.0)/0.150 = 5.33 \\\\times 10^{-6}$ T, exactly half - a useful check on the reasoning (A1).\\n\\n(d) The force per unit length on the third wire follows from $F/L = I_3 B$ with the resultant field from part (c), so $F/L = 4.0 \\\\times 1.07 \\\\times 10^{-5} = 4.27 \\\\times 10^{-5}$ N per m (M1). Its direction follows from the two pairwise forces: wire 3 is parallel to wire 1, so that pair attracts, and antiparallel to wire 2, so that pair repels (M1). Both effects point the same way, from wire 2 towards wire 1, so the resultant is $4.27 \\\\times 10^{-5}$ N per m directed towards wire 1 (A1).",
+      "markscheme_notes": "In (a) award (M1) for the direction argument that makes a zero between the wires possible; a candidate who simply equates magnitudes without it earns the arithmetic marks but not this one. Accept $r_1 = 0.225$ m or, equally, \\u201c0.0750 m from wire 2\\u201d. In (b) the two marks for ruling out the regions are the substance of the part: (M1) for noting that the fields reinforce between the wires, and (M1) for the argument that on the far side of wire 1 the field of wire 1 dominates because it is both closer and stronger. A candidate who reports a neutral point between the wires here has not engaged with the reversal and should lose all four marks even if the arithmetic is right. In (c) award (M1) for adding rather than subtracting and (A1) for 1.07 x 10^-5 T; the same-direction comparison is a further (A1) and may be credited even if the main value is wrong, provided the factor of two is correct. In (d) the magnitude is (M1), the two pairwise directions are (M1) and the resultant direction is (A1). Allow 4.2 to 4.3 x 10^-5 N per m. Note that a candidate who uses the field from part (a) rather than part (c) has mixed up the two configurations and should have this flagged. Note also that the resultant force direction is the same in both configurations - towards wire 1 - even though the magnitudes differ by a factor of two, because in the parallel case the attraction to the stronger wire simply exceeds the attraction to the weaker one. A candidate who reports a reversal of direction between the two cases has made a sign error somewhere and should be asked to redo the pairwise directions.",
+      "explanation": "The formula $B = \\\\mu_0 I/(2\\\\pi r)$ gives a magnitude only; the direction comes from the right-hand rule and has to be worked out separately at every point where fields are combined. That is the entire content of this item. Two fields cancel only where they are antiparallel, so the first question is always \\u201cwhich way does each one point here?\\u201d, and the second is only then \\u201chow big is each one?\\u201d.\\n\\nFor parallel currents the answer flips depending on region. Between the wires the fields oppose, so there is a neutral point, and it sits closer to the weaker wire - the weaker source has to be approached until its field has grown to match. Outside, both fields point the same way and there is no zero anywhere. Reverse one current and the whole picture inverts: now the fields reinforce between the wires and oppose outside, so the neutral point migrates to the region beyond the weaker wire. There is still only one, and it is not symmetric - on the far side of the strong wire no zero exists, because that wire is both closer and carries more current, so its field wins everywhere on that side.\\n\\nThe force part is where the direction discipline pays off twice. The magnitude is just $I_3$ times the resultant field, but the direction needs both pairwise interactions: like currents attract and unlike currents repel, and here the attraction towards wire 1 and the repulsion from wire 2 point the same way, so they add. Halving the answer by subtracting them is the signature of a student who has memorised \\u201copposite directions repel\\u201d without working out which way each force actually acts on the wire in question.\\n\\nThe general point is that superposition problems are geometry problems first. Whether two contributions add or subtract is decided before any number is substituted, and the single most useful habit is to sketch the field directions at the point of interest before writing an equation. It is also worth noticing what does not matter: nothing in this item depends on the wires being in vacuum beyond the value of $\\\\mu_0$, and the neutral-point positions depend only on the ratio of the currents, not on their absolute values - double both currents and every position is unchanged.",
+      "provenance": {
+        "inspired_by": "original",
+        "source_family": "original",
+        "adaptation": "Original. Built from the D.2 bullets on the field of a long straight conductor and the force between parallel conductors, with the reversal step added so the region where the fields cancel changes.",
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.024,
+        "nearest_bank_id": "PHYS_HL_P1_2025May_1A_TZ2_q27",
+        "max_internal_similarity": 0.02,
+        "max_approach_similarity": 0.08,
+        "nearest_approach_id": "PHYS-B.5-103",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-D.2-101"
+      },
+      "verification": {
+        "method": "Neutral-point positions from equating field magnitudes and applying the geometric constraint for each region; the no-solution regions checked by showing the required ratio cannot be satisfied; the midpoint field computed both ways and checked to differ by exactly a factor of two; the force from I3 B and cross-checked by summing the two pairwise forces per unit length.",
+        "assertions": [
+          "approx(0.30 * 6.0 / 8.0, 0.22499999999999998, 1e-12)",
+          "approx(0.30 - 0.22499999999999998, 0.07500000000000001, 1e-12)",
+          "approx(6.0 / 0.22499999999999998, 2.0 / 0.07500000000000001, 1e-9)",
+          "approx(0.30 * 2.0 / 4.0, 0.15, 1e-12)",
+          "approx(0.15 + 0.30, 0.44999999999999996, 1e-12)",
+          "approx(6.0 / 0.44999999999999996, 2.0 / 0.15, 1e-9)",
+          "approx(2e-7 * (6.0 - 2.0) / 0.15, 5.333333333333334e-06, 1e-15)",
+          "approx(2e-7 * (6.0 + 2.0) / 0.15, 1.0666666666666667e-05, 1e-15)",
+          "approx(1.0666666666666667e-05 / 5.333333333333334e-06, 2.0, 1e-12)",
+          "approx(4.0 * 1.0666666666666667e-05, 4.266666666666667e-05, 1e-15)",
+          "approx(4.0 * 5.333333333333334e-06, 2.1333333333333335e-05, 1e-15)",
+          "approx(2e-7 * 4.0 * (6.0 / 0.15 + 2.0 / 0.15), 4.266666666666667e-05, 1e-15)",
+          "approx(2e-7 * 4.0 * (6.0 / 0.15 - 2.0 / 0.15), 2.1333333333333335e-05, 1e-15)"
+        ],
+        "solution_skeleton": [
+          "B = mu0 I / (2 pi r); decide the direction in each region first",
+          "between the wires the fields oppose only when the currents are parallel",
+          "equate magnitudes with r1 + r2 = d, or r1 - r2 = d outside",
+          "at the midpoint, add for antiparallel and subtract for parallel",
+          "F/L = I3 B, with both pairwise directions checked"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-09-29",
+      "updated_at": "2026-09-29"
+    }
+  ]
+}

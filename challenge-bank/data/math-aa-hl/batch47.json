@@ -1,0 +1,489 @@
+{
+  "questions": [
+    {
+      "id": "MATH-AHL4.8-955",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 4.8 Binomial distribution.",
+      "topic": "Topic 4: Statistics and probability",
+      "subtopic": "Binomial distribution: recognising when n independent trials share one probability of success, and recognising when they do not, so that the binomial formula is the wrong tool however neatly it seems to fit",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 6,
+      "difficulty": 4,
+      "challenge_mechanism": "The three inspections are independent but they do not share a success probability, which is the condition the binomial model needs. Averaging the three probabilities produces a number that looks like a probability of success and is not one, and the binomial formula then returns a value that is wrong by more than five percentage points while looking entirely reasonable.",
+      "difficulty_evidence": {
+        "lever_type": "decoy_technique",
+        "naive_path": "Compute the mean of the three detection probabilities, treat the number of inspectors who detect the defect as binomial with three trials and that mean as the success probability, then evaluate the binomial formula for two or more successes.",
+        "failure_point": "The binomial model requires every trial to have the same probability of success. Averaging three different probabilities destroys the information that decides the answer, because the event of exactly two detections is a sum of three products in which each term weights a different pair of failures.",
+        "wrong_answer": "The averaged model gives twenty twenty-sevenths, which is 0.7407 to four significant figures, against the correct 0.798. The error is not a rounding slip but a modelling error, and it survives every sanity check a candidate is likely to run, because the value is still a probability between zero and one and still larger than a half."
+      },
+      "command_terms": [
+        "Show that",
+        "Find",
+        "Explain"
+      ],
+      "tags": [
+        "binomial distribution",
+        "independence",
+        "conditions",
+        "probability",
+        "modelling"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 400\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A three-level probability tree for three independent inspections\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"340\" y1=\"46\" x2=\"200\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"270\" y=\"94\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">0.9</text><line x1=\"340\" y1=\"46\" x2=\"480\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">0.1</text><line x1=\"200\" y1=\"150\" x2=\"110\" y2=\"254\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"155\" y=\"198\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">0.8</text><line x1=\"200\" y1=\"150\" x2=\"290\" y2=\"254\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"245\" y=\"198\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">0.2</text><line x1=\"480\" y1=\"150\" x2=\"110\" y2=\"254\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"295\" y=\"198\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">0.8</text><line x1=\"480\" y1=\"150\" x2=\"290\" y2=\"254\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"385\" y=\"198\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">0.2</text><line x1=\"110\" y1=\"254\" x2=\"50\" y2=\"350\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"80\" y=\"298\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">0.3</text><line x1=\"110\" y1=\"254\" x2=\"130\" y2=\"350\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"120\" y=\"298\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">0.7</text><line x1=\"290\" y1=\"254\" x2=\"50\" y2=\"350\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"170\" y=\"298\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">0.3</text><line x1=\"290\" y1=\"254\" x2=\"130\" y2=\"350\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"210\" y=\"298\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">0.7</text><line x1=\"390\" y1=\"254\" x2=\"50\" y2=\"350\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"220\" y=\"298\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">0.3</text><line x1=\"390\" y1=\"254\" x2=\"130\" y2=\"350\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"260\" y=\"298\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">0.7</text><line x1=\"570\" y1=\"254\" x2=\"50\" y2=\"350\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"310\" y=\"298\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">0.3</text><line x1=\"570\" y1=\"254\" x2=\"130\" y2=\"350\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/><text x=\"350\" y=\"298\" text-anchor=\"middle\" font-size=\"9\" fill=\"#dc2626\">0.7</text><circle cx=\"50\" cy=\"350\" r=\"2.6\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"130\" cy=\"350\" r=\"2.6\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"210\" cy=\"350\" r=\"2.6\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"290\" cy=\"350\" r=\"2.6\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"370\" cy=\"350\" r=\"2.6\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"450\" cy=\"350\" r=\"2.6\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"530\" cy=\"350\" r=\"2.6\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"610\" cy=\"350\" r=\"2.6\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><text x=\"340\" y=\"22\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">first inspection</text><text x=\"140\" y=\"128\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">second inspection</text><text x=\"540\" y=\"128\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">second inspection</text><text x=\"200\" y=\"232\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">third inspection</text><text x=\"480\" y=\"232\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e40af\">third inspection</text><text x=\"340\" y=\"386\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">eight equally reachable leaves</text></g></svg>",
+        "caption": "A three-level probability tree. Each level is one inspection, and because the three inspections are independent the same pair of branch probabilities appears at every node of a level."
+      },
+      "question": "A factory operates three independent quality-control inspections on every batch it receives. Inspection 1 detects a given defect with probability $0.9$, inspection 2 with probability $0.8$ and inspection 3 with probability $0.3$. The three inspections are independent of one another, and their probabilities are not equal.\n\nA defect is **confirmed** when at least two of the three inspections detect it.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "Show that the probability that exactly two of the three inspections detect the defect is $0.582$."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Find",
+          "text": "Hence find the probability that a defect is confirmed."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Explain",
+          "text": "A colleague models the number of inspections that detect the defect as a binomial random variable with $n = 3$ and $p = \\frac{2}{3}$, the mean of the three probabilities. Explain why the model is wrong, and find the value it gives."
+        }
+      ],
+      "answer": "**Part (a).** Exactly two inspections detect the defect in three mutually exclusive ways: the first two detect it and the third misses, the first and third detect it and the second misses, or the second and third detect it and the first misses. Because the inspections are independent, each of these is a product of three factors, so\n\n$$\\mathrm{P}(\\text{exactly two}) = 0.9 \\times 0.8 \\times 0.7 + 0.9 \\times 0.2 \\times 0.3 + 0.1 \\times 0.8 \\times 0.3$$\n\n$$= 0.504 + 0.054 + 0.024 = 0.582 \\quad\\text{(M1)(A1)}.$$\n\n**Part (b).** A defect is confirmed when exactly two detect it or when all three do, and these are disjoint, so\n\n$$\\mathrm{P}(\\text{confirmed}) = 0.582 + 0.9 \\times 0.8 \\times 0.3 = 0.582 + 0.216 = 0.798 \\quad\\text{(A1)}.$$\n\nAs a check that nothing has been lost, the four remaining outcomes have probabilities $0.9 \\times 0.2 \\times 0.7 = 0.126$, $0.1 \\times 0.8 \\times 0.7 = 0.056$, $0.1 \\times 0.2 \\times 0.3 = 0.006$ and $0.1 \\times 0.2 \\times 0.7 = 0.014$, and $0.582 + 0.216 + 0.126 + 0.056 + 0.006 + 0.014 = 1$ **(A1)**.\n\n**Part (c).** The binomial distribution describes the number of successes in a fixed number of independent trials **that all have the same probability of success**. Here the three trials have probabilities $0.9$, $0.8$ and $0.3$, so the condition fails and no choice of a single $p$ can repair it **(M1)**. The mean $\\frac{2}{3}$ is the average of the three probabilities, not a probability that any inspection has, and averaging discards exactly the information the answer depends on.\n\nEvaluated anyway, the model gives\n\n$$\\binom{3}{2}\\left(\\frac{2}{3}\\right)^2\\frac{1}{3} + \\left(\\frac{2}{3}\\right)^3 = \\frac{12}{27} + \\frac{8}{27} = \\frac{20}{27} = 0.7407 \\quad\\text{(A1)},$$\n\nwhich is $0.0573$ below the correct value. The discrepancy comes from the term $0.1 \\times 0.8 \\times 0.3 = 0.024$: the averaged model cannot tell that the third inspection is the weak one, so it spreads the two-detection probability evenly over the three pairs instead of weighting the pair that involves the weakest inspection most heavily.\n\nThe correct technique is the one used in part (a): enumerate the mutually exclusive ways the event can happen and add the products. It is longer, and it is the only one the data supports **(AG)**.",
+      "markscheme_notes": "**(a)** (M1) for the sum of the three products $0.9 \\times 0.8 \\times 0.7$, $0.9 \\times 0.2 \\times 0.3$ and $0.1 \\times 0.8 \\times 0.3$, obtained by multiplying along the branches of the tree; (A1) for $0.582$. Accept the three products in any order, and accept $0.5820$.\n\n**(b)** (M1) for adding the all-three case $0.216$; (A1) for $0.798$. Award the method mark for a candidate who lists all five outcomes that contain two or three detections and adds them. Accept $0.7980$.\n\n**(c)** (M1) for stating that the binomial model requires equal success probabilities across the trials, or that the three inspections have different probabilities so a single $p$ cannot represent them; (A1) for $\\frac{20}{27}$ or $0.7407$ or $0.741$. Do not award the answer mark for $0.74$ without the reasoning mark. A candidate who says only that the model is wrong because the probabilities differ, without computing the value, earns the method mark and no more.\n\nThroughout, accept answers given as exact fractions and accept probabilities rounded to three significant figures. The commonest slip is to multiply by $\\binom{3}{2}$ and stop, which gives $0.582$ for part (b); award the method mark only, since the all-three case has been omitted.",
+      "explanation": "The item is about the conditions attached to a model rather than about the algebra of using it. The binomial distribution is one of the few formulae in the syllabus that a candidate can apply correctly and still get the wrong answer, because the formula itself never checks whether its hypotheses hold. The whole difficulty is therefore upstream of the arithmetic: the candidate must notice that three probabilities that are not equal cannot be replaced by their mean.\n\nThe decoy is well built because it survives the checks candidates actually run. The value $\\frac{20}{27}$ is between zero and one, it is larger than a half, and it is close enough to $0.798$ that a candidate who is not looking for it will not see a problem. Only a candidate who computes the correct value by another route notices the gap, and by then the damage is done.\n\nThe general lesson generalises. Whenever a model needs a single parameter and the data supplies several, the parameter has to be either derived or chosen, and choosing it by averaging is a decision that must be justified rather than assumed. In this item the average is not merely inaccurate: it is not a probability that any inspection in the factory actually has, so it names nothing real.\n\nThe tree in the figure is there to make the enumeration unmistakable. Each path from the root to a leaf is one outcome, the probability along a path is the product of the branch probabilities, and the eight leaves exhaust the possibilities. A candidate who reads the figure correctly cannot accidentally multiply by $\\binom{3}{2}$, because the tree shows that the three two-detection paths have different probabilities and so cannot be collected into one term.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not applicable: this is an original item.",
+        "resource_origin": "Written for this bank. The structure follows the standard binomial-conditions discussion in AHL 4.8 but the numbers, the confirmation rule and the decoy are original.",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.008,
+        "nearest_bank_id": "MAAQB_SPM_2_SL_TZ0_8",
+        "max_internal_similarity": 0.005,
+        "max_approach_similarity": 0.2,
+        "nearest_approach_id": "MATH-AHL4.8-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Math AA/Topic 2",
+        "nearest_internal_id": "MATH-AHL4.12-001"
+      },
+      "verification": {
+        "method": "every probability is a product of the three inspectors' detection rates and their complements; the confirmation probability is cross-checked as the sum of the exactly-two and exactly-three cases, and the decoy binomial value is cross-checked as a different number",
+        "assertions": [
+          "abs(0.9*0.8*0.7 + 0.9*0.2*0.3 + 0.1*0.8*0.3 - 0.582) < 1e-12",
+          "abs(0.9*0.8*0.3 - 0.216) < 1e-12",
+          "abs(0.582 + 0.216 - 0.798) < 1e-12",
+          "abs(0.9*0.2*0.7 - 0.126) < 1e-12",
+          "abs(0.1*0.8*0.7 - 0.056) < 1e-12",
+          "abs(0.1*0.2*0.3 - 0.006) < 1e-12",
+          "abs(0.1*0.2*0.7 - 0.014) < 1e-12",
+          "abs(0.582 + 0.216 + 0.126 + 0.056 + 0.006 + 0.014 - 1) < 1e-12",
+          "abs((0.9 + 0.8 + 0.3)/3.0 - 2.0/3.0) < 1e-12",
+          "abs(3*(2.0/3.0)**2*(1.0/3.0) + (2.0/3.0)**3 - 20.0/27.0) < 1e-12",
+          "abs(0.798 - 20.0/27.0) > 0.05",
+          "comb(3, 2) == 3"
+        ],
+        "solution_skeleton": [
+          "enumerate the three mutually exclusive two-detection paths and multiply along each",
+          "add the all-three path to obtain the confirmation probability",
+          "check the six outcomes sum to one before moving on",
+          "average the three probabilities and evaluate the binomial formula anyway",
+          "state the equal-probability condition the binomial model requires",
+          "explain why averaging discards the information the answer depends on"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-21",
+      "updated_at": "2026-10-21"
+    },
+    {
+      "id": "MATH-AHL5.8-955",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.8 Local maximum and minimum points.",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "Local maximum and minimum points: using the second derivative to locate a point of inflection, and using the inflection to fix a parameter before any stationary point has been found",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 6,
+      "difficulty": 4,
+      "challenge_mechanism": "The curve carries two unknown constants and the question gives two facts about it, but only one of those facts is an equation in one unknown. The inflection condition y double prime equals zero at x = 1 fixes a immediately, and the point on the curve then fixes b. A candidate who reads the given point as a stationary point instead produces a consistent-looking pair of constants for which the inflection condition is false.",
+      "difficulty_evidence": {
+        "lever_type": "non_obvious_tool",
+        "naive_path": "Substitute the given point into the curve to get one equation, then differentiate and substitute the same point into the first derivative to get a second, and solve the pair for the two constants.",
+        "failure_point": "A point that lies on a curve is not thereby a stationary point, so differentiating and setting the first derivative to zero at x = 1 imposes a condition the question never stated. The fact that is actually given is the inflection, which lives in the second derivative and is the only condition that isolates one constant on its own.",
+        "wrong_answer": "The mistaken pair of constants gives a cubic whose second derivative at x = 1 is 2 rather than 0, so the claimed point of inflection is not an inflection at all. Every later part computed from those constants is then wrong, and nothing in the arithmetic signals it because the two equations solved cleanly."
+      },
+      "command_terms": [
+        "Show that",
+        "Find",
+        "Determine"
+      ],
+      "tags": [
+        "cubic",
+        "stationary points",
+        "inflection",
+        "second derivative",
+        "parameters"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 380\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The cubic curve with the given point marked\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"42\" y1=\"338\" x2=\"638\" y2=\"338\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"42\" y1=\"338\" x2=\"42\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"42.0,824.0 45.5,794.2 49.0,765.1 52.5,736.8 56.0,709.3 59.5,682.5 63.0,656.6 66.5,631.3 70.0,606.8 73.6,583.1 77.1,560.0 80.6,537.7 84.1,516.0 87.6,495.1 91.1,474.8 94.6,455.2 98.1,436.3 101.6,418.0 105.1,400.4 108.6,383.4 112.1,367.0 115.6,351.3 119.1,336.1 122.6,321.5 126.1,307.6 129.6,294.2 133.2,281.4 136.7,269.1 140.2,257.4 143.7,246.2 147.2,235.6 150.7,225.5 154.2,215.9 157.7,206.7 161.2,198.1 164.7,190.0 168.2,182.3 171.7,175.1 175.2,168.4 178.7,162.1 182.2,156.3 185.7,150.8 189.2,145.8 192.8,141.2 196.3,137.0 199.8,133.2 203.3,129.7 206.8,126.7 210.3,123.9 213.8,121.6 217.3,119.6 220.8,117.9 224.3,116.5 227.8,115.4 231.3,114.7 234.8,114.2 238.3,114.0 241.8,114.1 245.3,114.5 248.8,115.1 252.4,116.0 255.9,117.1 259.4,118.4 262.9,120.0 266.4,121.7 269.9,123.7 273.4,125.8 276.9,128.2 280.4,130.7 283.9,133.3 287.4,136.1 290.9,139.1 294.4,142.2 297.9,145.4 301.4,148.7 304.9,152.1 308.4,155.6 312.0,159.2 315.5,162.9 319.0,166.7 322.5,170.5 326.0,174.3 329.5,178.2 333.0,182.1 336.5,186.1 340.0,190.0 343.5,193.9 347.0,197.9 350.5,201.8 354.0,205.7 357.5,209.5 361.0,213.3 364.5,217.1 368.0,220.8 371.6,224.4 375.1,227.9 378.6,231.3 382.1,234.6 385.6,237.8 389.1,240.9 392.6,243.9 396.1,246.7 399.6,249.3 403.1,251.8 406.6,254.2 410.1,256.3 413.6,258.3 417.1,260.0 420.6,261.6 424.1,262.9 427.6,264.0 431.2,264.9 434.7,265.5 438.2,265.9 441.7,266.0 445.2,265.8 448.7,265.3 452.2,264.6 455.7,263.5 459.2,262.1 462.7,260.4 466.2,258.4 469.7,256.1 473.2,253.3 476.7,250.3 480.2,246.8 483.7,243.0 487.2,238.8 490.8,234.2 494.3,229.2 497.8,223.7 501.3,217.9 504.8,211.6 508.3,204.9 511.8,197.7 515.3,190.0 518.8,181.9 522.3,173.3 525.8,164.1 529.3,154.5 532.8,144.4 536.3,133.8 539.8,122.6 543.3,110.9 546.8,98.6 550.4,85.8 553.9,72.4 557.4,58.5 560.9,43.9 564.4,28.7 567.9,13.0 571.4,-3.4 574.9,-20.4 578.4,-38.0 581.9,-56.3 585.4,-75.2 588.9,-94.8 592.4,-115.1 595.9,-136.0 599.4,-157.7 602.9,-180.0 606.4,-203.1 610.0,-226.8 613.5,-251.3 617.0,-276.6 620.5,-302.5 624.0,-329.3 627.5,-356.8 631.0,-385.1 634.5,-414.2 638.0,-444.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><circle cx=\"340\" cy=\"190\" r=\"3.4\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"386\" y=\"178\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">given point (1, 0)</text><text x=\"86\" y=\"360\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">x</text><text x=\"16\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">y</text></g></svg>",
+        "caption": "The curve drawn from its own equation. The only marked point is the one the question gives, at x = 1; the two turning points are left unmarked because finding them is the task."
+      },
+      "question": "The curve $C$ has equation\n\n$$y = x^3 - 3ax^2 + 3bx,$$\n\nwhere $a$ and $b$ are constants. The point $(1, 0)$ lies on $C$, and $x = 1$ is the $x$-coordinate of the point of inflection of $C$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "Show that $a = 1$, explaining which property of the point of inflection you have used."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Find",
+          "text": "Hence find the value of $b$, and write down the equation of $C$."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Determine",
+          "text": "Determine the nature of the stationary point with the smaller $x$-coordinate, and find its $y$-coordinate."
+        }
+      ],
+      "answer": "**Part (a).** Differentiating twice,\n\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 6ax + 3b, \\qquad \\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 6x - 6a \\quad\\text{(M1)}.$$\n\nAt a point of inflection the second derivative is zero, so at $x = 1$\n\n$$6 - 6a = 0 \\quad\\Rightarrow\\quad a = 1 \\quad\\text{(A1)}.$$\n\nThe property used is that the second derivative changes sign, and hence vanishes, at an inflection. Nothing has been assumed about the gradient at $x = 1$.\n\n**Part (b).** The point $(1, 0)$ lies on the curve, so\n\n$$1 - 3a + 3b = 0 \\quad\\Rightarrow\\quad 1 - 3 + 3b = 0 \\quad\\Rightarrow\\quad b = \\frac{2}{3} \\quad\\text{(M1)(A1)},$$\n\nand the equation of $C$ is $y = x^3 - 3x^2 + 2x$.\n\n**Part (c).** With $a = 1$ and $b = \\frac{2}{3}$,\n\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 6x + 2,$$\n\nwhich vanishes when\n\n$$x = \\frac{6 \\pm \\sqrt{36 - 24}}{6} = 1 \\pm \\frac{\\sqrt{3}}{3} \\quad\\text{(M1)}.$$\n\nThe smaller value is $x = 1 - \\frac{\\sqrt{3}}{3}$, which is less than $1$, so\n\n$$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 6\\left(1 - \\frac{\\sqrt{3}}{3}\\right) - 6 = -2\\sqrt{3} < 0 \\quad\\text{(A1)},$$\n\nand the point is a **local maximum**. Substituting,\n\n$$y = x(x - 1)(x - 2) = \\left(1 - \\frac{\\sqrt{3}}{3}\\right)\\left(-\\frac{\\sqrt{3}}{3}\\right)\\left(-1 - \\frac{\\sqrt{3}}{3}\\right) = \\frac{2\\sqrt{3}}{9} \\quad\\text{(A1)},$$\n\nso the point is $\\left(1 - \\frac{\\sqrt{3}}{3}, \\frac{2\\sqrt{3}}{9}\\right)$. The factorisation $y = x(x - 1)(x - 2)$ is what makes the substitution short: the three factors are $x$, $x - 1$ and $x - 2$, and at $x = 1 - \\frac{\\sqrt{3}}{3}$ they are $1 - \\frac{\\sqrt{3}}{3}$, $-\\frac{\\sqrt{3}}{3}$ and $-1 - \\frac{\\sqrt{3}}{3}$, the last two being negatives of each other's partners.\n\nThe other stationary point, at $x = 1 + \\frac{\\sqrt{3}}{3}$, is a local minimum with $y = -\\frac{2\\sqrt{3}}{9}$, the two $y$-values being equal and opposite because the cubic is symmetric about its inflection. That symmetry is a check worth using: the inflection at $x = 1$ is the midpoint of the two stationary abscissae, so the two turning points are mirror images, and a candidate who computes one and obtains a $y$-value that is not matched by the opposite sign on the other side has made an arithmetic error **(AG)**.",
+      "markscheme_notes": "**(a)** (M1) for differentiating twice and obtaining $6x - 6a$; (A1) for $a = 1$ with the reason that the second derivative is zero at a point of inflection. Do not award the answer mark to a candidate who sets the first derivative to zero at $x = 1$, even if the value of $a$ is later corrected.\n\n**(b)** (M1) for substituting $(1, 0)$ into the curve; (A1) for $b = \\frac{2}{3}$ and for the equation $y = x^3 - 3x^2 + 2x$.\n\n**(c)** (M1) for solving $3x^2 - 6x + 2 = 0$ to obtain $1 \\pm \\frac{\\sqrt{3}}{3}$; (A1) for identifying the smaller root as a local maximum by the sign of the second derivative; (A1) for $\\frac{2\\sqrt{3}}{9}$. Accept $0.385$ and accept the coordinate pair written in either order of working. A candidate who finds only the $x$-coordinate earns the method mark and the nature mark but not the final answer mark.\n\nThroughout, accept $a = 1.0$ and $b = 0.667$, and accept follow-through in part (c) from a candidate's own values of $a$ and $b$ provided the method is sound. The commonest error is to conclude that the point $(1, 0)$ is stationary, which gives $a = \\frac{2}{3}$ and $b = \\frac{1}{3}$; award no marks in part (a) for that route.",
+      "explanation": "The item separates two facts that candidates routinely merge: lying on a curve and being stationary on it. The question gives one of each, and the whole solution turns on using the right one in the right derivative. The inflection is the more useful of the two, because it is the only condition that involves a single constant: $y'' = 6x - 6a$ vanishes at $x = 1$ and the $6x$ term is known, so $a$ falls out without any simultaneous equations.\n\nThe wrong route is attractive because it is the standard opening move for any curve-with-parameters question: substitute the point, then differentiate and substitute again. It produces two equations, solves cleanly, and yields constants that satisfy everything the candidate thought they were told. The failure is silent, which is what makes it a good trap rather than a careless slip, and the only way to catch it is to test the resulting constants against the condition that was actually given.\n\nThere is also a structural payoff worth pointing out to a candidate afterwards. For any cubic the stationary points are symmetric about the inflection, and here that symmetry is exact: the two $y$-values are $\\pm \\frac{2\\sqrt{3}}{9}$ and the two abscissae are $1 \\pm \\frac{\\sqrt{3}}{3}$. A candidate who computes one and infers the other has understood the shape rather than the algebra, and that is the level of engagement the part is aiming at. It is also a genuine time-saver under exam conditions, because the second substitution is then unnecessary.\n\nThe choice $y = x^3 - 3ax^2 + 3bx$ is deliberate. Writing the coefficients in this form makes $y'' = 6x - 6a$, which is linear in $a$ with no $b$ in it, so the inflection condition isolates $a$ on its own. With a general $y = x^3 + px^2 + qx$ the same thing happens, but the pattern is harder to see, and the item is meant to teach the pattern rather than the algebra.\n\nThe figure is deliberately unhelpful about the answer. It draws the curve and marks only the point the question supplies, so the turning points have to be found from the derivatives rather than read off the picture. A candidate who reads the turning points off the graph has answered a different and easier question.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not applicable: this is an original item.",
+        "resource_origin": "Written for this bank. The form y = x^3 - 3ax^2 + 3bx is chosen so that the inflection condition is linear in a.",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.019,
+        "nearest_bank_id": "MATH_AAHL_P1_2011May_TZ2_q11",
+        "max_internal_similarity": 0.02,
+        "max_approach_similarity": 0.246,
+        "nearest_approach_id": "MATH-AHL5.8-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL5.4-901"
+      },
+      "verification": {
+        "method": "the coefficients of the cubic are fixed by the given point and by the inflection condition on the second derivative; the stationary points are cross-checked by substituting them back into the first derivative, and the decoy coefficients are cross-checked by failing the inflection condition",
+        "assertions": [
+          "abs(1 - 3*1 + 3*(2.0/3.0)) < 1e-12",
+          "abs(6*1 - 6*1) < 1e-12",
+          "abs(6 - 6*(2.0/3.0) - 2) < 1e-12",
+          "abs(6 - 6*(2.0/3.0)) > 1e-12",
+          "abs(3*(1 - sqrt(3)/3)**2 - 6*(1 - sqrt(3)/3) + 2) < 1e-12",
+          "abs(3*(1 + sqrt(3)/3)**2 - 6*(1 + sqrt(3)/3) + 2) < 1e-12",
+          "abs((1 - sqrt(3)/3)*((1 - sqrt(3)/3) - 1)*((1 - sqrt(3)/3) - 2) - 2*sqrt(3)/9) < 1e-12",
+          "abs((1 + sqrt(3)/3)*((1 + sqrt(3)/3) - 1)*((1 + sqrt(3)/3) - 2) + 2*sqrt(3)/9) < 1e-12",
+          "6*(1 - sqrt(3)/3) - 6 < 0",
+          "6*(1 + sqrt(3)/3) - 6 > 0",
+          "abs((1 - sqrt(3)/3)*((1 - sqrt(3)/3) - 1)*((1 - sqrt(3)/3) - 2) + (1 + sqrt(3)/3)*((1 + sqrt(3)/3) - 1)*((1 + sqrt(3)/3) - 2)) < 1e-12",
+          "abs((6 - sqrt(12))/6 - (1 - sqrt(3)/3)) < 1e-12"
+        ],
+        "solution_skeleton": [
+          "differentiate the curve twice to obtain the second derivative",
+          "set the second derivative to zero at the given inflection abscissa",
+          "substitute the given point to fix the remaining constant",
+          "solve the first derivative equal to zero for the stationary abscissae",
+          "test the sign of the second derivative at each stationary point",
+          "factorise the cubic to evaluate the y-coordinate exactly"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-21",
+      "updated_at": "2026-10-21"
+    },
+    {
+      "id": "MATH-AHL3.15-955",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 3.15 Coincident, parallel, intersecting and skew lines, points of intersection and their coordinates.",
+      "topic": "Topic 3: Geometry and trigonometry",
+      "subtopic": "Intersecting and skew lines: solving the three scalar equations for the two line parameters, and reading the parameter value at which the solution ceases to exist",
+      "paper": "P1",
+      "section": "B",
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 15,
+      "difficulty": 4,
+      "challenge_mechanism": "The two lines meet for every value of the parameter except one, and at that one value the direction vectors become parallel. The formula for the meeting parameter has that value in its denominator, so the algebra announces the exception by dividing by zero while the geometry announces it by a change of character. A candidate who solves the system without asking when the solution exists will divide by zero and stop.",
+      "difficulty_evidence": {
+        "lever_type": "exceptional_parameter",
+        "naive_path": "Write the three scalar equations obtained by equating corresponding components, eliminate one parameter by subtracting pairs of equations, and solve the resulting linear equation for the remaining parameter as a formula in the constant.",
+        "failure_point": "The elimination produces a denominator that vanishes at one value of the constant, and a candidate who treats the formula as universally valid either divides by zero or silently produces a meaningless value. The exceptional value is precisely the one at which the two direction vectors become parallel, so the lines stop meeting at all.",
+        "wrong_answer": "Substituting the exceptional value into the formula gives a division by zero rather than a coordinate, and a candidate who reports infinity, or reports the point obtained by ignoring the zero denominator, has converted a geometric impossibility into a number. The correct statement is that no value of either parameter satisfies all three equations at once."
+      },
+      "command_terms": [
+        "Derive",
+        "Find",
+        "Show that",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [
+        "lines in 3D",
+        "intersection",
+        "skew",
+        "parallel",
+        "parameters",
+        "vector equations"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 380\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The graph of mu against k for the two lines\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"46\" y1=\"334\" x2=\"634\" y2=\"334\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"46\" y1=\"334\" x2=\"46\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"46.0,196.0 47.8,196.0 49.7,196.1 51.5,196.1 53.4,196.2 55.2,196.2 57.0,196.2 58.9,196.3 60.7,196.3 62.5,196.4 64.4,196.4 66.2,196.4 68.0,196.5 69.9,196.5 71.7,196.6 73.6,196.6 75.4,196.7 77.2,196.7 79.1,196.8 80.9,196.8 82.8,196.9 84.6,196.9 86.4,197.0 88.3,197.0 90.1,197.1 91.9,197.1 93.8,197.2 95.6,197.2 97.5,197.3 99.3,197.3 101.1,197.4 103.0,197.4 104.8,197.5 106.6,197.6 108.5,197.6 110.3,197.7 112.1,197.7 114.0,197.8 115.8,197.9 117.7,197.9 119.5,198.0 121.3,198.1 123.2,198.1 125.0,198.2 126.9,198.3 128.7,198.3 130.5,198.4 132.4,198.5 134.2,198.6 136.0,198.6 137.9,198.7 139.7,198.8 141.6,198.9 143.4,199.0 145.2,199.1 147.1,199.1 148.9,199.2 150.7,199.3 152.6,199.4 154.4,199.5 156.2,199.6 158.1,199.7 159.9,199.8 161.8,199.9 163.6,200.0 165.4,200.1 167.3,200.2 169.1,200.3 171.0,200.4 172.8,200.5 174.6,200.7 176.5,200.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><polyline points=\"354.7,70.0 358.4,94.0 362.1,110.0 365.7,121.4 369.4,130.0 373.1,136.7 376.8,142.0 380.4,146.4 384.1,150.0 387.8,153.1 391.4,155.7 395.1,158.0 398.8,160.0 402.5,161.8 406.2,163.3 409.8,164.7 413.5,166.0 417.2,167.1 420.8,168.2 424.5,169.1 428.2,170.0 431.9,170.8 435.6,171.5 439.2,172.2 442.9,172.9 446.6,173.4 450.2,174.0 453.9,174.5 457.6,175.0 461.3,175.5 464.9,175.9 468.6,176.3 472.3,176.7 476.0,177.0 479.7,177.4 483.3,177.7 487.0,178.0 490.7,178.3 494.3,178.6 498.0,178.8 501.7,179.1 505.4,179.3 509.1,179.6 512.7,179.8 516.4,180.0 520.1,180.2 523.8,180.4 527.4,180.6 531.1,180.8 534.8,180.9 538.5,181.1 542.1,181.3 545.8,181.4 549.5,181.6 553.2,181.7 556.8,181.9 560.5,182.0 564.2,182.1 567.9,182.3 571.5,182.4 575.2,182.5 578.9,182.6 582.5,182.7 586.2,182.8 589.9,182.9 593.6,183.0 597.2,183.1 600.9,183.2 604.6,183.3 608.3,183.4 612.0,183.5 615.6,183.6 619.3,183.7 623.0,183.8 626.6,183.8 630.3,183.9 634.0,184.0\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"618\" y=\"358\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">k</text><text x=\"68\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">mu</text></g></svg>",
+        "caption": "The value of the parameter on the second line plotted against k. The two branches belong to the same rule, and the value of k at which they part company is the value the question asks about."
+      },
+      "question": "Two lines are given by\n\n$$L_1: \\mathbf{r} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} + \\lambda \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}, \\qquad L_2: \\mathbf{r} = \\begin{pmatrix} 2 \\\\ 0 \\\\ 6 \\end{pmatrix} + \\mu \\begin{pmatrix} 2 \\\\ 2k \\\\ 6 \\end{pmatrix},$$\n\nwhere $k$ is a constant.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Derive",
+          "text": "Derive an expression for $\\mu$ in terms of $k$, and state the set of values of $k$ for which the two lines intersect."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Find",
+          "text": "Find the coordinates of the point of intersection when $k = 4$, and the value of $\\lambda$ at that point."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that when $k = 2$ the two lines do not intersect, and state the geometric relationship between them in that case."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the value of $k$ for which the two lines intersect at right angles, and find the coordinates of that point of intersection."
+        },
+        {
+          "label": "e",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain what happens to $\\mu$ as $k$ approaches the exceptional value, and relate that behaviour to the geometry of the two lines."
+        }
+      ],
+      "answer": "**Part (a).** Equating the two position vectors gives the three scalar equations\n\n$$1 + \\lambda = 2 + 2\\mu, \\qquad 2 + 2\\lambda = 2k\\mu, \\qquad 3 + 3\\lambda = 6 + 6\\mu \\quad\\text{(M1)}.$$\n\nFrom the first, $\\lambda = 1 + 2\\mu$. Substituting into the third gives $3 + 3(1 + 2\\mu) = 6 + 6\\mu$, that is $6 + 6\\mu = 6 + 6\\mu$, which is an identity, so the third equation carries no information beyond the first. Substituting into the second gives $2 + 2(1 + 2\\mu) = 2k\\mu$, so $4 + 4\\mu = 2k\\mu$ and\n\n$$\\mu = \\frac{2}{k - 2} \\quad\\text{(A1)},$$\n\nwhich exists for every $k \\neq 2$. The two lines therefore intersect for all $k \\in \\mathbb{R} \\setminus \\{2\\}$ **(A1)**.\n\n**Part (b).** When $k = 4$, $\\mu = \\frac{2}{2} = 1$ and $\\lambda = 1 + 2 = 3$ **(M1)**. Substituting into $L_1$,\n\n$$\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} + 3\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 8 \\\\ 12 \\end{pmatrix} \\quad\\text{(A1)},$$\n\nand the same point is obtained from $L_2$ with $\\mu = 1$.\n\n**Part (c).** When $k = 2$ the direction vector of $L_2$ is $\\begin{pmatrix} 2 \\\\ 4 \\\\ 6 \\end{pmatrix} = 2\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}$, which is a multiple of the direction vector of $L_1$ **(M1)**, so the lines are parallel. They are not coincident, because the point $\\begin{pmatrix} 2 \\\\ 0 \\\\ 6 \\end{pmatrix}$ would have to be a multiple of $\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}$, and the first component gives the multiple $2$ while the second would then require $0 = 4$ **(A1)**. Since parallel distinct lines never meet, there is no pair $(\\lambda, \\mu)$ satisfying all three equations **(AG)**.\n\n**Part (d).** The lines meet at right angles when their direction vectors are perpendicular:\n\n$$\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} \\cdot \\begin{pmatrix} 2 \\\\ 2k \\\\ 6 \\end{pmatrix} = 2 + 4k + 18 = 0 \\quad\\text{(M1)},$$\n\nso $4k = -20$ and $k = -5$. Then $\\mu = \\frac{2}{-7} = -\\frac{2}{7}$ and $\\lambda = \\frac{-5 + 2}{-5 - 2} = \\frac{3}{7}$, giving\n\n$$\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} + \\frac{3}{7}\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} = \\frac{10}{7}\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 10/7 \\\\ 20/7 \\\\ 30/7 \\end{pmatrix} \\quad\\text{(A1)}.$$\n\n**Part (e).** As $k$ approaches $2$ the denominator $k - 2$ approaches zero, so $\\mu$ grows without bound: it tends to $+\\infty$ from above and to $-\\infty$ from below **(M1)**. Geometrically the intersection point is\n\n$$\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} + \\lambda\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} = \\frac{2k}{k - 2}\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix},$$\n\nwhich recedes along $L_1$ without limit **(A1)**. The two lines are rotating towards parallelism as $k$ approaches $2$, and in the limit they are parallel and the meeting point has been pushed to infinity, which is exactly what an infinite parameter value means **(AG)**.",
+      "markscheme_notes": "**(a)** (M1) for writing the three scalar equations and eliminating one parameter; (A1) for $\\mu = \\frac{2}{k - 2}$; (A1) for the domain $k \\neq 2$, stated as an exclusion or as $\\mathbb{R} \\setminus \\{2\\}$. Accept $k \\in \\mathbb{R}$, $k \\neq 2$.\n\n**(b)** (M1) for $\\mu = 1$ and $\\lambda = 3$; (A1) for $(4, 8, 12)$. Accept the coordinate pair written as a column vector or as a triple.\n\n**(c)** (M1) for showing the direction vector of $L_2$ is a multiple of that of $L_1$ when $k = 2$; (A1) for showing the lines are distinct, by the argument from the second component or by any equivalent test; (A1) for the conclusion that they do not meet. A candidate who states only that the lines are parallel earns the first mark.\n\n**(d)** (M1) for the scalar product $2 + 4k + 18 = 0$; (A1) for $k = -5$; (A1) for the point $\\left(\\frac{10}{7}, \\frac{20}{7}, \\frac{30}{7}\\right)$. Accept decimals to three significant figures, and accept a candidate who writes the point as $\\frac{10}{7}(1, 2, 3)$.\n\n**(e)** (M1) for stating that $\\mu$ tends to infinity, or grows without bound, as $k$ tends to $2$; (A1) for the observation that the intersection point recedes along $L_1$; (A1) for connecting the infinite parameter with the parallel limit. Accept an answer that discusses only one side of the asymptote.\n\nThroughout, accept any consistent notation for the parameters, and award follow-through marks in later parts for arithmetic consistent with a candidate's own expression in part (a).",
+      "explanation": "The item is built so that the algebra and the geometry report the same exception in two different languages. The formula $\\mu = \\frac{2}{k - 2}$ has a denominator that vanishes at $k = 2$; the direction vector of $L_2$ becomes a multiple of the direction vector of $L_1$ at exactly the same value. A candidate who notices only the algebra divides by zero; a candidate who notices only the geometry cannot compute the meeting point for the other values of $k$; a candidate who notices both has the complete picture.\n\nThe construction is worth examining because it is reusable. The first and third scalar equations are dependent by design: the point $(2, 0, 6)$ was chosen to be $2 \\times (1, 0, 3)$, which lies in the plane spanned by the direction of $L_1$ and the $x$-axis, so the $z$-equation adds nothing once the $x$-equation is imposed. That dependence is why the system reduces to a single equation in $\\mu$ and $k$ and no further, and it is why the meeting point always lies on $L_1$ as a multiple of $(1, 2, 3)$.\n\nPart (e) is the conceptual climax. An infinite parameter is not a failure of the algebra but a statement about the geometry: the two lines rotate towards parallelism, and the point where they cross slides away along $L_1$ at a rate that outpaces any bound. The figure draws $\\mu$ against $k$ precisely so that the asymptote is visible as a shape rather than as a sentence, and it deliberately does not mark the value $k = 2$, because locating that value is part of the task.\n\nA candidate who has understood the item can answer a family of questions it did not ask: for which $k$ are the lines closest, what is the shortest distance between them when $k = 2$, and what happens to the meeting point as $k$ tends to infinity rather than to $2$.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not applicable: this is an original item.",
+        "resource_origin": "Written for this bank. The direction vectors and the base point were chosen so that the scalar-product condition and the parallel condition both give clean integer values of k.",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.028,
+        "nearest_bank_id": "MATH_AAHL_P2_2008Nov_TZ0_q05",
+        "max_internal_similarity": 0.043,
+        "max_approach_similarity": 0.283,
+        "nearest_approach_id": "MATH-AHL3.12-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL3.16-001"
+      },
+      "verification": {
+        "method": "the intersection condition is a 3x3 linear system in the two parameters and the constant; each claimed point is cross-checked by substituting it into both line equations, the parallel case is cross-checked by the parameter tending to infinity, and the perpendicular case by the dot product of the direction vectors vanishing",
+        "assertions": [
+          "abs(2.0/(4 - 2) - 1) < 1e-12",
+          "abs((4 + 2)/(4 - 2) - 3) < 1e-12",
+          "abs(1 + 3 - 4) < 1e-12 and abs(2 + 2*3 - 8) < 1e-12 and abs(3 + 3*3 - 12) < 1e-12",
+          "2 + 4*(-5) + 18 == 0",
+          "abs(2.0/(-5 - 2) + 2.0/7.0) < 1e-12",
+          "abs((-5 + 2)/(-5 - 2) - 3.0/7.0) < 1e-12",
+          "abs(1 + 3.0/7.0 - 10.0/7.0) < 1e-12 and abs(2 + 6.0/7.0 - 20.0/7.0) < 1e-12 and abs(3 + 9.0/7.0 - 30.0/7.0) < 1e-12",
+          "abs(10.0/7.0*1 - 10.0/7.0) < 1e-12 and abs(10.0/7.0*2 - 20.0/7.0) < 1e-12 and abs(10.0/7.0*3 - 30.0/7.0) < 1e-12",
+          "abs(2*1 - 1*2) < 1e-12 and abs(4*1 - 2*2) < 1e-12 and abs(6*1 - 3*2) < 1e-12",
+          "2*1 + 4*2 + 6*3 != 0",
+          "abs(0*1 - 2*2) > 1e-12",
+          "abs(2.0/(2.5 - 2) - 4) < 1e-12 and abs(2.0/(3.0 - 2) - 2) < 1e-12 and abs(2.0/(4.0 - 2) - 1) < 1e-12",
+          "2.0/(1.5 - 2) < 2.0/(1.0 - 2) < 2.0/(0.0 - 2) < 0",
+          "abs(2*(-5)/(-5 - 2) - 10.0/7.0) < 1e-12",
+          "abs(2*4/(4 - 2) - 4) < 1e-12",
+          "abs(2*0/(0 - 2)) < 1e-12",
+          "abs(2*10/(10 - 2) - 2.5) < 1e-12"
+        ],
+        "solution_skeleton": [
+          "equate the two position vectors to obtain three scalar equations",
+          "eliminate one parameter using the first and third equations",
+          "solve the remaining equation for the other parameter as a formula in k",
+          "state the domain of the formula and identify the excluded value",
+          "test the direction vectors at the excluded value for parallelism",
+          "impose the scalar product equal to zero for the perpendicular case"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-21",
+      "updated_at": "2026-10-21"
+    },
+    {
+      "id": "MATH-AHL2.13-955",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 2.13 Rational functions of the form f(x) = (ax + b)/(cx + d) and f(x) = (ax^2 + bx + c)/(dx + e).",
+      "topic": "Topic 2: Functions",
+      "subtopic": "Rational functions: factorising numerator and denominator, cancelling a common factor while recording the value it removes from the domain, and tracing that removed value through to the range and the inverse",
+      "paper": "P2",
+      "section": "B",
+      "question_type": "structured",
+      "technology": "required",
+      "language": null,
+      "marks": 15,
+      "difficulty": 4,
+      "challenge_mechanism": "The numerator and denominator share a factor, so the function simplifies, and the simplification is valid everywhere except at one value of x where the original is undefined. Every question that follows is affected by that single excluded value: the asymptotes are unaffected, the intercepts are unaffected, but the range loses one extra number and the inverse's domain loses the corresponding input. A candidate who cancels and moves on gets the shape right and the range and the inverse wrong.",
+      "difficulty_evidence": {
+        "lever_type": "partial_cancellation",
+        "naive_path": "Factorise the numerator and the denominator, cancel the common linear factor, and then work entirely with the simplified rational function, treating it as identical to the original.",
+        "failure_point": "Cancellation is an identity on the domain of the original, not on the whole real line. The value of x that makes the cancelled factor zero is absent from the domain of the original, so the simplified function takes a value there that the original never takes, and that missing value has to be removed from the range and from the domain of the inverse.",
+        "wrong_answer": "Working from the simplified function alone gives the range as all real numbers except 1, and gives the inverse a domain of all real numbers except 1. Both are wrong by exactly one number: the value that the cancelled factor would have produced at the excluded input. The error is invisible in every graph and in every asymptote."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Find",
+        "Explain",
+        "Determine"
+      ],
+      "tags": [
+        "rational functions",
+        "cancellation",
+        "domain",
+        "range",
+        "inverse function",
+        "asymptotes"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 380\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The graph of the rational function\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"46\" y1=\"334\" x2=\"634\" y2=\"334\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"46\" y1=\"334\" x2=\"46\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"46.0,179.3 47.8,179.1 49.7,178.9 51.5,178.6 53.4,178.4 55.2,178.2 57.0,177.9 58.9,177.7 60.7,177.4 62.5,177.2 64.4,176.9 66.2,176.6 68.0,176.4 69.9,176.1 71.7,175.8 73.6,175.5 75.4,175.2 77.2,174.9 79.1,174.6 80.9,174.3 82.8,174.0 84.6,173.7 86.4,173.3 88.3,173.0 90.1,172.7 91.9,172.3 93.8,172.0 95.6,171.6 97.5,171.2 99.3,170.8 101.1,170.4 103.0,170.0 104.8,169.6 106.6,169.2 108.5,168.8 110.3,168.4 112.1,167.9 114.0,167.4 115.8,167.0 117.7,166.5 119.5,166.0 121.3,165.5 123.2,165.0 125.0,164.4 126.9,163.9 128.7,163.3 130.5,162.8 132.4,162.2 134.2,161.6 136.0,160.9 137.9,160.3 139.7,159.6 141.5,158.9 143.4,158.2 145.2,157.5 147.1,156.8 148.9,156.0 150.7,155.2 152.6,154.4 154.4,153.5 156.2,152.7 158.1,151.8 159.9,150.8 161.8,149.9 163.6,148.9 165.4,147.8 167.3,146.7 169.1,145.6 171.0,144.5 172.8,143.3 174.6,142.0 176.5,140.7 178.3,139.3 180.1,137.9 182.0,136.4 183.8,134.9 185.7,133.3 187.5,131.6 189.3,129.8 191.2,128.0 193.0,126.0 194.8,123.9 196.7,121.8 198.5,119.5 200.3,117.1 202.2,114.6 204.0,111.9 205.9,109.0 207.7,106.0 209.5,102.8 211.4,99.3 213.2,95.7 215.1,91.7 216.9,87.5 218.7,82.9 220.6,78.0 222.4,72.7 224.2,66.9 226.1,60.5 227.9,53.6 229.8,46.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><polyline points=\"312.4,334.0 315.2,326.8 317.9,320.3 320.7,314.5 323.5,309.2 326.2,304.5 329.0,300.1 331.7,296.1 334.5,292.5 337.2,289.1 340.0,286.0 342.8,283.1 345.5,280.4 348.3,277.9 351.0,275.6 353.8,273.4 356.5,271.3 359.3,269.4 362.1,267.5 364.8,265.8 367.6,264.2 370.3,262.6 373.1,261.2 375.8,259.8 378.6,258.5 381.3,257.2 384.1,256.0 386.9,254.9 389.6,253.8 392.4,252.7 395.1,251.7 397.9,250.8 400.6,249.8 403.4,249.0 406.2,248.1 408.9,247.3 411.7,246.5 414.4,245.8 417.2,245.0 419.9,244.3 422.7,243.6 425.4,243.0 428.2,242.4 431.0,241.8 433.7,241.2 436.5,240.6 439.2,240.0 442.0,239.5 444.7,239.0 447.5,238.5 450.2,238.0 453.0,237.5 455.8,237.1 458.5,236.6 461.3,236.2 464.0,235.8 466.8,235.4 469.5,235.0 472.3,234.6 475.1,234.2 477.8,233.8 480.6,233.5 483.3,233.1 486.1,232.8 488.8,232.4 491.6,232.1 494.3,231.8 497.1,231.5 499.9,231.2 502.6,230.9 505.4,230.6 508.1,230.3 510.9,230.1 513.6,229.8 516.4,229.5 519.2,229.3 521.9,229.0 524.7,228.8 527.4,228.5 530.2,228.3 532.9,228.1 535.7,227.8 538.4,227.6 541.2,227.4 544.0,227.2 546.7,227.0 549.5,226.8 552.2,226.6 555.0,226.4 557.7,226.2 560.5,226.0 563.3,225.8 566.0,225.6 568.8,225.5 571.5,225.3 574.3,225.1 577.0,224.9 579.8,224.8 582.5,224.6 585.3,224.4 588.1,224.3 590.8,224.1 593.6,224.0 596.3,223.8 599.1,223.7 601.8,223.5 604.6,223.4 607.4,223.3 610.1,223.1 612.9,223.0 615.6,222.8 618.4,222.7 621.1,222.6 623.9,222.5 626.6,222.3 629.4,222.2 632.2,222.1 634.9,222.0\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"618\" y=\"358\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">x</text><text x=\"68\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">y</text></g></svg>",
+        "caption": "The graph of the function drawn from its own equation. The two branches are separated by one value of x that the function does not take, and the horizontal line the branches approach is not drawn."
+      },
+      "question": "The function $f$ is defined by\n\n$$f(x) = \\frac{x^2 - 5x + 6}{x^2 - 4}.$$",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that $f(x)$ can be written as $\\frac{x - 3}{x + 2}$, and state the value of $x$ for which this cancelled form is not equivalent to $f$."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the equations of the asymptotes of the graph of $y = f(x)$, justifying which of them is vertical and which is horizontal."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Find",
+          "text": "Find the coordinates of the points at which the graph of $y = f(x)$ crosses the coordinate axes."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "A student states that the range of $f$ is all real numbers except $1$. Explain why this is incorrect, and state the correct range."
+        },
+        {
+          "label": "e",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the inverse function $f^{-1}$ and state its domain, explaining how the excluded value from part (a) reaches your answer."
+        }
+      ],
+      "answer": "**Part (a).** Factorising,\n\n$$f(x) = \\frac{(x - 2)(x - 3)}{(x - 2)(x + 2)} \\quad\\text{(M1)},$$\n\nand the factor $x - 2$ cancels to give $\\frac{x - 3}{x + 2}$. The cancellation multiplies and divides by $x - 2$, so it is valid only where $x - 2 \\neq 0$ **(A1)**. At $x = 2$ the original is $\\frac{0}{0}$, which is undefined, whereas the cancelled form gives $-\\frac{1}{4}$, so the two forms are not equivalent at $x = 2$ **(AG)**.\n\n**Part (b).** The vertical asymptote comes from a zero of the denominator that is not a zero of the numerator. After cancellation the denominator is $x + 2$, which vanishes at $x = -2$, and the numerator there is $-5 \\neq 0$, so $x = -2$ is a vertical asymptote **(M1)**. The zero at $x = 2$ was a common factor, not a pole, so it produces no asymptote. For the horizontal asymptote, numerator and denominator are both linear after cancellation with leading coefficient $1$, so $f(x) \\to 1$ as $x \\to \\pm\\infty$ and $y = 1$ is a horizontal asymptote **(A1)**.\n\n**Part (c).** The graph crosses the $x$-axis where the numerator vanishes: $x = 3$, giving $(3, 0)$ **(M1)**. It crosses the $y$-axis at $x = 0$, where $f(0) = \\frac{6}{-4} = -\\frac{3}{2}$, giving $\\left(0, -\\frac{3}{2}\\right)$ **(A1)**.\n\n**Part (d).** The student has worked from the cancelled form $\\frac{x - 3}{x + 2}$. That function does have range $\\mathbb{R} \\setminus \\{1\\}$, because $y = 1$ is its horizontal asymptote and every other value is attained **(M1)**. But $f$ is that function with $x = 2$ removed from its domain, so $f$ never attains the value the cancelled form takes at $x = 2$, namely $-\\frac{1}{4}$ **(M1)**. The range of $f$ is therefore\n\n$$\\mathbb{R} \\setminus \\left\\{1, -\\frac{1}{4}\\right\\} \\quad\\text{(A1)}.$$\n\n**Part (e).** Writing $y = \\frac{x - 3}{x + 2}$ and solving for $x$,\n\n$$y(x + 2) = x - 3 \\quad\\Rightarrow\\quad xy + 2y = x - 3 \\quad\\Rightarrow\\quad x(y - 1) = -3 - 2y,$$\n\nso\n\n$$f^{-1}(x) = \\frac{2x + 3}{1 - x} \\quad\\text{(M1)}.$$\n\nThe domain of $f^{-1}$ is the range of $f$, so it is $\\mathbb{R} \\setminus \\left\\{1, -\\frac{1}{4}\\right\\}$ **(A1)**. The excluded value from part (a) arrives here because the inverse has to send every output of $f$ back to a legal input of $f$, and $f^{-1}\\left(-\\frac{1}{4}\\right) = \\frac{-\\frac{1}{2} + 3}{1 + \\frac{1}{4}} = \\frac{5/2}{5/4} = 2$, which is precisely the input $f$ does not accept. The exclusion is not an artefact of the formula; it is the formula reporting the hole **(AG)**.",
+      "markscheme_notes": "**(a)** (M1) for the factorised form $\\frac{(x - 2)(x - 3)}{(x - 2)(x + 2)}$; (A1) for the cancelled form together with the restriction $x \\neq 2$; (A1) for the observation that the original is undefined at $x = 2$ while the cancelled form is not. Accept the value stated as $x = 2$ with either justification.\n\n**(b)** (M1) for $x = -2$ with the reason that the denominator vanishes and the numerator does not; (A1) for $y = 1$ with the reason that numerator and denominator have the same degree and leading coefficient. Do not award the vertical-asymptote mark for $x = 2$.\n\n**(c)** (M1) for $(3, 0)$; (A1) for $\\left(0, -\\frac{3}{2}\\right)$. Accept $-1.5$.\n\n**(d)** (M1) for recognising that the student's range is correct for the cancelled function but not for $f$; (M1) for identifying $-\\frac{1}{4}$ as the additional excluded value, whether by evaluating the cancelled form at $x = 2$ or by solving $\\frac{x - 3}{x + 2} = -\\frac{1}{4}$ and obtaining $x = 2$; (A1) for the range $\\mathbb{R} \\setminus \\{1, -\\frac{1}{4}\\}$.\n\n**(e)** (M1) for $f^{-1}(x) = \\frac{2x + 3}{1 - x}$ or an algebraically equivalent form; (A1) for the domain $\\mathbb{R} \\setminus \\{1, -\\frac{1}{4}\\}$; (A1) for the explanation, which must connect the domain of the inverse to the range of $f$ and must identify $f^{-1}\\left(-\\frac{1}{4}\\right) = 2$ or an equivalent statement. A candidate who gives the domain as $\\mathbb{R} \\setminus \\{1\\}$ earns the first two marks only.\n\nThroughout, accept set notation, interval notation and prose, and accept $y = 1$ described as a horizontal asymptote or as a limit as $x$ tends to infinity.",
+      "explanation": "The item is a single idea applied five times. The cancellation in part (a) is legitimate and incomplete at the same time: it is an identity on the domain of $f$, and the domain of $f$ is smaller than the domain of the cancelled expression by exactly one point. Everything downstream inherits that one point.\n\nThe parts are ordered so that the unaffected questions come first and the affected ones last. The asymptotes are unaffected, because an asymptote is a limiting behaviour and one missing point does not change a limit. The intercepts are unaffected, because $x = 2$ is neither axis. The range is affected, and the domain of the inverse is affected in the same way and for the same reason, which is the point of part (e): the inverse is obliged to respect the range of $f$, and the formula $f^{-1}\\left(-\\frac{1}{4}\\right) = 2$ makes the obligation arithmetic rather than a matter of conscience.\n\nThat last identity is the most useful thing in the item. It says that the excluded output of $f$ and the excluded input of $f$ are linked by the inverse, so a candidate who remembers only one of the two exclusions can recover the other. It also explains why the graph of $f$ and the graph of the cancelled function are not the same picture: the second has a point at $\\left(2, -\\frac{1}{4}\\right)$ and the first has a hole.\n\nThe figure is drawn from the cancelled expression, so the hole is not visible in it. That is deliberate: the picture cannot be the evidence, because the picture is the thing that is wrong. A candidate who trusts the graph will agree with the student in part (d).",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not applicable: this is an original item.",
+        "resource_origin": "Written for this bank. The quadratic numerator was chosen so that one root coincides with a root of the denominator and the other is a clean integer.",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.039,
+        "nearest_bank_id": "MATH_AAHL_P1_2022Nov_q10",
+        "max_internal_similarity": 0.045,
+        "max_approach_similarity": 0.117,
+        "nearest_approach_id": "MATH-AHL2.13-301",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL2.4-001"
+      },
+      "verification": {
+        "method": "every claimed intercept and asymptote is cross-checked by substitution into the original unreduced form, the excluded input is cross-checked as the value that makes the reduced denominator vanish, and the inverse is cross-checked by a round trip through the forward function",
+        "assertions": [
+          "(2 - 2)*(3 - 2) == 0 and (2 - 2)*(2 + 2) == 0",
+          "abs(3 - 3) < 1e-12 and abs((3 - 2)*(3 - 3)) < 1e-12",
+          "abs((0 - 5*0 + 6)/(0 - 4) + 1.5) < 1e-12",
+          "abs((2 - 3)/(2 + 2) + 0.25) < 1e-12",
+          "3*1 - 6*1 + 2 == -1",
+          "abs((2*(-0.25) + 3)/(1 - (-0.25)) - 2) < 1e-12",
+          "1 - 1 == 0",
+          "abs((2*3 + 3)/(1 - 3) + 4.5) < 1e-12",
+          "abs((2*(-1.5) + 3)/(1 + 1.5)) < 1e-12",
+          "abs((2*5 + 3)/(1 - 5) + 3.25) < 1e-12",
+          "abs((2*(-3) + 3)/(1 + 3) + 0.75) < 1e-12",
+          "abs((2*0 + 3)/(1 - 0) - 3) < 1e-12",
+          "abs((2*2 + 3)/(1 - 2) + 7) < 1e-12",
+          "abs((1e9 - 3)/(1e9 + 2) - 1) < 1e-8",
+          "abs((-1e9 - 3)/(-1e9 + 2) - 1) < 1e-8",
+          "abs(-5) > 1e-12",
+          "abs((2*(-0.25) + 3)/(1 + 0.25) - 2) < 1e-12",
+          "abs(2*0.25 + 3 - 3.5) < 1e-12"
+        ],
+        "solution_skeleton": [
+          "factorise the numerator and the denominator of the rational function",
+          "cancel the common factor and record the value it removes from the domain",
+          "locate the vertical asymptote from the uncancelled denominator zero",
+          "locate the horizontal asymptote from the ratio of leading terms",
+          "evaluate the cancelled form at the excluded input to find the missing range value",
+          "solve for x in terms of y to obtain the inverse and read off its domain"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-21",
+      "updated_at": "2026-10-21"
+    }
+  ]
+}

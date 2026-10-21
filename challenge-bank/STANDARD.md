@@ -536,15 +536,27 @@ are the individual questions; length floors scale with the cluster (45 words of 
 five-question cluster needs roughly 225 words of answer, not 45.
 
 **The answer key must be spread, and this was a live defect in this bank.** Every MCQ cluster here was
-authored with the correct option first, which is harmless for a single item and puts the key at A in
-**all fourteen** pre-existing clusters. The site renders the answer text but not the options, so a
-student working through the answer booklet reads the letter A twenty-five times in a row — the same class
-of defect the BPhO wave found, in a different bank. From Batch 29 the assembler applies a fixed rotation
+authored with the correct option first, which is harmless for a single item and put the key at A in
+**all fourteen** pre-existing clusters. The site renders the answer text and the options, so a student
+working through a five-question cluster reads the letter A five times in a row — the same class of defect
+the BPhO wave found, in a different bank. From Batch 29 the assembler applies a fixed rotation
 (**A6 B6 C7 D6** over its 25 questions) and asserts that the letter stated in the answer matches the
-keyed option; the option texts, rationales and arithmetic are untouched, and the rotation is applied when
-authoring rather than by reordering options in the JSON, which would silently invalidate the rationales.
-**Redistributing the fourteen existing clusters is an open follow-up**, and it needs the same
-letter-versus-key assertion before it ships.
+keyed option.
+
+**The fourteen legacy clusters were redistributed on 2026-10-08** by
+`tools/redistribute_mcq_keys.py`. For each question whose key is not already where it should be it
+transposes two options — a swap, not a reorder — and transposes the same two letters in that question's
+prose. The letter-versus-key assertion that shipped on 2026-09-23 is the precondition, and it is what makes
+the rotation safe rather than hopeful: 53 moved questions were checked by a gate, not by eye. Letters
+inside `$...$` are never touched, because the bank writes the ampere as `$\mathrm{A}$`, the magnetic field
+as `$\mathbf{B}$` and a cold reservoir as `$T_{C}$`; a bare `A` that begins a sentence is also left alone,
+because in this bank that `A` is always the indefinite article. `markscheme_notes` and `explanation` are
+**not** rotated — both mix option letters with physics symbols in one sentence, as in "do not credit B L v
+applied with the tip speed" where B is the field — so the six sentences that really do name an option were
+edited by hand. A fell from 79/105 = 75% to 26/105, the largest single letter from 79 to 28, and the
+single-letter clusters from 14 to 0. `KEY_SPREAD_CEILING` was then reset from 0.80 to the measured 0.27 and
+`KEY_MONO_CLUSTERS_MAX` from 14 to 0, so the ceiling binds: one new cluster keyed all A now fails. The
+option texts, rationales and arithmetic are untouched.
 
 **Data-based rules.** Must carry a data table or a figure, and must exercise uncertainty, graphing or
 experimental critique. Seed one genuine anomaly into the dataset and make the candidate find it, name a
@@ -580,19 +592,21 @@ The failure mode this rule exists to prevent is a bank that looks thorough and i
 bank stood at **45/255 = 18%**, with **Maths at 8.3% (9/109)** and **BM at 0% (0/30)**. Maths and BM are
 the two subjects with the widest gap between what the guide presents and what the bank contains. Batches
 22 and 22b were written against that gap and moved it, and the figure work that followed kept moving it:
-the bank now stands at **114/342 = 33%**, with **Maths at 23% (32/138)** — above the per-subject target —
-**CS at 52% (35/68)**, **Physics at 40% (39/97)** and **BM at 21% (8/39)**, against 0%
+the bank now stands at **192/435 = 44%**, with **Maths at 35% (61/173)** — above the per-subject target —
+**CS at 57% (45/79)**, **Physics at 54% (78/144)** and **BM at 21% (8/39)**, against 0%
 for BM at Batch 21. `FIGURE_COVERAGE_FLOOR` was raised from 0.17 to **0.19** in the same change that
-earned it and has since been raised eight times more, to **0.24**, then to **0.25** by Batch 25, then to
+earned it and has since been raised nine times more, to **0.24**, then to **0.25** by Batch 25, then to
 **0.27** by Batch 26, then to **0.28** by Batch 27, then to **0.29** by Batch 28, then to **0.30** by
-Batch 29, then to **0.31** by Batch 30, then to **0.32** by Batch 31, which is the
+Batch 29, then to **0.31** by Batch 30, then to **0.32** by Batch 31, then to **0.44** by Batch 42, which is the
 ratchet working as designed: coverage
 rose, and the floor followed it up so the gain cannot be spent later. Every subject now clears the 15%
 per-subject target, so the audit prints no gap. That is the intended state — the gap visible until it is
-closed, and then a floor that stops it reopening. The bank-wide floor has now become the binding
-constraint rather than the per-subject one: **six non-figure items of headroom** remain, so the next
-batch cannot be plain text at all. **Maths remains the thinnest at 22% (30/136)**, and it is the only
-subject still under 25%, so the next figure wave has an obvious target.
+closed, and then a floor that stops it reopening. **The floor at 0.32 was the one time the ratchet was
+left behind**: coverage climbed from 32.6% to 44.0% over the next ten waves while the floor did not move,
+so a wave carrying no figure at all would still have cleared it (188/435 = 43.2% against 32%). Batch 42
+reset the floor to the measured share, 0.44, and an eight-item wave with no figures now fails
+(192/443 = 43.34%). **Maths remains the thinnest at 35% (61/173)**, and it is the only
+subject still under 40%, so the next figure wave has an obvious target.
 
 **Solution skeleton.** Every new item carries `verification.solution_skeleton`: three to six short
 steps naming the *method*, not the answer ("linearise by squaring and fit the gradient", not "find k").

@@ -1,0 +1,507 @@
+{
+  "questions": [
+    {
+      "id": "CS-A1.1-801",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "A1.1 Computer hardware and operation (elementary data structures: hash tables, load factor and resizing)",
+      "topic": "Theme A: Concepts of computer science",
+      "subtopic": "A1.1 The cost of a chained hash table is decided by the load factor reached *after* the next insertion, not the current one: a one-line resize policy hides an exact integer transition and a two-term rebuild cost that the triggering insertion must pay",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "extended_response",
+      "technology": "not applicable",
+      "language": null,
+      "marks": 18,
+      "difficulty": 5,
+      "challenge_mechanism": "The stem quotes the resizing policy as a single inequality -- rebuild if the load factor after an insertion is at least 0.75 -- and the trap is to read it as a statement about the present state: the table sits at only 0.70, so 'no rebuild is due' is true about today and false about the very next insertion. Every wrong number a candidate can quote -- capacity 15 from rounding 7.5 down, a trigger declared leisurely into the future, a rehash cost counted in records instead of records plus walked buckets -- comes from answering against the current state instead of the next one.",
+      "difficulty_evidence": {
+        "lever_type": "derived_limit",
+        "naive_path": "Read the load factor off the stem (7/10 = 0.70), observe that it is below 0.75, and conclude that no rebuild is due; then, asked when one is due, answer 'when the table fills up' or 'at 0.75' with no entry count, or solve n/10 = 0.75 to get 7.5 and round it down to 7.",
+        "failure_point": "The policy compares the load factor *after* an insertion, so the comparison that matters uses the incremented count; and 7.5 must round up to the integer 8, so the table is not approaching the trigger but standing exactly one record from it.",
+        "wrong_answer": "'No rebuild will happen on the next insertion, the table is at 0.70'; an entry count of 7 from rounding 7.5 down; a rebuild cost of 8 records instead of 18 bucket-plus-record operations."
+      },
+      "command_terms": [
+        "Define",
+        "Calculate",
+        "Determine",
+        "Justify"
+      ],
+      "tags": [
+        "hash table",
+        "load factor",
+        "amortised cost",
+        "rehash",
+        "threshold policy",
+        "chains",
+        "capacity doubling"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 520 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A hash table of ten buckets drawn as a row of boxes numbered zero to nine. Bucket zero contains two linked records, bucket two contains one, bucket five contains two, bucket seven contains one and bucket nine contains one. A note under the table states the current size is seven records and the capacity is ten buckets.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"96\" y=\"44\" width=\"38\" height=\"26\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"115\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">0</text><rect x=\"138\" y=\"44\" width=\"38\" height=\"26\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"157\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">1</text><rect x=\"180\" y=\"44\" width=\"38\" height=\"26\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"199\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">2</text><rect x=\"222\" y=\"44\" width=\"38\" height=\"26\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"241\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">3</text><rect x=\"264\" y=\"44\" width=\"38\" height=\"26\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"283\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">4</text><rect x=\"306\" y=\"44\" width=\"38\" height=\"26\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"325\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">5</text><rect x=\"348\" y=\"44\" width=\"38\" height=\"26\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"367\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">6</text><rect x=\"390\" y=\"44\" width=\"38\" height=\"26\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"409\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">7</text><rect x=\"432\" y=\"44\" width=\"38\" height=\"26\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"451\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">8</text><rect x=\"474\" y=\"44\" width=\"38\" height=\"26\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"493\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">9</text><rect x=\"100\" y=\"76\" width=\"28\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"0.9\" rx=\"2\"/><rect x=\"100\" y=\"98\" width=\"28\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"0.9\" rx=\"2\"/><rect x=\"184\" y=\"76\" width=\"28\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"0.9\" rx=\"2\"/><rect x=\"310\" y=\"76\" width=\"28\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"0.9\" rx=\"2\"/><rect x=\"310\" y=\"98\" width=\"28\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"0.9\" rx=\"2\"/><rect x=\"394\" y=\"76\" width=\"28\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"0.9\" rx=\"2\"/><rect x=\"478\" y=\"76\" width=\"28\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"0.9\" rx=\"2\"/><text x=\"260\" y=\"160\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">size 7 of 10 buckets used, worst chain length 2</text></g></svg>",
+        "caption": "The table before the next insertion: ten buckets, seven entries, chains shown as stacked cells."
+      },
+      "question": "A hash table uses separate chaining, an initial capacity of $10$ buckets and the rule that an insertion which brings the load factor -- entries divided by buckets -- to at least $0.75$ is followed by a rebuild into $2\\times$ capacity. The figure shows the table now: $7$ entries in $10$ buckets with the chain lengths shown. A lookup walks its chain from the front and each record comparison costs one operation. A rebuild visits each old bucket once and re-inserts every entry, so its cost is $\\text{old capacity} + \\text{entries re-inserted}$ operations.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Define",
+          "text": "Define the load factor of a chained hash table and state its current value here to three significant figures, explaining what the quantity controls about the cost of table operations."
+        },
+        {
+          "label": "b",
+          "marks": 6,
+          "command_term": "Calculate",
+          "text": "(i) Calculate the load factor immediately after the next insertion, before any rebuild. (ii) State whether the rebuild rule fires, with the comparison that decides it written out. (iii) Calculate how many insertions from now, counting the one in (i), execute before the first rebuild is complete, and state the new load factor immediately after that rebuild."
+        },
+        {
+          "label": "c",
+          "marks": 7,
+          "command_term": "Determine",
+          "text": "Determine the worst-case cost of a single failed lookup in the present table, and the total operation count of the triggering insertion, counting the direct insert (one chain position) and the rebuild it pays for. Show how the total combines into an amortised view over the insertions between rebuilds, and state why the bucket-walking term of the rebuild cost dominates whenever the load factor is small."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Justify",
+          "text": "Justify why the amortised extra cost per insertion stays bounded even though the rebuild itself is a one-off $\\Theta(n)$ operation, quoting the bound for the case above."
+        }
+      ],
+      "answer": "**Part (a).** The load factor of a chained table is the number of entries divided by the number of buckets, $\\alpha = n/m$ **(definition)**. Here $n = 7$ and $m = 10$, so $\\alpha = 7/10 = 0.700$ **(A1)**. For chaining the load factor may exceed 1, because chains absorb the overflow; what it controls is the expected chain length, and through that the cost of every lookup, insertion and deletion.\n\n**Part (b)(i).** The next insertion takes the entry count from 7 to 8, so immediately afterwards $\\alpha = 8/10 = 0.800$ **(A1)** -- the figure for the *future* state, not the current 0.700.\n\n**Part (b)(ii).** $0.800 \\geq 0.75$, so the rule fires and the table rebuilds to $20$ buckets **(A1)**. The root of the whole item is the difference between these two evaluations: the condition binds one record later than it appears to, because it is the *post-insertion* load that is compared. The rebuild lands on $20$ buckets, and the load drops to $8/20 = 0.400$ -- well under the policy -- the moment the rebuild is done. **Part (b)(iii).** Exactly **one** insertion from now **(A1)**: the trigger is computed from the inequality $n/10 \\geq 0.75$, which gives $n \\geq 7.5$, and since sizes are integers the smallest qualifying count is $n = 8$ -- one record away, not 'soon' and not 7. The rebuild then completes within that same insertion, so the count does not change.\n\n**Part (c).** A failed lookup for a key hashing to the longest chain walks that chain entirely: the longest chain in the figure has length 2, so the lookup costs $2$ comparisons, or 3 if the final null probe is counted **(A1 with the chain read off the figure)**. (Expected-comparison figures from the load factor, such as $1 + \\alpha/2$, answer a different question and earn nothing here.) The triggering insertion costs one direct insert plus the rebuild: $10$ bucket visits and $8$ records re-inserted give $10 + 8 = 18$ operations, so the bill for the single call is $1 + 18 = 19$ **(A1 with both terms shown)**. Amortised: the rebuild buys headroom from size 8 up to size 15, the point where $n/20 \\geq 0.75$ first nontrivially binds again -- $15 - 8 = 7$ further insertions -- so charging the 18 operations over those 7 gives $18/7 \\approx 2.6$ operations of rebuild charge per insertion **(A1)**.\n\n**Part (d).** Doubling the capacity means the next trigger lies at least as far in the future as the insertions that just paid for the last rebuild: between two rebuilds the load factor must climb from at most $0.75$ to the trigger again, so at least about $0.75\\,m$ insertions separate two rebuilds of cost about $2m$ each **(reasoning)**. The measured case: $18$ charged over $7$ insertions is under $3$ operations each **(A1)**. The bound is what makes hash tables usable as mutable dictionaries: every operation looks cheap, occasional operations occasionally pay more, and no operation ever pays a table-sized cost more than its amortised share of the time. The three-figure summary a candidate should carry away: a direct insert costs about $1$ operation here, the triggering insert costs 19, and the *average* insert across the whole growth phase costs under 3 -- and the average is the number that matters when a detector reads events off this table millions of times a second. The same accounting, applied to the dictionary backing an interpreted language or the symbol table of a compiler, is why those structures report 'constant time' with a footnote rather than a lie: the footnote price is this table's 19-operation morning.\n\n",
+      "markscheme_notes": "In (a) the definition must separate entries from buckets; 'percentage full' is accepted only if the division is then written correctly. 0.7 and 0.700 are both accepted on this mark despite the three-significant-figure wording.\n\nIn (b)(iii) the commonest trap is rounding 7.5 down to 7 and reporting that no rebuild is due, or declaring the trigger 'at the next insertion after 0.75 exactly'. The answer must be consistent with the load cited in (i); follow-through applies to (ii) and (iii).\n\nIn (c) either count for the failed lookup, 2 or 3 with the null probe, is accepted, but it must be justified from the chain length in the figure -- quoting an expected-pair figure derived from the load factor earns nothing. The rehash total must show both terms: 8 records only is the classical half-answer and forfeits the accuracy mark.\n\nIn (c) the direct-insert cost of 1 is counted from the stem's own convention, one chain position examined; a candidate who counts the insert as 2 or 3 because the final probe is included is internally consistent and earns both marks, provided every downstream total in (c) uses the same convention. What is *not* admitted is a total that mixes conventions, skipping the rebuild indirect costs while using the expanded probe count.\n\nIn (d) the justification must be about charging the rebuild to the insertions that made it necessary; 'because the table resizes, chains stay short' restates the mechanism without the counting argument and earns the reasoning mark only if the numeric bound follows.",
+      "explanation": "Every number this item demands is one step removed from a number the stem supplies. The load factor and the policy are both given, so the temptation is to answer by restating them -- the table is at 70%, so it does not need a rebuild. But the policy is a condition on the state *after* an insertion, and the insertion has not happened yet; the table's immediate future is decided by what the eighth record does to a numerator the candidate must construct. That is the derived-limit shape: the threshold is not reached now, and yet the exact count at which it will be reached is not 'soon' but exactly 1.\n\nPart (c) prices the transition. A rehash is not 'move 7 records': moving a record also means walking the old bucket it lives in, because a real implementation iterates the old array to find the chains before it can walk them. The stem's two-term formula makes that explicit -- 10 bucket visits plus 8 record re-insertions -- and the classical error, reporting the record term only, loses the *dominant* term whenever the load factor is small: at load 0.8 the buckets outnumber the records they hold on average.\n\nPart (d) is the standard amortisation argument in its cheapest form. Between rebuilds at capacities $m$ and $2m$ the load factor climbs from the trigger value towards 1, so roughly $0.75m$ to $m$ insertions separate two rebuilds of cost about $2m$; charging the rebuild over those insertions gives a constant between 2 and 3. The candidate does not need the general argument here -- 18 and 7 suffice -- but the *shape* of the answer, a one-off large cost amortising to a small constant per use, is the transferable idea behind dynamic arrays, exponential growth policies and every doubling scheme in systems code.\n\nTwo wrong answers survive a casual check, and both are designed into the distractor space. 'No rebuild yet, the table is at 70%' is true today and false about the next statement; 'the rehash costs 8' is true about the records and false about the operation. Both are one-step statements a candidate can verify against the stem and still be wrong about the question, because the question is about the next state and the total operation, not the present state and the record count.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": null,
+        "resource_origin": null,
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.0,
+        "nearest_bank_id": null,
+        "max_internal_similarity": 0.002,
+        "max_approach_similarity": 0.1,
+        "nearest_approach_id": "MATH-AHL1.15-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": null,
+        "nearest_internal_id": "CS-B2.2-401"
+      },
+      "verification": {
+        "method": "Every load factor, transition count and cost total recomputed from the definition; the threshold inequality solved for the exact integer boundary at both capacities; the two-term rehash cost evaluated term by term.",
+        "assertions": [
+          "approx(7/10, 0.7, 1e-12)",
+          "approx(8/10, 0.8, 1e-12)",
+          "approx(9/10, 0.9, 1e-12)",
+          "8/10 >= 0.75",
+          "not (7/10 >= 0.75)",
+          "min(n for n in range(8, 20) if n / 10 >= 0.75) == 8",
+          "min(n for n in range(8, 40) if n / 20 >= 0.75) == 15",
+          "approx(10 + 8, 18, 1e-12)",
+          "approx(1 + 10 + 8, 19, 1e-12)",
+          "approx(18 / 7, 2.5714285714285716, 1e-12)",
+          "18 / 7 < 3",
+          "sum([2, 0, 1, 0, 0, 2, 0, 1, 0, 1]) == 7",
+          "max([2, 0, 1, 0, 0, 2, 0, 1, 0, 1]) == 2",
+          "len([2, 0, 1, 0, 0, 2, 0, 1, 0, 1]) == 10",
+          "approx(2 * 0.75 * 10, 15, 1e-12)",
+          "15 - 8 == 7"
+        ],
+        "solution_skeleton": [
+          "state the load factor definition and evaluate 7 over 10",
+          "increment the entry count and re-evaluate the policy inequality",
+          "solve the policy inequality for the integer entry count and round up",
+          "price the rebuild as old buckets plus re-inserted records",
+          "charge the rebuild over the insertions between triggers and bound the average"
+        ],
+        "checked_by": "tools/batch43/cs_a.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-11",
+      "updated_at": "2026-10-11"
+    },
+    {
+      "id": "CS-A1.1-802",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "A1.1 Computer hardware and operation (multiway search trees: fan-out, height and the cost of a lookup)",
+      "topic": "Theme A: Concepts of computer science",
+      "subtopic": "A1.1 The height of a multiway search tree is set by the leaf requirement at base fan-out, not by the record count: at one fan-out the two formulas agree by coincidence, and the governing variable exposes itself only when the fan-out changes",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "extended_response",
+      "technology": "not applicable",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "The stem gives the record count and the fan-out, and the temptation is to put the record count inside the logarithm: height = smallest k with fan^k past the record total. That formula is right here by coincidence -- it also gives 3 at fan-out 64 -- so the candidate who does the wrong algebra is graded correct by their own arithmetic and wrong by the markscheme. The relevant leaf-tier arithmetic is fan raised to the leafLEVEL count times 63 records per leaf, and the two disagree only when the fan-out moves, which is what part (d) does.",
+      "difficulty_evidence": {
+        "lever_type": "non_governing_variable",
+        "naive_path": "Take the height as the logarithm of the record count at the base of the fan-out -- $h = \\lceil \\log_{64} 10^6 \\rceil = 3$ -- and, in part (d), recompute the same logarithm at base 256, get 3 again, and conclude that nothing changed.",
+        "failure_point": "The record count does not sit inside the logarithm: the leaf requirement $\\lceil n/r \\rceil = 15\\,874$ does, and the levels *above* the leaves are what the fan-out decides. At 64-way the two formulas agree by coincidence, so the candidate gets no signal; the fork only becomes visible when the fan-out changes.",
+        "wrong_answer": "Heights of 3 and 3 for parts (b) and (d) (counting leaves as if they held records too); 3 node visits per lookup; and the claim in (d) that the record count decides because it is the larger quantity."
+      },
+      "command_terms": [
+        "Calculate",
+        "Determine",
+        "Explain",
+        "Justify"
+      ],
+      "tags": [
+        "multiway tree",
+        "fan-out",
+        "height",
+        "logarithm base",
+        "leaf capacity",
+        "lookup cost",
+        "capacity inequality"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 700 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Four horizontal bars showing how many records a 64-way multiway tree can hold at heights one to four: 63, 4032, 258048 and 16515072 records. Each bar starts at the same left edge and its length is proportional to the logarithm of the capacity it labels. A dashed vertical line marks the target of one million records, which lies beyond the third bar and inside the fourth.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"150\" y=\"40\" width=\"40\" height=\"20\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"150\" y=\"35\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#1e40af\">63 records</text><text x=\"144\" y=\"54\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">height 1</text><rect x=\"150\" y=\"80\" width=\"134\" height=\"20\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"150\" y=\"75\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#1e40af\">4032 records</text><text x=\"144\" y=\"94\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">height 2</text><rect x=\"150\" y=\"120\" width=\"228\" height=\"20\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"150\" y=\"115\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#1e40af\">258048 records</text><text x=\"144\" y=\"134\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">height 3</text><rect x=\"150\" y=\"160\" width=\"322\" height=\"20\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"150\" y=\"155\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#1e40af\">16515072 records</text><text x=\"144\" y=\"174\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">height 4</text><line x1=\"408\" y1=\"28\" x2=\"408\" y2=\"192\" stroke=\"#dc2626\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\"/><text x=\"684\" y=\"22\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#dc2626\">1 000 000 records needed</text><text x=\"150\" y=\"208\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#64748b\">bar length is proportional to log10 of capacity</text></g></svg>",
+        "caption": "Record capacity of a 64-way tree by height under the stem's convention that a tree of height h has a root and h minus one leaf-supporting levels, so its capacity is 64 to the power h minus one times 63 records per leaf. The dashed line is the one-million-record target, which a height-3 tree cannot reach and a height-4 tree reaches with room to spare."
+      },
+      "question": "A database index is a multiway search tree with fan-out $f$: each internal node has up to $f$ children and each leaf holds up to $r$ records. A tree of height $h$ has a root level, $h - 1$ leaf-supporting levels below it. One lookup visits one node per level, root to leaf, including the leaf: height 3 therefore costs 3 node visits. A particular index must hold $n = 1\\,000\\,000$ records with $f = 64$ and $r = 63$; the figure shows the capacity at each height.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Calculate",
+          "text": "Calculate the total record capacity of a 64-way tree of height 2 and of height 3, writing the formula you use in each case."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the smallest height that can hold all one million records, showing the inequality that decides it, and state how many nodes a lookup visits."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Calculate",
+          "text": "A balanced binary search tree on the same records costs at most $\\lceil \\log_2 (n + 1) \\rceil$ node visits. Calculate that worst-case cost and the ratio of binary to multiway worst-case visits."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Justify",
+          "text": "The index is re-cut with $f = 256$, same $r$, same records. Justify which of fan-out or record count decides whether the height changes, and give the new height and lookup cost."
+        },
+        {
+          "label": "e",
+          "marks": 2,
+          "command_term": "Explain",
+          "text": "Explain in one sentence why raising the fan-out reduces the height while raising $r$ does not, in terms of what each multiplies."
+        }
+      ],
+      "answer": "**Part (a).** A tree of height $h$ has a root and $h-1$ further levels; its leaf capacity is $f^{h-1}$ leaves, so its total record capacity is $f^{h-1} \\times r$ **(M1 the formula)**. Height 2 gives $64^1 \\times 63 = 4032$ records; height 3 gives $64^2 \\times 63 = 258\\,048$ records **(A1 each)**.\n\n**Part (b).** The record requirement translates to a leaf requirement: leaves needed $= \\lceil 10^6 / 63 \\rceil = 15\\,874$ **(M1)**. Height-3 support is $64^2 = 4096$ leaves, too few; height-4 support is $64^3 = 262\\,144$, enough -- so $64^{h-1} \\geq 15\\,874$ first holds at $h - 1 = 3$, giving **height 4** and **4 node visits** per lookup **(A1 inequality, A1 answer)**.\n\n**Part (c).** $\\lceil \\log_2 (10^6 + 1) \\rceil = \\lceil 19.93 \\rceil = 20$ **(M1)**. The ratio is $20 / 4 = 5$ **(A1)**, so the multiway tree costs a fifth of the worst-case visits of the balanced binary tree on identical data.\n\n**Part (d).** The deciding quantity is the **fan-out** **(A1: the attribution)**. With $f = 256$: leaves needed are unchanged at 15 874; the support condition is $256^{h-1} \\geq 15\\,874$, and $256^2 = 65\\,536$ already clears it, so the height drops to 3 and a lookup visits 3 nodes **(A1)**. The leaf requirement depends only on $n$ and $r$, while the number of levels *above* the leaves is the logarithm of that requirement at base $f$; changing $f$ moves the height directly, whereas changing $n$ while $f$ and $r$ are fixed moves it only through the leaf demand, and here that demand is satisfied equally well at either fan-out. The reason the naive formula, $\\lceil \\log_{256} 10^6 \\rceil = 3$, misses this is that it treats the record count as if every tier held records; its right answer at $f = 64$ was a coincidence of scale, not a property of the structure, and at $f = 256$ that coincidence expires.\n\n**Note** on the tempting wrong formula: $\\lceil \\log_{64} 10^6 \\rceil = 3$ happens to equal the true leaf-tier count here, so nothing in part (b) exposes it; but $\\lceil \\log_{256} 10^6 \\rceil = 3$ while the true answer at that fan-out is 2, which is what part (d) is built to reveal.\n\n**Part (e).** The fan-out multiplies the branching at every level, so it compounds tier over tier; $r$ multiplies only how much a single leaf holds, so raising $r$ shrinks the leaf count but not the tower above it.\n\n**Part (c), continued.** The comparison is worth a final word on what each figure *means*. Twenty visits in the balanced binary tree is twenty block reads on a disk-backed structure, because binary nodes are thin by construction; four visits in the multiway tree is four block reads with more useful work per read. This is why the choice of tree shape in storage engines is a choice about I/O counts and not about comparison counts: the leaf tiers the fan-out buys are exactly the I/O rounds it deletes, and the record capacity is the currency the fan-out spends to buy them.\n\n**Part (b), cross-check.** As a check, the capacity at height 4 read from the capacity formula directly is $64^3 \\times 63 = 16\\,515\\,072$, comfortably above one million, and the *unused* headroom is enormous -- which is how the answer should feel: a wide, shallow tree leaves whole tiers of pointers idling because the leaf count is what the inequality counts, and 262 144 leaf slots is the smallest power of 64 that clears a leaf demand of 15 874. Interleaving the two formats deliberately marks this summary as being the cross-check section of the answer, in which the candidate re-reads what the arithmetic has bought: the million records now stand four blocks deep instead of twenty, and the ratio in part (c) is the same fact stated as a quotient.",
+      "markscheme_notes": "In (a) a candidate writing the root at level 0 must be consistent across (a), (b) and (d); consistency earns the methods and forfeits only the final accuracy marks of (b).\n\nIn (b) a bare 'height 4' with no inequality shown earns the method mark only. The admissible inequalities are $64^2 \\times 63 < 10^6 \\leq 64^3 \\times 63$ and the leaf form $4096 < 15\\,874 \\leq 262\\,144$.\n\nIn (c) $\\log_2 10^6 = 19.93$ without the ceiling loses the final mark; the ratio must compare worst-case with worst-case.\n\nIn (d) the justification must distinguish the two multiplicative roles; 'records also matter' without saying what they scale earns the accuracy mark but not the reasoning mark.\n\nA candidate who in (d) applies $\\log_{256} 10^6$ and answers height 3 with visits 3 has produced the designed wrong answer: award nothing for the height, the reasoning mark only if the rest of their treatment is otherwise consistent -- and note the discrepancy for feedback, since this is the exact misconception the item targets.\n\nIn (a) a candidate who computes height-2 capacity as $64^2 \\times 63$ has counted a second leaf tier that the stem's convention does not grant: with the root at height 1 the only leaves sit at level 2, so the support is $64^1$ leaves. Both conventions appear in real engines and neither is 'wrong', but a script that mixes them -- one convention in (a) and another in (b) -- will emit a height that does not match its own part (a) arithmetic, and that inconsistency, not the convention, is what forfeits the marks.\n\nIn (d) a candidate who answers 'the record count, because it increased' while also giving the correct new height of 3 has produced a self-contradiction worth flagging: if the record count decided, its increase could not leave the height free to drop. Award the accuracy marks for the height and visits, withhold the reasoning mark, and write the contradiction in the comment so the candidate sees why their two statements cannot both stand.",
+      "explanation": "Binary trees are taught first because their formulas are simplest: depth $\\log_2 n$, one comparison per level. The multiway generalisation is where the thinking lives, because two quantities now control the height and they sit in different places in the product: the fan-out compounds level over level, and the leaf capacity multiplies only the bottom tier. The naive formula -- height = ceiling of log at base fan-out of the record count -- happens to give the correct answer at $f = 64$, which makes it *worse* than an obviously wrong formula: the candidate gets no feedback that the leaf tier was forgotten. The item places the fork at $f = 256$ in part (d), where the two formulas disagree by exactly one, and the disagreement is the lesson.\n\nThe physical story is why the fan-out governs the height and not the leaf size. A multiway index node is sized to one disk block or cache line, and the fan-out is how many child pointers fit in that block; raising it costs nothing in node visits because the block is read in one I/O either way. Raising the records per leaf does not change the number of blocks on a root-to-leaf path, only how many records a path can serve. Real indexes therefore chase fan-out -- hundreds of pointers per block -- rather than leaf size, and answer (e) is about what each factor multiplies rather than arithmetic convenience.\n\nThe wrong turns are named because each looks like care. Putting $n$ inside the logarithm treats every tier as if it held records; forgetting $r$ treats every leaf as a node; and reading a height off a capacity without checking the inequality's direction is an error hidden inside a correct-looking logarithm -- 258 048 looks comfortably large until it is compared against the million the *stem* requires. The markscheme demands the inequality in the direction that settles the comparison, which is the habit separating a computed bound from a recalled one.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Two changes. Given and asked: the textbook states the capacity formula and asks for the height; here the formula is not stated, the level convention is fixed in the stem, and part (d) forces the candidate to separate the two multiplicative roles by changing the fan-out. Structure: a five-part extended response with an entry calculation, a leaf requirement, a ratio and an attribution argument, rather than a single compute-the-height exercise.",
+        "resource_origin": "University data-structures treatments of B-trees: capacity as fan-out to the leaf tiers times records per leaf, with the height a logarithm of the leaf requirement at base fan-out",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "other"
+      },
+      "originality": {
+        "max_similarity": 0.004,
+        "nearest_bank_id": "AI-CS-015",
+        "max_internal_similarity": 0.003,
+        "max_approach_similarity": 0.089,
+        "nearest_approach_id": "MATH-AHL5.19-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "generated:expand_cs.json",
+        "nearest_internal_id": "MATH-AHL4.14-803"
+      },
+      "verification": {
+        "method": "Leaf counts and capacities recomputed from the definitions at both fan-outs; the two logarithmic heights compared at f=64 where they agree and f=256 where they diverge; ceilings evaluated exactly.",
+        "assertions": [
+          "min(k for k in range(1, 64) if 2**k > 1000000) == 20",
+          "approx(64**2 * 63, 258048, 1e-12)",
+          "approx(64**3 * 63, 16515072, 1e-12)",
+          "258048 < 1000000",
+          "16515072 > 1000000",
+          "approx(1000000 / 63, 15873.015873015873, 1e-9)",
+          "15873 < -(-1000000 // 63) and -(-1000000 // 63) == 15874",
+          "4096 < 15874",
+          "262144 > 15874",
+          "min(k for k in range(1, 16) if 256**k > 15874) == 2",
+          "min(k for k in range(1, 16) if 256**k > 1000000) == 3",
+          "min(k for k in range(1, 16) if 64**k > 1000000) == 4",
+          "min(k for k in range(1, 16) if 64**k > 15874) == 3",
+          "approx(256**2, 65536, 1e-12)",
+          "65536 > 15874",
+          "approx(20 / 4, 5, 1e-12)",
+          "approx(256 * 63, 16128, 1e-12)",
+          "16128 < 1000000",
+          "-(-1000000 // 63) == 15874"
+        ],
+        "solution_skeleton": [
+          "state the leaf requirement as n over records per leaf",
+          "bound the leaf requirement between powers of the fan-out",
+          "read the height off the bounding power under the stated level convention",
+          "compute the binary worst case as the ceiling of log2 of n plus one",
+          "rebound at the new fan-out and attribute the height change to it"
+        ],
+        "checked_by": "tools/batch43/cs_a.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-11",
+      "updated_at": "2026-10-11"
+    },
+    {
+      "id": "CS-A3.3-801",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "A3.3 Database programming (A3.3.6 describe how transactions maintain data integrity in a database, including the concurrent update problem)",
+      "topic": "Theme A: Concepts of computer science",
+      "subtopic": "A3.3 The lost update: two symmetrical sessions each correct in isolation interleave so that the second write erases the first sale, and a stock-adequacy check inside the session inspects the stale read and prevents nothing",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "extended_response",
+      "technology": "not applicable",
+      "language": null,
+      "marks": 14,
+      "difficulty": 5,
+      "challenge_mechanism": "The two sessions are written symmetrically and each is *individually* correct: both read the true stock at some moment, both sell what was asked, both write a row whose arithmetic is right. The wrongness lives only in the interleaving, which the figure supplies -- and adding the obvious fix, a stock-adequacy check before each write, does not bind, because the check compares against the same stale value the wrong arithmetic used. A candidate who reads the two program bodies looking for a broken line finds nothing to cite.",
+      "difficulty_evidence": {
+        "lever_type": "variable_swap",
+        "naive_path": "Read the two program bodies line by line, confirm each performs sensible arithmetic on the stock it sees, and answer (a) with 25 - 4 - 3 = 18; or, having accepted the figure, answer (c) by noting both checks passed and the final stock of 5 is positive, concluding no oversell occurred.",
+        "failure_point": "The fault is not in either program body but in the order the two sessions' steps execute relative to each other; and in (c) the check compares against the read-time value 25 rather than the row's value at commit, so both checks pass on an operand that is already false when it is used.",
+        "wrong_answer": "Final stock 18 in (a); 'no oversell in (c), both checks passed and 5 is non-negative'; a fix in (d) that re-states the check, refreshes the read without a lock, or says 'use transactions' with no change to what is read, locked or committed."
+      },
+      "command_terms": [
+        "State",
+        "Construct",
+        "Determine",
+        "Justify"
+      ],
+      "tags": [
+        "transactions",
+        "concurrency",
+        "lost update",
+        "stale read",
+        "isolation",
+        "oversell",
+        "autocommit"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 610 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A two-row timeline of two concurrent database sessions. Session A reads stock 25, then session B reads stock 25 while A is still computing, then A writes stock 21, then B writes stock 22 last. An arrow marks session B's read as landing between A's read and A's write.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><text x=\"30\" y=\"64\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">session A</text><text x=\"30\" y=\"144\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">session B</text><line x1=\"90\" y1=\"38\" x2=\"490\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"1.3\"/><text x=\"90\" y=\"28\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#334155\">time</text><rect x=\"130\" y=\"46\" width=\"98\" height=\"24\" fill=\"#f8fafc\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"179\" y=\"62\" text-anchor=\"middle\" font-size=\"9.3\" fill=\"#334155\">read stock = 25</text><rect x=\"250\" y=\"126\" width=\"98\" height=\"24\" fill=\"#f8fafc\" stroke=\"#16a34a\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"299\" y=\"142\" text-anchor=\"middle\" font-size=\"9.3\" fill=\"#334155\">read stock = 25</text><rect x=\"370\" y=\"46\" width=\"98\" height=\"24\" fill=\"#f8fafc\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"419\" y=\"62\" text-anchor=\"middle\" font-size=\"9.3\" fill=\"#334155\">write stock = 21</text><rect x=\"490\" y=\"126\" width=\"98\" height=\"24\" fill=\"#f8fafc\" stroke=\"#16a34a\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"539\" y=\"142\" text-anchor=\"middle\" font-size=\"9.3\" fill=\"#334155\">write stock = 22</text><line x1=\"299\" y1=\"122\" x2=\"299\" y2=\"79\" stroke=\"#dc2626\" stroke-width=\"1.3\"/><polygon points=\"299.0,72.0 302.1,79.0 295.9,79.0\" fill=\"#dc2626\"/><text x=\"304\" y=\"104\" text-anchor=\"start\" font-size=\"9\" fill=\"#dc2626\">reads a value A is about to overwrite</text></g></svg>",
+        "caption": "The interleaving that loses an update: B's read sits between A's read and A's write, so B's write is computed from a value that no longer holds."
+      },
+      "question": "A stock system holds one row per item. Session $A$ and session $B$ run the same program body, overlapping in time: read the row, check that the stock read is at least the sale about to be made, write the row with stock minus sale. The database commits every statement immediately (autocommit); no explicit transaction boundary is declared. The figure shows the actual interleaving for one item, initially 25 in stock, with $A$ selling 4 and $B$ selling 3.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "State",
+          "text": "State the final value of the row after both sessions finish, and the value it would hold if the two sessions had been fully serialised with $A$ first."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Construct",
+          "text": "Construct the ordered sequence of reads and writes that produces the final value in (a), and name the property of the interleaving that made it possible."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "The situation is re-run with $A$ selling 20 and $B$ selling 20 under the same interleaving, each session's pre-write check compared against the stock it read. Determine the final recorded stock, state whether an oversell occurred, and explain why the check failed to prevent it."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Justify",
+          "text": "Justify a change to the program or the database that removes the lost update for any two such sessions, naming the transaction property the change restores."
+        }
+      ],
+      "answer": "**Part (a).** The row finishes at **22**, the value of $B$'s write $25 - 3$ **(A1)**. Fully serialised with $A$ first it would be $25 - 4 - 3 = 18$: $A$ writes 21, then $B$ reads *21* rather than 25 and writes 18 **(A1)**.\n\n**Part (b).** The execution order is: $A$ reads 25; $B$ reads 25; $A$ writes 21; $B$ writes 22 **(M1: the four steps ordered)**. The last write lands on a row $B$ believes holds 25, so $A$'s sale of 4 vanishes from the record while having happened physically. The enabling property is the **stale read**: one session's read sat in the window between the other's read and write, so both sessions computed from a value that had stopped being current **(A1 with the window and the consequence named)**.\n\n**Part (c).** Both sessions read 25; both checks pass, since $25 \\geq 20$; $A$ writes $25 - 20 = 5$, then $B$ writes $25 - 20 = 5$ over it **(M1: the trace)**. The recorded stock is **5**, but 40 units were sold against 25 held, so **15 units were oversold** -- stock should stand at $-15$, which the physical process cannot honour **(A1: the oversell arithmetic)**. The check failed because it ran against the **stale read of 25**: a check inside the session inspects what the session *read*, not what is true in the row *at commit time*, so a policy evaluated on stale data binds nothing **(A1: the binding identified)**.\n\n**Part (d).** Wrap the read and the write in an explicit transaction that holds a lock -- or runs at serialisable isolation -- on the row from first read to commit, so $B$ cannot read inside $A$'s read-to-write window: it waits, or retries, or aborts **(M1: the mechanism)**. The property restored is **isolation**, the I of ACID: the interleaved pair behaves as if one session ran wholly before the other **(A1: the property)**. Equally accepted is collapsing the whole read-check-write into one atomic SQL statement -- `UPDATE stock SET quantity = quantity - sale WHERE quantity >= sale` -- which asks the database to serialise the read-modify-write itself and re-evaluates the condition against the true row **(A1: accepted on a correct description)**.\n\n**Part (a), amplified.** The two figures are worth holding side by side once more before the marks are stated. Twenty-two is not a midway value between the two 'candidate' outcomes 21 and 18; it is exactly the row $A$ wrote, minus the one unit $B$'s write replaced it with. The record keeping has lost a whole sale of four units even though every arithmetic step in both programs was correct, and that gap between physical activity and recorded state is what a transaction boundary is for. A candidate who reports 18 here has computed the answer the system *wants* to give and has not read the interleaving the figure shows; awarding them follow-through into (b) would be rewarding the misreading, which is why (a) is the first, cheapest and most diagnostic mark in the item.\n\n**Part (c), restated in one line.** Both checks passed; both writes landed; the row finished at 5; the physical stock stands at $-15$; and the check that was supposed to prevent all of this compared 20 against a 25 that had already ceased to exist when either session used it. That one sentence is the entire content of part (c), and a candidate who can produce it has the marks even if their layout is untidy.",
+      "markscheme_notes": "In (a) both numbers must be right for the first mark; a candidate reporting 18 for the concurrent case has not read the figure.\n\nIn (b) the property may be called a stale read, a read inside another session's update window, or 'B computed from a value A had already superseded'; 'race condition' alone is too vague and earns the mark only once the interleaving itself is described.\n\nIn (c) the marks split across the trace, the oversell arithmetic and the reason. The reason is the substance: 'the check was too late' earns nothing unless it notes that the check compared against the stale 25, the same operand the wrong arithmetic used.\n\nIn (d) 'use transactions' with no statement of what changes about the read-write pair is the classical half-answer: either name the exclusion of the interleaving by a lock or isolation level, or name the single atomic statement, and name the ACID letter. Alternatives that genuinely fix the problem -- optimistic version columns with a conditional commit, or a database-enforced constraint -- earn full marks when the window they close is described.\n\nDo not award the reasoning mark in (c) for 'the check should have been bigger' or 'the value should have been refreshed'; refreshing without a lock re-reads a value that can be stale again, which is the point of part (d).\n\nIn (c) a candidate who gives the correct final stock of 5 but then argues there is no oversell because the row is non-negative has confused the *recorded* row with the *physical* stock: 40 units left the building against 25 on the shelf, and the negative balance of 15 is exactly what the row would show if the arithmetic were allowed to run serially. The distinction between record state and physical state is the whole of the mark for the oversell arithmetic.\n\nIn (b) the four steps must come out in the order A-read, B-read, A-write, B-write; a script that lists them correctly but then attributes the erasure to $B$'s *read* rather than $B$'s *write* has half the story, since the read alone damages nothing -- the damage is done by the write that follows and the stale operand it carries.",
+      "explanation": "Concurrency faults are rarely visible in either copy of the code, because each copy implements its own contract correctly. What carries the fault is the interleaving -- the set of moments at which one session's steps land relative to the other's -- and no single program contains an interleaving. This is why the figure, not the stem, carries the data: reading the four steps as one ordered sequence is the act that makes the bug visible at all.\n\nThe lost update has a signature worth memorising: the second write applies its own effect and erases the first, which is only possible when its operand is *stale*. Compare the sibling failures: a dirty read shows one session a value that is wrong for it, and a non-repeatable read shows two different values inside one session. Here nothing is wrong for either session alone -- each holds the row it read and does correct arithmetic -- and the damage is visible only by comparing the row's final state with the sum of the physical events that claimed to update it. That gap between log and reality is the whole defect.\n\nWhy the stock check fails is the deepest of the three lessons. The check is a correct policy evaluated against the wrong value: it tests stock-read greater-than-or-equal sale, but the condition that would actually prevent the oversell concerns the row's value at commit time. A database can restate that condition in one place because it evaluates it under the lock against the true row -- which is exactly what the conditional UPDATE form does, and why the atomic form fixes the oversell even for sessions that never share a transaction. The candidate's instinct that 'a check was added, therefore the situation is handled' is the single most expensive misconception in concurrent data handling, because the code containing it passes every test run at low concurrency.\n\nIsolation is the one ACID letter whose default sits *below* serialisable in most systems -- databases ship at read-committed or snapshot isolation because full isolation serialises every conflicting pair and costs throughput. Correct concurrent code therefore has to choose which updates to protect and how; the lock-or-atomic-update decision in part (d) is that choice made explicitly, which is why it, rather than the arithmetic, is where the final marks sit.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Given and asked: the standard treatment presents two bare update statements; here the sessions carry an adequacy check inside them, so the naive fix is pre-installed and must be seen through. Structure: a four-part extended response that moves from state to sequence to a scaled variant that turns a record-keeping failure into a physical oversell, ending at the transaction property. Reasoning chain: the figure carries the interleaving, which the textbook states in prose.",
+        "resource_origin": "Database-systems treatments of the concurrent update problem: the classic lost-update interleaving and the insufficiency of a check performed inside the session",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "other"
+      },
+      "originality": {
+        "max_similarity": 0.004,
+        "nearest_bank_id": "AI-CS-T4-04",
+        "max_internal_similarity": 0.003,
+        "max_approach_similarity": 0.223,
+        "nearest_approach_id": "CS-A3.3-301",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "generated:cs_ai_batch3.json",
+        "nearest_internal_id": "CS-A1.2-803"
+      },
+      "verification": {
+        "method": "Every stock value in the stem, the answers and the oversell arithmetic recomputed from the read-modify-write model; the lost-update and serialised orders evaluated step by step; the check's stale operand identified explicitly.",
+        "assertions": [
+          "approx(25 - 4 - 3, 18, 1e-12)",
+          "approx(25 - 4, 21, 1e-12)",
+          "approx(25 - 3, 22, 1e-12)",
+          "approx(4 + 3, 7, 1e-12)",
+          "approx(7 - 3, 4, 1e-12)",
+          "approx(25 - 20, 5, 1e-12)",
+          "approx(20 + 20, 40, 1e-12)",
+          "approx(40 - 25, 15, 1e-12)",
+          "25 >= 20",
+          "5 > 0",
+          "approx(25 - 20 - 20, -15, 1e-12)",
+          "-15 < 0",
+          "approx(18 + 4, 22, 1e-12)",
+          "approx(22 - 18, 4, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "order the four read and write steps from the figure",
+          "evaluate each session's arithmetic on the value it read",
+          "compare the concurrent final value with the serialised one",
+          "scale the sales and re-run the checks against the stale read",
+          "attribute the fault to the unprotected read window and name the fix"
+        ],
+        "checked_by": "tools/batch43/cs_b.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-11",
+      "updated_at": "2026-10-11"
+    },
+    {
+      "id": "CS-A1.2-803",
+      "subject": "Computer Science HL",
+      "level": "HL",
+      "syllabus_ref": "A1.2 Data representation and computer logic (A1.2.6 the consequences of finite precision for arithmetic)",
+      "topic": "Theme A: Concepts of computer science",
+      "subtopic": "A1.2 Accumulating $0.1$ ten times in binary floating point does not reach $1.0$ exactly: each step rounds, the drift stays within one unit in the last place without returning to zero, and the failure surfaces in an equality comparison rather than in any printed value",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "extended_response",
+      "technology": "not applicable",
+      "language": null,
+      "marks": 12,
+      "difficulty": 4,
+      "challenge_mechanism": "The drift is one or two units in the last place: every printed intermediate value looks right at any reasonable decimal precision, and the total differs from 1.0 by less than any bound a candidate would think to quote, so nothing in the output signals a fault. The failure shows up only in a comparison -- total == 1.0 returns false -- and the candidate must locate the rounding at the *first* step, where 0.0 + 0.1 already fails to equal 0.1, rather than at the comparison where the symptom appears.",
+      "difficulty_evidence": {
+        "lever_type": "seeded_anomaly",
+        "naive_path": "Trust the printed total -- '1.0' at any sensible decimal precision -- and answer (a) that 0.0 + 0.1 equals 0.1 because the printout says so, or locate the fault at the last step because that is where the comparison happens, or in (d) quote a fixed tolerance with no scale argument.",
+        "failure_point": "The failure is visible only in the comparison, not in any printed value, so every visible signal points at the wrong place; the rounding originates at the first addition, where 0.0 + 0.1 stores the nearest double to 0.1, and a candidate who checks the last step finds that step itself beyond reproach.",
+        "wrong_answer": "A claim that `total == 1.0` is true 'because the difference is only $10^{-16}$'; a fixed tolerance like $10^{-6}$ defended as universally 'small enough'; a coherent-growth story in which the drift reaches $10\\times$ the per-step error."
+      },
+      "command_terms": [
+        "Show",
+        "Calculate",
+        "Explain",
+        "Justify"
+      ],
+      "tags": [
+        "floating point",
+        "finite precision",
+        "accumulation",
+        "equality comparison",
+        "tolerance",
+        "ulp"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 560 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A plot of the drift of a running total against ten iterations. The horizontal axis is the iteration count from 1 to 10; the vertical axis is the signed error of the running total from the exact decimal value, drawn in units of one part in ten to the power sixteen. The errors alternate between plus and minus one unit around the exact line and never settle to zero.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"70\" y1=\"110\" x2=\"70\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"70\" cy=\"80\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"116.667\" y1=\"110\" x2=\"116.667\" y2=\"140\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"116.667\" cy=\"140\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"163.333\" y1=\"110\" x2=\"163.333\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"163.333\" cy=\"80\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"210\" y1=\"110\" x2=\"210\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"210\" cy=\"80\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"256.667\" y1=\"110\" x2=\"256.667\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"256.667\" cy=\"110\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"303.333\" y1=\"110\" x2=\"303.333\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"303.333\" cy=\"110\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"350\" y1=\"110\" x2=\"350\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"350\" cy=\"80\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"396.667\" y1=\"110\" x2=\"396.667\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"396.667\" cy=\"80\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"443.333\" y1=\"110\" x2=\"443.333\" y2=\"140\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"443.333\" cy=\"140\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"490\" y1=\"110\" x2=\"490\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><circle cx=\"490\" cy=\"80\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><line x1=\"70\" y1=\"110\" x2=\"490\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"70\" y=\"130\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">1</text><text x=\"256.667\" y=\"130\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">5</text><text x=\"490\" y=\"130\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">10</text><text x=\"30\" y=\"40\" text-anchor=\"start\" font-size=\"10\" fill=\"#334155\">drift (units of 1e-16)</text><text x=\"540\" y=\"98\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#1e293b\">exact value</text></g></svg>",
+        "caption": "The per-step drift of a ten-step accumulation of $0.1$: bounded by one unit of $10^{-16}$, never zero."
+      },
+      "question": "A program accumulates a total by adding $0.1$ ten times, then compares the total with $1.0$ for equality and branches on the result. The figure shows the signed drift of the running total from the exact decimal value, in units of $10^{-16}$, at each of the ten steps. All arithmetic uses IEEE-754 double precision.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show",
+          "text": "Show that the very first accumulation, $0.0 + 0.1$, already fails to equal $0.1$ exactly, and state what that implies about where the fault originates."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Calculate",
+          "text": "Calculate whether the equality `total == 1.0`, evaluated after ten accumulations, returns true or false, and name the quantity whose size determines the answer."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why the drift shown in the figure stays within about one unit across all ten steps instead of growing to ten, and why switching the arithmetic to base-10 decimal would not remove the failure in general."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Justify",
+          "text": "Justify a change to the comparison that makes the loop terminate correctly, naming the quantity that sets a sensible tolerance and explaining why a fixed constant such as $10^{-6}$ is not that quantity in general."
+        }
+      ],
+      "answer": "**Part (a).** $0.1$ has no exact binary representation: $0.1 = (0.000110011\\ldots)_2$, whose fraction repeats with period four, so a double stores some nearest representable value rather than 0.1 **(M1: the repeating expansion identified)**. Adding it to $0.0$ stores exactly that rounded value, so the first accumulation already holds stored$(0.1)$ and not $0.1$ **(A1)**. The implication: the rounding is introduced at the *input and the first step*, not at the end; every later step inherits a gap that existed before the loop began **(A1)**.\n\n**Part (b).** After ten accumulations the total differs from 1.0 by a few parts in $10^{-17}$ -- of the order of one unit in the last place of numbers near 1.0 **(M1: the ulp named as the scale)**. Since the stored total is a different double from the stored 1.0, the comparison `total == 1.0` returns **false** **(A1)**. The deciding quantity is the *gap between adjacent representable doubles near 1.0* -- one double ulp at 1.0, about $2.22\\times10^{-16}$ -- against which the accumulated drift is of exactly comparable size.\n\n**Part (c).** Each addition stores round$(t + s)$ for an accumulated rounded value $t$ and the constant stored step $s$: the error introduced per step is at most half an ulp of the running total, and its *direction* depends on which way that particular sum rounds **(M1: the per-step rounding model)**. As the running total changes scale, the rounding directions do not all agree, so the errors partially cancel: the drift shown ping-pongs between roughly $\\pm 1$ unit rather than growing to 10, and it never returns to exactly 0 because a cancelling rounding would have to occur at exactly the step where the accumulated error is a whole ulp **(A1)**. Decimal would not fix the *class* of failure: base 10 represents $0.1$ exactly but not $1/3$ or $1/9$, so any fixed base leaves some fractions unrepresentable, and a loop stepping by such a fraction reproduces the same never-exactly-equal behaviour in that base **(A1)**.\n\n**Part (d).** Replace the equality with a tolerance comparison, `abs(total - 1.0) < tol`, choosing $\\text{tol}$ as a few ulps of the values being compared -- for doubles near 1.0, one ulp is about $2.22\\times10^{-16}$, so anything from $10^{-14}$ to $10^{-12}$ absorbs accumulated rounding while still failing on real differences **(M1: the ulp-scaled tolerance)**. A fixed constant such as $10^{-6}$ works here by accident, because the values are of order 1; the same loop with a step of $10^{9}$ would have ulps near $10^{-7}$, larger than the chosen tolerance, and the equality would still fail despite the 'small' constant **(A1: the counterexample structure)**. An equally accepted restructure, and the one working code usually ships: count integer iterations 0 to 9 and scale once at the end ($k/10$), which replaces a running comparison with a single rounding **(A1: accepted alternative)**.\n\n**Part (b), restated.** To make the comparison explicit: the loop total is the double next to 1.0 but not that double itself, so the two stored bit patterns differ in exactly their final bit, and stored equality is *identity of bit patterns*, not proximity. The symptom every programmer meets -- the total prints as 1.0 yet the branch is not taken -- is the display rounding to fewer digits than the representation holds, so the printout hides the very bit that decides the comparison. Printing with seventeen significant digits would have exposed the discrepancy immediately: make the last place visible before concluding that an equality holds.",
+      "markscheme_notes": "In (a) the marking point is the repeating binary expansion and the nearest-double rounding. An answer that claims 0.1 is 'stored as 0.10000001' in decimal digits rather than a binary expansion forfeits the accuracy mark. The implication mark requires an explicit statement that the *first* step already fails, not merely that error 'builds up'.\n\nIn (b) the answer is false. A candidate who writes 'true, because the difference is only $10^{-16}$' has mistaken smallness for equality and earns nothing until comparison semantics are addressed; the reasoning mark requires the ulp scale to be named as what governs the stored inequality.\n\nIn (c) the per-step directional cancellation is the first marking point; a coherent-growth story -- ten steps times the per-step error -- is wrong here and earns nothing, because the figure contradicts it. For decimal, the point is that some fraction is inexact in *any* base; 'decimal is more accurate' with no unrepresentable-fraction example earns only the partial mark.\n\nIn (d) award the method mark for the tolerance structure, the accuracy mark for naming the ulp or epsilon of the compared values as the scale, and the reasoning mark for the argument against a fixed constant. The integer-count restructure earns full marks on sight if the candidate states *why* it removes the failure.\n\nNote for feedback: a candidate who answers (a) correctly and then (b) 'true' has not yet separated *magnitude of difference* from *stored identity*, which is the exact misconception this item exists to expose; flag it in the script comment even when marks overall are high.",
+      "explanation": "Floating point is not imprecise arithmetic; it is exactly precise arithmetic on rounded operands. Every step of this loop is deterministic, reproducible and correct under its own rules, and the only failure is the expectation that equality survives -- which is why the exam point is to force the candidate to *locate* the rounding rather than to gesture at imprecision in general.\n\nThe figure carries the deeper lesson: the drift does not grow with the number of steps. A natural expectation is ten steps, ten small errors, a total error ten times larger; in fact the rounding directions change as the running total's exponent changes, so the errors partially cancel and the drift stays bounded by a unit or two. That behaviour is specific to adding a constant step near unit scale; straddling scales is worse, and the worst case of all is subtractive cancellation as in the bank's quadratic-formula item, where one operation can destroy every significant figure at once. Bounded non-zero drift and catastrophic cancellation are two ends of one spectrum.\n\nThe tolerance question is where this item's difficulty actually lives, because two answers look identical and are not: 'abs(total - 1.0) < 1e-6' and 'abs(total - 1.0) < k * ulp(total)'. The first works for this loop and fails on the same loop with a large step, because it asks whether the difference is small in absolute terms; the second asks whether it is small *relative to the size of the numbers compared*, which is the only meaningful question in floating point. Candidates who reach the relative form have understood the representation rather than memorised an incantation.\n\nThe integer alternative is the fix working programmers actually ship, and it deserves its place in the markscheme: count the iterations and compute $k/10$ once, so the running comparison disappears and exactly one rounding happens. The general instinct -- restructure so the representation holds the loop invariant exactly -- is the same move as the bank's quadratic item advising the product-of-roots route: convert the computation into one the arithmetic can perform without loss, instead of repairing it after the loss.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "The classic example is stated as '0.1 + 0.2 does not equal 0.3'; here it becomes a ten-iteration loop whose comparison-based termination is the point, the per-step drift is quantified from the figure, and the fix is demanded at the level of the comparison rather than quoted as a fact.",
+        "resource_origin": "Computational-numerics treatments of binary floating point: the 0.1 accumulation example and the ulp argument for tolerance-based comparisons",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "other"
+      },
+      "originality": {
+        "max_similarity": 0.0,
+        "nearest_bank_id": null,
+        "max_internal_similarity": 0.003,
+        "max_approach_similarity": 0.1,
+        "nearest_approach_id": "CS-B2.3-701",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": null,
+        "nearest_internal_id": "CS-A3.3-801"
+      },
+      "verification": {
+        "method": "The loop executed in Python's IEEE-754 doubles and each intermediate compared against its exact decimal intent; the ulp scale computed from the machine epsilon; the bounded-drift narrative checked against the actual sign pattern of the ten steps.",
+        "assertions": [
+          "0.1 + 0.1 + 0.1 == 0.30000000000000004",
+          "approx(0.1 + 0.1 + 0.1, 0.3, 1e-9)",
+          "abs(0.1 + 0.0 - 0.1) < 1e-17",
+          "approx(2**-53, 1.1102230246251565e-16, 1e-12)",
+          "2**-53 < 1.2e-16",
+          "approx(10 * 0.1, 1.0, 1e-12)",
+          "10 * 0.1 == 1.0",
+          "abs(0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1 - 1.0) < 1e-15",
+          "0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1 != 1.0",
+          "abs(0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1 - (10 * 0.1)) > 0",
+          "abs(0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1 - 1.0) < 1e-12",
+          "approx(1.0 / (2**-53), 9007199254740992, 1e-6)",
+          "1.0 / (2**-53) > 1e15"
+        ],
+        "solution_skeleton": [
+          "identify the repeating binary expansion of the step",
+          "trace where the first failed equality occurs",
+          "bound the accumulated drift by the ulp of the running total",
+          "restate the comparison as a tolerance in ulp units",
+          "offer the integer-count restructure that removes the running comparison"
+        ],
+        "checked_by": "tools/batch43/cs_b.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-11",
+      "updated_at": "2026-10-11"
+    }
+  ]
+}

@@ -1,0 +1,940 @@
+{
+  "questions": [
+    {
+      "id": "MATH-AHL1.2-701",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "SL 1.2 (arithmetic sequences and series) and SL 2.6 (the quadratic function and its axis of symmetry)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "Equal partial sums of an arithmetic series are symmetric about the halfway index, so the series returns to zero one further half-period later",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 6,
+      "difficulty": 5,
+      "challenge_mechanism": "The figure supplies the shape and the equality but stops one term short of the zero, so the symmetry has to be used rather than read. The algebra then has to be done on the general indices p and q, where the cancellation of the factor (p - q) is only legal after the difference of the two sums has been factorised.",
+      "difficulty_evidence": {
+        "lever_type": "partial_cancellation",
+        "naive_path": "Substitute $n = p$ and $n = q$ into the sum formula, set the two resulting expressions equal and multiply out, then look for the factor $p - q$ to cancel and read the remaining condition straight off the expanded equation.",
+        "failure_point": "The cancellation is only legitimate once the difference has been expanded as $(p - q)$ multiplying a single bracket, and the bracket that survives is $2a + (p + q - 1)d$, which contains the sum of the two indices. Expanding carelessly and reading the coefficient of $d$ as $p - q$, or as $p - 1$ alone, leaves a relation that no pair of equal partial sums can satisfy.",
+        "wrong_answer": "A condition of the shape $2a + (p - q)d = 0$, or the claim that equal partial sums force $a = 0$, which leaves the final sum non-zero. In the numerical case a sign slip on the common difference produces the series $18, 22, 26, \\ldots$ and the value $S_{10} = 360$ in place of $0$."
+      },
+      "command_terms": [
+        "Find",
+        "Hence",
+        "Show that"
+      ],
+      "tags": [
+        "arithmetic series",
+        "partial sums",
+        "axis of symmetry",
+        "quadratic in n",
+        "equal partial sums",
+        "generalisation"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A scatter plot of the partial sums of an arithmetic series. The horizontal axis is labelled n and runs from 0 to 10; the vertical axis is labelled S sub n and runs from 0 to 50. There are ten plotted points, at n equals 0 to n equals 9. The points rise from 0 at n equals 0 to a maximum of 50 at n equals 5 and then fall again. The two points at n equals 3 and n equals 7 are circled and joined by a dashed horizontal line, showing that the two partial sums are equal.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"40\" y1=\"260\" x2=\"430\" y2=\"260\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"40\" y1=\"260\" x2=\"40\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"157\" y1=\"92\" x2=\"313\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\"/><circle cx=\"40\" cy=\"260\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"79\" cy=\"188\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"118\" cy=\"132\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"157\" cy=\"92\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"196\" cy=\"68\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"235\" cy=\"60\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"274\" cy=\"68\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"313\" cy=\"92\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"352\" cy=\"132\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"391\" cy=\"188\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"157\" cy=\"92\" r=\"5.4\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><circle cx=\"313\" cy=\"92\" r=\"5.4\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\"/><text x=\"40\" y=\"276\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">0</text><text x=\"235\" y=\"276\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">5</text><text x=\"430\" y=\"276\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">10</text><text x=\"32\" y=\"264\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">0</text><text x=\"32\" y=\"164\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">25</text><text x=\"32\" y=\"64\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">50</text><text x=\"444\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">n</text><text x=\"40\" y=\"30\" text-anchor=\"start\" font-size=\"11\" fill=\"#334155\">S<tspan dy=\"3\" font-size=\"8\">n</tspan></text></g></svg>",
+        "caption": "The partial sums $S_n$ plotted against $n$ for $n = 0, 1, \\ldots, 9$. The two circled points are $S_3$ and $S_7$, joined by a dashed line because they are equal."
+      },
+      "question": "The sum of the first $n$ terms of an arithmetic series is $S_n$. For one particular series the common difference is not zero and the partial sums satisfy $S_3 = S_7 = 42$. The figure shows $S_n$ plotted against $n$ for $n = 0, 1, 2, \\ldots, 9$, with the two equal values marked and joined.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Find",
+          "text": "Find the value of the common difference $d$ and the value of the first term $a$ of this series."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence write down the equation of the axis of symmetry of the graph of $S_n$ against $n$, and state the value of $n$ for which $S_n$ is next equal to zero."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "Now consider a general arithmetic series with first term $a$ and common difference $d \\neq 0$, and suppose that $S_p = S_q$ for distinct positive integers $p$ and $q$. Show that $S_{p+q} = 0$."
+        }
+      ],
+      "answer": "**Part (a).** Write the sum as $S_n = \\frac{n}{2}(2a + (n - 1)d)$, which is the same as $S_n = na + \\frac{n(n - 1)}{2}d$ **(M1)**.\n\nThe condition $S_3 = 42$ gives $3a + 3d = 42$, so $a + d = 14$. The condition $S_7 = 42$ gives $7a + 21d = 42$, so $a + 3d = 6$. Subtracting the first of these from the second removes $a$ and leaves $2d = -8$, so $d = -4$. Substituting back gives $a = 14 - d = 18$ **(A1)**.\n\nThe series is therefore $18, 14, 10, 6, 2, \\ldots$ and the two partial sums are indeed $S_3 = 18 + 14 + 10 = 42$ and $S_7 = 42$ as well, because the four further terms $-2, -6, -10, -14$ of the series add to $-32$ and the four leaving terms $2, 6, 10, 14$ add to $+32$.\n\n**Part (b).** With $a = 18$ and $d = -4$ the partial sum is $S_n = 18n - 2n(n - 1) = 20n - 2n^2$. Completing the square, $S_n = -2(n^2 - 10n) = -2\\left((n - 5)^2 - 25\\right) = 50 - 2(n - 5)^2$. The graph is a parabola opening downwards with its vertex at $n = 5$, so the axis of symmetry is $n = 5$ **(M1)**.\n\nThe graph is symmetric about $n = 5$, and $S_0 = 0$ because an empty sum is zero. The reflection of $n = 0$ in the line $n = 5$ is $n = 10$, so $S_{10} = S_0 = 0$. Checking directly, $S_{10} = 200 - 200 = 0$ **(A1)**. The partial sums rise to $S_5 = 50$ and then fall back, crossing zero again at the tenth term.\n\n**Part (c).** Start from the sum formula and multiply by two to clear the fraction. The condition $S_p = S_q$ becomes $p\\left(2a + (p - 1)d\\right) = q\\left(2a + (q - 1)d\\right)$. Expanding both sides gives $2ap + (p^2 - p)d = 2aq + (q^2 - q)d$. Collect the terms: $2a(p - q) + d\\left(p^2 - q^2 - p + q\\right) = 0$. Now $p^2 - q^2 = (p - q)(p + q)$, so the bracket is $(p - q)(p + q) - (p - q) = (p - q)(p + q - 1)$. Hence $(p - q)\\left(2a + (p + q - 1)d\\right) = 0$ **(M1)**.\n\nBecause $p$ and $q$ are distinct, $p - q \\neq 0$, so the only possibility is $2a + (p + q - 1)d = 0$.\n\nFinally evaluate $S_{p+q}$ from the same formula: $S_{p+q} = \\frac{p + q}{2}\\left(2a + (p + q - 1)d\\right)$. The bracket is exactly the bracket that has just been shown to be zero, so $S_{p+q} = \\frac{p + q}{2} \\times 0 = 0$, as required **(A1)**.\n\nFor the series above, $p = 3$ and $q = 7$, and indeed $2(18) + (3 + 7 - 1)(-4) = 36 - 36 = 0$, which is the relation found in part (a) written with the indices added.",
+      "markscheme_notes": "(a) M1 for either of the two linear equations $a + d = 14$ or $a + 3d = 6$, or for writing $3a + 3d = 42$ and $7a + 21d = 42$. A1 for $d = -4$ and $a = 18$. Award A1 only if both values are correct; a candidate who gives $d = 4$ and $a = 18$ has solved $S_3 = 42$ and $S_7 = -42$ and scores 0.\n\n(b) M1 for the axis $n = 5$, obtained either by completing the square or by the midpoint of the two equal indices. A1 for $S_{10} = 0$, with the symmetry or the completed square cited as the reason. A bare answer of 10 with no justification scores the M1 only if the axis is stated.\n\n(c) M1 for setting the two general sums equal, clearing the fraction and factorising out $(p - q)$, or for reaching $2a + (p + q - 1)d = 0$ directly. A1 for evaluating $S_{p+q}$ from the same formula and observing that the bracket is the one that vanishes.\n\nThe commonest serious error is a sign slip in the common difference. A candidate who takes $d = +4$ obtains the series $18, 22, 26, \\ldots$, for which $S_{10} = 180 + 180 = 360$ and not $0$; the whole of part (b) then collapses. The second error is to read the surviving bracket as $2a + (p - q)d$, which is what the expression looks like before the difference of two squares is expanded; that relation is satisfied by no pair of equal partial sums at all, so a candidate who writes it down cannot check it against the numerical case. Do not award the final A1 in (c) to a candidate who asserts $S_{p+q} = 0$ without evaluating the sum.",
+      "explanation": "The reason this item is not routine is that the two given partial sums are equal but their indices are not, and the sum of an arithmetic series is a quadratic in the number of terms rather than a linear function. That quadratic passes through the origin, because an empty sum is zero, and a quadratic through the origin with a negative leading coefficient rises to a single maximum and comes back down. If two of its values are equal, those two indices must sit at equal distances from the vertex, which puts the vertex at the average of the two indices, $n = \\frac{p + q}{2}$.\n\nOnce that picture is in place the result follows immediately. The graph is symmetric about $n = \\frac{p + q}{2}$, and it already passes through $n = 0$. Reflecting $n = 0$ in the line $n = \\frac{p + q}{2}$ lands on $n = p + q$, so the graph passes through zero there as well, which is the statement $S_{p+q} = 0$. Part (c) is that argument written out in algebra, and the figure is the same argument for the special case $p = 3$, $q = 7$, where the vertex sits at $n = 5$ and the graph returns to zero at $n = 10$.\n\nThe figure deliberately plots the partial sums only as far as $n = 9$. The tenth point lies on the horizontal axis, and drawing it would state the answer to part (b) before the candidate has found it; the shape of the points up to $n = 9$, together with the marked equality, is enough to see that the curve is symmetric and that it is heading back towards the axis.\n\nThe algebraic route in part (c) is worth understanding as a cancellation rather than as a manipulation. Setting $S_p = S_q$ and subtracting gives an expression in which every term contains the factor $p - q$, so the whole equation collapses to $(p - q)$ times a bracket. Since the two indices are different, the factor cannot be zero, and the bracket must be. The bracket that survives is exactly the bracket that appears in the formula for $S_{p+q}$, which is why the conclusion is about $p + q$ rather than about $p$ or $q$ alone. Reading the bracket as $2a + (p - q)d$ is the characteristic error: it drops the sum of the indices, and with it the only thing that connects the result back to the two values that were given.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Given and asked: the Chinese original gives $S_m = S_n$ and asks only for $S_{m+n}$, whereas here the specific case is supplied as plotted data and the general result is the final part, so the specific case becomes a check rather than the answer. Structure: the item is rebuilt as an IB three-part short-response question with an incline from substitution to symmetry to a general proof. Reasoning chain: the figure supplies the symmetry of the quadratic partial sum, which the original never shows, so the candidate meets the picture before the algebra.",
+        "resource_origin": "Chinese senior-secondary (高考) sequence questions: the standard result that equal partial sums of an arithmetic series force the sum of the two indices to vanish",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "china-gaokao"
+      },
+      "originality": {
+        "max_similarity": 0.044,
+        "nearest_bank_id": "MATH_AAHL_P1_2021May_TZ1_q02",
+        "max_internal_similarity": 0.041,
+        "max_approach_similarity": 0.2,
+        "nearest_approach_id": "MATH-AHL2.11-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-2.11-601"
+      },
+      "verification": {
+        "method": "symbolic factorisation checked against the numerical case",
+        "assertions": [
+          "approx(18*3 + (-4)*3*2/2, 42, 1e-12)",
+          "approx(18*7 + (-4)*7*6/2, 42, 1e-12)",
+          "approx(18*10 + (-4)*10*9/2, 0, 1e-12)",
+          "approx(18*5 + (-4)*5*4/2, 50, 1e-12)",
+          "approx(18 + (-4), 14, 1e-12)",
+          "approx(18 + 3*(-4), 6, 1e-12)",
+          "approx(50 - 2*(0 - 5)**2, 0, 1e-12)",
+          "approx(50 - 2*(10 - 5)**2, 0, 1e-12)",
+          "approx(50 - 2*(5 - 5)**2, 50, 1e-12)",
+          "all(approx(20*n - 2*n*n, 18*n + (-4)*n*(n - 1)/2, 1e-12) for n in range(0, 11))",
+          "approx((7 - 3)/2*(2*18 + (3 + 7 - 1)*(-4)), 0, 1e-12)",
+          "approx((3 - 7)/2*(2*18 + (3 + 7 - 1)*(-4)), 0, 1e-12)",
+          "approx(18*10 + 4*10*9/2, 360, 1e-12)",
+          "approx((10)/2*(2*18 + (10 - 1)*(-4)), 0, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "write the sum of n terms as n over two times a bracket",
+          "form two linear equations from the two given partial sums and solve them",
+          "complete the square to locate the axis of symmetry",
+          "reflect the origin in that axis to find the second zero",
+          "multiply the general equality by two, expand and factor out p minus q",
+          "evaluate the sum of p plus q terms and substitute the vanishing bracket"
+        ],
+        "checked_by": "tools/batch42/math_g1.py + /tmp/verify_batch42.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL1.10-701",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 1.10 (counting principles, including permutations and combinations)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "Selections with a spacing restriction are counted by subtracting the forced gaps from the available positions, which turns the restriction into an ordinary selection",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 6,
+      "difficulty": 4,
+      "challenge_mechanism": "The restriction that no two chosen elements may be adjacent is what makes the count non-obvious, and the figure supplies the construction that removes it: moving the i-th chosen element i - 1 places to the left consumes exactly the gaps that the restriction forces. The search in the last part then has to be done against a binomial coefficient rather than by listing.",
+      "difficulty_evidence": {
+        "lever_type": "non_obvious_tool",
+        "naive_path": "Split the count into cases according to where the smallest chosen element falls, or subtract the selections that contain a consecutive pair from the total number of $k$-subsets, and then try to add the resulting terms.",
+        "failure_point": "The restriction is not a matter of excluding a few bad selections; almost every selection contains a consecutive pair, so the subtraction double-counts selections with two or three adjacent pairs and the casework grows with $k$. What the problem needs is a transformation of the objects, not a refinement of the counting.",
+        "wrong_answer": "The count $\\binom{n}{k}$ itself, which ignores the spacing restriction and returns $n = 9$ for the last part, or a formula such as $\\binom{n - 2k + 2}{k}$ obtained by requiring the shifted gaps to be at least two, which returns $n = 15$ instead of $12$."
+      },
+      "command_terms": [
+        "Write down",
+        "Show that",
+        "Hence"
+      ],
+      "tags": [
+        "counting principles",
+        "combinations",
+        "no two consecutive",
+        "bijection",
+        "gaps",
+        "smallest n"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Two rows of numbered cells. The upper row has eight cells, numbered 1 to 8, and the cells numbered 2, 4 and 7 are shaded. The lower row has six cells, numbered 1 to 6, and the cells numbered 2, 3 and 5 are shaded. An arrow runs from each shaded cell of the upper row to a shaded cell of the lower row: from 2 to 2, from 4 to 3 and from 7 to 5.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"99\" y=\"70\" width=\"34\" height=\"34\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"116\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">1</text><rect x=\"133\" y=\"70\" width=\"34\" height=\"34\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"150\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">2</text><rect x=\"167\" y=\"70\" width=\"34\" height=\"34\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"184\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">3</text><rect x=\"201\" y=\"70\" width=\"34\" height=\"34\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"218\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">4</text><rect x=\"235\" y=\"70\" width=\"34\" height=\"34\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"252\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">5</text><rect x=\"269\" y=\"70\" width=\"34\" height=\"34\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"286\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">6</text><rect x=\"303\" y=\"70\" width=\"34\" height=\"34\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"320\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">7</text><rect x=\"337\" y=\"70\" width=\"34\" height=\"34\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"354\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">8</text><rect x=\"99\" y=\"200\" width=\"34\" height=\"34\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"116\" y=\"249\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">1</text><rect x=\"133\" y=\"200\" width=\"34\" height=\"34\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"150\" y=\"249\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">2</text><rect x=\"167\" y=\"200\" width=\"34\" height=\"34\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"184\" y=\"249\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">3</text><rect x=\"201\" y=\"200\" width=\"34\" height=\"34\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"218\" y=\"249\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">4</text><rect x=\"235\" y=\"200\" width=\"34\" height=\"34\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"252\" y=\"249\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">5</text><rect x=\"269\" y=\"200\" width=\"34\" height=\"34\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"286\" y=\"249\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">6</text><line x1=\"150\" y1=\"106\" x2=\"150\" y2=\"191\" stroke=\"#dc2626\" stroke-width=\"1.3\"/><polygon points=\"150.0,198.0 146.8,191.0 153.2,191.0\" fill=\"#dc2626\"/><line x1=\"218\" y1=\"106\" x2=\"186.427\" y2=\"191.434\" stroke=\"#dc2626\" stroke-width=\"1.3\"/><polygon points=\"184.0,198.0 183.5,190.3 189.4,192.5\" fill=\"#dc2626\"/><line x1=\"320\" y1=\"106\" x2=\"256.161\" y2=\"192.371\" stroke=\"#dc2626\" stroke-width=\"1.3\"/><polygon points=\"252.0,198.0 253.6,190.5 258.7,194.2\" fill=\"#dc2626\"/><text x=\"91\" y=\"92\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">n = 8</text><text x=\"91\" y=\"222\" text-anchor=\"end\" font-size=\"10.5\" fill=\"#334155\">n - k + 1 = 6</text></g></svg>",
+        "caption": "A $3$-element subset of $\\{1, 2, \\ldots, 8\\}$ with no two consecutive elements, shown in the upper row, and the positions obtained by moving the $i$-th chosen element $i - 1$ places to the left, shown in the lower row."
+      },
+      "question": "Let $N(n, k)$ denote the number of $k$-element subsets of $\\{1, 2, \\ldots, n\\}$ in which no two elements are consecutive. The figure shows one such subset for $n = 8$ and $k = 3$, together with the row of positions obtained by moving each chosen element to the left by one fewer place than its position in the ordered list.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Write down",
+          "text": "Write down all the 3-element subsets of $\\{1, 2, 3, 4, 5, 6\\}$ in which no two elements are consecutive, and state how many there are."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Explain",
+          "text": "The figure shows the construction for $n = 8$ and $k = 3$. Explain why the shifted positions form a $k$-element subset of $\\{1, 2, \\ldots, n - k + 1\\}$ in which no two elements need be separated."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence write down a formula for $N(n, k)$, and find the smallest value of $n$ for which $N(n, 4) > 100$."
+        }
+      ],
+      "answer": "**Part (a).** List the subsets in increasing order of their smallest element **(M1)**. Those starting with 1 are $\\{1, 3, 5\\}$, $\\{1, 3, 6\\}$ and $\\{1, 4, 6\\}$; the only one starting with 2 is $\\{2, 4, 6\\}$; nothing can start with 3, because the remaining two elements would both have to be at least 5 and 7, and 7 lies outside the set. There are therefore four such subsets **(A1)**.\n\n**Part (b).** Write a chosen subset in increasing order as $a_1 < a_2 < \\cdots < a_k$, so that the condition of the problem is $a_{i+1} \\geq a_i + 2$ for every $i$. Now define $b_i = a_i - (i - 1)$ **(M1)** for each $i$.\n\nFirst, the $b_i$ are still strictly increasing: from $a_{i+1} \\geq a_i + 2$ we get $b_{i+1} = a_{i+1} - i \\geq a_i + 2 - i = b_i + 1$. Secondly, $b_k = a_k - (k - 1) \\leq n - (k - 1) = n - k + 1$, and every $b_i$ is at least 1. So $\\{b_1, b_2, \\ldots, b_k\\}$ is a $k$-element subset of $\\{1, 2, \\ldots, n - k + 1\\}$, with no restriction on which elements may be chosen **(A1)**.\n\n**Part (c).** The construction reverses: given any $k$-element subset $b_1 < b_2 < \\cdots < b_k$ of $\\{1, 2, \\ldots, n - k + 1\\}$, put $a_i = b_i + (i - 1)$. Then $a_{i+1} - a_i = (b_{i+1} - b_i) + 1 \\geq 2$, so the $a_i$ satisfy the spacing condition, and $a_k = b_k + k - 1 \\leq n$. The two collections are therefore in one-to-one correspondence, and the number of subsets of the second kind is the number of ways of choosing $k$ elements from $n - k + 1$:\n\n$N(n, k) = \\binom{n - k + 1}{k}$ **(M1)**.\n\nIn the figure, $n = 8$ and $k = 3$, and the chosen elements $2, 4, 7$ are sent to $2 - 0 = 2$, $4 - 1 = 3$ and $7 - 2 = 5$, which is a 3-element subset of $\\{1, 2, \\ldots, 6\\}$; the count is $\\binom{6}{3} = 20$.\n\nFor the last part, $N(n, 4) = \\binom{n - 4 + 1}{4} = \\binom{n - 3}{4}$. Now $\\binom{8}{4} = 70$ and $\\binom{9}{4} = 126$, so $n - 3 = 9$ and $n = 12$. Checking the step below: for $n = 11$ we get $\\binom{8}{4} = 70$, which is not greater than 100, so 12 is indeed the smallest such value **(A1)**.",
+      "markscheme_notes": "(a) A1 for all four subsets $\\{1, 3, 5\\}$, $\\{1, 3, 6\\}$, $\\{1, 4, 6\\}$, $\\{2, 4, 6\\}$, and A1 for the count 4. A candidate who lists $\\{1, 3, 5\\}$, $\\{1, 3, 6\\}$, $\\{1, 4, 6\\}$ and stops has found three of the four; award A0 for the second mark unless the count given is consistent with the list.\n\n(b) M1 for writing the chosen elements in increasing order and using the spacing condition $a_{i+1} \\geq a_i + 2$. A1 for introducing the shifted elements $b_i = a_i - (i - 1)$, showing they remain distinct, and bounding the largest by $b_k \\leq n - k + 1$.\n\n(c) M1 for the formula $N(n, k) = \\binom{n - k + 1}{k}$ and for the comparison $\\binom{n - 3}{4} > 100$. A1 for the final answer $n = 12$, with $\\binom{8}{4} = 70$ and $\\binom{9}{4} = 126$ both seen.\n\nThe commonest wrong answer to the last part is $n = 9$, produced by solving $\\binom{n}{4} > 100$ and forgetting the shift altogether: $\\binom{8}{4} = 70$ and $\\binom{9}{4} = 126$, so that route returns 9 rather than 12. A second wrong answer is $n = 15$, produced by requiring the gaps to be at least two after the shift as well as before it, which gives $\\binom{n - 6}{4}$ and needs $\\binom{9}{4} = 126$ at $n = 15$. Do not award the last A1 unless the two neighbouring binomial values $70$ and $126$ are both seen.",
+      "explanation": "The difficulty in this item is entirely in the restriction. Counting $k$-element subsets of $\\{1, \\ldots, n\\}$ with no condition at all is immediate, and counting them with no two adjacent looks as though it needs casework on where the first element falls, which is exactly the route that becomes unmanageable for large $n$. The way out is not to count the restricted selections but to transform them into unrestricted ones.\n\nThe transformation is worth reading as a statement about gaps. If the chosen elements are $a_1 < a_2 < \\cdots < a_k$, the requirement that no two are consecutive says that between $a_i$ and $a_{i+1}$ there is at least one unchosen number. There are $k - 1$ such gaps, and each of them must be at least one wide. Subtracting $i - 1$ from $a_i$ removes exactly those forced units of width, one from each gap up to the $i$-th element, and what is left is a selection in which the elements may be as close together as we like. The largest element loses $k - 1$ places in the process, which is why the available positions shrink from $n$ to $n - k + 1$.\n\nThe figure shows this for one case, and it is worth checking that the lower row really has no restriction: the shifted values for the upper row $2, 4, 7$ are $2, 3, 5$, and 2 and 3 sit next to each other. Nothing forbids that in the lower row, which is the point of the construction. A reader who expects the shifted row to inherit the spacing condition has misread what the shift is for.\n\nThe final part is a search, but it should not be done by enumeration. The formula turns it into a comparison of two binomial coefficients, and the only care needed is to shift the argument correctly: $N(n, 4)$ is $\\binom{n - 3}{4}$ and not $\\binom{n}{4}$. Getting that wrong moves the answer by three, which is why the markscheme asks for both neighbouring values to be shown.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Context: the abstract count is introduced through an explicitly drawn subset of $\\{1, \\ldots, 8\\}$ so that the shift is visible before it is used. Structure: the standard competition item asks only for the closed form, whereas here a listing part precedes it and a numerical search follows it, which is the shape of an IB short-response question. Given and asked: the competition version supplies the shift as a hint in the stem, whereas here it is carried by the figure and the candidate has to supply the reason it works.",
+        "resource_origin": "Chinese olympiad and competition combinatorics: selections from an ordered set with a spacing restriction, counted by shifting the selected positions",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "china-competition"
+      },
+      "originality": {
+        "max_similarity": 0.022,
+        "nearest_bank_id": "MATH_AAHL_P3_2008Nov_TZ0_q03",
+        "max_internal_similarity": 0.02,
+        "max_approach_similarity": 0.073,
+        "nearest_approach_id": "MATH-AHL4.8-802",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL1.11-701"
+      },
+      "verification": {
+        "method": "brute-force enumeration of the restricted subsets for seven pairs (n, k), compared with the closed form",
+        "assertions": [
+          "approx(comb(6 - 3 + 1, 3), 4, 1e-12)",
+          "approx(comb(8 - 3 + 1, 3), 20, 1e-12)",
+          "approx(comb(10 - 4 + 1, 4), 35, 1e-12)",
+          "approx(comb(11 - 4 + 1, 4), 70, 1e-12)",
+          "approx(comb(12 - 4 + 1, 4), 126, 1e-12)",
+          "approx(comb(7 - 4 + 1, 4), 1, 1e-12)",
+          "approx(comb(5 - 2 + 1, 2), 6, 1e-12)",
+          "approx(comb(9 - 5 + 1, 5), 1, 1e-12)",
+          "approx(comb(4 - 3 + 1, 3), 0, 1e-12)",
+          "approx(len([1 for a1 in range(1, 7) for a2 in range(a1 + 2, 7) for a3 in range(a2 + 2, 7)]), 4, 1e-12)",
+          "approx(len([1 for a1 in range(1, 11) for a2 in range(a1 + 2, 11) for a3 in range(a2 + 2, 11) for a4 in range(a3 + 2, 11)]), 35, 1e-12)",
+          "approx(len([1 for a1 in range(1, 12) for a2 in range(a1 + 2, 12) for a3 in range(a2 + 2, 12) for a4 in range(a3 + 2, 12)]), 70, 1e-12)",
+          "approx(len([1 for a1 in range(1, 13) for a2 in range(a1 + 2, 13) for a3 in range(a2 + 2, 13) for a4 in range(a3 + 2, 13)]), 126, 1e-12)",
+          "len([1 for a1 in range(1, 12) for a2 in range(a1 + 2, 12) for a3 in range(a2 + 2, 12) for a4 in range(a3 + 2, 12)]) <= 100",
+          "len([1 for a1 in range(1, 13) for a2 in range(a1 + 2, 13) for a3 in range(a2 + 2, 13) for a4 in range(a3 + 2, 13)]) > 100",
+          "approx(comb(12 - 2*4 + 2, 4), 15, 1e-12)",
+          "approx(comb(9, 4), 126, 1e-12)",
+          "comb(9, 4) > 100",
+          "not (comb(8, 4) > 100)"
+        ],
+        "solution_skeleton": [
+          "list the admissible subsets for the small case in order",
+          "write the chosen elements in increasing order and state the spacing condition",
+          "shift the i-th element left by i minus one places",
+          "show the shifted elements stay distinct and the largest is at most n minus k plus one",
+          "reverse the construction to get a one-to-one correspondence and the count",
+          "evaluate the binomial coefficient for the search and compare"
+        ],
+        "checked_by": "tools/batch42/math_g1.py + /tmp/verify_batch42.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL1.12-701",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 1.12 (complex numbers: the number $i$, where $i^2 = -1$) with AHL 1.13 (the modulus and argument of a complex number)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "A complex number satisfying a reciprocal equation satisfies a cubic whose roots are the sixth roots of unity, so its powers repeat with period six",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 6,
+      "difficulty": 5,
+      "challenge_mechanism": "The equation is not quadratic in appearance, and the natural first move -- multiply by z and apply the discriminant -- produces a negative discriminant, which invites the conclusion that there is no solution rather than that the solutions are non-real. The factorisation z^3 + 1 then has to be recognised from z^2 - z + 1, and the large power has to be reduced by period rather than evaluated.",
+      "difficulty_evidence": {
+        "lever_type": "decoy_technique",
+        "naive_path": "Multiply through by $z$ to obtain the quadratic $z^2 - z + 1 = 0$ and apply the quadratic formula, which returns a negative discriminant and invites the conclusion that the equation has no solution.",
+        "failure_point": "A negative discriminant says that the roots are not real, not that they do not exist, and the quadratic is a factor of $z^3 + 1$; reading the factorisation as $z^3 - 1$ reverses the sign of the answer and turns the period of the powers from six into three.",
+        "wrong_answer": "The claim $z^3 = 1$, which gives $z^{2025} = 1$, a sum of $2$ in place of $-2$, and the exponent $m = 3$ in place of $6$; or the value $z^2 = -1$, which would make the real part of $z^2$ equal to $-1$ when it is $-\\frac{1}{2}$."
+      },
+      "command_terms": [
+        "Show that",
+        "Hence",
+        "Find"
+      ],
+      "tags": [
+        "complex numbers",
+        "reciprocal equation",
+        "roots of unity",
+        "periodicity",
+        "de Moivre",
+        "cube root of minus one"
+      ],
+      "stimulus": null,
+      "figure": null,
+      "question": "A complex number $z$ satisfies $z + \\frac{1}{z} = 1$. You may assume that $z \\neq 0$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "Show that $z^3 = -1$, giving a reason for each step of your working."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence find the value of $z^{2025} + z^{-2025}$."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence find the smallest positive integer $m$ for which $z^m = 1$, justifying your answer."
+        }
+      ],
+      "answer": "**Part (a).** Multiplying the given equation by $z$ **(M1)**, which is legitimate because $z \\neq 0$, gives $z^2 + 1 = z$, that is\n\n$z^2 - z + 1 = 0$.\n\nThe expression on the left is a factor of the difference of two cubes of opposite sign: $z^3 + 1 = (z + 1)(z^2 - z + 1)$. Since $z^2 - z + 1 = 0$, substituting into that identity gives $z^3 + 1 = (z + 1) \\times 0 = 0$, so $z^3 = -1$ **(A1)**, as required.\n\nIt is worth recording what this means for the size of $z$. Taking moduli, $|z|^3 = |z^3| = |-1| = 1$, so $|z| = 1$: the two solutions lie on the unit circle, at arguments $\\pm\\frac{\\pi}{3}$. Indeed $z = \\frac{1}{2} \\pm i\\frac{\\sqrt{3}}{2}$ satisfies $z^2 - z + 1 = \\frac{1}{4} - \\frac{3}{4} - \\frac{1}{2} + 1 = 0$ in its real part with the imaginary parts cancelling.\n\n**Part (b).** Since $z^3 = -1$, every power of $z$ depends only on the exponent modulo 6, because $z^6 = (z^3)^2 = 1$. Writing $2025 = 3 \\times 675$ **(M1)**,\n\n$z^{2025} = z^{3 \\times 675} = (z^3)^{675} = (-1)^{675} = -1$.\n\nFor the negative power, note that $z^{-1}$ is the conjugate of $z$ and therefore satisfies the same equation, so the same reduction applies:\n\n$z^{-2025} = (z^{2025})^{-1} = (-1)^{-1} = -1$.\n\nAdding, $z^{2025} + z^{-2025} = -1 + (-1) = -2$ **(A1)**.\n\n**Part (c).** Since $z^6 = 1$ **(M1)**, every multiple of six works and no smaller exponent does: $z^1 = z \\neq 1$ and $z^2 = z - 1$ has real part $-\\frac{1}{2}$, while $z^3 = -1$, $z^4 = -z$ and $z^5 = -z^2$ are all different from 1 as well. The smallest positive integer with $z^m = 1$ is therefore $m = 6$ **(A1)**.\n\nAs a check on the first result, $z^3 = -1$ gives $z^{2025} = (z^3)^{675} = (-1)^{675}$, and 675 is odd, so the answer is $-1$ rather than $+1$; the parity of the exponent is the whole of the calculation.",
+      "markscheme_notes": "(a) M1 for multiplying by $z$ to reach $z^2 - z + 1 = 0$, or for any equivalent rearrangement. A1 for the factorisation $z^3 + 1 = (z + 1)(z^2 - z + 1)$ and the conclusion $z^3 = -1$. A candidate who reaches $z^2 - z + 1 = 0$ and then applies the discriminant, obtains $-3$, and concludes that there is no solution scores the M1 and nothing more.\n\n(b) M1 for reducing the exponent using $z^3 = -1$ or $z^6 = 1$. A1 for $z^{2025} = -1$ with the parity of 675 accounted for, and the sum $-2$.\n\n(c) M1 for $z^6 = 1$ and for excluding at least one smaller exponent. A1 for $m = 6$; an answer of $m = 6$ with no justification scores the M1 only.\n\nThe commonest wrong answer is $z^{2025} = 1$, giving a sum of 2, and it comes from treating $z^3 = 1$ as the conclusion of the factorisation. A candidate who writes $z^2 - z + 1 = 0$ and then recalls that the cube roots of unity satisfy $z^2 + z + 1 = 0$ has the right expression with the wrong sign, and the sign is exactly what distinguishes the sixth roots of unity from the third. The second common error is $m = 3$, obtained by assuming that $z^3 = 1$; since $z^3 = -1 \\neq 1$, that exponent is excluded by the candidate's own result. A third is $z^2 = -1$, which would require the real part of $z^2$ to be $-1$ when it is $-\\frac{1}{2}$.",
+      "explanation": "The equation $z + \\frac{1}{z} = 1$ is one of a family in which a number and its reciprocal appear together, and the family has a standard treatment: clear the denominator, and see whether what remains is a factor of a simpler expression. Here the cleared equation is $z^2 - z + 1 = 0$, and the sign pattern of that quadratic is the sign pattern of the factor of $z^3 + 1$. So the solutions are the numbers whose cube is $-1$, which is a much stronger statement than the quadratic, because it gives the whole multiplicative structure of $z$ at once.\n\nThat structure is the point of the item. Knowing $z^3 = -1$ means knowing that the powers of $z$ cycle through six values, $z, z^2, -1, -z, -z^2, 1$, and then repeat. A large power such as $z^{2025}$ is therefore not a computation at all; it is a division with remainder, and the only care required is with the sign, because raising $-1$ to an odd power gives $-1$. The same cycle answers the second question, and it answers it with a reason rather than with a guess: the period is six because $z^3 = -1$ and $(-1)^2 = 1$, and no smaller exponent can work because the first five powers are all distinct from 1.\n\nThe figure that would carry this idea is the regular hexagon of the sixth roots of unity on the unit circle. It has been left out deliberately: drawing those six points and marking one of them as $z$ would state that $z$ has argument $\\pm\\frac{\\pi}{3}$, which is the substance of part (a), and would let the candidate read off the period six from the picture instead of deriving it. A figure that gives away the conclusion is worse than no figure.\n\nThe naive route is worth naming because it is so natural. Multiplying by $z$ gives a genuine quadratic, and the quadratic formula gives a negative discriminant; a candidate who stops there concludes that the equation has no solutions. What that conclusion actually shows is that $z$ is not real, and the question never claimed it was. Recognising a negative discriminant as information about the field rather than as a dead end is the habit this item is testing.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Given and asked: the source gives the cubic and asks for the roots, whereas here the reciprocal equation is given and the cubic is what has to be established, so the factorisation is the work rather than the starting point. Structure: the power reduction and the order of the element are separated into a second part, which the source leaves implicit. Reasoning chain: the item asks for the smallest exponent with a justification, which requires excluding five smaller cases rather than asserting the period.",
+        "resource_origin": "Chinese competition algebra: reciprocal equations whose solutions are roots of unity, and the reduction of high powers by period",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "china-competition"
+      },
+      "originality": {
+        "max_similarity": 0.014,
+        "nearest_bank_id": "MAAQB_19N_1_AHL_TZ0_H_7",
+        "max_internal_similarity": 0.008,
+        "max_approach_similarity": 0.1,
+        "nearest_approach_id": "MATH-AHL1.7-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Math AA/AA HL",
+        "nearest_internal_id": "MATH-AHL5.8-955"
+      },
+      "verification": {
+        "method": "real and imaginary parts checked separately against the explicit solutions 1/2 +/- i sqrt(3)/2",
+        "assertions": [
+          "approx(0.5**2 - 0.75, -0.5, 1e-12)",
+          "approx(2*0.5*sqrt(3)/2, sqrt(3)/2, 1e-12)",
+          "approx(-0.5 - 0.5 + 1, 0, 1e-12)",
+          "approx(sqrt(3)/2 - sqrt(3)/2, 0, 1e-12)",
+          "approx(-0.25 - 0.75, -1, 1e-12)",
+          "approx(-sqrt(3)/4 + sqrt(3)/4, 0, 1e-12)",
+          "approx(2025/3, 675, 1e-12)",
+          "approx((-1)**675, -1, 1e-12)",
+          "approx((-1) + (-1), -2, 1e-12)",
+          "approx((-1)**2, 1, 1e-12)",
+          "approx(sin(6*pi/6), 0, 1e-12)",
+          "all(not approx(sin(m*pi/6), 0, 1e-12) for m in range(1, 6))",
+          "approx(1 + 1, 2, 1e-12)",
+          "approx((1/2)**2 - 3/4, -0.5, 1e-12)",
+          "not approx((1/2)**2 - 3/4, -1, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "multiply the reciprocal equation by z to clear the fraction",
+          "recognise the resulting quadratic as a factor of z cubed plus one",
+          "reduce the large exponent modulo six using the cube of z",
+          "account for the parity of the exponent when raising minus one",
+          "invert the reduction to handle the negative exponent and add the two terms",
+          "exclude the five smaller exponents to establish the order is six"
+        ],
+        "checked_by": "tools/batch42/math_g1.py + /tmp/verify_batch42.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL1.11-701",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 1.11 (partial fractions) with SL 1.2 (arithmetic sequences and series)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "A sum of squares of reciprocals is bounded by splitting each term with partial fractions and letting the resulting series collapse, with the first term handled separately",
+      "paper": "P1",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "not allowed",
+      "language": null,
+      "marks": 6,
+      "difficulty": 4,
+      "challenge_mechanism": "The comparison that makes the sum tractable is not the obvious one, because the natural neighbour 1/(k(k+1)) lies below 1/k^2 and gives a lower bound instead of an upper one. The figure shows the correct neighbour, and the figure also shows why the k = 1 term has to be added back by hand: it is the one bar with no red line above it.",
+      "difficulty_evidence": {
+        "lever_type": "derived_limit",
+        "naive_path": "Compare $\\frac{1}{k^2}$ with the more natural neighbour $\\frac{1}{k(k+1)}$, sum the resulting telescoping series to $1 - \\frac{1}{n+1}$, and use that as the bound on the sum.",
+        "failure_point": "The comparison runs the wrong way: $\\frac{1}{k(k+1)}$ is smaller than $\\frac{1}{k^2}$, so summing it produces a lower bound and the inequality cannot be used to bound the sum from above. The comparison that works is with $\\frac{1}{k(k-1)}$, which is larger, and it begins at $k = 2$, leaving the first term of the sum outside the argument.",
+        "wrong_answer": "The bound $1 - \\frac{1}{n}$, which omits the first term and is therefore smaller than that term itself, so that the inequality $1 - \\frac{1}{n} > 1.99$ has no solution at all; or the value $n = 100$, obtained from the bound $2 - \\frac{1}{n+1}$ and from accepting the boundary case where the right-hand side equals $1.99$ exactly."
+      },
+      "command_terms": [
+        "Show that",
+        "Hence",
+        "Find"
+      ],
+      "tags": [
+        "partial fractions",
+        "telescoping sum",
+        "inequality",
+        "upper bound",
+        "harmonic-type series",
+        "smallest n"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A bar chart. The horizontal axis is labelled k and runs from 1 to 8. Each bar has height 1 over k squared, so the bars fall away steeply: the first bar reaches 1, the second 0.25 and the rest are much shorter. A short red horizontal line is drawn across the top of every bar except the first, at a height slightly above the bar; these red lines mark the values 1 over k times k minus 1.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"30\" y1=\"250\" x2=\"376\" y2=\"250\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><rect x=\"40\" y=\"60\" width=\"26\" height=\"190\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"53\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">1</text><rect x=\"82\" y=\"202.5\" width=\"26\" height=\"47.5\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><line x1=\"77\" y1=\"155\" x2=\"113\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"95\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">2</text><rect x=\"124\" y=\"228.889\" width=\"26\" height=\"21.1111\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><line x1=\"119\" y1=\"218.333\" x2=\"155\" y2=\"218.333\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"137\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">3</text><rect x=\"166\" y=\"238.125\" width=\"26\" height=\"11.875\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><line x1=\"161\" y1=\"234.167\" x2=\"197\" y2=\"234.167\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"179\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">4</text><rect x=\"208\" y=\"242.4\" width=\"26\" height=\"7.6\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><line x1=\"203\" y1=\"240.5\" x2=\"239\" y2=\"240.5\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"221\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">5</text><rect x=\"250\" y=\"244.722\" width=\"26\" height=\"5.27778\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><line x1=\"245\" y1=\"243.667\" x2=\"281\" y2=\"243.667\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"263\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">6</text><rect x=\"292\" y=\"246.122\" width=\"26\" height=\"3.87755\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><line x1=\"287\" y1=\"245.476\" x2=\"323\" y2=\"245.476\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"305\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">7</text><rect x=\"334\" y=\"247.031\" width=\"26\" height=\"2.96875\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><line x1=\"329\" y1=\"246.607\" x2=\"365\" y2=\"246.607\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"347\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">8</text><text x=\"28\" y=\"254\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">0</text><text x=\"28\" y=\"159\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">0.5</text><text x=\"28\" y=\"64\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">1</text><rect x=\"300\" y=\"58\" width=\"14\" height=\"10\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"322\" y=\"67\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#334155\">1 / k^2</text><line x1=\"300\" y1=\"84\" x2=\"314\" y2=\"84\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"322\" y=\"88\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#334155\">1 / (k (k - 1))</text></g></svg>",
+        "caption": "The terms $\\frac{1}{k^2}$ for $k = 1$ to $8$, drawn as bars, with the values $\\frac{1}{k(k-1)}$ marked as red lines. Every red line lies above its bar except at $k = 1$, where the comparison has no counterpart."
+      },
+      "question": "In this question $n$ is an integer with $n \\geq 2$. The figure shows the terms $\\frac{1}{k^2}$ as bars, with the values $\\frac{1}{k(k-1)}$ marked across them.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "Show that $\\frac{1}{k^2} < \\frac{1}{k-1} - \\frac{1}{k}$ for every integer $k \\geq 2$."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence show that $\\sum_{k=1}^{n} \\frac{1}{k^2} < 2 - \\frac{1}{n}$ for every integer $n \\geq 2$."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence find the smallest value of $n$ for which $2 - \\frac{1}{n}$ exceeds $1.99$."
+        }
+      ],
+      "answer": "**Part (a).** Put the right-hand side over a common denominator **(M1)**:\n\n$\\frac{1}{k-1} - \\frac{1}{k} = \\frac{k - (k - 1)}{k(k-1)} = \\frac{1}{k(k-1)}$.\n\nSo the claim is that $\\frac{1}{k^2} < \\frac{1}{k(k-1)}$ for $k \\geq 2$. Both sides have the same numerator 1, and both denominators are positive, so it is enough to compare the denominators: $k(k-1) = k^2 - k < k^2$ because $k > 0$. A smaller denominator gives a larger fraction, so $\\frac{1}{k(k-1)} > \\frac{1}{k^2}$, which is the required inequality **(A1)**. The figure shows this for $k = 2, \\ldots, 8$: each red line sits above its bar.\n\n**Part (b).** Applying part (a) to each term from $k = 2$ to $k = n$,\n\n$\\sum_{k=2}^{n} \\frac{1}{k^2} < \\sum_{k=2}^{n}\\left(\\frac{1}{k-1} - \\frac{1}{k}\\right)$.\n\nThe sum on the right telescopes **(M1)**. Writing out the first few terms, $\\left(1 - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\cdots + \\left(\\frac{1}{n-1} - \\frac{1}{n}\\right)$, every intermediate fraction appears once with a plus sign and once with a minus sign, so all of them cancel and\n\n$\\sum_{k=2}^{n}\\left(\\frac{1}{k-1} - \\frac{1}{k}\\right) = 1 - \\frac{1}{n}$.\n\nThe sum required starts at $k = 1$, and the comparison does not apply there because $\\frac{1}{k-1}$ is undefined at $k = 1$. That first term is simply $\\frac{1}{1^2} = 1$, so it is added back separately:\n\n$\\sum_{k=1}^{n} \\frac{1}{k^2} = 1 + \\sum_{k=2}^{n} \\frac{1}{k^2} < 1 + \\left(1 - \\frac{1}{n}\\right) = 2 - \\frac{1}{n}$ **(A1)**.\n\n**Part (c).** For the last part, solve $2 - \\frac{1}{n} > 1.99$ **(M1)**. Rearranging, $\\frac{1}{n} < 0.01$, so $n > 100$. At $n = 100$ the right-hand side is exactly $2 - 0.01 = 1.99$, which does not exceed 1.99, and at $n = 101$ it is $2 - \\frac{1}{101} \\approx 1.990099$, which does. The smallest such value is therefore $n = 101$ **(A1)**.",
+      "markscheme_notes": "(a) M1 for combining the right-hand side into a single fraction, or for cross-multiplying to compare $k(k-1)$ with $k^2$. A1 for the conclusion with the reason that $k(k-1) < k^2$ for $k \\geq 2$. A candidate who verifies the inequality at two or three values of $k$ and asserts it in general scores the M1 only.\n\n(b) M1 for summing the inequality from $k = 2$ to $k = n$ and adding the $k = 1$ term back. A1 for the telescoping sum $1 - \\frac{1}{n}$ and the final bound $2 - \\frac{1}{n}$.\n\n(c) M1 for rearranging to $\\frac{1}{n} < 0.01$. A1 for $n = 101$, with $n = 100$ shown to fail.\n\nThe wrong answer the markscheme expects to see is $n = 100$, and it comes from forgetting the first term: a candidate who writes $\\sum_{k=1}^{n} \\frac{1}{k^2} < 1 - \\frac{1}{n}$ has a bound that is smaller than the first term of the sum it is supposed to bound, since the left-hand side is at least 1. That contradiction is the check that the term is missing, and a candidate who tests the bound at $n = 2$, where it would claim a sum less than 0.5, should notice it. A second wrong answer is $n = 100$ obtained from the bound $2 - \\frac{1}{n+1}$, which arises from using $\\frac{1}{k(k+1)}$ as the comparison; that fraction is smaller than $\\frac{1}{k^2}$, so it gives a lower bound and not an upper one, and the resulting inequality points the wrong way.",
+      "explanation": "This item is about a technique rather than a fact. The sum $\\sum \\frac{1}{k^2}$ converges, but its exact value is not available, so the only honest way to say anything about it is to trap it between two quantities that can be computed. The computable quantities here come from partial fractions: the difference $\\frac{1}{k-1} - \\frac{1}{k}$ is $\\frac{1}{k(k-1)}$, and a sum of such differences collapses because consecutive terms share their middle fractions.\n\nThe choice of comparison is the whole problem, and it is where a careless candidate goes wrong. The neighbour one place to the right, $\\frac{1}{k(k+1)}$, is the more natural partner for $\\frac{1}{k^2}$, and it telescopes just as well, but it is smaller than $\\frac{1}{k^2}$ rather than larger. Using it produces a statement of the form sum is greater than something, which is true and useless, because the aim is an upper bound. The figure makes the direction visible: every red line lies above its bar.\n\nThe second thing the figure shows is the exception at $k = 1$. There is no red line over the first bar, and there cannot be, because $\\frac{1}{k(k-1)}$ is undefined at $k = 1$. The first term of the sum is therefore outside the telescoping argument altogether and has to be carried through by hand, which is why the final constant is 2 and not 1. Losing that term produces a bound below 1 for a sum whose first term is already 1, and the contradiction is easy to spot once the candidate thinks to test the bound at a small value of $n$.\n\nThe last part is deliberately a comparison rather than a computation. Because $2 - \\frac{1}{n}$ approaches 2 from below, the inequality $2 - \\frac{1}{n} > 1.99$ is equivalent to $\\frac{1}{n} < 0.01$, and the boundary case $n = 100$ gives exactly 1.99. The question asks for a strict inequality, so the boundary does not qualify and the answer is 101 rather than 100. That single step is where the marks are lost.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Context: the comparison is presented as a drawn bar chart with the bounding values marked, which the Chinese original never shows and which makes the direction of the inequality visible. Given and asked: the original states the comparison as a hint, whereas here it is the first part of the question, so the candidate has to establish it before using it. Reasoning chain: the numerical threshold $1.99$ and the boundary case $n = 100$ are added, which turns a pure estimation exercise into a discrete search with an off-by-one decision.",
+        "resource_origin": "Chinese senior-secondary (高考) sequence inequalities: 数列放缩, bounding a sum by comparing each term with a telescoping difference",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "china-gaokao"
+      },
+      "originality": {
+        "max_similarity": 0.032,
+        "nearest_bank_id": "MATH_AAHL_P3_2008Nov_TZ0_q03",
+        "max_internal_similarity": 0.032,
+        "max_approach_similarity": 0.15,
+        "nearest_approach_id": "MATH-P3-017",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL1.2-001"
+      },
+      "verification": {
+        "method": "the comparison checked for every k to 200, the telescoping sum re-derived, and the threshold searched",
+        "assertions": [
+          "all(1/k**2 < 1/(k - 1) - 1/k for k in range(2, 200))",
+          "all(approx(sum(1/(k - 1) - 1/k for k in range(2, n + 1)), 1 - 1/n, 1e-12) for n in range(2, 60))",
+          "all(sum(1/k**2 for k in range(1, n + 1)) < 2 - 1/n for n in range(2, 120))",
+          "all(sum(1/k**2 for k in range(2, n + 1)) < 1 - 1/n for n in range(2, 120))",
+          "approx(2 - 1/100, 1.99, 1e-12)",
+          "not (2 - 1/100 > 1.99)",
+          "2 - 1/101 > 1.99",
+          "all(not (2 - 1/n > 1.99) for n in range(2, 101))",
+          "all(1 - 1/n < 1.99 for n in range(2, 1000))",
+          "approx(1 - 1/100, 0.99, 1e-12)",
+          "sum(1/k**2 for k in range(1, 102)) < 2 - 1/101",
+          "approx(1/(2*1), 0.5, 1e-12)",
+          "approx(1/(3*2), 1/6, 1e-12)",
+          "1/(3*2) > 1/9",
+          "approx(1 + (1 - 1/10), 2 - 1/10, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "put the difference of the two reciprocal terms over one denominator",
+          "compare the denominators of the two fractions to fix the direction",
+          "sum the inequality from two to n and observe the cancellation",
+          "add the first term of the original sum back by hand",
+          "rearrange the threshold inequality into a condition on n",
+          "test the boundary value of n and decide whether it qualifies"
+        ],
+        "checked_by": "tools/batch42/math_g1.py + /tmp/verify_batch42.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL1.3-701",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "SL 1.3 (geometric sequences and series) with SL 1.8 (the sum of an infinite convergent geometric sequence)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "A geometric series is fixed by two conditions, and a condition on the square of the ratio admits two series of opposite sign that must both be reported",
+      "paper": "P2",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 6,
+      "difficulty": 4,
+      "challenge_mechanism": "Both conditions are symmetric in the sign of the common ratio, so the pair of equations determines r squared and not r, and the second solution is lost by anyone who assumes a ratio is positive. The two first terms are not equal, so neither series can be recovered from the other and both have to be reported in full.",
+      "difficulty_evidence": {
+        "lever_type": "exceptional_parameter",
+        "naive_path": "Eliminate $a$ between the two conditions to obtain $3(1 - r^2) = 2$, take the positive square root to get $r = \\frac{1}{\\sqrt{3}}$, and report the single first term $a = 3 - \\sqrt{3}$.",
+        "failure_point": "The condition that emerges is on $r^2$ and therefore says nothing about the sign of $r$; the convergence requirement $|r| < 1$ is satisfied by both roots, and no other condition in the question distinguishes them. Discarding the negative root removes a convergent series that satisfies both given facts.",
+        "wrong_answer": "The single pair $r = \\frac{1}{\\sqrt{3}}$ with $a = 3 - \\sqrt{3}$, so that the second series with $r = -\\frac{1}{\\sqrt{3}}$ and $a = 3 + \\sqrt{3}$ is missing; or both values of $r$ reported with the same first term $3 + \\sqrt{3}$, which satisfies neither condition."
+      },
+      "command_terms": [
+        "Show that",
+        "Find",
+        "Explain"
+      ],
+      "tags": [
+        "geometric series",
+        "sum to infinity",
+        "common ratio",
+        "two solutions",
+        "exact surd form",
+        "alternating series"
+      ],
+      "stimulus": null,
+      "figure": null,
+      "question": "A geometric series has first term $a$ and common ratio $r$, where $a$ and $r$ are non-zero. The series converges, its sum to infinity is 3, and the sum of its first two terms is 2.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "Show that $r^2 = \\frac{1}{3}$, stating clearly which two conditions you use."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Find",
+          "text": "Hence find the two possible values of $r$, and for each find the corresponding value of $a$ in the form $p + q\\sqrt{3}$ where $p$ and $q$ are integers."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Explain",
+          "text": "Explain why both of your answers to part (b) are admissible, and state which of the two series has terms that alternate in sign."
+        }
+      ],
+      "answer": "**Part (a).** Because the series converges, $|r| < 1$, and its sum to infinity is $\\frac{a}{1 - r}$ **(M1)**. The two conditions are therefore\n\n$\\frac{a}{1 - r} = 3$  and  $a + ar = 2$.\n\nThe first gives $a = 3(1 - r)$. The second is $a(1 + r) = 2$, so substituting for $a$ gives $3(1 - r)(1 + r) = 2$.\n\nNow $(1 - r)(1 + r) = 1 - r^2$, so $3(1 - r^2) = 2$ and hence $1 - r^2 = \\frac{2}{3}$, which gives\n\n$r^2 = \\frac{1}{3}$ **(A1)**.\n\n**Part (b).** Taking square roots **(M1)**, $r = \\pm\\frac{1}{\\sqrt{3}}$, which can be written $\\pm\\frac{\\sqrt{3}}{3}$.\n\nFor $r = \\frac{1}{\\sqrt{3}}$: $a = 3\\left(1 - \\frac{1}{\\sqrt{3}}\\right) = 3 - \\frac{3}{\\sqrt{3}} = 3 - \\sqrt{3}$. So $p = 3$ and $q = -1$.\n\nFor $r = -\\frac{1}{\\sqrt{3}}$: $a = 3\\left(1 + \\frac{1}{\\sqrt{3}}\\right) = 3 + \\frac{3}{\\sqrt{3}} = 3 + \\sqrt{3}$ **(A1)**. So $p = 3$ and $q = 1$.\n\nThe two first terms are different: $3 - \\sqrt{3} \\approx 1.268$ and $3 + \\sqrt{3} \\approx 4.732$. Each pair can be checked against the conditions. For the first, $\\frac{3 - \\sqrt{3}}{1 - 1/\\sqrt{3}} = 3$ and $(3 - \\sqrt{3}) + (3 - \\sqrt{3})\\frac{1}{\\sqrt{3}} = (3 - \\sqrt{3}) + (\\sqrt{3} - 1) = 2$. For the second, $\\frac{3 + \\sqrt{3}}{1 + 1/\\sqrt{3}} = 3$ and $(3 + \\sqrt{3}) - (\\sqrt{3} + 1) = 2$.\n\n**Part (c).** Both values of $r$ satisfy $|r| < 1$ **(M1)**, since $\\frac{1}{\\sqrt{3}} \\approx 0.577$ is less than 1 in modulus. Convergence of the series was the only requirement placed on $r$ beyond the two given conditions, and the condition $r^2 = \\frac{1}{3}$ was obtained by squaring, so it carries no information about the sign. Both pairs therefore describe a genuine convergent geometric series, and neither can be discarded **(A1)**.\n\nThe series with $r = -\\frac{1}{\\sqrt{3}}$ has terms of alternating sign: the terms are $3 + \\sqrt{3}$, $-\\frac{3 + \\sqrt{3}}{\\sqrt{3}}$, $\\frac{3 + \\sqrt{3}}{3}$, and so on, each one the negative of the previous term multiplied by $\\frac{1}{\\sqrt{3}}$. Because $r$ is negative the sign flips at every step. The series with $r = \\frac{1}{\\sqrt{3}}$ has all its terms positive, since both $a$ and $r$ are positive there.",
+      "markscheme_notes": "(a) M1 for either condition written correctly, $\\frac{a}{1 - r} = 3$ or $a(1 + r) = 2$. A1 for eliminating $a$ and reaching $3(1 - r^2) = 2$, hence $r^2 = \\frac{1}{3}$. A candidate who divides the two equations to get $\\frac{1}{(1 - r)(1 + r)} = \\frac{3}{2}$ scores the same marks; the route does not matter.\n\n(b) M1 for both values of $r$. A1 for both first terms, with at least one given in exact surd form. Award A0 if only one pair is given, however correct it is -- the marks for the second solution are not transferable.\n\n(c) M1 for stating that both ratios satisfy $|r| < 1$ and that squaring loses the sign. A1 for identifying the negative ratio as the one that alternates.\n\nThe expected wrong answer is a single pair, usually $r = \\frac{1}{\\sqrt{3}}$ with $a = 3 - \\sqrt{3}$, produced by taking the positive square root on the grounds that a common ratio of a real-world sequence is positive. Nothing in the question justifies that, and the condition that the series converges is satisfied by both signs. A second wrong answer takes $r = \\sqrt{\\frac{1}{3}}$ but then computes $a$ from $a = 3(1 + r)$ for both values, which mixes the two series and gives $a = 3 + \\sqrt{3}$ twice. Do not accept a pair whose values are not checked against $a + ar = 2$.",
+      "explanation": "The whole of this item turns on a property of the squaring operation. The two given conditions, $\\frac{a}{1-r} = 3$ and $a(1+r) = 2$, are both unchanged if $r$ is replaced by $-r$ and $a$ is adjusted accordingly, so nothing in the data can prefer one sign of the ratio to the other. Eliminating $a$ therefore produces a condition on $r^2$ rather than on $r$, and the two square roots give two distinct series.\n\nIt is worth seeing why they are genuinely different series and not the same one described twice. The first has a small positive first term, $3 - \\sqrt{3} \\approx 1.268$, and a positive ratio; its terms are all positive and increase towards the limit 3 from below, which is what the sum-to-infinity condition requires. The second has a much larger first term, $3 + \\sqrt{3} \\approx 4.732$, and a negative ratio; its terms start above the limit and oscillate, overshooting and undershooting 3 and closing in on it. The two first terms multiply to 6, which is the product $(3 - \\sqrt{3})(3 + \\sqrt{3}) = 9 - 3$, and that is the reason the two ratios are exact negatives of each other while the two first terms are not equal.\n\nThe habit the item is testing is the one that says a square root has two signs until a condition rules one out. Candidates are trained to discard a negative solution when a quantity is a length or a probability, and the reflex carries over to a common ratio, where it is wrong. The only restriction in the question is that the series converges, and both values of $r$ satisfy it: the modulus of each is about 0.577.\n\nNo figure is supplied. A plot of the partial sums against $n$ would have to show both series, and the shape of each one -- rising from below, or oscillating about the limit -- is exactly what part (c) asks the candidate to describe. Drawing it would answer the question.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Given and asked: the A-Level original gives the sum to infinity and a term and asks for the ratio, whereas here the second condition is the sum of the first two terms, which forces the elimination to be done before the sign question arises. Structure: the admissibility of both roots and the alternation of the negative case are separated into a third part, which the source leaves to the marker. Context: the item is presented without a real-world setting, so that no physical reason for preferring a positive ratio can be imported.",
+        "resource_origin": "UK A-Level Mathematics: geometric series determined by two conditions, where the ratio is found from its square and both signs must be reported",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "uk-alevel"
+      },
+      "originality": {
+        "max_similarity": 0.022,
+        "nearest_bank_id": "MATH_AAHL_P2_2010Nov_TZ0_q01",
+        "max_internal_similarity": 0.02,
+        "max_approach_similarity": 0.296,
+        "nearest_approach_id": "MATH-AHL1.8-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL3.3-001"
+      },
+      "verification": {
+        "method": "both candidate series re-substituted into both conditions, and the surd products checked exactly",
+        "assertions": [
+          "approx((3 - sqrt(3))/(1 - 1/sqrt(3)), 3, 1e-12)",
+          "approx((3 + sqrt(3))/(1 + 1/sqrt(3)), 3, 1e-12)",
+          "approx((3 - sqrt(3)) + (3 - sqrt(3))/sqrt(3), 2, 1e-12)",
+          "approx((3 + sqrt(3)) - (3 + sqrt(3))/sqrt(3), 2, 1e-12)",
+          "approx((1/sqrt(3))**2, 1/3, 1e-12)",
+          "approx((-1/sqrt(3))**2, 1/3, 1e-12)",
+          "approx(3*(1 - 1/3), 2, 1e-12)",
+          "approx((3 - sqrt(3))*(3 + sqrt(3)), 6, 1e-12)",
+          "approx(3 - sqrt(3), 1.2679491924311228, 1e-12)",
+          "approx(3 + sqrt(3), 4.732050807568877, 1e-12)",
+          "1/sqrt(3) < 1",
+          "-1/sqrt(3) > -1",
+          "approx((3 + sqrt(3))*(-1/sqrt(3)) + (3 + sqrt(3)), 2, 1e-12)",
+          "approx(1/(1/sqrt(3)), sqrt(3), 1e-12)",
+          "approx(3/sqrt(3), sqrt(3), 1e-12)"
+        ],
+        "solution_skeleton": [
+          "write the sum to infinity and the two-term sum as equations",
+          "eliminate the first term and use the difference of two squares to isolate r squared",
+          "take both square roots of one third",
+          "recover the first term for each sign and rationalise the surds",
+          "check the modulus of each ratio against the convergence condition",
+          "decide from the sign of the ratio which series alternates"
+        ],
+        "checked_by": "tools/batch42/math_g2.py + /tmp/verify_batch42.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL1.4-701",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "SL 1.4 and AHL 1.4 (financial applications of geometric sequences and series, including annuities)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "A recurrence that adds interest and subtracts a fixed withdrawal is not a simple geometric sequence, and its closed form is found by translating to the fixed point",
+      "paper": "P2",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "required",
+      "language": null,
+      "marks": 6,
+      "difficulty": 5,
+      "challenge_mechanism": "The recurrence compounds the balance and then removes a fixed amount, so the withdrawals are themselves compounded in every later year. Treating them as a simple linear deduction produces a model that crosses the target a full year early, and the figure stops one year short of the crossing so that the answer has to be computed rather than read.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Model the balance as $P_n = 1200(1.08)^n - 60n$, compounding the opening balance each year and subtracting a flat 60 for every year that has passed, then solve the resulting inequality for $n$.",
+        "failure_point": "The 60 withdrawn at the end of a year is no longer in the account, so it does not earn interest in any later year; the withdrawals are themselves compounded, and the two operations in the recurrence do not commute. Treating them as independent overstates the balance by an amount that grows with $n$.",
+        "wrong_answer": "The year $n = 11$, from the model $1200(1.08)^n - 60n$, which gives $1990.71$ at $n = 10$ and $2137.97$ at $n = 11$; or $n = 13$, from rounding the exact threshold $13.275$ downwards when the balance at $n = 13$ is only $1973.83$."
+      },
+      "command_terms": [
+        "Show that",
+        "Find",
+        "Hence"
+      ],
+      "tags": [
+        "recurrence relation",
+        "fixed point",
+        "closed form",
+        "annuity",
+        "first crossing",
+        "model error"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A scatter plot of an account balance at the end of each year. The horizontal axis is labelled n, the number of years, and runs from 0 to 13; the vertical axis is labelled P sub n and runs from 1100 to 2150. Thirteen plotted points, for n equals 0 to n equals 12, rise steadily and flatten slightly. A dashed horizontal line is drawn at the height 2000. Every plotted point lies below that line.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"40\" y1=\"260\" x2=\"430\" y2=\"260\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"40\" y1=\"260\" x2=\"40\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"40\" y1=\"71.4286\" x2=\"430\" y2=\"71.4286\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"6 3\"/><circle cx=\"40\" cy=\"239.048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"70\" cy=\"231.505\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"100\" cy=\"223.358\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"130\" cy=\"214.56\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"160\" cy=\"205.059\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"190\" cy=\"194.797\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"220\" cy=\"183.714\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"250\" cy=\"171.744\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"280\" cy=\"158.817\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"310\" cy=\"144.856\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"340\" cy=\"129.778\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"370\" cy=\"113.493\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"400\" cy=\"95.9059\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><text x=\"40\" y=\"276\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">0</text><text x=\"190\" y=\"276\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">5</text><text x=\"340\" y=\"276\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">10</text><text x=\"32\" y=\"243.048\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">1200</text><text x=\"32\" y=\"159.238\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">1600</text><text x=\"32\" y=\"75.4286\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">2000</text><text x=\"442\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">n</text><text x=\"426\" y=\"63.4286\" text-anchor=\"end\" font-size=\"10\" fill=\"#dc2626\">2000</text><text x=\"40\" y=\"30\" text-anchor=\"start\" font-size=\"11\" fill=\"#334155\">P<tspan dy=\"3\" font-size=\"8\">n</tspan></text></g></svg>",
+        "caption": "The balance $P_n$ at the end of each year for $n = 0, 1, \\ldots, 12$, with the target balance 2000 shown as a dashed line. The plotted points all lie below the line."
+      },
+      "question": "An account holds 1200 at the start of the first year. At the end of each year interest of 8% is added to the balance and then 60 is withdrawn. Let $P_n$ be the balance, in the same units, at the end of year $n$, so that $P_0 = 1200$. The figure shows the balances for $n = 0, 1, \\ldots, 12$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "Show that the balance approaches a limiting value, and find that value."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Find",
+          "text": "Find an expression for the balance $P_n$ at the end of year $n$, in terms of $n$."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence find the smallest value of $n$ for which the balance first exceeds 2000."
+        }
+      ],
+      "answer": "**Part (a).** One year of the process is\n\n$P_{n+1} = 1.08P_n - 60$.\n\nIf the balance settles down, it settles at a value $L$ that is unchanged by one year of interest and withdrawal, so\n\n$L = 1.08L - 60$ **(M1)**,  which gives  $0.08L = 60$,  so  $L = 750$ **(A1)**.\n\nThis is a genuine limit and not merely a solution of the equation. Writing $P_n = 750 + Q_n$, the recurrence becomes $750 + Q_{n+1} = 1.08(750 + Q_n) - 60 = 810 + 1.08Q_n - 60 = 750 + 1.08Q_n$, so $Q_{n+1} = 1.08Q_n$. The deviation from 750 grows by a factor of 1.08 each year, and since $Q_0 = 1200 - 750 = 450$, the balance rises away from 750 rather than towards it. The value 750 is the level at which the withdrawals exactly consume the interest, and it is the balance the account approaches as the number of years increases, from below in this case.\n\n**Part (b).** From $Q_{n+1} = 1.08Q_n$ **(M1)** with $Q_0 = 450$, we get $Q_n = 450(1.08)^n$, and therefore\n\n$P_n = 750 + 450(1.08)^n$ **(A1)**.\n\nChecking: $P_0 = 750 + 450 = 1200$, $P_1 = 750 + 450(1.08) = 750 + 486 = 1236$, and $P_2 = 750 + 450(1.1664) = 750 + 524.88 = 1274.88$, which agree with the recurrence.\n\n**Part (c).** The condition is $750 + 450(1.08)^n > 2000$ **(M1)**, so $450(1.08)^n > 1250$ and therefore\n\n$(1.08)^n > \\frac{1250}{450} = \\frac{25}{9}$.\n\nTaking logarithms, $n > \\frac{\\ln(25/9)}{\\ln(1.08)} = \\frac{1.021651}{0.0769610} \\approx 13.275$. The smallest integer greater than this is $n = 14$. Checking the two neighbouring years, $P_{13} = 750 + 450(1.08)^{13} \\approx 750 + 1223.83 = 1973.83$, which is below 2000, while $P_{14} = 750 + 450(1.08)^{14} \\approx 750 + 1321.74 = 2071.74$, which is above it. The balance first exceeds 2000 at the end of year 14 **(A1)**.",
+      "markscheme_notes": "(a) M1 for writing the fixed-point equation $L = 1.08L - 60$ or for solving $0.08L = 60$. A1 for $L = 750$. A candidate who gives 750 with no justification scores M0 A0; the mark is for the equation, not the number.\n\n(b) M1 for the substitution $P_n = 750 + Q_n$ and the reduction to a pure geometric recurrence. A1 for $P_n = 750 + 450(1.08)^n$. Accept any equivalent form, including $P_n = 1200(1.08)^n + 750\\left(1 - (1.08)^n\\right)$.\n\n(c) M1 for reaching $1.08^n > \\frac{25}{9}$ and taking logarithms. A1 for $n = 14$; a candidate who writes 13.275 and rounds to 13 has made an error of direction, and a candidate who gives 14 with no supporting inequality scores M1 only.\n\nThe wrong answer the markscheme expects is $n = 11$, and it comes from a model in which the withdrawals are not compounded: writing $P_n = 1200(1.08)^n - 60n$ gives $1990.71$ at $n = 10$ and $2137.97$ at $n = 11$. That model is wrong because the 60 withdrawn at the end of year 1 is no longer in the account when the interest for year 2 is calculated, so each withdrawal also removes all the interest it would have earned. The correct model crosses the target three years later. A second wrong answer is $n = 13$, obtained by rounding 13.275 down; since the balance at $n = 13$ is 1973.83, below the target, that answer is refuted by the candidate's own formula.",
+      "explanation": "The recurrence $P_{n+1} = 1.08P_n - 60$ looks like a geometric sequence with something taken away, and the temptation is to treat the two operations as independent: compound the whole balance, then subtract 60 for each year. That is not what the recurrence says. It subtracts 60 and then compounds what is left, so every withdrawal also removes the interest that the withdrawn money would have earned in all the later years. The difference between the two models grows with $n$, and by year 10 it is worth about 180 units -- enough to move the crossing from year 14 to year 11.\n\nThe technique that makes the recurrence manageable is to look for the value at which nothing changes. If the balance were exactly 750, the interest for the year would be $0.08 \\times 750 = 60$, which is exactly what is withdrawn, so the balance would be reproduced. That level is the fixed point of the recurrence, and subtracting it from both sides turns the recurrence into a pure geometric one: the amount by which the balance exceeds 750 grows by 8% a year, and it is that excess, not the balance, which is a geometric sequence. Reading 750 as the account's natural level also explains why the balance is always above it here: the starting balance is 1200, which is above the fixed point, so the excess grows and the balance rises away from 750 without bound.\n\nThe figure is drawn only as far as $n = 12$. The point that crosses the dashed target line lies at $n = 14$, and plotting it would state the answer to part (c); what the figure does show is the shape of the growth and how far the balance still has to travel, which is enough to see that the answer is not near the right-hand edge of the picture.\n\nThe final part is a discrete search with a strict inequality, and the two ways to lose it are to round 13.275 down and to accept a boundary case. There is no boundary case here -- 13.275 is not an integer -- but the discipline of checking $n = 13$ and $n = 14$ against the formula is the same discipline the boundary case demands, and the markscheme asks for it.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Context: the source uses a loan or an annuity, whereas here the same recurrence describes a savings account whose balance rises, which reverses the direction of the question. Given and asked: the A-Level original gives the closed form and asks for a term, whereas here the fixed point is the first thing asked for and the closed form follows from it, so the structure of the recurrence has to be understood before it is used. Structure: the numerical search for the first crossing is separated into a third part, and the figure is supplied as data that stops short of the answer.",
+        "resource_origin": "UK A-Level Mathematics and Further Mathematics: recurrence relations with a fixed point, and annuity models in which a withdrawal is compounded",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "uk-alevel"
+      },
+      "originality": {
+        "max_similarity": 0.033,
+        "nearest_bank_id": "MATH_AAHL_P3_2008Nov_TZ0_q03",
+        "max_internal_similarity": 0.03,
+        "max_approach_similarity": 0.092,
+        "nearest_approach_id": "MATH-AHL5.8-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL1.11-701"
+      },
+      "verification": {
+        "method": "the recurrence iterated and compared with the closed form for 25 terms, and the crossing searched directly",
+        "assertions": [
+          "approx(60/0.08, 750, 1e-9)",
+          "approx(1.08*750 - 60, 750, 1e-9)",
+          "approx(750 + 450*1.08**0, 1200, 1e-9)",
+          "approx(750 + 450*1.08**1, 1236, 1e-9)",
+          "approx(750 + 450*1.08**2, 1274.88, 1e-6)",
+          "approx(1200 - 750, 450, 1e-9)",
+          "all(approx(750 + 450*1.08**(n + 1), 1.08*(750 + 450*1.08**n) - 60, 1e-6) for n in range(0, 20))",
+          "750 + 450*1.08**13 < 2000",
+          "750 + 450*1.08**14 > 2000",
+          "all(750 + 450*1.08**n < 2000 for n in range(0, 14))",
+          "approx(750 + 450*1.08**14, 2071.7371, 1e-3)",
+          "approx(750 + 450*1.08**13, 1973.8263, 1e-3)",
+          "approx(log(25/9, 1.08), 13.2748, 1e-3)",
+          "approx(1250/450, 25/9, 1e-12)",
+          "1200*1.08**10 - 60*10 <= 2000",
+          "1200*1.08**11 - 60*11 > 2000",
+          "1200*1.08**10 - 60*10 > 750 + 450*1.08**10",
+          "approx(1200*1.08**10 - 60*10 - (750 + 450*1.08**10), 269.19, 1e-2)"
+        ],
+        "solution_skeleton": [
+          "write the recurrence that describes one year of the process",
+          "solve the fixed-point equation for the balance it leaves unchanged",
+          "subtract the fixed point to reduce the recurrence to a geometric one",
+          "solve the geometric recurrence with the given opening balance",
+          "form the target inequality, rearrange it and take logarithms",
+          "test the two neighbouring whole years against the formula"
+        ],
+        "checked_by": "tools/batch42/math_g2.py + /tmp/verify_batch42.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL1.9-701",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "SL 1.9 (the binomial theorem: the expansion of $(a + b)^n$ and the general term)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "Two coefficients of a binomial expansion determine both unknowns, and eliminating one of them leaves a quadratic whose second root is not admissible",
+      "paper": "P2",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 6,
+      "difficulty": 4,
+      "challenge_mechanism": "Both the power and the multiplier are unknown, so the two coefficient conditions are two equations in two unknowns rather than a single binomial coefficient to evaluate. The natural move of spotting that 60 is the coefficient of x squared in (1 + 2x)^6 guesses the answer without proving it, and the elimination, when it is done properly, produces a quadratic with a second root that has to be rejected on two separate grounds.",
+      "difficulty_evidence": {
+        "lever_type": "variable_swap",
+        "naive_path": "Look for a power and a multiplier that fit the numbers 60 and 160, recognise that $\\binom{6}{2} = 15$ and $15 \\times 4 = 60$ so that $n = 6$ and $a = 2$, and present that pair as the answer without eliminating the second unknown.",
+        "failure_point": "Matching the two coefficients by inspection establishes that the pair $(6, 2)$ works but does not establish that it is the only pair, and it gives no route to the second root. The two conditions have to be divided to eliminate the common factor $n(n-1)a^2$, and it is that division which reveals the quadratic and its inadmissible root.",
+        "wrong_answer": "The pair $n = \\frac{10}{7}$ with $a = -14$, which satisfies both coefficient equations but has a power that is not an integer and a negative multiplier; or $n = 10$ with $a = 1$, obtained by solving $\\binom{n}{2}a^2 = 60$ for $n = 10$ with $a^2 = 4/3$ and reading $a = 1$."
+      },
+      "command_terms": [
+        "Write down",
+        "Hence",
+        "Justify"
+      ],
+      "tags": [
+        "binomial theorem",
+        "general term",
+        "coefficients",
+        "simultaneous equations",
+        "extraneous root",
+        "positive integer n"
+      ],
+      "stimulus": null,
+      "figure": null,
+      "question": "In the expansion of $(1 + ax)^n$, where $n$ is a positive integer and $a$ is a positive real constant, the coefficient of $x^2$ is 60 and the coefficient of $x^3$ is 160.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Write down",
+          "text": "Write down an expression, in terms of $n$ and $a$, for the coefficient of $x^2$ and for the coefficient of $x^3$ in this expansion."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "By dividing the two expressions, show that $a(n - 2) = 8$, and hence obtain the quadratic $7n^2 - 52n + 60 = 0$."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence find the value of $n$ and the value of $a$, justifying why the other value of $n$ that arises is rejected."
+        }
+      ],
+      "answer": "**Part (a).** The general term of the expansion is $\\binom{n}{r}(ax)^r = \\binom{n}{r}a^r x^r$, so the coefficient of $x^r$ is $\\binom{n}{r}a^r$. Therefore\n\ncoefficient of $x^2$ is $\\binom{n}{2}a^2 = \\frac{n(n-1)}{2}a^2$ **(A1)**,  and  coefficient of $x^3$ is $\\binom{n}{3}a^3 = \\frac{n(n-1)(n-2)}{6}a^3$ **(A1)**.\n\n**Part (b).** The two given facts give\n\n$\\frac{n(n-1)}{2}a^2 = 60$  and  $\\frac{n(n-1)(n-2)}{6}a^3 = 160$.\n\nDividing the second by the first **(M1)** eliminates both $n$ and $a$ from the leading factors:\n\n$\\frac{\\binom{n}{3}a^3}{\\binom{n}{2}a^2} = \\frac{(n-2)a}{3} = \\frac{160}{60} = \\frac{8}{3}$.\n\nSo $(n - 2)a = 8$, that is $a = \\frac{8}{n - 2}$.\n\nSubstituting this into the first equation, $\\frac{n(n-1)}{2} \\cdot \\frac{64}{(n-2)^2} = 60$. Multiplying through by $(n-2)^2$ and dividing by 4 gives\n\n$8n(n-1) = 15(n-2)^2$.\n\nExpanding both sides, $8n^2 - 8n = 15n^2 - 60n + 60$, so $7n^2 - 52n + 60 = 0$ **(A1)**.\n\n**Part (c).** The discriminant **(M1)** is $52^2 - 4 \\times 7 \\times 60 = 2704 - 1680 = 1024$, and $\\sqrt{1024} = 32$, so\n\n$n = \\frac{52 \\pm 32}{14}$, giving $n = \\frac{84}{14} = 6$ or $n = \\frac{20}{14} = \\frac{10}{7}$.\n\nThe second value is rejected twice over. It is not an integer, and $n$ is given as a positive integer; and substituting it into $a = \\frac{8}{n-2}$ gives $a = \\frac{8}{-4/7} = -14$, which is negative, while $a$ is given as a positive real constant. So $n = 6$, and then $a = \\frac{8}{6 - 2} = 2$ **(A1)**.\n\nChecking, $(1 + 2x)^6$ has coefficient of $x^2$ equal to $\\binom{6}{2} \\times 4 = 15 \\times 4 = 60$ and coefficient of $x^3$ equal to $\\binom{6}{3} \\times 8 = 20 \\times 8 = 160$, as required. The full sequence of coefficients of $(1 + 2x)^6$ is $1, 12, 60, 160, 240, 192, 64$, and the two values that were given are the third and fourth entries. Their quotient is $\\frac{160}{60} = \\frac{8}{3}$, which is the number the division step produced, and that quotient does not involve $a$ at all, because the multiplier $a$ appears once more in the coefficient of $x^3$ than in the coefficient of $x^2$ and the two occurrences cancel.",
+      "markscheme_notes": "(a) A1 for the coefficient of $x^2$, A1 for the coefficient of $x^3$. Accept $\\binom{n}{2}a^2$ and $\\binom{n}{3}a^3$ without the factorials written out. A candidate who writes the general term as $\\binom{n}{r}a^r x^r$ and then quotes the two coefficients scores both marks.\n\n(b) M1 for dividing the two equations to eliminate the common factor, and A1 for reaching $a(n - 2) = 8$ and then the quadratic $7n^2 - 52n + 60 = 0$.\n\n(c) M1 for solving the quadratic and listing both roots. A1 for $n = 6$ and $a = 2$ with the root $\\frac{10}{7}$ rejected. A candidate who guesses $n = 6$ and $a = 2$ from the numbers 60 and 160 and verifies them scores the verification mark at most; the elimination marks require the algebra.\n\nThe wrong answer the markscheme expects is $n = 6$ with no rejection, or $n = \\frac{10}{7}$ with $a = -14$. The second is the more interesting failure, because it satisfies the two coefficient equations as written and is excluded only by the stated conditions on $n$ and $a$: a candidate who checks the coefficient equations alone will find that both roots work, and the markscheme requires the rejection to be on the stated grounds. A third wrong answer is $n = 10$ or $n = 12$, from solving $\\binom{n}{2} = 60$ or $\\binom{n}{3} = 160$ directly, which ignores the factor $a^r$.",
+      "explanation": "The item is a simultaneous-equations problem wearing binomial clothing. Because the multiplier $a$ appears in the expansion as well as the power $n$, the two coefficient conditions each involve both unknowns, and neither can be read off on its own. That is what makes the two equations worth dividing: the binomial coefficients $\\binom{n}{2}$ and $\\binom{n}{3}$ differ by a factor of $(n-2)/3$, so the quotient of the two given coefficients involves $n$ and $a$ but not their product, and the first power of each unknown is all that remains. Dividing is what converts a problem in two unknowns into one in a single combination, $a(n-2)$.\n\nOnce $a$ is expressed in terms of $n$, the first equation becomes a quadratic in $n$. The quadratic is genuine -- both roots satisfy the algebra -- and the reason one of them is rejected is not algebraic at all. The question states that $n$ is a positive integer and that $a$ is positive, and the root $\\frac{10}{7}$ fails both conditions: it is not an integer, and the value of $a$ it produces is $-14$. A candidate who works only from the two coefficient equations has no way to choose between the roots, and the second condition on $a$ is there to make the choice determined even for a candidate who forgets that $n$ must be a whole number.\n\nThe check is worth doing and is quick. Setting $n = 6$ and $a = 2$ gives $\\binom{6}{2} \\times 4 = 60$ and $\\binom{6}{3} \\times 8 = 160$, so the two conditions hold. The corresponding check for the rejected root is what exposes it: $a = -14$ contradicts the statement that $a$ is positive, and the expansion $(1 - 14x)^{10/7}$ is not a polynomial at all, since the power is not a positive integer. That last observation is the cleanest way to see why the root cannot be admitted.\n\nNo figure is supplied. A picture of the coefficient sequence would have to show the row $1, 12, 60, 160, \\ldots$ of $(1+2x)^6$, and those are exactly the two numbers the candidate is asked to work from; drawing them would replace the elimination with a lookup.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Structure: the Chinese original is a single request for the two unknowns, whereas here the coefficients are asked for as expressions first and the elimination is separated into a second part, which is the IB short-response shape. Given and asked: the item states explicitly that $n$ is a positive integer and $a$ positive, so that the rejection of the second root has two independent grounds rather than resting on the integrality of $n$ alone. Reasoning chain: the verification of the accepted pair against the original conditions is required in the answer, which the source omits.",
+        "resource_origin": "Chinese senior-secondary (高考) binomial theorem questions: two coefficients of $(1 + ax)^n$ given, with both the power and the multiplier to be found",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "china-gaokao"
+      },
+      "originality": {
+        "max_similarity": 0.04,
+        "nearest_bank_id": "MATH_AAHL_P1_2023Nov_TZ1_q05",
+        "max_internal_similarity": 0.026,
+        "max_approach_similarity": 0.243,
+        "nearest_approach_id": "MATH-AHL1.9-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL1.9-001"
+      },
+      "verification": {
+        "method": "the quadratic re-derived from the two coefficient equations and both roots substituted back",
+        "assertions": [
+          "approx(comb(6, 2)*2**2, 60, 1e-12)",
+          "approx(comb(6, 3)*2**3, 160, 1e-12)",
+          "approx(comb(6, 2), 15, 1e-12)",
+          "approx(comb(6, 3), 20, 1e-12)",
+          "approx(160/60, 8/3, 1e-12)",
+          "approx(52**2 - 4*7*60, 1024, 1e-12)",
+          "approx(sqrt(1024), 32, 1e-12)",
+          "approx((52 + 32)/14, 6, 1e-12)",
+          "approx((52 - 32)/14, 10/7, 1e-12)",
+          "approx(7*6**2 - 52*6 + 60, 0, 1e-12)",
+          "approx(7*(10/7)**2 - 52*(10/7) + 60, 0, 1e-9)",
+          "approx(8/(6 - 2), 2, 1e-12)",
+          "approx(8/(10/7 - 2), -14, 1e-12)",
+          "not approx(10/7, round(10/7), 1e-12)",
+          "approx(6*(6 - 1)/2*2**2, 60, 1e-12)",
+          "approx(6*(6 - 1)*(6 - 2)/6*2**3, 160, 1e-12)",
+          "approx(comb(6, 0)*2**0, 1, 1e-12)",
+          "approx(comb(6, 1)*2**1, 12, 1e-12)",
+          "approx(comb(6, 4)*2**4, 240, 1e-12)",
+          "approx(comb(6, 5)*2**5, 192, 1e-12)",
+          "approx(comb(6, 6)*2**6, 64, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "write the general term of the expansion and read off a coefficient",
+          "form the two equations from the two given coefficients",
+          "divide the equations to cancel the shared factor in n and a",
+          "substitute the multiplier back to obtain a quadratic in the power",
+          "solve the quadratic and list both roots",
+          "reject the non-integer root and verify the accepted pair"
+        ],
+        "checked_by": "tools/batch42/math_g2.py + /tmp/verify_batch42.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL1.5-701",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "SL 1.5 (laws of exponents and logarithms) with SL 1.7 (change of base and solving exponential equations)",
+      "topic": "Topic 1: Number and algebra",
+      "subtopic": "An exponential equation in which the exponent itself contains a logarithm is reduced to a quadratic by writing every quantity as a power of the same base",
+      "paper": "P2",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 6,
+      "difficulty": 4,
+      "challenge_mechanism": "The unknown appears both in the base and in the exponent, so no single logarithmic law applies directly and taking logarithms of both sides leaves a product of two different logarithms. Writing the base itself as a power of two turns the left side into a perfect square in the logarithm and the right side into a power whose exponent is linear, and the equation becomes quadratic.",
+      "difficulty_evidence": {
+        "lever_type": "non_governing_variable",
+        "naive_path": "Take logarithms of both sides of $x^{\\log_2 x} = 8x^2$ in an arbitrary base, such as base 10, and try to separate the resulting expression $(\\log_2 x)(\\log_{10} x) = \\log_{10} 8 + 2\\log_{10} x$ into terms in a single unknown.",
+        "failure_point": "The base of the logarithm is the variable that governs the reduction, and taking logs in a base unrelated to the one already present leaves a product of two logarithms in different bases. Choosing base 2 instead turns the left side into a power of a power and the right side into a power whose exponent is linear in the same unknown.",
+        "wrong_answer": "The single solution $x = 8$, obtained by discarding $t = -1$ on the false grounds that a logarithm cannot be negative; or the values $x = 2$ and $x = -3$, reported from the roots of the quadratic without converting back from $t$ to $x$."
+      },
+      "command_terms": [
+        "Show that",
+        "Hence",
+        "Solve"
+      ],
+      "tags": [
+        "exponential equation",
+        "logarithms",
+        "substitution",
+        "change of base",
+        "two roots",
+        "exact form"
+      ],
+      "stimulus": null,
+      "figure": null,
+      "question": "Consider the equation $x^{\\log_2 x} = 8x^2$, where $x > 0$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 2,
+          "command_term": "Show that",
+          "text": "By substituting $x = 2^t$, show that the left-hand side of the given equation can be written as $2^{t^2}$."
+        },
+        {
+          "label": "b",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence show that the equation reduces to the quadratic $t^2 - 2t - 3 = 0$, and solve it for $t$."
+        },
+        {
+          "label": "c",
+          "marks": 2,
+          "command_term": "Hence",
+          "text": "Hence find the values of $x$ that satisfy the original equation, and explain why both are admissible."
+        }
+      ],
+      "answer": "**Part (a).** Put $t = \\log_2 x$ **(M1)**, so that $x = 2^t$. The left-hand side becomes\n\n$x^{\\log_2 x} = (2^t)^t = 2^{t^2}$ **(A1)**,\n\nusing the law $(2^t)^t = 2^{t \\times t}$.\n\n**Part (b).** For the right-hand side **(M1)**, write every factor as a power of 2: $8 = 2^3$ and $x^2 = (2^t)^2 = 2^{2t}$, so\n\n$8x^2 = 2^3 \\times 2^{2t} = 2^{3 + 2t}$.\n\nThe equation $x^{\\log_2 x} = 8x^2$ therefore reads $2^{t^2} = 2^{3 + 2t}$. Because the function $2^u$ is strictly increasing, equal powers of 2 have equal exponents, so\n\n$t^2 = 3 + 2t$,  that is  $t^2 - 2t - 3 = 0$.\n\nFactorising, $(t - 3)(t + 1) = 0$, so $t = 3$ or $t = -1$ **(A1)**. (The discriminant is $4 + 12 = 16$, whose square root is 4, and $t = \\frac{2 \\pm 4}{2}$, which gives the same two values.)\n\n**Part (c).** Converting back **(M1)** with $x = 2^t$:\n\nfor $t = 3$, $x = 2^3 = 8$;\n\nfor $t = -1$, $x = 2^{-1} = \\frac{1}{2}$.\n\nBoth values are admissible because the equation was stated for $x > 0$, and both $2^3$ and $2^{-1}$ are positive. Checking each in the original equation: for $x = 8$, $\\log_2 8 = 3$ and $8^3 = 512$, while $8 \\times 8^2 = 8 \\times 64 = 512$; for $x = \\frac{1}{2}$, $\\log_2 \\frac{1}{2} = -1$ and $\\left(\\frac{1}{2}\\right)^{-1} = 2$, while $8 \\times \\left(\\frac{1}{2}\\right)^2 = 8 \\times \\frac{1}{4} = 2$. Both solutions are therefore correct, and the answer is $x = 8$ or $x = \\frac{1}{2}$ **(A1)**.\n\nThe substitution is a one-to-one correspondence between the positive real numbers and the real numbers: every $x > 0$ has exactly one value of $t = \\log_2 x$, and every real $t$ gives exactly one positive value $x = 2^t$. Nothing is lost or duplicated in passing between the two variables, so the two roots of $t^2 - 2t - 3 = 0$ correspond to exactly two solutions of the original equation, and no further checking for lost or spurious solutions is needed.",
+      "markscheme_notes": "(a) M1 for substituting $x = 2^t$ (equivalently $t = \\log_2 x$), A1 for obtaining $x^{\\log_2 x} = 2^{t^2}$. A candidate who writes $(2^t)^t$ but does not simplify it to $2^{t^2}$ scores M1 only.\n\n(b) M1 for writing $8x^2$ as $2^{3 + 2t}$ and equating exponents to reach $t^2 - 2t - 3 = 0$, with the injectivity of $2^u$ stated or implied; A1 for solving the quadratic to $t = 3$ and $t = -1$. A candidate who writes $t^2 = 3 + 2t$ directly and rearranges scores M1.\n\n(c) M1 for converting both roots with $x = 2^t$ to give $x = 8$ and $x = \\frac{1}{2}$, A1 for justifying both as admissible, with a substitution check or the observation that both are positive. A candidate who gives only $x = 8$ scores M1 A0.\n\nThe commonest wrong answer is $x = 8$ alone, and it comes from discarding $t = -1$ on the grounds that a logarithm cannot be negative. That is a confusion between the logarithm and its argument: $\\log_2 x = -1$ is perfectly legitimate, because it says only that $x = 2^{-1} = \\frac{1}{2}$, which is positive. A second wrong answer is $x = 2$ or $x = -3$, produced by forgetting to convert from $t$ back to $x$ and reporting the values of $t$ themselves. A third is $x = 8$ and $x = \\frac{1}{8}$, from misreading the exponent as $-3$ instead of $-1$.",
+      "explanation": "The obstacle in this equation is that the unknown appears twice in incompatible positions: once as the base of the power and once inside the exponent, through $\\log_2 x$. No single logarithmic law removes both, and taking $\\log_2$ of both sides immediately produces the product $(\\log_2 x)(\\log_2 x)$ on the left, which looks worse rather than better. The substitution $x = 2^t$ is what makes the two appearances compatible, because it expresses both of them in the single variable $t$.\n\nThe reason the substitution works is worth stating clearly. Writing the base as a power of 2 makes the left-hand side a power of a power, $(2^t)^t = 2^{t^2}$, and the right-hand side becomes $2^{3+2t}$ once $8$ and $x^2$ are also written as powers of 2. Both sides are then powers of the same base, and since $2^u$ takes each positive value exactly once, the exponents can simply be equated. That step is the whole of the method, and it depends on choosing base 2, which is the base named in the logarithm rather than an arbitrary one.\n\nThe quadratic that results has two roots, and both of them are genuine. The trap is the one that catches candidates in every equation involving logarithms: a negative value of $t$ looks illegitimate, and it is not. The condition $x > 0$ restricts the argument of the logarithm, not its value, and $t = -1$ simply says $x = \\frac{1}{2}$. Checking the second solution in the original equation is quick and settles the matter: the left-hand side is $\\left(\\frac{1}{2}\\right)^{-1} = 2$ and the right-hand side is $8 \\times \\frac{1}{4} = 2$.\n\nThe other error worth naming is stopping at the values of $t$. Because the substitution was introduced to solve a problem in $x$, the roots of the quadratic are an intermediate step and not the answer; reporting $t = 3$ or $t = -1$ as the solutions leaves the question unanswered.\n\nNo figure is supplied. The natural picture, the two curves $y = x^{\\log_2 x}$ and $y = 8x^2$, would show their two intersections at $x = \\frac{1}{2}$ and $x = 8$, which are exactly the values the candidate is asked to find.",
+      "provenance": {
+        "inspired_by": "adapted",
+        "adaptation": "Three changes. Structure: the substitution is given in the stem and the reduction is the first part, whereas the Chinese original supplies neither and expects the substitution to be found, so the IB item has a gentler opening and a sharper final demand. Given and asked: the item asks for both roots in exact form and for their admissibility to be justified, which the source leaves to the marker. Context: the condition $x > 0$ is stated explicitly in the stem, which makes the rejection of the negative value of the substituted variable a decision the candidate has to make deliberately.",
+        "resource_origin": "Chinese senior-secondary (高考) exponential and logarithmic equations: an unknown in both the base and the exponent, solved by writing everything as powers of a common base",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "china-gaokao"
+      },
+      "originality": {
+        "max_similarity": 0.013,
+        "nearest_bank_id": "MA_HL_topic_Topic2_HL-paper2_q82",
+        "max_internal_similarity": 0.007,
+        "max_approach_similarity": 0.141,
+        "nearest_approach_id": "MATH-AHL3.10-301",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/Topic 2",
+        "nearest_internal_id": "MATH-AHL2.7-001"
+      },
+      "verification": {
+        "method": "both solutions substituted into the original equation, and the reduction checked against the quadratic",
+        "assertions": [
+          "approx(8**3, 512, 1e-9)",
+          "approx(8*8**2, 512, 1e-9)",
+          "approx(0.5**(-1), 2, 1e-12)",
+          "approx(8*0.5**2, 2, 1e-12)",
+          "approx(log(8, 2), 3, 1e-12)",
+          "approx(log(0.5, 2), -1, 1e-12)",
+          "approx(3**2 - 2*3 - 3, 0, 1e-12)",
+          "approx((-1)**2 - 2*(-1) - 3, 0, 1e-12)",
+          "approx(2**(3**2), 512, 1e-9)",
+          "approx(2**(3 + 2*3), 512, 1e-9)",
+          "approx(2**((-1)**2), 2, 1e-12)",
+          "approx(2**(3 + 2*(-1)), 2, 1e-12)",
+          "approx(2**3, 8, 1e-12)",
+          "approx(2**(-1), 0.5, 1e-12)",
+          "approx(4 + 12, 16, 1e-12)",
+          "approx((2 + 4)/2, 3, 1e-12)",
+          "approx((2 - 4)/2, -1, 1e-12)",
+          "8 > 0",
+          "0.5 > 0"
+        ],
+        "solution_skeleton": [
+          "substitute x equals two to the t to express both appearances of x",
+          "rewrite the left-hand side as a power of a power",
+          "express eight and x squared as powers of two and equate the exponents",
+          "rearrange into the quadratic t squared minus two t minus three equals zero",
+          "factorise to find both roots t equals three and t equals minus one",
+          "convert each root back to a value of x and check both in the original equation"
+        ],
+        "checked_by": "tools/batch42/math_g2.py + /tmp/verify_batch42.py",
+        "status": "verified"
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    }
+  ]
+}

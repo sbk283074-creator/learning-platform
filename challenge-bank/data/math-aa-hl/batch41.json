@@ -1,0 +1,658 @@
+{
+  "questions": [
+    {
+      "id": "MATH-AHL5.15-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.15 (derivatives of arcsin x, arccos x and arctan x)",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "AHL 5.15 Differentiating an inverse trigonometric function of a rational argument, where the chain rule leaves a factor of the square root of x squared and the derivative therefore changes sign at the origin",
+      "paper": "P2",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "Differentiating f(x) = arcsin((1 - x^2)/(1 + x^2)) by the chain rule leaves the factor sqrt(x^2) in a denominator, and sqrt(x^2) is the modulus of x, not x. The derivative is therefore -2/(1 + x^2) to the right of the origin and +2/(1 + x^2) to the left, and f has a cusp at the origin where it is not differentiable at all.",
+      "difficulty_evidence": {
+        "lever_type": "implicit_dependence",
+        "naive_path": "Apply the derivative of arcsin and the quotient rule, simplify 1 - u squared to a perfect square, take its square root as x, cancel, and report a single derivative formula valid for every x.",
+        "failure_point": "The square root of 4x^2 over (1 + x^2)^2 is 2|x| over (1 + x^2), not 2x over (1 + x^2). The modulus is forced by the definition of the square root and it is invisible in the algebra unless the candidate looks for it, so the sign of the derivative is wrong for half the domain.",
+        "wrong_answer": "f'(x) = -2/(1 + x^2) for every x, including x = 0, where it gives f'(0) = -2 even though the graph shows a maximum there and an even function must have an odd derivative."
+      },
+      "command_terms": [
+        "Show that",
+        "Determine",
+        "Explain",
+        "Justify"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The graph of arcsin of (1 - x squared) over (1 + x squared) beside the graph of its derivative\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"58\" y1=\"152.909\" x2=\"308\" y2=\"152.909\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"183\" y1=\"242\" x2=\"183\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"58.0,226.6 59.0,226.4 60.1,226.3 61.1,226.1 62.2,225.9 63.2,225.8 64.2,225.6 65.3,225.4 66.3,225.2 67.4,225.0 68.4,224.8 69.5,224.6 70.5,224.5 71.5,224.3 72.6,224.1 73.6,223.8 74.7,223.6 75.7,223.4 76.8,223.2 77.8,223.0 78.8,222.8 79.9,222.5 80.9,222.3 82.0,222.1 83.0,221.8 84.0,221.6 85.1,221.3 86.1,221.0 87.2,220.8 88.2,220.5 89.2,220.2 90.3,219.9 91.3,219.7 92.4,219.4 93.4,219.1 94.5,218.8 95.5,218.4 96.5,218.1 97.6,217.8 98.6,217.4 99.7,217.1 100.7,216.8 101.8,216.4 102.8,216.0 103.8,215.6 104.9,215.2 105.9,214.8 107.0,214.4 108.0,214.0 109.0,213.6 110.1,213.1 111.1,212.7 112.2,212.2 113.2,211.7 114.2,211.3 115.3,210.7 116.3,210.2 117.4,209.7 118.4,209.1 119.5,208.6 120.5,208.0 121.5,207.4 122.6,206.8 123.6,206.1 124.7,205.5 125.7,204.8 126.8,204.1 127.8,203.3 128.8,202.6 129.9,201.8 130.9,201.0 132.0,200.2 133.0,199.3 134.0,198.4 135.1,197.5 136.1,196.5 137.2,195.5 138.2,194.5 139.2,193.4 140.3,192.3 141.3,191.1 142.4,189.9 143.4,188.7 144.5,187.3 145.5,186.0 146.5,184.5 147.6,183.0 148.6,181.5 149.7,179.9 150.7,178.1 151.8,176.4 152.8,174.5 153.8,172.5 154.9,170.5 155.9,168.3 157.0,166.1 158.0,163.7 159.0,161.2 160.1,158.6 161.1,155.8 162.2,152.9 163.2,149.9 164.2,146.7 165.3,143.3 166.3,139.8 167.4,136.1 168.4,132.2 169.5,128.1 170.5,123.8 171.5,119.3 172.6,114.7 173.6,109.8 174.7,104.8 175.7,99.6 176.8,94.2 177.8,88.7 178.8,83.1 179.9,77.3 180.9,71.5 182.0,65.5 183.0,59.6 184.0,65.5 185.1,71.5 186.1,77.3 187.2,83.1 188.2,88.7 189.2,94.2 190.3,99.6 191.3,104.8 192.4,109.8 193.4,114.7 194.5,119.3 195.5,123.8 196.5,128.1 197.6,132.2 198.6,136.1 199.7,139.8 200.7,143.3 201.8,146.7 202.8,149.9 203.8,152.9 204.9,155.8 205.9,158.6 207.0,161.2 208.0,163.7 209.0,166.1 210.1,168.3 211.1,170.5 212.2,172.5 213.2,174.5 214.2,176.4 215.3,178.1 216.3,179.9 217.4,181.5 218.4,183.0 219.5,184.5 220.5,186.0 221.5,187.3 222.6,188.7 223.6,189.9 224.7,191.1 225.7,192.3 226.7,193.4 227.8,194.5 228.8,195.5 229.9,196.5 230.9,197.5 232.0,198.4 233.0,199.3 234.0,200.2 235.1,201.0 236.1,201.8 237.2,202.6 238.2,203.3 239.3,204.1 240.3,204.8 241.3,205.5 242.4,206.1 243.4,206.8 244.5,207.4 245.5,208.0 246.5,208.6 247.6,209.1 248.6,209.7 249.7,210.2 250.7,210.7 251.8,211.3 252.8,211.7 253.8,212.2 254.9,212.7 255.9,213.1 257.0,213.6 258.0,214.0 259.0,214.4 260.1,214.8 261.1,215.2 262.2,215.6 263.2,216.0 264.2,216.4 265.3,216.8 266.3,217.1 267.4,217.4 268.4,217.8 269.5,218.1 270.5,218.4 271.5,218.8 272.6,219.1 273.6,219.4 274.7,219.7 275.7,219.9 276.8,220.2 277.8,220.5 278.8,220.8 279.9,221.0 280.9,221.3 282.0,221.6 283.0,221.8 284.0,222.1 285.1,222.3 286.1,222.5 287.2,222.8 288.2,223.0 289.2,223.2 290.3,223.4 291.3,223.6 292.4,223.8 293.4,224.1 294.5,224.3 295.5,224.5 296.5,224.6 297.6,224.8 298.6,225.0 299.7,225.2 300.7,225.4 301.8,225.6 302.8,225.8 303.8,225.9 304.9,226.1 305.9,226.3 307.0,226.4 308.0,226.6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.9\"/><circle cx=\"183\" cy=\"59.6133\" r=\"3.4\" fill=\"#b91c1c\" stroke=\"#b91c1c\" stroke-width=\"0\"/><text x=\"197\" y=\"51.6133\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#b91c1c\">cusp at the origin</text><text x=\"295.5\" y=\"212.454\" text-anchor=\"end\" font-size=\"10\" fill=\"#2563eb\">y = f(x)</text><text x=\"183\" y=\"288\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">f: domain all real x</text><line x1=\"400\" y1=\"144\" x2=\"650\" y2=\"144\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"525\" y1=\"242\" x2=\"525\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"400.0,141.8 401.0,141.8 402.1,141.7 403.1,141.7 404.2,141.6 405.2,141.6 406.2,141.6 407.3,141.5 408.3,141.5 409.4,141.4 410.4,141.4 411.5,141.3 412.5,141.3 413.5,141.2 414.6,141.2 415.6,141.1 416.7,141.1 417.7,141.0 418.8,141.0 419.8,140.9 420.8,140.9 421.9,140.8 422.9,140.7 424.0,140.7 425.0,140.6 426.0,140.5 427.1,140.5 428.1,140.4 429.2,140.3 430.2,140.2 431.2,140.2 432.3,140.1 433.3,140.0 434.4,139.9 435.4,139.8 436.5,139.7 437.5,139.6 438.5,139.5 439.6,139.4 440.6,139.3 441.7,139.2 442.7,139.1 443.8,139.0 444.8,138.8 445.8,138.7 446.9,138.6 447.9,138.4 449.0,138.3 450.0,138.1 451.0,138.0 452.1,137.8 453.1,137.7 454.2,137.5 455.2,137.3 456.2,137.1 457.3,136.9 458.3,136.7 459.4,136.5 460.4,136.3 461.5,136.1 462.5,135.8 463.5,135.6 464.6,135.3 465.6,135.0 466.7,134.8 467.7,134.5 468.8,134.1 469.8,133.8 470.8,133.5 471.9,133.1 472.9,132.7 474.0,132.3 475.0,131.9 476.0,131.5 477.1,131.0 478.1,130.5 479.2,130.0 480.2,129.5 481.2,128.9 482.3,128.3 483.3,127.7 484.4,127.0 485.4,126.3 486.5,125.5 487.5,124.7 488.5,123.9 489.6,123.0 490.6,122.1 491.7,121.1 492.7,120.0 493.8,118.9 494.8,117.7 495.8,116.4 496.9,115.1 497.9,113.6 499.0,112.1 500.0,110.5 501.0,108.8 502.1,107.0 503.1,105.2 504.2,103.2 505.2,101.1 506.2,98.9 507.3,96.6 508.3,94.2 509.4,91.7 510.4,89.2 511.5,86.6 512.5,84.0 513.5,81.3 514.6,78.7 515.6,76.1 516.7,73.6 517.7,71.2 518.8,69.1 519.8,67.1 520.8,65.5 521.9,64.1 522.9,63.1 524.0,62.5\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.9\"/><polyline points=\"526.0,225.5 527.1,224.9 528.1,223.9 529.2,222.5 530.2,220.9 531.2,218.9 532.3,216.8 533.3,214.4 534.4,211.9 535.4,209.3 536.5,206.7 537.5,204.0 538.5,201.4 539.6,198.8 540.6,196.3 541.7,193.8 542.7,191.4 543.8,189.1 544.8,186.9 545.8,184.8 546.9,182.8 547.9,181.0 549.0,179.2 550.0,177.5 551.0,175.9 552.1,174.4 553.1,172.9 554.2,171.6 555.2,170.3 556.2,169.1 557.3,168.0 558.3,166.9 559.4,165.9 560.4,165.0 561.5,164.1 562.5,163.3 563.5,162.5 564.6,161.7 565.6,161.0 566.7,160.3 567.7,159.7 568.8,159.1 569.8,158.5 570.8,158.0 571.9,157.5 572.9,157.0 574.0,156.5 575.0,156.1 576.0,155.7 577.1,155.3 578.1,154.9 579.2,154.5 580.2,154.2 581.2,153.9 582.3,153.5 583.3,153.2 584.4,153.0 585.4,152.7 586.5,152.4 587.5,152.2 588.5,151.9 589.6,151.7 590.6,151.5 591.7,151.3 592.7,151.1 593.8,150.9 594.8,150.7 595.8,150.5 596.9,150.3 597.9,150.2 599.0,150.0 600.0,149.9 601.0,149.7 602.1,149.6 603.1,149.4 604.2,149.3 605.2,149.2 606.2,149.0 607.3,148.9 608.3,148.8 609.4,148.7 610.4,148.6 611.5,148.5 612.5,148.4 613.5,148.3 614.6,148.2 615.6,148.1 616.7,148.0 617.7,147.9 618.8,147.8 619.8,147.8 620.8,147.7 621.9,147.6 622.9,147.5 624.0,147.5 625.0,147.4 626.0,147.3 627.1,147.3 628.1,147.2 629.2,147.1 630.2,147.1 631.2,147.0 632.3,147.0 633.3,146.9 634.4,146.9 635.4,146.8 636.5,146.8 637.5,146.7 638.5,146.7 639.6,146.6 640.6,146.6 641.7,146.5 642.7,146.5 643.8,146.4 644.8,146.4 645.8,146.4 646.9,146.3 647.9,146.3 649.0,146.2 650.0,146.2\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.9\"/><circle cx=\"525\" cy=\"62.3333\" r=\"3.2\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.4\"/><circle cx=\"525\" cy=\"225.667\" r=\"3.2\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.4\"/><text x=\"429.167\" y=\"156.315\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#047857\">derivative is positive here</text><text x=\"620.833\" y=\"137.685\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#047857\">and negative here</text><text x=\"525\" y=\"288\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">f ': two branches, no value at 0</text><line x1=\"525\" y1=\"62.3333\" x2=\"525\" y2=\"225.667\" stroke=\"#b91c1c\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/></g></svg>",
+        "caption": "Left: the graph of f, with a cusp at the origin. Right: the graph of f', whose two branches do not meet."
+      },
+      "question": "Let $f(x) = \\\\arcsin\\\\left(\\\\frac{1 - x^2}{1 + x^2}\\\\right)$, where $\\\\arcsin$ takes values in $\\\\left[-\\\\frac{\\\\pi}{2}, \\\\frac{\\\\pi}{2}\\\\right]$. The figure shows the graph of $f$ and the graph of its derivative.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the domain of $f$ is the whole of $\\\\mathbb{R}$, that $f$ is an even function, and that $f(0) = \\\\frac{\\\\pi}{2}$."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that, for $x \\\\ge 0$, $f(x) = \\\\frac{\\\\pi}{2} - 2\\\\arctan x$, and hence write down a comparable expression for $f(x)$ valid for $x \\\\le 0$."
+        },
+        {
+          "label": "c",
+          "marks": 5,
+          "command_term": "Determine",
+          "text": "Determine $f'(x)$ for $x \\\\ne 0$, giving your answer separately for $x > 0$ and for $x < 0$. Hence determine, with a reason, whether $f$ is differentiable at $x = 0$."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Justify",
+          "text": "A candidate obtains $f'(x) = \\\\frac{-2}{1 + x^2}$ for every real $x$. Justify, without differentiating again, why this answer must be wrong, and state the correct derivative for $x < 0$."
+        }
+      ],
+      "answer": "**(a)** For every real $x$ the number $1 + x^2$ is positive and $|1 - x^2| \\\\le 1 + x^2$, so the argument of the inverse sine always lies in $[-1, 1]$ and the domain is $\\\\mathbb{R}$ (A1). Replacing $x$ by $-x$ leaves $x^2$ unchanged, so the argument is unchanged and $f(-x) = f(x)$: the function is even (A1). Finally $f(0) = \\\\arcsin(1) = \\\\frac{\\\\pi}{2}$ (A1).\\\\n\\\\n**(b)** Put $x = \\\\tan t$ with $t \\\\in \\\\left[0, \\\\frac{\\\\pi}{2}\\\\right)$, so that $t = \\\\arctan x$. Then $$\\\\frac{1 - x^2}{1 + x^2} = \\\\frac{1 - \\\\tan^2 t}{1 + \\\\tan^2 t} = \\\\cos 2t,$$ using $1 + \\\\tan^2 t = \\\\sec^2 t$ and $\\\\cos 2t = \\\\cos^2 t - \\\\sin^2 t$ (M1). Since $\\\\cos 2t = \\\\sin\\\\left(\\\\frac{\\\\pi}{2} - 2t\\\\right)$ and $\\\\frac{\\\\pi}{2} - 2t \\\\in \\\\left(-\\\\frac{\\\\pi}{2}, \\\\frac{\\\\pi}{2}\\\\right]$ for $t$ in this range, the inverse sine returns the angle itself (M1), so $f(x) = \\\\frac{\\\\pi}{2} - 2t = \\\\frac{\\\\pi}{2} - 2\\\\arctan x$ (A1). Because $f$ is even and $\\\\arctan$ is odd, the same argument for $x \\\\le 0$ gives $f(x) = \\\\frac{\\\\pi}{2} + 2\\\\arctan x$, so that in full $f(x) = \\\\frac{\\\\pi}{2} - 2|\\\\arctan x|$ (A1).\\\\n\\\\n**(c)** For $x > 0$ the absolute value is redundant and $f'(x) = -\\\\frac{2}{1 + x^2}$ (A1). For $x < 0$ we have $|\\\\arctan x| = -\\\\arctan x$, so $f'(x) = +\\\\frac{2}{1 + x^2}$ (A1). Equivalently $f'(x) = -\\\\frac{2\\\\,\\\\mathrm{sgn}(x)}{1 + x^2}$ for $x \\\\ne 0$ (A1). At the origin the two one-sided derivatives are $\\\\lim_{h \\\\to 0^+} \\\\frac{f(h) - f(0)}{h} = -2$ and $\\\\lim_{h \\\\to 0^-} \\\\frac{f(h) - f(0)}{h} = +2$ (M1); they disagree, so $f$ is not differentiable at $x = 0$ (A1). The graph confirms it: the left panel has a corner at its maximum.\\\\n\\\\n**(d)** Two independent checks refute the candidate's answer without any further differentiation. First, $f$ is even, so wherever $f'$ exists it must satisfy $f'(-x) = -f'(x)$: an even function has an odd derivative (R1). The expression $\\\\frac{-2}{1 + x^2}$ is even, not odd, so it cannot be correct (A1). Second, $f(0) = \\\\frac{\\\\pi}{2}$ and $f(x) \\\\le \\\\frac{\\\\pi}{2}$ for every $x$, so the origin is a maximum; a derivative of $-2$ there is impossible (A1). The correct derivative for $x < 0$ is $f'(x) = \\\\frac{2}{1 + x^2}$ (A1).\\n\\nThe candidate's algebra is right up to the step where the square root of $4x^2$ is taken as $2x$; it is $2|x|$, and that single character is the whole question.",
+      "markscheme_notes": "In (a) accept a statement that the argument lies in $[-1, 1]$ supported by $|1 - x^2| \\\\le 1 + x^2$; do not award the mark for a bare claim that the domain is all real numbers.\\\\n\\\\nIn (b) the substitution $x = \\\\tan t$ is the expected route, but any correct derivation earns the marks; a candidate who differentiates both sides of the claimed identity to verify it has not proved it and should be told so. The second mark is for handling the range of the inverse sine explicitly, which is where most scripts fail.\\\\n\\\\nIn (c) award the two formula marks independently. A candidate who gives only the $x > 0$ branch forfeits the second. For the differentiability conclusion, require the two one-sided limits; 'the graph has a corner' alone earns no mark here, though it may be condoned if the candidate also computes one limit.\\\\n\\\\nIn (d) either of the two checks earns full marks; both are given for completeness. Do not penalise a candidate who reaches the correct derivative for $x < 0$ by differentiating the closed form again. Apply follow-through: a candidate who consistently forgets the modulus throughout the item loses it once only, in (d).\\\\n\\\\nA candidate who writes $\\\\sqrt{x^2} = \\\\pm x$ should be told that the symbol denotes the non-negative root, so $\\\\pm$ is not available; this is worth saying once, on the script, because it is the single error the whole item is built around.\\\\n\\\\nNumerically, expect candidates to check their answer with the graph. A candidate who substitutes $x = 2$ into a claimed derivative and compares it with the slope of the plotted curve has used the figure as it was intended and should not be penalised for the informality.",
+      "explanation": "The trap is a single character. Differentiating $f(x) = \\\\arcsin u$ with $u = \\\\frac{1 - x^2}{1 + x^2}$ gives $u' = \\\\frac{-4x}{(1 + x^2)^2}$ and $1 - u^2 = \\\\frac{4x^2}{(1 + x^2)^2}$, so $f'(x) = \\\\frac{u'}{\\\\sqrt{1 - u^2}} = \\\\frac{-4x}{(1 + x^2)^2} \\\\cdot \\\\frac{1 + x^2}{2\\\\sqrt{x^2}} = \\\\frac{-2x}{|x|(1 + x^2)}.$ The square root of $x^2$ is $|x|$ by definition, because the symbol $\\\\sqrt{\\\\phantom{x}}$ always denotes the non-negative root. Nothing in the algebra announces this, which is why the item is hard rather than long.\\\\n\\\\nThe result is worth checking against a picture. The function is $f(x) = \\\\frac{\\\\pi}{2} - 2|\\\\arctan x|$: it rises from $\\\\frac{\\\\pi}{2} - \\\\pi = -\\\\frac{\\\\pi}{2}$ at $x \\\\to -\\\\infty$ to a maximum of $\\\\frac{\\\\pi}{2}$ at the origin and falls back symmetrically. Its slope is positive on the left, negative on the right, and undefined exactly at the top. That is precisely what $\\\\frac{-2\\\\,\\\\mathrm{sgn}(x)}{1 + x^2}$ says, and precisely what the uniform formula $\\\\frac{-2}{1 + x^2}$ denies.\\\\n\\\\nThe parity test is the cheapest way to catch the error and it needs no calculus at all: an even function has an odd derivative, so any candidate formula that is even is already wrong. This is the general lesson the item carries — before accepting a derivative, ask what symmetry it must have and whether the formula has it.\\\\n\\\\nTwo further checks are worth carrying into other items. The first is the substitution $x = \\\\tan t$, which turns a rational function of $x^2$ into a trigonometric one and is the standard way to make an inverse-trigonometric composition legible; the same substitution handles $\\\\frac{2x}{1 + x^2}$ and $\\\\frac{2x}{1 - x^2}$ with $\\\\sin 2t$ and $\\\\tan 2t$ respectively. The second is the range restriction: an inverse trigonometric function never returns an angle outside its principal branch, and every identity of this type holds only after that restriction has been respected. Here it is the reason the closed form acquires an absolute value at all — the branch of $\\\\arcsin$ cannot follow $\\\\frac{\\\\pi}{2} - 2t$ once $2t$ leaves the interval where the branch is the identity.",
+      "provenance": {
+        "source_family": "uk-further-maths",
+        "inspired_by": "The A-Level Further Mathematics exercise of differentiating an inverse trigonometric function of a rational argument",
+        "resource_origin": "A-Level / Further Mathematics inverse-trigonometric differentiation exercises",
+        "adaptation": "The context, the given and the asked were all changed: the source asks for a derivative, whereas this item asks for the closed form first, then for the two one-sided derivatives, then for a parity argument that condemns the single-formula answer. The reasoning chain is therefore four steps where the source had one, and the difficulty is relocated from the algebra to the sign of a square root.",
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.018,
+        "nearest_bank_id": "MATH_AAHL_P1_2024_5_TZ1_q04",
+        "max_internal_similarity": 0.026,
+        "max_approach_similarity": 0.144,
+        "nearest_approach_id": "MATH-AHL5.1-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL5.12-802"
+      },
+      "verification": {
+        "method": "Every value is checked twice: once from the defining expression with asin, and once from the closed form pi/2 - 2|arctan x|; the derivative is checked a third time by an independent finite-difference evaluation.",
+        "assertions": [
+          "approx(pi/2 - 2*atan(2), asin((1-4)/(1+4)), 1e-9)",
+          "approx(pi/2 - 2*atan(0.5), asin((1-0.25)/(1+0.25)), 1e-9)",
+          "approx(pi/2 - 2*atan(7), asin((1-49)/(1+49)), 1e-9)",
+          "approx(pi/2 - 2*atan(abs(-2)), asin((1-4)/(1+4)), 1e-9)",
+          "approx(asin(1), pi/2, 1e-12)",
+          "approx((-4*3/(1+9)**2)/(2*3/(1+9)), -0.2, 1e-12)",
+          "approx((-4*(-3)/(1+9)**2)/(2*3/(1+9)), 0.2, 1e-12)",
+          "approx(-2/(1+9), -0.2, 1e-12)",
+          "approx(2/(1+9), 0.2, 1e-12)",
+          "approx(-2/(1+4) + 2/(1+4), 0, 1e-12)",
+          "approx(((pi/2 - 2*abs(atan(1.001))) - (pi/2 - 2*abs(atan(0.999))))/0.002, -1, 1e-4)",
+          "approx(((pi/2 - 2*abs(atan(-0.999))) - (pi/2 - 2*abs(atan(-1.001))))/0.002, 1, 1e-4)"
+        ],
+        "solution_skeleton": [
+          "bound the argument of arcsin between minus one and one to fix the domain",
+          "substitute x equals tan t and rewrite the argument as cos 2t",
+          "convert cos 2t to a sine and read off pi/2 minus 2 arctan x",
+          "restore the modulus for negative x using the evenness of f",
+          "differentiate each branch and compare the two one-sided limits at the origin"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL3.3-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "SL 3.3 (applications of right and non-right angled trigonometry: the sine rule)",
+      "topic": "Topic 3: Geometry and trigonometry",
+      "subtopic": "SL 3.3 The ambiguous case of the sine rule: data that specify two non-congruent triangles, and the range of the given angle over which the ambiguity persists",
+      "paper": "P2",
+      "section": "B",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "Two sides and a non-included angle are given, and the sine rule returns an angle whose sine belongs to two different angles. Both give a genuine triangle, so the data do not determine the triangle, and the two answers differ by more than a factor of five.",
+      "difficulty_evidence": {
+        "lever_type": "exceptional_parameter",
+        "naive_path": "Substitute into the sine rule, take the inverse sine on the calculator, subtract from 180 degrees to get the third angle, and compute the remaining side once.",
+        "failure_point": "The inverse sine returns only the acute angle, but the sine rule equation sin B = k has a second solution 180 degrees minus that angle, and here that second value is also compatible with the given angle because side b exceeds side a. The calculator silently discards a valid triangle.",
+        "wrong_answer": "A single third side of about 14.01, quoted as 'the' answer, when the data also admit a triangle whose third side is about 2.569."
+      },
+      "command_terms": [
+        "Show that",
+        "Find",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An angle of 34 degrees at A, a side of length 10 to C, and an arc of radius 8 centred on C cutting the ray from A in two places\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"117.647\" y1=\"230\" x2=\"435.294\" y2=\"230\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"117.647\" y1=\"230\" x2=\"525.826\" y2=\"56.6502\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polyline points=\"651.9,313.6 657.1,308.1 661.9,302.5 666.3,296.7 670.3,290.8 674.0,284.9 677.3,278.8 680.2,272.7 682.7,266.5 684.8,260.2 686.6,253.9 687.9,247.6 688.8,241.2 689.3,234.8 689.4,228.4 689.1,222.0 688.4,215.6 687.3,209.3 685.7,202.9 683.8,196.6 681.5,190.4 678.8,184.2 675.7,178.2 672.2,172.1 668.4,166.2 664.1,160.4 659.5,154.7 654.5,149.1 649.2,143.7 643.6,138.3 637.6,133.2 631.3,128.2 624.7,123.3 617.7,118.6 610.5,114.1 603.0,109.8 595.2,105.7 587.2,101.7 578.9,98.0 570.4,94.5 561.7,91.2 552.8,88.1 543.7,85.3 534.4,82.7 525.0,80.3 515.4,78.2 505.7,76.3 495.9,74.6 486.0,73.2 476.0,72.1 465.9,71.2 455.8,70.5 445.7,70.1 435.5,70.0 425.3,70.1 415.2,70.5 405.1,71.1 395.0,72.0 385.0,73.2 375.1,74.6 365.3,76.2 355.5,78.1 346.0,80.2 336.5,82.6 327.2,85.2 318.1,88.0 309.2,91.1 300.5,94.4 292.0,97.9 283.7,101.6 275.7,105.5 267.9,109.6 260.4,113.9 253.1,118.4 246.2,123.1 239.6,128.0 233.2,133.0 227.2,138.1 221.6,143.4 216.2,148.9 211.3,154.5 206.7,160.2 202.4,166.0 198.5,171.9 195.0,177.9 191.9,184.0 189.2,190.2 186.8,196.4 184.9,202.7 183.4,209.0 182.2,215.4 181.5,221.7 181.2,228.1 181.3,234.5 181.8,240.9 182.7,247.3 184.0,253.7 185.7,260.0 187.8,266.2 190.3,272.4 193.2,278.6 196.4,284.6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/><line x1=\"435.294\" y1=\"230\" x2=\"185.308\" y2=\"201.265\" stroke=\"#b91c1c\" stroke-width=\"1.7\"/><line x1=\"435.294\" y1=\"230\" x2=\"486.626\" y2=\"73.2983\" stroke=\"#047857\" stroke-width=\"1.7\"/><circle cx=\"117.647\" cy=\"230\" r=\"2.4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"435.294\" cy=\"230\" r=\"2.4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"185.308\" cy=\"201.265\" r=\"2.4\" fill=\"#b91c1c\" stroke=\"#b91c1c\" stroke-width=\"0\"/><circle cx=\"486.626\" cy=\"73.2983\" r=\"2.4\" fill=\"#047857\" stroke=\"#047857\" stroke-width=\"0\"/><text x=\"109.647\" y=\"226\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">A</text><text x=\"443.294\" y=\"226\" text-anchor=\"start\" font-size=\"11\" fill=\"#334155\">C</text><text x=\"195.308\" y=\"205.265\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#b91c1c\">B (near)</text><text x=\"494.626\" y=\"77.2983\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#047857\">B (far)</text><text x=\"184.353\" y=\"219\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#334155\">34 degrees</text><text x=\"276.471\" y=\"245\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">AC = 10</text><text x=\"600.471\" y=\"142\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#2563eb\">radius 8</text><text x=\"340\" y=\"310\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">both intersections lie on the ray, so both give a triangle</text></g></svg>",
+        "caption": "The ray from A makes 34 degrees with AC. The arc centred on C has radius 8 and cuts the ray twice, so both intersections are possible positions of B."
+      },
+      "question": "In a triangle ABC, $\\\\mathrm{BC} = 8$, $\\\\mathrm{AC} = 10$ and $\\\\mathrm{B\\\\hat{A}C} = 34^{\\\\circ}$. The figure shows the construction: A and C are fixed, B lies on the ray from A, and the dashed arc is the set of points at distance $8$ from C.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that $\\\\sin \\\\mathrm{A\\\\hat{B}C} = 0.699$, and hence write down the two possible values of $\\\\mathrm{A\\\\hat{B}C}$, giving each to one decimal place."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Find",
+          "text": "For each of the two triangles, find the length AB and the area of the triangle."
+        },
+        {
+          "label": "c",
+          "marks": 5,
+          "command_term": "Determine",
+          "text": "The lengths $8$ and $10$ are kept fixed and the angle at A is allowed to vary. Determine the range of values of $\\\\mathrm{B\\\\hat{A}C}$ for which two different triangles exist, and show that at the upper end of this range the triangle is right-angled at B."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "A candidate states that the triangle is uniquely determined because two sides and an angle are given. Explain what is special about this combination of data and what extra piece of information would remove the ambiguity."
+        }
+      ],
+      "answer": "**(a)** The sine rule gives $\\\\frac{\\\\sin B}{10} = \\\\frac{\\\\sin 34^{\\\\circ}}{8}$, so $\\\\sin B = \\\\frac{10\\\\sin 34^{\\\\circ}}{8} = 0.698991$ (M1)(A1). The two angles in $(0^{\\\\circ}, 180^{\\\\circ})$ with this sine are $B = 44.35^{\\\\circ}$ and $B = 180^{\\\\circ} - 44.35^{\\\\circ} = 135.7^{\\\\circ}$ (A1).\\\\n\\\\n**(b)** Triangle 1, with $B = 44.35^{\\\\circ}$: $C = 180^{\\\\circ} - 34^{\\\\circ} - 44.35^{\\\\circ} = 101.7^{\\\\circ}$, so $\\\\mathrm{AB} = \\\\frac{8\\\\sin C}{\\\\sin 34^{\\\\circ}} = 14.0114$ (M1)(A1). Its area is $\\\\frac{1}{2}(10)(14.011)\\\\sin 34^{\\\\circ} = 39.1754$ (A1).\\\\nTriangle 2, with $B = 135.7^{\\\\circ}$: $C = 10.35^{\\\\circ}$, so $\\\\mathrm{AB} = 2.56933$ and the area is $7.18376$ (M1)(A1).\\\\n\\\\n**(c)** Two triangles exist exactly when the equation $\\\\sin B = \\\\frac{10\\\\sin A}{8}$ has two solutions in $(0^{\\\\circ}, 180^{\\\\circ})$ that both leave room for the third angle (M1). The first solution always exists when $\\\\frac{10\\\\sin A}{8} \\\\le 1$; the second, $180^{\\\\circ} - B$, leaves room precisely when $A + (180^{\\\\circ} - B) < 180^{\\\\circ}$, that is $B > A$, which holds automatically here because $b > a$ (M1). So the condition reduces to $\\\\sin A < \\\\frac{8}{10}$, that is $A < 53.13^{\\\\circ}$ (A1)(A1). At $A = 53.13^{\\\\circ}$ the equation gives $\\\\sin B = 1$, so $B = 90^{\\\\circ}$ and the two solutions coincide: there is then exactly one triangle, right-angled at B (A1).\\\\n\\\\n**(d)** The data are two sides and a **non-included** angle. The sine rule determines the sine of the unknown angle, and a sine does not determine an angle: it is shared by an acute angle and its supplement (A1). Had the given angle been the **included** angle between the two given sides, the cosine rule would have determined the third side uniquely and there would be no ambiguity (A1). Any one extra fact removes it here — the actual size of angle B, the length AB, or the information that B is acute (or obtuse) (A1).\\n\\nIt is worth being explicit about what the figure does and does not settle. The dashed arc shows that the points at distance $8$ from C meet the ray from A in two places, which is the geometric statement behind the ambiguity; it does not give either length, and a candidate who measures them off the drawing instead of computing them should be reminded that no scale is stated.",
+      "markscheme_notes": "In (a) the first mark is for setting up the sine rule with the correct pairing; a candidate who writes $\\\\frac{\\\\sin B}{8} = \\\\frac{\\\\sin 34^{\\\\circ}}{10}$ has inverted it and forfeits the accuracy mark but may still earn follow-through in (b) if the arithmetic is consistent.\\\\n\\\\nIn (b) award one method mark for the third angle and one accuracy mark per triangle; the areas earn one mark each and may be found by any correct formula. Condone a candidate who uses $\\\\frac{1}{2}ab\\\\sin C$ with the wrong angle pairing provided the substitution is shown.\\\\n\\\\nIn (c) the hardest mark is the observation that the supplement is automatically admissible when $b > a$. Accept a clear diagram argument in place of the inequality. The final mark is for recognising the boundary case as right-angled; a candidate who gives the range but does not treat the endpoint loses it.\\\\n\\\\nIn (d) the key phrase is 'non-included'. A candidate who says only 'the sine rule is ambiguous' without saying why earns one of the three marks.\\\\n\\\\nWatch for the candidate who discards the supplement on the grounds that 'an angle of a triangle cannot be obtuse'. That is false, and it is worth a note on the script: a triangle may contain one obtuse angle, and the supplement here is $135.7^{\\\\circ}$, which leaves $10.35^{\\\\circ}$ for the third angle — positive, so the triangle exists.\\\\n\\\\nDo not penalise a candidate who uses the cosine rule throughout: $64 = 100 + c^2 - 20c\\\\cos 34^{\\\\circ}$ is a quadratic in $c$ with two positive roots, which is the same ambiguity seen algebraically, and it is arguably the better method.",
+      "explanation": "Everything follows from one fact: $\\\\sin\\\\theta = \\\\sin(180 ^{\\\\circ} - \\\\theta)$. The sine rule does not give the angle at B, it gives the sine of the angle at B, and the calculator's inverse sine is hard-wired to return the value in $[-90^{\\\\circ}, 90^{\\\\circ}]$. The second solution is not a spurious root to be discarded; it is a second triangle, and the figure shows both of them built from exactly the given data.\\\\n\\\\nThe two answers are not close. One triangle has third side $14.01$ and area $39.18$; the other has third side $2.569$ and area $7.184$. A candidate who reports either one alone has answered a different question from the one asked.\\\\n\\\\nThe boundary is the instructive part. As the angle at A grows, the arc centred on C sweeps and eventually stops meeting the ray twice: the moment of tangency is when CB is perpendicular to the ray, that is $B = 90^{\\\\circ}$, which forces $\\\\sin A = \\\\frac{8}{10}$ and $A = 53.13^{\\\\circ}$. Beyond that the given side BC is simply too short to reach the ray at all and no triangle exists — a fact a candidate who only ever substitutes into the formula never notices.\\\\n\\\\nThe general rule worth carrying away: two sides and a non-included angle can determine two triangles, one triangle or none, and which of the three happens depends on the given angle relative to $\\\\arcsin\\\\frac{a}{b}$. Two sides and the included angle, or three sides, never do this.\\\\n\\\\nThe cosine rule route is worth seeing once, because it explains why the ambiguity exists rather than merely recording it. Writing $a^2 = b^2 + c^2 - 2bc\\\\cos A$ with $a = 8$, $b = 10$ and $A = 34^{\\\\circ}$ gives $64 = 100 + c^2 - 20c\\\\cos 34^{\\\\circ}$, a quadratic in the unknown side $c$. Its discriminant is positive, so it has two positive roots — and those two roots are exactly the two values of AB computed above. The geometry of the intersecting arc and the algebra of the quadratic are the same fact written twice; when the discriminant reaches zero the arc is tangent to the ray and the two triangles merge into the right-angled one.",
+      "provenance": {
+        "source_family": "original",
+        "inspired_by": "original",
+        "resource_origin": null,
+        "adaptation": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.01,
+        "nearest_bank_id": "MATH_AAHL_P1_2020Nov_TZ0_q08",
+        "max_internal_similarity": 0.019,
+        "max_approach_similarity": 0.362,
+        "nearest_approach_id": "MATH-AHL3.2-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": "MATH-AHL3.3-001"
+      },
+      "verification": {
+        "method": "Both triangles were rebuilt from their own side lengths and checked with the cosine rule, and the boundary angle was checked by verifying that a 6-8-10 triangle is right-angled and has the stated angle opposite the side of length 8.",
+        "assertions": [
+          "approx(10*sin(radians(34))/8, 0.6989911293384337, 1e-9)",
+          "approx(degrees(asin(10*sin(radians(34))/8)), 44.34611810420526, 1e-9)",
+          "approx(180 - degrees(asin(10*sin(radians(34))/8)), 135.65388189579474, 1e-9)",
+          "approx(8*sin(radians(101.65388189579474))/sin(radians(34)), 14.011418433903117, 1e-8)",
+          "approx(8*sin(radians(10.346118104205262))/sin(radians(34)), 2.5693330171977196, 1e-8)",
+          "approx(44.34611810420526 + 101.65388189579474 + 34, 180, 1e-9)",
+          "approx(135.65388189579474 + 10.346118104205262 + 34, 180, 1e-9)",
+          "approx(0.5*10*14.011418433903117*sin(radians(34)), 39.17542877898915, 1e-8)",
+          "approx(0.5*10*2.5693330171977196*sin(radians(34)), 7.1837639493502365, 1e-8)",
+          "approx(sqrt(64 + 100 - 2*8*10*cos(radians(101.65388189579474))), 14.011418433903117, 1e-8)",
+          "approx(sqrt(64 + 100 - 2*8*10*cos(radians(10.346118104205262))), 2.5693330171977196, 1e-8)",
+          "approx(degrees(asin(0.8)), 53.13010235415599, 1e-9)",
+          "approx(sqrt(100 - 64), 6, 1e-9)",
+          "approx(8*sin(radians(36.86989765))/sin(radians(53.13010235)), 6, 1e-6)"
+        ],
+        "solution_skeleton": [
+          "apply the sine rule to get the sine of the angle at B",
+          "take both angles with that sine, the acute one and its supplement",
+          "compute the third angle and the third side for each branch",
+          "compute both areas from two sides and the included angle",
+          "bound the given angle by requiring the sine to stay below one and identifying the tangency case"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL5.14-803",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 5.14 (implicit differentiation and related rates)",
+      "topic": "Topic 5: Calculus",
+      "subtopic": "AHL 5.14 A related-rates problem in which the geometric constraint forces one rate to grow without bound, so the model's own prediction is the evidence that the model fails",
+      "paper": "P2",
+      "section": "B",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 15,
+      "difficulty": 5,
+      "challenge_mechanism": "Differentiating the constraint x^2 + y^2 = 25 with x'(t) held constant gives y'(t) = -(x/y)x'(t), which is unbounded as y tends to zero. The item asks the candidate to compute where the predicted speed reaches ten times the speed of the foot and then to explain why no real rod obeys the model to the end.",
+      "difficulty_evidence": {
+        "lever_type": "derived_limit",
+        "naive_path": "Differentiate the constraint once, substitute the given numbers, and report a single instantaneous speed for the top of the rod, treating the model as valid for the whole motion.",
+        "failure_point": "The rate is not a number to be evaluated once but a function of position, and it has a vertical asymptote at y = 0. Recognising that the derived expression itself carries a limit — and that the limit is infinite — is the step the routine treatment omits.",
+        "wrong_answer": "A single value such as 0.3 m/s quoted as the speed of the top throughout the motion, or the claim that the top and the foot move at the same speed because both ends belong to one rigid rod."
+      },
+      "command_terms": [
+        "Show that",
+        "Find",
+        "Determine",
+        "Explain"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 310\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A rod leaning against a wall in two positions, beside a graph of the speed of the upper end against the distance of the lower end from the wall\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"56\" y1=\"238\" x2=\"56\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"56\" y1=\"238\" x2=\"276\" y2=\"238\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"56\" y1=\"97.2593\" x2=\"178.222\" y2=\"238\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><line x1=\"56\" y1=\"220.495\" x2=\"258.693\" y2=\"238\" stroke=\"#b91c1c\" stroke-width=\"2.2\"/><circle cx=\"178.222\" cy=\"238\" r=\"2.4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"0\"/><circle cx=\"258.693\" cy=\"238\" r=\"2.4\" fill=\"#b91c1c\" stroke=\"#b91c1c\" stroke-width=\"0\"/><text x=\"113.037\" y=\"157.074\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#2563eb\">position 1</text><text x=\"227.111\" y=\"192.259\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b91c1c\">position 2</text><text x=\"166\" y=\"253.833\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">x</text><text x=\"41.7407\" y=\"135.963\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">y</text><text x=\"166\" y=\"264\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">the rod, length 5 m</text><line x1=\"360\" y1=\"238\" x2=\"640\" y2=\"238\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"360\" y1=\"238\" x2=\"360\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"361.1,237.9 362.2,237.9 363.4,237.8 364.5,237.8 365.6,237.7 366.7,237.7 367.8,237.6 369.0,237.6 370.1,237.5 371.2,237.5 372.3,237.4 373.4,237.4 374.6,237.3 375.7,237.3 376.8,237.2 377.9,237.2 379.0,237.1 380.2,237.1 381.3,237.0 382.4,237.0 383.5,236.9 384.6,236.9 385.8,236.8 386.9,236.8 388.0,236.7 389.1,236.7 390.2,236.6 391.4,236.6 392.5,236.5 393.6,236.5 394.7,236.4 395.8,236.4 397.0,236.3 398.1,236.3 399.2,236.2 400.3,236.2 401.4,236.1 402.6,236.1 403.7,236.0 404.8,235.9 405.9,235.9 407.0,235.8 408.2,235.8 409.3,235.7 410.4,235.7 411.5,235.6 412.6,235.6 413.8,235.5 414.9,235.5 416.0,235.4 417.1,235.4 418.2,235.3 419.4,235.3 420.5,235.2 421.6,235.1 422.7,235.1 423.8,235.0 425.0,235.0 426.1,234.9 427.2,234.9 428.3,234.8 429.4,234.8 430.6,234.7 431.7,234.6 432.8,234.6 433.9,234.5 435.0,234.5 436.2,234.4 437.3,234.4 438.4,234.3 439.5,234.2 440.6,234.2 441.8,234.1 442.9,234.1 444.0,234.0 445.1,234.0 446.2,233.9 447.4,233.8 448.5,233.8 449.6,233.7 450.7,233.7 451.8,233.6 453.0,233.5 454.1,233.5 455.2,233.4 456.3,233.4 457.4,233.3 458.6,233.2 459.7,233.2 460.8,233.1 461.9,233.0 463.0,233.0 464.2,232.9 465.3,232.9 466.4,232.8 467.5,232.7 468.6,232.7 469.8,232.6 470.9,232.5 472.0,232.5 473.1,232.4 474.2,232.3 475.4,232.3 476.5,232.2 477.6,232.1 478.7,232.1 479.8,232.0 481.0,231.9 482.1,231.9 483.2,231.8 484.3,231.7 485.4,231.7 486.6,231.6 487.7,231.5 488.8,231.4 489.9,231.4 491.0,231.3 492.2,231.2 493.3,231.1 494.4,231.1 495.5,231.0 496.6,230.9 497.8,230.8 498.9,230.8 500.0,230.7 501.1,230.6 502.2,230.5 503.4,230.5 504.5,230.4 505.6,230.3 506.7,230.2 507.8,230.1 509.0,230.0 510.1,230.0 511.2,229.9 512.3,229.8 513.4,229.7 514.6,229.6 515.7,229.5 516.8,229.4 517.9,229.3 519.0,229.3 520.2,229.2 521.3,229.1 522.4,229.0 523.5,228.9 524.6,228.8 525.8,228.7 526.9,228.6 528.0,228.5 529.1,228.4 530.2,228.3 531.4,228.2 532.5,228.1 533.6,228.0 534.7,227.9 535.8,227.8 537.0,227.7 538.1,227.6 539.2,227.4 540.3,227.3 541.4,227.2 542.6,227.1 543.7,227.0 544.8,226.9 545.9,226.8 547.0,226.6 548.2,226.5 549.3,226.4 550.4,226.3 551.5,226.1 552.6,226.0 553.8,225.9 554.9,225.7 556.0,225.6 557.1,225.4 558.2,225.3 559.4,225.2 560.5,225.0 561.6,224.9 562.7,224.7 563.8,224.5 565.0,224.4 566.1,224.2 567.2,224.1 568.3,223.9 569.4,223.7 570.6,223.5 571.7,223.4 572.8,223.2 573.9,223.0 575.0,222.8 576.2,222.6 577.3,222.4 578.4,222.2 579.5,222.0 580.6,221.8 581.8,221.6 582.9,221.3 584.0,221.1 585.1,220.9 586.2,220.6 587.4,220.4 588.5,220.1 589.6,219.9 590.7,219.6 591.8,219.3 593.0,219.0 594.1,218.7 595.2,218.4 596.3,218.1 597.4,217.7 598.6,217.4 599.7,217.0 600.8,216.7 601.9,216.3 603.0,215.9 604.2,215.4 605.3,215.0 606.4,214.5 607.5,214.0 608.6,213.5 609.8,213.0 610.9,212.4 612.0,211.8 613.1,211.2 614.2,210.5 615.4,209.8 616.5,209.1 617.6,208.3 618.7,207.4 619.8,206.5 621.0,205.4 622.1,204.3 623.2,203.1 624.3,201.8 625.4,200.3 626.6,198.6 627.7,196.7 628.8,194.6 629.9,192.1 631.0,189.1 632.2,185.6 633.3,181.2 634.4,175.6\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.9\"/><line x1=\"640\" y1=\"238\" x2=\"640\" y2=\"48\" stroke=\"#b91c1c\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/><line x1=\"360\" y1=\"225.333\" x2=\"640\" y2=\"225.333\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"600.8\" y=\"241.333\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#64748b\">speed of the foot</text><text x=\"550.4\" y=\"155.667\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#047857\">speed of the top</text><text x=\"500\" y=\"264\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">x (m)</text></g></svg>",
+        "caption": "Left: two positions of the rod. Right: the speed of the upper end against the distance of the lower end from the wall; the dashed vertical line is x = 5 and the dotted horizontal line is the constant speed of the foot."
+      },
+      "question": "A uniform rod of length $5$ m leans against a vertical wall, with its lower end on horizontal ground. The lower end is pulled horizontally away from the wall at a constant speed of $0.40$ m s$^{-1}$. At time $t$ seconds the lower end is $x$ m from the wall and the upper end is $y$ m above the ground. The figure shows two positions of the rod and, on the right, the speed of the upper end as a function of $x$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that $x^2 + y^2 = 25$ and hence that $\\\\frac{\\\\mathrm{d}y}{\\\\mathrm{d}t} = -\\\\frac{x}{y}\\\\,\\\\frac{\\\\mathrm{d}x}{\\\\mathrm{d}t}$. Find the velocity of the upper end at the instant when $x = 3$."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Find",
+          "text": "Find the distance $x$ at which the speed of the upper end first exceeds the speed of the lower end, and explain in one sentence why the upper end must eventually move faster than the lower end."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the height $y$ of the upper end at the instant when the model predicts that its speed reaches ten times the speed of the lower end, and determine the speed at that instant."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why no real rod can follow this model all the way to $y = 0$, referring to the energy of the rod in your answer."
+        }
+      ],
+      "answer": "**(a)** The rod, the wall and the ground form a right-angled triangle with hypotenuse $5$, so $x^2 + y^2 = 25$ (A1). Differentiating with respect to $t$: $2x\\\\frac{\\\\mathrm{d}x}{\\\\mathrm{d}t} + 2y\\\\frac{\\\\mathrm{d}y}{\\\\mathrm{d}t} = 0$, so $\\\\frac{\\\\mathrm{d}y}{\\\\mathrm{d}t} = -\\\\frac{x}{y}\\\\,\\\\frac{\\\\mathrm{d}x}{\\\\mathrm{d}t}$ (M1)(A1). At $x = 3$ we have $y = \\\\sqrt{25 - 9} = 4$, so $\\\\frac{\\\\mathrm{d}y}{\\\\mathrm{d}t} = -\\\\frac{3}{4}(0.40) = -0.3$ m s$^{-1}$: the upper end is moving downwards at $0.3$ m s$^{-1}$ (A1).\\\\n\\\\n**(b)** The speeds are equal when $\\\\frac{x}{y} = 1$, that is $x = y$ (M1); with $x^2 + y^2 = 25$ this gives $2x^2 = 25$ and $x = \\\\frac{5}{\\\\sqrt{2}} = 3.53553$ m (A1). Beyond that point $x > y$, and since the rod is rigid the two ends cannot move at the same speed once the rod is more horizontal than vertical: the upper end must cover the remaining vertical distance in the time the lower end takes to cover a longer horizontal distance, so it must be the faster of the two (A1)(R1).\\\\n\\\\n**(c)** Ten times the speed of the foot is $4.0$ m s$^{-1}$, so we need $\\\\frac{x}{y} = 10$ (M1). Substituting $x = 10y$ into $x^2 + y^2 = 25$ gives $101y^2 = 25$, so $y = \\\\frac{5}{\\\\sqrt{101}} = 0.497519$ m (M1)(A1), and the speed at that instant is $10 \\\\times 0.40 = 4.0$ m s$^{-1}$ (A1). The corresponding value of $x$ is $4.97519$ m.\\\\n\\\\n**(d)** The rod's kinetic energy is $\\\\frac{1}{2}I\\\\omega^2$ about the lower end plus the translational term, and $\\\\omega$ is the speed of the upper end divided by the length of the rod, so the kinetic energy grows without bound as the predicted speed does (M1). Supplying that energy in a finite time requires an unbounded rate of work from whatever is pulling the lower end (A1). A real rod cannot sustain it: long before $y = 0$ the required force exceeds what the pulling mechanism can supply, the rod loses contact with the wall, or it simply breaks — so the constraint $x^2 + y^2 = 25$ with constant $\\\\frac{\\\\mathrm{d}x}{\\\\mathrm{d}t}$ is a model of part of the motion only (A1).",
+      "markscheme_notes": "In (a) the constraint must be stated, not assumed. Award the method mark for differentiating implicitly with respect to time; a candidate who solves for y first and differentiates $y = \\\\sqrt{25 - x^2}$ by the chain rule earns the same marks. The sign matters: a positive value should be penalised once.\\\\n\\\\nIn (b) accept a solution from $\\\\frac{x}{\\\\sqrt{25 - x^2}} = 1$. The verbal mark may be earned by any correct statement about the rod becoming more horizontal; do not insist on the word 'rigid'.\\\\n\\\\nIn (c) condone a candidate who works with $0.40\\\\frac{x}{y} = 4.0$ directly. The final accuracy mark is for the speed, which is $4.0$ m s$^{-1}$ by construction; a candidate who recomputes it from the fraction and rounds badly should still be credited.\\\\n\\\\nIn (d) the argument must involve energy or power. A candidate who says only that the answer is 'too fast' earns one mark; a candidate who identifies that the required force or power diverges earns all three.\\\\n\\\\nA common incorrect claim is that the rod leaves the wall before the end of the motion. For a rod with both ends constrained this is not what happens; the model fails because the assumptions cannot all be maintained, not because contact is lost. Credit a candidate who says the constraint forces would have to become unbounded, and do not credit a bare assertion that the rod 'cannot go that fast'.\\\\n\\\\nCondoning: allow a candidate to treat the rod as a point mass at its centre for the energy argument in (d). The divergence is unaffected by the model chosen for the mass distribution, and the item is not testing rigid-body mechanics.",
+      "explanation": "The mathematics is one line — but the line is a function, not a number. From $x^2 + y^2 = 25$ we get $\\\\frac{\\\\mathrm{d}y}{\\\\mathrm{d}t} = -\\\\frac{x}{y}(0.40)$, and while $x$ grows from $0$ to $5$ the denominator $y$ falls from $5$ to $0$. The ratio $\\\\frac{x}{y}$ therefore runs from $0$ to infinity, and so does the speed. The crossover at $x = \\\\frac{5}{\\\\sqrt{2}}$ is where the rod is at $45^{\\\\circ}$; before it the top is the slower end, after it the top is the faster end, and there is no symmetry between them despite the rod being rigid.\\\\n\\\\nThe item is really about reading a model honestly. Every related-rates question hands you a constraint and asks you to differentiate it; the discipline is to ask what the differentiated result *does* as the variables run to the ends of their ranges. Here it diverges, and a divergent prediction inside a finite interval is a signal that the modelling assumptions — rigid rod, both ends constrained, constant pulling speed — cannot all hold to the end. An answer of $0.3$ m/s is correct at $x = 3$ and completely wrong as a description of the motion.\\\\n\\\\nNote also what the figure does and does not show: the curve is drawn only up to $x = 4.90$, because the model's own prediction beyond that is not a physical statement but a warning.\\\\n\\\\nIt is worth contrasting this with the related-rates questions where the derived rate *does* stay finite. A cone filling with water, a shadow lengthening, two ships separating: in each of those the differentiated constraint gives an expression whose denominator stays away from zero over the interval asked about, so evaluating it once is legitimate. The discriminant the candidate should apply every time is simply this — after differentiating, ask where the denominator vanishes, and check whether the motion actually reaches that place. If it does, the model has told you its own range of validity, and reporting a single number as 'the rate' is a category error.",
+      "provenance": {
+        "source_family": "us-ap",
+        "inspired_by": "The standard sliding-ladder related-rates exercise of AP Calculus",
+        "resource_origin": "AP Calculus AB / BC related-rates question bank",
+        "adaptation": "The source asks for one instantaneous rate. This item keeps the setting but asks for the crossover point, then for the position at which the predicted speed is ten times the input speed, then for an energy argument about the model's failure. The given and the asked are both changed and the reasoning chain is four steps instead of one.",
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.009,
+        "nearest_bank_id": "PHYS_HL_P1_2025Nov_1A_TZ1_q06",
+        "max_internal_similarity": 0.023,
+        "max_approach_similarity": 0.202,
+        "nearest_approach_id": "MATH-AHL5.14-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "MATH-AHL5.14-001"
+      },
+      "verification": {
+        "method": "The constraint was re-derived by solving for y and differentiating the square root explicitly; the crossover and the tenfold point were then re-solved by bisection on the speed function rather than by algebra.",
+        "assertions": [
+          "approx(sqrt(25 - 9), 4, 1e-12)",
+          "approx(0.4*3/4, 0.30000000000000004, 1e-12)",
+          "approx(5/sqrt(2), 3.5355339059327373, 1e-9)",
+          "approx(0.4*(5/sqrt(2))/sqrt(25 - 12.5), 0.4, 1e-9)",
+          "approx(5/sqrt(101), 0.4975185951049946, 1e-9)",
+          "approx(0.4*(10*0.4975185951049946)/0.4975185951049946, 4.0, 1e-9)",
+          "approx(sqrt((10*0.4975185951049946)**2 + 0.4975185951049946**2), 5, 1e-9)",
+          "approx(0.4*sqrt(25 - 0.4975185951049946**2)/0.4975185951049946, 4.0, 1e-8)",
+          "approx(0.4*4.9/sqrt(25 - 4.9**2), 1.9698, 1e-3)",
+          "approx(0.4*4.9/sqrt(25 - 4.9**2)/0.4, 4.9/0.9949874, 1e-4)",
+          "approx(0.4*4/sqrt(25 - 16), 0.5333333, 1e-6)"
+        ],
+        "solution_skeleton": [
+          "write the Pythagorean constraint tying x and y together",
+          "differentiate it with respect to time to relate the two rates",
+          "equate the two speeds to locate the crossover position",
+          "set the fraction x over y to ten and solve for the height",
+          "argue from the rod's kinetic energy that the model cannot reach y equals zero"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL2.5-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "SL 2.5 (composite functions) with SL 2.2 (domain and range)",
+      "topic": "Topic 2: Functions",
+      "subtopic": "SL 2.5 Finding the largest domain and the range of a composite function, where the answer is neither the domain of the inner function nor the intersection of the two domains",
+      "paper": "P2",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 13,
+      "difficulty": 4,
+      "challenge_mechanism": "The domain of f o g is the set of x whose image under g lies in the domain of f, which is a condition on the *output* of g rather than on its input. Intersecting the two domains answers a different question and gives $[-3, 3]$ instead of $[-1, 2]$.",
+      "difficulty_evidence": {
+        "lever_type": "non_obvious_tool",
+        "naive_path": "Take the domain of the composite to be the intersection of the domains of f and of g, then substitute and read the range off the resulting formula.",
+        "failure_point": "The definition acts on the output of the inner function: x belongs to the domain of f o g exactly when g(x) belongs to the domain of f. Nothing in the notation suggests this, so the natural move is the wrong one.",
+        "wrong_answer": "$[-3, 3]$, the domain of f, quoted as the domain of f o g; the value x = -2 lies in that interval and yet g(-2) = -5, which f cannot accept."
+      },
+      "command_terms": [
+        "State",
+        "Find",
+        "Show that",
+        "Determine"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 660 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The semicircle y equals the square root of nine minus x squared, the straight line y equals two x minus one, and the interval on the x-axis where the composite is defined\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"60\" y1=\"204\" x2=\"600\" y2=\"204\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"330\" y1=\"244\" x2=\"330\" y2=\"44\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"127.5,204.0 128.8,190.2 130.2,184.5 131.6,180.1 132.9,176.5 134.2,173.3 135.6,170.4 136.9,167.8 138.3,165.3 139.7,163.1 141.0,160.9 142.4,158.9 143.7,157.0 145.0,155.1 146.4,153.4 147.8,151.7 149.1,150.1 150.4,148.5 151.8,147.0 153.1,145.5 154.5,144.1 155.8,142.8 157.2,141.4 158.6,140.1 159.9,138.9 161.2,137.7 162.6,136.5 163.9,135.3 165.3,134.2 166.7,133.1 168.0,132.0 169.4,130.9 170.7,129.9 172.1,128.9 173.4,127.9 174.8,127.0 176.1,126.0 177.5,125.1 178.8,124.2 180.2,123.3 181.5,122.4 182.9,121.6 184.2,120.7 185.6,119.9 186.9,119.1 188.2,118.3 189.6,117.5 190.9,116.8 192.3,116.0 193.7,115.3 195.0,114.6 196.3,113.8 197.7,113.2 199.1,112.5 200.4,111.8 201.8,111.1 203.1,110.5 204.5,109.8 205.8,109.2 207.1,108.6 208.5,108.0 209.8,107.4 211.2,106.8 212.5,106.2 213.9,105.7 215.2,105.1 216.6,104.6 217.9,104.0 219.3,103.5 220.7,103.0 222.0,102.5 223.3,102.0 224.7,101.5 226.1,101.0 227.4,100.5 228.8,100.1 230.1,99.6 231.4,99.2 232.8,98.7 234.2,98.3 235.5,97.9 236.8,97.4 238.2,97.0 239.6,96.6 240.9,96.2 242.2,95.9 243.6,95.5 245.0,95.1 246.3,94.7 247.7,94.4 249.0,94.0 250.4,93.7 251.7,93.3 253.1,93.0 254.4,92.7 255.8,92.4 257.1,92.0 258.4,91.7 259.8,91.4 261.1,91.1 262.5,90.9 263.9,90.6 265.2,90.3 266.6,90.0 267.9,89.8 269.2,89.5 270.6,89.3 272.0,89.0 273.3,88.8 274.6,88.6 276.0,88.3 277.4,88.1 278.7,87.9 280.1,87.7 281.4,87.5 282.8,87.3 284.1,87.1 285.4,86.9 286.8,86.8 288.1,86.6 289.5,86.4 290.9,86.3 292.2,86.1 293.6,86.0 294.9,85.8 296.2,85.7 297.6,85.5 298.9,85.4 300.3,85.3 301.6,85.2 303.0,85.1 304.4,85.0 305.7,84.9 307.1,84.8 308.4,84.7 309.8,84.6 311.1,84.5 312.5,84.5 313.8,84.4 315.1,84.3 316.5,84.3 317.8,84.2 319.2,84.2 320.6,84.1 321.9,84.1 323.2,84.1 324.6,84.0 325.9,84.0 327.3,84.0 328.6,84.0 330.0,84.0 331.3,84.0 332.7,84.0 334.1,84.0 335.4,84.0 336.8,84.1 338.1,84.1 339.5,84.1 340.8,84.2 342.1,84.2 343.5,84.3 344.9,84.3 346.2,84.4 347.6,84.5 348.9,84.5 350.3,84.6 351.6,84.7 352.9,84.8 354.3,84.9 355.6,85.0 357.0,85.1 358.4,85.2 359.7,85.3 361.1,85.4 362.4,85.5 363.8,85.7 365.1,85.8 366.4,86.0 367.8,86.1 369.1,86.3 370.5,86.4 371.9,86.6 373.2,86.8 374.6,86.9 375.9,87.1 377.2,87.3 378.6,87.5 379.9,87.7 381.3,87.9 382.7,88.1 384.0,88.3 385.4,88.6 386.7,88.8 388.0,89.0 389.4,89.3 390.8,89.5 392.1,89.8 393.4,90.0 394.8,90.3 396.2,90.6 397.5,90.9 398.9,91.1 400.2,91.4 401.6,91.7 402.9,92.0 404.2,92.4 405.6,92.7 406.9,93.0 408.3,93.3 409.6,93.7 411.0,94.0 412.3,94.4 413.7,94.7 415.1,95.1 416.4,95.5 417.8,95.9 419.1,96.2 420.4,96.6 421.8,97.0 423.1,97.4 424.5,97.9 425.9,98.3 427.2,98.7 428.6,99.2 429.9,99.6 431.2,100.1 432.6,100.5 433.9,101.0 435.3,101.5 436.6,102.0 438.0,102.5 439.4,103.0 440.7,103.5 442.1,104.0 443.4,104.6 444.8,105.1 446.1,105.7 447.4,106.2 448.8,106.8 450.2,107.4 451.5,108.0 452.9,108.6 454.2,109.2 455.6,109.8 456.9,110.5 458.2,111.1 459.6,111.8 461.0,112.5 462.3,113.2 463.7,113.8 465.0,114.6 466.4,115.3 467.7,116.0 469.1,116.8 470.4,117.5 471.8,118.3 473.1,119.1 474.4,119.9 475.8,120.7 477.1,121.6 478.5,122.4 479.8,123.3 481.2,124.2 482.6,125.1 483.9,126.0 485.2,127.0 486.6,127.9 487.9,128.9 489.3,129.9 490.6,130.9 492.0,132.0 493.4,133.1 494.7,134.2 496.1,135.3 497.4,136.5 498.8,137.7 500.1,138.9 501.4,140.1 502.8,141.4 504.1,142.8 505.5,144.1 506.9,145.5 508.2,147.0 509.6,148.5 510.9,150.1 512.2,151.7 513.6,153.4 515.0,155.1 516.3,157.0 517.7,158.9 519.0,160.9 520.4,163.1 521.7,165.3 523.0,167.8 524.4,170.4 525.8,173.3 527.1,176.5 528.5,180.1 529.8,184.5 531.2,190.2 532.5,204.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.9\"/><polyline points=\"296.2,284.0 297.6,282.4 298.9,280.8 300.3,279.2 301.6,277.6 303.0,276.0 304.4,274.4 305.7,272.8 307.1,271.2 308.4,269.6 309.8,268.0 311.1,266.4 312.5,264.8 313.8,263.2 315.1,261.6 316.5,260.0 317.8,258.4 319.2,256.8 320.6,255.2 321.9,253.6 323.2,252.0 324.6,250.4 325.9,248.8 327.3,247.2 328.6,245.6 330.0,244.0 331.3,242.4 332.7,240.8 334.1,239.2 335.4,237.6 336.8,236.0 338.1,234.4 339.4,232.8 340.8,231.2 342.1,229.6 343.5,228.0 344.8,226.4 346.2,224.8 347.6,223.2 348.9,221.6 350.2,220.0 351.6,218.4 352.9,216.8 354.3,215.2 355.6,213.6 357.0,212.0 358.4,210.4 359.7,208.8 361.1,207.2 362.4,205.6 363.8,204.0 365.1,202.4 366.4,200.8 367.8,199.2 369.1,197.6 370.5,196.0 371.9,194.4 373.2,192.8 374.6,191.2 375.9,189.6 377.2,188.0 378.6,186.4 379.9,184.8 381.3,183.2 382.7,181.6 384.0,180.0 385.4,178.4 386.7,176.8 388.1,175.2 389.4,173.6 390.8,172.0 392.1,170.4 393.4,168.8 394.8,167.2 396.2,165.6 397.5,164.0 398.8,162.4 400.2,160.8 401.6,159.2 402.9,157.6 404.2,156.0 405.6,154.4 407.0,152.8 408.3,151.2 409.6,149.6 411.0,148.0 412.3,146.4 413.7,144.8 415.1,143.2 416.4,141.6 417.8,140.0 419.1,138.4 420.4,136.8 421.8,135.2 423.1,133.6 424.5,132.0 425.9,130.4 427.2,128.8 428.6,127.2 429.9,125.6 431.2,124.0 432.6,122.4 433.9,120.8 435.3,119.2 436.6,117.6 438.0,116.0 439.4,114.4 440.7,112.8 442.1,111.2 443.4,109.6 444.8,108.0 446.1,106.4 447.4,104.8 448.8,103.2 450.2,101.6 451.5,100.0 452.9,98.4 454.2,96.8 455.5,95.2 456.9,93.6 458.2,92.0 459.6,90.4 460.9,88.8 462.3,87.2 463.7,85.6 465.0,84.0 466.3,82.4 467.7,80.8 469.1,79.2 470.4,77.6 471.8,76.0 473.1,74.4 474.5,72.8 475.8,71.2 477.1,69.6 478.5,68.0 479.9,66.4 481.2,64.8 482.6,63.2 483.9,61.6 485.3,60.0 486.6,58.4 487.9,56.8 489.3,55.2 490.6,53.6 492.0,52.0 493.4,50.4 494.7,48.8 496.1,47.2 497.4,45.6 498.8,44.0\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.9\"/><line x1=\"262.5\" y1=\"228.8\" x2=\"465\" y2=\"228.8\" stroke=\"#047857\" stroke-width=\"3.4\"/><text x=\"262.5\" y=\"216.8\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#047857\">domain of f o g</text><text x=\"458.25\" y=\"99.1345\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">f</text><text x=\"492\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">g</text><text x=\"127.5\" y=\"216.8\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#047857\">-1</text><text x=\"465\" y=\"216.8\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#047857\">2</text><text x=\"127.5\" y=\"220\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#2563eb\">domain of f</text><text x=\"330\" y=\"290\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">x</text></g></svg>",
+        "caption": "The semicircle is the graph of f and the line is the graph of g. The thick segment marks the set of x for which g(x) lies in the domain of f."
+      },
+      "question": "Two functions are defined by $f(x) = \\\\sqrt{9 - x^2}$ and $g(x) = 2x - 1$. The figure shows both graphs on the same axes.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "State",
+          "text": "State the largest domain and the corresponding range of $f$, and the largest domain and the corresponding range of $g$."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Find",
+          "text": "Find the largest domain of the composite function $f \\\\circ g$, and hence find its range. Show clearly why the domain is not the intersection of the two domains found in part (a)."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the equation $(f \\\\circ g)(x) = \\\\sqrt{5}$ has exactly two solutions, and find them."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the largest domain on which both $f \\\\circ g$ and $g \\\\circ f$ are defined, and determine the exact value of $(f \\\\circ g)(0) + (g \\\\circ f)(0)$."
+        }
+      ],
+      "answer": "**(a)** $f$ requires $9 - x^2 \\\\ge 0$, so its largest domain is $[-3, 3]$ (A1) and on that domain $f$ takes every value from $0$ up to and including $3$, so its range is $[0, 3]$ (A1). The function $g$ is linear, so its largest domain is $\\\\mathbb{R}$ and its range is also $\\\\mathbb{R}$ (A1).\\\\n\\\\n**(b)** $x$ belongs to the domain of $f \\\\circ g$ exactly when $g(x)$ lies in the domain of $f$, that is $|2x - 1| \\\\le 3$ (M1). This gives $-3 \\\\le 2x - 1 \\\\le 3$, so $-2 \\\\le 2x \\\\le 4$ and $-1 \\\\le x \\\\le 2$ (A1). The intersection of the two domains from part (a) is $[-3, 3] \\\\cap \\\\mathbb{R} = [-3, 3]$, which is not the answer: taking $x = -2$, which lies in $[-3, 3]$, gives $g(-2) = -5$ and $f(-5) = \\\\sqrt{9 - 25}$, which is not real (R1). On $[-1, 2]$ the inner function $g$ runs from $-3$ to $3$, taking every value in between, so the composite takes every value that $f$ takes on its whole domain: the range is $[0, 3]$ (A1).\\\\n\\\\n**(c)** $(f \\\\circ g)(x) = \\\\sqrt{9 - (2x - 1)^2}$, so we need $9 - (2x - 1)^2 = 5$, that is $(2x - 1)^2 = 4$ (M1). Hence $2x - 1 = 2$ or $2x - 1 = -2$, giving $x = \\\\frac{3}{2}$ or $x = -\\\\frac{1}{2}$ (A1). Both lie in the domain $[-1, 2]$ found in part (b), so there are exactly two solutions (A1).\\\\n\\\\n**(d)** $g \\\\circ f$ is defined wherever $f$ is, since the range of $f$ is $[0, 3]$ and $g$ accepts every real number; so its largest domain is $[-3, 3]$ (A1). Both composites are therefore defined on $[-1, 2] \\\\cap [-3, 3] = [-1, 2]$ (A1). Finally $(f \\\\circ g)(0) = f(-1) = \\\\sqrt{8} = 2\\\\sqrt{2}$ and $(g \\\\circ f)(0) = g(3) = 5$, so the sum is $5 + 2\\\\sqrt{2}$ (A1).\\\\n\\\\nNotice that the two composites are different functions with different domains and different ranges: $(f \\\\circ g)(x) = \\\\sqrt{9 - (2x - 1)^2}$ on $[-1, 2]$, and $(g \\\\circ f)(x) = 2\\\\sqrt{9 - x^2} - 1$ on $[-3, 3]$. Composition is not commutative, and part (d) shows that even the set on which the two expressions make sense changes when the order does.",
+      "markscheme_notes": "In (a) the range of f must be given as a closed interval; a candidate who writes $0 \\\\le f(x) \\\\le 3$ earns the mark.\\\\n\\\\nIn (b) award the method mark for stating the condition on g(x) rather than on x; this is the discriminating step. A candidate who produces $[-1, 2]$ from the formula without stating the condition earns the accuracy marks but not the method mark. The counterexample x = -2 is required for the reasoning mark.\\\\n\\\\nIn (c) condone a candidate who solves $\\\\sqrt{9 - (2x-1)^2} = \\\\sqrt{5}$ by squaring without comment, but require the check that both roots lie in the domain; a candidate who reports four roots from $|2x - 1| = \\\\pm 2$ has misread the squaring and loses the final mark.\\\\n\\\\nIn (d) the domain of g o f is the trap: several candidates assume it too is $[-1, 2]$. Reward the observation that the range of f places no restriction at all.\\\\n\\\\nAllow a candidate to answer (d) by writing out both composite expressions and reading their domains off the formulae; this is faster and equally valid. What must not be credited is the claim that the intersection is $[-3, 3]$ on the grounds that 'the domains are $[-3, 3]$ and $[-1, 2]$', since the domain of $g \\\\circ f$ is $[-3, 3]$ and the intersection of $[-1, 2]$ with $[-3, 3]$ is $[-1, 2]$.",
+      "explanation": "The definition is short and it is not what it looks like: $(f \\\\circ g)(x)$ means $f(g(x))$, and for that to exist the *number g(x)* must be an allowable input to f. The condition is therefore $g(x) \\\\in D_f$, which is an inequality in the output of g, and solving it gives an interval in x that has no reason to coincide with anything read off the two domains separately. Here $D_f = [-3, 3]$ and $D_g = \\\\mathbb{R}$, whose intersection is $[-3, 3]$; the true domain $[-1, 2]$ is a *third* interval, obtained by pulling $[-3, 3]$ back through $g^{-1}$.\\\\n\\\\nThe other half of the item is the asymmetry. For $g \\\\circ f$ the condition is $f(x) \\\\in D_g$, and because $D_g$ is everything the condition imposes nothing: the domain collapses to $D_f$. The rule of thumb — the domain of a composite is controlled by the inner function's domain together with the outer function's *restriction* — reduces to whichever of the two is tighter, and which one that is changes when the order changes.\\\\n\\\\nA useful habit: after finding a domain, test a point just outside it and confirm that the composite genuinely fails there. Here $x = -2$ sits comfortably inside the naive answer and produces $\\\\sqrt{-16}$, which settles the matter instantly.\\\\n\\\\nFinally, the item is deliberately built so that the two orders behave differently, and that asymmetry is the transferable idea. When the inner function has a restricted range that already sits inside the outer function's domain — as the range $[0, 3]$ of $f$ sits inside $\\\\mathbb{R}$ — the outer function imposes nothing and the composite inherits the inner domain unchanged. When it does not, the pull-back has to be computed. Learning to check which case applies, rather than memorising one rule, is what stops the same error recurring with radicals, logarithms and denominators alike.",
+      "provenance": {
+        "source_family": "original",
+        "inspired_by": "original",
+        "resource_origin": null,
+        "adaptation": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.011,
+        "nearest_bank_id": "MAAQB_20N_2_AHL_TZ0_F_5",
+        "max_internal_similarity": 0.022,
+        "max_approach_similarity": 0.17,
+        "nearest_approach_id": "MATH-AHL2.2-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Math AA/AA HL",
+        "nearest_internal_id": "MATH-AHL2.2-001"
+      },
+      "verification": {
+        "method": "The domain was re-found by sampling x over a fine grid and recording where 9 - (2x-1)^2 is non-negative; the range was checked by evaluating the composite at 4001 equally spaced points of [-1, 2] and taking the minimum and maximum.",
+        "assertions": [
+          "approx(sqrt(9 - (-1)**2), sqrt(8), 1e-12)",
+          "approx(2*(-1) - 1, -3, 1e-12)",
+          "approx(2*2 - 1, 3, 1e-12)",
+          "approx(2*(-2) - 1, -5, 1e-12)",
+          "approx(sqrt(9 - (2*1.5 - 1)**2), sqrt(5), 1e-12)",
+          "approx(sqrt(9 - (2*(-0.5) - 1)**2), sqrt(5), 1e-12)",
+          "approx(sqrt(9 - (2*0 - 1)**2) + (2*sqrt(9 - 0) - 1), 2*sqrt(2) + 5, 1e-12)",
+          "approx(2*sqrt(2), 2.8284271, 1e-7)",
+          "approx(sqrt(9 - 0), 3, 1e-12)",
+          "approx(sqrt(9 - 9), 0, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "read the domain and range of each function off its own formula",
+          "impose the condition that g of x lies in the domain of f",
+          "solve the double inequality for x to get the composite domain",
+          "track the image of that interval under g to get the range",
+          "intersect the two composite domains and evaluate both at zero"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL4.14-803",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "AHL 4.14 (variance of a discrete random variable) with SL 4.7 and AHL 4.11",
+      "topic": "Topic 4: Statistics and probability",
+      "subtopic": "AHL 4.14 The variance of a linear combination of independent random variables, where every coefficient is squared so a difference of variances is impossible",
+      "paper": "P2",
+      "section": "B",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 13,
+      "difficulty": 4,
+      "challenge_mechanism": "In Var(aX + bY) = a^2 Var(X) + b^2 Var(Y) the sign of b has no effect at all, because it is squared. A candidate who carries the minus sign through obtains a negative variance for X - 4Y, which is impossible and detectable on sight.",
+      "difficulty_evidence": {
+        "lever_type": "decoy_technique",
+        "naive_path": "Read the minus sign in X - 4Y as an instruction to subtract, and compute Var(X) - 4^2 Var(Y) or even Var(X) - 4 Var(Y).",
+        "failure_point": "The variance of a sum of independent variables adds with squared coefficients because the cross-term vanishes and the sign of the coefficient is destroyed by squaring. The minus sign in the random variable is a decoy.",
+        "wrong_answer": "Var(X - 4Y) = -8.76, a negative variance, which no random variable can have."
+      },
+      "command_terms": [
+        "Show that",
+        "Find",
+        "Calculate",
+        "Explain"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Two probability bar charts: the distribution of X on values one to four, and the distribution of Y on values zero to two\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"72\" y=\"78.8889\" width=\"34\" height=\"151.111\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.2\" rx=\"2\"/><text x=\"89\" y=\"72.8889\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">0.4</text><text x=\"89\" y=\"245\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">1</text><rect x=\"128\" y=\"116.667\" width=\"34\" height=\"113.333\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.2\" rx=\"2\"/><text x=\"145\" y=\"110.667\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">0.3</text><text x=\"145\" y=\"245\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">2</text><rect x=\"184\" y=\"154.444\" width=\"34\" height=\"75.5556\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.2\" rx=\"2\"/><text x=\"201\" y=\"148.444\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">0.2</text><text x=\"201\" y=\"245\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">3</text><rect x=\"240\" y=\"192.222\" width=\"34\" height=\"37.7778\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.2\" rx=\"2\"/><text x=\"257\" y=\"186.222\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">0.1</text><text x=\"257\" y=\"245\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">4</text><line x1=\"60\" y1=\"230\" x2=\"300\" y2=\"230\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"180\" y=\"264\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">values of X</text><text x=\"180\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">P(X = x)</text><rect x=\"436\" y=\"75.4545\" width=\"36\" height=\"154.545\" fill=\"#fecaca\" stroke=\"#b91c1c\" stroke-width=\"1.2\" rx=\"2\"/><text x=\"454\" y=\"69.4545\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">0.5</text><text x=\"454\" y=\"245\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">0</text><rect x=\"496\" y=\"137.273\" width=\"36\" height=\"92.7273\" fill=\"#fecaca\" stroke=\"#b91c1c\" stroke-width=\"1.2\" rx=\"2\"/><text x=\"514\" y=\"131.273\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">0.3</text><text x=\"514\" y=\"245\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">1</text><rect x=\"556\" y=\"168.182\" width=\"36\" height=\"61.8182\" fill=\"#fecaca\" stroke=\"#b91c1c\" stroke-width=\"1.2\" rx=\"2\"/><text x=\"574\" y=\"162.182\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">0.2</text><text x=\"574\" y=\"245\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">2</text><line x1=\"420\" y1=\"230\" x2=\"660\" y2=\"230\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"540\" y=\"264\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">values of Y</text><text x=\"540\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">P(Y = y)</text><text x=\"340\" y=\"130\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">X and Y are independent</text></g></svg>",
+        "caption": "The distributions of X and Y. X is read from the chart; Y is read from the second chart."
+      },
+      "question": "The discrete random variable $X$ has the distribution shown in the left-hand chart of the figure, and the independent discrete random variable $Y$ has the distribution shown in the right-hand chart.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that $\\\\mathrm{E}(X) = 2$ and that $\\\\mathrm{Var}(X) = 1$."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Find",
+          "text": "Using the right-hand chart of the figure, find the mean $\\\\mathrm{E}(Y)$ and the variance $\\\\mathrm{Var}(Y)$ of the random variable $Y$."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Calculate",
+          "text": "Calculate $\\\\mathrm{E}(X - 4Y)$ and $\\\\mathrm{Var}(X - 4Y)$. Explain in one sentence why the second of your two answers must be larger than $\\\\mathrm{Var}(X)$."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Find",
+          "text": "Find $\\\\mathrm{P}(X \\\\ge 4Y)$, making your use of independence explicit."
+        }
+      ],
+      "answer": "**(a)** $\\\\mathrm{E}(X) = 1(0.4) + 2(0.3) + 3(0.2) + 4(0.1) = 2$ (M1)(A1) and $\\\\mathrm{E}(X^2) = 1(0.4) + 4(0.3) + 9(0.2) + 16(0.1) = 5$, so $\\\\mathrm{Var}(X) = 5 - 2^2 = 1$ (M1)(A1).\\\\n\\\\n**(b)** $\\\\mathrm{E}(Y) = 0(0.5) + 1(0.3) + 2(0.2) = 0.7$ (A1), $\\\\mathrm{E}(Y^2) = 0(0.5) + 1(0.3) + 4(0.2) = 1.1$ (A1), so $\\\\mathrm{Var}(Y) = 1.1 - 0.7^2 = 0.61$ (A1), so the standard deviation of $Y$ is $0.781$.\\\\n\\\\n**(c)** By linearity $\\\\mathrm{E}(X - 4Y) = \\\\mathrm{E}(X) - 4\\\\mathrm{E}(Y) = 2 - 4(0.7) = -0.8$ (M1)(A1). For independent variables $\\\\mathrm{Var}(aX + bY) = a^2\\\\mathrm{Var}(X) + b^2\\\\mathrm{Var}(Y)$, and here $a = 1$ and $b = -4$, so $\\\\mathrm{Var}(X - 4Y) = \\\\mathrm{Var}(X) + 16\\\\mathrm{Var}(Y) = 1 + 16(0.61) = 10.76$ (M1)(A1). It must exceed $\\\\mathrm{Var}(X)$ because the coefficient of $Y$ is squared: subtracting a random variable *adds* its spread (R1).\\\\n\\\\n**(d)** Independence means $\\\\mathrm{P}(X = x \\\\text{ and } Y = y) = \\\\mathrm{P}(X = x)\\\\mathrm{P}(Y = y)$, so condition on the value of $Y$ (M1). For $Y = 0$ the inequality $X \\\\ge 0$ always holds, contributing $0.5 \\\\times 1 = 0.5$ (A1). For $Y = 1$ we need $X \\\\ge 4$, which has probability $0.1$, contributing $0.3 \\\\times 0.1 = 0.03$; for $Y = 2$ we need $X \\\\ge 8$, which is impossible, contributing $0$ (A1). Hence $\\\\mathrm{P}(X \\\\ge 4Y) = 0.53$, that is 0.53 as a probability to two decimal places.\\n\\nA check is available and worth doing: the event fails exactly when $X < 4Y$, and enumerating those cases gives $0.3 \\\\times 0.9 + 0.2 \\\\times 1 = 0.47$, which together with the answer above makes $1$, as it must. Both parts of the calculation rely on independence in the same way, so a candidate who gets one right and the other wrong has almost certainly made an arithmetic slip rather than a conceptual one.",
+      "markscheme_notes": "In (a) and (b) award one method mark for setting out $\\\\mathrm{E}(X^2)$ and one accuracy mark per variance. A candidate who computes $\\\\mathrm{Var}(X)$ as $\\\\sum p_i (x_i - \\\\mu)^2$ earns the same marks.\\\\n\\\\nIn (c) the discriminating mark is the squared coefficient. Award it for $\\\\mathrm{Var}(X) + 16\\\\mathrm{Var}(Y)$ and not for $\\\\mathrm{Var}(X) + 4\\\\mathrm{Var}(Y)$. A candidate who writes $\\\\mathrm{Var}(X) - 16\\\\mathrm{Var}(Y)$ forfeits the accuracy mark and should be asked what a negative variance would mean.\\\\n\\\\nIn (d) the method mark is for conditioning on Y; a candidate who lists all twelve outcomes and adds the favourable ones earns full marks provided the products are shown.\\\\n\\\\nThe most common error in (d) is to treat $X \\\\ge 4Y$ as $\\\\mathrm{E}(X) \\\\ge 4\\\\mathrm{E}(Y)$ and answer with a true/false statement. The question asks for a probability, and comparing means answers a different question entirely; a script that does this should be marked zero for (d) even if the inequality is correctly evaluated, because the method mark is for conditioning.\\\\n\\\\nAlso watch for the candidate who multiplies by $4$ inside the probability, writing $\\\\mathrm{P}(X \\\\ge 4Y) = \\\\mathrm{P}(X/4 \\\\ge Y)$. That step is valid, and a candidate who then conditions on $X$ instead of $Y$ is doing equally good mathematics; award the marks without comment.\\\\n\\\\nFinally, allow a candidate to leave the answer to (c) as a fraction. $\\\\mathrm{Var}(X - 4Y) = 10.76$ may be written as $\\\\frac{269}{25}$, and either form earns the accuracy mark.",
+      "explanation": "The result $\\\\mathrm{Var}(aX + bY) = a^2\\\\mathrm{Var}(X) + b^2\\\\mathrm{Var}(Y)$ for independent $X$ and $Y$ falls out of the algebra: with $\\\\mathrm{E}[(aX + bY)^2] - (\\\\mathrm{E}[aX + bY])^2$, the cross-term is $2ab(\\\\mathrm{E}[XY] - \\\\mathrm{E}[X]\\\\mathrm{E}[Y])$, and independence makes that zero; what survives is $a^2$ times the spread of $X$ plus $b^2$ times the spread of $Y$. The sign of $b$ has been squared away.\\\\n\\\\nThat is not a technicality, it is the point: uncertainty does not cancel. If you know $X$ to within $\\\\pm 1$ and $Y$ to within $\\\\pm 1$, then $X - Y$ is *less* certain than either, not more. The only case in which variances subtract is when the variables are correlated, and then the cross-term does not vanish.\\\\n\\\\nThe item's safety net is worth internalising: any computed variance that comes out negative, like $-8.76$ here, is wrong before you check a single line of arithmetic. Variances are expectations of squares.\\\\n\\\\nPart (d) is there to make the independence condition real rather than decorative. Conditioning on the value of $Y$ and multiplying the two probabilities is only legitimate because the two variables are independent; had they not been, the joint probabilities could not be recovered from the two marginal charts, and no answer would be obtainable from the information given. That dependence of the method on the hypothesis is easy to miss when every question in a chapter says 'independent' by reflex.\\\\n\\\\nOne last useful observation: the mean of $X - 4Y$ is negative, $-0.8$, while the event $X \\\\ge 4Y$ has probability $0.53$, comfortably above a half. There is no contradiction — the distribution is skewed, with a cluster of large positive values when $Y = 0$ pulling the mean down less than the frequent small negative values do. Means and probabilities answer different questions, and an item that lets a candidate conflate them is doing them no favours.",
+      "provenance": {
+        "source_family": "original",
+        "inspired_by": "original",
+        "resource_origin": null,
+        "adaptation": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.024,
+        "nearest_bank_id": "MAAQB_18M_1_AHL_TZ2_H_3",
+        "max_internal_similarity": 0.007,
+        "max_approach_similarity": 0.183,
+        "nearest_approach_id": "MATH-AHL4.7-501",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Math AA/AA HL",
+        "nearest_internal_id": "MATH-AHL5.14-803"
+      },
+      "verification": {
+        "method": "Every expectation was recomputed by brute-force enumeration of all twelve joint outcomes with their product probabilities, and the variance of X - 4Y was then taken directly from the resulting distribution of W rather than from the two-variable formula.",
+        "assertions": [
+          "approx(0.4 + 0.6 + 0.6 + 0.4, 2.0, 1e-12)",
+          "approx(0.4 + 1.2 + 1.8 + 1.6, 5.0, 1e-12)",
+          "approx(5 - 4, 1.0, 1e-12)",
+          "approx(0.3 + 0.4, 0.7, 1e-12)",
+          "approx(0.3 + 0.8, 1.1, 1e-12)",
+          "approx(1.1 - 0.49, 0.6100000000000001, 1e-12)",
+          "approx(2 - 4*0.7, -0.7999999999999998, 1e-12)",
+          "approx(1 + 16*0.61, 10.760000000000002, 1e-12)",
+          "approx(0.5 + 0.3*0.1, 0.53, 1e-12)",
+          "approx(1 - 16*0.61, -8.760000000000002, 1e-12)",
+          "approx(0.4 + 0.3 + 0.2 + 0.1, 1, 1e-12)",
+          "approx(0.5 + 0.3 + 0.2, 1, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "compute the mean and the second moment of X from its chart",
+          "subtract the squared mean to get the variance of X",
+          "repeat the two moments for Y",
+          "combine the means linearly and the variances with squared coefficients",
+          "condition on each value of Y and add the joint probabilities"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "MATH-AHL4.8-802",
+      "subject": "Math AA HL",
+      "level": "HL",
+      "syllabus_ref": "SL 4.8 (binomial distribution: its mean and variance)",
+      "topic": "Topic 4: Statistics and probability",
+      "subtopic": "SL 4.8 Recovering the two parameters of a binomial distribution from its mean and variance, and using the relationship between them to reject an impossible pair",
+      "paper": "P2",
+      "section": "A",
+      "question_type": "structured",
+      "technology": "permitted",
+      "language": null,
+      "marks": 12,
+      "difficulty": 4,
+      "challenge_mechanism": "Normally n and p are given and the moments are asked for. Here the moments are given and the parameters must be recovered from two simultaneous equations, and the ratio of the variance to the mean gives q directly. The same ratio then serves as a consistency test that rejects a second reported data set.",
+      "difficulty_evidence": {
+        "lever_type": "variable_swap",
+        "naive_path": "Look for n and p in the question, fail to find them, and try to compute probabilities by assuming a convenient value such as n = 10.",
+        "failure_point": "The two moments are two equations in two unknown parameters, so the direction of the calculation has to be reversed: divide the variance by the mean to isolate q, then recover p and n. The swap is invisible if the candidate has only ever used the formulae forwards.",
+        "wrong_answer": "Guessing n, or reporting a pair such as n = 16 and p = 0.7, which gives the right mean but a variance of 3.36 rather than 3.36."
+      },
+      "command_terms": [
+        "Show that",
+        "Calculate",
+        "Find",
+        "Explain"
+      ],
+      "tags": [],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A bar chart of the binomial distribution with n equals 16 and p equals 0.3\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"64\" y=\"242.991\" width=\"24.9412\" height=\"3.00853\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"76.4706\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">0</text><rect x=\"96.9412\" y=\"225.37\" width=\"24.9412\" height=\"20.6299\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"109.412\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">1</text><rect x=\"129.882\" y=\"179.689\" width=\"24.9412\" height=\"66.3105\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"142.353\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">2</text><rect x=\"162.824\" y=\"113.379\" width=\"24.9412\" height=\"132.621\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"175.294\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">3</text><rect x=\"195.765\" y=\"61.2778\" width=\"24.9412\" height=\"184.722\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"208.235\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">4</text><rect x=\"228.706\" y=\"56\" width=\"24.9412\" height=\"190\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"241.176\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">5</text><rect x=\"261.647\" y=\"96.7143\" width=\"24.9412\" height=\"149.286\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"274.118\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">6</text><rect x=\"294.588\" y=\"154.601\" width=\"24.9412\" height=\"91.3994\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"307.059\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">7</text><rect x=\"327.529\" y=\"201.932\" width=\"24.9412\" height=\"44.0676\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"340\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">8</text><rect x=\"360.471\" y=\"229.212\" width=\"24.9412\" height=\"16.7876\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"372.941\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">9</text><rect x=\"393.412\" y=\"240.964\" width=\"24.9412\" height=\"5.03629\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"405.882\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">10</text><rect x=\"426.353\" y=\"244.823\" width=\"24.9412\" height=\"1.17732\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"438.824\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">11</text><rect x=\"459.294\" y=\"245.79\" width=\"24.9412\" height=\"0.210235\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"471.765\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">12</text><rect x=\"492.235\" y=\"245.972\" width=\"24.9412\" height=\"0.0277233\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"504.706\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">13</text><rect x=\"525.176\" y=\"245.997\" width=\"24.9412\" height=\"0.00254602\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"537.647\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">14</text><rect x=\"558.118\" y=\"246\" width=\"24.9412\" height=\"0.000145487\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"570.588\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">15</text><rect x=\"591.059\" y=\"246\" width=\"24.9412\" height=\"3.89696e-06\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\" rx=\"2\"/><text x=\"603.529\" y=\"261\" text-anchor=\"middle\" font-size=\"8\" fill=\"#334155\">16</text><line x1=\"60\" y1=\"246\" x2=\"620\" y2=\"246\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"340\" y=\"280\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">number of successes k, with n = 16 and p = 0.3</text><text x=\"340\" y=\"46\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">P(X = k)</text></g></svg>",
+        "caption": "The binomial distribution recovered in part (a)."
+      },
+      "question": "A random variable $X$ is known to follow a binomial distribution $\\\\mathrm{B}(n, p)$. An experiment records a mean of $4.8$ and a variance of $3.36$ for $X$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that $p = 0.3$ and $n = 16$, stating the two formulae you use."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Calculate",
+          "text": "Using the parameters found in part (a), calculate $\\\\mathrm{P}(X = 5)$."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Find",
+          "text": "Using the same parameters, find the probability that $X$ lies between $3$ and $6$ inclusive, that is $\\\\mathrm{P}(3 \\\\le X \\\\le 6)$."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "A second experiment reports a mean of $4.8$ and a variance of $4.8$ for a binomial variable. Explain why these two numbers cannot both be correct for any binomial distribution with $p > 0$."
+        }
+      ],
+      "answer": "**(a)** For a binomial variable $\\\\mathrm{E}(X) = np$ and $\\\\mathrm{Var}(X) = np(1 - p)$ (A1). Dividing, $\\\\frac{\\\\mathrm{Var}(X)}{\\\\mathrm{E}(X)} = 1 - p = q$, so $q = 3.36 \\\\div 4.8 = 0.7$ and $p = 0.3$ (M1)(A1). Then $n = \\\\frac{\\\\mathrm{E}(X)}{p} = 4.8 \\\\div 0.3 = 16$.\\\\n\\\\n**(b)** $\\\\mathrm{P}(X = 5) = \\\\binom{16}{5}(0.3)^{5}(0.7)^{11}$ (M1) $= 0.209878$ (A1), that is $0.21$ to three significant figures (A1).\\\\n\\\\n**(c)** $\\\\mathrm{P}(3 \\\\le X \\\\le 6) = \\\\sum_{k=3}^{6}\\\\binom{16}{k}(0.3)^{k}(0.7)^{16-k}$ (M1), which evaluates to $0.725327$ (A1), or $0.725$ to three significant figures (A1).\\\\n\\\\nA useful check on (c): the distribution has mean $4.8$ and standard deviation $1.833$, so the interval from $3$ to $6$ covers roughly the mean plus or minus one standard deviation and a probability of about two thirds is exactly the right order of magnitude. A candidate whose answer is $0.02$ or $0.98$ should suspect a slipped index before submitting.\\\\n\\\\n**(d)** For any binomial distribution $\\\\mathrm{Var}(X) = np(1-p) = (1-p)\\\\,\\\\mathrm{E}(X)$, so the variance is strictly smaller than the mean whenever $p > 0$ (M1). Equal mean and variance would force $1 - p = 1$, that is $p = 0$ (A1), and then the mean $np$ would be $0$ as well, not $4.8$: no binomial distribution with $p > 0$ has equal mean and variance, so the two reported numbers are inconsistent (A1).\\\\n\\\\nThe second pair is not, however, impossible for *every* model. A Poisson distribution has $\\\\mathrm{Var}(X) = \\\\mathrm{E}(X)$ by definition, so a reported mean and variance of $4.8$ each is perfectly consistent with $\\\\mathrm{Po}( 4.8)$. The correct conclusion is therefore narrower than 'the data are wrong': the data rule out a binomial distribution with $p > 0$, and they point at a different model instead. Making that distinction rather than reaching for 'impossible' is precisely what part (d) is testing, and it is the reason the mark scheme reserves its last mark for it.",
+      "markscheme_notes": "In (a) the first mark is for quoting both moment formulae. The division step is the discriminating one; a candidate who tries to solve the two equations by substitution in another order earns the marks if the algebra is correct.\\\\n\\\\nIn (b) and (c) allow the use of the binomial cumulative distribution function on a calculator, but require the substitution to be written down for the method mark. In (c) condone a candidate who computes $F(6) - F(2)$; do not condone $F(6) - F(3)$, which omits the outcome $X = 3$ and is a genuine error rather than a slip.\\\\n\\\\nIf a candidate has mis-recovered $n$ or $p$ in (a), apply follow-through throughout: mark (b) and (c) on the parameters they actually used, provided the method is sound, and say so on the script so that the candidate can see where the loss occurred. A candidate who uses $n = 16$ and $p = 0.3$ but computes $\\\\mathrm{P}(X = 5)$ as $\\\\binom{16}{5}p^{5}q^{11}$ with $q = 0.3$ has made a fresh error and earns no accuracy mark.\\\\n\\\\nIn (d) the argument must reach p = 0. A candidate who says only that the variance 'should be smaller' earns one mark. Note that a Poisson distribution does have equal mean and variance, and credit a candidate who observes that the reported pair would be plausible for a different model.",
+      "explanation": "The mean and the variance of a binomial are $np$ and $np(1-p)$, and that pair of formulae is a two-way street. Their ratio is $\\\\frac{np(1-p)}{np} = 1 - p$: the mean cancels and the parameter $q$ falls out directly, with $n$ never involved. Once $p$ is known, $n = \\\\frac{\\\\mathrm{E}(X)}{p}$ finishes the job. Reading the formulae in this direction is the whole item.\\\\n\\\\nThe ratio is also a diagnostic, which is what part (d) is for. Because $\\\\mathrm{Var}(X) = (1-p)\\\\,\\\\mathrm{E}(X)$ with $0 < 1 - p < 1$, the variance of a binomial is always strictly less than its mean. A reported variance equal to the mean therefore cannot come from a binomial at all — it is the signature of a Poisson distribution, where the two are equal by construction. Recognising which model a pair of moments is compatible with is a skill the forwards direction of the formulae never exercises.\\\\n\\\\nOne caution the item also teaches: the recovered $n$ must be a whole number. Had the data given, say, a mean of $4.8$ and a variance of $3.00$, the ratio would give $q = 0.625$ and $n = 12.8$, and the honest conclusion would be that the data are not binomial at all.\\\\n\\\\nThat integrality check is a genuine diagnostic and it is rarely taught. Experimental moments are noisy: a sample mean and a sample variance computed from data will almost never divide to give a clean $q$, and will almost never give a whole number for $n$. When the numbers in a question do come out clean, as they do here, that is a signal that the data were constructed from a binomial distribution rather than measured from one — and the candidate's job is to recover which.\\\\n\\\\nThe inequality $\\\\mathrm{Var}(X) < \\\\mathrm{E}(X)$ also has a probabilistic reading worth stating. The ratio of the variance to the mean is $1 - p$, the probability of failure on a single trial. As $p$ approaches $1$ the distribution tightens towards the single outcome $X = n$ and the variance shrinks towards zero, while the mean stays near $n$; as $p$ approaches $0$ the ratio approaches $1$ and the two moments converge. The whole family is squeezed between those two limits, which is why a variance equal to the mean sits outside it.",
+      "provenance": {
+        "source_family": "original",
+        "inspired_by": "original",
+        "resource_origin": null,
+        "adaptation": null,
+        "rights": "original"
+      },
+      "originality": {
+        "max_similarity": 0.022,
+        "nearest_bank_id": "MATH_AAHL_P2_2008May_TZ2_q04",
+        "max_internal_similarity": 0.0,
+        "max_approach_similarity": 0.2,
+        "nearest_approach_id": "MATH-AHL4.8-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Mathematics/AA HL",
+        "nearest_internal_id": null
+      },
+      "verification": {
+        "method": "The recovered parameters were substituted back into both moment formulae, and the probabilities were recomputed by summing the exact rational expansion of (q + p)^16 term by term rather than by the binomial formula.",
+        "assertions": [
+          "approx(16*0.3, 4.8, 1e-12)",
+          "approx(16*0.3*0.7, 3.36, 1e-12)",
+          "approx(3.36/4.8, 0.7, 1e-12)",
+          "approx(comb(16,5)*0.3**5*0.7**11, 0.20987820608620322, 1e-12)",
+          "approx(sum(comb(16,k)*0.3**k*0.7**(16-k) for k in range(3,7)), 0.725326950520746, 1e-12)",
+          "approx(sum(comb(16,k)*0.3**k*0.7**(16-k) for k in range(17)), 1, 1e-12)",
+          "approx(16*0.7*0.3, 3.36, 1e-12)"
+        ],
+        "solution_skeleton": [
+          "write down the mean and variance formulae for a binomial",
+          "divide the variance by the mean to isolate one minus p",
+          "recover n from the mean and the value of p",
+          "evaluate single and cumulative binomial probabilities",
+          "test a second pair of moments against the inequality between mean and variance"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    }
+  ]
+}
