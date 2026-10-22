@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-C.3-903 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>C.3 Refraction at a straight boundary derived from the wavefront construction, where the spacing of the wavefronts along the boundary is the quantity that is continuous and the speed ratio sets the angles</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-C.3-903</p>
+<button type="button" class="q-done-page" data-qid="PHYS-C.3-903" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-C.3-903">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme C: Wave behaviour</span><span class="chip chip-key">C.3 Wave phenomena</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A wavefront diagram. A horizontal boundary separates an upper medium from a lower medium. A dashed normal line meets the boundary at right angles. In the upper medium three parallel wavefronts descend to the right at thirty degrees to the boundary, spaced sixty pixels apart. One wavefront crosses the boundary and bends, continuing below the boundary at nineteen degrees to the boundary, spaced forty pixels apart. The ray directions are perpendicular to the wavefronts."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="30" y="18" width="410" height="132" fill="#f0f9ff" stroke="none" stroke-width="1.1" rx="2"/><rect x="30" y="150" width="410" height="132" fill="#fefce8" stroke="none" stroke-width="1.1" rx="2"/><text x="432" y="32" text-anchor="end" font-size="11" fill="#1e3a8a">medium 1</text><text x="432" y="46" text-anchor="end" font-size="10.5" fill="#1e3a8a">$v_1 = 3.00 \times 10^8$ m/s</text><text x="432" y="196" text-anchor="end" font-size="11" fill="#713f12">medium 2</text><text x="432" y="210" text-anchor="end" font-size="10.5" fill="#713f12">$v_2 = 2.00 \times 10^8$ m/s</text><line x1="30" y1="150" x2="440" y2="150" stroke="#0f172a" stroke-width="1.6"/><line x1="235" y1="60" x2="235" y2="250" stroke="#64748b" stroke-width="1" stroke-dasharray="5 4"/><text x="241" y="56" text-anchor="start" font-size="10" fill="#64748b">normal</text><text x="432" y="143" text-anchor="end" font-size="10" fill="#0f172a">boundary</text><line x1="155" y1="11.4" x2="235" y2="150" stroke="#1d4ed8" stroke-width="1.4"/><line x1="235" y1="150" x2="268.3" y2="244.3" stroke="#b91c1c" stroke-width="1.4"/><line x1="157.4" y1="125.5" x2="252.6" y2="70.5" stroke="#1d4ed8" stroke-width="1.6"/><line x1="127.4" y1="73.5" x2="222.6" y2="18.5" stroke="#1d4ed8" stroke-width="1.6"/><line x1="196.4" y1="206.1" x2="300.3" y2="169.4" stroke="#b91c1c" stroke-width="1.6"/><line x1="210.1" y1="243.7" x2="313.4" y2="207.1" stroke="#b91c1c" stroke-width="1.6"/><line x1="183.2" y1="168.3" x2="235" y2="150" stroke="#0f172a" stroke-width="1.8"/><line x1="235" y1="150" x2="282.6" y2="122.5" stroke="#0f172a" stroke-width="1.8"/><circle cx="235" cy="150" r="3.6" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><path d="M 235 118 A 32 32 0 0 0 219 124" fill="none" stroke="#1d4ed8" stroke-width="1.1"/><text x="226" y="112" text-anchor="end" font-size="12" fill="#1d4ed8">$\theta_1$</text><path d="M 235 182 A 32 32 0 0 0 245 180" fill="none" stroke="#b91c1c" stroke-width="1.1"/><text x="252" y="196" text-anchor="start" font-size="12" fill="#b91c1c">$\theta_2$</text><text x="140" y="122" text-anchor="middle" font-size="12" fill="#1d4ed8">$\lambda_1$</text><text x="238" y="232" text-anchor="middle" font-size="12" fill="#b91c1c">$\lambda_2$</text></g></svg><figcaption>The wavefront construction. The wavefronts are drawn to scale in the ratio of the two speeds, so the spacing along the boundary is identical in the two media; that single equality is Snell's law, and the ray bends towards the normal because the wave slows down.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A plane wave travels in medium 1 and meets a straight boundary with medium 2, as shown in the figure. The wave speed is $v_1 = 3.00 \times 10^{8}\ \mathrm{m\,s^{-1}}$ in medium 1 and $v_2 = 2.00 \times 10^{8}\ \mathrm{m\,s^{-1}}$ in medium 2. The frequency of the wave is $f = 5.00 \times 10^{14}\ \mathrm{Hz}$.</p>
+<p>The angle of incidence $\theta_1$ is measured between the ray and the normal to the boundary. In the figure the wavefronts are drawn to scale in the ratio of the two speeds.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Explain why the spacing of the wavefronts measured along the boundary is the same in both media, and hence show that</p>
+<p>$$\frac{\lambda_1}{\sin\theta_1} = \frac{\lambda_2}{\sin\theta_2}.$$</p>
+<p>Deduce Snell's law in the form $n_1\sin\theta_1 = n_2\sin\theta_2$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Calculate the wavelength in each medium, the angle of refraction for $\theta_1 = 30.0^{\circ}$, and the spacing of the wavefronts along the boundary in each medium.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>A student writes $\sin\theta_2 = \dfrac{v_1}{v_2}\sin\theta_1$ and obtains $\theta_2 = 48.59^{\circ}$. Determine the error, and state the physical fact about the direction of bending that the student's formula contradicts.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Calculate the critical angle for a wave travelling from medium 2 towards medium 1, and state whether a ray in medium 2 at $30.0^{\circ}$ to the normal escapes into medium 1.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Explain why the frequency of the wave is the same in both media, and state what the wavefront construction predicts for the angles when $v_1 = v_2$.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-C.3-903">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A plane wave travels in medium 1 and meets a straight boundary with medium 2, as shown in the figure. The wave speed is $v_1 = 3.00 \times 10^{8}\ \mathrm{m\,s^{-1}}$ in medium 1 and $v_2 = 2.00 \times 10^{8}\ \mathrm{m\,s^{-1}}$ in medium 2. The frequency of the wave is $f = 5.00 \times 10^{14}\ \mathrm{Hz}$.
+
+The angle of incidence $\theta_1$ is measured between the ray and the normal to the boundary. In the figure the wavefronts are drawn to scale in the ratio of the two speeds.
+
+(a) Explain why the spacing of the wavefronts measured along the boundary is the same in both media, and hence show that
+
+$$\frac{\lambda_1}{\sin\theta_1} = \frac{\lambda_2}{\sin\theta_2}.$$
+
+Deduce Snell&#x27;s law in the form $n_1\sin\theta_1 = n_2\sin\theta_2$. [3 marks] (Show that)
+(b) Calculate the wavelength in each medium, the angle of refraction for $\theta_1 = 30.0^{\circ}$, and the spacing of the wavefronts along the boundary in each medium. [4 marks] (Calculate)
+(c) A student writes $\sin\theta_2 = \dfrac{v_1}{v_2}\sin\theta_1$ and obtains $\theta_2 = 48.59^{\circ}$. Determine the error, and state the physical fact about the direction of bending that the student&#x27;s formula contradicts. [3 marks] (Determine)
+(d) Calculate the critical angle for a wave travelling from medium 2 towards medium 1, and state whether a ray in medium 2 at $30.0^{\circ}$ to the normal escapes into medium 1. [3 marks] (Calculate)
+(e) Explain why the frequency of the wave is the same in both media, and state what the wavefront construction predicts for the angles when $v_1 = v_2$. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Along the boundary the wave must be continuous: the crest that reaches a given point of the boundary in one medium reaches the same point in the other, because the boundary is a single surface and the wave on either side of it is the same wave <strong>(M1)</strong>. The distance along the boundary between successive crests is $\lambda_1/\sin\theta_1$ on one side and $\lambda_2/\sin\theta_2$ on the other, so these are equal <strong>(M1)(A1)</strong>.</p>
+<p>Using $\lambda = v/f$ and cancelling the common frequency,</p>
+<p>$$\frac{v_1}{\sin\theta_1} = \frac{v_2}{\sin\theta_2},$$</p>
+<p>that is $\dfrac{\sin\theta_1}{\sin\theta_2} = \dfrac{v_1}{v_2}$. Since $n = c/v$ in each medium, the ratio $v_1/v_2$ equals $n_2/n_1$, and therefore</p>
+<p>$$n_1\sin\theta_1 = n_2\sin\theta_2 \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong></p>
+<p>$$\lambda_1 = \frac{v_1}{f} = \frac{3.00 \times 10^8}{5.00 \times 10^{14}} = 6.00 \times 10^{-7}\ \mathrm{m} \quad\text{(M1)(A1)}$$</p>
+<p>$$\lambda_2 = \frac{v_2}{f} = 4.00 \times 10^{-7}\ \mathrm{m} \quad\text{(A1)}.$$</p>
+<p>The wavelength shrinks by the same factor as the speed, because the frequency is fixed. From the law,</p>
+<p>$$\sin\theta_2 = \frac{v_2}{v_1}\sin\theta_1 = \frac{2}{3} \times 0.500 = \frac{1}{3} \quad\text{(M1)},$$</p>
+<p>so $\theta_2 = 19.47^{\circ}$ <strong>(A1)</strong>. The along-boundary spacings are</p>
+<p>$$\frac{\lambda_1}{\sin\theta_1} = \frac{6.00 \times 10^{-7}}{0.500} = 1.20 \times 10^{-6}\ \mathrm{m} \quad\text{(A1)}$$</p>
+<p>and</p>
+<p>$$\frac{\lambda_2}{\sin\theta_2} = \frac{4.00 \times 10^{-7}}{1/3} = 1.20 \times 10^{-6}\ \mathrm{m} \quad\text{(A1)},$$</p>
+<p>which agree, as the construction requires.</p>
+<p><strong>Part (c).</strong> The correct relation has $v_2$ in the numerator, because the wavelength in medium 2 is the shorter one and a shorter wavelength makes a smaller angle with the boundary spacing, that is a smaller angle with the normal <strong>(M1)</strong>. The student's version gives</p>
+<p>$$\sin\theta_2 = \frac{3}{2} \times 0.500 = 0.750, \qquad \theta_2 = 48.59^{\circ} \quad\text{(A1)},$$</p>
+<p>which is $29.12^{\circ}$ too large <strong>(A1)</strong>. What it contradicts is the direction of bending: on entering a medium in which the wave travels more slowly the ray bends *towards* the normal, and $48.59^{\circ} &gt; 30.0^{\circ}$ bends it away <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> The critical angle is the angle in the denser medium for which the refracted ray runs along the boundary, so $\sin\theta_{\mathrm{c}} = v_2/v_1 = 1/n$:</p>
+<p>$$\sin\theta_{\mathrm{c}} = \frac{2.00 \times 10^8}{3.00 \times 10^8} = \frac{2}{3}, \qquad \theta_{\mathrm{c}} = 41.81^{\circ} \quad\text{(M1)(A1)}.$$</p>
+<p>A ray at $30.0^{\circ}$ to the normal is below the critical angle, so it escapes into medium 1 <strong>(A1)</strong>, refracted to</p>
+<p>$$\theta_1 = \sin^{-1}\left(\frac{3}{2}\sin 30.0^{\circ}\right) = \sin^{-1}(0.750) = 48.59^{\circ}.$$</p>
+<p><strong>Part (e).</strong> The boundary is a single surface and the wave on either side of it is one continuous disturbance: the oscillation at a point of the boundary drives the oscillation on the other side, so the number of cycles arriving per second must equal the number leaving per second <strong>(M1)(A1)</strong>. The medium changes the speed and therefore the wavelength, but it cannot change the rate at which the source oscillates.</p>
+<p>When $v_1 = v_2$ the two wavelengths are equal, the along-boundary spacings are equal, and the construction gives $\sin\theta_1 = \sin\theta_2$, so $\theta_1 = \theta_2$ <strong>(A1)</strong>: the wave crosses the boundary without changing direction, which is the statement that a change of medium with no change of speed produces no refraction.</p>
+<p>A check on the whole item is that the along-boundary spacing computed from medium 1 and from medium 2 agree to the figures quoted, $1.20 \times 10^{-6}\ \mathrm{m}$ in both cases; any answer in which they differ has an angle that is wrong.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the continuity argument along the boundary; (M1)(A1) for the two spacings and their equality; (A1) for Snell's law. Accept an answer that states the equality first and derives the law from it. Do not accept a diagram-free recitation of Snell's law with no reference to the boundary.</p>
+<p><strong>(b)</strong> (M1)(A1) for $6.00 \times 10^{-7}$ m; (A1) for $4.00 \times 10^{-7}$ m; (M1) for $\sin\theta_2 = 1/3$; (A1) for $19.47^{\circ}$; (A1)(A1) for the two spacings, both $1.20 \times 10^{-6}$ m. Award the last two marks for the statement that they agree.</p>
+<p><strong>(c)</strong> (M1) for identifying the inverted ratio; (A1) for $48.59^{\circ}$; (A1) for $29.12^{\circ}$; (A1) for the direction of bending. Accept 'bends towards the normal in the slower medium' as the statement of the physical fact.</p>
+<p><strong>(d)</strong> (M1)(A1) for $41.81^{\circ}$; (A1) for the conclusion that the ray escapes, with the comparison to the critical angle. The refracted angle $48.59^{\circ}$ is not separately marked.</p>
+<p><strong>(e)</strong> (M1)(A1) for the continuity argument; (A1) for $\theta_1 = \theta_2$ when the speeds are equal. Accept an answer phrased in terms of the wavefront spacing alone.</p>
+<p>Throughout, accept three significant figures and accept angles in degrees only. Award follow-through marks for a candidate whose angle in part (d) is the complement of the correct one, provided the comparison with the critical angle is then made against that same angle and the conclusion follows from it.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Snell's law is usually met as a formula to be memorised, and the wavefront construction is usually met as a diagram to be redrawn. This item insists that they are the same statement. The only physical input is that the wave is continuous across the boundary: a crest cannot end at the surface, so the distance along the boundary between successive crests is the same on both sides. Writing that distance as $\lambda/\sin\theta$ on each side and using $\lambda = v/f$ gives the law immediately, with the speed ratio in the place the diagram puts it.</p>
+<p>The construction also explains the two errors the item is built around. Inverting the speed ratio amounts to claiming that the wavelength grows when the wave slows down, which the along-boundary spacing then contradicts: with the wrong ratio the two spacings differ by a factor of $9/4$, and no drawing of continuous wavefronts can produce that. And assuming the wavelength is unchanged amounts to assuming the speed is unchanged, which gives $\theta_2 = \theta_1$ and no refraction at all; the frequency invariance is what rules that out, because $\lambda = v/f$ with $f$ fixed forces the wavelength to follow the speed.</p>
+<p>The critical angle is the same construction taken to its limit. As the angle in the slower medium grows, the angle in the faster medium grows faster, because the sine ratio is $v_1/v_2 &gt; 1$; the limit is reached when the sine would have to exceed one. The numbers in this item make the two media symmetric: the same ratio that refracts $30^{\circ}$ down to $19.47^{\circ}$ sends $30^{\circ}$ up to $48.59^{\circ}$ when the wave travels the other way, which is a useful check that the candidate has the direction right.</p>
+<p>The transferable habit is to read a ratio off a diagram rather than off a memory. The wavefront spacing along the boundary is an observable in the figure; the ratio $v_2/v_1$ is not, and a candidate who checks which medium has the shorter wavefront spacing cannot invert it.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme C: Wave behaviour — C.3 Refraction at a straight boundary derived from the wavefront construction, where the spacing of the wavefronts along the boundary is the quantity that is continuous and the speed ratio sets the angles</dd></div>
+  <div><dt>Challenge lever</dt><dd>The wavefront diagram carries the law, and the candidate who reads the diagram rather than recalling a formula can see which ratio enters. The item then hands the candidate the inverted ratio, which gives 48.59 degrees instead of 19.47 degrees: the wrong answer is not a rounding slip but a ray that bends away from the normal on entering the slower medium, and the candidate has to say what physical fact that violates. The critical-angle part closes the item by using the same ratio in the limiting case.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>C.3 Wave phenomena</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The wavefront construction and the two-media configuration are standard; the item is built around the inverted ratio in part (c).</dd></div>
+  <div><dt>Verification</dt><dd>wavelengths, angles, along-boundary spacings and the critical angle computed from the stated speeds and frequency and asserted; the two spacings are asserted equal</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2015Nov_HL_q12 (similarity 0.011)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-C.5-802 (similarity 0.007)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-20</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

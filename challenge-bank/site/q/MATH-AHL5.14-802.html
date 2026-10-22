@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL5.14-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 5.14 Implicit differentiation</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL5.14-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL5.14-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL5.14-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 5: Calculus</span><span class="chip chip-key">AHL 5.14 (Implicit differentiation: the derivative of an implicitly defined relation, and the tangent to such a curve)</span><span class="chip">P1</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 -24 660 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The curve x squared plus xy plus y squared equals 12"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="330" y1="120" x2="330" y2="30" stroke="#1e293b" stroke-width="1.4"/><line x1="330" y1="30" x2="620" y2="30" stroke="#1e293b" stroke-width="1.4"/><text x="620" y="140" text-anchor="middle" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">x</text><text x="310" y="30" text-anchor="middle" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">y</text><polyline points="477.0,-27.0 479.1,-24.7 481.2,-22.3 483.2,-19.9 485.0,-17.3 486.8,-14.6 488.4,-11.9 490.0,-9.0 491.4,-6.1 492.7,-3.1 493.9,0.0 495.0,3.2 496.0,6.4 496.9,9.8 497.6,13.2 498.3,16.7 498.8,20.2 499.2,23.9 499.5,27.6 499.6,31.3 499.7,35.1 499.6,39.0 499.5,43.0 499.2,46.9 498.8,51.0 498.3,55.1 497.6,59.2 496.9,63.4 496.0,67.6 495.0,71.8 493.9,76.1 492.7,80.4 491.4,84.7 490.0,89.1 488.4,93.5 486.8,97.8 485.0,102.3 483.2,106.7 481.2,111.1 479.1,115.6 477.0,120.0 474.7,124.4 472.3,128.9 469.9,133.3 467.3,137.7 464.6,142.2 461.9,146.5 459.0,150.9 456.1,155.3 453.1,159.6 450.0,163.9 446.8,168.2 443.6,172.4 440.2,176.6 436.8,180.8 433.3,184.9 429.8,189.0 426.1,193.1 422.4,197.0 418.7,201.0 414.9,204.9 411.0,208.7 407.0,212.4 403.1,216.1 399.0,219.8 394.9,223.3 390.8,226.8 386.6,230.2 382.4,233.6 378.2,236.8 373.9,240.0 369.6,243.1 365.3,246.1 360.9,249.0 356.5,251.9 352.2,254.6 347.7,257.3 343.3,259.9 338.9,262.3 334.4,264.7 330.0,267.0 325.6,269.1 321.1,271.2 316.7,273.2 312.3,275.0 307.8,276.8 303.5,278.4 299.1,280.0 294.7,281.4 290.4,282.7 286.1,283.9 281.8,285.0 277.6,286.0 273.4,286.9 269.2,287.6 265.1,288.3 261.0,288.8 256.9,289.2 253.0,289.5 249.0,289.6 245.1,289.7 241.3,289.6 237.6,289.5 233.9,289.2 230.2,288.8 226.7,288.3 223.2,287.6 219.8,286.9 216.4,286.0 213.2,285.0 210.0,283.9 206.9,282.7 203.9,281.4 201.0,280.0 198.1,278.4 195.4,276.8 192.7,275.0 190.1,273.2 187.7,271.2 185.3,269.1 183.0,267.0 180.9,264.7 178.8,262.3 176.8,259.9 175.0,257.3 173.2,254.6 171.6,251.9 170.0,249.0 168.6,246.1 167.3,243.1 166.1,240.0 165.0,236.8 164.0,233.6 163.1,230.2 162.4,226.8 161.7,223.3 161.2,219.8 160.8,216.1 160.5,212.4 160.4,208.7 160.3,204.9 160.4,201.0 160.5,197.0 160.8,193.1 161.2,189.0 161.7,184.9 162.4,180.8 163.1,176.6 164.0,172.4 165.0,168.2 166.1,163.9 167.3,159.6 168.6,155.3 170.0,150.9 171.6,146.5 173.2,142.2 175.0,137.7 176.8,133.3 178.8,128.9 180.9,124.4 183.0,120.0 185.3,115.6 187.7,111.1 190.1,106.7 192.7,102.3 195.4,97.8 198.1,93.5 201.0,89.1 203.9,84.7 206.9,80.4 210.0,76.1 213.2,71.8 216.4,67.6 219.8,63.4 223.2,59.2 226.7,55.1 230.2,51.0 233.9,46.9 237.6,43.0 241.3,39.0 245.1,35.1 249.0,31.3 253.0,27.6 256.9,23.9 261.0,20.2 265.1,16.7 269.2,13.2 273.4,9.8 277.6,6.4 281.8,3.2 286.1,-0.0 290.4,-3.1 294.7,-6.1 299.1,-9.0 303.5,-11.9 307.8,-14.6 312.3,-17.3 316.7,-19.9 321.1,-22.3 325.6,-24.7 330.0,-27.0 334.4,-29.1 338.9,-31.2 343.3,-33.2 347.7,-35.0 352.2,-36.8 356.5,-38.4 360.9,-40.0 365.3,-41.4 369.6,-42.7 373.9,-43.9 378.2,-45.0 382.4,-46.0 386.6,-46.9 390.8,-47.6 394.9,-48.3 399.0,-48.8 403.1,-49.2 407.0,-49.5 411.0,-49.6 414.9,-49.7 418.7,-49.6 422.4,-49.5 426.1,-49.2 429.8,-48.8 433.3,-48.3 436.8,-47.6 440.2,-46.9 443.6,-46.0 446.8,-45.0 450.0,-43.9 453.1,-42.7 456.1,-41.4 459.0,-40.0 461.9,-38.4 464.6,-36.8 467.3,-35.0 469.9,-33.2 472.3,-31.2 474.7,-29.1 477.0,-27.0" fill="none" stroke="#2563eb" stroke-width="1.6"/><circle cx="390" cy="240" r="3" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="390" y="230" text-anchor="middle" font-size="9" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.52" stroke-linejoin="round" stroke-linecap="round">(2,-4)</text><circle cx="270" cy="0" r="3" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="270" y="-10" text-anchor="middle" font-size="9" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.52" stroke-linejoin="round" stroke-linecap="round">(-2,4)</text><circle cx="210" cy="60" r="3" fill="#059669" stroke="#059669" stroke-width="0"/><text x="210" y="50" text-anchor="middle" font-size="9" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="2.52" stroke-linejoin="round" stroke-linecap="round">(-4,2)</text><circle cx="450" cy="180" r="3" fill="#059669" stroke="#059669" stroke-width="0"/><text x="450" y="170" text-anchor="middle" font-size="9" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="2.52" stroke-linejoin="round" stroke-linecap="round">(4,-2)</text><circle cx="390" cy="60" r="3" fill="#7c3aed" stroke="#7c3aed" stroke-width="0"/><text x="390" y="50" text-anchor="middle" font-size="9" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="2.52" stroke-linejoin="round" stroke-linecap="round">(2,2)</text><text x="240" y="230" text-anchor="middle" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">horizontal tangents in red, vertical tangents in green</text></g></svg><figcaption>The curve $x^2 + xy + y^2 = 12$, which is an ellipse rotated through 45 degrees.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A curve is defined implicitly by the equation $x^2 + xy + y^2 = 12$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the point $(2, 2)$ lies on the curve, and determine the equation of the tangent to the curve at that point.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Show that $\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$, and determine the coordinates of the points at which the tangent is horizontal.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the coordinates of the points at which the tangent is vertical, and explain why setting the denominator of $\frac{dy}{dx}$ to zero is not by itself sufficient.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Show that no point of the curve has $x &gt; 4$, and state the corresponding result for $y$.</p> <em>(Show that)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="14" data-ai-ref="MATH-AHL5.14-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A curve is defined implicitly by the equation $x^2 + xy + y^2 = 12$.
+
+(a) Show that the point $(2, 2)$ lies on the curve, and determine the equation of the tangent to the curve at that point. [3 marks] (Show that)
+(b) Show that $\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$, and determine the coordinates of the points at which the tangent is horizontal. [4 marks] (Show that)
+(c) Determine the coordinates of the points at which the tangent is vertical, and explain why setting the denominator of $\frac{dy}{dx}$ to zero is not by itself sufficient. [4 marks] (Determine)
+(d) Show that no point of the curve has $x &gt; 4$, and state the corresponding result for $y$. [3 marks] (Show that)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Substituting, $2^2 + (2)(2) + 2^2 = 4 + 4 + 4 = 12$, so $(2,2)$ satisfies the equation and lies on the curve (A1). Differentiating implicitly gives the gradient, which at $(2,2)$ is $-\frac{4 + 2}{2 + 4} = -\frac{6}{6} = -1$ (M1), so the tangent is $y - 2 = -1(x - 2)$, that is $y = -x + 4$ (A1).</p>
+<p>(b) Differentiating each term of $x^2 + xy + y^2 = 12$ with respect to $x$, and using the product rule on the middle term: $2x + \left(x\frac{dy}{dx} + y\right) + 2y\frac{dy}{dx} = 0$ (M1)(A1). Collecting the $\frac{dy}{dx}$ terms, $\frac{dy}{dx}(x + 2y) = -(2x + y)$, so $\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$ (A1). The tangent is horizontal when $\frac{dy}{dx} = 0$, which requires $2x + y = 0$, that is $y = -2x$ (M1). This must hold together with the curve equation, so substitute: $x^2 + x(-2x) + (-2x)^2 = x^2 - 2x^2 + 4x^2 = 3x^2 = 12$, giving $x^2 = 4$ and $x = \pm 2$ (M1). The points are therefore $(2, -4)$ and $(-2, 4)$ (A1).</p>
+<p>(c) The tangent is vertical when the denominator of $\frac{dy}{dx}$ is zero, so $x + 2y = 0$ and $x = -2y$ (M1). Substituting into the curve equation, $(-2y)^2 + (-2y)(y) + y^2 = 4y^2 - 2y^2 + y^2 = 3y^2 = 12$, so $y^2 = 4$ and $y = \pm 2$ (M1), giving the two points $(-4, 2)$ and $(4, -2)$ (A1). Setting the denominator to zero alone is not sufficient because it describes an entire straight line, $x + 2y = 0$, and all but two of the points on that line fail to satisfy $x^2 + xy + y^2 = 12$ - they are not points of the curve at all, so the question of a tangent there does not arise (A1). Both conditions must hold simultaneously.</p>
+<p>(d) From part (c), the largest value of $x$ on the curve occurs at a vertical tangent, since between such points $x$ varies continuously and any interior extremum would need $\frac{dx}{dy} = 0$, which is the same condition (M1). The vertical tangents found are at $x = -4$ and $x = 4$, so no point of the curve has $x &gt; 4$ (A1). By the symmetry of the equation in $x$ and $y$, the same argument gives no point with $y &gt; 4$, and by symmetry again none with $y &lt; -4$ (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award (A1) for the substitution and (M1) for obtaining the gradient; the tangent equation is (A1). A candidate who writes the tangent as $x + y = 4$ should be credited, since it is the same line. In (b) award (M1) for differentiating $xy$ by the product rule, (A1) for the differentiated equation, (A1) for the solved derivative, then (M1) for setting the numerator to zero, (M1) for substituting back into the curve and (A1) for the two points. Note that there are six marks' worth of steps in a four-mark part, so credit generously but insist on the substitution step: a candidate who reports the line $y = -2x$ and stops has not found the points and forfeits (A1). In (c) the same structure applies, and the explanatory (A1) is the mark that discriminates - it must say that points off the curve are not candidates, not merely that \u201cthere are two answers\u201d. In (d) accept any correct argument that bounds $x$ by 4, including completing the square in $y$ to obtain $\tfrac34 x^2 + (y + \tfrac{x}{2})^2 = 12$, which bounds $\tfrac34 x^2 \le 12$ and hence $|x| \le 4$ directly; credit that argument fully as it is cleaner than the tangent argument. Two errors are common enough to be worth flagging. The first is differentiating $xy$ as though $y$ were constant, which loses the (M1) for the product rule and corrupts the derivative for the rest of the item; candidates making it usually report $dy/dx = -(2x + y)/(2y)$, whose horizontal-tangent condition is wrong. The second is setting $dy/dx$ undefined rather than setting its denominator to zero and solving simultaneously with the curve; those candidates typically stop at the line $x + 2y = 0$ and forfeit (A1) in both (c) and (d).</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Implicit differentiation works because $y$ is a function of $x$ locally even when no formula for it is available, so the chain rule applies to anything containing $y$ and the product rule applies to anything mixing the two. Differentiating $x^2 + xy + y^2 = 12$ term by term therefore produces an equation that $dy/dx$ must satisfy, and solving that equation for $dy/dx$ is pure algebra. Nothing about the method requires solving for $y$ first.</p>
+<p>The part that costs marks is the second half: a condition on $dy/dx$ is a condition on pairs $(x, y)$, and the only pairs that mean anything are the ones that also satisfy the original equation. Setting the numerator to zero gives the line $y = -2x$; intersecting that line with the curve is what produces two actual points. Setting the denominator to zero gives $x = -2y$, and intersecting again produces two more. Skipping the intersection is the single most common error in questions of this type, and it is worth being explicit about why it is wrong: the derivative formula was derived *on the curve*, so off the curve it describes nothing at all.</p>
+<p>There is a cleaner way to see the whole item, and it is worth having. The equation is a quadratic form, and completing the square in $y$ gives $\tfrac34 x^2 + (y + \tfrac{x}{2})^2 = 12$, which is an ellipse centred on the origin with its axes at 45 degrees to the coordinate axes. That form makes the bounds immediate: $\tfrac34 x^2 \le 12$ forces $|x| \le 4$, and by symmetry $|y| \le 4$, which is exactly part (d). It also explains why the extreme points are precisely where the tangent is vertical or horizontal. So the curve has four \u201ccorners\u201d in the sense of extreme coordinate values - $(2,-4)$ and $(-2,4)$ horizontally, $(-4,2)$ and $(4,-2)$ vertically - and finding them is a matter of intersecting the curve with two straight lines. Recognising the ellipse is optional here but it turns four separate calculations into one picture, and it gives a student a way to check every answer they have produced.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 5: Calculus — AHL 5.14 Implicit differentiation</dd></div>
+  <div><dt>Challenge lever</dt><dd>Finding where the tangent is vertical looks like a one-line problem - set the denominator of the derivative to zero - and is not. That condition describes an entire straight line, and only two of its infinitely many points lie on the curve. The denominator condition and the curve equation have to be solved together.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 5.14 (Implicit differentiation: the derivative of an implicitly defined relation, and the tangent to such a curve)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 5.14 bullet on implicit differentiation, with the rotated-ellipse coefficients chosen so that all four extreme points have integer coordinates.</dd></div>
+  <div><dt>Verification</dt><dd>The derivative obtained by implicit differentiation and checked against the solved explicit branches; every reported point substituted back into the curve equation; the numerator and denominator conditions verified at each reported point; the bound on x derived independently by completing the square.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2013May_TZ1_q07 (similarity 0.042)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL5.4-001 (similarity 0.036)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

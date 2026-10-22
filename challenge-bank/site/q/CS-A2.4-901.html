@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A2.4-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The attack cost of a stolen credential file under hashing, salting and key stretching, and why reversible encryption of passwords fails a requirement that hashing meets</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A2.4-901</p>
+<button type="button" class="q-done-page" data-qid="CS-A2.4-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A2.4-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A2.4 Network security (the need for secure storage of credentials, hashing, salting and key stretching, and the limits of reversible encryption for passwords)</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Determine</span><span class="chip">Explain</span><span class="chip">Construct</span><span class="chip">Examine</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two stored record layouts side by side. On the left, the hashed and salted layout: a username field, a 16-bit salt field and a 128-bit digest field. On the right, the encrypted layout: a username field and a ciphertext field, with a key icon beneath it."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="118" y="24" text-anchor="middle" font-size="11.5" fill="#1e40af">hashed and salted</text><text x="352" y="24" text-anchor="middle" font-size="11.5" fill="#991b1b">encrypted</text><rect x="30" y="40" width="70" height="30" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="65" y="60" text-anchor="middle" font-size="10" fill="#1e40af">username</text><rect x="104" y="40" width="60" height="30" fill="#fefce8" stroke="#ca8a04" stroke-width="1.1" rx="2"/><text x="134" y="60" text-anchor="middle" font-size="10" fill="#854d0e">salt 16</text><rect x="168" y="40" width="96" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="216" y="60" text-anchor="middle" font-size="10" fill="#166534">digest 128</text><rect x="30" y="96" width="234" height="34" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" rx="2"/><text x="147" y="117" text-anchor="middle" font-size="10" fill="#475569">one-way: no key, cannot be reversed</text><rect x="264" y="40" width="70" height="30" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="299" y="60" text-anchor="middle" font-size="10" fill="#1e40af">username</text><rect x="338" y="40" width="104" height="30" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" rx="2"/><text x="390" y="60" text-anchor="middle" font-size="10" fill="#991b1b">ciphertext</text><rect x="264" y="96" width="178" height="34" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" rx="2"/><text x="353" y="117" text-anchor="middle" font-size="10" fill="#475569">reversible with the key</text><line x1="30" y1="160" x2="454" y2="160" stroke="#e2e8f0" stroke-width="1"/><text x="30" y="184" text-anchor="start" font-size="10.5" fill="#334155">attack cost, one user, dictionary of 2 to the 24 candidates:</text><text x="30" y="206" text-anchor="start" font-size="10.5" fill="#b91c1c">plain digest 0.017 s</text><text x="150" y="206" text-anchor="start" font-size="10.5" fill="#a16207">salted 2 to the 16 times more</text><text x="320" y="206" text-anchor="start" font-size="10.5" fill="#166534">salted and stretched 275 s</text><text x="30" y="232" text-anchor="start" font-size="10.5" fill="#334155">attack cost, all 10000 users, salted and stretched: 31.8 days at 10 to the 9 hashes per second</text></g></svg><figcaption>The two candidate record layouts and the attack cost of each. Salting multiplies the work by the size of the salt space and stretching multiplies it again by the iteration count; neither has any effect if the stored value is reversible.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A web service stores a credential file for its users. An attacker has obtained a copy of the file and nothing else. The file contains 10000 records.</p>
+<p>The service is considering two designs.</p>
+<p><strong>Design H.</strong> For each user, generate a random 16-bit salt, compute $H(\text{salt} \parallel \text{password})$ where $H$ is a hash function producing a 128-bit digest, and store the username, the salt and the digest.</p>
+<p><strong>Design E.</strong> Encrypt each password with a symmetric cipher under a key held by the server, and store the username and the ciphertext.</p>
+<p>The attacker's dictionary contains $2^{24}$ candidate passwords, and the attacker can evaluate $H$, or the cipher, $10^{9}$ times per second. The figure shows the two record layouts and the resulting attack costs.</p>
+<p>The service is also considering a key-stretching variant of Design H in which $H$ is applied $2^{14}$ times in a chain rather than once.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Under Design H with no salt, determine the time the attacker needs to test the whole dictionary against one user's digest, and the time needed to test it against all 10000 users.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Under Design H with the 16-bit salt, determine the total number of evaluations of $H$ the attacker must perform to test the dictionary against every user, and the time this takes. Explain why the salt changes the total by this factor and not by $2^{128}$.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Under the key-stretching variant, determine the time to test the dictionary against one user and against all users, and express the latter in days.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why Design E offers the defender no equivalent of the salt, and state what the attacker gains from a single compromise of the server's key.</p> <em>(Explain)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>Examine the claim that Design E is secure provided the key is long enough, and state the property of the stored value that the requirement actually depends on.</p> <em>(Examine)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="16" data-ai-ref="CS-A2.4-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A web service stores a credential file for its users. An attacker has obtained a copy of the file and nothing else. The file contains 10000 records.
+
+The service is considering two designs.
+
+**Design H.** For each user, generate a random 16-bit salt, compute $H(\text{salt} \parallel \text{password})$ where $H$ is a hash function producing a 128-bit digest, and store the username, the salt and the digest.
+
+**Design E.** Encrypt each password with a symmetric cipher under a key held by the server, and store the username and the ciphertext.
+
+The attacker&#x27;s dictionary contains $2^{24}$ candidate passwords, and the attacker can evaluate $H$, or the cipher, $10^{9}$ times per second. The figure shows the two record layouts and the resulting attack costs.
+
+The service is also considering a key-stretching variant of Design H in which $H$ is applied $2^{14}$ times in a chain rather than once.
+
+(a) Under Design H with no salt, determine the time the attacker needs to test the whole dictionary against one user&#x27;s digest, and the time needed to test it against all 10000 users. [3 marks] (Determine)
+(b) Under Design H with the 16-bit salt, determine the total number of evaluations of $H$ the attacker must perform to test the dictionary against every user, and the time this takes. Explain why the salt changes the total by this factor and not by $2^{128}$. [4 marks] (Determine)
+(c) Under the key-stretching variant, determine the time to test the dictionary against one user and against all users, and express the latter in days. [4 marks] (Determine)
+(d) Explain why Design E offers the defender no equivalent of the salt, and state what the attacker gains from a single compromise of the server&#x27;s key. [3 marks] (Explain)
+(e) Examine the claim that Design E is secure provided the key is long enough, and state the property of the stored value that the requirement actually depends on. [2 marks] (Examine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Testing $2^{24}$ candidates against one digest needs $2^{24} = 16777216$ evaluations <strong>(M1)</strong>, which at $10^{9}$ per second takes</p>
+<p>$$t = \frac{2^{24}}{10^{9}} = 0.0168\,\text{s} \quad\text{(A1)}.$$</p>
+<p>With no salt the same table of digests serves every user, so the whole file costs the same $0.0168$ seconds to test, not 10000 times more <strong>(M1)(A1)</strong>.</p>
+<p><strong>Part (b).</strong> With a 16-bit salt the attacker cannot reuse a computed digest across users, so each user requires the full dictionary to be re-evaluated. The total is</p>
+<p>$$N = 10000 \times 2^{24} = 1.678 \times 10^{11} \quad\text{(M1)}$$</p>
+<p>and the time is</p>
+<p>$$t = \frac{1.678 \times 10^{11}}{10^{9}} = 167.8\,\text{s} \quad\text{(M1)(A1)}.$$</p>
+<p>The factor is $2^{16} = 65536$, the size of the salt space, because the attacker must build one table per distinct salt value and there are $2^{16}$ of them <strong>(A1)</strong>. The digest width of 128 bits does not enter, because a dictionary attack does not search the digest space; it searches the password space and compares digests <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> Stretching multiplies the work per candidate by $2^{14} = 16384$, so one user costs</p>
+<p>$$t = 2^{24} \times 2^{14} / 10^{9} = 2^{38}/10^{9} = 274.9\,\text{s} \quad\text{(M1)(A1)}.$$</p>
+<p>All users cost $10000$ times that,</p>
+<p>$$t = 274.9 \times 10^{4} = 2.749 \times 10^{6}\,\text{s} = 31.8\,\text{days} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (d).</strong> Encryption is reversible, so the stored value carries no work factor that the defender can raise: the cost of decrypting one password is the same as the cost of decrypting all of them, and the defender's own login path pays that cost on every attempt <strong>(M1)</strong>. A salt does not help because the attacker who holds the key decrypts each record directly and never has to guess <strong>(A1)</strong>. A single compromise of the server's key therefore yields every password in the file at once, in clear, with no search at all <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> The claim is false, and key length is not the quantity that decides it. What matters is that the stored value be one-way, so that recovering a password requires a search whose cost the defender can raise independently of the attacker's hardware <strong>(M1)</strong>. Encryption is two-way, so every bit of key length raises the defender's cost and the attacker's cost together, and the attacker who obtains the key bypasses both <strong>(A1)</strong>.</p>
+<p>The figures also make the asymmetry between the two designs concrete. Under Design H the defender chooses the work factor, so the defender can raise the cost to the attacker by a factor of the defender choosing, without changing the login path by more than a few milliseconds. Under Design E no such choice exists, because the defender must be able to decrypt quickly in order to authenticate at all. The cost to the attacker and the cost to the defender are then the same number, and the defender cannot move either of them.</p>
+<p>A second asymmetry is worth naming. Under Design H the defender can change the work factor after a breach, by rehashing the whole file with a larger iteration count, and the cost of doing so is a one-off batch job. Under Design E the corresponding response to a breach is to assume the key is lost, rotate it, and re-encrypt, which does nothing at all about the passwords that were already exposed. The ability to raise a cost retroactively is a consequence of the stored value being one-way, and it is the property that makes a stolen file a recoverable incident rather than a total loss.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $2^{24}$; (A1) for $0.0168$ s; (M1)(A1) for the observation that the unsalted table is shared. The final mark is the one most often lost: award it only to a candidate who says the whole file costs the same time, not $168$ seconds.</p>
+<p><strong>(b)</strong> (M1) for $1.678 \times 10^{11}$; (M1) for the division; (A1) for $167.8$ s; (A1) for the factor $2^{16}$; (A1) for the explanation that the digest width is irrelevant to a dictionary attack. Accept $2.79$ minutes.</p>
+<p><strong>(c)</strong> (M1) for $2^{38}$ or for multiplying by $16384$; (A1) for $274.9$ s; (M1) for multiplying by the user count; (A1) for $31.8$ days. Accept $2.75 \times 10^{6}$ s.</p>
+<p><strong>(d)</strong> (M1) for the absence of a work factor, or for the symmetric cost of decryption; (A1) for the salt being useless once the key is known; (A1) for the single compromise yielding every password.</p>
+<p><strong>(e)</strong> (M1) for rejecting the claim; (A1) for naming one-wayness, or an adjustable work factor, as the property the requirement depends on. Do not award marks for an answer that merely recommends a longer key.</p>
+<p>Throughout, accept answers in seconds, minutes or days provided the unit is stated and the magnitude is right, and accept $2^{38}$ written as $2.75 \times 10^{11}$. The commonest slip is to report the per-user time for the whole file, or the whole-file time for one user; award follow-through on the later parts when the two have been confused. Do not require a discussion of memory-hard functions, but reward a candidate who notes that a general-purpose hash is fast by design and that this is precisely what makes it unsuitable here.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The three defences are multiplicative and they act on different parts of the attack. A dictionary attack searches the password space, so its cost is the size of the dictionary times the number of targets. The digest width does not appear in that product at all, which is the single most common misunderstanding in this area: a 128-bit digest does not make a password harder to guess, it only makes two different passwords less likely to share a digest.</p>
+<p>Salting attacks the reuse. Without a salt, one table of digests answers every user in the file, so the marginal cost of the second user and of the ten-thousandth is zero. That is what makes rainbow tables economical: the table is built once and consulted forever. A 16-bit salt forces the attacker to build one table per salt value, and since the salt is stored alongside the digest the attacker knows which table to build for which user. The work multiplies by the size of the salt space, $2^{16}$, which is why the total is $167.8$ seconds rather than $0.0168$.</p>
+<p>Stretching attacks the per-guess cost. Applying the hash $2^{14}$ times in a chain makes each candidate password cost $16384$ evaluations instead of one, and the attacker pays that on every guess. The defender pays it once per login, which is a cost the service can afford and the attacker cannot, and that asymmetry is the whole point. Combining the two gives $2^{24} \times 2^{14} \times 10^{4} / 10^{9} = 31.8$ days for the whole file, and the same construction with a modern memory-hard function and a larger iteration count is what production systems use.</p>
+<p>The reason encryption fails is not that the cipher is weak but that it is reversible. A reversible stored value has no work factor the defender can raise: decryption is as cheap for the attacker as it is for the server, and the server's own login path pays that cost on every attempt, which puts a hard ceiling on how expensive the defender is willing to make it. Worse, reversibility concentrates the risk. A stolen hashed file reveals passwords only by search, one at a time, at a cost the defender chose. A stolen encrypted file reveals all of them instantly the moment the key leaks, and the key must be available to the server in usable form at all times. The requirement is one-wayness, and no key length supplies it.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — The attack cost of a stolen credential file under hashing, salting and key stretching, and why reversible encryption of passwords fails a requirement that hashing meets</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item looks like a definitions question and is an arithmetic one. Each defence multiplies the attacker&#x27;s work by a factor that is stated in the specification, and the factors compose multiplicatively, so the candidate has to keep three numbers straight at once. The final part then removes the arithmetic and asks a question the numbers cannot answer: encryption is fast in both directions, so its cost to the defender is the same as its cost to the attacker, and no choice of key length changes that asymmetry. A candidate who has done the arithmetic correctly but has not seen the asymmetry will still get the last part wrong.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A2.4 Network security (the need for secure storage of credentials, hashing, salting and key stretching, and the limits of reversible encryption for passwords)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The cost model is the standard treatment of salting and stretching; the figures and the comparison against reversible encryption are written for this item.</dd></div>
+  <div><dt>Verification</dt><dd>powers of two evaluated exactly, then divided by the stated hash rate</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2007May_TZ1_OPT_H_q03 (similarity 0.002)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B2.4-401 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

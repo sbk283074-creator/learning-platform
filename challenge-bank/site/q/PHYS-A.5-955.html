@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.5-955 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The relativity of simultaneity and velocity: the composition of velocities in special relativity, the Lorentz factor, time dilation and length contraction, contrasted with the Galilean addition rule</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.5-955</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.5-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.5-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.5 Galilean and special relativity.</span><span class="chip">P1 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Calculate</span><span class="chip">Calculate</span><span class="chip">Show that</span><span class="chip">Calculate</span></div>
+<div class="box"><h4>Spacecraft data</h4><p>A spacecraft travels away from the Earth at 0.600c, measured in the Earth frame. It then launches a probe directly ahead of itself at 0.600c measured relative to the spacecraft. The spacecraft speed is known to three significant figures, with an uncertainty of 0.005c. The spacecraft carries a clock and a one hundred and twenty metre calibration bar aligned with its direction of travel.</p></div>
+<figure><svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A spacecraft and the probe it launches, with the given speeds"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="30" y="150" width="70" height="60" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="65" y="176" text-anchor="middle" font-size="11" fill="#166534">Earth</text><text x="65" y="194" text-anchor="middle" font-size="10" fill="#4d7c0f">frame</text><rect x="300" y="150" width="110" height="60" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="355" y="176" text-anchor="middle" font-size="11" fill="#1e40af">spacecraft</text><text x="355" y="194" text-anchor="middle" font-size="10" fill="#3b82f6">frame</text><rect x="540" y="150" width="80" height="60" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" rx="2"/><text x="580" y="176" text-anchor="middle" font-size="11" fill="#991b1b">probe</text><text x="580" y="194" text-anchor="middle" font-size="10" fill="#ef4444">frame</text><line x1="110" y1="168" x2="290" y2="168" stroke="#2563eb" stroke-width="2.4"/><polygon points="298,168 284,162 284,174" fill="#2563eb"/><text x="200" y="156" text-anchor="middle" font-size="12" fill="#1d4ed8">0.60c</text><line x1="420" y1="200" x2="530" y2="200" stroke="#dc2626" stroke-width="2.4"/><polygon points="538,200 524,194 524,206" fill="#dc2626"/><text x="475" y="220" text-anchor="middle" font-size="12" fill="#b91c1c">0.60c</text><line x1="110" y1="268" x2="630" y2="268" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/><polygon points="638,268 624,262 624,274" fill="#94a3b8"/><text x="370" y="292" text-anchor="middle" font-size="11" fill="#475569">speed of the probe in the Earth frame</text><text x="370" y="312" text-anchor="middle" font-size="10.5" fill="#64748b">not the sum of the two arrows</text><text x="340" y="60" text-anchor="middle" font-size="10.5" fill="#64748b">both speeds are given relative to the frame immediately to the left</text><text x="340" y="78" text-anchor="middle" font-size="10.5" fill="#64748b">and c is the same in every inertial frame</text></g></svg><figcaption>The two given speeds and the quantity to be found. Each speed is measured relative to the frame immediately to its left, so the two 0.60c arrows are not measurements in the same frame and cannot be added as they stand.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>All speeds below are expressed as multiples of $c$, the speed of light in vacuum.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Calculate the speed of the probe relative to the Earth using Galilean velocity addition, and explain why the result cannot be accepted.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Apply the relativistic velocity composition formula to find the speed of the probe relative to the Earth, and determine the uncertainty in your answer arising from the uncertainty in the spacecraft speed.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>The spacecraft now sends a pulse of light directly ahead of itself. Show that the speed of this pulse relative to the Earth is $c$, and explain what your working demonstrates.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Calculate the Lorentz factor for the spacecraft, and calculate the time interval that an observer on the Earth measures while the spacecraft clock advances by $1.00$ h.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Determine the length of the calibration bar as measured from the Earth, and explain why each frame regards the other's clocks as the ones running slow.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="PHYS-A.5-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>All speeds below are expressed as multiples of $c$, the speed of light in vacuum.
+
+(a) Calculate the speed of the probe relative to the Earth using Galilean velocity addition, and explain why the result cannot be accepted. [3 marks] (Calculate)
+(b) Apply the relativistic velocity composition formula to find the speed of the probe relative to the Earth, and determine the uncertainty in your answer arising from the uncertainty in the spacecraft speed. [3 marks] (Calculate)
+(c) The spacecraft now sends a pulse of light directly ahead of itself. Show that the speed of this pulse relative to the Earth is $c$, and explain what your working demonstrates. [3 marks] (Show that)
+(d) Calculate the Lorentz factor for the spacecraft, and calculate the time interval that an observer on the Earth measures while the spacecraft clock advances by $1.00$ h. [3 marks] (Calculate)
+(e) Determine the length of the calibration bar as measured from the Earth, and explain why each frame regards the other&#x27;s clocks as the ones running slow. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Galilean addition gives</p>
+<p>$$v_{\text{Galilean}} = 0.600c + 0.600c = 1.20c \quad\text{(M1)}.$$</p>
+<p>This cannot be accepted, because the second postulate of special relativity states that light travels at $c$ in every inertial frame, and no material object and no signal can exceed $c$ <strong>(A1)</strong>. A speed greater than $c$ is not a large answer; it is an excluded one <strong>(AG)</strong>.</p>
+<p><strong>Part (b).</strong> The relativistic composition rule for two speeds in the same direction is</p>
+<p>$$u = \frac{v + w}{1 + vw/c^2} = \frac{0.600 + 0.600}{1 + 0.600 \times 0.600} = \frac{1.200}{1.360} = 0.882c \quad\text{(M1)(A1)}.$$</p>
+<p>For the uncertainty, differentiate with respect to $v$ holding $w$ fixed:</p>
+<p>$$\frac{\mathrm{d}u}{\mathrm{d}v} = \frac{1 - w^2}{(1 + vw)^2} = \frac{1 - 0.360}{1.360^2} = 0.346,$$</p>
+<p>so an uncertainty of $0.005c$ in $v$ produces</p>
+<p>$$\Delta u = 0.346 \times 0.005c = 0.0017c \quad\text{(M1)(A1)},$$</p>
+<p>and the result is $u = 0.882 \pm 0.002c$.</p>
+<p><strong>Part (c).</strong> Put $w = 1$ in the same formula:</p>
+<p>$$u = \frac{0.600 + 1}{1 + 0.600 \times 1} = \frac{1.600}{1.600} = 1 = c \quad\text{(M1)(A1)}.$$</p>
+<p>The working demonstrates that the composition rule is built to reproduce the second postulate: whatever the speed of the source, a light signal composed with it still comes out at $c$ <strong>(AG)</strong>. This is the property the Galilean rule lacks, and it is the reason the Galilean rule had to be replaced rather than corrected.</p>
+<p><strong>Part (d).</strong> The Lorentz factor for the spacecraft is</p>
+<p>$$\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} = \frac{1}{\sqrt{1 - 0.600^2}} = \frac{1}{\sqrt{0.640}} = \frac{1}{0.800} = 1.25 \quad\text{(M1)(A1)}.$$</p>
+<p>The Earth observer measures a longer interval than the spacecraft clock, because the moving clock runs slow:</p>
+<p>$$\Delta t = \gamma \Delta t_0 = 1.25 \times 1.00 = 1.25\,\mathrm{h} \quad\text{(A1)}.$$</p>
+<p><strong>Part (e).</strong> Lengths along the direction of motion are contracted, and the proper length is the one measured in the rest frame of the bar, so</p>
+<p>$$L = \frac{L_0}{\gamma} = \frac{120}{1.25} = 96\,\mathrm{m} \quad\text{(M1)(A1)}.$$</p>
+<p>Each frame regards the other's clocks as running slow because the situation is symmetric: the spacecraft is at rest in its own frame and the Earth moves past it at $0.600c$, so the Earth clock is the one that the spacecraft sees as dilated <strong>(M1)</strong>. There is no contradiction, because the two statements are about different pairs of events, and comparing them requires bringing the clocks together, which breaks the symmetry <strong>(AG)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $1.20c$; (A1) for stating that this exceeds $c$ and is therefore excluded by the second postulate, or that no signal or material object can travel faster than light. Accept a candidate who says the result is impossible without naming the postulate.</p>
+<p><strong>(b)</strong> (M1) for the composition formula written down; (A1) for $0.882c$, accepting $0.88c$; (M1) for differentiating the formula with respect to $v$; (A1) for $0.0017c$ or $0.002c$, so that the answer reads $0.882 \pm 0.002c$. Accept a candidate who evaluates the formula at $v = 0.605c$ and subtracts, obtaining $0.0017c$.</p>
+<p><strong>(c)</strong> (M1) for substituting $w = 1$; (A1) for $c$; (A1) for the observation that the rule reproduces the second postulate for any source speed. Do not award the last mark to a candidate who merely restates the postulate.</p>
+<p><strong>(d)</strong> (M1) for $\gamma = 1/\sqrt{1 - v^2/c^2}$; (A1) for $1.25$; (A1) for $1.25$ h. Accept $1.3$ h to two significant figures.</p>
+<p><strong>(e)</strong> (M1) for $L = L_0/\gamma$; (A1) for $96$ m; (M1) for the reciprocity argument, that the Earth is moving in the spacecraft frame at the same speed; (A1) for the remark that comparing the clocks requires them to be brought together, which breaks the symmetry. Do not award the last mark for a bare statement that both clocks run slow.</p>
+<p>Throughout, accept speeds expressed as decimals or as fractions of $c$, and accept answers to two or three significant figures.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item puts the decoy first and on purpose. Part (a) asks for the Galilean answer so that the candidate produces it, sees that it is $1.20c$, and has to say why that is unacceptable before being given the correct rule. A candidate who is simply told the composition formula learns a formula; a candidate who is first asked to break the postulate learns why the postulate needs a new rule.</p>
+<p>The numbers are chosen so that the arithmetic is trivial and the structure is not. Both speeds are $0.60c$, the denominator is $1.36$, the quotient is $0.882c$, and the Lorentz factor is exactly $1.25$ because $1 - 0.36 = 0.64$ is a perfect square. Every part can be done without a calculator, which is the point: the item is testing whether the candidate knows which rule applies, not whether they can divide.</p>
+<p>Part (c) is the one that carries the most understanding. Putting $w = 1$ into the composition rule and getting exactly $c$ back is not a coincidence to be noted and forgotten; it is the design requirement the rule was built to meet. A candidate who sees that has understood what the second postulate actually demands.</p>
+<p>Part (e) closes the item on the point that troubles candidates most, which is the apparent paradox of mutual time dilation. The answer is not that one frame is privileged but that the two statements are about different pairs of events, and that any attempt to bring the clocks together to settle the matter destroys the symmetry that produced the puzzle in the first place.</p>
+<p>The figure is careful about frames. It labels each speed with the frame it is measured in and shows the unknown as a separate dashed arrow, because the commonest error in this topic is not arithmetic but treating two speeds measured in different frames as though they were measured in the same one.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — The relativity of simultaneity and velocity: the composition of velocities in special relativity, the Lorentz factor, time dilation and length contraction, contrasted with the Galilean addition rule</dd></div>
+  <div><dt>Challenge lever</dt><dd>The Galilean addition rule is correct at every speed in ordinary experience and gives 1.20c here, which the second postulate excludes. The decoy is not a mistake but the right rule applied outside its domain, and it produces an answer that is not merely wrong but impossible, which is the clue that it is wrong.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.5 Galilean and special relativity.</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not applicable: this is an original item.</dd></div>
+  <div><dt>Verification</dt><dd>the Galilean sum is cross-checked as exceeding the speed of light, the relativistic sum as the exact fraction fifteen seventeenths, the light signal as returning exactly c under the same formula, and the length contraction as the reciprocal of the time dilation factor</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2018Nov_HL_OPT_A_q04 (similarity 0.016)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-A.5-901 (similarity 0.028)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

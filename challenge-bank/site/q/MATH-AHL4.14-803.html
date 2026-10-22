@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL4.14-803 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 4.14 The variance of a linear combination of independent random variables, where every coefficient is squared so a difference of variances is impossible</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL4.14-803</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL4.14-803" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL4.14-803">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 4: Statistics and probability</span><span class="chip chip-key">AHL 4.14 (variance of a discrete random variable) with SL 4.7 and AHL 4.11</span><span class="chip">P2 · Section B</span><span class="chip">13 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Find</span><span class="chip">Calculate</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two probability bar charts: the distribution of X on values one to four, and the distribution of Y on values zero to two"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="72" y="78.8889" width="34" height="151.111" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.2" rx="2"/><text x="89" y="72.8889" text-anchor="middle" font-size="9.5" fill="#334155">0.4</text><text x="89" y="245" text-anchor="middle" font-size="10" fill="#334155">1</text><rect x="128" y="116.667" width="34" height="113.333" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.2" rx="2"/><text x="145" y="110.667" text-anchor="middle" font-size="9.5" fill="#334155">0.3</text><text x="145" y="245" text-anchor="middle" font-size="10" fill="#334155">2</text><rect x="184" y="154.444" width="34" height="75.5556" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.2" rx="2"/><text x="201" y="148.444" text-anchor="middle" font-size="9.5" fill="#334155">0.2</text><text x="201" y="245" text-anchor="middle" font-size="10" fill="#334155">3</text><rect x="240" y="192.222" width="34" height="37.7778" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.2" rx="2"/><text x="257" y="186.222" text-anchor="middle" font-size="9.5" fill="#334155">0.1</text><text x="257" y="245" text-anchor="middle" font-size="10" fill="#334155">4</text><line x1="60" y1="230" x2="300" y2="230" stroke="#1e293b" stroke-width="1.4"/><text x="180" y="264" text-anchor="middle" font-size="10.5" fill="#334155">values of X</text><text x="180" y="52" text-anchor="middle" font-size="10.5" fill="#334155">P(X = x)</text><rect x="436" y="75.4545" width="36" height="154.545" fill="#fecaca" stroke="#b91c1c" stroke-width="1.2" rx="2"/><text x="454" y="69.4545" text-anchor="middle" font-size="9.5" fill="#334155">0.5</text><text x="454" y="245" text-anchor="middle" font-size="10" fill="#334155">0</text><rect x="496" y="137.273" width="36" height="92.7273" fill="#fecaca" stroke="#b91c1c" stroke-width="1.2" rx="2"/><text x="514" y="131.273" text-anchor="middle" font-size="9.5" fill="#334155">0.3</text><text x="514" y="245" text-anchor="middle" font-size="10" fill="#334155">1</text><rect x="556" y="168.182" width="36" height="61.8182" fill="#fecaca" stroke="#b91c1c" stroke-width="1.2" rx="2"/><text x="574" y="162.182" text-anchor="middle" font-size="9.5" fill="#334155">0.2</text><text x="574" y="245" text-anchor="middle" font-size="10" fill="#334155">2</text><line x1="420" y1="230" x2="660" y2="230" stroke="#1e293b" stroke-width="1.4"/><text x="540" y="264" text-anchor="middle" font-size="10.5" fill="#334155">values of Y</text><text x="540" y="52" text-anchor="middle" font-size="10.5" fill="#334155">P(Y = y)</text><text x="340" y="130" text-anchor="middle" font-size="10" fill="#334155">X and Y are independent</text></g></svg><figcaption>The distributions of X and Y. X is read from the chart; Y is read from the second chart.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The discrete random variable $X$ has the distribution shown in the left-hand chart of the figure, and the independent discrete random variable $Y$ has the distribution shown in the right-hand chart.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that $\mathrm{E}(X) = 2$ and that $\mathrm{Var}(X) = 1$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Using the right-hand chart of the figure, find the mean $\mathrm{E}(Y)$ and the variance $\mathrm{Var}(Y)$ of the random variable $Y$.</p> <em>(Find)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Calculate $\mathrm{E}(X - 4Y)$ and $\mathrm{Var}(X - 4Y)$. Explain in one sentence why the second of your two answers must be larger than $\mathrm{Var}(X)$.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Find $\mathrm{P}(X \ge 4Y)$, making your use of independence explicit.</p> <em>(Find)</em></li></ol>
+<p class="reveal-note">Total: 13 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="13" data-ai-ref="MATH-AHL4.14-803">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The discrete random variable $X$ has the distribution shown in the left-hand chart of the figure, and the independent discrete random variable $Y$ has the distribution shown in the right-hand chart.
+
+(a) Show that $\mathrm{E}(X) = 2$ and that $\mathrm{Var}(X) = 1$. [3 marks] (Show that)
+(b) Using the right-hand chart of the figure, find the mean $\mathrm{E}(Y)$ and the variance $\mathrm{Var}(Y)$ of the random variable $Y$. [3 marks] (Find)
+(c) Calculate $\mathrm{E}(X - 4Y)$ and $\mathrm{Var}(X - 4Y)$. Explain in one sentence why the second of your two answers must be larger than $\mathrm{Var}(X)$. [4 marks] (Calculate)
+(d) Find $\mathrm{P}(X \ge 4Y)$, making your use of independence explicit. [3 marks] (Find)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> $\mathrm{E}(X) = 1(0.4) + 2(0.3) + 3(0.2) + 4(0.1) = 2$ (M1)(A1) and $\mathrm{E}(X^2) = 1(0.4) + 4(0.3) + 9(0.2) + 16(0.1) = 5$, so $\mathrm{Var}(X) = 5 - 2^2 = 1$ (M1)(A1).</p>
+<p><strong>(b)</strong> $\mathrm{E}(Y) = 0(0.5) + 1(0.3) + 2(0.2) = 0.7$ (A1), $\mathrm{E}(Y^2) = 0(0.5) + 1(0.3) + 4(0.2) = 1.1$ (A1), so $\mathrm{Var}(Y) = 1.1 - 0.7^2 = 0.61$ (A1), so the standard deviation of $Y$ is $0.781$.</p>
+<p><strong>(c)</strong> By linearity $\mathrm{E}(X - 4Y) = \mathrm{E}(X) - 4\mathrm{E}(Y) = 2 - 4(0.7) = -0.8$ (M1)(A1). For independent variables $\mathrm{Var}(aX + bY) = a^2\mathrm{Var}(X) + b^2\mathrm{Var}(Y)$, and here $a = 1$ and $b = -4$, so $\mathrm{Var}(X - 4Y) = \mathrm{Var}(X) + 16\mathrm{Var}(Y) = 1 + 16(0.61) = 10.76$ (M1)(A1). It must exceed $\mathrm{Var}(X)$ because the coefficient of $Y$ is squared: subtracting a random variable *adds* its spread (R1).</p>
+<p><strong>(d)</strong> Independence means $\mathrm{P}(X = x \text{ and } Y = y) = \mathrm{P}(X = x)\mathrm{P}(Y = y)$, so condition on the value of $Y$ (M1). For $Y = 0$ the inequality $X \ge 0$ always holds, contributing $0.5 \times 1 = 0.5$ (A1). For $Y = 1$ we need $X \ge 4$, which has probability $0.1$, contributing $0.3 \times 0.1 = 0.03$; for $Y = 2$ we need $X \ge 8$, which is impossible, contributing $0$ (A1). Hence $\mathrm{P}(X \ge 4Y) = 0.53$, that is 0.53 as a probability to two decimal places.</p>
+<p>A check is available and worth doing: the event fails exactly when $X &lt; 4Y$, and enumerating those cases gives $0.3 \times 0.9 + 0.2 \times 1 = 0.47$, which together with the answer above makes $1$, as it must. Both parts of the calculation rely on independence in the same way, so a candidate who gets one right and the other wrong has almost certainly made an arithmetic slip rather than a conceptual one.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) and (b) award one method mark for setting out $\mathrm{E}(X^2)$ and one accuracy mark per variance. A candidate who computes $\mathrm{Var}(X)$ as $\sum p_i (x_i - \mu)^2$ earns the same marks.</p>
+<p>In (c) the discriminating mark is the squared coefficient. Award it for $\mathrm{Var}(X) + 16\mathrm{Var}(Y)$ and not for $\mathrm{Var}(X) + 4\mathrm{Var}(Y)$. A candidate who writes $\mathrm{Var}(X) - 16\mathrm{Var}(Y)$ forfeits the accuracy mark and should be asked what a negative variance would mean.</p>
+<p>In (d) the method mark is for conditioning on Y; a candidate who lists all twelve outcomes and adds the favourable ones earns full marks provided the products are shown.</p>
+<p>The most common error in (d) is to treat $X \ge 4Y$ as $\mathrm{E}(X) \ge 4\mathrm{E}(Y)$ and answer with a true/false statement. The question asks for a probability, and comparing means answers a different question entirely; a script that does this should be marked zero for (d) even if the inequality is correctly evaluated, because the method mark is for conditioning.</p>
+<p>Also watch for the candidate who multiplies by $4$ inside the probability, writing $\mathrm{P}(X \ge 4Y) = \mathrm{P}(X/4 \ge Y)$. That step is valid, and a candidate who then conditions on $X$ instead of $Y$ is doing equally good mathematics; award the marks without comment.</p>
+<p>Finally, allow a candidate to leave the answer to (c) as a fraction. $\mathrm{Var}(X - 4Y) = 10.76$ may be written as $\frac{269}{25}$, and either form earns the accuracy mark.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The result $\mathrm{Var}(aX + bY) = a^2\mathrm{Var}(X) + b^2\mathrm{Var}(Y)$ for independent $X$ and $Y$ falls out of the algebra: with $\mathrm{E}[(aX + bY)^2] - (\mathrm{E}[aX + bY])^2$, the cross-term is $2ab(\mathrm{E}[XY] - \mathrm{E}[X]\mathrm{E}[Y])$, and independence makes that zero; what survives is $a^2$ times the spread of $X$ plus $b^2$ times the spread of $Y$. The sign of $b$ has been squared away.</p>
+<p>That is not a technicality, it is the point: uncertainty does not cancel. If you know $X$ to within $\pm 1$ and $Y$ to within $\pm 1$, then $X - Y$ is *less* certain than either, not more. The only case in which variances subtract is when the variables are correlated, and then the cross-term does not vanish.</p>
+<p>The item's safety net is worth internalising: any computed variance that comes out negative, like $-8.76$ here, is wrong before you check a single line of arithmetic. Variances are expectations of squares.</p>
+<p>Part (d) is there to make the independence condition real rather than decorative. Conditioning on the value of $Y$ and multiplying the two probabilities is only legitimate because the two variables are independent; had they not been, the joint probabilities could not be recovered from the two marginal charts, and no answer would be obtainable from the information given. That dependence of the method on the hypothesis is easy to miss when every question in a chapter says 'independent' by reflex.</p>
+<p>One last useful observation: the mean of $X - 4Y$ is negative, $-0.8$, while the event $X \ge 4Y$ has probability $0.53$, comfortably above a half. There is no contradiction — the distribution is skewed, with a cluster of large positive values when $Y = 0$ pulling the mean down less than the frequent small negative values do. Means and probabilities answer different questions, and an item that lets a candidate conflate them is doing them no favours.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 4: Statistics and probability — AHL 4.14 The variance of a linear combination of independent random variables, where every coefficient is squared so a difference of variances is impossible</dd></div>
+  <div><dt>Challenge lever</dt><dd>In Var(aX + bY) = a^2 Var(X) + b^2 Var(Y) the sign of b has no effect at all, because it is squared. A candidate who carries the minus sign through obtains a negative variance for X - 4Y, which is impossible and detectable on sight.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 4.14 (variance of a discrete random variable) with SL 4.7 and AHL 4.11</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>Every expectation was recomputed by brute-force enumeration of all twelve joint outcomes with their product probabilities, and the variance of X - 4Y was then taken directly from the resulting distribution of W rather than from the two-variable formula.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_18M_1_AHL_TZ2_H_3 (similarity 0.024)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL5.14-803 (similarity 0.007)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

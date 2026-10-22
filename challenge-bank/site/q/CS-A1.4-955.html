@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A1.4-955 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The cost of a multi-pass linker, and which of the link statistics actually governs that cost</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A1.4-955</p>
+<button type="button" class="q-done-page" data-qid="CS-A1.4-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A1.4-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A1.4 Translation (HL only) (A1.4.2 the role of the linker and the loader, symbol resolution, relocation, and the reason a single pass over the input is not always sufficient)</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Calculate</span><span class="chip">Calculate</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar chart on a logarithmic vertical axis with no numeric labels. Six bars rise from a common baseline. The first is far taller than the other five, which decrease gently in height from left to right. The bars are labelled one to six along the horizontal axis. Faint horizontal gridlines cross the plot at unlabelled intervals."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="20" text-anchor="middle" font-size="12" fill="#1e293b">relocations patched in each pass</text><text x="235" y="36" text-anchor="middle" font-size="10.5" fill="#64748b">logarithmic scale, so equal steps are equal factors</text><line x1="70" y1="173.333" x2="440" y2="173.333" stroke="#e2e8f0" stroke-width="1"/><line x1="70" y1="116.667" x2="440" y2="116.667" stroke="#e2e8f0" stroke-width="1"/><line x1="70" y1="230" x2="440" y2="230" stroke="#1e293b" stroke-width="1.4"/><line x1="70" y1="230" x2="70" y2="60" stroke="#1e293b" stroke-width="1.4"/><rect x="90" y="80.6559" width="45" height="149.344" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><text x="112.5" y="72.6559" text-anchor="middle" font-size="10" fill="#1d4ed8">4320</text><text x="112.5" y="248" text-anchor="middle" font-size="10.5" fill="#475569">1</text><rect x="148" y="151.18" width="45" height="78.8197" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><text x="170.5" y="143.18" text-anchor="middle" font-size="10" fill="#1d4ed8">246</text><text x="170.5" y="248" text-anchor="middle" font-size="10.5" fill="#475569">2</text><rect x="206" y="160.566" width="45" height="69.4342" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><text x="228.5" y="152.566" text-anchor="middle" font-size="10" fill="#1d4ed8">168</text><text x="228.5" y="248" text-anchor="middle" font-size="10.5" fill="#475569">3</text><rect x="264" y="179.448" width="45" height="50.552" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><text x="286.5" y="171.448" text-anchor="middle" font-size="10" fill="#1d4ed8">78</text><text x="286.5" y="248" text-anchor="middle" font-size="10.5" fill="#475569">4</text><rect x="322" y="200.618" width="45" height="29.3825" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><text x="344.5" y="192.618" text-anchor="middle" font-size="10" fill="#1d4ed8">33</text><text x="344.5" y="248" text-anchor="middle" font-size="10.5" fill="#475569">5</text><rect x="380" y="220.021" width="45" height="9.9785" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><text x="402.5" y="212.021" text-anchor="middle" font-size="10" fill="#1d4ed8">15</text><text x="402.5" y="248" text-anchor="middle" font-size="10.5" fill="#475569">6</text><text x="255" y="262" text-anchor="middle" font-size="10.5" fill="#475569">pass number</text></g></svg><figcaption>The number of relocation entries the linker patches in each pass. The first pass resolves everything that does not depend on a symbol defined in a later object file, which is the great majority, and each later pass resolves only those references whose target became known in the pass before it. The vertical axis is logarithmic, so the visual gap between the first bar and the rest is a ratio of eight to one rather than a difference. Every relocation is patched exactly once, so the total area under the bars is the same for any linker; what changes between linkers is how many times the input has to be read to produce them.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A linker for a 32-bit RISC target links 18 object files in a fixed order. Instructions are 4 bytes and the 18 files total $4.6\,\mathrm{MiB}$. The linker reads the whole input on every pass and patches, in each pass after the first, only those relocations whose target symbol became known in the pass immediately before it.</p>
+<p>The link statistics are:</p>
+<ul><li>4,860 relocation entries in total;</li><li>3,888 resolved inside the object file that contains them;</li><li>972 pointing at a symbol defined in another object file, of which 432 point backwards and 540 forwards;</li><li>the 540 forward references form chains whose deepest runs through 9 files.</li></ul>
+<p>The number of relocations the linker patches in each pass is given in the table. The effective read rate is $230\,\mathrm{MiB\,s^{-1}}$ and the patcher runs at $3.0 \times 10^{6}$ patches per second.</p>
+<p>A two-pass linker is available as a replacement. It reads the input once to place every section and build the complete symbol table, and reads it a second time to resolve every relocation.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the number of passes the linker runs and the total number of relocations it patches.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Calculate the total volume of data the linker reads and the time it spends reading.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Calculate the time the linker spends patching, its total link time, and the patching time as a percentage of that total.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the read volume, the patch count and the link time of the two-pass replacement, and explain which of the three statistics in the stem governs neither linker.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>State the condition on the link order that would allow a single pass, and explain why the deepest chain being 9 files deep does not by itself prevent it.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-A1.4-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A linker for a 32-bit RISC target links 18 object files in a fixed order. Instructions are 4 bytes and the 18 files total $4.6\,\mathrm{MiB}$. The linker reads the whole input on every pass and patches, in each pass after the first, only those relocations whose target symbol became known in the pass immediately before it.
+
+The link statistics are:
+
+- 4,860 relocation entries in total;
+- 3,888 resolved inside the object file that contains them;
+- 972 pointing at a symbol defined in another object file, of which 432 point backwards and 540 forwards;
+- the 540 forward references form chains whose deepest runs through 9 files.
+
+The number of relocations the linker patches in each pass is given in the table. The effective read rate is $230\,\mathrm{MiB\,s^{-1}}$ and the patcher runs at $3.0 \times 10^{6}$ patches per second.
+
+A two-pass linker is available as a replacement. It reads the input once to place every section and build the complete symbol table, and reads it a second time to resolve every relocation.
+
+(a) Determine the number of passes the linker runs and the total number of relocations it patches. [3 marks] (Determine)
+(b) Calculate the total volume of data the linker reads and the time it spends reading. [3 marks] (Calculate)
+(c) Calculate the time the linker spends patching, its total link time, and the patching time as a percentage of that total. [4 marks] (Calculate)
+(d) Determine the read volume, the patch count and the link time of the two-pass replacement, and explain which of the three statistics in the stem governs neither linker. [3 marks] (Explain)
+(e) State the condition on the link order that would allow a single pass, and explain why the deepest chain being 9 files deep does not by itself prevent it. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The table has one row per pass, so the linker runs 6 passes <strong>(M1)</strong>. The relocations patched are</p>
+<p>$$4320 + 246 + 168 + 78 + 33 + 15 = 4860 \quad\text{(A1)},$$</p>
+<p>which is every relocation exactly once, as it must be, since a patched relocation is never patched again <strong>(AG)</strong>.</p>
+<p><strong>Part (b).</strong> Each pass reads the whole input, so</p>
+<p>$$6 \times 4.6 = 27.6\,\mathrm{MiB} \quad\text{(M1)},$$</p>
+<p>and at $230\,\mathrm{MiB\,s^{-1}}$ the read time is</p>
+<p>$$\frac{27.6}{230} = 0.120\,\mathrm{s} \quad\text{(A1)}.$$</p>
+<p><strong>Part (c).</strong> The patcher handles 4,860 entries at $3.0 \times 10^{6}$ per second <strong>(M1)</strong>:</p>
+<p>$$\frac{4860}{3.0 \times 10^{6}} = 1.62 \times 10^{-3}\,\mathrm{s} \quad\text{(A1)}.$$</p>
+<p>The total link time is</p>
+<p>$$0.120 + 0.00162 = 0.12162\,\mathrm{s} \quad\text{(A1)},$$</p>
+<p>and the patching share is</p>
+<p>$$\frac{0.00162}{0.12162} \times 100 = 1.33\% \quad\text{(A1)}.$$</p>
+<p>So the stage that all 4,860 relocations belong to accounts for seventy-four hundredths of the link, and the stage that reads the same 4.6 MiB six times accounts for the rest.</p>
+<p><strong>Part (d).</strong> The replacement reads the input twice, so its volume is</p>
+<p>$$2 \times 4.6 = 9.2\,\mathrm{MiB} \quad\text{(M1)},$$</p>
+<p>its read time is $9.2/230 = 0.040\,\mathrm{s}$, and it patches the same 4,860 entries in the same $1.62 \times 10^{-3}\,\mathrm{s}$ <strong>(M1)</strong>, for a total of</p>
+<p>$$0.040 + 0.00162 = 0.04162\,\mathrm{s} \quad\text{(A1)}.$$</p>
+<p>That is a 66.7% reduction in volume and a 65.8% reduction in time <strong>(A1)</strong>.</p>
+<p>The statistic that governs neither linker is the relocation count. It is 4,860 for both, each entry is patched exactly once by both, and the resulting 1.62 milliseconds is 1.33% of one link time and 3.89% of the other. What differs is the number of complete reads, which is the pass count <strong>(AG)</strong>.</p>
+<p><strong>Part (e).</strong> A single pass is possible exactly when no relocation points at a symbol defined in a file that comes later in the link order <strong>(M1)</strong>, that is when the 540 forward references are reduced to zero. The link order must then be a topological order of the symbol-dependency graph: every definition precedes every use.</p>
+<p>The depth of the deepest chain does not by itself prevent this, because a chain of depth 9 is a statement about how the files are currently ordered and not about the dependencies themselves <strong>(M1)</strong>. Reordering the files can shorten every chain at once, and a graph whose deepest chain is 9 files can equally well be ordered so that no chain has depth greater than 1, provided the dependency graph is acyclic. What a single pass cannot survive is a cycle: if file A uses a symbol from B and B uses one from A, no ordering removes the forward reference, and two passes are then the minimum <strong>(A1)</strong>.</p>
+<p>It is worth being explicit about why two passes are always enough, because that is the claim the item turns on. The first pass does not resolve anything: it only has to place every section and record where every defined symbol landed, and both of those need nothing more than the size of each section, which is known as soon as the file has been read. Once that pass is over, every symbol value in the whole program is known, so the second pass can resolve every relocation in any order, at any depth and in any direction. The cost is exactly one extra full read of the input, and the benefit is that the pass count stops depending on the link order, on the number of files, or on the shape of the dependency graph.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for 6 passes; (A1) for 4,860 relocations. Accept a candidate who counts the rows of the table.</p>
+<p><strong>(b)</strong> (M1) for $6 \times 4.6$; (A1) for $27.6$ MiB and $0.120$ s. Accept $0.12$ s.</p>
+<p><strong>(c)</strong> (M1) for $4860/(3.0 \times 10^{6})$; (A1) for $1.62 \times 10^{-3}$ s; (A1) for $0.12162$ s; (A1) for $1.33\%$. Accept $0.122$ s and $1.3\%$.</p>
+<p><strong>(d)</strong> (M1) for $9.2$ MiB; (M1) for the unchanged patch count and patch time; (A1) for $0.04162$ s; (A1) for $66.7\%$ and $65.8\%$. Award the final mark for naming the relocation count as the statistic that governs neither, with a reason. Do not award it for naming the file count alone.</p>
+<p><strong>(e)</strong> (M1) for the condition that no relocation points forward, or for a topological ordering; (M1) for the observation that chain depth is a property of the order rather than of the dependencies; (A1) for the cycle as the obstruction. Accept a candidate who states that a single pass survives any acyclic dependency graph once the files are suitably ordered.</p>
+<p>Throughout, accept three significant figures and carry a candidate's own part (c) values into part (d). Do not award the part (c) percentage mark to a candidate who expresses the patch time as a fraction of the read time rather than of the total link time, because the question asks for the share of the total and the two fractions differ by a factor of seventy-four.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is a lesson in which quantity to measure. Three large numbers sit in the stem -- 18 object files, 4,860 relocations, 540 forward references -- and each of them invites a division. A candidate who divides 4,860 by the patch rate gets 1.62 milliseconds and concludes that the patch stage is the link. A candidate who divides 4.6 MiB by the read rate gets 0.020 seconds and concludes that a single read is the link. Both are computing something real and neither is the link time, because the link time is the pass count times the read time plus the patch time, and the pass count is the one number the stem never states directly.</p>
+<p>The reason the relocation count governs nothing is that it is conserved. Every relocation is patched exactly once, by this linker and by its replacement, so the total patch work is identical in both cases and cannot explain any difference between them. The read volume is not conserved: it is the pass count times a constant, and the pass count is exactly what the two linkers disagree about. This is a general pattern in build systems -- the work that is proportional to a conserved quantity cannot distinguish two implementations, and the work that is proportional to a structural choice can.</p>
+<p>The pass count itself is set by the depth of the forward-dependency chains, and that is a property of the link order rather than of the program. The same 18 files linked in a different order can need a different number of passes, and the item makes this explicit in part (e): a chain of depth 9 is not an obstacle to a single pass, because reordering can shorten every chain at once. What a single pass cannot survive is a cycle in the dependency graph, and a cycle is a property of the program. That is the distinction between an accident of presentation and a property of the artifact, and it is the reason two passes are the universal answer while six passes are an accident.</p>
+<p>The two-pass design is worth stating plainly, because it is the shape of most batch translators. Pass one does not need to resolve anything: it only needs to place every section and record where every defined symbol landed, which requires knowing the size of every section, which requires reading every file. Once that is done, every symbol value in the program is known, so pass two can resolve every relocation regardless of direction, depth or order. The cost is exactly one extra full read, and the benefit is that the pass count stops depending on anything the programmer did.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — The cost of a multi-pass linker, and which of the link statistics actually governs that cost</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item supplies three large counts -- 18 object files, 4,860 relocations and 540 forward references -- and every one of them is a number a candidate can divide by something. None of them governs the link time, because every relocation is patched exactly once under either linker and the patcher runs three million patches per second, which makes the entire patch stage worth 1.6 milliseconds. The link time is governed by the number of complete reads of the 4.6 MiB input, which is the pass count, and the pass count is set by the depth of the forward-dependency chains and by nothing else in the stem.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A1.4 Translation (HL only) (A1.4.2 the role of the linker and the loader, symbol resolution, relocation, and the reason a single pass over the input is not always sufficient)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The file count, the volume, the two rates and the per-pass distribution were chosen so that the read time is exactly 0.120 s, the patch time is exactly 1.62 milliseconds, and the two-pass reduction is two thirds by volume.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity derived from the per-pass table, the file count, the input volume, the read rate and the patch rate; the per-pass counts cross-checked against the intra-file, backward and forward splits, and the pass count cross-checked as the length of the table</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2010May_TZ2_OPT_I_q04 (similarity 0.003)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-P2-001 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

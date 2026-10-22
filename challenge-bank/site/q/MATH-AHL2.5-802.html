@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL2.5-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>SL 2.5 Finding the largest domain and the range of a composite function, where the answer is neither the domain of the inner function nor the intersection of the two domains</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL2.5-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL2.5-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL2.5-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 2: Functions</span><span class="chip chip-key">SL 2.5 (composite functions) with SL 2.2 (domain and range)</span><span class="chip">P2 · Section A</span><span class="chip">13 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">State</span><span class="chip">Find</span><span class="chip">Show that</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The semicircle y equals the square root of nine minus x squared, the straight line y equals two x minus one, and the interval on the x-axis where the composite is defined"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="60" y1="204" x2="600" y2="204" stroke="#1e293b" stroke-width="1.4"/><line x1="330" y1="244" x2="330" y2="44" stroke="#1e293b" stroke-width="1.4"/><polyline points="127.5,204.0 128.8,190.2 130.2,184.5 131.6,180.1 132.9,176.5 134.2,173.3 135.6,170.4 136.9,167.8 138.3,165.3 139.7,163.1 141.0,160.9 142.4,158.9 143.7,157.0 145.0,155.1 146.4,153.4 147.8,151.7 149.1,150.1 150.4,148.5 151.8,147.0 153.1,145.5 154.5,144.1 155.8,142.8 157.2,141.4 158.6,140.1 159.9,138.9 161.2,137.7 162.6,136.5 163.9,135.3 165.3,134.2 166.7,133.1 168.0,132.0 169.4,130.9 170.7,129.9 172.1,128.9 173.4,127.9 174.8,127.0 176.1,126.0 177.5,125.1 178.8,124.2 180.2,123.3 181.5,122.4 182.9,121.6 184.2,120.7 185.6,119.9 186.9,119.1 188.2,118.3 189.6,117.5 190.9,116.8 192.3,116.0 193.7,115.3 195.0,114.6 196.3,113.8 197.7,113.2 199.1,112.5 200.4,111.8 201.8,111.1 203.1,110.5 204.5,109.8 205.8,109.2 207.1,108.6 208.5,108.0 209.8,107.4 211.2,106.8 212.5,106.2 213.9,105.7 215.2,105.1 216.6,104.6 217.9,104.0 219.3,103.5 220.7,103.0 222.0,102.5 223.3,102.0 224.7,101.5 226.1,101.0 227.4,100.5 228.8,100.1 230.1,99.6 231.4,99.2 232.8,98.7 234.2,98.3 235.5,97.9 236.8,97.4 238.2,97.0 239.6,96.6 240.9,96.2 242.2,95.9 243.6,95.5 245.0,95.1 246.3,94.7 247.7,94.4 249.0,94.0 250.4,93.7 251.7,93.3 253.1,93.0 254.4,92.7 255.8,92.4 257.1,92.0 258.4,91.7 259.8,91.4 261.1,91.1 262.5,90.9 263.9,90.6 265.2,90.3 266.6,90.0 267.9,89.8 269.2,89.5 270.6,89.3 272.0,89.0 273.3,88.8 274.6,88.6 276.0,88.3 277.4,88.1 278.7,87.9 280.1,87.7 281.4,87.5 282.8,87.3 284.1,87.1 285.4,86.9 286.8,86.8 288.1,86.6 289.5,86.4 290.9,86.3 292.2,86.1 293.6,86.0 294.9,85.8 296.2,85.7 297.6,85.5 298.9,85.4 300.3,85.3 301.6,85.2 303.0,85.1 304.4,85.0 305.7,84.9 307.1,84.8 308.4,84.7 309.8,84.6 311.1,84.5 312.5,84.5 313.8,84.4 315.1,84.3 316.5,84.3 317.8,84.2 319.2,84.2 320.6,84.1 321.9,84.1 323.2,84.1 324.6,84.0 325.9,84.0 327.3,84.0 328.6,84.0 330.0,84.0 331.3,84.0 332.7,84.0 334.1,84.0 335.4,84.0 336.8,84.1 338.1,84.1 339.5,84.1 340.8,84.2 342.1,84.2 343.5,84.3 344.9,84.3 346.2,84.4 347.6,84.5 348.9,84.5 350.3,84.6 351.6,84.7 352.9,84.8 354.3,84.9 355.6,85.0 357.0,85.1 358.4,85.2 359.7,85.3 361.1,85.4 362.4,85.5 363.8,85.7 365.1,85.8 366.4,86.0 367.8,86.1 369.1,86.3 370.5,86.4 371.9,86.6 373.2,86.8 374.6,86.9 375.9,87.1 377.2,87.3 378.6,87.5 379.9,87.7 381.3,87.9 382.7,88.1 384.0,88.3 385.4,88.6 386.7,88.8 388.0,89.0 389.4,89.3 390.8,89.5 392.1,89.8 393.4,90.0 394.8,90.3 396.2,90.6 397.5,90.9 398.9,91.1 400.2,91.4 401.6,91.7 402.9,92.0 404.2,92.4 405.6,92.7 406.9,93.0 408.3,93.3 409.6,93.7 411.0,94.0 412.3,94.4 413.7,94.7 415.1,95.1 416.4,95.5 417.8,95.9 419.1,96.2 420.4,96.6 421.8,97.0 423.1,97.4 424.5,97.9 425.9,98.3 427.2,98.7 428.6,99.2 429.9,99.6 431.2,100.1 432.6,100.5 433.9,101.0 435.3,101.5 436.6,102.0 438.0,102.5 439.4,103.0 440.7,103.5 442.1,104.0 443.4,104.6 444.8,105.1 446.1,105.7 447.4,106.2 448.8,106.8 450.2,107.4 451.5,108.0 452.9,108.6 454.2,109.2 455.6,109.8 456.9,110.5 458.2,111.1 459.6,111.8 461.0,112.5 462.3,113.2 463.7,113.8 465.0,114.6 466.4,115.3 467.7,116.0 469.1,116.8 470.4,117.5 471.8,118.3 473.1,119.1 474.4,119.9 475.8,120.7 477.1,121.6 478.5,122.4 479.8,123.3 481.2,124.2 482.6,125.1 483.9,126.0 485.2,127.0 486.6,127.9 487.9,128.9 489.3,129.9 490.6,130.9 492.0,132.0 493.4,133.1 494.7,134.2 496.1,135.3 497.4,136.5 498.8,137.7 500.1,138.9 501.4,140.1 502.8,141.4 504.1,142.8 505.5,144.1 506.9,145.5 508.2,147.0 509.6,148.5 510.9,150.1 512.2,151.7 513.6,153.4 515.0,155.1 516.3,157.0 517.7,158.9 519.0,160.9 520.4,163.1 521.7,165.3 523.0,167.8 524.4,170.4 525.8,173.3 527.1,176.5 528.5,180.1 529.8,184.5 531.2,190.2 532.5,204.0" fill="none" stroke="#2563eb" stroke-width="1.9"/><polyline points="296.2,284.0 297.6,282.4 298.9,280.8 300.3,279.2 301.6,277.6 303.0,276.0 304.4,274.4 305.7,272.8 307.1,271.2 308.4,269.6 309.8,268.0 311.1,266.4 312.5,264.8 313.8,263.2 315.1,261.6 316.5,260.0 317.8,258.4 319.2,256.8 320.6,255.2 321.9,253.6 323.2,252.0 324.6,250.4 325.9,248.8 327.3,247.2 328.6,245.6 330.0,244.0 331.3,242.4 332.7,240.8 334.1,239.2 335.4,237.6 336.8,236.0 338.1,234.4 339.4,232.8 340.8,231.2 342.1,229.6 343.5,228.0 344.8,226.4 346.2,224.8 347.6,223.2 348.9,221.6 350.2,220.0 351.6,218.4 352.9,216.8 354.3,215.2 355.6,213.6 357.0,212.0 358.4,210.4 359.7,208.8 361.1,207.2 362.4,205.6 363.8,204.0 365.1,202.4 366.4,200.8 367.8,199.2 369.1,197.6 370.5,196.0 371.9,194.4 373.2,192.8 374.6,191.2 375.9,189.6 377.2,188.0 378.6,186.4 379.9,184.8 381.3,183.2 382.7,181.6 384.0,180.0 385.4,178.4 386.7,176.8 388.1,175.2 389.4,173.6 390.8,172.0 392.1,170.4 393.4,168.8 394.8,167.2 396.2,165.6 397.5,164.0 398.8,162.4 400.2,160.8 401.6,159.2 402.9,157.6 404.2,156.0 405.6,154.4 407.0,152.8 408.3,151.2 409.6,149.6 411.0,148.0 412.3,146.4 413.7,144.8 415.1,143.2 416.4,141.6 417.8,140.0 419.1,138.4 420.4,136.8 421.8,135.2 423.1,133.6 424.5,132.0 425.9,130.4 427.2,128.8 428.6,127.2 429.9,125.6 431.2,124.0 432.6,122.4 433.9,120.8 435.3,119.2 436.6,117.6 438.0,116.0 439.4,114.4 440.7,112.8 442.1,111.2 443.4,109.6 444.8,108.0 446.1,106.4 447.4,104.8 448.8,103.2 450.2,101.6 451.5,100.0 452.9,98.4 454.2,96.8 455.5,95.2 456.9,93.6 458.2,92.0 459.6,90.4 460.9,88.8 462.3,87.2 463.7,85.6 465.0,84.0 466.3,82.4 467.7,80.8 469.1,79.2 470.4,77.6 471.8,76.0 473.1,74.4 474.5,72.8 475.8,71.2 477.1,69.6 478.5,68.0 479.9,66.4 481.2,64.8 482.6,63.2 483.9,61.6 485.3,60.0 486.6,58.4 487.9,56.8 489.3,55.2 490.6,53.6 492.0,52.0 493.4,50.4 494.7,48.8 496.1,47.2 497.4,45.6 498.8,44.0" fill="none" stroke="#b91c1c" stroke-width="1.9"/><line x1="262.5" y1="228.8" x2="465" y2="228.8" stroke="#047857" stroke-width="3.4"/><text x="262.5" y="216.8" text-anchor="middle" font-size="9.5" fill="#047857">domain of f o g</text><text x="458.25" y="99.1345" text-anchor="middle" font-size="11" fill="#2563eb">f</text><text x="492" y="42" text-anchor="middle" font-size="11" fill="#b91c1c">g</text><text x="127.5" y="216.8" text-anchor="middle" font-size="9.5" fill="#047857">-1</text><text x="465" y="216.8" text-anchor="middle" font-size="9.5" fill="#047857">2</text><text x="127.5" y="220" text-anchor="start" font-size="9.5" fill="#2563eb">domain of f</text><text x="330" y="290" text-anchor="middle" font-size="10.5" fill="#334155">x</text></g></svg><figcaption>The semicircle is the graph of f and the line is the graph of g. The thick segment marks the set of x for which g(x) lies in the domain of f.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Two functions are defined by $f(x) = \sqrt{9 - x^2}$ and $g(x) = 2x - 1$. The figure shows both graphs on the same axes.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>State the largest domain and the corresponding range of $f$, and the largest domain and the corresponding range of $g$.</p> <em>(State)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Find the largest domain of the composite function $f \circ g$, and hence find its range. Show clearly why the domain is not the intersection of the two domains found in part (a).</p> <em>(Find)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Show that the equation $(f \circ g)(x) = \sqrt{5}$ has exactly two solutions, and find them.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the largest domain on which both $f \circ g$ and $g \circ f$ are defined, and determine the exact value of $(f \circ g)(0) + (g \circ f)(0)$.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 13 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="13" data-ai-ref="MATH-AHL2.5-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Two functions are defined by $f(x) = \sqrt{9 - x^2}$ and $g(x) = 2x - 1$. The figure shows both graphs on the same axes.
+
+(a) State the largest domain and the corresponding range of $f$, and the largest domain and the corresponding range of $g$. [3 marks] (State)
+(b) Find the largest domain of the composite function $f \circ g$, and hence find its range. Show clearly why the domain is not the intersection of the two domains found in part (a). [4 marks] (Find)
+(c) Show that the equation $(f \circ g)(x) = \sqrt{5}$ has exactly two solutions, and find them. [3 marks] (Show that)
+(d) Determine the largest domain on which both $f \circ g$ and $g \circ f$ are defined, and determine the exact value of $(f \circ g)(0) + (g \circ f)(0)$. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> $f$ requires $9 - x^2 \ge 0$, so its largest domain is $[-3, 3]$ (A1) and on that domain $f$ takes every value from $0$ up to and including $3$, so its range is $[0, 3]$ (A1). The function $g$ is linear, so its largest domain is $\mathbb{R}$ and its range is also $\mathbb{R}$ (A1).</p>
+<p><strong>(b)</strong> $x$ belongs to the domain of $f \circ g$ exactly when $g(x)$ lies in the domain of $f$, that is $|2x - 1| \le 3$ (M1). This gives $-3 \le 2x - 1 \le 3$, so $-2 \le 2x \le 4$ and $-1 \le x \le 2$ (A1). The intersection of the two domains from part (a) is $[-3, 3] \cap \mathbb{R} = [-3, 3]$, which is not the answer: taking $x = -2$, which lies in $[-3, 3]$, gives $g(-2) = -5$ and $f(-5) = \sqrt{9 - 25}$, which is not real (R1). On $[-1, 2]$ the inner function $g$ runs from $-3$ to $3$, taking every value in between, so the composite takes every value that $f$ takes on its whole domain: the range is $[0, 3]$ (A1).</p>
+<p><strong>(c)</strong> $(f \circ g)(x) = \sqrt{9 - (2x - 1)^2}$, so we need $9 - (2x - 1)^2 = 5$, that is $(2x - 1)^2 = 4$ (M1). Hence $2x - 1 = 2$ or $2x - 1 = -2$, giving $x = \frac{3}{2}$ or $x = -\frac{1}{2}$ (A1). Both lie in the domain $[-1, 2]$ found in part (b), so there are exactly two solutions (A1).</p>
+<p><strong>(d)</strong> $g \circ f$ is defined wherever $f$ is, since the range of $f$ is $[0, 3]$ and $g$ accepts every real number; so its largest domain is $[-3, 3]$ (A1). Both composites are therefore defined on $[-1, 2] \cap [-3, 3] = [-1, 2]$ (A1). Finally $(f \circ g)(0) = f(-1) = \sqrt{8} = 2\sqrt{2}$ and $(g \circ f)(0) = g(3) = 5$, so the sum is $5 + 2\sqrt{2}$ (A1).</p>
+<p>Notice that the two composites are different functions with different domains and different ranges: $(f \circ g)(x) = \sqrt{9 - (2x - 1)^2}$ on $[-1, 2]$, and $(g \circ f)(x) = 2\sqrt{9 - x^2} - 1$ on $[-3, 3]$. Composition is not commutative, and part (d) shows that even the set on which the two expressions make sense changes when the order does.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the range of f must be given as a closed interval; a candidate who writes $0 \le f(x) \le 3$ earns the mark.</p>
+<p>In (b) award the method mark for stating the condition on g(x) rather than on x; this is the discriminating step. A candidate who produces $[-1, 2]$ from the formula without stating the condition earns the accuracy marks but not the method mark. The counterexample x = -2 is required for the reasoning mark.</p>
+<p>In (c) condone a candidate who solves $\sqrt{9 - (2x-1)^2} = \sqrt{5}$ by squaring without comment, but require the check that both roots lie in the domain; a candidate who reports four roots from $|2x - 1| = \pm 2$ has misread the squaring and loses the final mark.</p>
+<p>In (d) the domain of g o f is the trap: several candidates assume it too is $[-1, 2]$. Reward the observation that the range of f places no restriction at all.</p>
+<p>Allow a candidate to answer (d) by writing out both composite expressions and reading their domains off the formulae; this is faster and equally valid. What must not be credited is the claim that the intersection is $[-3, 3]$ on the grounds that 'the domains are $[-3, 3]$ and $[-1, 2]$', since the domain of $g \circ f$ is $[-3, 3]$ and the intersection of $[-1, 2]$ with $[-3, 3]$ is $[-1, 2]$.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The definition is short and it is not what it looks like: $(f \circ g)(x)$ means $f(g(x))$, and for that to exist the *number g(x)* must be an allowable input to f. The condition is therefore $g(x) \in D_f$, which is an inequality in the output of g, and solving it gives an interval in x that has no reason to coincide with anything read off the two domains separately. Here $D_f = [-3, 3]$ and $D_g = \mathbb{R}$, whose intersection is $[-3, 3]$; the true domain $[-1, 2]$ is a *third* interval, obtained by pulling $[-3, 3]$ back through $g^{-1}$.</p>
+<p>The other half of the item is the asymmetry. For $g \circ f$ the condition is $f(x) \in D_g$, and because $D_g$ is everything the condition imposes nothing: the domain collapses to $D_f$. The rule of thumb — the domain of a composite is controlled by the inner function's domain together with the outer function's *restriction* — reduces to whichever of the two is tighter, and which one that is changes when the order changes.</p>
+<p>A useful habit: after finding a domain, test a point just outside it and confirm that the composite genuinely fails there. Here $x = -2$ sits comfortably inside the naive answer and produces $\sqrt{-16}$, which settles the matter instantly.</p>
+<p>Finally, the item is deliberately built so that the two orders behave differently, and that asymmetry is the transferable idea. When the inner function has a restricted range that already sits inside the outer function's domain — as the range $[0, 3]$ of $f$ sits inside $\mathbb{R}$ — the outer function imposes nothing and the composite inherits the inner domain unchanged. When it does not, the pull-back has to be computed. Learning to check which case applies, rather than memorising one rule, is what stops the same error recurring with radicals, logarithms and denominators alike.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 2: Functions — SL 2.5 Finding the largest domain and the range of a composite function, where the answer is neither the domain of the inner function nor the intersection of the two domains</dd></div>
+  <div><dt>Challenge lever</dt><dd>The domain of f o g is the set of x whose image under g lies in the domain of f, which is a condition on the *output* of g rather than on its input. Intersecting the two domains answers a different question and gives $[-3, 3]$ instead of $[-1, 2]$.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 2.5 (composite functions) with SL 2.2 (domain and range)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>The domain was re-found by sampling x over a fine grid and recording where 9 - (2x-1)^2 is non-negative; the range was checked by evaluating the composite at 4001 equally spaced points of [-1, 2] and taking the minimum and maximum.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_20N_2_AHL_TZ0_F_5 (similarity 0.011)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL2.2-001 (similarity 0.022)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

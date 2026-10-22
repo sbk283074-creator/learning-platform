@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL4.13-901 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A three-way partition with unequal priors, a first conditioning on the observed defect, and a second conditioning on a further test whose sensitivity depends on which factory the component came from</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL4.13-901</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL4.13-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL4.13-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 4: Statistics and probability</span><span class="chip chip-key">AHL 4.13 Use of Bayes' theorem for a maximum of three events; SL 4.6 Use of Venn diagrams, tree diagrams and sample space diagrams</span><span class="chip">P2 · Section B</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: required</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+<div class="box"><h4>Supply and quality data</h4><p>The three factories together supply the whole order, and the defect rate quoted for each factory is the proportion of that factory's output that fails the arrival test. The re-inspection is applied only to components that have already failed.</p><figure><table><thead><tr><th>Factory</th><th>Share of output</th><th>Defect rate</th></tr></thead><tbody><tr><td>A</td><td>50%</td><td>2%</td></tr><tr><td>B</td><td>30%</td><td>4%</td></tr><tr><td>C</td><td>20%</td><td>5%</td></tr></tbody></table><figcaption>Share of the total order supplied by each factory, and the proportion of that factory's output that fails the arrival test.</figcaption></figure></div>
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A probability tree with a root on the left, three branches for the factories A, B and C labelled with their shares of output, and two branches from each factory for the events that the component fails the test and that it passes."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><circle cx="30" cy="150" r="9" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><text x="30" y="122" text-anchor="middle" font-size="10.5" fill="#334155">component</text><line x1="39" y1="150" x2="186" y2="50" stroke="#94a3b8" stroke-width="1.2"/><text x="112" y="92" text-anchor="middle" font-size="10.5" fill="#334155">0.50</text><circle cx="190" cy="50" r="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/><text x="190" y="54" text-anchor="middle" font-size="11" fill="#1d4ed8">A</text><line x1="39" y1="150" x2="186" y2="150" stroke="#94a3b8" stroke-width="1.2"/><text x="112" y="142" text-anchor="middle" font-size="10.5" fill="#334155">0.30</text><circle cx="190" cy="150" r="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/><text x="190" y="154" text-anchor="middle" font-size="11" fill="#1d4ed8">B</text><line x1="39" y1="150" x2="186" y2="250" stroke="#94a3b8" stroke-width="1.2"/><text x="112" y="192" text-anchor="middle" font-size="10.5" fill="#334155">0.20</text><circle cx="190" cy="250" r="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/><text x="190" y="254" text-anchor="middle" font-size="11" fill="#1d4ed8">C</text><line x1="197" y1="50" x2="346" y2="20" stroke="#94a3b8" stroke-width="1.1"/><text x="272" y="28" text-anchor="middle" font-size="9.5" fill="#64748b">0.02</text><circle cx="350" cy="20" r="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1"/><text x="362" y="24" text-anchor="start" font-size="10.5" fill="#334155">D</text><line x1="197" y1="50" x2="346" y2="80" stroke="#94a3b8" stroke-width="1.1"/><text x="272" y="58" text-anchor="middle" font-size="9.5" fill="#64748b">0.02</text><circle cx="350" cy="80" r="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1"/><text x="362" y="84" text-anchor="start" font-size="10.5" fill="#334155">not D</text><line x1="197" y1="150" x2="346" y2="120" stroke="#94a3b8" stroke-width="1.1"/><text x="272" y="128" text-anchor="middle" font-size="9.5" fill="#64748b">0.04</text><circle cx="350" cy="120" r="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1"/><text x="362" y="124" text-anchor="start" font-size="10.5" fill="#334155">D</text><line x1="197" y1="150" x2="346" y2="180" stroke="#94a3b8" stroke-width="1.1"/><text x="272" y="158" text-anchor="middle" font-size="9.5" fill="#64748b">0.04</text><circle cx="350" cy="180" r="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1"/><text x="362" y="184" text-anchor="start" font-size="10.5" fill="#334155">not D</text><line x1="197" y1="250" x2="346" y2="220" stroke="#94a3b8" stroke-width="1.1"/><text x="272" y="228" text-anchor="middle" font-size="9.5" fill="#64748b">0.05</text><circle cx="350" cy="220" r="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1"/><text x="362" y="224" text-anchor="start" font-size="10.5" fill="#334155">D</text><line x1="197" y1="250" x2="346" y2="280" stroke="#94a3b8" stroke-width="1.1"/><text x="272" y="258" text-anchor="middle" font-size="9.5" fill="#64748b">0.05</text><circle cx="350" cy="280" r="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.1"/><text x="362" y="284" text-anchor="start" font-size="10.5" fill="#334155">not D</text><text x="30" y="284" text-anchor="start" font-size="10" fill="#475569">re-inspection flags D with probability 0.90 from A, 0.80 from B and 0.60 from C</text></g></svg><figcaption>The first two levels of the probability tree. The share of output and the defect rate multiply along each branch, so the probability of a defective component from a given factory is the product on that branch, and the total probability of a defect is the sum of the three products.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Three factories supply a manufacturer with identical electronic components. Factory A supplies $50\%$ of the order, factory B supplies $30\%$ and factory C supplies $20\%$. The rates at which the factories produce defective components are $2\%$, $4\%$ and $5\%$ respectively.</p>
+<p>Every component is tested on arrival. A component that fails the test is then re-inspected by hand, and the re-inspection flags it as faulty with probability $0.90$ if it came from factory A, $0.80$ if it came from factory B and $0.60$ if it came from factory C.</p>
+<p>Let $D$ be the event that a randomly chosen component fails the arrival test, and let $F$ be the event that it is then flagged by the re-inspection.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the probability that a randomly chosen component fails the arrival test is $\mathrm{P}(D) = 0.032$, and name the rule you have used to obtain it.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine $\mathrm{P}(A \mid D)$, $\mathrm{P}(B \mid D)$ and $\mathrm{P}(C \mid D)$, where $A$, $B$ and $C$ are the events that the component came from the corresponding factory.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Show that $\mathrm{P}(D \cap F) = 0.0246$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine $\mathrm{P}(A \mid D \cap F)$, $\mathrm{P}(B \mid D \cap F)$ and $\mathrm{P}(C \mid D \cap F)$, and state which factory is now the most likely source.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>A student answers part (d) by multiplying each answer from part (b) by the relevant re-inspection probability, obtaining $0.28125$, $0.30000$ and $0.18750$. Explain why these three numbers cannot be probabilities, and state the value their sum should have.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL4.13-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Three factories supply a manufacturer with identical electronic components. Factory A supplies $50\%$ of the order, factory B supplies $30\%$ and factory C supplies $20\%$. The rates at which the factories produce defective components are $2\%$, $4\%$ and $5\%$ respectively.
+
+Every component is tested on arrival. A component that fails the test is then re-inspected by hand, and the re-inspection flags it as faulty with probability $0.90$ if it came from factory A, $0.80$ if it came from factory B and $0.60$ if it came from factory C.
+
+Let $D$ be the event that a randomly chosen component fails the arrival test, and let $F$ be the event that it is then flagged by the re-inspection.
+
+(a) Show that the probability that a randomly chosen component fails the arrival test is $\mathrm{P}(D) = 0.032$, and name the rule you have used to obtain it. [3 marks] (Show that)
+(b) Determine $\mathrm{P}(A \mid D)$, $\mathrm{P}(B \mid D)$ and $\mathrm{P}(C \mid D)$, where $A$, $B$ and $C$ are the events that the component came from the corresponding factory. [3 marks] (Determine)
+(c) Show that $\mathrm{P}(D \cap F) = 0.0246$. [3 marks] (Show that)
+(d) Determine $\mathrm{P}(A \mid D \cap F)$, $\mathrm{P}(B \mid D \cap F)$ and $\mathrm{P}(C \mid D \cap F)$, and state which factory is now the most likely source. [4 marks] (Determine)
+(e) A student answers part (d) by multiplying each answer from part (b) by the relevant re-inspection probability, obtaining $0.28125$, $0.30000$ and $0.18750$. Explain why these three numbers cannot be probabilities, and state the value their sum should have. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The events $A$, $B$ and $C$ partition the sample space, so the law of total probability gives</p>
+<p>$$\mathrm{P}(D) = 0.50 \times 0.02 + 0.30 \times 0.04 + 0.20 \times 0.05 = 0.010 + 0.012 + 0.010 = 0.032 \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (b).</strong> By Bayes' theorem,</p>
+<p>$$\mathrm{P}(A \mid D) = \frac{0.50 \times 0.02}{0.032} = \frac{0.010}{0.032} = \frac{5}{16} = 0.3125 \quad\text{(M1)},$$</p>
+<p>$$\mathrm{P}(B \mid D) = \frac{0.30 \times 0.04}{0.032} = \frac{0.012}{0.032} = \frac{3}{8} = 0.375 \quad\text{(M1)},$$</p>
+<p>$$\mathrm{P}(C \mid D) = \frac{0.20 \times 0.05}{0.032} = \frac{0.010}{0.032} = \frac{5}{16} = 0.3125 \quad\text{(A1)}.$$</p>
+<p>The three sum to $\frac{5}{16} + \frac{3}{8} + \frac{5}{16} = \frac{10}{32} + \frac{12}{32} + \frac{10}{32} = 1$, as they must, because a defective component came from exactly one of the three factories.</p>
+<p><strong>Part (c).</strong> Condition on the factory and multiply through:</p>
+<p>$$\mathrm{P}(D \cap F) = 0.50 \times 0.02 \times 0.90 + 0.30 \times 0.04 \times 0.80 + 0.20 \times 0.05 \times 0.60$$</p>
+<p>$$= 0.0090 + 0.0096 + 0.0060 = 0.0246 \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (d).</strong> The event $D$ is now known to have happened, so the prior probabilities for the second application are the posteriors from part (b), not the shares of output. Hence</p>
+<p>$$\mathrm{P}(A \mid D \cap F) = \frac{0.90 \times \frac{5}{16}}{0.90 \times \frac{5}{16} + 0.80 \times \frac{3}{8} + 0.60 \times \frac{5}{16}} = \frac{0.28125}{0.76875} = \frac{15}{41} \approx 0.366 \quad\text{(M1)(A1)},$$</p>
+<p>$$\mathrm{P}(B \mid D \cap F) = \frac{0.80 \times \frac{3}{8}}{0.76875} = \frac{0.30000}{0.76875} = \frac{16}{41} \approx 0.390 \quad\text{(A1)},$$</p>
+<p>$$\mathrm{P}(C \mid D \cap F) = \frac{0.60 \times \frac{5}{16}}{0.76875} = \frac{0.18750}{0.76875} = \frac{10}{41} \approx 0.244 \quad\text{(A1)}.$$</p>
+<p>The three sum to $\frac{15 + 16 + 10}{41} = 1$, and the largest is $\frac{16}{41}$, so factory B is now the most likely source. Note that factory B was not the most likely source before the re-inspection: on the first test alone, A and C were tied at $0.3125$ each, and the re-inspection, which flags components from A and B more reliably than components from C, has moved the weight decisively onto B.</p>
+<p><strong>Part (e).</strong> The three products $0.28125$, $0.30000$ and $0.18750$ are not probabilities of a partition, because their sum is</p>
+<p>$$0.28125 + 0.30000 + 0.18750 = 0.76875 \neq 1 \quad\text{(A1)}.$$</p>
+<p>Three mutually exclusive and exhaustive outcomes must have probabilities adding to one. What the student has computed is $\mathrm{P}(F \cap A \mid D)$, $\mathrm{P}(F \cap B \mid D)$ and $\mathrm{P}(F \cap C \mid D)$, whose sum is $\mathrm{P}(F \mid D) = 0.76875$ <strong>(A1)</strong>. Each must therefore be divided by $0.76875$, which is exactly the step carried out in part (d) <strong>(A1)</strong>.</p>
+<p>A check on the whole item is that $\mathrm{P}(D \cap F) = \mathrm{P}(D)\mathrm{P}(F \mid D)$, and indeed $0.032 \times 0.76875 = 0.0246$, which is the value found in part (c).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the three products; (A1) for $0.032$. Accept the sum left as $0.010 + 0.012 + 0.010$.</p>
+<p><strong>(b)</strong> (M1) for each correctly formed quotient, (A1) for the three values. Accept decimals to three significant figures and accept unsimplified fractions. A candidate who writes the three values but does not note that they sum to one loses nothing here; the observation is not required for the marks.</p>
+<p><strong>(c)</strong> (M1) for conditioning on the factory and multiplying through by the re-inspection probabilities; (A1) for $0.0246$. A candidate who instead computes $0.032 \times 0.76875$ has answered correctly by a different route and earns full marks.</p>
+<p><strong>(d)</strong> (M1) for recognising that the priors for the second application are the posteriors from (b); (A1) for each of the three values. Accept $0.366$, $0.390$ and $0.244$, and accept the fractions $\frac{15}{41}$, $\frac{16}{41}$ and $\frac{10}{41}$. (A1) for naming factory B as the most likely source. A candidate who uses the shares of output as the priors again obtains $\frac{0.45}{1.06}$, $\frac{0.24}{1.06}$ and $\frac{0.12}{1.06}$, and loses the first method mark but may earn the answer marks for consistent arithmetic.</p>
+<p><strong>(e)</strong> (A1) for the sum $0.76875$ and the statement that it is not one; (A1) for identifying the three products as joint conditional probabilities whose sum is $\mathrm{P}(F \mid D)$; (A1) for the division by $0.76875$. A candidate who says only that the numbers are too small earns the first mark.</p>
+<p>Throughout, accept exact fractions and decimals to at least three significant figures.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Bayes' theorem is a bookkeeping rule for reversing a conditional, and the reason it works is the same every time: the joint probability can be factorised two ways. Writing $\mathrm{P}(A \cap D) = \mathrm{P}(A)\mathrm{P}(D \mid A)$ and also $= \mathrm{P}(D)\mathrm{P}(A \mid D)$ and equating the two gives the theorem immediately. The numerator is always one branch of the tree and the denominator is always the sum of all the branches that end in the observed event.</p>
+<p>The item applies that twice, and the second application is where the structure has to be understood rather than copied. After the arrival test the state of knowledge has changed: the component is known to be defective, so the factory is no longer distributed according to the shares of output but according to the posteriors $\frac{5}{16}$, $\frac{3}{8}$ and $\frac{5}{16}$. The re-inspection is a further piece of evidence whose reliability depends on the factory, so the correct prior for it is the posterior from the first stage. Using the original shares again is the single commonest error, and it is not a small one: it moves the answer for factory C from $\frac{10}{41}$ to about $0.11$.</p>
+<p>The trap in part (e) is worth naming precisely. The three numbers $0.28125$, $0.30000$ and $0.18750$ are the joint conditional probabilities $\mathrm{P}(F \cap A \mid D)$ and its partners. They are perfectly good probabilities of perfectly good events, and their sum is $\mathrm{P}(F \mid D) = 0.76875$, which is the probability that a defective component is flagged at all. What they are not is a distribution over the factory, because the three events are mutually exclusive but not exhaustive within the conditioned space: a defective component from factory A can be flagged or not. Dividing by the sum is not an optional tidying step; it is the operation that converts a measure on the joint space into a measure on the marginal.</p>
+<p>A final remark on the direction of the movement. The re-inspection flags components from A with probability $0.90$ and from C with only $0.60$, so a flag is evidence for A and B over C, and that is exactly what the posteriors show: C falls from $0.3125$ to $\frac{10}{41} \approx 0.244$ while B rises from $0.375$ to $\frac{16}{41} \approx 0.390$. The ranking of B above A is created entirely by the second test, since on the first test alone A and C were tied and B was ahead of both.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 4: Statistics and probability — A three-way partition with unequal priors, a first conditioning on the observed defect, and a second conditioning on a further test whose sensitivity depends on which factory the component came from</dd></div>
+  <div><dt>Challenge lever</dt><dd>Part (d) is a second application of Bayes&#x27; theorem in which the prior is no longer the factory&#x27;s share of output but the posterior computed in part (b). A candidate who multiplies the posterior by the re-inspection probability and stops has three numbers that sum to 0.76875 rather than to one, and reports them as probabilities. The part is only closed by dividing each by their sum, and the sum is itself the conditional probability of being flagged given that the component is defective.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 4.13 Use of Bayes' theorem for a maximum of three events; SL 4.6 Use of Venn diagrams, tree diagrams and sample space diagrams</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The shares and rates are chosen so that the first-stage posteriors are 5/16, 3/8 and 5/16 and the second-stage posteriors are 15/41, 16/41 and 10/41.</dd></div>
+  <div><dt>Verification</dt><dd>every probability computed from the three shares, three defect rates and three flagging rates; both stages cross-checked against a sum of one</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MA_HL_topic_Topic6_HL-paper2_q116 (similarity 0.009)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL4.13-801 (similarity 0.011)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.12-701 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A complex number satisfying a reciprocal equation satisfies a cubic whose roots are the sixth roots of unity, so its powers repeat with period six</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.12-701</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.12-701" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.12-701">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.12 (complex numbers: the number $i$, where $i^2 = -1$) with AHL 1.13 (the modulus and argument of a complex number)</span><span class="chip">P1 · Section A</span><span class="chip">6 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Hence</span><span class="chip">Find</span></div>
+
+
+<section id="q-print">
+<h2>Question</h2>
+<p>A complex number $z$ satisfies $z + \frac{1}{z} = 1$. You may assume that $z \neq 0$.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Show that $z^3 = -1$, giving a reason for each step of your working.</p> <em>(Show that)</em></li><li><span class="marks">[2 marks]</span><strong>(b)</strong> <p>Hence find the value of $z^{2025} + z^{-2025}$.</p> <em>(Hence)</em></li><li><span class="marks">[2 marks]</span><strong>(c)</strong> <p>Hence find the smallest positive integer $m$ for which $z^m = 1$, justifying your answer.</p> <em>(Hence)</em></li></ol>
+<p class="reveal-note">Total: 6 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="6" data-ai-ref="MATH-AHL1.12-701">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A complex number $z$ satisfies $z + \frac{1}{z} = 1$. You may assume that $z \neq 0$.
+
+(a) Show that $z^3 = -1$, giving a reason for each step of your working. [2 marks] (Show that)
+(b) Hence find the value of $z^{2025} + z^{-2025}$. [2 marks] (Hence)
+(c) Hence find the smallest positive integer $m$ for which $z^m = 1$, justifying your answer. [2 marks] (Hence)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Multiplying the given equation by $z$ <strong>(M1)</strong>, which is legitimate because $z \neq 0$, gives $z^2 + 1 = z$, that is</p>
+<p>$z^2 - z + 1 = 0$.</p>
+<p>The expression on the left is a factor of the difference of two cubes of opposite sign: $z^3 + 1 = (z + 1)(z^2 - z + 1)$. Since $z^2 - z + 1 = 0$, substituting into that identity gives $z^3 + 1 = (z + 1) \times 0 = 0$, so $z^3 = -1$ <strong>(A1)</strong>, as required.</p>
+<p>It is worth recording what this means for the size of $z$. Taking moduli, $|z|^3 = |z^3| = |-1| = 1$, so $|z| = 1$: the two solutions lie on the unit circle, at arguments $\pm\frac{\pi}{3}$. Indeed $z = \frac{1}{2} \pm i\frac{\sqrt{3}}{2}$ satisfies $z^2 - z + 1 = \frac{1}{4} - \frac{3}{4} - \frac{1}{2} + 1 = 0$ in its real part with the imaginary parts cancelling.</p>
+<p><strong>Part (b).</strong> Since $z^3 = -1$, every power of $z$ depends only on the exponent modulo 6, because $z^6 = (z^3)^2 = 1$. Writing $2025 = 3 \times 675$ <strong>(M1)</strong>,</p>
+<p>$z^{2025} = z^{3 \times 675} = (z^3)^{675} = (-1)^{675} = -1$.</p>
+<p>For the negative power, note that $z^{-1}$ is the conjugate of $z$ and therefore satisfies the same equation, so the same reduction applies:</p>
+<p>$z^{-2025} = (z^{2025})^{-1} = (-1)^{-1} = -1$.</p>
+<p>Adding, $z^{2025} + z^{-2025} = -1 + (-1) = -2$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> Since $z^6 = 1$ <strong>(M1)</strong>, every multiple of six works and no smaller exponent does: $z^1 = z \neq 1$ and $z^2 = z - 1$ has real part $-\frac{1}{2}$, while $z^3 = -1$, $z^4 = -z$ and $z^5 = -z^2$ are all different from 1 as well. The smallest positive integer with $z^m = 1$ is therefore $m = 6$ <strong>(A1)</strong>.</p>
+<p>As a check on the first result, $z^3 = -1$ gives $z^{2025} = (z^3)^{675} = (-1)^{675}$, and 675 is odd, so the answer is $-1$ rather than $+1$; the parity of the exponent is the whole of the calculation.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) M1 for multiplying by $z$ to reach $z^2 - z + 1 = 0$, or for any equivalent rearrangement. A1 for the factorisation $z^3 + 1 = (z + 1)(z^2 - z + 1)$ and the conclusion $z^3 = -1$. A candidate who reaches $z^2 - z + 1 = 0$ and then applies the discriminant, obtains $-3$, and concludes that there is no solution scores the M1 and nothing more.</p>
+<p>(b) M1 for reducing the exponent using $z^3 = -1$ or $z^6 = 1$. A1 for $z^{2025} = -1$ with the parity of 675 accounted for, and the sum $-2$.</p>
+<p>(c) M1 for $z^6 = 1$ and for excluding at least one smaller exponent. A1 for $m = 6$; an answer of $m = 6$ with no justification scores the M1 only.</p>
+<p>The commonest wrong answer is $z^{2025} = 1$, giving a sum of 2, and it comes from treating $z^3 = 1$ as the conclusion of the factorisation. A candidate who writes $z^2 - z + 1 = 0$ and then recalls that the cube roots of unity satisfy $z^2 + z + 1 = 0$ has the right expression with the wrong sign, and the sign is exactly what distinguishes the sixth roots of unity from the third. The second common error is $m = 3$, obtained by assuming that $z^3 = 1$; since $z^3 = -1 \neq 1$, that exponent is excluded by the candidate's own result. A third is $z^2 = -1$, which would require the real part of $z^2$ to be $-1$ when it is $-\frac{1}{2}$.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The equation $z + \frac{1}{z} = 1$ is one of a family in which a number and its reciprocal appear together, and the family has a standard treatment: clear the denominator, and see whether what remains is a factor of a simpler expression. Here the cleared equation is $z^2 - z + 1 = 0$, and the sign pattern of that quadratic is the sign pattern of the factor of $z^3 + 1$. So the solutions are the numbers whose cube is $-1$, which is a much stronger statement than the quadratic, because it gives the whole multiplicative structure of $z$ at once.</p>
+<p>That structure is the point of the item. Knowing $z^3 = -1$ means knowing that the powers of $z$ cycle through six values, $z, z^2, -1, -z, -z^2, 1$, and then repeat. A large power such as $z^{2025}$ is therefore not a computation at all; it is a division with remainder, and the only care required is with the sign, because raising $-1$ to an odd power gives $-1$. The same cycle answers the second question, and it answers it with a reason rather than with a guess: the period is six because $z^3 = -1$ and $(-1)^2 = 1$, and no smaller exponent can work because the first five powers are all distinct from 1.</p>
+<p>The figure that would carry this idea is the regular hexagon of the sixth roots of unity on the unit circle. It has been left out deliberately: drawing those six points and marking one of them as $z$ would state that $z$ has argument $\pm\frac{\pi}{3}$, which is the substance of part (a), and would let the candidate read off the period six from the picture instead of deriving it. A figure that gives away the conclusion is worse than no figure.</p>
+<p>The naive route is worth naming because it is so natural. Multiplying by $z$ gives a genuine quadratic, and the quadratic formula gives a negative discriminant; a candidate who stops there concludes that the equation has no solutions. What that conclusion actually shows is that $z$ is not real, and the question never claimed it was. Recognising a negative discriminant as information about the field rather than as a dead end is the habit this item is testing.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — A complex number satisfying a reciprocal equation satisfies a cubic whose roots are the sixth roots of unity, so its powers repeat with period six</dd></div>
+  <div><dt>Challenge lever</dt><dd>The equation is not quadratic in appearance, and the natural first move -- multiply by z and apply the discriminant -- produces a negative discriminant, which invites the conclusion that there is no solution rather than that the solutions are non-real. The factorisation z^3 + 1 then has to be recognised from z^2 - z + 1, and the large power has to be reduced by period rather than evaluated.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 1.12 (complex numbers: the number $i$, where $i^2 = -1$) with AHL 1.13 (the modulus and argument of a complex number)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>Three changes. Given and asked: the source gives the cubic and asks for the roots, whereas here the reciprocal equation is given and the cubic is what has to be established, so the factorisation is the work rather than the starting point. Structure: the power reduction and the order of the element are separated into a second part, which the source leaves implicit. Reasoning chain: the item asks for the smallest exponent with a justification, which requires excluding five smaller cases rather than asserting the period.</dd></div>
+  <div><dt>Verification</dt><dd>real and imaginary parts checked separately against the explicit solutions 1/2 +/- i sqrt(3)/2</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_19N_1_AHL_TZ0_H_7 (similarity 0.014)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL5.8-955 (similarity 0.008)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

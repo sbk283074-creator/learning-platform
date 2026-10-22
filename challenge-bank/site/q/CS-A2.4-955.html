@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A2.4-955 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Comparing two password verifiers on the same attacking hardware, and the population that each one actually protects</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A2.4-955</p>
+<button type="button" class="q-done-page" data-qid="CS-A2.4-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A2.4-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A2.4 Network security (A2.4.2 the role of hashing and salting in storing credentials, and the effect of the work factor on the cost of an offline attack)</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Calculate</span><span class="chip">Calculate</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar chart on a logarithmic vertical axis with no numeric labels. Two bars rise from a common baseline. The left bar is short and labelled Argon2id; the right bar is roughly seven and a half times taller and labelled legacy PBKDF2. Faint horizontal gridlines cross the plot at intervals that are not labelled."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="20" text-anchor="middle" font-size="12" fill="#1e293b">guesses per second on one eight-GPU rig</text><text x="235" y="36" text-anchor="middle" font-size="10.5" fill="#64748b">logarithmic scale, so equal steps are equal factors</text><line x1="70" y1="192" x2="440" y2="192" stroke="#e2e8f0" stroke-width="1"/><line x1="70" y1="154" x2="440" y2="154" stroke="#e2e8f0" stroke-width="1"/><line x1="70" y1="116" x2="440" y2="116" stroke="#e2e8f0" stroke-width="1"/><line x1="70" y1="78" x2="440" y2="78" stroke="#e2e8f0" stroke-width="1"/><line x1="70" y1="230" x2="440" y2="230" stroke="#1e293b" stroke-width="1.4"/><line x1="70" y1="230" x2="70" y2="40" stroke="#1e293b" stroke-width="1.4"/><rect x="130" y="207.122" width="70" height="22.8783" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><rect x="300" y="62.8783" width="70" height="167.122" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" rx="2"/><text x="165" y="199.122" text-anchor="middle" font-size="11" fill="#1d4ed8">400</text><text x="335" y="54.8783" text-anchor="middle" font-size="11" fill="#b91c1c">2.5 million</text><text x="165" y="248" text-anchor="middle" font-size="11" fill="#334155">Argon2id</text><text x="335" y="248" text-anchor="middle" font-size="11" fill="#334155">legacy PBKDF2</text><text x="235" y="262" text-anchor="middle" font-size="10.5" fill="#64748b">the same rig, the same candidate set, two verifiers</text></g></svg><figcaption>The two verifiers compared on the same hardware. The vertical axis is the number of password guesses the rig can test per second, on a logarithmic scale, so the visual gap is a ratio rather than a difference. Argon2id is memory-hard: each guess must fill a sixty-four mebibyte buffer, which is why eight GPUs manage only four hundred of them per second. The legacy function is a single pass of PBKDF2-HMAC-SHA1 with one thousand iterations, which is cheap enough to pipeline, so the same eight GPUs manage two and a half million. The ratio of the two bars is the ratio of the two attacker costs.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A payments company holds 4,200,000 customer accounts. Eighteen months ago it migrated its credential store from a legacy verifier to Argon2id, and the migration report states that 62% of accounts have been rehashed. Accounts are rehashed at login, so the remaining accounts are still checked by the legacy function, which is PBKDF2-HMAC-SHA1 with 1,000 iterations.</p>
+<p>An attacker obtains a copy of the credential store and a rig of eight identical GPUs. Measured on that rig, the legacy function runs at 312,500 guesses per second per GPU and Argon2id with $t = 3$, $m = 64\,\mathrm{MiB}$, $p = 4$ runs at 50 guesses per second per GPU.</p>
+<p>A study of the company's real password distribution finds that a candidate set of $1.60 \times 10^{8}$ strings contains the passwords of 91% of the accounts still on the legacy verifier. The password policy requires eight characters drawn from the 62 symbols of the mixed-case alphanumeric alphabet.</p>
+<p>The security review concludes that the store would take approximately 17,300 years to exhaust.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the number of accounts still verified by the legacy function, and express the rig's two guessing rates as a ratio.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Calculate the time the rig needs to test the whole candidate set of $1.60 \times 10^{8}$ strings against each verifier.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Calculate the number of accounts whose passwords are recovered within 24 hours, and express that number as a percentage of the whole customer base.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>The review's figure of 17,300 years is quoted for the store as a whole. Identify the verifier it describes and determine the corresponding figure for the other verifier.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Explain why forcing a password reset on every account does not by itself remove the risk, and state the two changes that do.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="16" data-ai-ref="CS-A2.4-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A payments company holds 4,200,000 customer accounts. Eighteen months ago it migrated its credential store from a legacy verifier to Argon2id, and the migration report states that 62% of accounts have been rehashed. Accounts are rehashed at login, so the remaining accounts are still checked by the legacy function, which is PBKDF2-HMAC-SHA1 with 1,000 iterations.
+
+An attacker obtains a copy of the credential store and a rig of eight identical GPUs. Measured on that rig, the legacy function runs at 312,500 guesses per second per GPU and Argon2id with $t = 3$, $m = 64\,\mathrm{MiB}$, $p = 4$ runs at 50 guesses per second per GPU.
+
+A study of the company&#x27;s real password distribution finds that a candidate set of $1.60 \times 10^{8}$ strings contains the passwords of 91% of the accounts still on the legacy verifier. The password policy requires eight characters drawn from the 62 symbols of the mixed-case alphanumeric alphabet.
+
+The security review concludes that the store would take approximately 17,300 years to exhaust.
+
+(a) Determine the number of accounts still verified by the legacy function, and express the rig&#x27;s two guessing rates as a ratio. [3 marks] (Determine)
+(b) Calculate the time the rig needs to test the whole candidate set of $1.60 \times 10^{8}$ strings against each verifier. [3 marks] (Calculate)
+(c) Calculate the number of accounts whose passwords are recovered within 24 hours, and express that number as a percentage of the whole customer base. [4 marks] (Calculate)
+(d) The review&#x27;s figure of 17,300 years is quoted for the store as a whole. Identify the verifier it describes and determine the corresponding figure for the other verifier. [3 marks] (Determine)
+(e) Explain why forcing a password reset on every account does not by itself remove the risk, and state the two changes that do. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The migration covered 62% of the base, so the accounts still on the legacy verifier are</p>
+<p>$$4\,200\,000 \times 0.38 = 1\,596\,000 \quad\text{(M1)},$$</p>
+<p>and the accounts on Argon2id are $4\,200\,000 \times 0.62 = 2\,604\,000$ <strong>(A1)</strong>. The rig holds eight GPUs, so the two rates are</p>
+<p>$$8 \times 312\,500 = 2\,500\,000\,\mathrm{guesses\,s^{-1}} \quad\text{and}\quad 8 \times 50 = 400\,\mathrm{guesses\,s^{-1}} \quad\text{(M1)},$$</p>
+<p>and their ratio is</p>
+<p>$$\frac{2\,500\,000}{400} = 6250 \quad\text{(A1)}.$$</p>
+<p>The legacy verifier is therefore six thousand two hundred and fifty times cheaper to attack than the one the migration produced, and the ratio is a property of the two functions rather than of the rig, which is the same eight GPUs in both cases.</p>
+<p><strong>Part (b).</strong> Dividing the candidate set by each rate <strong>(M1)</strong>,</p>
+<p>$$t_{\text{legacy}} = \frac{1.60 \times 10^{8}}{2\,500\,000} = 64.0\,\mathrm{s} \quad\text{(A1)},$$</p>
+<p>$$t_{\text{argon}} = \frac{1.60 \times 10^{8}}{400} = 400\,000\,\mathrm{s} = 4.63\,\mathrm{days} \quad\text{(A1)}.$$</p>
+<p>The same candidate set, the same rig and the same password distribution produce answers four and a half days apart, and the whole of that difference comes from which function checks the account.</p>
+<p><strong>Part (c).</strong> In 24 hours the rig tests</p>
+<p>$$2\,500\,000 \times 86\,400 = 2.16 \times 10^{11}\,\mathrm{strings} \quad\text{(M1)},$$</p>
+<p>which is $2.16 \times 10^{11} / 1.60 \times 10^{8} = 1350$ times the whole candidate set <strong>(A1)</strong>, so every legacy account whose password lies in that set is recovered, and the rig finishes in sixty-four seconds with the rest of the day spare. The number recovered is</p>
+<p>$$0.91 \times 1\,596\,000 = 1\,452\,360 \quad\text{(M1)},$$</p>
+<p>and as a fraction of the whole base <strong>(A1)</strong></p>
+<p>$$\frac{1\,452\,360}{4\,200\,000} \times 100 = 34.58\% \quad\text{(A1)}.$$</p>
+<p>So a third of the entire customer base is compromised, while the 2,604,000 migrated accounts face a rig that would need four and a half days for the same candidate set and would then have covered only 21.6% of it.</p>
+<p><strong>Part (d).</strong> The figure of 17,300 years is obtained by dividing the full eight-character space by the Argon2id rate <strong>(M1)</strong>:</p>
+<p>$$62^{8} = 2.183 \times 10^{14},\quad \frac{2.183 \times 10^{14}}{400 \times 86\,400 \times 365.25} = 1.73 \times 10^{4}\,\mathrm{years} \quad\text{(A1)}.$$</p>
+<p>It therefore describes the Argon2id verifier, and by the same arithmetic on the legacy rate <strong>(M1)</strong></p>
+<p>$$\frac{2.183 \times 10^{14}}{2\,500\,000 \times 86\,400 \times 365.25} = 2.77\,\mathrm{years} \quad\text{(A1)}.$$</p>
+<p>The two figures differ by a factor of 6,250, which is the ratio computed in part (a), and the smaller one is the one that applies to 1,596,000 real accounts.</p>
+<p><strong>Part (e).</strong> A forced reset changes the strings but not the function that stores them. Until the legacy branch is deleted, the new passwords are hashed by the same PBKDF2 call, the same rig defeats them in the same sixty-four seconds, and users who reuse a password from elsewhere reproduce the distribution the candidate set was built from <strong>(M1)</strong>. The reset also does nothing about the accounts that never log in, which are exactly the ones that stay on the legacy path <strong>(A1)</strong>.</p>
+<p>The two changes that do remove the risk are to delete the legacy verification branch so that no credential can be checked against it, and to rehash on the next successful login rather than at a reset, so that the population on the legacy function shrinks with ordinary traffic instead of with a campaign <strong>(M1)(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $4\,200\,000 \times 0.38$; (A1) for $1\,596\,000$; (M1) for multiplying both per-GPU rates by eight; (A1) for $6250$. Accept $1.60 \times 10^{6}$ and $6.25 \times 10^{3}$.</p>
+<p><strong>(b)</strong> (M1) for dividing the candidate set by each rate; (A1) for $64.0$ s; (A1) for $400\,000$ s or $4.63$ days. Accept $64$ s and $4.6$ days.</p>
+<p><strong>(c)</strong> (M1) for $2\,500\,000 \times 86\,400$; (A1) for $1350$ coverings; (M1) for $0.91 \times 1\,596\,000$; (A1) for $1\,452\,360$ and $34.58\%$. Award the percentage mark for $34.6\%$ or for $0.346$. A candidate who reports $21.6\%$ has computed the Argon2id coverage and earns nothing here.</p>
+<p><strong>(d)</strong> (M1) for identifying Argon2id; (A1) for $17\,300$ years or $1.73 \times 10^{4}$ years; (M1) for the same computation on the legacy rate; (A1) for $2.77$ years. Accept $2.8$ years.</p>
+<p><strong>(e)</strong> (M1) for the observation that the reset leaves the hashing function unchanged; (A1) for the accounts that never return; (M1)(A1) for deleting the legacy branch and rehashing at next login. Accept rate limiting, breach detection and a pepper for the final mark, but do not accept a longer minimum password length on its own, because the candidate set is built from the observed distribution rather than from the alphabet.</p>
+<p>Throughout, accept answers to two or three significant figures and carry a candidate's own earlier values forward.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is built around a single property of averages: an aggregate over a population is dominated by the majority of that population, so a defect confined to a minority is invisible in every aggregate the majority reports. The migration covered 62% of the accounts, and every number the team prints -- average work factor, median verification latency, total accounts protected -- is a weighted mean in which the migrated majority contributes most. The 38% that were never rehashed sit behind one unremoved branch, and that branch does not appear in any of those figures.</p>
+<p>The arithmetic is deliberately easy so that the structural point is the only thing left to get wrong. The candidate set is $1.60 \times 10^{8}$ strings, the rates are $2.5 \times 10^{6}$ and $400$ per second, and every division in the item is exact to the figures quoted. What the item tests is whether the candidate notices that the two rates belong to two different populations and that the quoted security figure was computed on one of them.</p>
+<p>The ratio of 6,250 is worth understanding rather than memorising. Argon2id is memory-hard by design: each guess must fill a sixty-four mebibyte buffer, and the parameter $m$ is chosen so that the attacker's cost is bounded by memory bandwidth rather than by arithmetic. A GPU is an arithmetic engine with a great deal of arithmetic and a modest amount of bandwidth per unit of area, so a memory-hard function is close to the worst case for it. PBKDF2 with one thousand iterations of SHA-1 is a chain of a thousand cheap operations with no large working set, which pipelines almost perfectly, and the same hardware runs it six thousand times faster per second.</p>
+<p>This is why the work factor, not the hash function, is the security parameter, and why the migration's value is entirely in the rehash. Moving from SHA-1 to SHA-256 inside PBKDF2 would change the constant and not the shape; moving from PBKDF2 to Argon2id changes the shape, because it makes the attacker pay in memory as well as in time.</p>
+<p>Part (e) exists because the obvious remediation is the wrong one. A forced password reset is the standard response to a credential-store breach, and here it changes the strings while leaving the function that stores them untouched, so the new passwords fall to the same attack in the same minute. The remediation that works is unglamorous: delete the branch, and rehash at the next successful login so that the legacy population decays with ordinary traffic rather than with a campaign. The accounts that never return are the ones that matter, and they are the ones a reset cannot reach.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — Comparing two password verifiers on the same attacking hardware, and the population that each one actually protects</dd></div>
+  <div><dt>Challenge lever</dt><dd>The migration report prints one security figure and it is computed on the verifier that 62% of the accounts use. The other 38% were never rehashed and are still checked by a function 6,250 times cheaper to attack, so the figure that describes the database describes only the part of it that was migrated. The anomaly is a single unremoved code path, and no aggregate the team reports -- average work factor, median verification time, total accounts -- reveals it, because each of those averages is dominated by the migrated majority.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A2.4 Network security (A2.4.2 the role of hashing and salting in storing credentials, and the effect of the work factor on the cost of an offline attack)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The account count, the migration fraction, the two measured rates and the candidate-set size were chosen so that every division in the item is exact to the figures quoted and the ratio of the two rates is a round number.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity derived from the account count, the migration fraction, the two per-GPU rates, the GPU count, the candidate-set size and the hit rate; the exhaustion times cross-checked against the rate ratio computed in part (a)</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2016May_TZ1_q07 (similarity 0.002)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B3.2-401 (similarity 0.007)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

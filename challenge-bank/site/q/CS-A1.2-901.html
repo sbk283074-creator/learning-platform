@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A1.2-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A1.2 Catastrophic cancellation in the quadratic formula: the root obtained by subtracting two nearly equal quantities is destroyed, and the product of the roots recovers it</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A1.2-901</p>
+<button type="button" class="q-done-page" data-qid="CS-A1.2-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A1.2-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A1.2 Data representation and computer logic (A1.2.6 the consequences of finite precision for arithmetic)</span><span class="chip">P1 · Section A</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not applicable</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line around ten to the power eight, with ticks spaced ten to the power four apart, and a magnified callout showing the true size of the smaller root"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="70" y1="120" x2="610" y2="120" stroke="#1e293b" stroke-width="1.6"/><line x1="70" y1="114" x2="70" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="124" y1="114" x2="124" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="178" y1="114" x2="178" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="232" y1="114" x2="232" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="286" y1="114" x2="286" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="340" y1="114" x2="340" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="394" y1="114" x2="394" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="448" y1="114" x2="448" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="502" y1="114" x2="502" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="556" y1="114" x2="556" y2="126" stroke="#1e293b" stroke-width="1.2"/><line x1="610" y1="114" x2="610" y2="126" stroke="#1e293b" stroke-width="1.2"/><text x="340" y="146" text-anchor="middle" font-size="10.5" fill="#334155">1.000 times ten to the power eight</text><text x="232" y="164" text-anchor="middle" font-size="9.5" fill="#334155">one tick spacing = 1 times ten to the power four</text><circle cx="340" cy="120" r="3.4" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><text x="340" y="104" text-anchor="middle" font-size="9.5" fill="#2563eb">both roots land here to four significant figures</text><rect x="110" y="190" width="540" height="76" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1" rx="2"/><text x="370" y="214" text-anchor="middle" font-size="9.5" fill="#334155">magnified: the larger root is 1e8 minus 1e-8, the smaller is 1e-8</text><line x1="140" y1="244" x2="610" y2="244" stroke="#b91c1c" stroke-width="1.4"/><circle cx="142" cy="244" r="3" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/><text x="142" y="260" text-anchor="start" font-size="9" fill="#b91c1c">smaller root</text><text x="610" y="236" text-anchor="end" font-size="9" fill="#1e293b">larger root</text><text x="370" y="176" text-anchor="middle" font-size="9.5" fill="#334155">the separation is eight orders of magnitude below the tick spacing</text></g></svg><figcaption>The scale of the problem: near 10^8 a four-significant-figure representation cannot separate the two roots at all.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A control program solves quadratic equations using the formula $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$ and a floating-point unit that retains four significant figures at every step, rounding each intermediate result before it is used. The figure shows the number line around $10^{8}$ at that precision.</p>
+<p>The equation to be solved is $x^2 - 1.000 \times 10^{8} x + 1.000 = 0$, so that $a = 1$, $b = -1.000 \times 10^{8}$ and $c = 1.000$.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the two roots are very close to $1.000 \times 10^{8}$ and $1.000 \times 10^{-8}$, and verify your values by substituting the smaller one into the equation in a form that does not lose precision.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Calculate both roots exactly as the program calculates them, rounding every intermediate value to four significant figures. State the two values the program returns.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine a corrected procedure that recovers both roots to four significant figures, stating which root must be evaluated first and why. Give the two values it produces.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>The program is then asked to solve $x^2 + 1.000 \times 10^{8} x + 1.000 = 0$. Explain which sign of the formula is now the safe one and what general rule the program should implement.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="CS-A1.2-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A control program solves quadratic equations using the formula $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$ and a floating-point unit that retains four significant figures at every step, rounding each intermediate result before it is used. The figure shows the number line around $10^{8}$ at that precision.
+
+The equation to be solved is $x^2 - 1.000 \times 10^{8} x + 1.000 = 0$, so that $a = 1$, $b = -1.000 \times 10^{8}$ and $c = 1.000$.
+
+(a) Show that the two roots are very close to $1.000 \times 10^{8}$ and $1.000 \times 10^{-8}$, and verify your values by substituting the smaller one into the equation in a form that does not lose precision. [4 marks] (Show that)
+(b) Calculate both roots exactly as the program calculates them, rounding every intermediate value to four significant figures. State the two values the program returns. [4 marks] (Calculate)
+(c) Determine a corrected procedure that recovers both roots to four significant figures, stating which root must be evaluated first and why. Give the two values it produces. [4 marks] (Determine)
+(d) The program is then asked to solve $x^2 + 1.000 \times 10^{8} x + 1.000 = 0$. Explain which sign of the formula is now the safe one and what general rule the program should implement. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> With $a = 1$, $b = -10^{8}$ and $c = 1$, the discriminant is $b^2 - 4ac = 10^{16} - 4$ (M1). Since $4$ is utterly negligible against $10^{16}$, $\sqrt{10^{16} - 4} \approx 10^{8} - 2 \times 10^{-8}$, using $\sqrt{1 - \varepsilon} \approx 1 - \frac{\varepsilon}{2}$ (M1). Hence $x_1 = \frac{10^{8} + (10^{8} - 2 \times 10^{-8})}{2} \approx 10^{8} - 10^{-8}$ and $x_2 \approx 10^{-8}$ (A1). To verify the smaller root without cancellation, divide the equation by $x$: it becomes $x + \frac{1}{x} = 10^{8}$, and substituting $x = 10^{-8}$ gives $10^{-8} + 10^{8} = 10^{8}$ to every figure the arithmetic can hold (A1).</p>
+<p><strong>(b)</strong> To four significant figures, $b^2 = 1.000 \times 10^{16}$ and $4ac = 4.000$, so $b^2 - 4ac$ rounds to $1.000 \times 10^{16}$ (M1) and its square root is $1.000 \times 10^{8}$ (A1). The two branches give $x = \frac{10^{8} + 10^{8}}{2} = 1.000 \times 10^{8}$ and $x = \frac{10^{8} - 10^{8}}{2} = 0$ (A1)(A1).</p>
+<p><strong>(c)</strong> Compute the branch that *adds* two quantities of the same sign first, because addition never cancels: here $-b = +10^{8}$ and $\sqrt{D} = +10^{8}$, so $x_1 = \frac{-b + \sqrt{D}}{2a} = 1.000 \times 10^{8}$ (M1). Then obtain the second root from the product of the roots, $x_1x_2 = \frac{c}{a} = 1$, giving $x_2 = \frac{1}{x_1} = 1.000 \times 10^{-8}$ (M1)(A1). The order is essential: evaluating the cancelling branch first yields $0$, and the reciprocal is then undefined, so the recovery has to start from the safe branch (A1).</p>
+<p><strong>(d)</strong> With $b = +10^{8}$ the sign of $-b$ reverses, so now it is $-b - \sqrt{D} = -10^{8} - 10^{8}$ that adds two quantities of the same sign, and that branch is the safe one (A1). The general rule is to evaluate $x = \frac{-b - \mathrm{sgn}(b)\sqrt{D}}{2a}$ first, choosing the sign so that the two terms in the numerator have the same sign, and to obtain the second root from $x_1x_2 = \frac{c}{a}$ (A1)(A1).</p>
+<p>Finally, note what the fix is not. Increasing the working precision does not remove the failure, it only moves it: an arithmetic retaining $k$ significant figures will destroy the smaller root of $x^2 - 10^{m}x + 1 = 0$ once $m$ exceeds roughly $k$, for exactly the same reason. The procedure in part (c) is correct at any precision, and that is why it is the answer rather than a workaround.</p>
+<p>The size of the error deserves to be quantified, because what makes this dangerous is that nothing in the output announces it. The smaller root is truly $1.000 \times 10^{-8}$ and the program returns zero, so in absolute terms the error is tiny while the relative error is complete: every significant figure of that answer has gone, and no amount of care in rounding the later steps can recover information the subtraction has already destroyed.</p>
+<p>There is also an invariant the program can check cheaply at run time. Having produced both roots, their product must equal $c/a$ and their sum must equal $-b/a$; if either check fails by more than a few units in the last place, a cancellation has occurred and both values should be recomputed along the stable route. The check costs one multiplication and one addition and catches every instance of this fault, including the ones nobody thought to test for, which is what distinguishes it from adding more working precision and hoping.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award the method mark for the discriminant and a second for the expansion of the square root; a candidate who simply states the two roots without deriving them earns the accuracy mark only. The verification mark is for dividing by x rather than substituting directly, and a candidate who substitutes directly into $x^2 - 10^8x + 1$ on a calculator and reports a small residue has not verified anything.</p>
+<p>In (b) require the intermediate rounding to be shown: the discriminant rounding to $10^{16}$ is the whole point, and a candidate who keeps $10^{16} - 4$ has not modelled the stated arithmetic.</p>
+<p>In (c) the first mark is for choosing the addition branch and the second for the product-of-roots recovery. A candidate who proposes increasing the precision instead has answered a different question; note it but do not award the marks.</p>
+<p>In (d) the rule must mention the sign of b. 'Use the plus branch' is not a rule and earns nothing.</p>
+<p>A candidate who answers (c) by proposing a different formula, such as the rationalised $x = \frac{2c}{-b \mp \sqrt{D}}$, should be credited: that is algebraically the same recovery and shows the same insight. A candidate who answers by proposing more precision has not addressed the mechanism and earns nothing for (c), though the observation may be worth a comment.</p>
+<p>In (d), do not insist on the notation $\mathrm{sgn}(b)$. A candidate who says 'choose the sign that makes the two terms add rather than subtract' has stated the rule correctly and should be given full credit.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Cancellation is not rounding error accumulating; it is the destruction of information in a single operation. The two numbers $10^{8}$ and $10^{8} - 2 \times 10^{-8}$ agree to sixteen significant digits, and their difference is $2 \times 10^{-8}$. An arithmetic that keeps four significant figures near $10^{8}$ has a resolution of about $10^{4}$ there, so both numbers are already stored as the same value before the subtraction happens, and the difference comes out as zero. The digits that carried the answer were discarded earlier, when the discriminant was rounded.</p>
+<p>The cure follows from noticing that only one of the two branches subtracts. The other adds, and addition of two quantities with the same sign never cancels: the leading digits survive because there is nothing to cancel them with. Once one root is known accurately, the relation $x_1x_2 = \frac{c}{a}$ gives the other without any subtraction at all. This is why numerical libraries do not simply evaluate the textbook formula twice.</p>
+<p>The diagnostic is worth memorising because it costs nothing: check the product of the two computed roots against $\frac{c}{a}$. Here it gives $10^{8} \times 0 = 0$ against a required value of $1$, which condemns the answer instantly, before anyone re-derives the arithmetic. A negative discriminant, a root of zero where the constant term is non-zero, or roots whose product is wrong are all visible without redoing the work.</p>
+<p>It is instructive to see how much of the answer the machine threw away, and when. The exact discriminant is $9999999999999996$, whose leading four digits are $1.000$ and whose trailing digits carry the entire smaller root. Rounding it to $1.000 \times 10^{16}$ at that step discards those digits, and every later operation is then exact but meaningless: the square root of the rounded value is exactly $10^{8}$, and subtraction of two identical values is exactly zero. No step after the rounding is at fault.</p>
+<p>That is the general shape of numerical failure and the reason it is hard to debug: the visible symptom appears far from the operation that caused it. The defensive habit is to check cheap invariants before believing a computed answer — the product of the roots here, the sum of the roots in other quadratics, the residual on substitution elsewhere. A check that costs one line and fails loudly is worth more than any amount of care in the algebra.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A1.2 Catastrophic cancellation in the quadratic formula: the root obtained by subtracting two nearly equal quantities is destroyed, and the product of the roots recovers it</dd></div>
+  <div><dt>Challenge lever</dt><dd>The two roots of x^2 - 10^8 x + 1 = 0 differ by eight orders of magnitude. Computing the smaller one as (-b - sqrt(D))/2a subtracts two numbers that agree to far more digits than the arithmetic retains, so to four significant figures it comes out as exactly zero — and zero is not a root, which the product-of-roots check exposes immediately.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A1.2 Data representation and computer logic (A1.2.6 the consequences of finite precision for arithmetic)</dd></div>
+  <div><dt>Inspiration</dt><dd>The standard numerical-analysis treatment of catastrophic cancellation in the quadratic formula</dd></div>
+  <div><dt>Adaptation</dt><dd>The setting was moved to a stated four-significant-figure floating-point unit rather than IEEE-754 so that the arithmetic is tractable by hand; the reasoning chain was extended to ask for the verification route, the recovery procedure and the general sign rule, none of which the source states.</dd></div>
+  <div><dt>Verification</dt><dd>The roots were verified by dividing the equation by x and checking x + 1/x = 10^8, an independent route that never forms a difference of nearly equal numbers; the four-significant-figure rounding of the discriminant was checked by explicit rounding to four significant figures.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>no shared 5-grams with the 12,796-question corpus (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>no shared 5-grams with any other question here (similarity 0.0)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

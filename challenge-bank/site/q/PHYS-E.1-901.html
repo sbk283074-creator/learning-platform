@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-E.1-901 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>E.1 The nuclear radius law and the density it implies, together with the mass defect and binding energy of iron-56 computed from atomic masses, where the electron count is the quantity a proton-mass substitution loses</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-E.1-901</p>
+<button type="button" class="q-done-page" data-qid="PHYS-E.1-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-E.1-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme E: Nuclear and quantum physics</span><span class="chip chip-key">E.1 Structure of the atom</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Calculate</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two circles drawn to scale representing the nuclei of iron-56 and lead-208. The iron nucleus is labelled A equals 56, R equals 4.59 femtometres, and the lead nucleus A equals 208, R equals 7.11 femtometres. A caption notes that both have the same density."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><circle cx="120" cy="105" r="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/><circle cx="330" cy="105" r="71" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/><text x="120" y="100" text-anchor="middle" font-size="13" fill="#1e3a8a">Fe-56</text><text x="120" y="120" text-anchor="middle" font-size="11" fill="#1e3a8a">$A = 56$</text><text x="120" y="138" text-anchor="middle" font-size="10.5" fill="#1e3a8a">$R = 4.59$ fm</text><text x="330" y="95" text-anchor="middle" font-size="13" fill="#7f1d1d">Pb-208</text><text x="330" y="115" text-anchor="middle" font-size="11" fill="#7f1d1d">$A = 208$</text><text x="330" y="133" text-anchor="middle" font-size="10.5" fill="#7f1d1d">$R = 7.11$ fm</text><text x="235" y="22" text-anchor="middle" font-size="11.5" fill="#0f172a">$R = r_0 A^{1/3}$,  $r_0 = 1.20$ fm</text><text x="235" y="196" text-anchor="middle" font-size="11" fill="#475569">same density: $\rho = 3u/(4\pi r_0^3)$</text></g></svg><figcaption>Two nuclei drawn to scale on the radius law. The radius grows as the cube root of the mass number, so the volume grows as the mass number and the density is the same for every nucleus; the figure is the reason the radius law implies saturation of the nuclear force.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The radius of a nucleus is well described by</p>
+<p>$$R = r_0 A^{1/3}$$</p>
+<p>where $A$ is the mass number and $r_0 = 1.20 \times 10^{-15}\ \mathrm{m}$. The unified atomic mass unit is $u = 1.66054 \times 10^{-27}\ \mathrm{kg}$, and $1\ \mathrm{u}$ is equivalent to $931.5\ \mathrm{MeV}$.</p>
+<p>The following atomic masses are provided:</p>
+<p>$$m(^{1}\mathrm{H}) = 1.007825\ \mathrm{u}, \qquad m_{\mathrm{n}} = 1.008665\ \mathrm{u}, \qquad m_{\mathrm{p}} = 1.007276\ \mathrm{u}, \qquad m(^{56}\mathrm{Fe}) = 55.934936\ \mathrm{u}.$$</p>
+<p>The nucleus $^{56}\mathrm{Fe}$ contains 26 protons and 30 neutrons. Treat all nuclei as spheres.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Calculate the radius of $^{56}\mathrm{Fe}$ and of $^{208}\mathrm{Pb}$, and show that the ratio of the two radii is $208/56$ raised to the power one third.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Show that the density of a nucleus is independent of $A$, and calculate its value. Check your result against the density computed directly from the radius of $^{56}\mathrm{Fe}$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Calculate the mass defect of $^{56}\mathrm{Fe}$, its total binding energy and its binding energy per nucleon.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>A student repeats the calculation of part (c) using the proton mass in place of the hydrogen atom mass. Determine the binding energy the student obtains, the size of the error, and the physical reason for it.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Express the mass defect as a percentage of the atomic mass of $^{56}\mathrm{Fe}$, and explain why the fact that all nuclei have the same density does not imply that all nuclei have the same binding energy per nucleon.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-E.1-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The radius of a nucleus is well described by
+
+$$R = r_0 A^{1/3}$$
+
+where $A$ is the mass number and $r_0 = 1.20 \times 10^{-15}\ \mathrm{m}$. The unified atomic mass unit is $u = 1.66054 \times 10^{-27}\ \mathrm{kg}$, and $1\ \mathrm{u}$ is equivalent to $931.5\ \mathrm{MeV}$.
+
+The following atomic masses are provided:
+
+$$m(^{1}\mathrm{H}) = 1.007825\ \mathrm{u}, \qquad m_{\mathrm{n}} = 1.008665\ \mathrm{u}, \qquad m_{\mathrm{p}} = 1.007276\ \mathrm{u}, \qquad m(^{56}\mathrm{Fe}) = 55.934936\ \mathrm{u}.$$
+
+The nucleus $^{56}\mathrm{Fe}$ contains 26 protons and 30 neutrons. Treat all nuclei as spheres.
+
+(a) Calculate the radius of $^{56}\mathrm{Fe}$ and of $^{208}\mathrm{Pb}$, and show that the ratio of the two radii is $208/56$ raised to the power one third. [3 marks] (Calculate)
+(b) Show that the density of a nucleus is independent of $A$, and calculate its value. Check your result against the density computed directly from the radius of $^{56}\mathrm{Fe}$. [3 marks] (Show that)
+(c) Calculate the mass defect of $^{56}\mathrm{Fe}$, its total binding energy and its binding energy per nucleon. [4 marks] (Calculate)
+(d) A student repeats the calculation of part (c) using the proton mass in place of the hydrogen atom mass. Determine the binding energy the student obtains, the size of the error, and the physical reason for it. [3 marks] (Determine)
+(e) Express the mass defect as a percentage of the atomic mass of $^{56}\mathrm{Fe}$, and explain why the fact that all nuclei have the same density does not imply that all nuclei have the same binding energy per nucleon. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong></p>
+<p>$$R_{\mathrm{Fe}} = 1.20 \times 56^{1/3} = 1.20 \times 3.826 = 4.59\ \mathrm{fm} \quad\text{(M1)(A1)}$$</p>
+<p>$$R_{\mathrm{Pb}} = 1.20 \times 208^{1/3} = 1.20 \times 5.925 = 7.11\ \mathrm{fm} \quad\text{(A1)}$$</p>
+<p>and the ratio is</p>
+<p>$$\frac{R_{\mathrm{Pb}}}{R_{\mathrm{Fe}}} = \frac{208^{1/3}}{56^{1/3}} = \left(\frac{208}{56}\right)^{1/3} = 1.55 \quad\text{(A1)}.$$</p>
+<p>Lead is 3.71 times as massive as iron but only 1.55 times as wide, which is the sense in which nuclei do not grow in proportion to their mass.</p>
+<p><strong>Part (b).</strong> With $R = r_0A^{1/3}$ the volume is</p>
+<p>$$V = \frac{4}{3}\pi R^3 = \frac{4}{3}\pi r_0^3 A,$$</p>
+<p>so the volume is proportional to $A$ <strong>(M1)</strong>. The mass is proportional to $A$ as well, and therefore</p>
+<p>$$\rho = \frac{Au}{(4/3)\pi r_0^3 A} = \frac{3u}{4\pi r_0^3} \quad\text{(M1)(A1)},$$</p>
+<p>in which $A$ has cancelled. Numerically</p>
+<p>$$\rho = \frac{3(1.66054 \times 10^{-27})}{4\pi(1.20 \times 10^{-15})^3} = 2.29 \times 10^{17}\ \mathrm{kg\,m^{-3}} \quad\text{(A1)}.$$</p>
+<p>From the iron radius directly: $R = 4.59 \times 10^{-15}\ \mathrm{m}$ gives $V = 4.05 \times 10^{-43}\ \mathrm{m^3}$ and $m = 56u = 9.30 \times 10^{-26}\ \mathrm{kg}$, hence $\rho = 2.29 \times 10^{17}\ \mathrm{kg\,m^{-3}}$ <strong>(AG)</strong>. The same value follows from the lead radius.</p>
+<p><strong>Part (c).</strong> A neutral iron atom contains 26 electrons, and the hydrogen atom carries one electron, so 26 hydrogen atoms supply 26 protons and 26 electrons <strong>(M1)</strong>. The mass defect is</p>
+<p>$$\Delta m = 26(1.007825) + 30(1.008665) - 55.934936$$</p>
+<p>$$= 56.463400 - 55.934936 = 0.528464\ \mathrm{u} \quad\text{(M1)(A1)},$$</p>
+<p>so</p>
+<p>$$E_{\mathrm{b}} = 0.528464 \times 931.5 = 492.3\ \mathrm{MeV} \quad\text{(A1)}$$</p>
+<p>and per nucleon</p>
+<p>$$E_{\mathrm{b}}/A = 492.3/56 = 8.79\ \mathrm{MeV} \quad\text{(A1)}.$$</p>
+<p><strong>Part (d).</strong> The student's sum of constituents is</p>
+<p>$$26(1.007276) + 30(1.008665) = 56.449126\ \mathrm{u},$$</p>
+<p>giving $\Delta m = 0.514190\ \mathrm{u}$ and</p>
+<p>$$E_{\mathrm{b}} = 0.514190 \times 931.5 = 479.0\ \mathrm{MeV} \quad\text{(M1)(A1)},$$</p>
+<p>which is $13.3\ \mathrm{MeV}$ too small <strong>(A1)</strong>. The reason is that the tabulated mass of iron is an atomic mass and includes 26 electrons, whereas the proton mass carries none; substituting the proton for the hydrogen atom removes 26 electron masses from the left-hand side only, and $26 \times 0.511 = 13.3\ \mathrm{MeV}$ is exactly the missing energy <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> The defect as a fraction of the atomic mass is</p>
+<p>$$\frac{0.528464}{55.934936} \times 100 = 0.945\% \quad\text{(A1)}.$$</p>
+<p>Binding energy is therefore a one-per-cent effect on the mass, which is why a mass table quoted to six figures is needed to see it at all.</p>
+<p>The constant density and the varying binding energy per nucleon describe different things. The density measures how tightly the nucleons are packed, and it is constant because the nuclear force saturates: each nucleon interacts only with its neighbours, so adding nucleons adds volume and mass in the same proportion. The binding energy per nucleon measures how much energy was released in assembling the nucleus, and it depends on the balance between the attractive strong force, which acts between all pairs, and the Coulomb repulsion between protons, which is long-ranged and grows with the proton count <strong>(A1)(A1)</strong>. $^{56}\mathrm{Fe}$ sits near the peak of the binding-energy curve; heavier nuclei carry more protons and therefore more Coulomb energy per nucleon, so their binding energy per nucleon is smaller even though their density is identical <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for substituting into the radius law for either nucleus; (A1) for $4.59$ fm; (A1) for $7.11$ fm; (A1) for the ratio $1.55$. Accept $1.549$.</p>
+<p><strong>(b)</strong> (M1) for showing $V$ proportional to $A$; (M1)(A1) for the cancellation and the expression $3u/(4\pi r_0^3)$; (A1) for $2.29 \times 10^{17}$ kg m$^{-3}$. Award the AG for a numerical check from either radius.</p>
+<p><strong>(c)</strong> (M1) for recognising that 26 hydrogen atoms balance the 26 electrons in the neutral atom; (M1)(A1) for the defect $0.528464$ u; (A1) for $492.3$ MeV; (A1) for $8.79$ MeV per nucleon. Accept $492$ MeV and $8.8$ MeV.</p>
+<p><strong>(d)</strong> (M1)(A1) for the student's value $479.0$ MeV; (A1) for the error $13.3$ MeV; (A1) for the electron count as the reason. Accept an answer that computes the difference as $26(m_{\mathrm{H}} - m_{\mathrm{p}})c^2$.</p>
+<p><strong>(e)</strong> (A1) for $0.945$ per cent. For the explanation, (A1) for saturation of the nuclear force as the reason the density is constant, (A1) for the Coulomb term as the reason the binding energy per nucleon falls, (A1) for naming iron as near the peak of the curve. Do not award the Coulomb mark to a candidate who says only that heavier nuclei are less stable.</p>
+<p>Throughout, accept three significant figures and accept $\mathrm{u}$ written as $c^2$ units.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Two ideas are doing the work in this item, and they are usually taught separately.</p>
+<p>The first is saturation. The radius law $R = r_0A^{1/3}$ says that nuclear volume is proportional to mass number, which is the same as saying that the density is a constant independent of size. That is the experimental signature of a short-ranged saturating force: if every nucleon attracted every other, the binding energy would grow as the number of pairs, that is as $A^2$, while the mass grows as $A$, and the density could not stay constant. The constant density is therefore evidence about the force, not merely a geometric curiosity.</p>
+<p>The second is the bookkeeping of electrons in a mass defect. A neutral atom and its constituents must be counted on the same footing. The atomic mass of iron includes 26 orbital electrons; the hydrogen atom mass includes one; the neutron and the bare proton include none. Using 26 hydrogen atoms therefore introduces exactly as many electrons as the iron atom carries, and they cancel. Using 26 protons instead removes 26 electron masses from one side of the balance only, and the resulting binding energy is short by $26 \times 0.511$ MeV. The error is small in relative terms, about 2.7 per cent, which is why it is easy to miss; it is large in absolute terms, 13.3 MeV, which is larger than the binding energy of a typical nucleus per nucleon multiplied by three.</p>
+<p>The distinction between the two closing statements in part (e) is worth labouring. Constant density says that nucleons are packed the same way in every nucleus; it says nothing about how much energy that packing releases. The binding energy per nucleon peaks near iron because the strong-force pairing contribution saturates while the Coulomb repulsion between protons keeps growing, so the most tightly bound nuclei are neither the smallest nor the largest but the middle-sized ones. A candidate who can state both facts and the reason they are compatible has understood what the binding-energy curve means.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme E: Nuclear and quantum physics — E.1 The nuclear radius law and the density it implies, together with the mass defect and binding energy of iron-56 computed from atomic masses, where the electron count is the quantity a proton-mass substitution loses</dd></div>
+  <div><dt>Challenge lever</dt><dd>The radius law makes the nuclear density a universal constant, and the item asks the candidate to prove that rather than assert it. The binding-energy part then turns on a detail that is invisible in the arithmetic: the masses tabulated for hydrogen are atomic masses, so they carry an electron each, and a candidate who substitutes the proton mass instead deletes twenty-six electron masses and understates the binding energy by 13.3 MeV. The error is only 2.7 per cent of the total, which is exactly why it survives a careless check.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>E.1 Structure of the atom</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The radius law, the density identity and the iron-56 mass defect are standard; the item is built around the electron-count substitution in part (d).</dd></div>
+  <div><dt>Verification</dt><dd>radii, densities and both mass defects computed from the stated constants and asserted; the density is checked against a direct evaluation from each radius</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P2_2020Nov_HL_q10 (similarity 0.012)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-E.1-951 (similarity 0.011)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-20</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-C.1-901 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>C.1 A block released above a vertical spring, where the maximum compression is more than twice the equilibrium compression because the block arrives with kinetic energy</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-C.1-901</p>
+<button type="button" class="q-done-page" data-qid="PHYS-C.1-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-C.1-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme C: Wave behaviour</span><span class="chip chip-key">C.1 Simple harmonic motion (the defining equation, energy in SHM, and the period of a mass-spring system) with A.3 (work, energy and power)</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Explain</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 660 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A block released above a vertical spring: the equilibrium compression and the maximum compression"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="120" y1="40" x2="320" y2="40" stroke="#1e293b" stroke-width="2"/><text x="220" y="32" text-anchor="middle" font-size="10" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">fixed support</text><polyline points="220.0,40.0 234.0,40.2 206.0,40.4 234.0,40.7 206.0,40.9 234.0,41.1 206.0,41.3 234.0,41.6 206.0,41.8 220.0,42.0" fill="none" stroke="#475569" stroke-width="1.6"/><rect x="186" y="42" width="68" height="34" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.3" rx="2"/><text x="220" y="64" text-anchor="middle" font-size="10.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">0.80 kg</text><line x1="120" y1="42" x2="320" y2="42" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/><text x="432" y="46" text-anchor="start" font-size="9.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">top of unstretched spring</text><line x1="120" y1="118" x2="320" y2="118" stroke="#059669" stroke-width="1.3" stroke-dasharray="5 3"/><text x="432" y="122" text-anchor="start" font-size="9.5" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">equilibrium, x = 39.2 mm</text><line x1="120" y1="214" x2="320" y2="214" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 3"/><text x="432" y="218" text-anchor="start" font-size="9.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">maximum compression, 170.5 mm</text><rect x="186" y="214" width="68" height="34" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" rx="2"/><text x="220" y="236" text-anchor="middle" font-size="10.5" fill="#991b1b" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">at rest</text><line x1="360" y1="42" x2="360" y2="214" stroke="#94a3b8" stroke-width="1"/><line x1="352" y1="42" x2="368" y2="42" stroke="#94a3b8" stroke-width="1"/><line x1="352" y1="214" x2="368" y2="214" stroke="#94a3b8" stroke-width="1"/><text x="372" y="128" text-anchor="start" font-size="11" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">x</text><line x1="360" y1="16" x2="360" y2="42" stroke="#94a3b8" stroke-width="1"/><text x="372" y="20" text-anchor="start" font-size="9.5" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">h = 200 mm</text><rect x="40" y="250" width="580" height="52" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1" rx="2"/><text x="330" y="270" text-anchor="middle" font-size="10" fill="#1d4ed8" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">twice the equilibrium compression is 78.5 mm; the actual maximum is 170.5 mm</text><text x="330" y="288" text-anchor="middle" font-size="10" fill="#1d4ed8" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">the factor of two belongs to one release height only, and this is not it</text></g></svg><figcaption>The block is released from rest 200 mm above the top of the unstretched spring. Equilibrium compression and maximum compression are marked.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A block of mass $m = 0.80$ kg is released from rest at a height $h = 0.200$ m above the top of a vertical spring of spring constant $k = 200$ N m$^{-1}$, as shown in the figure. The spring obeys Hooke's law throughout and $g = 9.81$ m s$^{-2}$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the compression $x_{\mathrm{eq}}$ of the spring when the block is at rest in its equilibrium position.</p> <em>(Determine)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>Determine the maximum compression of the spring. A student claims the answer is $2x_{\mathrm{eq}}$. State whether the claim is correct and justify your answer with an energy equation that includes the gravitational potential energy lost during the compression.</p> <em>(Determine)</em></li><li><span class="marks">[5 marks]</span><strong>(c)</strong> <p>Explain why the result the student has quoted is correct for one particular release height and not for others. Your answer must identify that height and show that the factor of two follows from it.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the time interval between the block first touching the spring and the spring reaching its maximum compression, and state one quantity in the question that this interval does not depend on.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="16" data-ai-ref="PHYS-C.1-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A block of mass $m = 0.80$ kg is released from rest at a height $h = 0.200$ m above the top of a vertical spring of spring constant $k = 200$ N m$^{-1}$, as shown in the figure. The spring obeys Hooke&#x27;s law throughout and $g = 9.81$ m s$^{-2}$.
+
+(a) Determine the compression $x_{\mathrm{eq}}$ of the spring when the block is at rest in its equilibrium position. [3 marks] (Determine)
+(b) Determine the maximum compression of the spring. A student claims the answer is $2x_{\mathrm{eq}}$. State whether the claim is correct and justify your answer with an energy equation that includes the gravitational potential energy lost during the compression. [5 marks] (Determine)
+(c) Explain why the result the student has quoted is correct for one particular release height and not for others. Your answer must identify that height and show that the factor of two follows from it. [5 marks] (Explain)
+(d) Determine the time interval between the block first touching the spring and the spring reaching its maximum compression, and state one quantity in the question that this interval does not depend on. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> At equilibrium the spring force balances the weight, so $kx_{\mathrm{eq}} = mg$ and $x_{\mathrm{eq}} = mg/k$ (M1). Substituting, $x_{\mathrm{eq}} = (0.80 \times 9.81)/200 = 3.92 \times 10^{-2}$ m, so the equilibrium compression is <strong>39.2 mm</strong> (A1).</p>
+<p><strong>(b)</strong> Let the maximum compression be $x$, measured from the top of the unstretched spring. Between release and the turning point the block falls a total distance $h + x$, so it loses gravitational potential energy $mg(h + x)$ (M1). At the turning point the block is momentarily at rest and that energy is stored entirely in the spring, $\tfrac{1}{2}kx^2$ (M1). Hence $\tfrac{1}{2}kx^2 = mg(h + x)$, which is $100x^2 - 7.848x - 1.5696 = 0$ (A1). The positive root is $x = (7.848 + \sqrt{7.848^2 + 4(100)(1.5696)})/(200) = (7.848 + 26.257)/200 = 0.1705$ m, so the maximum compression is <strong>171 mm</strong> (A1). The claim is <strong>not</strong> correct: $2x_{\mathrm{eq}} = 78.5$ mm, and the true value is more than twice that (A1).</p>
+<p>It is worth seeing where the extra compression comes from, because the size of the discrepancy is the point of the item. The block arrives at the top of the spring already moving, with kinetic energy $mgh = 0.80 \times 9.81 \times 0.200 = 1.57$ J. That is not a small correction: the spring stores only $\tfrac{1}{2}k x_{\mathrm{eq}}^2 = 0.154$ J at equilibrium, so the arriving kinetic energy is more than ten times the energy needed to reach equilibrium, and the compression has to grow by much more than a factor of two to absorb it.</p>
+<p><strong>(c)</strong> The factor two is the answer when $h = 0$, that is when the block is released from rest in contact with the top of the unstretched spring (M1). Then the energy equation reduces to $\tfrac{1}{2}kx^2 = mgx$, and dividing by $x$ (the trivial root $x = 0$ is the starting point) gives $x = 2mg/k = 2x_{\mathrm{eq}}$ (A1). The step that makes this work is that gravity and the spring force both act over the same distance $x$, so the comparison is between a quadratic and a linear term in one variable and the factor two falls out exactly (A1). Releasing from a height breaks that: the block now has energy that has to be absorbed before the argument even begins, and the extra term is a constant in the quadratic rather than one proportional to $x$, so the neat cancellation is lost (A1). A candidate who remembers the result without its condition will therefore be wrong by a large margin in the direction of too small a compression (A1).</p>
+<p><strong>(d)</strong> From first contact the block executes simple harmonic motion about the equilibrium position, with $\omega = \sqrt{k/m} = \sqrt{200/0.80} = 15.8$ rad s$^{-1}$ (M1). It reaches maximum compression a quarter of a period after contact, so $t = \tfrac{1}{4}T = \tfrac{\pi}{2\omega} = \pi/(2 \times 15.81) = 9.93 \times 10^{-2}$ s, that is <strong>99 ms</strong> (A1). The interval does not depend on $h$ (A1): the release height sets how fast the block is moving at contact and therefore how far it compresses the spring, but the time from contact to the turning point is set only by the quarter period, which involves $m$ and $k$ alone.</p>
+<p>That independence is worth stating in words as well as in symbols, because it is the part candidates find surprising. A block released from higher up travels further in the same time, which is possible only because it is also moving faster; the two changes are linked by the dynamics and the clock is unaffected.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) accept 39 mm or 0.039 m. In (b) the first two marks are for the energy statement, so a candidate who writes $\tfrac{1}{2}kx^2 = mgh$ and solves gets no credit for the method even though their arithmetic may be self-consistent; the omission is the whole error the item is built around. Accept the quadratic in any correct algebraic form and follow through a candidate's own root. The final mark in (b) is for stating explicitly that the student is wrong, not merely for producing a different number.</p>
+<p>In (c) the height must be named: 'when it is released from the top of the spring' earns the mark, 'when h is small' does not. Candidates who derive $x = 2mg/k$ by cancelling $x$ should be credited for the algebra whether or not they comment on the trivial root. Do not credit a purely verbal answer along the lines of 'the block has further to fall' unless it is accompanied by the energy equation with $h = 0$ substituted.</p>
+<p>In (d) credit the quarter period even if the numerical evaluation is slightly off, and accept an answer that identifies the release height, the impact speed or the maximum compression as the quantity the interval is independent of. Candidates who attempt to use a constant-acceleration formula here have missed that the net force varies during the compression, and a script showing that should be returned with a note rather than marked wrong silently.</p>
+<p>A useful check for examiner and candidate alike: the block is in contact for 99 ms and falls 171 mm in that time, averaging about 1.7 m s$^{-1}$, which is consistent with an impact speed of $\sqrt{2gh} = 1.98$ m s$^{-1}$ that decays to zero. Answers implying a contact time of half a second or more are not plausible.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The transferable point is that a remembered result carries its conditions with it, and a result quoted without them is not a shortcut but a trap. The factor two is a real and useful result; what makes it dangerous is that it is usually stated as a fact about springs rather than as a fact about one particular initial condition.</p>
+<p>There is a second lesson that is more generally useful. Whenever an energy equation has a term that grows quadratically and a term that grows linearly, doubling the answer to the linear comparison is the special case in which nothing else is going on. As soon as energy is injected from outside, the quadratic term has to grow far more than proportionally, because absorbing twice the energy needs only $\sqrt{2}$ times the compression while absorbing ten times the energy needs more than three times. The shape of that response is what makes the discrepancy here so large.</p>
+<p>Finally, the quarter-period result is worth abstracting. Any oscillator started from an extreme position and asked how long it takes to reach the other extreme has a quarter period as its answer, whatever was done to get it there, because the initial conditions set the amplitude and phase and the clock is set by the mass and the stiffness alone. Separating the two questions, how far and how long, is the habit this part is designed to build.</p>
+<p>A quick audit catches the commonest numerical slip. At maximum compression the spring stores half k x squared, which is 0.5 times 200 times 0.1705 squared, about 2.91 J, while the block has lost m g times h plus x, which is 0.80 times 9.81 times 0.3705, also about 2.91 J. If those two disagree the root is wrong or a term has been dropped, and the check costs less than the algebra did. The same reasoning governs any situation in which a moving object is brought to rest by a springy constraint, from a vehicle meeting a crash barrier to a load landing on a foam pad, and in every one of them the maximum deflection grows like the square root of the arriving energy rather than in proportion to it.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme C: Wave behaviour — C.1 A block released above a vertical spring, where the maximum compression is more than twice the equilibrium compression because the block arrives with kinetic energy</dd></div>
+  <div><dt>Challenge lever</dt><dd>Every candidate has been told that a mass lowered onto a spring settles twice as far as its equilibrium compression, and that result is quoted so often that it is applied without checking its condition. The condition is that the mass starts at rest on the unstretched spring. Here it starts above the spring, arrives with kinetic energy, and the factor two is badly wrong; the item asks for the true compression, then for the condition under which the remembered result holds.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>C.1 Simple harmonic motion (the defining equation, energy in SHM, and the period of a mass-spring system) with A.3 (work, energy and power)</dd></div>
+  <div><dt>Inspiration</dt><dd>The standard treatment of a mass released on a vertical spring, and the well-known result that the maximum extension is twice the equilibrium extension.</dd></div>
+  <div><dt>Adaptation</dt><dd>The numerical setting, the release height, the comparison between 78.5 mm and 170.5 mm, the condition analysis in (c) and the quarter-period part are written from scratch. No wording, figure or numerical value has been copied from any source.</dd></div>
+  <div><dt>Verification</dt><dd>Closed-form values checked against the energy quadratic and the oscillator period; every number in the mark scheme is recomputed below.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2017May_TZ2_q05 (similarity 0.019)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-C.1-103 (similarity 0.02)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-05</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

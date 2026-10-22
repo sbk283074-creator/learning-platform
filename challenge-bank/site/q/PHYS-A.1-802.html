@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.1-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A.1 Kinematics</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.1-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.1-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.1-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.1 (Kinematics: displacement, velocity and acceleration, the equations of motion for constant acceleration, and relative velocity)</span><span class="chip">P2</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two cars on a straight road, the leader accelerating"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="40" y1="100" x2="620" y2="100" stroke="#1e293b" stroke-width="1.4"/><rect x="90" y="78" width="46" height="20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="113" y="70" text-anchor="middle" font-size="11" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">A</text><text x="113" y="120" text-anchor="middle" font-size="9.5" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">30 m per s, constant</text><rect x="340" y="78" width="46" height="20" fill="#fee2e2" stroke="#dc2626" stroke-width="1.1" rx="2"/><text x="363" y="70" text-anchor="middle" font-size="11" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">B</text><text x="400" y="120" text-anchor="middle" font-size="9.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">10 m per s, accelerating at 2.0 m per s squared</text><line x1="136" y1="128" x2="340" y2="128" stroke="#475569" stroke-width="1" stroke-dasharray="5 3"/><text x="238" y="144" text-anchor="middle" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">150 m</text><line x1="620" y1="92" x2="600" y2="86" stroke="#1e293b" stroke-width="1.2"/><line x1="620" y1="92" x2="600" y2="98" stroke="#1e293b" stroke-width="1.2"/></g></svg><figcaption>Car A and car B at the instant the observation starts, travelling in the same direction along a straight road.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Two cars travel in the same direction along a straight road. At the instant the observation begins, car A passes a marker post and car B is 150 m ahead of it. Car A travels at a constant speed of 30 m per s. Car B has an initial speed of 10 m per s and accelerates uniformly at 2.0 m per s squared. Both cars continue in this way for the whole of the motion considered. Take the marker post as the origin and take the direction of travel as positive.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the condition for car A to draw level with car B leads to a quadratic equation with a negative discriminant, and state what this means.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the time at which the two cars are closest together and the value of that minimum separation.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Show that at the instant found in part (b) the two cars have the same velocity, and calculate that velocity.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine the time at which car B is once again 150 m ahead of car A, and describe how the separation changes after that instant.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="PHYS-A.1-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Two cars travel in the same direction along a straight road. At the instant the observation begins, car A passes a marker post and car B is 150 m ahead of it. Car A travels at a constant speed of 30 m per s. Car B has an initial speed of 10 m per s and accelerates uniformly at 2.0 m per s squared. Both cars continue in this way for the whole of the motion considered. Take the marker post as the origin and take the direction of travel as positive.
+
+(a) Show that the condition for car A to draw level with car B leads to a quadratic equation with a negative discriminant, and state what this means. [3 marks] (Show that)
+(b) Determine the time at which the two cars are closest together and the value of that minimum separation. [4 marks] (Determine)
+(c) Show that at the instant found in part (b) the two cars have the same velocity, and calculate that velocity. [3 marks] (Show that)
+(d) Determine the time at which car B is once again 150 m ahead of car A, and describe how the separation changes after that instant. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) With the marker post as origin and $t$ in seconds, car A moves with constant velocity so $x_A = u_A t = 30t$, and car B has constant acceleration so $x_B = 150 + u_B t + \tfrac{1}{2}a_B t^2 = 150 + 10t + t^2$, both in metres (M1). Drawing level requires the two positions to be equal, so $30t = 150 + 10t + t^2$, that is $t^2 - 20t + 150 = 0$ (M1). For a quadratic $at^2 + bt + c = 0$ the discriminant is $b^2 - 4ac$, and here that is $(-20)^2 - 4(1)(150) = 400 - 600 = -200$, which is negative, so the equation has no real root (A1): car A never draws level with car B at any time. The situation is not that the answer is awkward; it is that the event itself never happens.</p>
+<p>(b) The separation is the difference of the two positions, $\Delta(t) = x_B - x_A = 150 - 20t + t^2$ (M1). This is a quadratic with a positive coefficient of $t^2$, so its graph opens upward and it has a minimum whether or not it ever reaches zero - which is precisely the situation established in part (a). Differentiating, $d\Delta/dt = -20 + 2t$, and setting this to zero gives $t = 10$ s (M1)(A1). Substituting back, $\Delta(10) = 150 - 200 + 100 = 50$ m (A1). The closest approach is 50 m, and it occurs 10 s after the start. As a cross-check, completing the square gives $\Delta = (t - 10)^2 + 50$, which displays the same minimum directly and confirms that the separation can never fall below 50 m.</p>
+<p>(c) Car A travels at a constant 30 m per s throughout. Car B has $v_B = u_B + a_B t = 10 + 2.0 \times 10 = 30$ m per s at $t = 10$ s (M1), which is equal to $v_A$ (A1). This is not a coincidence: the rate of change of the separation is $v_B - v_A$, so the separation is stationary exactly when the two velocities match, and because $\Delta$ is a quadratic opening upward that stationary point is the minimum (A1).</p>
+<p>(d) Setting $\Delta(t) = 150$ gives $150 - 20t + t^2 = 150$, so $t^2 - 20t = 0$ and $t = 0$ or $t = 20$ s (M1)(A1). Discarding the start, car B is 150 m ahead again at $t = 20$ s (A1). After that instant the term in $t^2$ dominates: car B is now travelling faster than 30 m per s and continues to accelerate, so the separation increases without limit and car A falls steadily further behind (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award (M1) for each correct position expression; a candidate who omits the 150 m head start loses one of them. The conclusion must be stated as \u201cnever draws level\u201d or equivalent for (A1) - a negative discriminant left uninterpreted earns (M1) but not (A1). In (b) the key step is forming the separation as a difference rather than working with the two positions separately; a candidate who minimises $x_B$ alone obtains $t = -5$ s, which is before the observation started, and earns nothing here. Accept completing the square, $\Delta = (t - 10)^2 + 50$, as an alternative to differentiation, and credit it fully: it exhibits both the minimum separation and its time at once. In (c) the explanatory mark is for connecting the stationary separation to equal velocities, not merely for the arithmetic. In (d) accept 20 s by symmetry of the quadratic about $t = 10$ s as well as by solving; the description afterwards must say the separation grows without bound. Candidates who quote a second meeting time from the negative discriminant should be steered back to (a), where it was already established that no meeting occurs. Common errors worth anticipating: using $x_B = 10t + t^2$ without the 150 m head start, which produces a discriminant of $+400$ and a spurious meeting at $t = 20$ s; differentiating $x_B$ instead of $\Delta$ and reporting the minimum of the leader's position, which is not what was asked; and halving the coefficient of $t^2$ twice, giving $\Delta = 150 - 20t + 0.5t^2$ and a minimum at $t = 20$ s. Each of those retains the structure of the solution while corrupting one ingredient, so the marker should check the separation expression itself before awarding anything in parts (b) to (d).</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A negative discriminant is usually read as \u201cthere is no answer\u201d, and here that reading is half right and half wrong. It is right that car A never catches car B. It is wrong that nothing can be said: the separation is a perfectly well-behaved function of time, and the question the situation actually poses is how close the two cars get.</p>
+<p>The reason car A loses is visible in the structure of the separation, $\Delta = 150 - 20t + t^2$. The linear term is negative because A starts 20 m per s faster, so at first the gap closes. The quadratic term is positive because B is the one accelerating, so eventually the gap reopens. Every pursuit in which the leader accelerates has this shape, and the closing phase ends at the instant the leader's speed has grown to match the pursuer's - which is exactly the condition $d\Delta/dt = 0$. Setting the relative velocity to zero is therefore the same calculation as differentiating the separation, and it is usually the quicker way to do it: $10 + 2t = 30$ gives $t = 10$ s directly.</p>
+<p>The general lesson generalises well beyond cars. Whenever one quantity is approaching another and then receding, the turning point is where their rates match, not where their values match. The same reasoning gives the closest approach of two aircraft on converging tracks, the moment a charging capacitor's current first falls below a threshold, and the point of minimum separation between two moving parts in a machine. And the symmetry in part (d) is worth noticing: because $\Delta$ is a quadratic, it is symmetric about its minimum, so whatever the separation was at $t = 0$ it returns to at $t = 20$ s. That is a free check on the arithmetic in part (b), and it is the kind of check a student should learn to run without being asked.</p>
+<p>Finally, note what the negative discriminant really rules out. It says the separation never reaches zero; it says nothing at all about the separation having no interesting features. The student who stops at the discriminant has answered a question about one event, the meeting, and missed the question the situation is actually asking, which is about the closest approach. Learning to ask what else the function does once its zeros have been ruled out is a habit that transfers far beyond kinematics.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A.1 Kinematics</dd></div>
+  <div><dt>Challenge lever</dt><dd>The equation for interception is a quadratic with no real roots, and a negative discriminant is a dead end for most students: the question they can actually answer is how close the cars get, and that is found by setting the relative velocity to zero rather than the separation to zero.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.1 (Kinematics: displacement, velocity and acceleration, the equations of motion for constant acceleration, and relative velocity)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the A.1 bullets on the constant-acceleration equations and relative velocity, with the numbers chosen so the interception quadratic has a negative discriminant while the minimum separation is a round 50 m.</dd></div>
+  <div><dt>Verification</dt><dd>Position expressions integrated from the given velocities; the discriminant evaluated directly; the minimum found twice, by differentiating the separation and by setting the two velocities equal; and the return time checked against the symmetry of the quadratic about its vertex.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2011Nov_TZ0_q11 (similarity 0.011)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-C.5-803 (similarity 0.019)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.3-701 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A geometric series is fixed by two conditions, and a condition on the square of the ratio admits two series of opposite sign that must both be reported</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.3-701</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.3-701" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.3-701">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">SL 1.3 (geometric sequences and series) with SL 1.8 (the sum of an infinite convergent geometric sequence)</span><span class="chip">P2 · Section A</span><span class="chip">6 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Find</span><span class="chip">Explain</span></div>
+
+
+<section id="q-print">
+<h2>Question</h2>
+<p>A geometric series has first term $a$ and common ratio $r$, where $a$ and $r$ are non-zero. The series converges, its sum to infinity is 3, and the sum of its first two terms is 2.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Show that $r^2 = \frac{1}{3}$, stating clearly which two conditions you use.</p> <em>(Show that)</em></li><li><span class="marks">[2 marks]</span><strong>(b)</strong> <p>Hence find the two possible values of $r$, and for each find the corresponding value of $a$ in the form $p + q\sqrt{3}$ where $p$ and $q$ are integers.</p> <em>(Find)</em></li><li><span class="marks">[2 marks]</span><strong>(c)</strong> <p>Explain why both of your answers to part (b) are admissible, and state which of the two series has terms that alternate in sign.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 6 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="6" data-ai-ref="MATH-AHL1.3-701">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A geometric series has first term $a$ and common ratio $r$, where $a$ and $r$ are non-zero. The series converges, its sum to infinity is 3, and the sum of its first two terms is 2.
+
+(a) Show that $r^2 = \frac{1}{3}$, stating clearly which two conditions you use. [2 marks] (Show that)
+(b) Hence find the two possible values of $r$, and for each find the corresponding value of $a$ in the form $p + q\sqrt{3}$ where $p$ and $q$ are integers. [2 marks] (Find)
+(c) Explain why both of your answers to part (b) are admissible, and state which of the two series has terms that alternate in sign. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Because the series converges, $|r| &lt; 1$, and its sum to infinity is $\frac{a}{1 - r}$ <strong>(M1)</strong>. The two conditions are therefore</p>
+<p>$\frac{a}{1 - r} = 3$  and  $a + ar = 2$.</p>
+<p>The first gives $a = 3(1 - r)$. The second is $a(1 + r) = 2$, so substituting for $a$ gives $3(1 - r)(1 + r) = 2$.</p>
+<p>Now $(1 - r)(1 + r) = 1 - r^2$, so $3(1 - r^2) = 2$ and hence $1 - r^2 = \frac{2}{3}$, which gives</p>
+<p>$r^2 = \frac{1}{3}$ <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> Taking square roots <strong>(M1)</strong>, $r = \pm\frac{1}{\sqrt{3}}$, which can be written $\pm\frac{\sqrt{3}}{3}$.</p>
+<p>For $r = \frac{1}{\sqrt{3}}$: $a = 3\left(1 - \frac{1}{\sqrt{3}}\right) = 3 - \frac{3}{\sqrt{3}} = 3 - \sqrt{3}$. So $p = 3$ and $q = -1$.</p>
+<p>For $r = -\frac{1}{\sqrt{3}}$: $a = 3\left(1 + \frac{1}{\sqrt{3}}\right) = 3 + \frac{3}{\sqrt{3}} = 3 + \sqrt{3}$ <strong>(A1)</strong>. So $p = 3$ and $q = 1$.</p>
+<p>The two first terms are different: $3 - \sqrt{3} \approx 1.268$ and $3 + \sqrt{3} \approx 4.732$. Each pair can be checked against the conditions. For the first, $\frac{3 - \sqrt{3}}{1 - 1/\sqrt{3}} = 3$ and $(3 - \sqrt{3}) + (3 - \sqrt{3})\frac{1}{\sqrt{3}} = (3 - \sqrt{3}) + (\sqrt{3} - 1) = 2$. For the second, $\frac{3 + \sqrt{3}}{1 + 1/\sqrt{3}} = 3$ and $(3 + \sqrt{3}) - (\sqrt{3} + 1) = 2$.</p>
+<p><strong>Part (c).</strong> Both values of $r$ satisfy $|r| &lt; 1$ <strong>(M1)</strong>, since $\frac{1}{\sqrt{3}} \approx 0.577$ is less than 1 in modulus. Convergence of the series was the only requirement placed on $r$ beyond the two given conditions, and the condition $r^2 = \frac{1}{3}$ was obtained by squaring, so it carries no information about the sign. Both pairs therefore describe a genuine convergent geometric series, and neither can be discarded <strong>(A1)</strong>.</p>
+<p>The series with $r = -\frac{1}{\sqrt{3}}$ has terms of alternating sign: the terms are $3 + \sqrt{3}$, $-\frac{3 + \sqrt{3}}{\sqrt{3}}$, $\frac{3 + \sqrt{3}}{3}$, and so on, each one the negative of the previous term multiplied by $\frac{1}{\sqrt{3}}$. Because $r$ is negative the sign flips at every step. The series with $r = \frac{1}{\sqrt{3}}$ has all its terms positive, since both $a$ and $r$ are positive there.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) M1 for either condition written correctly, $\frac{a}{1 - r} = 3$ or $a(1 + r) = 2$. A1 for eliminating $a$ and reaching $3(1 - r^2) = 2$, hence $r^2 = \frac{1}{3}$. A candidate who divides the two equations to get $\frac{1}{(1 - r)(1 + r)} = \frac{3}{2}$ scores the same marks; the route does not matter.</p>
+<p>(b) M1 for both values of $r$. A1 for both first terms, with at least one given in exact surd form. Award A0 if only one pair is given, however correct it is -- the marks for the second solution are not transferable.</p>
+<p>(c) M1 for stating that both ratios satisfy $|r| &lt; 1$ and that squaring loses the sign. A1 for identifying the negative ratio as the one that alternates.</p>
+<p>The expected wrong answer is a single pair, usually $r = \frac{1}{\sqrt{3}}$ with $a = 3 - \sqrt{3}$, produced by taking the positive square root on the grounds that a common ratio of a real-world sequence is positive. Nothing in the question justifies that, and the condition that the series converges is satisfied by both signs. A second wrong answer takes $r = \sqrt{\frac{1}{3}}$ but then computes $a$ from $a = 3(1 + r)$ for both values, which mixes the two series and gives $a = 3 + \sqrt{3}$ twice. Do not accept a pair whose values are not checked against $a + ar = 2$.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The whole of this item turns on a property of the squaring operation. The two given conditions, $\frac{a}{1-r} = 3$ and $a(1+r) = 2$, are both unchanged if $r$ is replaced by $-r$ and $a$ is adjusted accordingly, so nothing in the data can prefer one sign of the ratio to the other. Eliminating $a$ therefore produces a condition on $r^2$ rather than on $r$, and the two square roots give two distinct series.</p>
+<p>It is worth seeing why they are genuinely different series and not the same one described twice. The first has a small positive first term, $3 - \sqrt{3} \approx 1.268$, and a positive ratio; its terms are all positive and increase towards the limit 3 from below, which is what the sum-to-infinity condition requires. The second has a much larger first term, $3 + \sqrt{3} \approx 4.732$, and a negative ratio; its terms start above the limit and oscillate, overshooting and undershooting 3 and closing in on it. The two first terms multiply to 6, which is the product $(3 - \sqrt{3})(3 + \sqrt{3}) = 9 - 3$, and that is the reason the two ratios are exact negatives of each other while the two first terms are not equal.</p>
+<p>The habit the item is testing is the one that says a square root has two signs until a condition rules one out. Candidates are trained to discard a negative solution when a quantity is a length or a probability, and the reflex carries over to a common ratio, where it is wrong. The only restriction in the question is that the series converges, and both values of $r$ satisfy it: the modulus of each is about 0.577.</p>
+<p>No figure is supplied. A plot of the partial sums against $n$ would have to show both series, and the shape of each one -- rising from below, or oscillating about the limit -- is exactly what part (c) asks the candidate to describe. Drawing it would answer the question.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — A geometric series is fixed by two conditions, and a condition on the square of the ratio admits two series of opposite sign that must both be reported</dd></div>
+  <div><dt>Challenge lever</dt><dd>Both conditions are symmetric in the sign of the common ratio, so the pair of equations determines r squared and not r, and the second solution is lost by anyone who assumes a ratio is positive. The two first terms are not equal, so neither series can be recovered from the other and both have to be reported in full.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 1.3 (geometric sequences and series) with SL 1.8 (the sum of an infinite convergent geometric sequence)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>Three changes. Given and asked: the A-Level original gives the sum to infinity and a term and asks for the ratio, whereas here the second condition is the sum of the first two terms, which forces the elimination to be done before the sign question arises. Structure: the admissibility of both roots and the alternation of the negative case are separated into a third part, which the source leaves to the marker. Context: the item is presented without a real-world setting, so that no physical reason for preferring a positive ratio can be imported.</dd></div>
+  <div><dt>Verification</dt><dd>both candidate series re-substituted into both conditions, and the surd products checked exactly</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2010Nov_TZ0_q01 (similarity 0.022)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.3-001 (similarity 0.02)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

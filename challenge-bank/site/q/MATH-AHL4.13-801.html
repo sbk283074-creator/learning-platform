@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL4.13-801 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>AHL 4.13 Bayes&#x27; theorem with three sources of very unequal size, where the source with the highest error rate and the source with the lowest error rate contribute exactly the same number of errors</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL4.13-801</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL4.13-801" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL4.13-801">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 4: Statistics and probability</span><span class="chip chip-key">AHL 4.13 (Use of Bayes' theorem for a maximum of three events)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three machines contributing to a pool of defective items: A makes 80 per cent of output at a 0.5 per cent defect rate, B makes 15 per cent at 3 per cent, and C makes 5 per cent at 8 per cent"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="330" y="26" text-anchor="middle" font-size="10.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">share of all defects, out of 125 per 10 000</text><rect x="40" y="48" width="180" height="60" fill="#f8fafc" stroke="#64748b" stroke-width="1" rx="2"/><text x="130" y="70" text-anchor="middle" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">A: 80% of output, 0.5% defective</text><text x="130" y="92" text-anchor="middle" font-size="9.5" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">defects: 40 per 10 000</text><rect x="250" y="48" width="80" height="60" fill="#2563eb" stroke="none" stroke-width="0" rx="2"/><text x="340" y="84" text-anchor="start" font-size="10" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">40</text><rect x="40" y="128" width="180" height="60" fill="#f8fafc" stroke="#64748b" stroke-width="1" rx="2"/><text x="130" y="150" text-anchor="middle" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">B: 15% of output, 3% defective</text><text x="130" y="172" text-anchor="middle" font-size="9.5" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">defects: 45 per 10 000</text><rect x="250" y="128" width="90" height="60" fill="#059669" stroke="none" stroke-width="0" rx="2"/><text x="350" y="164" text-anchor="start" font-size="10" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">45</text><rect x="40" y="208" width="180" height="60" fill="#f8fafc" stroke="#64748b" stroke-width="1" rx="2"/><text x="130" y="230" text-anchor="middle" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">C: 5% of output, 8% defective</text><text x="130" y="252" text-anchor="middle" font-size="9.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">defects: 40 per 10 000</text><rect x="250" y="208" width="80" height="60" fill="#dc2626" stroke="none" stroke-width="0" rx="2"/><text x="340" y="244" text-anchor="start" font-size="10" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">40</text><text x="470" y="250" text-anchor="middle" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">A and C contribute identical defect counts</text></g></svg><figcaption>Each machine's share of output, its defect rate, and the resulting number of defects per 10,000 items.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A factory runs three machines, A, B and C, making the same component. Machine A produces $80\%$ of the output and $0.5\%$ of its items are faulty. Machine B produces $15\%$ of the output and $3\%$ of its items are faulty. Machine C produces $5\%$ of the output and $8\%$ of its items are faulty. One component is chosen at random from a day's output and is found to be faulty.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the probability that a randomly chosen component is faulty is $0.0125$, and show the contribution made by each machine to that figure.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the probability that the faulty component was made by each of the three machines, and hence identify the most likely machine of origin.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the probability that the faulty component was made by machine A or machine C, and comment on how this compares with the probability for machine B.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Explain why the machine with the lowest defect rate is not the least likely source of a faulty item, and state in general terms what determines the probability that a given source produced an observed outcome.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="MATH-AHL4.13-801">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A factory runs three machines, A, B and C, making the same component. Machine A produces $80\%$ of the output and $0.5\%$ of its items are faulty. Machine B produces $15\%$ of the output and $3\%$ of its items are faulty. Machine C produces $5\%$ of the output and $8\%$ of its items are faulty. One component is chosen at random from a day&#x27;s output and is found to be faulty.
+
+(a) Show that the probability that a randomly chosen component is faulty is $0.0125$, and show the contribution made by each machine to that figure. [4 marks] (Show that)
+(b) Determine the probability that the faulty component was made by each of the three machines, and hence identify the most likely machine of origin. [4 marks] (Determine)
+(c) Determine the probability that the faulty component was made by machine A or machine C, and comment on how this compares with the probability for machine B. [3 marks] (Determine)
+(d) Explain why the machine with the lowest defect rate is not the least likely source of a faulty item, and state in general terms what determines the probability that a given source produced an observed outcome. [4 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) By the total probability theorem, $P(F) = P(A)P(F|A) + P(B)P(F|B) + P(C)P(F|C)$ (M1) $= 0.80 \times 0.005 + 0.15 \times 0.03 + 0.05 \times 0.08$ (M1) $= 0.004 + 0.0045 + 0.004$ (A1) $= 0.0125$ (A1). The three contributions are $0.004$ from A, $0.0045$ from B and $0.004$ from C, so in every $10\,000$ components there are $40$ faults from A, $45$ from B and $40$ from C, making $125$ in total.</p>
+<p>(b) By Bayes' theorem, $P(A|F) = \frac{P(A \cap F)}{P(F)} = \frac{0.004}{0.0125} = 0.32$ (M1)(A1). Similarly $P(B|F) = \frac{0.0045}{0.0125} = 0.36$ (A1) and $P(C|F) = \frac{0.004}{0.0125} = 0.32$ (A1). As a check these sum to $1$. The most likely machine of origin is <strong>B</strong>, at $36 \%$ - not the machine with the highest defect rate and not the machine with the largest output.</p>
+<p>(c) Since A and C are mutually exclusive sources, $P(A \cup C | F) = P(A|F) + P(C|F) = 0.32 + 0.32 = 0.64$ (M1)(A1). Machine B alone accounts for 0.36 (A1), so B is more likely than A and C put together by $0.04$. The comparison is worth stating: C has a defect rate sixteen times that of A and is no more likely to be the source.</p>
+<p>(d) Machine A has the lowest defect rate of the three but produces by far the most items, so the *number* of faults it generates is not small: $0.80 \times 0.005 = 0.004$, against C's $0.05 \times 0.08 = 0.004$ (M1). The two are equal, and A and C are therefore equally likely to be the source despite differing by a factor of sixteen in rate (A1). In general, the probability that a given source produced an observed outcome is proportional to how often that source produces the outcome *in absolute terms*, which is the product of how often the source occurs and how often it produces the outcome when it does (M1). Either factor alone is misleading: a rare source with a high rate and a common source with a low rate can contribute identically, and which dominates cannot be judged by looking at one factor at a time (A1). Working in counts out of ten thousand avoids the trap entirely, because a count already carries both factors at once and never has to be inverted.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the total probability statement must be written down rather than assembled silently; award (M1) for the three-term sum and (M1) for the products being formed correctly. Candidates who add the three defect rates instead of forming the weighted sum have not understood the theorem and should be marked wrong here, not merely incomplete. In (b) award one mark per posterior and follow through an arithmetic slip from (a), since the item is about the inversion and not about the multiplication. Insist that the identification of machine B be explicit; a candidate who computes all three correctly and then names C has contradicted their own working and loses the final mark. In (c) allow the answer as a fraction, $64/125$, or as $0.512$. In (d) the mark that matters is the statement that the posterior depends on the product of the prior and the likelihood; accept any correct wording, including a description in terms of counts out of ten thousand, which is often the clearer explanation. Do not require the words prior or likelihood. Note that several candidates will give a correct numerical answer to (b) and then explain it incorrectly in (d), which is a sign that the arithmetic was followed mechanically. A candidate who works entirely in counts out of ten thousand is using a fully valid method; accept it in every part and do not penalise the absence of formal conditional notation anywhere on this item.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is designed so that both shortcuts fail, and they fail in the same way for the same reason. The candidate who reasons from the defect rate picks C. The candidate who reasons from the share of output picks A. Both are answering a question about one factor of a product, and the posterior is governed by the product. That is the entire content of Bayes' theorem, and it is much easier to state than to internalise, which is why an item that punishes both shortcuts at once is worth more than one that punishes either.</p>
+<p>The particular numbers here are chosen so that the two extremes land on exactly the same value. Machine A runs at $0.5\%$ and makes $80\%$ of the output; machine C runs at $8\%$ and makes $5\%$; and $0.80 \times 0.005 = 0.05 \times 0.08$ exactly. The equality is not a coincidence of rounding, it is the design. It means a candidate who computes the posterior for A and for C and gets different numbers has made an arithmetic error and can be told so with confidence, which is a useful property for a self-checking item.</p>
+<p>The habit that makes this tractable without algebra is to switch from probabilities to counts. Out of $10\,000$ components, A makes $8\,000$ and faults $0.5\%$ of them, which is $40$ faults; B makes $1\,500$ and faults $45$; C makes $500$ and faults $40$. The faulty item is one of $125$ faults, of which $45$ came from B, so the chance it came from B is $45/125 = 0.36$. Nothing is inverted, nothing is conditional, and the answer is transparent. Natural frequencies work because they make the multiplication that Bayes' theorem encodes happen automatically, and they are worth reaching for whenever a conditional probability feels unintuitive.</p>
+<p>The general lesson, and the reason this sits in the syllabus at all, is that $P(\text{source}|\text{outcome})$ and $P(\text{outcome}|\text{source})$ are different questions with different answers and are routinely confused, including by professionals, including in contexts - medical screening, forensic evidence, quality control - where the confusion has consequences. Asking 'how often does this source produce this outcome?' and 'how often was this outcome produced by this source?' feel like the same question. They are not, and the size of the gap between them is set by how common the source is.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 4: Statistics and probability — AHL 4.13 Bayes&#x27; theorem with three sources of very unequal size, where the source with the highest error rate and the source with the lowest error rate contribute exactly the same number of errors</dd></div>
+  <div><dt>Challenge lever</dt><dd>Three sources of very different sizes and very different defect rates. The question asks which is the most likely origin of a faulty item, and both tempting answers - the biggest source and the worst source - are wrong, because those two turn out to contribute identically.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 4.13 (Use of Bayes' theorem for a maximum of three events)</dd></div>
+  <div><dt>Inspiration</dt><dd>the three-source Bayes structure common to A Level Further Mathematics statistics, to AP Statistics conditional-probability items and to university introductory probability, cross-checked against IB Mathematics past-paper questions on AHL 4.13</dd></div>
+  <div><dt>Adaptation</dt><dd>The three-source template is common to all of these; the item is not. The shares, the defect rates, and in particular the choice that makes the 0.5 per cent source and the 8 per cent source contribute exactly equal fault counts, are original, as is the natural-frequency presentation in the figure. No source text was reproduced.</dd></div>
+  <div><dt>Verification</dt><dd>The total probability and all three posteriors were computed directly from the stated shares and rates and checked to sum to one; the equality of A&#x27;s and C&#x27;s contributions was verified exactly rather than to rounding, and the posteriors were cross-checked against a natural-frequency count out of ten thousand items.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_17M_2_AHL_TZ2_H_3 (similarity 0.01)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL4.13-901 (similarity 0.011)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-01</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

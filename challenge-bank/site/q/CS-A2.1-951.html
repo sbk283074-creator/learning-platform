@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A2.1-951 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The bandwidth-delay product of a link, the throughput cap imposed by a fixed receive window, and the window needed to saturate the link</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A2.1-951</p>
+<button type="button" class="q-done-page" data-qid="CS-A2.1-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A2.1-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A2.1 Network fundamentals: bandwidth, latency and the bandwidth-delay product; flow control by window; the relationship between window size, round-trip time and achieved throughput</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A diagram of a network link drawn as a horizontal pipe. A sender box sits at the left end and a receiver box at the right end. A long arrow above the pipe is labelled with the round-trip time. Inside the pipe a narrow filled segment at the left end represents the window, and the rest of the pipe is empty and labelled as unused."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="22" text-anchor="middle" font-size="12" fill="#1e293b">the link as a pipe</text><line x1="70" y1="74" x2="400" y2="74" stroke="#475569" stroke-width="1.2"/><polygon points="70,74 80,70 80,78" fill="#475569"/><polygon points="400,74 390,70 390,78" fill="#475569"/><text x="235" y="66" text-anchor="middle" font-size="10.5" fill="#475569">round-trip time, 150 ms</text><rect x="30" y="104" width="60" height="42" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" rx="2"/><text x="60" y="129" text-anchor="middle" font-size="11" fill="#334155">sender</text><rect x="380" y="104" width="60" height="42" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" rx="2"/><text x="410" y="129" text-anchor="middle" font-size="11" fill="#334155">receiver</text><rect x="100" y="110" width="270" height="30" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><rect x="100" y="110" width="11" height="30" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0" rx="2"/><text x="124" y="160" text-anchor="start" font-size="10.5" fill="#1d4ed8">window, 64 KiB</text><text x="124" y="178" text-anchor="start" font-size="10.5" fill="#1d4ed8">all the data in flight</text><text x="300" y="160" text-anchor="middle" font-size="10.5" fill="#475569">the rest of the pipe</text><text x="300" y="178" text-anchor="middle" font-size="10.5" fill="#475569">sits empty</text><text x="235" y="212" text-anchor="middle" font-size="10.5" fill="#475569">the pipe holds the bandwidth-delay product; the window decides how much of it may be filled</text><text x="235" y="230" text-anchor="middle" font-size="10.5" fill="#475569">a window smaller than the pipe throttles the link no matter how fast it is</text></g></svg><figcaption>The link drawn as a pipe whose capacity is the bandwidth-delay product: the bandwidth multiplied by the round-trip time, converted to bytes. The window is the amount of data the sender may have unacknowledged at any instant, so it is the part of the pipe that can actually be occupied. When the window is smaller than the pipe the sender spends the round trip waiting for acknowledgements rather than transmitting, and the throughput collapses to the window divided by the round-trip time.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A bulk file transfer runs over a TCP connection across a link whose bandwidth is $B = 100\,\mathrm{Mbit\,s^{-1}}$ and whose round-trip time is $150\,$ms. The maximum segment size is $MSS = 1460$ bytes and the receiver advertises a window of $64\,\mathrm{KiB}$, where $1\,\mathrm{KiB} = 1024$ bytes.</p>
+<p>Recall that the bandwidth-delay product is the amount of data that can be in flight on a link at any instant, that a TCP sender may have at most one window of unacknowledged data outstanding at any time, and that a sender which has filled its window must stop and wait for an acknowledgement.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the bandwidth-delay product of this link is $1831\,\mathrm{KiB}$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Calculate the maximum throughput the $64\,\mathrm{KiB}$ window permits, and express it as a percentage of the bandwidth.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the window that would allow $95\%$ of the bandwidth to be used, and the number of maximum-size segments that window represents.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why the window cannot simply be made very large, giving two distinct consequences of doing so.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>State what limits the throughput once the window exceeds the bandwidth-delay product, and explain the effect of packet loss on the rate actually achieved.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-A2.1-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A bulk file transfer runs over a TCP connection across a link whose bandwidth is $B = 100\,\mathrm{Mbit\,s^{-1}}$ and whose round-trip time is $150\,$ms. The maximum segment size is $MSS = 1460$ bytes and the receiver advertises a window of $64\,\mathrm{KiB}$, where $1\,\mathrm{KiB} = 1024$ bytes.
+
+Recall that the bandwidth-delay product is the amount of data that can be in flight on a link at any instant, that a TCP sender may have at most one window of unacknowledged data outstanding at any time, and that a sender which has filled its window must stop and wait for an acknowledgement.
+
+(a) Show that the bandwidth-delay product of this link is $1831\,\mathrm{KiB}$. [3 marks] (Show that)
+(b) Calculate the maximum throughput the $64\,\mathrm{KiB}$ window permits, and express it as a percentage of the bandwidth. [4 marks] (Calculate)
+(c) Determine the window that would allow $95\%$ of the bandwidth to be used, and the number of maximum-size segments that window represents. [3 marks] (Determine)
+(d) Explain why the window cannot simply be made very large, giving two distinct consequences of doing so. [3 marks] (Explain)
+(e) State what limits the throughput once the window exceeds the bandwidth-delay product, and explain the effect of packet loss on the rate actually achieved. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The bandwidth-delay product is the bandwidth multiplied by the round-trip time, because in one round trip the link can carry $B \times \mathrm{RTT}$ bits and the acknowledgement for the first of them cannot return before the round trip is over <strong>(M1)</strong>:</p>
+<p>$$B \times \mathrm{RTT} = 100 \times 10^{6} \times 0.150 = 1.50 \times 10^{7}\,\mathrm{bits}.$$</p>
+<p>Converting to bytes and then to kibibytes <strong>(M1)</strong>,</p>
+<p>$$\frac{1.50 \times 10^{7}}{8} = 1.875 \times 10^{6}\,\mathrm{bytes} = \frac{1.875 \times 10^{6}}{1024} = 1831\,\mathrm{KiB} \quad\text{(A1)}.$$</p>
+<p>This is the amount of data the link can hold at any instant, and it is a quantity of data rather than a rate, which is the point of the whole item.</p>
+<p><strong>Part (b).</strong> A sender with a window of $W$ bytes may have $W$ bytes outstanding, and the acknowledgement for the first of them returns one round-trip time later <strong>(M1)</strong>, so the rate is</p>
+<p>$$\frac{W}{\mathrm{RTT}} = \frac{64 \times 1024}{0.150} = 4.37 \times 10^{5}\,\mathrm{bytes\,s^{-1}}.$$</p>
+<p>In bits per second <strong>(M1)</strong>,</p>
+<p>$$\frac{64 \times 1024 \times 8}{0.150} = 3.50 \times 10^{6}\,\mathrm{bit\,s^{-1}} = 3.50\,\mathrm{Mbit\,s^{-1}} \quad\text{(A1)}.$$</p>
+<p>As a percentage of the bandwidth,</p>
+<p>$$\frac{3.50}{100} \times 100 = 3.50\% \quad\text{(A1)}.$$</p>
+<p>So a link a hundred times faster than the rate actually achieved is throttled to three and a half per cent of its capacity, and nothing in a measurement of the link itself reveals why.</p>
+<p><strong>Part (c).</strong> To use $95\%$ of the bandwidth the window must be $95\%$ of the bandwidth-delay product <strong>(M1)</strong>:</p>
+<p>$$W = 0.95 \times 1831 = 1740\,\mathrm{KiB} \quad\text{(A1)},$$</p>
+<p>or $1.78 \times 10^{6}$ bytes. The number of maximum-size segments this represents is</p>
+<p>$$\frac{0.95 \times 1.875 \times 10^{6}}{1460} = 1220\,\mathrm{segments} \quad\text{(A1)},$$</p>
+<p>rounding up because a partial segment still occupies a slot in the window. The present window of $64\,\mathrm{KiB}$ holds only $65536/1460 = 45$ segments, which is why it is the binding constraint.</p>
+<p><strong>Part (d).</strong> The first consequence is memory. The window is a reception buffer, and a window of $1740\,\mathrm{KiB}$ per connection held by a server with ten thousand concurrent connections is $1.74 \times 10^{7}\,\mathrm{KiB}$, about seventeen gigabytes, before any application data is stored <strong>(M1)</strong>. The second consequence is retransmission cost. A larger window means more unacknowledged data, so when a segment is lost the sender must resend everything from the lost segment onwards, and the amount of duplicated work grows with the window <strong>(M1)</strong>. A third consequence, acceptable for the second mark, is fairness: a connection with a large window can occupy a bottleneck link for a whole round trip and starve competing connections <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> Once the window exceeds the bandwidth-delay product the pipe is full, and the throughput is limited by the bandwidth itself <strong>(M1)</strong>: the sender cannot put bits on the link faster than the link carries them, whatever the window says. The achieved rate is then set by loss and by congestion. A TCP sender interprets a loss as congestion and halves its rate, so a path losing one packet in a hundred sustains a rate well below the bandwidth even with an enormous window <strong>(M1)</strong>. The effect is strong because the recovery is multiplicative: each loss event halves the sending rate and the rate then climbs back slowly, so the time-average sits far below the bandwidth rather than marginally below it <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $B \times \mathrm{RTT}$; (M1) for the division by eight and by $1024$; (A1) for $1831\,$KiB. Accept $1830$ or $1.83 \times 10^{3}\,\mathrm{KiB}$. A candidate who reports $1.50 \times 10^{7}$ bytes has divided by eight twice and loses the conversion marks.</p>
+<p><strong>(b)</strong> (M1) for $W/\mathrm{RTT}$ in bytes per second; (M1) for the multiplication by eight; (A1) for $3.50\,\mathrm{Mbit\,s^{-1}}$; (A1) for $3.50\%$. Accept $3.5\%$ and $3.49\%$. A candidate who divides the bandwidth by the round-trip time and reports $6.67 \times 10^{8}$ has inverted the argument and earns nothing.</p>
+<p><strong>(c)</strong> (M1) for taking $95\%$ of the bandwidth-delay product; (A1) for $1740\,$KiB; (A1) for $1220$ segments. Accept $1739$ or $1.74 \times 10^{3}\,\mathrm{KiB}$ and $1221$ segments.</p>
+<p><strong>(d)</strong> (M1) for reception buffer memory with a number; (M1) for the retransmission cost growing with the window; (A1) for a third distinct consequence such as fairness or the increased latency of recovery. Accept a candidate who argues from the buffer memory per connection multiplied by a stated number of connections.</p>
+<p><strong>(e)</strong> (M1) for identifying the bandwidth as the limit; (M1) for the effect of loss on the sending rate; (A1) for the multiplicative halving and slow recovery. Accept a candidate who states that the congestion window falls below the advertised window after a loss.</p>
+<p>Throughout, accept three significant figures, and accept $1\,\mathrm{KiB} = 1000$ bytes, which gives a bandwidth-delay product of $1875\,$KiB, a window cap of $3.41\,\mathrm{Mbit\,s^{-1}}$ and a required window of $1781\,$KiB.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The bandwidth-delay product is the single most misunderstood quantity in networking, and the reason is dimensional. Bandwidth is measured in bits per second and round-trip time in seconds, so their product is measured in bits: it is an amount of data, not a rate. Physically it is the capacity of the link treated as a container. A link carrying a hundred megabits per second with a hundred and fifty millisecond round trip is, at any instant, holding fifteen million bits on the wire and in the buffers at each end. That container has to be filled before the link is doing useful work at full rate, and the thing that fills it is the window.</p>
+<p>The arithmetic of part (b) is worth doing once slowly. The sender emits a window of $65536$ bytes and then stops, because the window is full. The acknowledgement for the first byte of that window cannot arrive before one round-trip time has elapsed, because the acknowledgement itself has to travel to the receiver and back. So the sender emits $65536$ bytes every $0.150$ seconds, which is $4.29 \times 10^{5}$ bytes per second or $3.50$ megabits per second. The link could carry a hundred megabits per second, and it is being asked for three and a half. The discrepancy has nothing to do with the link's speed and everything to do with the delay: on a link with a one millisecond round trip the same window would permit $524$ megabits per second, which is more than the bandwidth, and the window would stop being the binding constraint.</p>
+<p>This is why the bandwidth-delay product is the right thing to compare the window against, and why the comparison is a constraint problem with two candidates. The achievable throughput is the smaller of the bandwidth and the window divided by the round-trip time, and the bandwidth-delay product is exactly the window size at which the two candidates are equal. Below it the window binds; above it the bandwidth binds. A candidate who computes only one of the two quantities cannot say which regime the link is in, which is the failure the item is built to expose.</p>
+<p>The historical reason the sixty-four kibibyte window survives in the question is that the TCP header carries the window field in sixteen bits, so the largest value it can express is $65535$. That limit was set when links ran at kilobits per second across continents, and it became a serious obstacle as link bandwidths rose by six orders of magnitude while round-trip times stayed roughly constant, being limited by the speed of light in fibre and by the processing in each router. The engineering answer was the window scale option, which defines a shift count so that the advertised window is the sixteen-bit field multiplied by a power of two, and it is negotiated at connection setup precisely because it cannot be introduced unilaterally.</p>
+<p>Part (e) closes the item by pointing out that saturating the pipe is not the same as achieving the bandwidth. Once the window exceeds the bandwidth-delay product the sender is limited by the link rate, but the link rate is only achieved if nothing is lost. A TCP sender treats loss as the signal of congestion and responds by halving its sending rate, then climbing back by about one segment per round trip. The result is a sawtooth rather than a constant rate, and the time-average of a sawtooth whose recovery is linear and whose collapses are multiplicative sits well below the peak. This is why a path with a modest loss rate delivers a small fraction of its bandwidth, and why the window alone is never the whole answer to the question of how fast a transfer will go.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — The bandwidth-delay product of a link, the throughput cap imposed by a fixed receive window, and the window needed to saturate the link</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item separates two quantities that candidates routinely merge. Bandwidth is a rate and the round-trip time is a delay, and their product is a quantity of data, not a speed. The window is also a quantity of data, and comparing the two is what decides whether the link or the window is the binding constraint. Part (b) makes the comparison concrete: a sixty-four kibibyte window on a hundred megabit link with a hundred and fifty millisecond round trip permits three point five zero megabits per second, which is three and a half per cent of the bandwidth, and the shortfall is invisible in any measurement of the link itself.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A2.1 Network fundamentals: bandwidth, latency and the bandwidth-delay product; flow control by window; the relationship between window size, round-trip time and achieved throughput</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The bandwidth, the round-trip time and the sixty-four kibibyte window were chosen so that the bandwidth-delay product and the throughput cap are both clean numbers and the window is a small fraction of the pipe.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity derived from the bandwidth, the round-trip time, the window and the segment size; the throughput cap cross-checked as the window divided by the bandwidth-delay product expressed as a percentage</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2023May_TZ1_OPT_B_q10 (similarity 0.003)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-A2.3-002 (similarity 0.009)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A1.3-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A1.3 Comparing first-come-first-served, shortest-job-first and round-robin scheduling on the same job set, where the ranking of the three reverses between mean turnaround time and worst-case time to first service</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A1.3-901</p>
+<button type="button" class="q-done-page" data-qid="CS-A1.3-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A1.3-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A1.3 Operating systems and control systems (A1.3.3 a comparison of scheduling approaches)</span><span class="chip">P1 · Section A</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not applicable</span><span class="chip">Construct</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Justify</span></div>
+
+<figure><svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three bars showing the burst lengths of the three jobs, all of which arrive at time zero"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="110" y="54" width="156" height="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="102" y="67" text-anchor="end" font-size="10" fill="#334155">J1</text><text x="274" y="67" text-anchor="start" font-size="9.5" fill="#334155">6 ms</text><rect x="110" y="84" width="104" height="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="102" y="97" text-anchor="end" font-size="10" fill="#334155">J2</text><text x="222" y="97" text-anchor="start" font-size="9.5" fill="#334155">4 ms</text><rect x="110" y="114" width="208" height="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="102" y="127" text-anchor="end" font-size="10" fill="#334155">J3</text><text x="326" y="127" text-anchor="start" font-size="9.5" fill="#334155">8 ms</text><line x1="110" y1="48" x2="110" y2="148" stroke="#1e293b" stroke-width="1.4"/><text x="110" y="38" text-anchor="start" font-size="9.5" fill="#334155">time 0</text><text x="214" y="170" text-anchor="middle" font-size="10" fill="#334155">burst length</text><text x="340" y="170" text-anchor="middle" font-size="10" fill="#334155">all three arrive at time 0 and are ready to run immediately</text></g></svg><figcaption>The three jobs, all released at time 0. The bar length is the burst time; no schedule is shown.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A single-processor system receives three jobs at time $t = 0$, all of which are ready to run immediately. The figure gives the burst time of each. No job performs any input or output, so none of them blocks.</p>
+<p>Three scheduling policies are available: first come first served (in the order J1, J2, J3), shortest job first (non-preemptive), and round robin with a time quantum of $2$ ms. Where a policy must choose between jobs of equal burst time, it takes the lower-numbered job first.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Construct the Gantt chart for first come first served and hence calculate the mean turnaround time and the mean waiting time for the three jobs.</p> <em>(Construct)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Construct the Gantt chart for shortest job first and calculate its mean turnaround time. State, with a reason, whether any non-preemptive policy could give a smaller mean turnaround time for these three jobs.</p> <em>(Construct)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Construct the Gantt chart for round robin with a quantum of 2 ms. Calculate its mean turnaround time and, separately, the longest time any job waits between arriving and receiving its first slice of processor time.</p> <em>(Construct)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Justify which policy should be chosen if the requirement is (i) the smallest mean turnaround time, and (ii) that every job must produce its first output within 5 ms of arriving. Your answer must give a different policy for the two requirements, or explain why none is needed.</p> <em>(Justify)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="CS-A1.3-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A single-processor system receives three jobs at time $t = 0$, all of which are ready to run immediately. The figure gives the burst time of each. No job performs any input or output, so none of them blocks.
+
+Three scheduling policies are available: first come first served (in the order J1, J2, J3), shortest job first (non-preemptive), and round robin with a time quantum of $2$ ms. Where a policy must choose between jobs of equal burst time, it takes the lower-numbered job first.
+
+(a) Construct the Gantt chart for first come first served and hence calculate the mean turnaround time and the mean waiting time for the three jobs. [4 marks] (Construct)
+(b) Construct the Gantt chart for shortest job first and calculate its mean turnaround time. State, with a reason, whether any non-preemptive policy could give a smaller mean turnaround time for these three jobs. [4 marks] (Construct)
+(c) Construct the Gantt chart for round robin with a quantum of 2 ms. Calculate its mean turnaround time and, separately, the longest time any job waits between arriving and receiving its first slice of processor time. [4 marks] (Construct)
+(d) Justify which policy should be chosen if the requirement is (i) the smallest mean turnaround time, and (ii) that every job must produce its first output within 5 ms of arriving. Your answer must give a different policy for the two requirements, or explain why none is needed. [3 marks] (Justify)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> First come first served runs J1 from 0 to 6, J2 from 6 to 10 and J3 from 10 to 18 (M1). Turnaround times are J1 = 6 ms, J2 = 10 ms and J3 = 18 ms, so the mean is $(6 + 10 + 18)/3 = 11.3333$ ms (A1). Waiting time is turnaround minus burst: J1 = 0, J2 = 6, J3 = 10 (A1), so the mean waiting time is $5.33333$ ms (A1).</p>
+<p><strong>(b)</strong> Shortest job first orders them J2 (4), J1 (6), J3 (8), so J2 runs 0 to 4, J1 runs 4 to 10 and J3 runs 10 to 18 (M1). Turnaround times are J2 = 4, J1 = 10, J3 = 18, so the mean is $(4 + 10 + 18)/3 = 10.6667$ ms (A1). No non-preemptive policy can do better here (A1): with every job available at time 0 the mean waiting time is minimised by running the shortest burst first, and since the total burst is fixed the mean turnaround time is minimised by the same ordering (R1).</p>
+<p><strong>(c)</strong> Round robin with a 2 ms quantum cycles J1, J2, J3: J1 runs 0 to 2, J2 2 to 4, J3 4 to 6, J1 6 to 8, J2 8 to 10 (finishing at 10), J3 10 to 12, J1 12 to 14 (finishing at 14), then J3 14 to 16 and 16 to 18 (finishing at 18) (M1). Turnaround times are J1 = 14, J2 = 10, J3 = 18, so the mean is $(14 + 10 + 18)/3 = 14$ ms (A1). First service is at 0 ms for J1, 2 ms for J2 and 4 ms for J3 (A1), so the longest wait before first service is $4$ ms (A1).</p>
+<p><strong>(d)</strong> For (i) the answer is shortest job first: its mean turnaround of $10.67$ ms is the smallest of the three and, by the argument in part (b), no non-preemptive policy beats it (A1). For (ii) the answer is round robin: every job receives its first slice within $4$ ms, whereas under first come first served J3 waits $10$ ms and under shortest job first J3 also waits $10$ ms (A1). The two requirements therefore select different policies, and the choice cannot be made from the job list alone: it depends on which quantity the system is required to minimise (R1).</p>
+<p>It is worth stating explicitly what the optimality claim in (b) does and does not cover. It assumes that all three jobs are available at the same instant, which is what lets the dispatcher choose freely among them. If J3 had arrived at $t = 5$ ms, shortest job first could no longer reorder around it once another job had started, and the guarantee would lapse; the same policy would then be no better than first come first served.</p>
+<p>Two qualifications belong with the answer to (b), and neither one touches the arithmetic. First, shortest job first presupposes that the burst time is known before the job is dispatched; a real scheduler has to estimate it, usually by exponential averaging over the bursts the job has had already, so the optimal ordering is computed from predictions and inherits their error. Second, the policy carries no guarantee of fairness: a steady stream of short jobs can postpone a long one indefinitely, which is why implementations age a waiting job by raising its effective priority the longer it has waited. Both points explain why the policy chosen in (d)(i) is rarely deployed on its own, and neither invalidates the comparison above, in which the burst times are given and the three jobs arrive together.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award the method mark for a correct Gantt chart, which may be drawn as a table of start and finish times. A candidate who misreads the burst times from the figure forfeits the accuracy marks but should receive follow-through in (d) if the comparison is internally consistent.</p>
+<p>In (b) the reasoning mark is for the optimality argument, not for the number. Accept 'running the shortest job first minimises the total time other jobs spend waiting'; do not accept 'SJF is always best', which is false in general and is exactly what part (d) refutes.</p>
+<p>In (c) the round-robin trace is the discriminating step and it is where most scripts slip, usually by forgetting that a job whose remaining burst is less than the quantum releases the processor early. Award the chart one mark and the two computed quantities one each.</p>
+<p>In (d) full marks require two different policies with a justification for each. A candidate who recommends round robin for both has not engaged with (i); a candidate who recommends shortest job first for both has not engaged with (ii).</p>
+<p>Two errors recur and are worth pre-empting on the script. The first is treating shortest job first as preemptive: the stem says non-preemptive, so a job that has started runs to completion, and a candidate who interrupts J1 when J2 arrives has modelled a different policy. The second is adding context-switch overhead. No switching cost is given, so the correct answer ignores it; a candidate who invents one should be told that the model was specified and is not theirs to extend.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The three policies are not three points on one scale; they are three answers to three different questions. Shortest job first minimises the mean waiting time, and therefore the mean turnaround time, by an exchange argument: if two adjacent jobs are out of increasing order of burst, swapping them reduces the waiting time of the shorter one by more than it increases that of the longer one. That argument says nothing at all about when each job first gets the processor, and for J3 the answer is worst under shortest job first — it is the longest job, so it is served last.</p>
+<p>Round robin inverts the picture. Its mean turnaround time, $14$ ms, is the worst of the three, because every job is made to wait while the others take their turns. But its worst time to first service is $4$ ms against $10$ ms for the other two, because the first cycle reaches everybody quickly. A system whose users are watching a screen cares about the second quantity; a batch system that reports when the last job finishes cares about the first.</p>
+<p>This is why 'which scheduling algorithm is best' is not a well-formed question, and why examination answers that quote optimality results without naming the metric are incomplete. The same discipline applies to any comparison of algorithms: state the quantity being optimised before ranking the candidates.</p>
+<p>The exchange argument behind shortest job first is worth seeing once, because it shows exactly how narrow the optimality result is. Suppose two adjacent jobs have bursts $a$ and $b$ with $a &gt; b$, and the longer one runs first. The shorter job waits $a$ and the longer waits $0$, contributing $a$ to the total; swapping them makes the shorter job wait $0$ and the longer wait $b$, contributing $b$. Since $a &gt; b$ the swap strictly reduces the total waiting, so any schedule with an inversion can be improved, and the sorted order is optimal. The argument uses only the waiting times of the two jobs swapped, which is why it says nothing about when each job first runs.</p>
+<p>Round robin adds a second free parameter, the quantum, and the same lesson applies to it. A very small quantum approaches processor sharing and minimises time to first service at a catastrophic cost in turnaround; a very large quantum degenerates into first come first served. Choosing it is another instance of the same trade-off the item is built around.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A1.3 Comparing first-come-first-served, shortest-job-first and round-robin scheduling on the same job set, where the ranking of the three reverses between mean turnaround time and worst-case time to first service</dd></div>
+  <div><dt>Challenge lever</dt><dd>Shortest-job-first gives the smallest mean turnaround time of the three, and it is also the worst of the three for the longest job&#x27;s wait before it is first serviced. Round robin is the worst on mean turnaround and by far the best on time to first service, so &#x27;which is best&#x27; has no answer until the metric is fixed.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A1.3 Operating systems and control systems (A1.3.3 a comparison of scheduling approaches)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>All three schedules were produced by simulating the dispatcher in code rather than by hand, and the turnaround, waiting and first-service figures were then read off the simulation; the FIFO and SJF means were also recomputed from the closed form of the completion times.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_18N_3_AHL_TZ0_HSRG_4 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-P1A-403 (similarity 0.007)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

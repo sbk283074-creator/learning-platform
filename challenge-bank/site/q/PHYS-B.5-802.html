@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-B.5-802 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>B.5 Current and circuits</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-B.5-802</p>
+<button type="button" class="q-done-page" data-qid="PHYS-B.5-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-B.5-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: The particulate nature of matter</span><span class="chip chip-key">B.5 (Current and circuits: cells with internal resistance, Kirchhoff's circuit laws, and combinations of resistors and sources)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two cells of different emf connected in parallel across a load resistor"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="160" y1="40" x2="160" y2="110" stroke="#1e293b" stroke-width="1.6"/><line x1="152" y1="60" x2="168" y2="60" stroke="#1e293b" stroke-width="3"/><line x1="156" y1="70" x2="164" y2="70" stroke="#1e293b" stroke-width="1.4"/><text x="196" y="66" text-anchor="start" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">E1 = 12.0 V, r1 = 0.50 ohm</text><line x1="160" y1="70" x2="160" y2="110" stroke="#1e293b" stroke-width="1.6"/><rect x="150" y="82" width="20" height="6" fill="#1e293b" stroke="#1e293b" stroke-width="0" rx="2"/><line x1="160" y1="110" x2="160" y2="200" stroke="#1e293b" stroke-width="1.6"/><line x1="160" y1="200" x2="500" y2="200" stroke="#1e293b" stroke-width="1.6"/><line x1="500" y1="40" x2="500" y2="110" stroke="#1e293b" stroke-width="1.6"/><line x1="492" y1="60" x2="508" y2="60" stroke="#1e293b" stroke-width="3"/><line x1="496" y1="70" x2="504" y2="70" stroke="#1e293b" stroke-width="1.4"/><text x="536" y="66" text-anchor="start" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">E2 = 9.0 V, r2 = 1.0 ohm</text><line x1="500" y1="70" x2="500" y2="110" stroke="#1e293b" stroke-width="1.6"/><line x1="500" y1="110" x2="500" y2="200" stroke="#1e293b" stroke-width="1.6"/><line x1="160" y1="40" x2="500" y2="40" stroke="#1e293b" stroke-width="1.6"/><line x1="330" y1="40" x2="330" y2="78" stroke="#dc2626" stroke-width="1.6"/><rect x="316" y="78" width="28" height="44" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" rx="2"/><text x="330" y="102" text-anchor="middle" font-size="11" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">R</text><text x="360" y="102" text-anchor="start" font-size="9.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">= 4.0 ohm</text><line x1="330" y1="122" x2="330" y2="200" stroke="#dc2626" stroke-width="1.6"/><circle cx="330" cy="200" r="2.8" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><line x1="160" y1="206" x2="500" y2="206" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/><text x="330" y="232" text-anchor="middle" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">terminal potential difference V</text></g></svg><figcaption>Two cells of unequal emf connected in parallel, feeding a single load resistor.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Two cells are connected in parallel and used to supply a resistor of resistance $R = 4.0$ $\Omega$, as shown. Cell 1 has emf 12.0 V and internal resistance $0.50$ $\Omega$. Cell 2 has emf 9.0 V and internal resistance $1.0$ $\Omega$. The positive terminals of the two cells are joined together.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine the current in each branch of the circuit, stating clearly the direction of the current in cell 2.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the terminal potential difference of the combination and the power delivered to the load resistor.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Show that energy is conserved by comparing the rate at which the two cells convert energy with the rates at which energy is dissipated in the three resistances.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why connecting cells of unequal emf in parallel wastes energy, and determine what fraction of the power generated would reach the load if cell 2 were accidentally connected the wrong way round.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-B.5-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Two cells are connected in parallel and used to supply a resistor of resistance $R = 4.0$ $\Omega$, as shown. Cell 1 has emf 12.0 V and internal resistance $0.50$ $\Omega$. Cell 2 has emf 9.0 V and internal resistance $1.0$ $\Omega$. The positive terminals of the two cells are joined together.
+
+(a) Determine the current in each branch of the circuit, stating clearly the direction of the current in cell 2. [4 marks] (Determine)
+(b) Determine the terminal potential difference of the combination and the power delivered to the load resistor. [4 marks] (Determine)
+(c) Show that energy is conserved by comparing the rate at which the two cells convert energy with the rates at which energy is dissipated in the three resistances. [4 marks] (Show that)
+(d) Explain why connecting cells of unequal emf in parallel wastes energy, and determine what fraction of the power generated would reach the load if cell 2 were accidentally connected the wrong way round. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Let $V$ be the terminal potential difference and take currents flowing out of the positive terminals of the cells as positive (M1). For each branch, $V = E - Ir$, so the branch current is $I = (E - V)/r$ (M1). Kirchhoff's current law at the junction gives $I_1 + I_2 = V/R$, so $\frac{12.0 - V}{0.50} + \frac{9.0 - V}{1.0} = \frac{V}{4.0}$ (M1). Expanding, $24.0 - 2V + 9.0 - V = 0.25V$, so $33.0 = 3.25V$ and $V = 10.2$ V. Hence $I_1 = \frac{12.0 - 10.2}{0.50} = 3.69$ A (A1) and $I_2 = \frac{9.0 - 10.2}{1.0} = -1.15$ A (A1). The negative sign means the current in cell 2 runs *into* its positive terminal: cell 2 is being charged at 1.15 A rather than supplying current. The load current is $I = \frac{10.2}{4.0} = 2.54$ A (A1), and indeed $3.69 - 1.15 = 2.54$.</p>
+<p>(b) The terminal potential difference is the potential difference across the resistor, $V = 10.2$ V (A1) - note that it lies between the two emfs, as it must. The power delivered to the load is $P = \frac{V^2}{R} = \frac{10.2^2}{4.0} = 25.8$ W (M1)(A1). Equivalently $P = VI = 10.2 \times 2.54$ W (A1).</p>
+<p>(c) Cell 1 converts chemical energy at a rate $E_1 I_1 = 12.0 \times 3.69 = 44.3$ W (M1). Cell 2 absorbs chemical energy at $E_2 |I_2| = 9.0 \times 1.15 = 10.4$ W because its current runs backwards (M1). The dissipation is $I_1^2 r_1 = 6.82$ W, $I_2^2 r_2 = 1.33$ W and $I^2 R = 25.8$ W, totalling 33.9$ W (M1). Adding the energy stored in cell 2, 44.3 W, which equals the 44.3 W supplied by cell 1 (A1). Energy is therefore conserved.</p>
+<p>(d) Roughly a quarter of everything cell 1 produces is fed backwards into cell 2 instead of reaching the load, and some of the rest is lost heating the two internal resistances (A1). If cell 2 is reversed, its emf opposes rather than assists: repeating the calculation with $E_2 = -9.0$ V gives $24.0 - 2V - 9.0 - V = 0.25V$, so $V = 4.62$ V (M1), with $I_1 = 14.8$ A, $I_2 = -13.6$ A and a load current of only $1.15$ A. The load receives $\frac{4.62^2}{4.0} = 5.33$ W while the two cells drive a circulating current of some $14.8$ A through their own internal resistances, dissipating 300$ W in total (M1). The load therefore gets about 8.6 percent of the power generated (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>Insist in (a) on an explicit statement of the sign convention before any number is written; without it a negative current cannot be interpreted. Award (A1) specifically for saying that cell 2 is being charged, not merely that its current is negative. Candidates who write down an equivalent single source and process as usual should earn nothing after the first (M1) unless they notice the assumption is invalid. In (b) allow $V$ obtained either from part (a) or from a fresh application of Kirchhoff; do not penalise answers consistent with an earlier arithmetic slip if the method is sound. In (c) the commonest omission is counting the energy stored chemically in cell 2 - candidates who list only the three dissipations find 33.9 W against 44.3 W supplied and then claim energy is not conserved. Credit that diagnosis if it is spotted, even though the arithmetic is their own error. In (d) allow any clear statement about wasted power for the first mark; the numerical fraction must be identified as load power over total generated power, not over total dissipated power. Candidates who attempt (d) by re-solving from scratch should be followed, but note the expected single change: $E_2$ changes sign and nothing else in the node equation does. Finally, accept answers carrying a negative terminal potential difference if the second cell is simply labelled backwards, provided the branch currents are internally consistent - the physics is unchanged by which end of the wire is called positive.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The physical picture is that the stronger cell drives a current backwards through the weaker one. A cell is reversible: run current out of its positive terminal and it delivers energy, run current in and it is being charged. Nothing in Kirchhoff's laws knows which of the two is happening, which is exactly why the laws rather than intuition should be doing the work here - the sign of the answer carries the information, and only an explicit sign convention lets you read it.</p>
+<p>There is no formula for 'two cells in parallel' in the data booklet, and that is deliberate. The shortcut that candidates reach for - averaging the emfs, or replacing the pair by one source - is derived under the assumption that the emfs are equal, and the assumption is invisible because it was never written down. This is the general hazard with equivalent circuits: an equivalent is a convenience, not a fact about nature, and it carries the conditions of its derivation with it.</p>
+<p>Part (d) is the reason the mistake matters outside an examination. Two batteries wired in parallel with unequal terminal voltages, or worse with one reversed, produce a large current that flows around the loop of the two cells and hardly visits the load at all. Almost all of the power goes into heating internal resistance, which in a real battery means heat, gas and sometimes fire. The arithmetic here makes the point better than any warning label: reversing one cell cuts the load current by more than half while increasing the total power drawn from the cells several times over.</p>
+<p>A candidate who comes away remembering only one thing should remember the direction to take when intuition runs out: write one Kirchhoff equation per loop, keep the signs, and read the answer rather than forcing it. Nothing here required a formula beyond $V = E - Ir$ and conservation of charge, and yet the result contradicted every 'they share the load' instinct. That is what modelling buying you - a negative sign in the right place carries more information than a page of reasoning about which cell ought to be doing the work.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: The particulate nature of matter — B.5 Current and circuits</dd></div>
+  <div><dt>Challenge lever</dt><dd>Cells in parallel are almost always drawn identical, so the formula that works there quietly fails here. When the emfs differ, one cell stops supplying and starts absorbing: the current in its branch runs backwards through it, charging it, and every &#x27;two sources share the load&#x27; intuition gives the wrong answer by a wide margin.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B.5 (Current and circuits: cells with internal resistance, Kirchhoff's circuit laws, and combinations of resistors and sources)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the B.5 bullets on internal resistance and Kirchhoff&#x27;s laws, with the emfs and resistances chosen so that the terminal potential difference lands between the two emfs and the current in the weaker cell comes out clearly negative.</dd></div>
+  <div><dt>Verification</dt><dd>The node equation is solved algebraically and then rechecked by Kirchhoff&#x27;s current law. Energy conservation is verified by summing all four sinks against the single source. The reversed-cell case is a separate solve, and its load power is compared with total dissipation as a fraction.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2022May_TZ1_q21 (similarity 0.01)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-B.5-801 (similarity 0.013)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

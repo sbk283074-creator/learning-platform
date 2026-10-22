@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.14-951 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A quartic with real coefficients pinned by two complex roots, recovered by pairing each root with its conjugate into a real quadratic factor, with a positivity result and a symmetric-sum check as consequences</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.14-951</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.14-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.14-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.14 Complex conjugate roots of quadratic and polynomial equations with real coefficients</span><span class="chip">P1 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Calculate</span></div>
+
+<figure><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An Argand diagram with the real axis horizontal and the imaginary axis vertical, marking the two given roots of the quartic and the vertical lines through them."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="60" y1="150" x2="380" y2="150" stroke="#1e293b" stroke-width="1.4"/><line x1="210" y1="40" x2="210" y2="260" stroke="#1e293b" stroke-width="1.4"/><text x="386" y="154" text-anchor="start" font-size="11" fill="#1e293b">Re</text><text x="214" y="46" text-anchor="start" font-size="11" fill="#1e293b">Im</text><line x1="135" y1="60" x2="135" y2="240" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/><line x1="285" y1="60" x2="285" y2="240" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/><circle cx="135" cy="95" r="4.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0"/><circle cx="285" cy="95" r="4.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0"/><text x="135" y="84" text-anchor="middle" font-size="12" fill="#1d4ed8">1 + i</text><text x="285" y="84" text-anchor="middle" font-size="12" fill="#1d4ed8">2 + i</text><text x="210" y="276" text-anchor="middle" font-size="10.5" fill="#475569">the two given roots</text></g></svg><figcaption>An Argand diagram marking the two roots of the quartic that are given in the question. The real axis is drawn, and the dashed verticals pass through the two marked points.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The quartic</p>
+<p>$$f(z) = z^4 + az^3 + bz^2 + cz + d$$</p>
+<p>has <strong>real</strong> coefficients $a$, $b$, $c$ and $d$, and it is given that $1 + \mathrm{i}$ and $2 + \mathrm{i}$ are roots of $f$ and that $f(0) = 10$.</p>
+<p>You may assume that a polynomial with real coefficients has the property asked for in part (a).</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that, if $z$ is a root of a polynomial whose coefficients are all real, then the conjugate $\bar z$ is also a root. Hence list all four roots of $f$.</p> <em>(Show that)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>By pairing each root with its conjugate, express $f$ as a product of two quadratic factors with real coefficients, and hence determine $a$, $b$, $c$ and $d$.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Show that $f(x) &gt; 0$ for every real number $x$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Using the relations between the coefficients and the roots, and without finding any further roots, show that the sum of the cubes of the four roots of $f$ is zero.</p> <em>(Show that)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="MATH-AHL1.14-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The quartic
+
+$$f(z) = z^4 + az^3 + bz^2 + cz + d$$
+
+has **real** coefficients $a$, $b$, $c$ and $d$, and it is given that $1 + \mathrm{i}$ and $2 + \mathrm{i}$ are roots of $f$ and that $f(0) = 10$.
+
+You may assume that a polynomial with real coefficients has the property asked for in part (a).
+
+(a) Show that, if $z$ is a root of a polynomial whose coefficients are all real, then the conjugate $\bar z$ is also a root. Hence list all four roots of $f$. [4 marks] (Show that)
+(b) By pairing each root with its conjugate, express $f$ as a product of two quadratic factors with real coefficients, and hence determine $a$, $b$, $c$ and $d$. [5 marks] (Determine)
+(c) Show that $f(x) &gt; 0$ for every real number $x$. [3 marks] (Show that)
+(d) Using the relations between the coefficients and the roots, and without finding any further roots, show that the sum of the cubes of the four roots of $f$ is zero. [3 marks] (Show that)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Write the polynomial as $p(z) = c_n z^n + \cdots + c_1 z + c_0$ with every $c_j$ real. Because conjugation respects addition and multiplication, and because a real number is unchanged by conjugation,</p>
+<p>$$\overline{p(z)} = \overline{c_n z^n + \cdots + c_0} = c_n \bar z^n + \cdots + c_0 = p(\bar z) \quad\text{(M1)}.$$</p>
+<p>So if $p(z) = 0$ then $\overline{p(z)} = 0$, that is $p(\bar z) = 0$ <strong>(A1)</strong>, and the conjugate of any root is a root <strong>(A1)</strong>. Applying this to the two given roots, the four roots of $f$ are</p>
+<p>$$1 + \mathrm{i},\quad 1 - \mathrm{i},\quad 2 + \mathrm{i},\quad 2 - \mathrm{i} \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong> The roots $1 \pm \mathrm{i}$ are the roots of the real quadratic with that pair, since its sum is $2$ and its product is $1^2 + 1^2 = 2$:</p>
+<p>$$z^2 - 2z + 2 \quad\text{(M1)}.$$</p>
+<p>Similarly $2 \pm \mathrm{i}$ give $z^2 - 4z + 5$, with sum $4$ and product $2^2 + 1^2 = 5$ <strong>(M1)</strong>. Because $f$ is monic, it is the product of these two factors:</p>
+<p>$$f(z) = (z^2 - 2z + 2)(z^2 - 4z + 5) \quad\text{(M1)}.$$</p>
+<p>Multiplying out,</p>
+<p>$$\begin{aligned} f(z) &amp;= z^4 - 4z^3 + 5z^2 - 2z^3 + 8z^2 - 10z + 2z^2 - 8z + 10 \\ &amp;= z^4 - 6z^3 + 15z^2 - 18z + 10 \quad\text{(A1)},\end{aligned}$$</p>
+<p>so $a = -6$, $b = 15$, $c = -18$ and $d = 10$ <strong>(A1)</strong>. The value of $d$ agrees with the given $f(0) = 10$, which is the check the question supplies: had the pairing been done wrongly the constant term would not have come out at $10$.</p>
+<p><strong>Part (c).</strong> Each factor is a completed square plus one:</p>
+<p>$$z^2 - 2z + 2 = (z - 1)^2 + 1, \qquad z^2 - 4z + 5 = (z - 2)^2 + 1 \quad\text{(M1)}.$$</p>
+<p>For real $x$ both $(x - 1)^2 + 1$ and $(x - 2)^2 + 1$ are at least $1$, so each factor is strictly positive <strong>(A1)</strong>, and the product of two strictly positive numbers is strictly positive <strong>(A1)</strong>. Hence $f(x) &gt; 0$ for every real $x$, and the quartic has no real roots.</p>
+<p><strong>Part (d).</strong> Let the roots be $r_1, r_2, r_3, r_4$. The coefficients give the elementary symmetric sums: the sum of the roots is $-a = 6$, the sum of the products of pairs is $b = 15$, and the sum of the products of triples is $-c = 18$ <strong>(M1)</strong>. Newton's identity for the third powers is</p>
+<p>$$\sum r_j^3 = \left(\sum r_j\right)^3 - 3\left(\sum r_j\right)\left(\sum_{j&lt;k} r_j r_k\right) + 3\left(\sum_{j&lt;k&lt;l} r_j r_k r_l\right) \quad\text{(M1)},$$</p>
+<p>which here is</p>
+<p>$$6^3 - 3 \times 6 \times 15 + 3 \times 18 = 216 - 270 + 54 = 0 \quad\text{(A1)}.$$</p>
+<p>So the sum of the cubes of the four roots is zero, and no further root has been found <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for conjugating the polynomial and using that real coefficients are unchanged; (A1) for $p(\bar z) = \overline{p(z)}$; (A1) for the conclusion; (A1) for the four roots. Accept a proof for the quadratic case applied twice, or a proof by factorising $z - r$ and $z - \bar r$. Condonation: a candidate who states the result without proof earns the method mark only.</p>
+<p><strong>(b)</strong> (M1) for $z^2 - 2z + 2$; (M1) for $z^2 - 4z + 5$; (M1) for forming the product; (A1) for the expansion; (A1) for all four values. Accept any correct order of multiplication. A candidate who computes the symmetric sums of the four complex roots directly earns full marks if the arithmetic is right; follow through from their own sums.</p>
+<p><strong>(c)</strong> (M1) for completing either square; (A1) for both factors positive on the real axis; (A1) for the conclusion. Accept an argument from the discriminant of each factor.</p>
+<p><strong>(d)</strong> (M1) for identifying the three symmetric sums from the coefficients; (M1) for the identity; (A1) for the evaluation to zero; (A1) for noting that no new root was needed. Accept the direct computation of the four cubes as an alternative route to the same number.</p>
+<p>Throughout, accept exact fractions and reject any answer in which a coefficient is complex, since the stem states that all four coefficients are real.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is built on one structural fact and one trap. The structural fact is that real coefficients force conjugate pairs: a quartic with two non-real roots given must have four non-real roots, and they must come in two conjugate pairs. Part (a) makes the candidate prove the fact rather than quote it, because the proof is one line and the habit of quoting it is what produces the error in part (b).</p>
+<p>The trap is the symmetric-sum route. A candidate who writes the four roots as $1 \pm \mathrm{i}$ and $2 \pm \mathrm{i}$ and then computes $\sum r_j$, $\sum_{j&lt;k} r_j r_k$, $\sum_{j&lt;k&lt;l} r_j r_k r_l$ and $r_1 r_2 r_3 r_4$ directly is doing six complex multiplications and six complex additions. The arithmetic is entirely feasible, and it is where the marks go: one sign slip on an imaginary part gives a coefficient that is not real, which contradicts the stem, and the candidate has no internal check to find it. The pairing route replaces all of that with two real quadratics whose coefficients are read off from the sum and product of each pair, and it has a built-in check, because the constant term of the product must equal the given $f(0) = 10$.</p>
+<p>Part (c) is the payoff for pairing. Each real quadratic factor is a square plus one, so the quartic is a product of two strictly positive quantities and can never meet the real axis. That conclusion is available in one line from the paired form and is close to unreadable from the expanded form, where the coefficients $-6$, $15$, $-18$, $10$ carry no visible sign information.</p>
+<p>Part (d) closes the item with a relation that never touches the roots again. Newton's identity expresses the sum of the cubes through the first three elementary symmetric sums, all three of which are coefficients of $f$, so the answer $0$ is obtained without expanding a single cube. The direct computation gives $(-2 + 2\mathrm{i}) + (-2 - 2\mathrm{i}) + (2 + 11\mathrm{i}) + (2 - 11\mathrm{i}) = 0$ and confirms it; the point of the part is that the coefficient route and the root route agree, which is the same agreement the factor theorem encodes.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — A quartic with real coefficients pinned by two complex roots, recovered by pairing each root with its conjugate into a real quadratic factor, with a positivity result and a symmetric-sum check as consequences</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item gives two complex roots of a quartic with real coefficients and asks for the coefficients. The route that works is to pair each given root with its conjugate, multiply the two real quadratic factors and read the coefficients off; the route candidates attempt is to write down the four symmetric sums of four complex roots, where a single sign slip on an imaginary part silently produces a polynomial with complex coefficients that no longer has the given roots.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 1.14 Complex conjugate roots of quadratic and polynomial equations with real coefficients</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The two given roots are chosen so that both conjugate pairs are roots of quadratics with small integer coefficients, so that the product has a constant term of ten which the stem supplies as a check, and so that the sum of the cubes of the four roots vanishes.</dd></div>
+  <div><dt>Verification</dt><dd>the two quadratic factors are expanded symbolically and the coefficients checked against the roots, the constant term and the given value at zero; the sum of cubes is checked both by Newton&#x27;s identity and directly from the four roots</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2010Nov_TZ0_q06 (similarity 0.011)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL2.7-001 (similarity 0.014)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

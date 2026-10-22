@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script>
 window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
-processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
 startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
 function fixInlineMath(){
   document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
@@ -25,7 +25,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <body>
 <header class="site"><div class="wrap">
   <a class="brand" href="../index.html">IB Challenge Bank</a>
-  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../business-management-sl/index.html">BM SL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
 </div></header>
 <main><div class="wrap">
 
@@ -73,8 +73,8 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <p>(d) When $k=0$ we have $B(0)=\begin{pmatrix}0\\0\\0\end{pmatrix}$ and $\mathbf{v}(0)=\begin{pmatrix}0\\0\\-1\end{pmatrix}$, which is not a multiple of $\mathbf{u}=\begin{pmatrix}2\\1\\0\end{pmatrix}$, so the lines are not parallel. <strong>(M1)</strong> Since part (b) shows that they are coplanar at $k=0$, they must meet at a single point. Writing</p>
 <p>$$\begin{pmatrix}0\\0\\1\end{pmatrix}+s\begin{pmatrix}2\\1\\0\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}+t\begin{pmatrix}0\\0\\-1\end{pmatrix},$$</p>
 <p>the $x$-component gives $2s=0$, so $s=0$; the $y$-component $s=0$ is then satisfied automatically; and the $z$-component gives $1=-t$, so $t=-1$. <strong>(M1)</strong> The unique intersection point is $\begin{pmatrix}0\\0\\1\end{pmatrix}$, which is the point $A$ itself. <strong>(A1)</strong></p>
-<p>(e) For every $k\notin\{0,1\}$ the triple product equals $k(k-1)\neq0$, so the lines are not coplanar and are therefore skew. <strong>(A1)</strong> At $k=1$ the lines are parallel and distinct, and at $k=0$ they intersect at $A$. <strong>(A1)</strong> Parallelism occurs only at $k=1$, and there the lines do not share a point, so no value of $k$ makes the lines coincide. <strong>(A1)</strong></p>
-<p>Summary: $L_{1}$ and $L_{2}$ are skew for all $k\neq0,1$; parallel and distinct for $k=1$; intersecting at $\begin{pmatrix}0\\0\\1\end{pmatrix}$ for $k=0$; and never coincident.</p></div></details>
+<p>(e) For every $k\notin\{0,1\}$ the triple product equals $k(k-1)<br>eq0$, so the lines are not coplanar and are therefore skew. <strong>(A1)</strong> At $k=1$ the lines are parallel and distinct, and at $k=0$ they intersect at $A$. <strong>(A1)</strong> Parallelism occurs only at $k=1$, and there the lines do not share a point, so no value of $k$ makes the lines coincide. <strong>(A1)</strong></p>
+<p>Summary: $L_{1}$ and $L_{2}$ are skew for all $k<br>eq0,1$; parallel and distinct for $k=1$; intersecting at $\begin{pmatrix}0\\0\\1\end{pmatrix}$ for $k=0$; and never coincident.</p></div></details>
 <details><summary>Markscheme notes</summary><div class="body"><p>(a) The two <strong>(M1)</strong> marks are for the displacement $\overrightarrow{AB(k)}$ and for the vector product $\mathbf{u}\times\mathbf{v}(k)$; a candidate who evaluates the triple product as a single $3\times3$ determinant still earns both provided the intermediate vectors are visible. The <strong>(A1)</strong> is for the simplified form $k(k-1)$, and the *(AG)* requires the result to be stated, so a candidate who leaves it as $(k-1)k$ still earns it. Watch for sign slips in the vector product: $\mathbf{u}\times\mathbf{v}(k)$ must have zero $z$-component, and a candidate who obtains $(k-1)(1,2,0)$ will report $T(k)=-k(k-1)$; that is wrong, but follow-through should be given in the later parts.</p>
 <p>(b) Award <strong>(A1)</strong> for the values $k=0$ and $k=1$; the <strong>(R1)</strong> is for recognising that a zero triple product means coplanarity, and the final <strong>(A1)</strong> for the explicit statement that coplanarity cannot separate the parallel and intersecting cases. A candidate who claims that $T=0$ proves the lines intersect has made exactly the error the question is designed to expose and should not receive the last <strong>(A1)</strong>.</p>
 <p>(c) The <strong>(A1)</strong> is for $\mathbf{v}(1)=\mathbf{u}$; the <strong>(R1)</strong> for noting that this does not imply intersection; the <strong>(M1)</strong> for the point test; and the final <strong>(A1)</strong> for the conclusion. Any valid point test is acceptable, including solving the two equations for $s$ and $t$ and finding them inconsistent. A candidate who concludes 'coincident' merely because the direction vectors are equal forfeits the final <strong>(A1)</strong>, since equality of direction vectors never establishes coincidence.</p>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.2-401 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A.2 Forces and momentum</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.2-401</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.2-401" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.2-401">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.2 (Forces and momentum: the conservation of momentum and of kinetic energy in elastic collisions, and their application to collisions in two dimensions)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Derive</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 660 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An elastic collision: the heavier particle cannot scatter beyond thirty degrees"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="40" y1="120" x2="300" y2="120" stroke="#1e293b" stroke-width="1.6"/><line x1="300" y1="120" x2="295" y2="114" stroke="#1e293b" stroke-width="1.6"/><line x1="300" y1="120" x2="295" y2="126" stroke="#1e293b" stroke-width="1.6"/><text x="280" y="138" text-anchor="middle" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">u = 6.0 m per s</text><circle cx="300" cy="120" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="300" y="120" text-anchor="middle" font-size="10.5" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">2m</text><circle cx="340" cy="120" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><text x="340" y="120" text-anchor="middle" font-size="9.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">m</text><text x="370" y="138" text-anchor="middle" font-size="9.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">at rest</text><line x1="300" y1="120" x2="560" y2="40" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6 3"/><text x="580" y="34" text-anchor="middle" font-size="10.5" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">30 degrees</text><text x="575" y="60" text-anchor="middle" font-size="9.5" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">2m after</text><line x1="300" y1="120" x2="560" y2="200" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 3"/><text x="580" y="214" text-anchor="middle" font-size="10.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">30 degrees</text><text x="575" y="188" text-anchor="middle" font-size="9.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">m after</text><text x="300" y="96" text-anchor="middle" font-size="11" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">maximum possible scatter</text></g></svg><figcaption>A particle of mass 2m striking a stationary particle of mass m, with the widest separation achievable after an elastic collision.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A particle P of mass $2m$ travels at speed $u = 6.0$ m per s along a straight line and strikes a stationary particle Q of mass $m$. The collision is perfectly elastic and takes place in two dimensions.</p>
+<p>After the collision P moves at speed $v_1$ at an angle $\theta$ to its original direction of travel, and Q moves at speed $v_2$ at an angle $\phi$ on the opposite side of that line. In the general case the incoming particle has mass $M$, the target has mass $m$, and the incoming speed is $u$.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Derive the relation $(M + m)v_1^2 - 2Mu v_1\cos\theta + (M - m)u^2 = 0$ from the conservation of momentum and kinetic energy.</p> <em>(Derive)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Show that the deflection of the incoming particle is bounded by $\sin\theta \le \frac{m}{M}$, and hence determine the greatest possible value of $\theta$ for this collision.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the speed of each particle immediately after the collision when the deflection takes this greatest value.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why the two particles do not separate at right angles in this collision, and state what must be true of the masses if they are to do so.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-A.2-401">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A particle P of mass $2m$ travels at speed $u = 6.0$ m per s along a straight line and strikes a stationary particle Q of mass $m$. The collision is perfectly elastic and takes place in two dimensions.
+
+After the collision P moves at speed $v_1$ at an angle $\theta$ to its original direction of travel, and Q moves at speed $v_2$ at an angle $\phi$ on the opposite side of that line. In the general case the incoming particle has mass $M$, the target has mass $m$, and the incoming speed is $u$.
+
+(a) Derive the relation $(M + m)v_1^2 - 2Mu v_1\cos\theta + (M - m)u^2 = 0$ from the conservation of momentum and kinetic energy. [4 marks] (Derive)
+(b) Show that the deflection of the incoming particle is bounded by $\sin\theta \le \frac{m}{M}$, and hence determine the greatest possible value of $\theta$ for this collision. [4 marks] (Show that)
+(c) Determine the speed of each particle immediately after the collision when the deflection takes this greatest value. [4 marks] (Determine)
+(d) Explain why the two particles do not separate at right angles in this collision, and state what must be true of the masses if they are to do so. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) Resolve momentum along and perpendicular to the original line and write the two components plus the energy equation (M1). Let the perpendicular component of Q's momentum be $m v_2 \sin\phi$ and of P's be $M v_1 \sin\theta$; equating them removes $\phi$ once Q's momentum magnitude is known. Squaring the two resolutions and adding removes $\phi$ altogether: $(m v_2)^2 = (Mu)^2 + (M v_1)^2 - 2 Mu M v_1 \cos\theta$ (M1). Kinetic energy conservation gives $Mu^2 = M v_1^2 + m v_2^2$, so multiplying by $m$ gives $(m v_2)^2 = m M u^2 - m M v_1^2$ (M1). Equating the two expressions for $(m v_2)^2$ and rearranging: $(M + m)v_1^2 - 2 M u v_1 \cos\theta + (M - m)u^2 = 0$ (A1), as required.</p>
+<p>(b) This is a quadratic in $v_1$ with real coefficients, and $v_1$ is a real speed, so its discriminant cannot be negative (M1): $(2Mu\cos\theta)^2 \ge 4(M + m)(M - m)u^2$ (M1). Cancelling $4u^2$ and rearranging gives $M^2\cos^2\theta \ge M^2 - m^2$, so $\cos^2\theta \ge 1 - \frac{m^2}{M^2}$ and therefore $\sin^2\theta \le \frac{m^2}{M^2}$, that is $\sin\theta \le \frac{m}{M}$ (A1). Here $M = 2m$, so $\sin\theta \le 0.5$ and the greatest possible deflection is $\theta = \arcsin(0.500) = 30$ degrees (A1).</p>
+<p>(c) At the limiting angle the two roots of the quadratic coincide, so $v_1 = \frac{Mu\cos\theta}{M + m}$ from the standard formula for a double root (M1). Substituting $M = 2m$, $u = 6.0$ m per s and $\theta = 30$ degrees: $v_1 = \frac{2m \times 6.0 \times \cos 30}{3m} = \frac{2 \times 6.0 \times 0.866}{3} = 3.46$ m per s (A1). The perpendicular momentum components give $m v_2 \sin\phi = M v_1 \sin\theta$, and at this limit the two angles are equal, so $v_2 = \frac{M v_1}{m} = 2 \times 3.46 = 6.93$ m per s (M1)(A1). Equivalently from energy: $v_2^2 = \frac{M}{m}(u^2 - v_1^2) = 2(36 - 12) = 48$, so $v_2 = 6.93$ m per s.</p>
+<p>(d) Combining the two momentum resolutions with the energy equation gives $\cos(\theta + \phi) = \frac{(M - m)v_2}{2M v_1}$ (M1). The right hand side is strictly positive whenever $M &gt; m$, so $\theta + \phi &lt; 90$ degrees and the particles separate through less than a right angle (A1). The ninety degree result requires $\cos(\theta + \phi) = 0$, which happens only when $M = m$: the masses must be equal (A1). A candidate who answers along the lines of 'the heavier particle carries on forwards' earns (A1) for the direction but should not be credited for the exact condition, and a sketch showing momenta at ninety degrees for equal masses is acceptable as an alternative argument.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>Part (a) is demanding and should be marked generously on notation: any consistent labelling earns (M1), and the elimination of $\phi$ by squaring and adding is the second (M1). Allow candidates who instead use the cosine rule on the momentum triangle - it is the same step written geometrically. The third (M1) is for introducing the energy equation; do not insist the candidate multiply through by $m$ explicitly if the algebra is otherwise sound. In (b) insist on the reason: real speeds require a non-negative discriminant. Candidates who assert the bound without that argument earn (A1) only. In (c) allow any correct route to $v_2$, including direct use of the perpendicular momentum balance; the claim that the two limiting angles are equal may be quoted without proof, but if it is used then candidates should be able to recover $v_2$ by a second method for the final (A1). Watch candidates who use $u/\sqrt3$ and $2u/\sqrt3$ from memory - credit it, but only if some working is shown. In (d) the mark for stating $M = m$ should not be given for 'similar masses' or 'comparable masses'; it is exact equality. Watch too for the frequent slip of writing $v_1 = Mu\cos\theta/(M - m)$ instead of $M + m$; it comes from misapplying the double-root formula and gives 10.4 m per s here, which exceeds the incoming speed and ought to be caught by a candidate's own common sense.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The result is worth stating in plain words: a heavy projectile bouncing off a light target is barely deflected. Put the numbers in and the bound bites hard. With masses in the ratio two to one the incoming particle cannot be turned through more than thirty degrees, however glancing the impact - and it reaches that limit only when the two particles leave symmetrically, at equal angles on either side, with the light one flying off at twice the speed. Push the ratio further and the cage tightens still more: an alpha particle striking an electron scatters through a fraction of a degree.</p>
+<p>The ninety degree result that most candidates remember is a single point of this picture rather than a general law - it is what survives when $M = m$ and the bound becomes vacuous, since $\sin\theta \le 1$ constrains nothing. Holding that distinction in mind is the real content of the item: remembered results carry their conditions of validity with them, and problems are built precisely at the places where those conditions fail.</p>
+<p>Methodologically there is a second lesson. The passage from 'this equation has solutions' to 'therefore this inequality holds' is a pattern that appears far outside mechanics. It is how the Cauchy-Schwarz inequality is proved, how feasibility conditions are derived in optimisation, and why eigenvalues come out real. Nothing new is assumed about the physics at any point; the constraint was always there, hidden in the requirement that a physical speed be a real number.</p>
+<p>It is also worth noticing what the algebra is telling you about the collision itself. At the limiting angle the quadratic has a repeated root, which in this setting means only one outgoing configuration is available: the geometry is forced, and both speeds follow from it without any further choice. That is why the two particles leave symmetrically, why the angles are equal, and why the lighter one takes exactly twice the speed of the heavier. Limits are rarely loose; when you push a system to the edge of what is allowed, the edge usually has a shape, and finding that shape is often easier than solving the general case.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A.2 Forces and momentum</dd></div>
+  <div><dt>Challenge lever</dt><dd>Every textbook states that two equal-mass particles separate at right angles, and candidates carry that fact into collisions where it is false. The real bound is a mass ratio hiding inside a quadratic discriminant: halve the target mass and the projectile is caged within thirty degrees no matter how hard it hits.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.2 (Forces and momentum: the conservation of momentum and of kinetic energy in elastic collisions, and their application to collisions in two dimensions)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the A.2 bullets on elastic collisions in two dimensions, with the mass ratio chosen as two to one so that the discriminant bound gives exactly thirty degrees and the limiting speeds come out as u/sqrt3 and 2u/sqrt3.</dd></div>
+  <div><dt>Verification</dt><dd>Momentum and kinetic energy are recomputed independently at the limiting configuration and both must match the values before the collision. The bound is checked by evaluating the discriminant directly, and the limiting speeds are cross-derived twice, from the double root of the quadratic and from energy conservation.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2010May_TZ1_q16 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL1.15-801 (similarity 0.011)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

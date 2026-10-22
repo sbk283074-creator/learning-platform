@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-B.4-952 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A heat engine with a stated energy budget, its efficiency against the Carnot limit, the entropy change of both reservoirs, and the reversible engine between the same two reservoirs</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-B.4-952</p>
+<button type="button" class="q-done-page" data-qid="PHYS-B.4-952" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-B.4-952">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: The particulate nature of matter</span><span class="chip chip-key">B.4 Thermodynamics: the first and second laws, thermal efficiency, the Carnot cycle and entropy as a state function</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A heat engine shown as a circle between a hot reservoir above and a cold reservoir below. An arrow runs from the hot reservoir into the engine labelled five hundred joules in, an arrow runs from the engine to the cold reservoir labelled three hundred joules out, and an arrow leaves the engine to the right labelled two hundred joules of work."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="60" y="45" width="110" height="55" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3" rx="2"/><text x="115" y="68" text-anchor="middle" font-size="11" fill="#7f1d1d">hot reservoir</text><text x="115" y="88" text-anchor="middle" font-size="12" fill="#7f1d1d">600 K</text><rect x="60" y="150" width="110" height="55" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3" rx="2"/><text x="115" y="173" text-anchor="middle" font-size="11" fill="#1e3a8a">cold reservoir</text><text x="115" y="193" text-anchor="middle" font-size="12" fill="#1e3a8a">300 K</text><circle cx="300" cy="127" r="32" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/><text x="300" y="131" text-anchor="middle" font-size="12" fill="#0f172a">engine</text><line x1="172" y1="74" x2="262" y2="112" stroke="#b91c1c" stroke-width="1.8"/><polygon points="268,117 254,113 258,103" fill="#b91c1c"/><text x="214" y="86" text-anchor="middle" font-size="11" fill="#b91c1c">500 J in</text><line x1="262" y1="142" x2="172" y2="176" stroke="#1d4ed8" stroke-width="1.8"/><polygon points="166,181 180,177 176,167" fill="#1d4ed8"/><text x="214" y="172" text-anchor="middle" font-size="11" fill="#1d4ed8">300 J out</text><line x1="334" y1="127" x2="392" y2="127" stroke="#0f172a" stroke-width="1.8"/><polygon points="400,127 388,121 388,133" fill="#0f172a"/><text x="367" y="116" text-anchor="middle" font-size="11" fill="#0f172a">200 J</text><text x="235" y="232" text-anchor="middle" font-size="10" fill="#475569">entropy: the hot reservoir loses five sixths, the cold one gains one, the universe gains one sixth</text></g></svg><figcaption>The energy and entropy budget of one cycle. The five hundred joules taken from the hot reservoir splits into two hundred joules of work and three hundred joules rejected, and the entropy changes of the two reservoirs do not cancel: the cold reservoir gains more entropy than the hot one loses, which is the signature of an irreversible engine.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A heat engine operates between a hot reservoir at $T_H = 600\,$K and a cold reservoir at $T_C = 300\,$K. In each cycle it absorbs $Q_H = 500\,$J from the hot reservoir, rejects $Q_C = 300\,$J to the cold reservoir, and does $W = 200\,$J of work on the surroundings.</p>
+<p>Recall that the thermal efficiency of an engine is</p>
+<p>$$\eta = \frac{W}{Q_H},$$</p>
+<p>that the Carnot efficiency between two reservoirs is</p>
+<p>$$\eta_C = 1 - \frac{T_C}{T_H},$$</p>
+<p>and that the entropy change of a reservoir held at constant temperature $T$ that exchanges heat $Q$ is $\Delta S = \frac{Q}{T}$, counted positive when heat enters the reservoir.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the efficiency of this engine is $40\%$, and calculate the Carnot efficiency for the same two reservoirs.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Calculate the entropy change of each reservoir per cycle, and the total entropy change of the two reservoirs, and comment on the sign of that total.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>A reversible engine operating between the same two reservoirs absorbs the same $500\,$J per cycle. Determine the heat it rejects and the work it does, and verify that the total entropy change of the reservoirs is zero.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>The engine completes $60$ cycles per second. Calculate its power output and the rate at which it generates entropy, and calculate the power output of the reversible engine of part (c) running at the same rate.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>A student states that because the engine returns to its initial state at the end of every cycle, its own entropy change over a cycle is zero, and therefore the entropy of the universe is unchanged. Explain what is wrong with this argument.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-B.4-952">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A heat engine operates between a hot reservoir at $T_H = 600\,$K and a cold reservoir at $T_C = 300\,$K. In each cycle it absorbs $Q_H = 500\,$J from the hot reservoir, rejects $Q_C = 300\,$J to the cold reservoir, and does $W = 200\,$J of work on the surroundings.
+
+Recall that the thermal efficiency of an engine is
+
+$$\eta = \frac{W}{Q_H},$$
+
+that the Carnot efficiency between two reservoirs is
+
+$$\eta_C = 1 - \frac{T_C}{T_H},$$
+
+and that the entropy change of a reservoir held at constant temperature $T$ that exchanges heat $Q$ is $\Delta S = \frac{Q}{T}$, counted positive when heat enters the reservoir.
+
+(a) Show that the efficiency of this engine is $40\%$, and calculate the Carnot efficiency for the same two reservoirs. [3 marks] (Show that)
+(b) Calculate the entropy change of each reservoir per cycle, and the total entropy change of the two reservoirs, and comment on the sign of that total. [3 marks] (Calculate)
+(c) A reversible engine operating between the same two reservoirs absorbs the same $500\,$J per cycle. Determine the heat it rejects and the work it does, and verify that the total entropy change of the reservoirs is zero. [3 marks] (Determine)
+(d) The engine completes $60$ cycles per second. Calculate its power output and the rate at which it generates entropy, and calculate the power output of the reversible engine of part (c) running at the same rate. [4 marks] (Calculate)
+(e) A student states that because the engine returns to its initial state at the end of every cycle, its own entropy change over a cycle is zero, and therefore the entropy of the universe is unchanged. Explain what is wrong with this argument. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong></p>
+<p>$$\eta = \frac{W}{Q_H} = \frac{200}{500} = 0.400 = 40\% \quad\text{(M1)(A1)}.$$</p>
+<p>The Carnot efficiency for the same reservoirs is</p>
+<p>$$\eta_C = 1 - \frac{300}{600} = 1 - 0.500 = 0.500 = 50\% \quad\text{(A1)}.$$</p>
+<p>The engine is therefore $10$ percentage points below the limit set by the second law, which is the quantitative form of the statement that it is irreversible.</p>
+<p><strong>Part (b).</strong> The hot reservoir loses heat, so its entropy change is negative:</p>
+<p>$$\Delta S_H = \frac{-500}{600} = -\frac{5}{6} = -0.833\,\mathrm{J\,K^{-1}} \quad\text{(M1)(A1)}.$$</p>
+<p>The cold reservoir gains heat, so its entropy change is positive:</p>
+<p>$$\Delta S_C = \frac{+300}{300} = +1.000\,\mathrm{J\,K^{-1}} \quad\text{(A1)}.$$</p>
+<p>The total is</p>
+<p>$$\Delta S_{\mathrm{univ}} = -\frac{5}{6} + 1 = +\frac{1}{6} = +0.167\,\mathrm{J\,K^{-1}} \quad\text{(M1)(A1)},$$</p>
+<p>which is positive. The second law requires exactly this: for any real process the total entropy of the universe increases, and the size of the increase measures how far the process is from reversible.</p>
+<p><strong>Part (c).</strong> A reversible engine between the same reservoirs must have the Carnot efficiency, so</p>
+<p>$$W = \eta_C Q_H = 0.500 \times 500 = 250\,\mathrm{J} \quad\text{(M1)}$$</p>
+<p>and the heat rejected is</p>
+<p>$$Q_C = Q_H - W = 500 - 250 = 250\,\mathrm{J} \quad\text{(A1)}.$$</p>
+<p>Equivalently, reversibility requires the two entropy changes to cancel, so</p>
+<p>$$\frac{250}{300} - \frac{500}{600} = \frac{5}{6} - \frac{5}{6} = 0 \quad\text{(M1)(A1)},$$</p>
+<p>which confirms the value. Note that the reversible engine does $50\,$J more work per cycle than the real one while absorbing the same heat, which is the whole content of the Carnot limit.</p>
+<p><strong>Part (d).</strong> The power output is the work per cycle times the number of cycles per second:</p>
+<p>$$P = 200 \times 60 = 1.20 \times 10^{4}\,\mathrm{W} \quad\text{(M1)(A1)}.$$</p>
+<p>The entropy generated per second is</p>
+<p>$$\frac{\Delta S_{\mathrm{univ}}}{t} = \frac{1}{6} \times 60 = 10.0\,\mathrm{J\,K^{-1}\,s^{-1}} \quad\text{(A1)}.$$</p>
+<p>The reversible engine would deliver</p>
+<p>$$P_C = 250 \times 60 = 1.50 \times 10^{4}\,\mathrm{W} \quad\text{(A1)},$$</p>
+<p>which is $25\%$ more power from the same heat input and the same reservoirs.</p>
+<p><strong>Part (e).</strong> The first half of the student's statement is correct: entropy is a state function, so any system that returns to its initial state has zero entropy change over the cycle, and the working substance of the engine is such a system <strong>(A1)</strong>. The error is in the word therefore. The engine is not an isolated system: it exchanges $500\,$J with the hot reservoir and $300\,$J with the cold one, and those reservoirs do not return to their initial states <strong>(A1)</strong>. The second law is a statement about the universe as a whole, which here means the engine plus both reservoirs, and the entropy change of that combination is $+\frac{1}{6}\,\mathrm{J\,K^{-1}}$ per cycle, as computed in part (b) <strong>(A1)</strong>.</p>
+<p>A check on the whole item is that the reversible engine of part (c) is the case in which the student's conclusion would actually hold: there the reservoirs' entropy changes cancel exactly, so the universe's total is zero, and that is what the word reversible means.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the quotient; (A1) for $40\%$; (A1) for $50\%$. Accept $0.40$ and $0.50$. A candidate who computes the efficiency as $W/Q_C = 200/300$ has used the wrong denominator and earns the first method mark only.</p>
+<p><strong>(b)</strong> (M1) for the sign convention on each reservoir; (A1) for $-0.833$ and $+1.000$; (M1) for adding them; (A1) for $+0.167$ with a comment that the sign is positive and required by the second law. A candidate who reports the total as zero has missed the point of the part and earns the first three marks only.</p>
+<p><strong>(c)</strong> (M1) for using the Carnot efficiency; (A1) for $250\,$J of work and $250\,$J rejected; (M1) for the entropy check; (A1) for the value zero. Accept a candidate who starts from the entropy balance $Q_C/300 = 500/600$ and solves for $Q_C$ directly, which is the more elegant route.</p>
+<p><strong>(d)</strong> (M1) for multiplying by $60$; (A1) for $1.20 \times 10^{4}\,\mathrm{W}$; (A1) for $10.0\,\mathrm{J\,K^{-1}\,s^{-1}}$; (A1) for $1.50 \times 10^{4}\,\mathrm{W}$. Accept $12.0\,$kW and $15.0\,$kW. A candidate who multiplies the entropy change per cycle by the efficiency rather than by the cycle rate earns nothing in the second item.</p>
+<p><strong>(e)</strong> (A1) for conceding that the engine's own entropy change is zero because entropy is a state function; (A1) for the point that the engine is not isolated and the reservoirs do not return to their initial states; (A1) for quoting the positive total entropy change of the universe. A candidate who says only that the student is wrong earns the first mark.</p>
+<p>Throughout, accept three significant figures and accept entropy changes quoted as fractions.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The first law is a bookkeeping rule for energy, and it is satisfied by every engine ever built including the impossible ones: $500$ in, $300$ out, $200$ of work, and nothing is left over. The second law is what rules out the engines the first law permits, and it does so by counting a different quantity. Entropy is not conserved. It is generated, and the amount generated per cycle is the difference between what the cold reservoir gains and what the hot reservoir loses.</p>
+<p>That difference has a simple form here. The hot reservoir at $600\,$K loses $500\,$J, so it loses $\frac{500}{600} = \frac{5}{6}$ of a joule per kelvin. The cold reservoir at $300\,$K gains $300\,$J, so it gains $\frac{300}{300} = 1$. Because the cold reservoir is at half the temperature, each joule it receives is worth twice as much entropy as each joule the hot reservoir gives up, and the surplus is $\frac{1}{6}\,\mathrm{J\,K^{-1}}$ per cycle. This is the general reason a real engine cannot reach the Carnot efficiency: reaching it would require the two entropy changes to cancel, which for these temperatures means rejecting only $250\,$J, and a real engine rejects more because heat crosses a finite temperature difference somewhere in the cycle.</p>
+<p>Part (e) is the conceptual centre of the item, and the error it describes is one of the commonest in the subject. Entropy is a state function, so any system that returns to its initial state has $\Delta S = 0$ over the cycle. The working substance of the engine is such a system, and the student is right about it. What does not follow is that nothing has changed. The second law is not a statement about the engine; it is a statement about the universe, and the universe includes the reservoirs, which are large but finite and which do not return to their initial states. The hot reservoir has been cooled by an infinitesimal amount and the cold one warmed, and those changes are exactly where the $\frac{1}{6}$ lives.</p>
+<p>The numbers in part (d) are worth reading together. The real engine generates $10\,\mathrm{J\,K^{-1}}$ of entropy every second and delivers $12\,$kW. The reversible engine between the same reservoirs would generate nothing and deliver $15\,$kW. The $3\,$kW difference is the price of irreversibility, and it is not a small correction: a quarter of the available work is lost. In a power station the corresponding entropy is dumped into a river or a cooling tower, and the warming of that water is the physical record of the $\frac{1}{6}$ per cycle.</p>
+<p>A last remark on the reversible case. It is a limit, not a machine. A reversible engine would have to run infinitely slowly, with every heat transfer across an infinitesimal temperature difference, so its power output would be zero in practice. The $15\,$kW figure is therefore an upper bound on what any engine between these two reservoirs could ever deliver per cycle, not a target an engineer could hit. What the bound is genuinely useful for is grading real engines: an engine achieving $40\%$ against a $50\%$ limit is running at $80\%$ of the theoretical maximum, and that ratio, not the raw efficiency, is the measure of how good the machine is.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: The particulate nature of matter — A heat engine with a stated energy budget, its efficiency against the Carnot limit, the entropy change of both reservoirs, and the reversible engine between the same two reservoirs</dd></div>
+  <div><dt>Challenge lever</dt><dd>The energy budget balances exactly, which invites the conclusion that the entropy budget balances too. It does not: the hot reservoir loses five sixths of a joule per kelvin and the cold one gains one, so the universe gains one sixth per cycle. Part (e) supplies the argument that makes the mistake explicit, namely that a cyclic engine has zero entropy change over a cycle and therefore changes nothing, which confuses the working substance with the universe.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B.4 Thermodynamics: the first and second laws, thermal efficiency, the Carnot cycle and entropy as a state function</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The heat values are chosen so that the entropy changes are five sixths, one and one sixth of a joule per kelvin, and the reversible comparison rejects exactly two hundred and fifty joules.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity computed from the four given numbers; the reversible case checked by an independent entropy balance</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2000May_HL_q18 (similarity 0.016)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-B.4-803 (similarity 0.01)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

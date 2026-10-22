@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A3.3-954 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Four queries on one small instance: a universal quantifier over a group, a correlated aggregate, a headcount over a nullable foreign key, and a self-join on a nullable column</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A3.3-954</p>
+<button type="button" class="q-done-page" data-qid="CS-A3.3-954" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A3.3-954">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A3.3 Database programming: structured query language, including aggregation, grouping, subqueries and joins across several tables</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">sql</span><span class="chip">Construct</span><span class="chip">Explain</span></div>
+<div class="box"><h4>Company database</h4><p>Two tables hold the staff records. DEPARTMENT lists the four departments with their annual budgets. EMPLOYEE lists the seven staff with their department, salary, the identifier of their manager and their year of hire; the manager identifier is NULL for the two staff who have no manager. Salaries are annual and in the same currency throughout.</p><figure><table><thead><tr><th>emp_id</th><th>emp_name</th><th>dept_id</th><th>salary</th><th>manager_id</th><th>hire_year</th></tr></thead><tbody><tr><td>E1</td><td>Ana</td><td>D1</td><td>90000</td><td>NULL</td><td>2015</td></tr><tr><td>E2</td><td>Bo</td><td>D1</td><td>85000</td><td>E1</td><td>2018</td></tr><tr><td>E3</td><td>Cy</td><td>D2</td><td>70000</td><td>E1</td><td>2019</td></tr><tr><td>E4</td><td>Di</td><td>D2</td><td>65000</td><td>E3</td><td>2021</td></tr><tr><td>E5</td><td>Ed</td><td>D3</td><td>60000</td><td>E1</td><td>2020</td></tr><tr><td>E6</td><td>Fay</td><td>D3</td><td>55000</td><td>NULL</td><td>2022</td></tr><tr><td>E7</td><td>Gus</td><td>D3</td><td>50000</td><td>E6</td><td>2023</td></tr></tbody></table><figcaption>The EMPLOYEE table: seven staff with their department, annual salary, the identifier of their manager, which is NULL for the two staff who have no manager, and their year of hire.</figcaption></figure></div>
+<figure><svg viewBox="0 0 470 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An organisation chart of seven employees. Ana sits at the top with no manager and has three people reporting to her, Bo, Cy and Ed. Cy in turn manages Di, and Fay sits at the top right with no manager and manages Gus. Each box shows the identifier, the name, the department and the salary."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="22" text-anchor="middle" font-size="11.5" fill="#1e293b">reporting structure; a line means manages</text><rect x="140" y="45" width="56" height="34" fill="#f8fafc" stroke="#475569" stroke-width="1.2" rx="2"/><text x="168" y="59" text-anchor="middle" font-size="10.5" fill="#0f172a">E1 Ana</text><text x="168" y="72" text-anchor="middle" font-size="9.5" fill="#475569">D1 90000</text><rect x="70" y="117" width="56" height="34" fill="#f8fafc" stroke="#475569" stroke-width="1.2" rx="2"/><text x="98" y="131" text-anchor="middle" font-size="10.5" fill="#0f172a">E2 Bo</text><text x="98" y="144" text-anchor="middle" font-size="9.5" fill="#475569">D1 85000</text><rect x="140" y="117" width="56" height="34" fill="#f8fafc" stroke="#475569" stroke-width="1.2" rx="2"/><text x="168" y="131" text-anchor="middle" font-size="10.5" fill="#0f172a">E3 Cy</text><text x="168" y="144" text-anchor="middle" font-size="9.5" fill="#475569">D2 70000</text><rect x="210" y="117" width="56" height="34" fill="#f8fafc" stroke="#475569" stroke-width="1.2" rx="2"/><text x="238" y="131" text-anchor="middle" font-size="10.5" fill="#0f172a">E5 Ed</text><text x="238" y="144" text-anchor="middle" font-size="9.5" fill="#475569">D3 60000</text><rect x="140" y="189" width="56" height="34" fill="#f8fafc" stroke="#475569" stroke-width="1.2" rx="2"/><text x="168" y="203" text-anchor="middle" font-size="10.5" fill="#0f172a">E4 Di</text><text x="168" y="216" text-anchor="middle" font-size="9.5" fill="#475569">D2 65000</text><rect x="350" y="45" width="56" height="34" fill="#f8fafc" stroke="#475569" stroke-width="1.2" rx="2"/><text x="378" y="59" text-anchor="middle" font-size="10.5" fill="#0f172a">E6 Fay</text><text x="378" y="72" text-anchor="middle" font-size="9.5" fill="#475569">D3 55000</text><rect x="350" y="117" width="56" height="34" fill="#f8fafc" stroke="#475569" stroke-width="1.2" rx="2"/><text x="378" y="131" text-anchor="middle" font-size="10.5" fill="#0f172a">E7 Gus</text><text x="378" y="144" text-anchor="middle" font-size="9.5" fill="#475569">D3 50000</text><line x1="168" y1="79" x2="98" y2="151" stroke="#94a3b8" stroke-width="1.1"/><line x1="168" y1="79" x2="168" y2="151" stroke="#94a3b8" stroke-width="1.1"/><line x1="168" y1="79" x2="238" y2="151" stroke="#94a3b8" stroke-width="1.1"/><line x1="168" y1="151" x2="168" y2="223" stroke="#94a3b8" stroke-width="1.1"/><line x1="378" y1="79" x2="378" y2="151" stroke="#94a3b8" stroke-width="1.1"/><text x="235" y="234" text-anchor="middle" font-size="10" fill="#b91c1c">E1 and E6 have no manager</text></g></svg><figcaption>The reporting structure behind the queries. Ana and Fay have no manager, which is the fact that makes an inner join on the manager column drop two of the seven rows, and Cy and Ed report to a manager who sits in a different department.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The database has two tables.</p>
+<p>DEPARTMENT(dept_id, dept_name, budget)</p>
+<p>EMPLOYEE(emp_id, emp_name, dept_id, salary, manager_id, hire_year)</p>
+<p>The rows of EMPLOYEE are given in the stimulus table above, and DEPARTMENT holds D1 Research with a budget of $500000$, D2 Sales with $300000$, D3 Support with $200000$ and D4 Marketing with $120000$. Department D4 currently has no employees.</p>
+<p>Write SQL for each of the following. State the rows your query returns on this instance.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Construct a query that returns the identifiers of the departments in which every employee earns more than $55000$.</p> <em>(Construct)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Construct a query that returns the identifiers of the employees whose salary is greater than the average salary of their own department.</p> <em>(Construct)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Construct a query that returns each department identifier together with the number of employees in that department, including departments that have no employees.</p> <em>(Construct)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Construct a query that returns the identifiers of the employees whose manager works in a different department from their own.</p> <em>(Construct)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>Explain what happens to the employees who have no manager when the query in part (d) is written with an inner join, and state the number of rows it returns.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-A3.3-954">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The database has two tables.
+
+DEPARTMENT(dept_id, dept_name, budget)
+
+EMPLOYEE(emp_id, emp_name, dept_id, salary, manager_id, hire_year)
+
+The rows of EMPLOYEE are given in the stimulus table above, and DEPARTMENT holds D1 Research with a budget of $500000$, D2 Sales with $300000$, D3 Support with $200000$ and D4 Marketing with $120000$. Department D4 currently has no employees.
+
+Write SQL for each of the following. State the rows your query returns on this instance.
+
+(a) Construct a query that returns the identifiers of the departments in which every employee earns more than $55000$. [4 marks] (Construct)
+(b) Construct a query that returns the identifiers of the employees whose salary is greater than the average salary of their own department. [4 marks] (Construct)
+(c) Construct a query that returns each department identifier together with the number of employees in that department, including departments that have no employees. [3 marks] (Construct)
+(d) Construct a query that returns the identifiers of the employees whose manager works in a different department from their own. [3 marks] (Construct)
+(e) Explain what happens to the employees who have no manager when the query in part (d) is written with an inner join, and state the number of rows it returns. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The condition is universal over the employees of the department, so it is expressed as the absence of a counterexample <strong>(M1)</strong>:</p>
+<pre><code>SELECT d.dept_id
+FROM DEPARTMENT d
+WHERE NOT EXISTS (
+  SELECT 1 FROM EMPLOYEE e
+  WHERE e.dept_id = d.dept_id
+    AND e.salary &lt;= 55000
+);
+</code></pre>
+<p>On this instance it returns <strong>D1 and D2</strong> <strong>(A1)</strong>. Department D3 is excluded because Gus earns $50000$ and Fay earns $55000$, neither of which is more than $55000$ <strong>(A1)</strong>.</p>
+<p>A query of the form</p>
+<pre><code>SELECT dept_id FROM EMPLOYEE GROUP BY dept_id
+HAVING MAX(salary) &gt; 55000;
+</code></pre>
+<p>returns D1, D2 and D3, which is wrong: the maximum exceeds $55000$ in D3 because Ed earns $60000$, but the condition asked about every employee and not about the best paid one <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> The average has to be computed over the employee's own department, so the subquery is correlated on dept_id <strong>(M1)</strong>:</p>
+<pre><code>SELECT e.emp_id
+FROM EMPLOYEE e
+WHERE e.salary &gt; (
+  SELECT AVG(salary) FROM EMPLOYEE e2
+  WHERE e2.dept_id = e.dept_id
+);
+</code></pre>
+<p>The departmental averages are $87500$ for D1, $67500$ for D2 and $55000$ for D3, so the query returns <strong>E1, E3 and E5</strong> <strong>(A1)(A1)</strong>. Comparing against the overall average of $475000/7 \approx 67857$ instead returns E1, E2 and E3, which admits Bo at $85000$ and loses Ed at $60000$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> A left join keeps the departments with no employees, and the count must be of a column that is NULL on the unmatched rows <strong>(M1)</strong>:</p>
+<pre><code>SELECT d.dept_id, COUNT(e.emp_id) AS headcount
+FROM DEPARTMENT d
+LEFT JOIN EMPLOYEE e ON e.dept_id = d.dept_id
+GROUP BY d.dept_id;
+</code></pre>
+<p>It returns D1 with $2$, D2 with $2$, D3 with $3$ and D4 with $0$ <strong>(A1)</strong>. Writing COUNT(*) instead of COUNT(e.emp_id) counts the unmatched row as well and reports D4 with $1$, which is the classic null-aggregate error <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> The table is joined to itself on the manager column, and the two department identifiers are compared <strong>(M1)</strong>:</p>
+<pre><code>SELECT e.emp_id
+FROM EMPLOYEE e
+JOIN EMPLOYEE m ON e.manager_id = m.emp_id
+WHERE e.dept_id &lt;&gt; m.dept_id;
+</code></pre>
+<p>It returns <strong>E3 and E5</strong> <strong>(A1)</strong>: Cy is in D2 and reports to Ana in D1, and Ed is in D3 and also reports to Ana. Bo reports to Ana but is in D1 himself, Di reports to Cy and is in D2 as well, and Gus reports to Fay with both in D3, so none of those three qualifies <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> An inner join requires the join predicate to be satisfied, and the predicate is an equality on manager_id, which is never true when manager_id is NULL <strong>(A1)</strong>. Ana and Fay therefore disappear from the result, and the query returns $2$ rows rather than $5$ <strong>(A1)</strong>. Nothing in the execution raises an error, so the loss is silent; a left join with the manager table, or an explicit test for NULL, is what keeps them.</p>
+<p>A check that applies to all five parts is that each of them has a version that runs cleanly and is wrong, and that in every case the wrong version is the one that answers a simpler question than the one asked. The maximum answers a question about one employee, the uncorrelated average answers a question about the whole company, COUNT(*) counts a row that is not an employee, and the inner join answers a question about staff who have managers. Reading a query back against the English it is supposed to express is the habit that catches all four.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the double negation or an equivalent construction such as a count of the department's employees compared with a count of those earning more than $55000$; (A1) for the query; (A1) for D1 and D2; (A1) for the reason D3 is excluded. Award the final mark only if the candidate names Gus or Fay as the blocking employee.</p>
+<p><strong>(b)</strong> (M1) for the correlated subquery on dept_id; (A1) for the query; (A1) for E1, E3 and E5; (A1) for the wrong answer obtained from the overall average. A candidate who writes the subquery as a join to a derived table of departmental averages is fully correct and earns the same marks.</p>
+<p><strong>(c)</strong> (M1) for the left join; (A1) for the query; (A1) for the four counts; (A1) for the COUNT(*) error. Accept a candidate who uses COUNT(e.emp_id) without the alias.</p>
+<p><strong>(d)</strong> (M1) for the self-join on manager_id; (A1) for the query; (A1) for E3 and E5; (A1) for the elimination of the three same-department pairs. Accept a candidate who writes the comparison with NOT EQUALS or with a less-than and greater-than pair.</p>
+<p><strong>(e)</strong> (A1) for the statement that the join predicate cannot be satisfied by a NULL; (A1) for the row count $2$. Accept a candidate who says the rows are dropped and gives the count.</p>
+<p>Throughout, accept any syntactically valid SQL dialect, and accept queries that use explicit JOIN syntax or the older comma-separated FROM clause with the condition in WHERE.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The four parts are four different ways of getting an aggregate wrong, and the reason they are worth sixteen marks together is that each wrong version runs without error and returns a plausible answer. Nothing in the database management system knows what the question meant.</p>
+<p>Part (a) is the universal quantifier. "Every employee in the department earns more than $55000$" is a statement about all the rows of a group, and SQL has no direct universal quantifier, so it is written as the negation of an existential one: there does not exist an employee in this department whose salary is at most $55000$. The tempting shortcut is to aggregate the group and test the maximum, which answers a different question, namely whether anybody in the department earns more than $55000$. The two agree whenever a group is homogeneous and diverge as soon as it is not, which is exactly what D3 shows: its best paid employee clears the bar and its worst paid two do not. The general lesson is that a universal over a group becomes a double negation, or equivalently a comparison of two counts, and never a test on an extreme value.</p>
+<p>Part (b) is the grouping error. The average asked for is over the employee's own department, so the subquery must be correlated: its WHERE clause names the outer row's dept_id. An uncorrelated subquery computes the overall average once and compares everyone against it, which is a perfectly sensible query that answers a different question. On this instance the two answers differ in both directions, admitting Bo and losing Ed, which is the useful property of a good distractor: it is wrong in a way that cannot be explained away as rounding.</p>
+<p>Part (c) is the null-aggregate error, and it is the subtlest of the four because it is invisible in the output. After a left join, a department with no employees contributes exactly one row, in which every column drawn from EMPLOYEE is NULL. COUNT(*) counts that row, because it counts rows; COUNT(column) counts the non-null values of that column and returns zero. So the headcount of a department with no staff is zero under the second form and one under the first, and the second is what the question asked for. The same distinction explains why COUNT of a nullable column is the standard way to count matches in an outer join.</p>
+<p>Part (d) and part (e) are the same fact seen twice. A self-join on manager_id is an ordinary equijoin, and an equijoin on a nullable column silently discards the rows where the column is NULL, because NULL compared with anything is unknown rather than true. Ana and Fay therefore vanish, and the query returns two rows instead of five. This is the most common silent data loss in SQL, and the habit that prevents it is to ask, before writing any join on a nullable column, what should happen to the rows where it is null. Here the answer is that they should be kept with an empty manager, which requires a left join.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — Four queries on one small instance: a universal quantifier over a group, a correlated aggregate, a headcount over a nullable foreign key, and a self-join on a nullable column</dd></div>
+  <div><dt>Challenge lever</dt><dd>Each part has a plausible wrong query that returns a different and smaller answer. The universal quantifier over a department is not the maximum of its salary column; the departmental average is not the overall average; the headcount must count a nullable column rather than rows; and the manager join must be an outer join or the two staff with no manager vanish from the result without any error being raised.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A3.3 Database programming: structured query language, including aggregation, grouping, subqueries and joins across several tables</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The seven employees and four departments are constructed so that each part has a plausible wrong query returning a different set of rows.</dd></div>
+  <div><dt>Verification</dt><dd>the instance is held in Python lists and every predicate the queries express is evaluated directly against them</dd></div>
+  <div><dt>Nearest bank match</dt><dd>CS_HL_P1_2011May_q02 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-A3.3-901 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

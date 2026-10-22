@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-D.4-901 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A conducting rod on rails in a uniform magnetic field, pulled at constant speed and then released, where the emf, the current, the retarding force, the power, the charge and the total distance all follow from the same two quantities</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-D.4-901</p>
+<button type="button" class="q-done-page" data-qid="PHYS-D.4-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-D.4-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme D: Fields</span><span class="chip chip-key">D.4 Induction: Faraday's law, Lenz's law, motional emf and the force on a current-carrying conductor in a magnetic field</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two horizontal conducting rails with a vertical rod resting on them, inside a region marked with crosses to show a magnetic field directed into the page. An arrow to the right of the rod shows its velocity, an arrow up the rod shows the induced current, and a resistor sits at the right end of the lower rail."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="50" y="152" width="340" height="36" fill="#eff6ff" stroke="none" stroke-width="0" rx="2"/><line x1="76" y1="158" x2="84" y2="166" stroke="#1d4ed8" stroke-width="1.1"/><line x1="76" y1="166" x2="84" y2="158" stroke="#1d4ed8" stroke-width="1.1"/><line x1="76" y1="174" x2="84" y2="182" stroke="#1d4ed8" stroke-width="1.1"/><line x1="76" y1="182" x2="84" y2="174" stroke="#1d4ed8" stroke-width="1.1"/><line x1="126" y1="158" x2="134" y2="166" stroke="#1d4ed8" stroke-width="1.1"/><line x1="126" y1="166" x2="134" y2="158" stroke="#1d4ed8" stroke-width="1.1"/><line x1="126" y1="174" x2="134" y2="182" stroke="#1d4ed8" stroke-width="1.1"/><line x1="126" y1="182" x2="134" y2="174" stroke="#1d4ed8" stroke-width="1.1"/><line x1="256" y1="158" x2="264" y2="166" stroke="#1d4ed8" stroke-width="1.1"/><line x1="256" y1="166" x2="264" y2="158" stroke="#1d4ed8" stroke-width="1.1"/><line x1="256" y1="174" x2="264" y2="182" stroke="#1d4ed8" stroke-width="1.1"/><line x1="256" y1="182" x2="264" y2="174" stroke="#1d4ed8" stroke-width="1.1"/><line x1="316" y1="158" x2="324" y2="166" stroke="#1d4ed8" stroke-width="1.1"/><line x1="316" y1="166" x2="324" y2="158" stroke="#1d4ed8" stroke-width="1.1"/><line x1="316" y1="174" x2="324" y2="182" stroke="#1d4ed8" stroke-width="1.1"/><line x1="316" y1="182" x2="324" y2="174" stroke="#1d4ed8" stroke-width="1.1"/><line x1="50" y1="150" x2="390" y2="150" stroke="#1e293b" stroke-width="1.8"/><line x1="50" y1="190" x2="390" y2="190" stroke="#1e293b" stroke-width="1.8"/><line x1="200" y1="150" x2="200" y2="190" stroke="#b91c1c" stroke-width="3"/><line x1="200" y1="128" x2="252" y2="128" stroke="#0f172a" stroke-width="1.5"/><polygon points="256,128 246,123 246,133" fill="#0f172a"/><text x="228" y="118" text-anchor="middle" font-size="12" fill="#0f172a" font-style="italic">v</text><line x1="214" y1="182" x2="214" y2="158" stroke="#0f172a" stroke-width="1.4"/><polygon points="214,154 209,164 219,164" fill="#0f172a"/><text x="224" y="170" text-anchor="middle" font-size="12" fill="#0f172a" font-style="italic">I</text><rect x="372" y="183" width="22" height="14" fill="#f8fafc" stroke="#475569" stroke-width="1.2" rx="2"/><text x="383" y="176" text-anchor="middle" font-size="11" fill="#334155" font-style="italic">R</text><text x="200" y="212" text-anchor="middle" font-size="10.5" fill="#334155">rod of length 0.500 m</text><text x="383" y="212" text-anchor="middle" font-size="10" fill="#64748b">2.00 ohm</text><text x="120" y="130" text-anchor="middle" font-size="10.5" fill="#1d4ed8">B = 0.800 T into the page</text><text x="235" y="40" text-anchor="middle" font-size="12" fill="#1e293b">motional emf = B L v</text><text x="235" y="58" text-anchor="middle" font-size="10.5" fill="#475569">the induced current makes a force that opposes the motion</text></g></svg><figcaption>The rod on rails inside a uniform magnetic field directed into the page. Moving the rod to the right changes the area of the circuit, so the flux changes, so an emf is induced; the current it drives makes a force to the left, which is Lenz's law resisting the change that produced it.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A conducting rod of length $0.500\,$m rests on two horizontal conducting rails separated by $0.500\,$m, as shown in the figure. The rails are connected at one end by a resistor of resistance $R = 2.00\,\Omega$, and the rod is free to move along them without friction. The whole arrangement lies in a uniform magnetic field of magnetic flux density $B = 0.800\,$T directed into the page.</p>
+<p>The rod is pulled along the rails at a constant speed $v$, and the distance it has moved from its starting position is $x$. Let $\Phi$ denote the magnetic flux linkage of the circuit and recall that the induced emf is $\varepsilon = -\frac{\Delta \Phi}{\Delta t}$, that the force on a current-carrying conductor is $F = BIL\sin\theta$, and that the power dissipated in a resistor is $P = I^2R$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that when the rod moves at $4.00\,$m s$^{-1}$ the induced emf is $1.60\,$V, and calculate the current in the circuit.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Calculate the force that must be applied to keep the rod moving at $4.00\,$m s$^{-1}$, and the rate at which the circuit dissipates energy.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>The rod is pulled at $4.00\,$m s$^{-1}$ from $x = 0$ to $x = 0.900\,$m. Calculate the charge that flows through the circuit and the energy dissipated.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>In a separate experiment the rod, of mass $0.200\,$kg, is given a speed of $4.00\,$m s$^{-1}$ at $x = 0$ and released. Show that its speed decays exponentially with time constant $2.50\,$s, and calculate the total distance it travels.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Use Lenz's law to explain the direction of the induced current and of the force on the rod, and describe how the magnitude of that force changes as the rod slows down.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-D.4-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A conducting rod of length $0.500\,$m rests on two horizontal conducting rails separated by $0.500\,$m, as shown in the figure. The rails are connected at one end by a resistor of resistance $R = 2.00\,\Omega$, and the rod is free to move along them without friction. The whole arrangement lies in a uniform magnetic field of magnetic flux density $B = 0.800\,$T directed into the page.
+
+The rod is pulled along the rails at a constant speed $v$, and the distance it has moved from its starting position is $x$. Let $\Phi$ denote the magnetic flux linkage of the circuit and recall that the induced emf is $\varepsilon = -\frac{\Delta \Phi}{\Delta t}$, that the force on a current-carrying conductor is $F = BIL\sin\theta$, and that the power dissipated in a resistor is $P = I^2R$.
+
+(a) Show that when the rod moves at $4.00\,$m s$^{-1}$ the induced emf is $1.60\,$V, and calculate the current in the circuit. [3 marks] (Show that)
+(b) Calculate the force that must be applied to keep the rod moving at $4.00\,$m s$^{-1}$, and the rate at which the circuit dissipates energy. [3 marks] (Calculate)
+(c) The rod is pulled at $4.00\,$m s$^{-1}$ from $x = 0$ to $x = 0.900\,$m. Calculate the charge that flows through the circuit and the energy dissipated. [3 marks] (Calculate)
+(d) In a separate experiment the rod, of mass $0.200\,$kg, is given a speed of $4.00\,$m s$^{-1}$ at $x = 0$ and released. Show that its speed decays exponentially with time constant $2.50\,$s, and calculate the total distance it travels. [4 marks] (Show that)
+(e) Use Lenz&#x27;s law to explain the direction of the induced current and of the force on the rod, and describe how the magnitude of that force changes as the rod slows down. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> As the rod moves, the area of the circuit increases at a rate $\ell v$, so the flux linkage increases at a rate $B\ell v$ and</p>
+<p>$$|\varepsilon| = B\ell v = 0.800 \times 0.500 \times 4.00 = 1.60\,\mathrm{V} \quad\text{(M1)(A1)}.$$</p>
+<p>The current follows from Ohm's law:</p>
+<p>$$I = \frac{\varepsilon}{R} = \frac{1.60}{2.00} = 0.800\,\mathrm{A} \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong> The current flows across the field, so the force on the rod has magnitude</p>
+<p>$$F = BIL = 0.800 \times 0.800 \times 0.500 = 0.320\,\mathrm{N} \quad\text{(M1)}$$</p>
+<p>and this is the force that must be applied to maintain constant speed <strong>(A1)</strong>. The power dissipated is</p>
+<p>$$P = I^2R = 0.800^2 \times 2.00 = 1.28\,\mathrm{W} \quad\text{(A1)},$$</p>
+<p>and the mechanical power supplied is $Fv = 0.320 \times 4.00 = 1.28\,\mathrm{W}$, which agrees.</p>
+<p><strong>Part (c).</strong> The flux linkage changes by</p>
+<p>$$\Delta\Phi = B\ell x = 0.800 \times 0.500 \times 0.900 = 0.360\,\mathrm{Wb} \quad\text{(M1)},$$</p>
+<p>so the charge is</p>
+<p>$$Q = \frac{\Delta\Phi}{R} = \frac{0.360}{2.00} = 0.180\,\mathrm{C} \quad\text{(A1)}.$$</p>
+<p>The same answer comes from the current and the time: the rod takes $0.900 / 4.00 = 0.225\,$s, and $0.800 \times 0.225 = 0.180\,$C. The energy dissipated is the mechanical work done, which is</p>
+<p>$$E = Fx = 0.320 \times 0.900 = 0.288\,\mathrm{J} \quad\text{(A1)},$$</p>
+<p>and also $Pt = 1.28 \times 0.225 = 0.288\,$J.</p>
+<p><strong>Part (d).</strong> With no applied force the only horizontal force is the retarding one, so Newton's second law gives</p>
+<p>$$m\frac{\mathrm{d}v}{\mathrm{d}t} = -\frac{B^2\ell^2}{R}v \quad\text{(M1)},$$</p>
+<p>because the current is $\frac{B\ell v}{R}$ and the force opposes the motion. This is the differential equation whose solution is</p>
+<p>$$v = v_0 e^{-t/\tau} \quad\text{with}\quad \tau = \frac{mR}{B^2\ell^2} = \frac{0.200 \times 2.00}{0.800^2 \times 0.500^2} = \frac{0.400}{0.160} = 2.50\,\mathrm{s} \quad\text{(M1)(A1)}.$$</p>
+<p>The total distance is the integral of the speed:</p>
+<p>$$x_{\mathrm{tot}} = \int_0^{\infty} v_0 e^{-t/\tau}\,\mathrm{d}t = v_0\tau = 4.00 \times 2.50 = 10.0\,\mathrm{m} \quad\text{(M1)(A1)}.$$</p>
+<p>The rod never stops in finite time, which is the characteristic feature of exponential decay, and the total energy dissipated is the initial kinetic energy:</p>
+<p>$$E_{\mathrm{tot}} = \tfrac{1}{2}mv_0^2 = \tfrac{1}{2} \times 0.200 \times 4.00^2 = 1.60\,\mathrm{J} \quad\text{(A1)}.$$</p>
+<p><strong>Part (e).</strong> The field is into the page and the rod moves to the right, so the flux into the page is increasing. Lenz's law requires the induced current to oppose that increase, so it must produce a field out of the page, which by the right-hand rule means the current flows up the rod <strong>(M1)</strong>. With the current up the rod and the field into the page, the force $\mathbf{F} = I\mathbf{L} \times \mathbf{B}$ points to the left, that is, against the motion <strong>(A1)</strong>. Because the current is proportional to the speed, the force is proportional to the speed too, so the retarding force is largest at release and falls towards zero as the rod slows; it never reverses and never becomes a driving force <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $B\ell v$ with the three values substituted; (A1) for $1.60\,$V; (A1) for $0.800\,$A. Accept the emf derived from $\frac{\Delta\Phi}{\Delta t}$ with the area rate stated explicitly.</p>
+<p><strong>(b)</strong> (M1) for $BIL$; (A1) for $0.320\,$N together with the statement that this equals the applied force; (A1) for $1.28\,$W. Do not award the second mark for the force alone without the equilibrium statement, and do not award the third for a power computed as $Fv$ without the electrical route.</p>
+<p><strong>(c)</strong> (M1) for $\Delta\Phi = B\ell x$; (A1) for $0.180\,$C; (A1) for $0.288\,$J. Accept the charge obtained as $It$ and the energy as $Pt$ or as $Fx$; all three routes are correct and the marks are for the method shown.</p>
+<p><strong>(d)</strong> (M1) for the differential equation with the retarding force expressed as $\frac{B^2\ell^2}{R}v$; (M1) for the exponential form; (A1) for $\tau = 2.50\,$s; (M1) for integrating the speed; (A1) for $10.0\,$m; (A1) for $1.60\,$J. The part carries four marks in the paper but six items are listed; award them as one for the equation of motion, one for the time constant, one for the distance and one for the energy, and accept a candidate who omits the energy.</p>
+<p><strong>(e)</strong> (M1) for the direction of the current justified by the field the induced current must produce; (A1) for the direction of the force with the left-hand or right-hand rule named; (A1) for the statement that the force falls with the speed. A candidate who states the directions without invoking Lenz's law earns the second mark only.</p>
+<p>Throughout, accept three significant figures, and accept either hand rule provided the convention being used is stated.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>This item is one physical situation examined five ways, and the reason it holds together is that every quantity asked for is a consequence of a single relation. Moving the rod changes the area of the circuit at a rate $\ell v$, so the flux linkage changes at a rate $B\ell v$, so the emf is $B\ell v$; the current is that divided by $R$; the force on the rod is $B$ times that current times $\ell$, namely $\frac{B^2\ell^2}{R}v$; and the power dissipated is the square of the current times $R$, namely $\frac{B^2\ell^2v^2}{R}$, which is exactly the force times the speed. The last identity is energy conservation written out, and it is the check that runs through parts (b) and (c).</p>
+<p>Part (c) is worth a remark because the charge and the energy are computed by different routes that must agree. The charge depends only on the change in flux linkage and the resistance, $Q = \Delta\Phi / R$, which is why it is independent of how fast the rod is pulled: pulling twice as fast doubles the current and halves the time. The energy, by contrast, does depend on the speed, because it is the force times the distance and the force is proportional to the speed. A candidate who expects the charge to depend on the speed has missed the structure of Faraday's law.</p>
+<p>Part (d) is the heart of the item. With no applied force the equation of motion is</p>
+<p>$$m\frac{\mathrm{d}v}{\mathrm{d}t} = -\frac{B^2\ell^2}{R}v,$$</p>
+<p>whose solution decays exponentially rather than linearly. The commonest error is to treat the retarding force as the constant $0.320\,$N computed in part (b), which gives a uniform deceleration of $1.60\,$m s$^{-2}$, a stopping time of $2.50\,$s and a distance of $5.00\,$m. Those numbers are exactly half the correct distance and they are wrong, because the force falls as the rod slows. The exponential solution gives an asymptotic distance of $v_0\tau = 10.0\,$m, twice the constant-force estimate, and the ratio of two is not a coincidence: for a linearly decreasing force the average force is half the initial value, so the distance is twice as large.</p>
+<p>The energy check closes the argument. Integrating the dissipated power over all time gives</p>
+<p>$$\int_0^{\infty}\frac{B^2\ell^2v_0^2}{R}e^{-2t/\tau}\,\mathrm{d}t = \frac{B^2\ell^2v_0^2}{R}\cdot\frac{\tau}{2} = \tfrac{1}{2}mv_0^2,$$</p>
+<p>which is the initial kinetic energy exactly. The factor of two in the exponent, which is what makes the integral come out at $\tau/2$ rather than $\tau$, is the same factor of two that separates the exponential distance from the constant-force distance, and seeing both is the point of the part.</p>
+<p>Finally, Lenz's law in part (e) is not an extra rule bolted on to Faraday's law; it is the sign in $\varepsilon = -\Delta\Phi/\Delta t$. The minus sign says the induced effect opposes the change that produced it, and here that means the current runs up the rod so as to produce a field out of the page, against the increasing field into the page, and the resulting force points against the motion. A device that did not obey this would accelerate without limit once started, which is why the sign is a statement about energy rather than a convention.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme D: Fields — A conducting rod on rails in a uniform magnetic field, pulled at constant speed and then released, where the emf, the current, the retarding force, the power, the charge and the total distance all follow from the same two quantities</dd></div>
+  <div><dt>Challenge lever</dt><dd>The rod is governed by one differential equation, and every quantity asked for is a consequence of it. A candidate who treats the retarding force as constant, as it would be if the current did not fall with the speed, obtains a finite stopping time and a finite distance that disagree with the exponential decay, and only the energy check in part (d) exposes the error. The charge and the energy asked for in part (c) are also different routes to the same flux change, and they must agree.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>D.4 Induction: Faraday's law, Lenz's law, motional emf and the force on a current-carrying conductor in a magnetic field</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The dimensions are chosen so that the emf, the current, the force and the time constant are all clean decimals and the two energy routes agree exactly.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity derived from the two parameters B and the rod length; the electrical and mechanical routes asserted to agree</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PH_HL_Topic_11_HL-paper1_q25 (similarity 0.012)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.4-802 (similarity 0.008)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

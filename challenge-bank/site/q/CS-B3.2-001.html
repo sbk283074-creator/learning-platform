@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script>
 window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
-processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
 startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
 function fixInlineMath(){
   document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
@@ -25,7 +25,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <body>
 <header class="site"><div class="wrap">
   <a class="brand" href="../index.html">IB Challenge Bank</a>
-  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../business-management-sl/index.html">BM SL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
 </div></header>
 <main><div class="wrap">
 
@@ -134,7 +134,7 @@ def test_seats_are_recorded():
   <div><dt>Adaptation</dt><dd>Built from the B3.2 bullets on multiple classes, inheritance, method overriding and composition. The subscription-pricing setting, the 9-pound seat rate, the single-seat class default, the three passing tests, the 900-customer / 20-seat / 12-month scale and the composition remedy were chosen together so that the cached fee is exactly one twentieth of the correct fee and the shortfall resolves to an exact figure. The item is not a reskin of the single-class buffer item: there the bug is an arithmetic divisor inside one class, here it is a virtual dispatch during construction across two classes, and the remedy is a structural change from inheritance to composition.</dd></div>
   <div><dt>Verification</dt><dd>The buggy hierarchy, the three tests and all three candidate fixes were executed in Python 3. SeatPlan(20, 12) caches annual_fee = 108 while monthly_fee() returns 180 and seats is 20; the three tests all pass; each fix produces annual_fee = 2160. Object sizes were measured with sys.getsizeof: a SeatPricing object is 48 bytes and its instance dictionary is 296 bytes, so 900 collaborators need 309,600 bytes. The shortfall is 900 x (2160 - 108) = 1,846,800, which is about six times the memory cost.</dd></div>
   <div><dt>Nearest bank match</dt><dd>MA_HL_topic_Topic10_HL-paper3_q85 (similarity 0.003)</dd></div>
-  <div><dt>Nearest item here</dt><dd>CS-A3.1-001 (similarity 0.003)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B2.3-701 (similarity 0.005)</dd></div>
   <div><dt>Status</dt><dd>published · authored by ai · 2026-09-11</dd></div>
 </dl>
 <div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-B.4-803 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>B.4 Thermodynamics</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-B.4-803</p>
+<button type="button" class="q-done-page" data-qid="PHYS-B.4-803" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-B.4-803">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: The particulate nature of matter</span><span class="chip chip-key">B.4 (Thermodynamics: the first law, entropy, the second law of thermodynamics, and the direction of spontaneous change)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two copper blocks at different temperatures brought into thermal contact inside an insulated enclosure"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="80" y="50" width="500" height="150" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" rx="2"/><text x="330" y="40" text-anchor="middle" font-size="11" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">insulated enclosure</text><rect x="120" y="80" width="150" height="90" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" rx="2"/><text x="195" y="118" text-anchor="middle" font-size="11" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">0.80 kg</text><text x="195" y="138" text-anchor="middle" font-size="12" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3.36" stroke-linejoin="round" stroke-linecap="round">420 K</text><rect x="370" y="80" width="150" height="90" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" rx="2"/><text x="445" y="118" text-anchor="middle" font-size="11" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">0.40 kg</text><text x="445" y="138" text-anchor="middle" font-size="12" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3.36" stroke-linejoin="round" stroke-linecap="round">280 K</text><line x1="275" y1="118" x2="360" y2="118" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 3"/><text x="322" y="108" text-anchor="middle" font-size="11" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">Q</text><text x="322" y="196" text-anchor="middle" font-size="10" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">copper, c = 385 J per kg per K</text></g></svg><figcaption>Two copper blocks of unequal mass at different temperatures inside an insulated enclosure.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Two blocks of copper are placed inside a well-insulated enclosure and put in thermal contact with each other. Nothing else enters or leaves the enclosure. One block has mass 0.80 kg and is initially at 420 K; the other has mass 0.40 kg and is initially at 280 K. The specific heat capacity of copper is 385 J per kg per K and may be assumed constant over this temperature range.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine the equilibrium temperature reached by the two blocks and the energy transferred between them.</p> <em>(Determine)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>Determine the entropy change of each block and hence the total entropy change of the two blocks together.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>A student suggests that because energy is conserved, the blocks settle at the average of their starting temperatures, 350 K. Show that this outcome is impossible.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the temperature the two blocks would reach if the same energy were transferred reversibly instead, and hence determine how much work a reversible device could have extracted in the process.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-B.4-803">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Two blocks of copper are placed inside a well-insulated enclosure and put in thermal contact with each other. Nothing else enters or leaves the enclosure. One block has mass 0.80 kg and is initially at 420 K; the other has mass 0.40 kg and is initially at 280 K. The specific heat capacity of copper is 385 J per kg per K and may be assumed constant over this temperature range.
+
+(a) Determine the equilibrium temperature reached by the two blocks and the energy transferred between them. [4 marks] (Determine)
+(b) Determine the entropy change of each block and hence the total entropy change of the two blocks together. [5 marks] (Determine)
+(c) A student suggests that because energy is conserved, the blocks settle at the average of their starting temperatures, 350 K. Show that this outcome is impossible. [3 marks] (Show that)
+(d) Determine the temperature the two blocks would reach if the same energy were transferred reversibly instead, and hence determine how much work a reversible device could have extracted in the process. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) No energy leaves the enclosure, so the energy lost by the hotter block equals the energy gained by the colder one (M1): $m_1 c(T_1 - T_f) = m_2 c(T_f - T_2)$ (M1). Heat capacity cancels from both sides in the form $m_1 T_1 + m_2 T_2 = (m_1 + m_2)T_f$, so $T_f = \frac{0.80 \times 420 + 0.40 \times 280}{1.20} = \frac{336 + 112}{1.20} = 373$ K (A1). The energy transferred is $Q = m_1 c (T_1 - T_f) = 0.80 \times 385 \times (420 - 373) = 1.44e+04$ J (A1). Checking with the colder block, $0.40 \times 385 \times (373 - 280) = 1.44e+04$ J, the same.</p>
+<p>(b) During the transfer the temperature of each block is changing, so the entropy change must be integrated rather than taken as $Q/T$ at a single temperature (M1): $\Delta S = \int \frac{mc\,dT}{T} = mc\ln\frac{T_f}{T_i}$ (M1). For the hotter block $\Delta S_1 = 0.80 \times 385 \times \ln\frac{373}{420} = 308 \times \ln(0.8889) = -36.3$ J per K (A1). For the colder block $\Delta S_2 = 0.40 \times 385 \times \ln\frac{373}{280} = 154 \times \ln(1.3333) = 44.3$ J per K (A1). The two are not equal in magnitude because the colder block receives the same energy while sitting at a lower temperature, and entropy gained per joule is larger at lower temperature. The total is $\Delta S = -36.3 + 44.3 = 8.03$ J per K (A1), which is positive as the second law requires. It is worth pausing on the asymmetry, because it is the whole mechanism: losing 14.4 kJ costs the hot block 36.3 J per K, while gaining the same 14.4 kJ earns the cold block 44.3 J per K. Nothing arrives or leaves, and entropy appears anyway.</p>
+<p>(c) Repeating the calculation of part (b) with $T_f = 350$ K gives $\Delta S_1 = 308 \times \ln\frac{350}{420} = -56.2$ J per K and $\Delta S_2 = 154 \times \ln\frac{350}{280} = 34.4$ J per K, so $\Delta S_{total} = -21.8$ J per K (M1). This is negative (A1), and the second law forbids a decrease in the total entropy of an isolated system, so the two blocks cannot settle at 350 K (A1). The average would be right only if the masses were equal; here the hotter block is twice as heavy, which drags the equilibrium upwards.</p>
+<p>(d) A reversible transfer keeps the total entropy of the blocks constant, so $m_1 c \ln\frac{T}{T_1} + m_2 c \ln\frac{T}{T_2} = 0$ (M1), giving $T^{m_1 + m_2} = T_1^{m_1} T_2^{m_2}$ and therefore $T = \left(420^{0.80} \times 280^{0.40}\right)^{1/1.20} = 367$ K (A1). Notice that this is *below* the 373 K of part (a): running the transfer reversibly extracts energy as work, leaving less internal energy behind. The work available is the energy difference, $W = (m_1 + m_2)c\,(T_f - T) = 1.20 \times 385 \times (373 - 367) = 2.97e+03$ J (M1)(A1). Simply placing the blocks in contact discards that opportunity, which is what the positive entropy change in part (b) is really measuring.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) allow the answer by any algebraic route, including cancelling $c$ early; do not penalise candidates who keep $c$ throughout. Insist that the final temperature be derived rather than asserted. In (b) the crucial mark is (M1) for recognising that $\Delta S = Q/T$ at a single temperature does not apply here because $T$ varies; candidates who compute $Q/T_1 - Q/T_2$ get -17.1 J per K and lose two marks even though the arithmetic is right. Allow any consistent sign convention but require the two contributions to be identified as opposite in sign. In (c) credit candidates who notice the answer must be negative from the requirement that the hotter block lose exactly as much energy as the colder gains while being heavier. For (d) accept a numerical solve, and note that answers near 367 K obtained by trial and error are acceptable provided some method is shown. Finally, watch for the common slip in (d) of subtracting the temperatures in the wrong order and reporting negative work; a single consistency check against part (a) catches it.</p>
+<p>Two further remarks for anyone teaching this. First, candidates often believe that the logarithmic formula only applies to ideal gases; nothing in its derivation assumes anything but a heat capacity, so solids obey it just as well, and it is worth saying so when the mistake appears. Second, the distinction between $Q/T$ and $\int dQ/T$ is the whole question in disguise - the same distinction separates a finite step from a limiting sum, and candidates who have integrated anything at all will recognise the move immediately once it is pointed out.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Two laws are in play and they do different jobs, which is the whole point. Conservation of energy is an accounting rule: whatever leaves one block arrives at the other, and that single statement pins the final temperature exactly. The second law is not an accounting rule at all - it is a statement about which outcomes are permitted. Here it performs two distinct services: it confirms that the energy-conserving answer is allowed, and it demolishes the two most tempting shortcuts, both of which produce negative entropy changes and so describe processes that cannot happen.</p>
+<p>The asymmetry is worth holding on to. The same quantity of energy moving out of a hot body carries away less entropy than it deposits on arriving at a cold one, because each joule is entropy delivered at the temperature at which it lands, and $1/T$ is larger when $T$ is smaller. That is the entire mechanism: heat flowing downhill makes entropy, always, and equality is reached only in the limit where the two temperatures are indistinguishable - which is precisely why a reversible transfer has to pass through a continuous sequence of reservoirs rather than a direct contact.</p>
+<p>Part (d) closes the loop with something practical. The gap between the two equilibrium temperatures - 373 K against 367 K - is six kelvin, and multiplied by the combined heat capacity it becomes about 3 kJ of work that was on the table and then thrown away by simply letting the blocks touch. Every spontaneous process destroys some availability, and the entropy generated measures how much. Recognising that a hot object and a cold object constitute a fuel is the beginning of understanding why waste heat is called waste.</p>
+<p>There is a satisfying numerical detail buried in the answers worth pointing out. The reversible endpoint is lower than the spontaneous one by a little over six kelvin, and that six kelvin multiplied by the combined heat capacity of 462 J per K is almost exactly the three kilojoules quoted in part (d). The two parts of the question are therefore not independent calculations at all: the same energy deficit appears once as a temperature difference and once as available work, and seeing both at once is what turns two separate answers into one coherent picture.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: The particulate nature of matter — B.4 Thermodynamics</dd></div>
+  <div><dt>Challenge lever</dt><dd>Energy is conserved here and entropy is not, so post-contact equilibrium is fixed by one law and the direction of change by another. Every shortcut candidate might reach for - averaging the temperatures, dividing the heat transfer by one temperature - produces a negative entropy change, so the second law rejects the answer unaided.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B.4 (Thermodynamics: the first law, entropy, the second law of thermodynamics, and the direction of spontaneous change)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the B.4 bullets on entropy and the second law, with unequal masses chosen so that the naive averaged temperature yields a clearly negative total entropy change and is therefore self-refuting.</dd></div>
+  <div><dt>Verification</dt><dd>Energy conservation is verified by computing the transfer from each block separately. Both entropy changes are recomputed by numerical integration over the temperature path as an independent check on the logarithmic form, and the reversible temperature is confirmed to satisfy a zero total entropy change. The available work is recovered as the difference in internal energy between the two outcomes.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PH_HL_Topic_3_HL-paper2_q02 (similarity 0.009)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-B.4-952 (similarity 0.01)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-30</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

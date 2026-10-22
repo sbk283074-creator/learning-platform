@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL5.19-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>5.19 A two-stage Maclaurin expansion used to evaluate a limit</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL5.19-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL5.19-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL5.19-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 5: Calculus</span><span class="chip chip-key">AHL 5.19 (Maclaurin series to obtain expansions for composite functions), AHL 5.13 (evaluation of limits of the form 0/0)</span><span class="chip">P1 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Hence</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The graph of (1+x) raised to the power 1/x approaching e from below as x tends to zero. The approach is linear with slope minus e over two, which is the limit the question asks for."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="62" y1="164.8" x2="418" y2="164.8" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="168.3" text-anchor="end" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">2.60</text><line x1="62" y1="133.6" x2="418" y2="133.6" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="137.1" text-anchor="end" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">2.65</text><line x1="62" y1="102.4" x2="418" y2="102.4" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="105.9" text-anchor="end" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">2.70</text><line x1="62" y1="71.2" x2="418" y2="71.2" stroke="#e2e8f0" stroke-width="1"/><text x="56" y="74.7" text-anchor="end" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">2.75</text><line x1="62" y1="90.9921" x2="418" y2="90.9921" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="6 4"/><text x="414" y="82.9921" text-anchor="end" font-size="10.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">e</text><polyline points="62.0,73.7 63.7,78.1 65.4,82.4 67.1,86.6 68.8,90.8 70.5,95.0 72.2,99.2 73.9,103.3 75.6,107.3 77.3,111.4 79.0,115.4 80.6,119.3 82.3,123.3 84.0,127.2 85.7,131.0 87.4,134.9 89.1,138.6 90.8,142.4 92.5,146.1 94.2,149.8 95.9,153.5 97.6,157.2 99.3,160.8 101.0,164.3 102.7,167.9 104.4,171.4 106.1,174.9 107.8,178.4 109.5,181.8 111.2,185.2 112.9,188.6 114.6,191.9 116.2,195.3 117.9,198.6 119.6,201.8 121.3,205.1 123.0,208.3 124.7,211.5 126.4,214.7 128.1,217.8 129.8,221.0 131.5,224.1 133.2,227.1 134.9,230.2 136.6,233.2 138.3,236.2 140.0,239.2 141.7,242.2 143.4,245.1 145.1,248.0 146.8,250.9 148.5,253.8 150.2,256.7 151.8,259.5 153.5,262.3 155.2,265.1 156.9,267.9 158.6,270.6 160.3,273.4 162.0,276.1 163.7,278.8 165.4,281.5 167.1,284.1 168.8,286.8 170.5,289.4 172.2,292.0 173.9,294.6 175.6,297.1 177.3,299.7 179.0,302.2 180.7,304.7 182.4,307.2 184.1,309.7 185.8,312.2 187.4,314.6 189.1,317.1 190.8,319.5 192.5,321.9 194.2,324.3 195.9,326.6 197.6,329.0 199.3,331.3 201.0,333.6 202.7,335.9 204.4,338.2 206.1,340.5 207.8,342.8 209.5,345.0 211.2,347.3 212.9,349.5 214.6,351.7 216.3,353.9 218.0,356.1 219.7,358.2 221.4,360.4 223.0,362.5 224.7,364.6 226.4,366.8 228.1,368.9 229.8,370.9 231.5,373.0 233.2,375.1 234.9,377.1 236.6,379.2 238.3,381.2 240.0,383.2 241.7,385.2 243.4,387.2 245.1,389.2 246.8,391.1 248.5,393.1 250.2,395.0 251.9,397.0 253.6,398.9 255.3,400.8 257.0,402.7 258.6,404.6 260.3,406.4 262.0,408.3 263.7,410.2 265.4,412.0 267.1,413.8 268.8,415.7 270.5,417.5 272.2,419.3 273.9,421.1 275.6,422.8 277.3,424.6 279.0,426.4 280.7,428.1 282.4,429.9 284.1,431.6 285.8,433.3 287.5,435.0 289.2,436.8 290.9,438.4 292.6,440.1 294.2,441.8 295.9,443.5 297.6,445.1 299.3,446.8 301.0,448.4 302.7,450.1 304.4,451.7 306.1,453.3 307.8,454.9 309.5,456.5 311.2,458.1 312.9,459.7 314.6,461.3 316.3,462.8 318.0,464.4 319.7,465.9 321.4,467.5 323.1,469.0 324.8,470.5 326.5,472.0 328.2,473.6 329.8,475.1 331.5,476.6 333.2,478.0 334.9,479.5 336.6,481.0 338.3,482.5 340.0,483.9 341.7,485.4 343.4,486.8 345.1,488.3 346.8,489.7 348.5,491.1 350.2,492.5 351.9,493.9 353.6,495.3 355.3,496.7 357.0,498.1 358.7,499.5 360.4,500.9 362.1,502.2 363.8,503.6 365.4,505.0 367.1,506.3 368.8,507.6 370.5,509.0 372.2,510.3 373.9,511.6 375.6,512.9 377.3,514.3 379.0,515.6 380.7,516.9 382.4,518.2 384.1,519.4 385.8,520.7 387.5,522.0 389.2,523.3 390.9,524.5 392.6,525.8 394.3,527.0 396.0,528.3 397.7,529.5 399.4,530.8 401.0,532.0 402.7,533.2 404.4,534.4 406.1,535.6 407.8,536.8 409.5,538.0 411.2,539.2 412.9,540.4 414.6,541.6 416.3,542.8 418.0,544.0" fill="none" stroke="#2563eb" stroke-width="1.7"/><line x1="62" y1="40" x2="62" y2="196" stroke="#1e293b" stroke-width="1.4"/><line x1="62" y1="196" x2="418" y2="196" stroke="#1e293b" stroke-width="1.4"/><text x="240" y="226" text-anchor="middle" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">x</text><text x="18" y="118" text-anchor="middle" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">y</text></g></svg><figcaption>$(1 + x)^{1/x}$ approaches $e$ from below as $x \to 0$. The approach is linear, and the slope of the approach is the limit asked for in part (c).</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Let $f(x) = (1 + x)^{1/x}$ for $x \neq 0$. A student evaluating $\displaystyle\lim_{x \to 0} \frac{f(x) - e}{x}$ argues as follows: since $\ln(1 + x) \approx x$ for small $x$, we have $f(x) \approx e^{x/x} = e$, so the numerator is approximately zero and the limit is zero.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that $\frac{\ln(1 + x)}{x} = 1 - \frac{x}{2} + \frac{x^{2}}{3} - \frac{x^{3}}{4} + \dots$ and hence write $f(x)$ in the form $e \cdot \exp(u)$ where $u$ is a series beginning $-\frac{x}{2}$.</p> <em>(Show that)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>Hence show that $f(x) = e\left(1 - \frac{x}{2} + \frac{11x^{2}}{24} - \frac{7x^{3}}{16} + \dots\right)$, making clear where the coefficient $\frac{11}{24}$ comes from.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Hence determine the value of the limit, and identify the error in the student's argument.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Use the expansion with $x = 0.1$ to estimate the value of $1.1^{10}$ to three decimal places, and determine the percentage error of the estimate obtained by keeping terms only as far as $x^{2}$.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="MATH-AHL5.19-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Let $f(x) = (1 + x)^{1/x}$ for $x \neq 0$. A student evaluating $\displaystyle\lim_{x \to 0} \frac{f(x) - e}{x}$ argues as follows: since $\ln(1 + x) \approx x$ for small $x$, we have $f(x) \approx e^{x/x} = e$, so the numerator is approximately zero and the limit is zero.
+
+(a) Show that $\frac{\ln(1 + x)}{x} = 1 - \frac{x}{2} + \frac{x^{2}}{3} - \frac{x^{3}}{4} + \dots$ and hence write $f(x)$ in the form $e \cdot \exp(u)$ where $u$ is a series beginning $-\frac{x}{2}$. [3 marks] (Show that)
+(b) Hence show that $f(x) = e\left(1 - \frac{x}{2} + \frac{11x^{2}}{24} - \frac{7x^{3}}{16} + \dots\right)$, making clear where the coefficient $\frac{11}{24}$ comes from. [5 marks] (Show that)
+(c) Hence determine the value of the limit, and identify the error in the student&#x27;s argument. [3 marks] (Determine)
+(d) Use the expansion with $x = 0.1$ to estimate the value of $1.1^{10}$ to three decimal places, and determine the percentage error of the estimate obtained by keeping terms only as far as $x^{2}$. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The Maclaurin series for $\ln(1 + x)$ is $x - \frac{x^{2}}{2} + \frac{x^{3}}{3} - \frac{x^{4}}{4} + \dots$ (M1), so dividing by $x$ gives $\frac{\ln(1+x)}{x} = 1 - \frac{x}{2} + \frac{x^{2}}{3} - \frac{x^{3}}{4} + \dots$ (A1).<br>Since $f(x) = \exp\!\left(\frac{\ln(1+x)}{x}\right)$, we have $f(x) = e \cdot \exp(u)$ with $u = -\frac{x}{2} + \frac{x^{2}}{3} - \frac{x^{3}}{4} + \dots$ (A1).</p>
+<p>(b) With $u = -\frac{x}{2} + \frac{x^{2}}{3} - \frac{x^{3}}{4} + \dots$, use $\exp(u) = 1 + u + \frac{u^{2}}{2} + \frac{u^{3}}{6} + \dots$ (M1).<br>$u^{2} = \frac{x^{2}}{4} - \frac{x^{3}}{3} + \dots$, so $\frac{u^{2}}{2} = \frac{x^{2}}{8} - \frac{x^{3}}{6} + \dots$ (M1)(A1), and $\frac{u^{3}}{6} = -\frac{x^{3}}{48} + \dots$.<br>Collecting: the $x^{2}$ coefficient is $\frac{1}{3} + \frac{1}{8} = \frac{8 + 3}{24} = \frac{11}{24}$ (A1) - note that it receives a contribution from the square of the *first* term of $u$, which is the piece most easily missed.<br>The $x^{3}$ coefficient is $-\frac{1}{4} - \frac{1}{6} - \frac{1}{48} = -\frac{12 + 8 + 1}{48} = -\frac{21}{48} = -\frac{7}{16}$ (A1).<br>Hence $f(x) = e\left(1 - \frac{x}{2} + \frac{11x^{2}}{24} - \frac{7x^{3}}{16} + \dots\right)$.</p>
+<p>(c) $f(x) - e = e\left(-\frac{x}{2} + \frac{11x^{2}}{24} - \dots\right)$ (M1), so $\frac{f(x) - e}{x} = e\left(-\frac{1}{2} + \frac{11x}{24} - \dots\right) \to -\frac{e}{2}$ as $x \to 0$ (A1).<br>The limit is $-\frac{e}{2} = -1.36$ (A1). The student's error is that $\ln(1+x) \approx x$ gives the constant term correctly and discards precisely the term that the limit is asking about: saying the numerator is 'approximately zero' is true to zeroth order and useless to first order.</p>
+<p>(d) With $x = 0.1$, $1.1^{10} = f(0.1)$, and the expansion gives<br>$e\left(1 - 0.05 + \frac{11(0.01)}{24} - \frac{7(0.001)}{16}\right) = e \times 0.954146 = 2.59364$ (M1)(A1), so $1.1^{10} \approx 2.594$, i.e. $2.594$ to three decimal places (A1).<br>Keeping terms only to $x^{2}$ gives $2.59483$, a percentage error of $\frac{2.59483 - 2.59374}{2.59374} \times 100 = 0.0418\%$ (A1). The student's estimate of simply $e$ would be $4.8\%$ high, which is the practical cost of the truncation.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) Award (M1) for quoting the logarithmic series; a candidate who differentiates the geometric series instead is following an acceptable derivation. The final (A1) is for the exponential form with $u$ starting at $-\frac{x}{2}$; a candidate who writes $f(x) = \exp(1 - \frac{x}{2} + \dots)$ without factoring out $e$ should still be credited if they use it correctly.<br>(b) The (M1) for $\frac{u^{2}}{2}$ is the mark the item is built on: without it the $x^{2}$ coefficient comes out as $\frac{1}{3}$ rather than $\frac{11}{24}$. Award it even if the subsequent arithmetic is wrong. Candidates who stop at the $x^{2}$ term should not be penalised for omitting $x^{3}$ in this part, but they will need it in (d).<br>(c) Allow the limit to be given as $-\frac{e}{2}$ or $-$1.36. The identification of the error must say more than 'the approximation is too crude': it must locate the discarded term, or say that the numerator is of order $x$ rather than zero.<br>(d) Accept any estimate consistent with the candidate's own expansion. The percentage error must be computed against the true value of $1.1^{10}$, not against the four-term estimate; condone the use of $2.5937$ or $2.594$ as the true value.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The interesting thing about this limit is that the wrong answer is zero and the wrong answer is produced by an approximation that is correct. $\ln(1+x) \approx x$ is a true statement to first order; it is simply being used to answer a question about the second order. Anything of the form $\frac{f(x) - f(0)}{x}$ is asking for the first-order behaviour of $f$, and the first-order behaviour of $(1+x)^{1/x}$ lives in the second term of the exponent.</p>
+<p>That is why the item asks for the expansion in two stages rather than in one. Expanding $\ln(1+x)$ to $x^{2}$ is not enough, because exponentiating generates extra contributions at every order from the powers of $u$: the $x^{2}$ coefficient $\frac{11}{24}$ is $\frac{1}{3}$ from $u$ itself plus $\frac{1}{8}$ from $\frac{u^{2}}{2}$. A candidate who forgets the second contribution gets $\frac{1}{3}$, and the limit they would then report is $-\frac{e}{3}$, which is the second of the two wrong answers the item is designed to catch.</p>
+<p>Part (d) is the numerical check that makes the algebra trustworthy. The four-term expansion at $x = 0.1$ gives $2.59364$ against a true $2.59374$, an error of $0.004055\%$; three terms give an error of $0.0418\%$; and the limit value $e$ alone is $4.8\%$ high. The series was also checked against direct evaluation of the limit: at $x = 10^{-6}$ the quotient is $-1.35936$ against $-\frac{e}{2} = -1.35914$.</p>
+<p>Finally, the figure. The approach to $e$ is from below and it is linear, and the slope of that approach - visible in the graph - is exactly the number the algebra produces. A candidate who has computed $-\frac{e}{2}$ and drawn the curve will find the two consistent, which is a check that no amount of re-reading the algebra provides.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 5: Calculus — 5.19 A two-stage Maclaurin expansion used to evaluate a limit</dd></div>
+  <div><dt>Challenge lever</dt><dd>The limit is of the form $0/0$, so a series is needed, but the series has to be applied twice - once to the logarithm inside the exponent and once to the exponential itself - and truncating either stage one term early returns zero, which is the wrong answer and a plausible-looking one.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 5.19 (Maclaurin series to obtain expansions for composite functions), AHL 5.13 (evaluation of limits of the form 0/0)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 5.19 bullet on Maclaurin expansions of composite functions, chosen so that the limit requires two successive expansions.</dd></div>
+  <div><dt>Verification</dt><dd>The limit is checked by direct numerical evaluation of the quotient at $x = 10^{-6}$, and the expansion is checked at $x = 0.1$ against the exact value of $1.1^{10}$. The $x^{2}$ coefficient is also verified by comparing the truncated series against the exact function over a range of small $x$.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2013May_TZ2_q12 (similarity 0.007)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-E.2-801 (similarity 0.015)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

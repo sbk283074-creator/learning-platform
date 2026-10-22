@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A4.3-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A4.3 Choosing a decision threshold from precision, recall and the relative cost of the two error types, where accuracy favours one threshold and the application favours the other</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A4.3-901</p>
+<button type="button" class="q-done-page" data-qid="CS-A4.3-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A4.3-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A4.3 Machine learning approaches (A4.3.6 evaluation of a classification model and the choice of an operating point)</span><span class="chip">P1 · Section B</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not applicable</span><span class="chip">Calculate</span><span class="chip">State</span><span class="chip">Determine</span><span class="chip">Discuss</span></div>
+
+<figure><svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two two-by-two confusion matrices, one for each decision threshold, giving the counts of true positives, false positives, false negatives and true negatives"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="140" y="54" text-anchor="middle" font-size="10.5" fill="#1e293b">threshold 0.5</text><rect x="40" y="70" width="100" height="68" fill="#dcfce7" stroke="#1e293b" stroke-width="1" rx="2"/><text x="90" y="100" text-anchor="middle" font-size="16" fill="#334155">80</text><text x="90" y="122" text-anchor="middle" font-size="8.5" fill="#334155">correctly flagged</text><rect x="145" y="70" width="100" height="68" fill="#fee2e2" stroke="#1e293b" stroke-width="1" rx="2"/><text x="195" y="100" text-anchor="middle" font-size="16" fill="#334155">20</text><text x="195" y="122" text-anchor="middle" font-size="8.5" fill="#334155">wrongly flagged</text><rect x="40" y="144" width="100" height="68" fill="#fee2e2" stroke="#1e293b" stroke-width="1" rx="2"/><text x="90" y="174" text-anchor="middle" font-size="16" fill="#334155">20</text><text x="90" y="196" text-anchor="middle" font-size="8.5" fill="#334155">missed</text><rect x="145" y="144" width="100" height="68" fill="#dcfce7" stroke="#1e293b" stroke-width="1" rx="2"/><text x="195" y="174" text-anchor="middle" font-size="16" fill="#334155">80</text><text x="195" y="196" text-anchor="middle" font-size="8.5" fill="#334155">correctly cleared</text><text x="490" y="54" text-anchor="middle" font-size="10.5" fill="#1e293b">threshold 0.8</text><rect x="390" y="70" width="100" height="68" fill="#dcfce7" stroke="#1e293b" stroke-width="1" rx="2"/><text x="440" y="100" text-anchor="middle" font-size="16" fill="#334155">50</text><text x="440" y="122" text-anchor="middle" font-size="8.5" fill="#334155">correctly flagged</text><rect x="495" y="70" width="100" height="68" fill="#fee2e2" stroke="#1e293b" stroke-width="1" rx="2"/><text x="545" y="100" text-anchor="middle" font-size="16" fill="#334155">5</text><text x="545" y="122" text-anchor="middle" font-size="8.5" fill="#334155">wrongly flagged</text><rect x="390" y="144" width="100" height="68" fill="#fee2e2" stroke="#1e293b" stroke-width="1" rx="2"/><text x="440" y="174" text-anchor="middle" font-size="16" fill="#334155">50</text><text x="440" y="196" text-anchor="middle" font-size="8.5" fill="#334155">missed</text><rect x="495" y="144" width="100" height="68" fill="#dcfce7" stroke="#1e293b" stroke-width="1" rx="2"/><text x="545" y="174" text-anchor="middle" font-size="16" fill="#334155">95</text><text x="545" y="196" text-anchor="middle" font-size="8.5" fill="#334155">correctly cleared</text><text x="40" y="232" text-anchor="start" font-size="10" fill="#334155">of 200 cases, 100 are genuinely positive and 100 genuinely negative</text><text x="40" y="252" text-anchor="start" font-size="10" fill="#334155">top row: flagged by the model; bottom row: not flagged</text></g></svg><figcaption>The confusion matrix at each of the two thresholds. The counts are the data for the whole item.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A classifier is used to flag components for inspection. It produces a score between 0 and 1, and a component is flagged when its score exceeds a threshold. The model was evaluated on a test set of 200 components, of which 100 were genuinely faulty and 100 were sound. The figure gives the confusion matrix at each of two thresholds that the engineering team is choosing between.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Using the counts in the figure, calculate the accuracy, the precision and the recall of the classifier at each of the two thresholds.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>State which threshold gives the higher accuracy and which gives the higher precision, and comment on whether the two rankings agree.</p> <em>(State)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>A false alarm costs the business 10 units and a missed fault costs 1 unit. Determine the total cost incurred at each threshold and hence determine which threshold should be deployed on this cost model.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>The costs are then revised: a missed fault is revalued at 50 units because a faulty component reaching a customer triggers a recall, while a false alarm stays at 1 unit. Discuss whether the deployment decision changes, and discuss whether accuracy was ever the right criterion.</p> <em>(Discuss)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="14" data-ai-ref="CS-A4.3-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A classifier is used to flag components for inspection. It produces a score between 0 and 1, and a component is flagged when its score exceeds a threshold. The model was evaluated on a test set of 200 components, of which 100 were genuinely faulty and 100 were sound. The figure gives the confusion matrix at each of two thresholds that the engineering team is choosing between.
+
+(a) Using the counts in the figure, calculate the accuracy, the precision and the recall of the classifier at each of the two thresholds. [4 marks] (Calculate)
+(b) State which threshold gives the higher accuracy and which gives the higher precision, and comment on whether the two rankings agree. [3 marks] (State)
+(c) A false alarm costs the business 10 units and a missed fault costs 1 unit. Determine the total cost incurred at each threshold and hence determine which threshold should be deployed on this cost model. [4 marks] (Determine)
+(d) The costs are then revised: a missed fault is revalued at 50 units because a faulty component reaching a customer triggers a recall, while a false alarm stays at 1 unit. Discuss whether the deployment decision changes, and discuss whether accuracy was ever the right criterion. [3 marks] (Discuss)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> At threshold 0.5: accuracy is $\frac{80 + 80}{200} = 0.8$ (A1), precision is $\frac{80}{80 + 20} = 0.8$ (A1) and recall is $\frac{80}{80 + 20} = 0.8$ (A1). At threshold 0.8: accuracy is $\frac{50 + 95}{200} = 0.725$, precision is $\frac{50}{50 + 5} = 0.909091$ and recall is $\frac{50}{50 + 50} = 0.5$ (A1).</p>
+<p><strong>(b)</strong> Threshold 0.5 gives the higher accuracy, $0.8$ against $0.725$ (A1), while threshold 0.8 gives the higher precision, $0.9091$ against $0.8$ (A1). The rankings disagree, because raising the threshold cuts the false positives sharply and the false negatives grow by more than the false positives fall, so the two measures move in opposite directions (A1).</p>
+<p><strong>(c)</strong> At threshold 0.5 the cost is $20 \times 10 + 20 \times 1 = 220$ units (M1)(A1). At threshold 0.8 it is $5 \times 10 + 50 \times 1 = 100$ units (A1). Threshold 0.8 is therefore the cheaper deployment on this cost model, by a factor of 2.2 (A1), even though it has the lower accuracy.</p>
+<p><strong>(d)</strong> With the revised costs, threshold 0.5 costs $20 \times 1 + 20 \times 50 = 1020$ units and threshold 0.8 costs $5 \times 1 + 50 \times 50 = 2505$ units (A1), so the decision reverses and threshold 0.5 should now be deployed (A1). Accuracy was never the right criterion: it adds false positives and false negatives with equal weight, which is a claim about the world — that the two errors matter equally — that the business never made and that changed completely between parts (c) and (d) (A1). The correct criterion is the expected cost under the actual weights, or equivalently the recall and precision the application requires.</p>
+<p>Two further quantities are worth recording because the business is likely to ask for them. At threshold 0.5 the model flags $80 + 20$ of the 200 components, so $50$ per cent of the production is inspected; at threshold 0.8 it flags $50 + 5$, so $27.5$ per cent is inspected. If inspection capacity is limited, that difference may matter more than either cost model, and it is a constraint rather than a preference: a threshold whose flagged volume cannot be inspected is not deployable whatever the arithmetic says.</p>
+<p>The F-measure is the conventional single-number summary when precision and recall both matter, and it is worth stating why the item does not use it: the F-measure weights the two errors equally, which is the same unsupported assumption that accuracy makes. It is a better default than accuracy, because it ignores the true negatives that inflate accuracy on an imbalanced set, but it is still not a substitute for the costs.</p>
+<p>Two cautions belong with the answer to (d). The first is that the unit costs are themselves estimates, so the decision ought to be tested for sensitivity rather than taken at face value; it is a short calculation to find the ratio of the two costs at which the ranking reverses, and if that ratio lies inside the plausible range then the deployment choice is really being made by whoever set the numbers. The second is that restricting the choice to two pre-selected thresholds is itself artificial. The score is continuous, so once a cost model has been agreed the principled move is to sweep the threshold and take the minimum of the expected cost curve, evaluated on a validation set that is distinct from the one which produced the confusion matrices in the stem. Selecting an operating point by inspecting a single metric is what made accuracy misleading in (a), and narrowing the search to two candidates repeats the same mistake in a quieter form.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award one mark for the three quantities at threshold 0.5 and one for the three at threshold 0.8; a candidate who confuses the denominators of precision and recall has made the single most common error in this topic and should lose the accuracy mark once only, with follow-through.</p>
+<p>In (b) the comment mark is for noticing the inversion. A candidate who reports both rankings without comment earns two of the three.</p>
+<p>In (c) require the cost arithmetic to be shown; a candidate who reasons qualitatively about 'fewer false alarms' without computing earns the conclusion mark but not the calculation marks.</p>
+<p>In (d) both parts are needed: the reversal and the point about accuracy. A candidate who says 'accuracy is always misleading' overstates the case — accuracy is a perfectly good criterion when the two errors genuinely cost the same — and should be credited for the reversal only.</p>
+<p>Candidates frequently confuse the denominators of precision and recall, quoting precision as the fraction of genuinely faulty components that were flagged — which is recall. A useful way to mark this is to require the denominator to be named in words: precision is the fraction of *flagged* components that are faulty, recall is the fraction of *faulty* components that were flagged.</p>
+<p>In (d) a candidate may observe that the revision makes the two classes symmetric with part (c): first false alarms dominate, then misses dominate. Credit this as evidence the mechanism is understood. Do not credit a candidate who concludes that no threshold can be chosen at all; the costs determine a choice in both cases.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A classifier does not make decisions; it produces a score, and something else turns the score into a decision. That something is the threshold, and it is a free parameter of the deployment rather than a property of the model. Every threshold traces out a different point on the same underlying curve: lowering it increases recall at the price of precision, raising it does the reverse. Reporting 'the accuracy of the model' without naming the threshold is therefore incomplete, and comparing two models at their own favourite thresholds is meaningless.</p>
+<p>What selects the point is the cost of the two errors, and that comes from the application. Here the two cost models disagree with each other, and both disagree with accuracy, so any answer that does not begin by asking what a mistake costs has skipped the only question that matters. The arithmetic is trivial — a weighted sum of two cells of the confusion matrix — and the difficulty is entirely in knowing which cells to weight.</p>
+<p>One further caution worth carrying: with 100 positives and 100 negatives this test set is balanced, and accuracy is at least interpretable. On a set with 1 per cent positives a model that flags nothing scores 99 per cent accuracy while detecting nothing at all. That is the same lesson in a sharper form: a single number that averages over both error types hides exactly the information the decision needs.</p>
+<p>The invertibility of the decision is the point that generalises. Nothing about the model changed between parts (c) and (d): the same classifier produced the same scores, and the same two confusion matrices describe it. What changed is a fact about the world — how much a mistake costs — and the correct operating point moved with it. Any evaluation practice that reports a quality figure for a model without reporting the operating point and the error costs is therefore reporting half of what a deployment decision needs.</p>
+<p>This also explains why the threshold belongs to the deployment and not to the training process. A model is trained to produce a well-calibrated score; the threshold is chosen afterwards, against the costs, and re-chosen whenever those costs change. Keeping the two separate is what allows the second change to be made without retraining anything.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A4.3 Choosing a decision threshold from precision, recall and the relative cost of the two error types, where accuracy favours one threshold and the application favours the other</dd></div>
+  <div><dt>Challenge lever</dt><dd>Accuracy, precision and recall all change with the threshold, and they move in different directions. Accuracy prefers the lower threshold; a cost model in which a false alarm is expensive prefers the higher one; and a cost model in which a missed case is expensive prefers the lower one again. Accuracy is not the criterion in either case.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A4.3 Machine learning approaches (A4.3.6 evaluation of a classification model and the choice of an operating point)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>Every rate was recomputed from the row and column totals of the confusion matrices rather than from the four cell counts, and each cost total was recomputed by expanding the weighted sum term by term.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>no shared 5-grams with the 12,796-question corpus (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-A4.3-701 (similarity 0.012)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

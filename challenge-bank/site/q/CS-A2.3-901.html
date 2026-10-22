@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A2.3-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A2.3 Stop-and-wait throughput on a link whose propagation delay dominates the frame transmission time, and the minimum window size a sliding-window protocol needs to keep such a link fully utilised</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A2.3-901</p>
+<button type="button" class="q-done-page" data-qid="CS-A2.3-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A2.3-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A2.3 Data transmissions</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Explain</span><span class="chip">Show that</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A stop-and-wait timing diagram. A sender is drawn at the left and a receiver at the right, with time running to the right. A frame leaves the sender, travels for twenty milliseconds, arrives at the receiver, and an acknowledgement travels back for another twenty milliseconds. The frame occupies only one millisecond of the link, so the sender is idle for the remaining forty milliseconds of the cycle."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="60" y="34" text-anchor="middle" font-size="11" fill="#1e3a8a">sender</text><text x="410" y="34" text-anchor="end" font-size="11" fill="#7f1d1d">receiver</text><line x1="60" y1="60" x2="60" y2="200" stroke="#334155" stroke-width="1.4"/><line x1="410" y1="60" x2="410" y2="200" stroke="#334155" stroke-width="1.4"/><rect x="60" y="80" width="9" height="16" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.1" rx="2"/><text x="64" y="74" text-anchor="start" font-size="9.5" fill="#1d4ed8">frame 1000 bits</text><line x1="69" y1="88" x2="410" y2="130" stroke="#2563eb" stroke-width="1.4"/><polygon points="402,124 410,131 400,136" fill="#2563eb"/><text x="240" y="104" text-anchor="middle" font-size="10" fill="#2563eb">propagation 20 ms</text><rect x="401" y="150" width="9" height="12" fill="#dc2626" stroke="#b91c1c" stroke-width="1.1" rx="2"/><line x1="401" y1="156" x2="69" y2="156" stroke="#dc2626" stroke-width="1.4"/><polygon points="77,150 69,156 77,162" fill="#dc2626"/><text x="240" y="178" text-anchor="middle" font-size="10" fill="#b91c1c">acknowledgement, propagation 20 ms</text><rect x="69" y="196" width="332" height="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9" rx="2"/><text x="235" y="207" text-anchor="middle" font-size="10" fill="#475569">sender idle: 40 ms of the 41.1 ms cycle</text><text x="60" y="232" text-anchor="middle" font-size="10.5" fill="#0f172a">cycle = 1.0 + 20 + 0.1 + 20 = 41.1 ms</text></g></svg><figcaption>One stop-and-wait cycle. The frame occupies the link for one millisecond out of a cycle of forty-one point one milliseconds, so the efficiency of the protocol is the ratio of those two numbers and not the transmission rate of the link.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A data link transmits frames of $1000$ bits at a rate of $R = 1.00 \times 10^{6}$ bits per second. The one-way propagation delay is $20\ \mathrm{ms}$. Acknowledgements are $100$ bits long and are transmitted at the same rate, and the receiver sends an acknowledgement as soon as a frame arrives intact. The sender uses stop-and-wait: it sends one frame and sends nothing further until that frame is acknowledged.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Calculate the transmission time of a frame, the transmission time of an acknowledgement, and the total time for one successful stop-and-wait cycle.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the efficiency of the protocol and the throughput actually achieved, and state the throughput as a percentage of the transmission rate.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>A student calculates the throughput as the frame length divided by the sum of the frame and acknowledgement transmission times, obtaining $9.09 \times 10^{5}$ bits per second. Explain the error, and quantify the overestimate as a factor.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the smallest window size, in frames, for which a sliding-window protocol would keep the link fully utilised, and calculate the throughput obtained with a window of $25$ frames.</p> <em>(Determine)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>Frames are corrupted with probability $0.01$, and a corrupted frame is retransmitted. Calculate the expected number of transmissions per frame and the resulting throughput.</p> <em>(Calculate)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-A2.3-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A data link transmits frames of $1000$ bits at a rate of $R = 1.00 \times 10^{6}$ bits per second. The one-way propagation delay is $20\ \mathrm{ms}$. Acknowledgements are $100$ bits long and are transmitted at the same rate, and the receiver sends an acknowledgement as soon as a frame arrives intact. The sender uses stop-and-wait: it sends one frame and sends nothing further until that frame is acknowledged.
+
+(a) Calculate the transmission time of a frame, the transmission time of an acknowledgement, and the total time for one successful stop-and-wait cycle. [3 marks] (Calculate)
+(b) Determine the efficiency of the protocol and the throughput actually achieved, and state the throughput as a percentage of the transmission rate. [4 marks] (Determine)
+(c) A student calculates the throughput as the frame length divided by the sum of the frame and acknowledgement transmission times, obtaining $9.09 \times 10^{5}$ bits per second. Explain the error, and quantify the overestimate as a factor. [4 marks] (Explain)
+(d) Determine the smallest window size, in frames, for which a sliding-window protocol would keep the link fully utilised, and calculate the throughput obtained with a window of $25$ frames. [3 marks] (Determine)
+(e) Frames are corrupted with probability $0.01$, and a corrupted frame is retransmitted. Calculate the expected number of transmissions per frame and the resulting throughput. [2 marks] (Calculate)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong></p>
+<p>$$t_{\mathrm{frame}} = \frac{1000}{1.00 \times 10^{6}} = 1.0\ \mathrm{ms} \quad\text{(M1)(A1)}$$</p>
+<p>$$t_{\mathrm{ack}} = \frac{100}{1.00 \times 10^{6}} = 0.1\ \mathrm{ms} \quad\text{(A1)}.$$</p>
+<p>One successful cycle is: transmit the frame, wait for the propagation delay, receive the acknowledgement after its own transmission time and the return propagation delay, that is</p>
+<p>$$t_{\mathrm{cycle}} = 1.0 + 20 + 0.1 + 20 = 41.1\ \mathrm{ms} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (b).</strong> The efficiency is the fraction of the cycle during which the link carries useful data:</p>
+<p>$$\eta = \frac{t_{\mathrm{frame}}}{t_{\mathrm{cycle}}} = \frac{1.0}{41.1} = 0.0243 \quad\text{(M1)(A1)},$$</p>
+<p>so the throughput is</p>
+<p>$$\eta R = 0.0243 \times 1.00 \times 10^{6} = 2.43 \times 10^{4}\ \mathrm{bits\,s^{-1}} \quad\text{(A1)},$$</p>
+<p>which is $2.43$ per cent of the transmission rate <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> The student's denominator is $1.0 + 0.1 = 1.1\ \mathrm{ms}$, which contains both transmission times and neither propagation delay <strong>(M1)</strong>. The error is the assumption that the cycle is bounded by how long the link is busy, when on this link it is bounded by how long the signal takes to arrive: the propagation delay is twenty times the frame transmission time <strong>(A1)</strong>. The student's throughput is</p>
+<p>$$\frac{1000}{0.0011} = 9.09 \times 10^{5}\ \mathrm{bits\,s^{-1}} \quad\text{(A1)},$$</p>
+<p>and the overestimate is</p>
+<p>$$\frac{9.09 \times 10^{5}}{2.43 \times 10^{4}} = 37.4 \quad\text{(A1)}.$$</p>
+<p>The link rate is the ceiling on the throughput and, on this link, it is not close to being the limit: the protocol is.</p>
+<p><strong>Part (d).</strong> A sliding window keeps the link busy provided the window holds at least as many frames as the round trip can carry, that is</p>
+<p>$$W \geq \frac{t_{\mathrm{frame}} + 2t_{\mathrm{p}} + t_{\mathrm{ack}}}{t_{\mathrm{frame}}} = \frac{41.1}{1.0} = 41.1 \quad\text{(M1)},$$</p>
+<p>so the smallest whole number of frames is $42$ <strong>(A1)</strong>. With a window of $25$ frames the throughput is limited by the window rather than by the round trip:</p>
+<p>$$\frac{25 \times 1000}{0.0411} = 6.08 \times 10^{5}\ \mathrm{bits\,s^{-1}} \quad\text{(M1)(A1)},$$</p>
+<p>which is $60.8$ per cent of the transmission rate. With $42$ frames the figure would be $1.02 \times 10^{6}$ bits per second, which the link cannot exceed, so the link is saturated.</p>
+<p><strong>Part (e).</strong> The expected number of transmissions per frame is</p>
+<p>$$\frac{1}{1 - 0.01} = 1.0101 \quad\text{(M1)(A1)},$$</p>
+<p>so the throughput falls by the same factor:</p>
+<p>$$2.43 \times 10^{4} \times (1 - 0.01) = 2.41 \times 10^{4}\ \mathrm{bits\,s^{-1}} \quad\text{(A1)}.$$</p>
+<p>The factor $1/(1-p)$ is the mean of a geometric distribution: each transmission succeeds with probability $0.99$ independently of the others, so the expected number of attempts is the sum of the series $1 + p + p^2 + \dots$. It is worth stating the independence assumption, because it is what makes the closed form available; a channel whose errors are bursty rather than independent has no such simple answer, and the honest response to it is to measure rather than to compute.</p>
+<p>A check on the whole item is that the three throughputs computed, $2.43 \times 10^{4}$, $9.09 \times 10^{5}$ and $6.08 \times 10^{5}$, must stand in the order implied by the cycle times $41.1\ \mathrm{ms}$, $1.1\ \mathrm{ms}$ and $25/41.1$ of a cycle per frame respectively; any answer in which the stop-and-wait figure exceeds the sliding-window figure has inverted a ratio somewhere.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1)(A1) for $1.0$ ms; (A1) for $0.1$ ms; (M1)(A1) for $41.1$ ms. Accept $41$ ms if the acknowledgement transmission time is omitted, with the method mark only.</p>
+<p><strong>(b)</strong> (M1)(A1) for $0.0243$; (A1) for $2.43 \times 10^{4}$ bits per second; (A1) for $2.43$ per cent. Accept $24.3$ kilobits per second.</p>
+<p><strong>(c)</strong> (M1) for identifying the omitted propagation delays; (A1) for the statement that the propagation delay dominates the transmission time; (A1) for $9.09 \times 10^{5}$; (A1) for the factor $37.4$. Accept $37$ or $41$. The discriminating answer says that the student has confused the time the link is busy with the time the protocol takes; a candidate who says only that the student forgot the propagation delay has named the omission without explaining why it dominates.</p>
+<p><strong>(d)</strong> (M1) for the window condition; (A1) for $42$; (M1)(A1) for $6.08 \times 10^{5}$ bits per second. Accept a candidate who writes $41$ frames as the threshold and $42$ as the smallest sufficient window, and award the last two marks for any figure consistent with the candidate's own window size and cycle time.</p>
+<p><strong>(e)</strong> (M1)(A1) for $1.0101$; (A1) for $2.41 \times 10^{4}$ bits per second. Accept $24.1$ kilobits per second. Do not require the geometric-series derivation; the closed form is enough, and a candidate who multiplies by $0.99$ rather than by $1/1.01$ has the right idea and earns the method mark.</p>
+<p>Throughout, accept three significant figures and award follow-through marks in later parts for arithmetic consistent with a candidate's own cycle time. The item is deliberately built so that the largest numbers a candidate can compute from the transmission rate alone are the wrong ones, so an answer that never mentions the propagation delay has not engaged with the question however correct its arithmetic is.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Three timescales govern a data link: the time to put a frame on the wire, the time for a bit to reach the other end, and the time to hear back. On a fast link over a long path the first is negligible and the second two dominate, and every protocol whose sender waits for an acknowledgement before sending again is then bounded by the path rather than by the link. This item puts all three numbers in front of the candidate: one millisecond to transmit, twenty milliseconds each way, and a tenth of a millisecond for the acknowledgement.</p>
+<p>The stop-and-wait cycle is $41.1$ milliseconds, of which the link carries useful data for one. The efficiency is therefore $1/41.1$, about $2.4$ per cent, and a one megabit per second link delivers twenty-four kilobits per second. The counter intuitive part is not the arithmetic but the interpretation: the transmission rate is a ceiling, not a target, and on this link it is nowhere near binding. Buying a faster link would not help, because the frame would simply be transmitted in an even smaller fraction of an unchanged cycle.</p>
+<p>The error the item is built around is the natural one of dividing the frame length by the time the link is busy. That gives $1/(1.0 + 0.1)$ and a throughput of $909$ kilobits per second, an overestimate by a factor of $37$. The error is invisible in the student's own working, because nothing in the calculation looks wrong; it becomes visible only when the cycle is drawn, where forty of the forty-one milliseconds are empty wire.</p>
+<p>The sliding-window part turns the same arithmetic around. To keep the link busy the sender must have enough frames in flight to cover the round trip, which means a window of at least $41.1$ frames, so $42$ in whole frames. A window of $25$ gives $60.8$ per cent of the link rate, and the threshold window is the point at which the protocol stops being the limit. The quantity $R$ times the round trip, forty-one thousand bits or forty-one frames, is the amount of data the path can hold, and it is the reason a window smaller than that cannot saturate a link however fast the link is.</p>
+<p>The final part adds the retransmission cost, which is small here: a one per cent frame error rate multiplies the expected transmissions by $1.0101$ and costs one per cent of the throughput. That is worth computing precisely because it shows that on a path-dominated link the error rate is almost irrelevant compared with the path itself, which is the opposite of the intuition that reliability is the main cost on a slow link.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A2.3 Stop-and-wait throughput on a link whose propagation delay dominates the frame transmission time, and the minimum window size a sliding-window protocol needs to keep such a link fully utilised</dd></div>
+  <div><dt>Challenge lever</dt><dd>The link runs at one megabit per second and the frame is one thousand bits, so the transmission time is one millisecond against a forty millisecond round trip. Every number a candidate can compute from the transmission rate alone is wrong by a factor of about forty-one, and the item is built so that the wrong answer is not obviously wrong: one megabit per second is the number on the contract. The window part then asks for the number of frames that must be in flight before the link is saturated, which is the round trip divided by the frame time, and the same domination decides it.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A2.3 Data transmissions</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The stop-and-wait cycle, the efficiency and the window threshold are standard; the item is built around the propagation-free throughput in part (c).</dd></div>
+  <div><dt>Verification</dt><dd>all six timescales computed from the stated frame length, rate, acknowledgement length and propagation delay and asserted; the two throughputs and their ratio are asserted as well</dd></div>
+  <div><dt>Nearest bank match</dt><dd>AI-CS-V013 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-B.5-901 (similarity 0.003)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-20</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

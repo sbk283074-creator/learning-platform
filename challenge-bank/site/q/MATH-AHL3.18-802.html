@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.18-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>3.18 Three planes whose normals are coplanar at exactly one value of a parameter, at which the unique point of intersection becomes a line</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.18-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.18-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.18-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">AHL 3.18 (intersections of three planes) with AHL 1.16 (solutions of systems of linear equations) and AHL 3.17 (vector equation of a line)</span><span class="chip">P1 · Section B</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Find</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two planes meeting in a line, with a third plane drawn as a dashed outline passing through the same line. At the exceptional value of the parameter the third plane contains the whole line of intersection of the first two, so the three planes share infinitely many points instead of one."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><polygon points="54,58 232,34 292,124 114,158" fill="#dbeafe" fill-opacity="0.75" stroke="#2563eb" stroke-width="1.4"/><polygon points="300,44 424,86 372,182 248,140" fill="#fef9c3" fill-opacity="0.7" stroke="#ca8a04" stroke-width="1.4"/><polygon points="70,168 250,150 300,214 120,232" fill="#dcfce7" fill-opacity="0.6" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="6 4"/><line x1="150" y1="96" x2="268" y2="176" stroke="#dc2626" stroke-width="2"/><circle cx="150" cy="96" r="3.2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="120" y="88" text-anchor="start" font-size="10.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">Π₁ ∩ Π₂</text><text x="84" y="74" text-anchor="middle" font-size="10.5" fill="#1e40af" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">Π₁</text><text x="392" y="108" text-anchor="middle" font-size="10.5" fill="#a16207" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">Π₂</text><text x="150" y="226" text-anchor="middle" font-size="10.5" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">Π₃, containing the same line when k = 0</text></g></svg><figcaption>At $k = 0$ the plane $\Pi_3$ contains the whole line in which $\Pi_1$ and $\Pi_2$ meet, so the three planes share a line rather than a point.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Three planes are given by<br>$\Pi_1: x + 2y - z = 3$, $\Pi_2: 2x - y + 3z = 1$, $\Pi_3: x + ky + z = 1 + k$,<br>where $k$ is a real parameter. A student solves the system by elimination, reaches the equation $kz = 0$, divides by $k$, and concludes that the three planes always meet at the single point $(1, 1, 0)$.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the determinant of the matrix of the three normal vectors is $-5k$, and hence state what must be checked separately before any conclusion about $k = 0$ is drawn.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the unique point common to the three planes when $k \neq 0$, and explain precisely where the student's division by $k$ is valid.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>For $k = 0$, find a vector equation of the set of points common to all three planes, and verify that every point of it satisfies all three equations.</p> <em>(Find)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine the shortest distance from the origin to the line found in (c), giving your answer in the form $\sqrt{n}$ where $n$ is an integer.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="16" data-ai-ref="MATH-AHL3.18-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Three planes are given by
+$\Pi_1: x + 2y - z = 3$, $\Pi_2: 2x - y + 3z = 1$, $\Pi_3: x + ky + z = 1 + k$,
+where $k$ is a real parameter. A student solves the system by elimination, reaches the equation $kz = 0$, divides by $k$, and concludes that the three planes always meet at the single point $(1, 1, 0)$.
+
+(a) Show that the determinant of the matrix of the three normal vectors is $-5k$, and hence state what must be checked separately before any conclusion about $k = 0$ is drawn. [4 marks] (Show that)
+(b) Determine the unique point common to the three planes when $k \neq 0$, and explain precisely where the student&#x27;s division by $k$ is valid. [4 marks] (Determine)
+(c) For $k = 0$, find a vector equation of the set of points common to all three planes, and verify that every point of it satisfies all three equations. [4 marks] (Find)
+(d) Determine the shortest distance from the origin to the line found in (c), giving your answer in the form $\sqrt{n}$ where $n$ is an integer. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p>(a) The matrix of normals has rows $(1, 2, -1)$, $(2, -1, 3)$ and $(1, k, 1)$ (M1), so<br>$\det = 1\bigl((-1)(1) - 3k\bigr) - 2\bigl((2)(1) - (3)(1)\bigr) + (-1)\bigl(2k - (-1)(1)\bigr)$ (M1)<br>$= (-1 - 3k) - 2(-1) - (2k + 1) = -5k$ (A1).<br>The determinant vanishes only at $k = 0$, so for every other $k$ the three planes meet in a single point, and $k = 0$ must be treated on its own because there the system is either inconsistent or underdetermined and no elimination step can distinguish the two (A1).</p>
+<p>(b) From $\Pi_1$, $x = 3 - 2y + z$ (M1). Substituting into $\Pi_2$:<br>$2(3 - 2y + z) - y + 3z = 1 \Rightarrow 6 - 5y + 5z = 1 \Rightarrow y - z = 1$ (A1), so $y = z + 1$ and $x = 3 - 2(z + 1) + z = 1 - z$.<br>Substituting into $\Pi_3$: $(1 - z) + k(z + 1) + z = 1 + k \Rightarrow 1 + kz + k = 1 + k \Rightarrow kz = 0$ (A1).<br>The division by $k$ is valid only when $k \neq 0$, and it gives $z = 0$, hence $y = 1$ and $x = 1$: the unique point is $(1, 1, 0)$ (A1). At $k = 0$ the equation $kz = 0$ is satisfied by every $z$ and carries no information, which is exactly why the student's conclusion fails at that one value.</p>
+<p>(c) With $k = 0$ the third plane is $x + z = 1$. The first two give, as above, $y = z + 1$ and $x = 1 - z$ (M1); writing $z = t$ gives<br>$\mathbf{r} = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}$, $t \in \mathbb{R}$ (A1).<br>Verification: for any $t$, $\Pi_1$ gives $(1 - t) + 2(1 + t) - t = 3$ and $\Pi_2$ gives $2(1 - t) - (1 + t) + 3t = 1$ (A1), both identically true; and $\Pi_3$ gives $(1 - t) + t = 1$, also identically true (A1). The whole line therefore lies in all three planes, and the system is underdetermined rather than inconsistent.</p>
+<p>(d) For a line $\mathbf{r} = \mathbf{p} + t\mathbf{d}$, the distance from the origin is $\frac{|\mathbf{d} \times \mathbf{p}|}{|\mathbf{d}|}$ (M1).<br>$\mathbf{d} \times \mathbf{p} = \begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix} \times \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} = \begin{pmatrix} -1 \\ 1 \\ -2 \end{pmatrix}$ (A1), with magnitude $\sqrt{1 + 1 + 4} = \sqrt{6}$ (A1).<br>Since $|\mathbf{d}| = \sqrt{3}$, the distance is $\frac{\sqrt{6}}{\sqrt{3}} = \sqrt{2}$ (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) Award (M1) for assembling the matrix and (M1) for expanding it; a candidate who computes the scalar triple product $\mathbf{n}_1 \cdot (\mathbf{n}_2 \times \mathbf{n}_3)$ instead is following an equivalent route and must be credited. The final (A1) is for saying that $k = 0$ needs separate treatment, not for naming either outcome.<br>(b) The (A1) for $kz = 0$ is the pivot of the item. A candidate who reaches it and then divides by $k$ with no comment cannot receive the final (A1), because the qualification is precisely what is being examined. Allow the point to be found by any elimination order.<br>(c) Accept any correct parametrisation of the line, including one with a different point or a scalar multiple of the direction vector. The verification must be substantive: substituting one value of $t$ is not a verification of a line, and candidates who do only that should receive at most one of the last two marks.<br>(d) Award (M1) for the formula; a candidate who instead minimises $|(1, 1, 0) + t(-1, 1, 1)|$ by differentiating the squared distance is following a perfectly good alternative and reaches $\sqrt{2}$ the same way. The answer must be given as $\sqrt{2}$ and not as a decimal.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is a lesson about one algebraic step. Eliminating three equations in three unknowns produces $kz = 0$, and every instinct a student has says divide by $k$ and move on. For $k \neq 0$ that instinct is right, and it is right for all but one value of the parameter - which is exactly the situation in which an unchecked step does the most damage, because the candidate gets the right answer for every case they test.</p>
+<p>What makes $k = 0$ worth a question is that the degeneracy is the interesting one. When three normals are coplanar the system either has no solution or infinitely many, and the two look identical from inside the elimination: both produce a row of zeros. Distinguishing them requires going back to the planes. Here the third plane at $k = 0$ is $x + z = 1$, and the line in which $\Pi_1$ and $\Pi_2$ meet satisfies $x + z = 1$ identically, so the plane contains that line and the solution set is the line. A neighbouring choice of the constant - say $x + z = 4$ - would have produced three parallel pairwise intersections and no common point at all. Both are $k = 0$ degeneracies, and only the geometry can tell them apart.</p>
+<p>The point $(1, 1, 0)$ is worth a moment's thought. It lies on the line, so it is a correct answer to 'where do the planes meet' for every $k$; it is simply not the whole answer when $k = 0$. That is why part (b) asks the candidate to say where the division is valid rather than merely to perform it - the question is not whether they can solve the system but whether they know what their own step assumed.</p>
+<p>Part (d) is there because a line obtained from a degenerate system is easy to write down and forget. Computing the distance from the origin forces the candidate to use the line they have just found, and the answer $\sqrt{2}$ is a clean check on it: a wrong direction vector or a wrong point will almost never produce a surd that simplifies.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — 3.18 Three planes whose normals are coplanar at exactly one value of a parameter, at which the unique point of intersection becomes a line</dd></div>
+  <div><dt>Challenge lever</dt><dd>The determinant of the three normals vanishes at one value of a parameter and nowhere else, so the candidate has to find that value, decide what kind of degeneracy it produces, and only then solve - and the degeneracy here is the one that produces infinitely many solutions rather than none, which is the case that textbooks tend to show only in passing.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 3.18 (intersections of three planes) with AHL 1.16 (solutions of systems of linear equations) and AHL 3.17 (vector equation of a line)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Original. Built from the AHL 3.18 bullet on intersections of three planes, with the parameter placed so that the determinant vanishes once and the degeneracy is the underdetermined one.</dd></div>
+  <div><dt>Verification</dt><dd>The solution line is checked by substituting five values of the parameter into all three plane equations; the unique point is checked against all three with $k = 2$; and the distance is recomputed two ways, from the cross-product formula and by minimising the squared distance from the origin to a general point of the line.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2013Nov_TZ0_q09 (similarity 0.025)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.18-202 (similarity 0.024)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-09-29</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

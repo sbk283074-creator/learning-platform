@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL5.8-955 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Local maximum and minimum points: using the second derivative to locate a point of inflection, and using the inflection to fix a parameter before any stationary point has been found</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL5.8-955</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL5.8-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL5.8-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 5: Calculus</span><span class="chip chip-key">AHL 5.8 Local maximum and minimum points.</span><span class="chip">P1 · Section A</span><span class="chip">6 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Find</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 680 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The cubic curve with the given point marked"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="42" y1="338" x2="638" y2="338" stroke="#1e293b" stroke-width="1.4"/><line x1="42" y1="338" x2="42" y2="42" stroke="#1e293b" stroke-width="1.4"/><polyline points="42.0,824.0 45.5,794.2 49.0,765.1 52.5,736.8 56.0,709.3 59.5,682.5 63.0,656.6 66.5,631.3 70.0,606.8 73.6,583.1 77.1,560.0 80.6,537.7 84.1,516.0 87.6,495.1 91.1,474.8 94.6,455.2 98.1,436.3 101.6,418.0 105.1,400.4 108.6,383.4 112.1,367.0 115.6,351.3 119.1,336.1 122.6,321.5 126.1,307.6 129.6,294.2 133.2,281.4 136.7,269.1 140.2,257.4 143.7,246.2 147.2,235.6 150.7,225.5 154.2,215.9 157.7,206.7 161.2,198.1 164.7,190.0 168.2,182.3 171.7,175.1 175.2,168.4 178.7,162.1 182.2,156.3 185.7,150.8 189.2,145.8 192.8,141.2 196.3,137.0 199.8,133.2 203.3,129.7 206.8,126.7 210.3,123.9 213.8,121.6 217.3,119.6 220.8,117.9 224.3,116.5 227.8,115.4 231.3,114.7 234.8,114.2 238.3,114.0 241.8,114.1 245.3,114.5 248.8,115.1 252.4,116.0 255.9,117.1 259.4,118.4 262.9,120.0 266.4,121.7 269.9,123.7 273.4,125.8 276.9,128.2 280.4,130.7 283.9,133.3 287.4,136.1 290.9,139.1 294.4,142.2 297.9,145.4 301.4,148.7 304.9,152.1 308.4,155.6 312.0,159.2 315.5,162.9 319.0,166.7 322.5,170.5 326.0,174.3 329.5,178.2 333.0,182.1 336.5,186.1 340.0,190.0 343.5,193.9 347.0,197.9 350.5,201.8 354.0,205.7 357.5,209.5 361.0,213.3 364.5,217.1 368.0,220.8 371.6,224.4 375.1,227.9 378.6,231.3 382.1,234.6 385.6,237.8 389.1,240.9 392.6,243.9 396.1,246.7 399.6,249.3 403.1,251.8 406.6,254.2 410.1,256.3 413.6,258.3 417.1,260.0 420.6,261.6 424.1,262.9 427.6,264.0 431.2,264.9 434.7,265.5 438.2,265.9 441.7,266.0 445.2,265.8 448.7,265.3 452.2,264.6 455.7,263.5 459.2,262.1 462.7,260.4 466.2,258.4 469.7,256.1 473.2,253.3 476.7,250.3 480.2,246.8 483.7,243.0 487.2,238.8 490.8,234.2 494.3,229.2 497.8,223.7 501.3,217.9 504.8,211.6 508.3,204.9 511.8,197.7 515.3,190.0 518.8,181.9 522.3,173.3 525.8,164.1 529.3,154.5 532.8,144.4 536.3,133.8 539.8,122.6 543.3,110.9 546.8,98.6 550.4,85.8 553.9,72.4 557.4,58.5 560.9,43.9 564.4,28.7 567.9,13.0 571.4,-3.4 574.9,-20.4 578.4,-38.0 581.9,-56.3 585.4,-75.2 588.9,-94.8 592.4,-115.1 595.9,-136.0 599.4,-157.7 602.9,-180.0 606.4,-203.1 610.0,-226.8 613.5,-251.3 617.0,-276.6 620.5,-302.5 624.0,-329.3 627.5,-356.8 631.0,-385.1 634.5,-414.2 638.0,-444.0" fill="none" stroke="#2563eb" stroke-width="1.6"/><circle cx="340" cy="190" r="3.4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="386" y="178" text-anchor="middle" font-size="10.5" fill="#b91c1c">given point (1, 0)</text><text x="86" y="360" text-anchor="middle" font-size="11" fill="#1e293b">x</text><text x="16" y="34" text-anchor="middle" font-size="11" fill="#1e293b">y</text></g></svg><figcaption>The curve drawn from its own equation. The only marked point is the one the question gives, at x = 1; the two turning points are left unmarked because finding them is the task.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The curve $C$ has equation</p>
+<p>$$y = x^3 - 3ax^2 + 3bx,$$</p>
+<p>where $a$ and $b$ are constants. The point $(1, 0)$ lies on $C$, and $x = 1$ is the $x$-coordinate of the point of inflection of $C$.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Show that $a = 1$, explaining which property of the point of inflection you have used.</p> <em>(Show that)</em></li><li><span class="marks">[2 marks]</span><strong>(b)</strong> <p>Hence find the value of $b$, and write down the equation of $C$.</p> <em>(Find)</em></li><li><span class="marks">[2 marks]</span><strong>(c)</strong> <p>Determine the nature of the stationary point with the smaller $x$-coordinate, and find its $y$-coordinate.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 6 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="6" data-ai-ref="MATH-AHL5.8-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The curve $C$ has equation
+
+$$y = x^3 - 3ax^2 + 3bx,$$
+
+where $a$ and $b$ are constants. The point $(1, 0)$ lies on $C$, and $x = 1$ is the $x$-coordinate of the point of inflection of $C$.
+
+(a) Show that $a = 1$, explaining which property of the point of inflection you have used. [2 marks] (Show that)
+(b) Hence find the value of $b$, and write down the equation of $C$. [2 marks] (Find)
+(c) Determine the nature of the stationary point with the smaller $x$-coordinate, and find its $y$-coordinate. [2 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Differentiating twice,</p>
+<p>$$\frac{\mathrm{d}y}{\mathrm{d}x} = 3x^2 - 6ax + 3b, \qquad \frac{\mathrm{d}^2y}{\mathrm{d}x^2} = 6x - 6a \quad\text{(M1)}.$$</p>
+<p>At a point of inflection the second derivative is zero, so at $x = 1$</p>
+<p>$$6 - 6a = 0 \quad\Rightarrow\quad a = 1 \quad\text{(A1)}.$$</p>
+<p>The property used is that the second derivative changes sign, and hence vanishes, at an inflection. Nothing has been assumed about the gradient at $x = 1$.</p>
+<p><strong>Part (b).</strong> The point $(1, 0)$ lies on the curve, so</p>
+<p>$$1 - 3a + 3b = 0 \quad\Rightarrow\quad 1 - 3 + 3b = 0 \quad\Rightarrow\quad b = \frac{2}{3} \quad\text{(M1)(A1)},$$</p>
+<p>and the equation of $C$ is $y = x^3 - 3x^2 + 2x$.</p>
+<p><strong>Part (c).</strong> With $a = 1$ and $b = \frac{2}{3}$,</p>
+<p>$$\frac{\mathrm{d}y}{\mathrm{d}x} = 3x^2 - 6x + 2,$$</p>
+<p>which vanishes when</p>
+<p>$$x = \frac{6 \pm \sqrt{36 - 24}}{6} = 1 \pm \frac{\sqrt{3}}{3} \quad\text{(M1)}.$$</p>
+<p>The smaller value is $x = 1 - \frac{\sqrt{3}}{3}$, which is less than $1$, so</p>
+<p>$$\frac{\mathrm{d}^2y}{\mathrm{d}x^2} = 6\left(1 - \frac{\sqrt{3}}{3}\right) - 6 = -2\sqrt{3} &lt; 0 \quad\text{(A1)},$$</p>
+<p>and the point is a <strong>local maximum</strong>. Substituting,</p>
+<p>$$y = x(x - 1)(x - 2) = \left(1 - \frac{\sqrt{3}}{3}\right)\left(-\frac{\sqrt{3}}{3}\right)\left(-1 - \frac{\sqrt{3}}{3}\right) = \frac{2\sqrt{3}}{9} \quad\text{(A1)},$$</p>
+<p>so the point is $\left(1 - \frac{\sqrt{3}}{3}, \frac{2\sqrt{3}}{9}\right)$. The factorisation $y = x(x - 1)(x - 2)$ is what makes the substitution short: the three factors are $x$, $x - 1$ and $x - 2$, and at $x = 1 - \frac{\sqrt{3}}{3}$ they are $1 - \frac{\sqrt{3}}{3}$, $-\frac{\sqrt{3}}{3}$ and $-1 - \frac{\sqrt{3}}{3}$, the last two being negatives of each other's partners.</p>
+<p>The other stationary point, at $x = 1 + \frac{\sqrt{3}}{3}$, is a local minimum with $y = -\frac{2\sqrt{3}}{9}$, the two $y$-values being equal and opposite because the cubic is symmetric about its inflection. That symmetry is a check worth using: the inflection at $x = 1$ is the midpoint of the two stationary abscissae, so the two turning points are mirror images, and a candidate who computes one and obtains a $y$-value that is not matched by the opposite sign on the other side has made an arithmetic error <strong>(AG)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for differentiating twice and obtaining $6x - 6a$; (A1) for $a = 1$ with the reason that the second derivative is zero at a point of inflection. Do not award the answer mark to a candidate who sets the first derivative to zero at $x = 1$, even if the value of $a$ is later corrected.</p>
+<p><strong>(b)</strong> (M1) for substituting $(1, 0)$ into the curve; (A1) for $b = \frac{2}{3}$ and for the equation $y = x^3 - 3x^2 + 2x$.</p>
+<p><strong>(c)</strong> (M1) for solving $3x^2 - 6x + 2 = 0$ to obtain $1 \pm \frac{\sqrt{3}}{3}$; (A1) for identifying the smaller root as a local maximum by the sign of the second derivative; (A1) for $\frac{2\sqrt{3}}{9}$. Accept $0.385$ and accept the coordinate pair written in either order of working. A candidate who finds only the $x$-coordinate earns the method mark and the nature mark but not the final answer mark.</p>
+<p>Throughout, accept $a = 1.0$ and $b = 0.667$, and accept follow-through in part (c) from a candidate's own values of $a$ and $b$ provided the method is sound. The commonest error is to conclude that the point $(1, 0)$ is stationary, which gives $a = \frac{2}{3}$ and $b = \frac{1}{3}$; award no marks in part (a) for that route.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item separates two facts that candidates routinely merge: lying on a curve and being stationary on it. The question gives one of each, and the whole solution turns on using the right one in the right derivative. The inflection is the more useful of the two, because it is the only condition that involves a single constant: $y'' = 6x - 6a$ vanishes at $x = 1$ and the $6x$ term is known, so $a$ falls out without any simultaneous equations.</p>
+<p>The wrong route is attractive because it is the standard opening move for any curve-with-parameters question: substitute the point, then differentiate and substitute again. It produces two equations, solves cleanly, and yields constants that satisfy everything the candidate thought they were told. The failure is silent, which is what makes it a good trap rather than a careless slip, and the only way to catch it is to test the resulting constants against the condition that was actually given.</p>
+<p>There is also a structural payoff worth pointing out to a candidate afterwards. For any cubic the stationary points are symmetric about the inflection, and here that symmetry is exact: the two $y$-values are $\pm \frac{2\sqrt{3}}{9}$ and the two abscissae are $1 \pm \frac{\sqrt{3}}{3}$. A candidate who computes one and infers the other has understood the shape rather than the algebra, and that is the level of engagement the part is aiming at. It is also a genuine time-saver under exam conditions, because the second substitution is then unnecessary.</p>
+<p>The choice $y = x^3 - 3ax^2 + 3bx$ is deliberate. Writing the coefficients in this form makes $y'' = 6x - 6a$, which is linear in $a$ with no $b$ in it, so the inflection condition isolates $a$ on its own. With a general $y = x^3 + px^2 + qx$ the same thing happens, but the pattern is harder to see, and the item is meant to teach the pattern rather than the algebra.</p>
+<p>The figure is deliberately unhelpful about the answer. It draws the curve and marks only the point the question supplies, so the turning points have to be found from the derivatives rather than read off the picture. A candidate who reads the turning points off the graph has answered a different and easier question.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 5: Calculus — Local maximum and minimum points: using the second derivative to locate a point of inflection, and using the inflection to fix a parameter before any stationary point has been found</dd></div>
+  <div><dt>Challenge lever</dt><dd>The curve carries two unknown constants and the question gives two facts about it, but only one of those facts is an equation in one unknown. The inflection condition y double prime equals zero at x = 1 fixes a immediately, and the point on the curve then fixes b. A candidate who reads the given point as a stationary point instead produces a consistent-looking pair of constants for which the inflection condition is false.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 5.8 Local maximum and minimum points.</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not applicable: this is an original item.</dd></div>
+  <div><dt>Verification</dt><dd>the coefficients of the cubic are fixed by the given point and by the inflection condition on the second derivative; the stationary points are cross-checked by substituting them back into the first derivative, and the decoy coefficients are cross-checked by failing the inflection condition</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2011May_TZ2_q11 (similarity 0.019)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL5.4-901 (similarity 0.02)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

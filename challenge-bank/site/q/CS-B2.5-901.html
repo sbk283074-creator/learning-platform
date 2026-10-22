@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-B2.5-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>B2.5 Comparing sequential and indexed access on the same file, where the sequential pass wins for a large batch and the index wins for a single enquiry, with a break-even point between them</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-B2.5-901</p>
+<button type="button" class="q-done-page" data-qid="CS-B2.5-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-B2.5-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: Computational thinking and problem-solving</span><span class="chip chip-key">B2.5 File processing (B2.5.2 the choice between sequential and direct access for a given task)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not applicable</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Compare</span><span class="chip">Justify</span></div>
+
+<figure><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The layout of the master file: eight thousand blocks of twenty-five records, and a three-level index above it"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="60" y="60" width="300" height="150" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" rx="2"/><rect x="70" y="74" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="70" y="100" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="70" y="126" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="118" y="74" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="118" y="100" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="118" y="126" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="166" y="74" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="166" y="100" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="166" y="126" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="214" y="74" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="214" y="100" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="214" y="126" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="262" y="74" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="262" y="100" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="262" y="126" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="310" y="74" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="310" y="100" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><rect x="310" y="126" width="42" height="18" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9" rx="2"/><text x="210" y="160" text-anchor="middle" font-size="9.5" fill="#334155">blocks of 25 records of 160 bytes</text><text x="210" y="178" text-anchor="middle" font-size="9.5" fill="#334155">block size 4096 bytes</text><text x="210" y="196" text-anchor="middle" font-size="9.5" fill="#334155">80000 records gives 3200 blocks</text><text x="210" y="44" text-anchor="middle" font-size="10.5" fill="#2563eb">master file, sequential</text><rect x="430" y="70" width="190" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.2" rx="2"/><text x="525" y="92" text-anchor="middle" font-size="9.5" fill="#334155">index level 1</text><rect x="430" y="116" width="190" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.2" rx="2"/><text x="525" y="138" text-anchor="middle" font-size="9.5" fill="#334155">index level 2</text><rect x="430" y="162" width="190" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.2" rx="2"/><text x="525" y="184" text-anchor="middle" font-size="9.5" fill="#334155">index level 3</text><text x="525" y="44" text-anchor="middle" font-size="10.5" fill="#b45309">index, three levels</text><line x1="360" y1="135" x2="430" y2="135" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="395" y="128" text-anchor="middle" font-size="8.5" fill="#64748b">points to</text><text x="340" y="250" text-anchor="middle" font-size="9.5" fill="#334155">a random access costs one seek per level, plus one seek for the data block</text></g></svg><figcaption>The master file as 3200 blocks of 25 records, with a three-level index above it.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A utility company keeps a master file of $80\,000$ customer records. Each record is $160$ bytes and records are blocked $25$ to a block of $4096$ bytes, so the file occupies $3200$ blocks. The figure shows the arrangement.</p>
+<p>The storage subsystem has the following timings, which you should use throughout: a random access to any block costs $8.0$ ms of seek and rotational latency plus $0.20$ ms to transfer the block; once a block has been positioned, reading or writing the next block in sequence costs only the $0.20$ ms transfer. An index over the file has three levels, and traversing one level costs one random access.</p>
+<p>Two organisations are available: the file held sequentially in key order, and the file held with the three-level index. Two jobs run against it. The first is a nightly batch that applies $400$ amendments supplied already sorted into key order. The second is an enquiry desk that looks up one customer at a time between batches.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Calculate the time taken by a full sequential pass over the file that reads every block and rewrites every block, assuming the amendments are merged during the pass.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Calculate the time taken to apply the same 400 amendments using the indexed organisation, stating the cost of one amendment and showing how you combined the index traversal, the block fetch and the write back.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the number of amendments at which the two methods take the same time, and hence determine which organisation the nightly batch should use and by what factor it is faster.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Justify which organisation the enquiry desk should use for a single customer lookup, and explain why the conclusion reached for the nightly batch does not carry over to it.</p> <em>(Justify)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="CS-B2.5-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A utility company keeps a master file of $80\,000$ customer records. Each record is $160$ bytes and records are blocked $25$ to a block of $4096$ bytes, so the file occupies $3200$ blocks. The figure shows the arrangement.
+
+The storage subsystem has the following timings, which you should use throughout: a random access to any block costs $8.0$ ms of seek and rotational latency plus $0.20$ ms to transfer the block; once a block has been positioned, reading or writing the next block in sequence costs only the $0.20$ ms transfer. An index over the file has three levels, and traversing one level costs one random access.
+
+Two organisations are available: the file held sequentially in key order, and the file held with the three-level index. Two jobs run against it. The first is a nightly batch that applies $400$ amendments supplied already sorted into key order. The second is an enquiry desk that looks up one customer at a time between batches.
+
+(a) Calculate the time taken by a full sequential pass over the file that reads every block and rewrites every block, assuming the amendments are merged during the pass. [4 marks] (Calculate)
+(b) Calculate the time taken to apply the same 400 amendments using the indexed organisation, stating the cost of one amendment and showing how you combined the index traversal, the block fetch and the write back. [4 marks] (Calculate)
+(c) Determine the number of amendments at which the two methods take the same time, and hence determine which organisation the nightly batch should use and by what factor it is faster. [4 marks] (Determine)
+(d) Justify which organisation the enquiry desk should use for a single customer lookup, and explain why the conclusion reached for the nightly batch does not carry over to it. [3 marks] (Justify)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> One positioned read of the whole file costs $8.0 + 3200 \times 0.20 = 8.0 + 640 = 648$ ms (M1)(A1). Rewriting it costs the same again, so a full pass costs $2 \times 648 = 1296$ ms (A1), that is about 1.296 seconds (A1).</p>
+<p><strong>(b)</strong> One amendment needs three index levels at $8.0$ ms each, then a data block at $8.0 + 0.20$ ms to fetch and the same again to write back (M1). That is $3 \times 8.0 + 8.2 + 8.2 = 40.4$ ms per amendment (A1). For $400$ amendments the total is $400 \times 40.4 = 1.616e+04$ ms (A1), about 16.16 seconds (A1).</p>
+<p><strong>(c)</strong> The sequential cost is fixed at $1296$ ms regardless of how many amendments are applied, while the indexed cost is $40.4$ ms per amendment (M1). They are equal when the number of amendments is $1296 \div 40.4 = 32.08$ (A1), so about $32$ amendments is the break-even point. The batch applies $400$, which is far above it, so the sequential organisation is the correct choice (A1), and it is faster by a factor of $1.616e+04 \div 1296 = 12.47$ (A1).</p>
+<p><strong>(d)</strong> For a single lookup the index costs $3 \times 8.0 + 8.0 + 0.20 = 32.2$ ms (A1). A sequential organisation has to scan until it finds the record, on average half the file: $8.0 + 1600 \times 0.20 = 328$ ms (A1). The index is therefore about 10.19 times faster for the desk (A1), and the batch conclusion does not carry over because the sequential pass pays for reading the whole file whether or not the job needs it: that fixed cost is excellent value when 400 records are wanted and terrible value when one is.</p>
+<p>Two practical qualifications are worth recording, because the model is deliberately simplified. First, a real sequential reorganisation does not rewrite every block: if the amendments are merged into the old file while a new one is written, the pass reads $3200$ blocks and writes $3200$ blocks, which is what has been costed, but an update-in-place scheme would write only the changed blocks and would be cheaper still. Second, the index itself must be maintained: inserting or deleting records changes it, and the nightly batch pays for that too, which strengthens rather than weakens the conclusion.</p>
+<p>The result also explains a practice that looks wasteful to anyone reasoning from complexity alone: batch systems deliberately read far more data than they need. Reading 3200 blocks to apply 400 amendments touches eighty times as much data as the index would, and it is still an order of magnitude faster, because it touches it sequentially.</p>
+<p>Every figure used above rests on assumptions that are worth naming, because each one moves the break-even point in a predictable direction. The indexed route was charged a full random access for every amendment, which is correct only if the 400 keys are scattered over the file. If the batch arrives in key order, the accesses cluster into a narrow range of blocks, successive records are frequently found in a block that is already being read, and the cost per amendment falls towards the sequential figure; sorting the amendments before applying them can therefore move the break-even a long way in the index's favour at no cost in storage. Caching pushes the same way: the upper levels of a heavily used index stay resident in memory, so several of the charged accesses cost nothing at all, and it is the enquiry desk rather than the nightly batch that gains. Neither refinement disturbs the batch conclusion, which holds by more than an order of magnitude at 400 amendments and needs a very large change in the cost model to overturn.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the discriminating mark is including the initial seek once per pass rather than once per block. A candidate who multiplies 3200 by 8.0 ms has misread the timing model and should lose the method mark.</p>
+<p>In (b) require the three components — index traversal, block fetch, write back — to be identified separately. A candidate who counts only the data block fetch has missed the point of an index and earns one of the four.</p>
+<p>In (c) award the break-even mark even if the arithmetic is slightly off, provided the structure (fixed cost divided by per-record cost) is right. The 'by what factor' mark needs a number.</p>
+<p>In (d) allow a candidate to argue that the sequential file could be binary searched, which would cost about $12 \times 8.0 = 96$ ms; this is a good point and should be credited, though the index still wins.</p>
+<p>The most common error is charging a seek for every block in the sequential pass. Stress in the stem that the $8.0$ ms costs positioning, and that reading the *next* block in sequence does not require repositioning; a candidate who multiplies the block count by $8.0$ ms has modelled a file scattered across the disk, which is a different situation from the one described.</p>
+<p>In (d) accept an argument based on response time rather than throughput: the desk is interactive, so what matters is how long one customer waits, and $328$ ms against $32.2$ ms is the difference between an instant answer and a visible pause. A candidate who makes that point has understood the item even if the arithmetic slips.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The two organisations differ in what they pay for. Sequential access pays a fixed price once — position at the start, then stream — and that price is essentially the size of the file. Random access pays per item, and the price per item is dominated by the seek, which is forty times the transfer time here. So the comparison is a fixed cost against a variable one, and the crossover is where they meet. Below it the index wins; above it the pass wins; and the crossover has nothing to do with how big the file is, only with how much of it the job wants.</p>
+<p>This is why 'an index makes it faster' is not a claim that can be evaluated on its own. It is a claim about a workload, and the workload has to be specified: how many records, in what order, how often. Reorganising a file is expensive and disruptive, so getting this wrong is a design cost rather than a rounding error — which is precisely why the item asks for the break-even point rather than for a verdict.</p>
+<p>The general shape recurs whenever a random-access structure is compared with a linear one: binary search over a sorted array against a hash table, a linked list against an array, a page-by-page scan against a B-tree. State the operation mix, cost each operation in the units the hardware actually charges, and compare totals. Ranking structures without that arithmetic is guesswork with a confident tone.</p>
+<p>The break-even number is small, and that is the surprising part: about $32$ amendments out of $80\,000$ records is $0.04$ per cent of the file. Below that fraction the index is cheaper; above it, reading the whole file is. Most real maintenance batches are well above it, which is why sequential reorganisation remains a standard design for payroll, billing and utility files despite indexed access being universally available.</p>
+<p>The reasoning is not specific to disks. Any storage hierarchy in which sequential access is cheaper per byte than random access — magnetic disks, tape, and to a lesser extent flash and main memory with their cache lines and prefetchers — reproduces the same trade-off, and the same fixed-versus-variable arithmetic decides it. What changes between technologies is the ratio between the positioning cost and the transfer cost, and therefore where the break-even point falls.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: Computational thinking and problem-solving — B2.5 Comparing sequential and indexed access on the same file, where the sequential pass wins for a large batch and the index wins for a single enquiry, with a break-even point between them</dd></div>
+  <div><dt>Challenge lever</dt><dd>The indexed organisation looks asymptotically better and is slower for the nightly batch by a factor of more than twelve, because a sequential pass reads each block once for a fixed cost while random access pays a seek per record. The number of records touched, not the size of the file, decides.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B2.5 File processing (B2.5.2 the choice between sequential and direct access for a given task)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>Both costs were rebuilt from first principles by summing the seek and transfer components item by item in code, and the break-even point was located by bisection on the difference of the two cost functions rather than by division.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2007Nov_HL_OPT_G_q02 (similarity 0.002)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-A2.3-002 (similarity 0.002)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

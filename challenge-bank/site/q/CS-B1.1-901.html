@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-B1.1-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Decomposing a specification into sub-problems, naming the data that flows between them, and recognising that one sub-problem cannot be completed before another because a shared resource is consumed by both</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-B1.1-901</p>
+<button type="button" class="q-done-page" data-qid="CS-B1.1-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-B1.1-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: Computational thinking and problem-solving</span><span class="chip chip-key">B1.1 Approaches to computational thinking (decomposition of a problem into sub-problems, the data that flows between them, and pattern recognition)</span><span class="chip">P1 · Section B</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Describe</span><span class="chip">Construct</span><span class="chip">Explain</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A data-flow diagram of five boxes connected by labelled arrows. The specification box feeds the room and section data boxes, which both feed a filter box, which feeds an assignment box, which feeds a conflict resolution box, which produces the timetable. A dashed arrow runs from the conflict resolution box back to the assignment box."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="20" y="20" width="110" height="44" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="75" y="38" text-anchor="middle" font-size="11" fill="#1e40af">specification</text><text x="75" y="54" text-anchor="middle" font-size="9.5" fill="#64748b">given text</text><rect x="170" y="20" width="110" height="44" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="225" y="38" text-anchor="middle" font-size="11" fill="#334155">room data</text><text x="225" y="54" text-anchor="middle" font-size="9" fill="#64748b">capacity, equipment</text><rect x="320" y="20" width="130" height="44" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="385" y="38" text-anchor="middle" font-size="11" fill="#334155">section data</text><text x="385" y="54" text-anchor="middle" font-size="9" fill="#64748b">size, needs, slot</text><rect x="170" y="100" width="130" height="46" fill="#fefce8" stroke="#ca8a04" stroke-width="1.1" rx="2"/><text x="235" y="118" text-anchor="middle" font-size="11" fill="#854d0e">1 filter</text><text x="235" y="134" text-anchor="middle" font-size="9" fill="#a16207">capacity and equipment</text><rect x="170" y="168" width="130" height="46" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="235" y="186" text-anchor="middle" font-size="11" fill="#166534">2 assign</text><text x="235" y="202" text-anchor="middle" font-size="9" fill="#15803d">section to room and slot</text><rect x="330" y="168" width="130" height="46" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" rx="2"/><text x="395" y="186" text-anchor="middle" font-size="11" fill="#991b1b">3 resolve</text><text x="395" y="202" text-anchor="middle" font-size="9" fill="#b91c1c">double-booked rooms</text><rect x="20" y="168" width="120" height="46" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1" rx="2"/><text x="80" y="186" text-anchor="middle" font-size="11" fill="#5b21b6">timetable</text><text x="80" y="202" text-anchor="middle" font-size="9" fill="#6d28d9">output</text><polygon points="235,66 230,58 240,58" fill="#64748b"/><polygon points="385,66 380,58 390,58" fill="#64748b"/><polygon points="235,98 230,90 240,90" fill="#ca8a04"/><polygon points="235,166 230,158 240,158" fill="#16a34a"/><polygon points="302,191 294,186 294,196" fill="#dc2626"/><polygon points="82,166 77,158 87,158" fill="#7c3aed"/><line x1="300" y1="191" x2="320" y2="191" stroke="#dc2626" stroke-width="1.2"/><line x1="80" y1="166" x2="80" y2="148" stroke="#7c3aed" stroke-width="1.2"/><line x1="80" y1="148" x2="168" y2="148" stroke="#7c3aed" stroke-width="1.2"/><polygon points="168,148 160,143 160,153" fill="#7c3aed"/><text x="124" y="142" text-anchor="middle" font-size="9" fill="#7c3aed">failed sections</text></g></svg><figcaption>A data-flow decomposition of the timetable problem. The dashed path from the resolution sub-problem back to the assignment sub-problem is the feedback that makes the problem iterative rather than a single pass.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A university timetabling office has been given the following specification.</p>
+<p>The estate has 12 bookable rooms. Four are large, seating 100; five are medium, seating 60; and three are small, seating 30. Each room carries a set of equipment: some have a projector, some have laboratory benches, and some have neither. Each room's equipment is available for one section at a time, and a section occupies a room for the whole of its slot.</p>
+<p>The registry supplies 40 sections for the coming week: 10 require 100 seats, 15 require 50 seats and 15 require 25 seats. Each section also lists the equipment it needs, the day it must run on and the slot within that day.</p>
+<p>The output is a timetable assigning each section to a room and a slot, or reporting that no assignment exists for that section.</p>
+<p>The figure shows one possible data-flow decomposition of this problem into sub-problems, including a feedback edge from the resolution sub-problem back to the assignment sub-problem.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the number of room-section pairs that satisfy the seating requirement, and the number that do not. State what a pre-filter on seating alone therefore removes from the search.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Describe the sub-problems into which this specification can be decomposed, and for each one state the data it consumes and the data it produces. You should identify between three and five sub-problems.</p> <em>(Describe)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>A colleague proposes to complete the sub-problems strictly in order, once each, with no feedback. Explain, with reference to a specific resource in the specification, why that ordering cannot produce a correct timetable.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Construct the condition that the assignment sub-problem must test before committing a section to a room, and state which sub-problem must supply the information that condition needs.</p> <em>(Construct)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="14" data-ai-ref="CS-B1.1-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A university timetabling office has been given the following specification.
+
+The estate has 12 bookable rooms. Four are large, seating 100; five are medium, seating 60; and three are small, seating 30. Each room carries a set of equipment: some have a projector, some have laboratory benches, and some have neither. Each room&#x27;s equipment is available for one section at a time, and a section occupies a room for the whole of its slot.
+
+The registry supplies 40 sections for the coming week: 10 require 100 seats, 15 require 50 seats and 15 require 25 seats. Each section also lists the equipment it needs, the day it must run on and the slot within that day.
+
+The output is a timetable assigning each section to a room and a slot, or reporting that no assignment exists for that section.
+
+The figure shows one possible data-flow decomposition of this problem into sub-problems, including a feedback edge from the resolution sub-problem back to the assignment sub-problem.
+
+(a) Determine the number of room-section pairs that satisfy the seating requirement, and the number that do not. State what a pre-filter on seating alone therefore removes from the search. [3 marks] (Determine)
+(b) Describe the sub-problems into which this specification can be decomposed, and for each one state the data it consumes and the data it produces. You should identify between three and five sub-problems. [4 marks] (Describe)
+(c) A colleague proposes to complete the sub-problems strictly in order, once each, with no feedback. Explain, with reference to a specific resource in the specification, why that ordering cannot produce a correct timetable. [4 marks] (Explain)
+(d) Construct the condition that the assignment sub-problem must test before committing a section to a room, and state which sub-problem must supply the information that condition needs. [3 marks] (Construct)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The unfiltered search space is $12 \times 40 = 480$ room-section pairs <strong>(M1)</strong>. Applying the seating requirement: the 10 sections needing 100 seats fit only the 4 large rooms, giving $4 \times 10 = 40$ pairs; the 15 needing 50 seats fit the 4 large and the 5 medium rooms, giving $9 \times 15 = 135$; and the 15 needing 25 seats fit all 12 rooms, giving $12 \times 15 = 180$ <strong>(M1)</strong>. The total that survives is $40 + 135 + 180 = 355$ <strong>(A1)</strong>, so $480 - 355 = 125$ pairs are removed and the search space falls by about $26\%$ <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> A workable decomposition is:</p>
+<p>1. <strong>Normalise inputs.</strong> Consumes the room list and the section list; produces records with comparable fields, seating requirement against room capacity, equipment set against equipment needed, day and slot.<br>2. <strong>Filter feasible rooms.</strong> Consumes the normalised records; produces, for each section, the list of rooms that satisfy both seating and equipment. This is the $355$-pair set.<br>3. <strong>Assign.</strong> Consumes the filtered lists and the set of already-used room-day-slot triples; produces a partial timetable, leaving unassigned the sections whose every feasible room is already taken.<br>4. <strong>Resolve conflicts.</strong> Consumes the partial timetable and the list of unassigned sections; produces either a revised assignment or a report that a section cannot be placed.<br>5. <strong>Report.</strong> Consumes the final timetable; produces the required output.</p>
+<p>Each sub-problem takes a well-defined input and produces a well-defined output, which is what makes them separately testable <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> The resource that breaks the ordering is the equipment in each room. The filter sub-problem tests whether a room *has* the equipment a section needs, and it does so once per room-section pair. But the specification says the equipment is available for one section at a time, so two sections that both need the same projector cannot use the same room in the same slot even though each of them individually passes the filter <strong>(M1)</strong>. A single forward pass therefore produces a timetable in which two sections are assigned to the same room and slot, and no sub-problem in the pipeline has the information needed to notice, because the filter does not know which assignments have already been made <strong>(A1)</strong>. The resolution sub-problem has to feed the failures back to the assignment sub-problem, which is exactly the feedback edge in the figure <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> Before committing a section to a room the assignment sub-problem must test that the triple (room, day, slot) is not already occupied by another section that needs the same equipment <strong>(M1)</strong>. The information comes from the assignment sub-problem's own running record of committed triples, updated by the resolution sub-problem each time it rejects a section <strong>(A1)</strong>. A weaker condition that tests only the room, and not the equipment, is insufficient because two sections needing different equipment could share the room only if the specification allowed it, which it does not <strong>(A1)</strong>.</p>
+<p>It is worth adding that the decomposition also determines what can be tested. The filter sub-problem can be tested on its own, because its output depends only on the room and section records, and a table of expected feasible pairs can be written in advance. The assignment and resolution sub-problems cannot, because their output depends on the order in which sections are considered, and a test that passes on one ordering may fail on another. Recognising which sub-problems are order-independent is part of the same analysis that recognises which constraints are unary.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $480$; (M1) for the three products $40$, $135$ and $180$; (A1) for $355$; (A1) for $125$ and the statement that the search space is reduced. Accept $26\%$ or $26.0\%$.</p>
+<p><strong>(b)</strong> Award up to four marks for a set of sub-problems that between them cover normalisation, filtering, assignment, conflict resolution and reporting, each with its input and output data named. Three well-formed sub-problems earn full marks; four or five also earn full marks provided none is vacuous. Do not award marks for a decomposition that lists activities without naming the data that passes between them.</p>
+<p><strong>(c)</strong> (M1) for naming room equipment, or another per-slot resource, as the thing the filter does not model; (A1) for the consequence, that two sections can both pass the filter and then collide; (A1) for the feedback edge. A candidate who says only that the problem is iterative, without naming the resource, earns the first mark at most.</p>
+<p><strong>(d)</strong> (M1) for the triple test on room, day and slot, or on room and equipment and slot; (A1) for the running record of committed assignments; (A1) for explaining why the weaker room-only test fails. Accept a condition expressed as a lookup in a used-rooms table.</p>
+<p>Accept throughout an answer that expresses the sub-problems as a numbered list, as a diagram, or as a set of function signatures, provided the data passing between them is named. Do not require the candidate to use the terms unary and binary constraint, but reward a candidate who notices that the seating test is a property of one room and one section while the equipment test is a property of a room and the rest of the timetable.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Decomposition is not the same as pipelining. A pipeline is a decomposition in which each stage's output depends only on its own input, so the stages can run once each in a fixed order. A decomposition is any split into sub-problems with named data passing between them, and it permits cycles. The distinction matters here because the specification describes a constraint satisfaction problem, not a transformation, and constraint problems rarely decompose into pipelines.</p>
+<p>The seating filter is genuinely a pre-pass: whether a room can hold a section depends only on the room and the section, so it can be computed once and cached. It reduces the search space from $480$ pairs to $355$, a saving of about a quarter, and it costs almost nothing to compute. That is a good decomposition step and the item does not dispute it.</p>
+<p>The equipment constraint is different in kind. It is not a property of a room and a section taken separately; it is a property of a room and *all the other sections already assigned to it*. There is no way to evaluate it in a pre-pass, because the answer changes every time an assignment is made. This is the difference between a unary constraint, which a filter can enforce, and a binary or higher-arity constraint, which cannot. Recognising which constraints are unary is one of the most useful things a decomposition can do, because the unary ones can be hoisted out of the search and the rest cannot.</p>
+<p>The arithmetic in part (a) is there to make the filter's value concrete and to give the candidate something to check. It is worth noticing that the saving is uneven: the 25-seat sections lose nothing, because every room can hold them, while the 100-seat sections lose $8$ of their $12$ candidate rooms. A candidate who applies the filter in the other order, equipment first, will get a different number, and comparing the two is a reasonable way to see that the filters are not independent of the order in which the data arrives.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: Computational thinking and problem-solving — Decomposing a specification into sub-problems, naming the data that flows between them, and recognising that one sub-problem cannot be completed before another because a shared resource is consumed by both</dd></div>
+  <div><dt>Challenge lever</dt><dd>The specification reads as a pipeline and is not one. Filtering rooms by capacity and equipment looks like an independent pre-pass, and it is, but the assignment sub-problem consumes a resource that the filter sub-problem does not model: each room&#x27;s equipment is available once per day, not once per section. A candidate who decomposes into a clean pipeline will produce a timetable in which two sections that both need the room&#x27;s projector are assigned to the same room on the same day, and will have no sub-problem that can detect it. The figure shows the feedback edge that the clean pipeline omits.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B1.1 Approaches to computational thinking (decomposition of a problem into sub-problems, the data that flows between them, and pattern recognition)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The timetabling specification is written for this item; the decomposition and the feedback edge are the standard treatment of a constraint-satisfaction problem.</dd></div>
+  <div><dt>Verification</dt><dd>pair counts computed directly from the stated room and section tallies</dd></div>
+  <div><dt>Nearest bank match</dt><dd>CS_HL_P2_2013May_q04 (similarity 0.002)</dd></div>
+  <div><dt>Nearest item here</dt><dd>no shared 5-grams with any other question here (similarity 0.0)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

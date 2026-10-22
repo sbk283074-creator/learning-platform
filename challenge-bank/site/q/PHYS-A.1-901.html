@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.1-901 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A.1 A bolt falling from the ceiling of a lift, where a constant lift speed cancels between bolt and floor but an accelerating one does not</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.1-901</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.1-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.1-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.1 Kinematics (uniform acceleration, and motion described in different frames of reference)</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Evaluate</span></div>
+
+<figure><svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bolt falling from the ceiling of a lift, drawn in the lift frame and in the ground frame"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="30" y="30" width="280" height="230" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="170" y="50" text-anchor="middle" font-size="11" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">in the lift frame</text><line x1="70" y1="78" x2="270" y2="78" stroke="#1e293b" stroke-width="1.6"/><text x="170" y="70" text-anchor="middle" font-size="9.5" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">ceiling</text><line x1="70" y1="232" x2="270" y2="232" stroke="#1e293b" stroke-width="2"/><text x="170" y="246" text-anchor="middle" font-size="9.5" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">floor</text><circle cx="170" cy="120" r="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><line x1="170" y1="132" x2="170" y2="200" stroke="#dc2626" stroke-width="1.4"/><line x1="164" y1="194" x2="170" y2="200" stroke="#dc2626" stroke-width="1.4"/><line x1="176" y1="194" x2="170" y2="200" stroke="#dc2626" stroke-width="1.4"/><text x="214" y="168" text-anchor="start" font-size="10.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">2.5 m</text><text x="170" y="268" text-anchor="middle" font-size="10.5" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">the floor is at rest: t = 0.714 s</text><rect x="350" y="30" width="280" height="230" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="490" y="50" text-anchor="middle" font-size="11" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3.08" stroke-linejoin="round" stroke-linecap="round">in the ground frame</text><line x1="390" y1="78" x2="590" y2="78" stroke="#1e293b" stroke-width="1.6"/><line x1="390" y1="232" x2="590" y2="232" stroke="#1e293b" stroke-width="2"/><text x="490" y="246" text-anchor="middle" font-size="9.5" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">floor moving up at 2.0 m per s</text><line x1="450" y1="150" x2="450" y2="90" stroke="#2563eb" stroke-width="1.4"/><line x1="444" y1="96" x2="450" y2="90" stroke="#2563eb" stroke-width="1.4"/><line x1="456" y1="96" x2="450" y2="90" stroke="#2563eb" stroke-width="1.4"/><text x="462" y="118" text-anchor="start" font-size="9.5" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="2.66" stroke-linejoin="round" stroke-linecap="round">both carry +2.0 m per s</text><circle cx="490" cy="150" r="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/><text x="490" y="176" text-anchor="middle" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">the shared velocity cancels</text><text x="490" y="196" text-anchor="middle" font-size="10" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">only g separates them</text><text x="490" y="268" text-anchor="middle" font-size="10.5" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="2.94" stroke-linejoin="round" stroke-linecap="round">same 0.714 s, unless the lift accelerates</text></g></svg><figcaption>The same fall drawn in the lift frame and in the ground frame. In the second, both bolt and floor initially move upward at 2.0 metres per second.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A lift is moving upward at a constant speed of $2.0$ m s$^{-1}$. A bolt detaches from the ceiling of the lift, which is $2.5$ m above the floor, and falls. Air resistance is negligible and $g = 9.81$ m s$^{-2}$. The figure shows the fall drawn in two frames of reference.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the time taken for the bolt to reach the floor of the lift, working in the frame of the lift.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Show, working in the frame of the ground, that the same time is obtained. Your answer must state the initial velocity of the bolt and of the floor in this frame.</p> <em>(Show that)</em></li><li><span class="marks">[5 marks]</span><strong>(c)</strong> <p>The lift is now accelerating upward at $1.0$ m s$^{-2}$ and has an upward speed of $2.0$ m s$^{-1}$ at the instant the bolt detaches. Determine the time taken for the bolt to reach the floor, and state why the answer differs from (a).</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Evaluate the statement that the lift frame is the 'wrong' frame because it is accelerating.</p> <em>(Evaluate)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="PHYS-A.1-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A lift is moving upward at a constant speed of $2.0$ m s$^{-1}$. A bolt detaches from the ceiling of the lift, which is $2.5$ m above the floor, and falls. Air resistance is negligible and $g = 9.81$ m s$^{-2}$. The figure shows the fall drawn in two frames of reference.
+
+(a) Determine the time taken for the bolt to reach the floor of the lift, working in the frame of the lift. [3 marks] (Determine)
+(b) Show, working in the frame of the ground, that the same time is obtained. Your answer must state the initial velocity of the bolt and of the floor in this frame. [4 marks] (Show that)
+(c) The lift is now accelerating upward at $1.0$ m s$^{-2}$ and has an upward speed of $2.0$ m s$^{-1}$ at the instant the bolt detaches. Determine the time taken for the bolt to reach the floor, and state why the answer differs from (a). [5 marks] (Determine)
+(d) Evaluate the statement that the lift frame is the &#x27;wrong&#x27; frame because it is accelerating. [3 marks] (Evaluate)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> In the lift frame the floor and ceiling are at rest and the bolt starts from rest relative to them, so it falls $2.5$ m from rest with acceleration $g$ (M1). Using $s = \tfrac{1}{2}gt^2$, $t = \sqrt{2 \times 2.5/9.81} = \sqrt{0.5097} = 0.714$ s (A1)(A1).</p>
+<p><strong>(b)</strong> In the ground frame the bolt initially shares the lift's velocity, so it starts moving <strong>upward</strong> at $2.0$ m s$^{-1}$, and so does the floor (M1)(A1). Taking upward as positive, $y_{\mathrm{bolt}} = y_0 + 2.0t - \tfrac{1}{2}(9.81)t^2$ and $y_{\mathrm{floor}} = y_0 - 2.5 + 2.0t$ (M1). Equating them, the $2.0t$ terms cancel and $-\tfrac{1}{2}(9.81)t^2 = -2.5$, giving $t = \sqrt{2 \times 2.5/9.81} = 0.714$ s, the same value as in (a) (A1). Numerically the bolt rises $2.0 \times 0.714 = 1.43$ m of lift travel while falling $1.07$ m relative to the ground, and those two displacements add to the $2.5$ m that had to be closed (A1).</p>
+<p><strong>(c)</strong> With the lift accelerating upward at $a = 1.0$ m s$^{-2}$, the bolt has acceleration $-g$ while the floor has acceleration $+a$ (M1). The acceleration of the bolt *relative to the floor* is therefore $-(g + a) = -10.81$ m s$^{-2}$ (A1). The shared initial velocity still cancels, so with $s = \tfrac{1}{2}(g + a)t^2$ the time is $t = \sqrt{2 \times 2.5/10.81} = \sqrt{0.4625} = 0.680$ s (A1). The answer differs from (a) because the floor is now accelerating towards the bolt, so the separation is closed by the sum of the two accelerations rather than by $g$ alone (A1); using $g$ alone gives $0.714$ s, which is about $4.7\%$ too long (A1).</p>
+<p><strong>(d)</strong> The statement is not correct (A1). A frame is not wrong because it accelerates; it is only harder to use, because Newton's laws need an extra fictitious force before they apply in the usual form (A1). Here the lift frame gives the shorter and cleaner route precisely because the relative acceleration $g + a$ is the quantity the question is asking about, and a candidate who insists on working in the ground frame has to carry two separate accelerations through the algebra to reach the same place (A1).</p>
+<p>What does matter is that the extra term is accounted for exactly once. The commonest error is not a choice of frame but a mixture of the two: taking the bolt's acceleration from the ground frame and the separation from the lift frame, which silently drops the floor's acceleration from the calculation.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) accept 0.71 s or 0.714 s. The method mark is for recognising that the bolt is initially at rest relative to the lift, so a candidate who uses an initial velocity of 2.0 metres per second downwards here has misread the frame and should lose it.</p>
+<p>In (b) both initial velocities must be stated as upward; a candidate who gives the bolt 2.0 metres per second and the floor zero has reconstructed the ground-frame problem incorrectly. Credit the cancellation of the shared term even if the subsequent arithmetic slips, and accept a solution that works with displacements over the interval rather than with simultaneous equations.</p>
+<p>In (c) the discriminating mark is for the relative acceleration being g plus a. Candidates who obtain 0.714 seconds have used g alone and should be told which acceleration they have left out rather than simply marked wrong. Allow the answer 0.68 s.</p>
+<p>In (d) do not credit a bare assertion that all frames are equally valid; require the remark about the fictitious force, or an equivalent observation that measurements made inside the lift would not agree with Newton's laws unless it is included. A candidate who adds that the accelerating frame is more convenient here has answered the part well.</p>
+<p>In (d) a candidate who asserts that the accelerating frame is invalid should be asked what would be different about the prediction; if the answer is nothing, the objection is about convenience rather than correctness, and the script should say so.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The idea worth carrying away is that a velocity shared by every object in a problem carries no information about their relative motion and can be removed at the start. That is why two frames give the same time, and it is the reason the phrase 'everything moves together' works. An acceleration shared by every object would be equally removable, but an acceleration possessed by one object and not another cannot be, which is exactly what changes between parts (a) and (c).</p>
+<p>So the discipline is to write down, before calculating, which quantities each body has and which of them are shared. Doing that takes a few seconds and removes the need to remember any rule about frames at all. It also generalises: the same bookkeeping decides relative-velocity questions about boats and currents, about aircraft in wind, and about collisions viewed from a moving observer.</p>
+<p>One caution closes the item. Removing a shared velocity is a shortcut that works only when it really is shared for the whole interval in question. If the lift had been slowing down, or had changed speed part-way through the fall, the cancellation would hold only piece by piece, and the shortcut applied to the whole interval would give a wrong answer for a reason that no amount of careful arithmetic would reveal afterwards.</p>
+<p>There is a limiting case that catches people out in the other direction. Suppose the lift cable breaks at the instant the bolt detaches. Both bolt and floor then accelerate downward at g, the relative acceleration is zero, and the bolt never reaches the floor at all; it stays where it is until something else intervenes. That is the same bookkeeping with g appearing on both sides rather than on one, and it shows that the method is about which accelerations are shared rather than about any formula. People in an orbiting spacecraft float for exactly this reason, and it is usually presented as something mysterious when it is only the extreme of the calculation above.</p>
+<p>Seen that way, the lift problem and the orbiting spacecraft are the same problem with a different number of shared accelerations.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A.1 A bolt falling from the ceiling of a lift, where a constant lift speed cancels between bolt and floor but an accelerating one does not</dd></div>
+  <div><dt>Challenge lever</dt><dd>Two frames give the same answer for a reason most candidates do not articulate, and then a single change, making the lift accelerate rather than move uniformly, breaks the reason and changes the answer. The item therefore tests whether the candidate is applying a remembered shortcut about frames or actually tracking which velocities cancel.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.1 Kinematics (uniform acceleration, and motion described in different frames of reference)</dd></div>
+  <div><dt>Inspiration</dt><dd>The standard classroom problem of an object released inside a moving lift.</dd></div>
+  <div><dt>Adaptation</dt><dd>The numerical values, the two-frame comparison, the accelerating case with its 4.7 per cent error, the figure and the evaluation of frame choice are written from scratch. No wording has been copied from any source.</dd></div>
+  <div><dt>Verification</dt><dd>Closed-form kinematics in two frames; the ground-frame displacements are asserted to close the 2.5 m separation exactly.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2005Nov_HL_q09 (similarity 0.012)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-C.1-802 (similarity 0.015)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-05</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

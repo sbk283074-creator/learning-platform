@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-E.5-951 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The solar mass ledger from the luminosity down to the available core hydrogen, the failure of the naive mass-over-loss-rate estimate, and the reason fusion happens at all when the characteristic proton energy is a thousand times short of the Coulomb barrier</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-E.5-951</p>
+<button type="button" class="q-done-page" data-qid="PHYS-E.5-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-E.5-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme E: Nuclear and quantum physics</span><span class="chip chip-key">E.5 Fusion and stars: the proton-proton chain, mass defect and energy release, the solar luminosity, the Coulomb barrier, the Gamow window and the main-sequence lifetime of a star</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Derive</span><span class="chip">Explain</span><span class="chip">Calculate</span></div>
+
+<figure><svg viewBox="0 0 470 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A flow diagram of four boxes. Three boxes are stacked on the left and connected by downward arrows annotated with the reason for each reduction. An arrow leaves the third box to the right and points to a fourth box on the right. The top box is the whole Sun with its total mass, the second is the core at ten per cent of the mass, the third is the core hydrogen at seventy per cent of the core, and the fourth is the luminosity."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="24" text-anchor="middle" font-size="12" fill="#1e293b">where the sunlight comes from</text><rect x="20" y="40" width="160" height="48" fill="#fef3c7" stroke="#b45309" stroke-width="1.3" rx="2"/><text x="100" y="60" text-anchor="middle" font-size="11" fill="#78350f">the whole Sun</text><text x="100" y="78" text-anchor="middle" font-size="11" fill="#78350f">1.99 x 10^30 kg</text><line x1="100" y1="88" x2="100" y2="104" stroke="#475569" stroke-width="1.4"/><polygon points="100,112 94,102 106,102" fill="#475569"/><text x="190" y="100" text-anchor="start" font-size="10" fill="#475569">only the core is hot enough</text><rect x="20" y="112" width="160" height="48" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3" rx="2"/><text x="100" y="132" text-anchor="middle" font-size="11" fill="#7f1d1d">the core</text><text x="100" y="150" text-anchor="middle" font-size="11" fill="#7f1d1d">10% of the mass</text><line x1="100" y1="160" x2="100" y2="176" stroke="#475569" stroke-width="1.4"/><polygon points="100,184 94,174 106,174" fill="#475569"/><text x="190" y="172" text-anchor="start" font-size="10" fill="#475569">70% of the core is hydrogen</text><rect x="20" y="184" width="160" height="48" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3" rx="2"/><text x="100" y="204" text-anchor="middle" font-size="11" fill="#1e3a8a">core hydrogen</text><text x="100" y="222" text-anchor="middle" font-size="11" fill="#1e3a8a">available to fuse</text><line x1="182" y1="208" x2="280" y2="208" stroke="#475569" stroke-width="1.4"/><polygon points="288,208 278,202 278,214" fill="#475569"/><text x="231" y="198" text-anchor="middle" font-size="10" fill="#475569">0.700% to energy</text><rect x="292" y="184" width="168" height="48" fill="#dcfce7" stroke="#15803d" stroke-width="1.3" rx="2"/><text x="376" y="204" text-anchor="middle" font-size="11" fill="#14532d">the luminosity</text><text x="376" y="222" text-anchor="middle" font-size="11" fill="#14532d">3.83 x 10^26 W</text><text x="235" y="254" text-anchor="middle" font-size="10" fill="#475569">each arrow is a reason the naive lifetime is too large</text></g></svg><figcaption>The mass ledger of the Sun, read from the top down. Only the core is hot enough to fuse hydrogen, only about seventy per cent of the core is hydrogen, and only about zero point seven per cent of the mass of the fused hydrogen leaves as energy. Each of those three reductions is a reason the naive estimate of the Sun's lifetime, obtained by dividing its total mass by the rate at which it loses mass, is too large.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The Sun radiates energy at a luminosity of $L = 3.83 \times 10^{26}\,\mathrm{W}$ and has a total mass of $M = 1.99 \times 10^{30}\,\mathrm{kg}$. In the proton-proton chain, four hydrogen nuclei fuse to form one helium nucleus and about $0.700\%$ of the mass of the hydrogen consumed is converted to energy. Take $c = 3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$ and one year as $3.156 \times 10^{7}\,\mathrm{s}$.</p>
+<p>Stellar models place the region hot enough for sustained fusion within the inner $10\%$ of the Sun's radius, which contains about $10\%$ of the Sun's mass, and that core is about $70\%$ hydrogen by mass. The core temperature is $1.5 \times 10^{7}\,\mathrm{K}$, the Boltzmann constant is $k = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, the elementary charge is $e = 1.602 \times 10^{-19}\,\mathrm{C}$, and $ke^2 = 1.44\,\mathrm{MeV\,fm}$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the Sun is converting $4.26 \times 10^{9}\,\mathrm{kg}$ of mass into energy every second.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Derive the energy released per kilogram of hydrogen consumed, evaluate it, and hence determine the mass of hydrogen the Sun consumes every second.</p> <em>(Derive)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Show that dividing the Sun's total mass by the rate at which it loses mass gives $1.48 \times 10^{13}$ years, and explain why this is not the Sun's lifetime.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Calculate the mass of hydrogen available in the core, the main-sequence lifetime that follows from it, and the fraction of that hydrogen the Sun has already consumed, given that its age is $4.6 \times 10^{9}$ years.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(e)</strong> <p>Show that the characteristic thermal energy $kT$ of a proton in the core is about $1.29\,\mathrm{keV}$ and that its mean translational kinetic energy is $1.94\,\mathrm{keV}$, while two protons approaching within $1\,\mathrm{fm}$ must overcome a Coulomb barrier of $1.44\,\mathrm{MeV}$. Explain how fusion occurs at all, and why the rate is so sensitive to the core temperature.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-E.5-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The Sun radiates energy at a luminosity of $L = 3.83 \times 10^{26}\,\mathrm{W}$ and has a total mass of $M = 1.99 \times 10^{30}\,\mathrm{kg}$. In the proton-proton chain, four hydrogen nuclei fuse to form one helium nucleus and about $0.700\%$ of the mass of the hydrogen consumed is converted to energy. Take $c = 3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$ and one year as $3.156 \times 10^{7}\,\mathrm{s}$.
+
+Stellar models place the region hot enough for sustained fusion within the inner $10\%$ of the Sun&#x27;s radius, which contains about $10\%$ of the Sun&#x27;s mass, and that core is about $70\%$ hydrogen by mass. The core temperature is $1.5 \times 10^{7}\,\mathrm{K}$, the Boltzmann constant is $k = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, the elementary charge is $e = 1.602 \times 10^{-19}\,\mathrm{C}$, and $ke^2 = 1.44\,\mathrm{MeV\,fm}$.
+
+(a) Show that the Sun is converting $4.26 \times 10^{9}\,\mathrm{kg}$ of mass into energy every second. [3 marks] (Show that)
+(b) Derive the energy released per kilogram of hydrogen consumed, evaluate it, and hence determine the mass of hydrogen the Sun consumes every second. [3 marks] (Derive)
+(c) Show that dividing the Sun&#x27;s total mass by the rate at which it loses mass gives $1.48 \times 10^{13}$ years, and explain why this is not the Sun&#x27;s lifetime. [3 marks] (Show that)
+(d) Calculate the mass of hydrogen available in the core, the main-sequence lifetime that follows from it, and the fraction of that hydrogen the Sun has already consumed, given that its age is $4.6 \times 10^{9}$ years. [3 marks] (Calculate)
+(e) Show that the characteristic thermal energy $kT$ of a proton in the core is about $1.29\,\mathrm{keV}$ and that its mean translational kinetic energy is $1.94\,\mathrm{keV}$, while two protons approaching within $1\,\mathrm{fm}$ must overcome a Coulomb barrier of $1.44\,\mathrm{MeV}$. Explain how fusion occurs at all, and why the rate is so sensitive to the core temperature. [4 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Energy and mass are equivalent, so the mass that leaves the Sun as radiation each second is</p>
+<p>$$\dot m = \frac{L}{c^2} = \frac{3.83 \times 10^{26}}{(3.00 \times 10^{8})^2} = \frac{3.83 \times 10^{26}}{9.00 \times 10^{16}} = 4.26 \times 10^{9}\,\mathrm{kg\,s^{-1}} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (b).</strong> A fraction $f = 0.00700$ of the mass consumed becomes energy <strong>(M1)</strong>, so the energy released per kilogram of hydrogen is</p>
+<p>$$\frac{E}{m} = fc^2 = 0.00700 \times (3.00 \times 10^{8})^2 = 6.30 \times 10^{14}\,\mathrm{J\,kg^{-1}} \quad\text{(M1)(A1)}.$$</p>
+<p>The hydrogen consumption rate follows from $L = \dot m_H E/m$:</p>
+<p>$$\dot m_H = \frac{L}{fc^2} = \frac{3.83 \times 10^{26}}{6.30 \times 10^{14}} = 6.08 \times 10^{11}\,\mathrm{kg\,s^{-1}} \quad\text{(A1)}.$$</p>
+<p>The two rates differ by a factor of $1/f = 143$, which is the first of the two reasons the naive estimate in part (c) fails.</p>
+<p><strong>Part (c).</strong> Dividing the total mass by the mass-loss rate gives</p>
+<p>$$t_{\mathrm{naive}} = \frac{M}{\dot m} = \frac{1.99 \times 10^{30}}{4.26 \times 10^{9}} = 4.68 \times 10^{20}\,\mathrm{s} = 1.48 \times 10^{13}\,\mathrm{years} \quad\text{(M1)(A1)}.$$</p>
+<p>This is wrong twice over <strong>(M1)</strong>. First, the Sun does not convert its whole mass to energy: it converts $0.700\%$ of the hydrogen it burns, so the fuel is consumed $143$ times faster than mass is radiated. Second, only the core hydrogen is available, and that is $1.393 \times 10^{29}\,\mathrm{kg}$ against a total mass of $1.99 \times 10^{30}\,\mathrm{kg}$, a factor of $14.3$. The two errors multiply:</p>
+<p>$$143 \times 14.3 = 2.04 \times 10^{3} \quad\text{(A1)},$$</p>
+<p>and indeed $1.48 \times 10^{13} / 7.26 \times 10^{9} = 2.04 \times 10^{3}$. The naive figure also exceeds the age of the universe, $1.38 \times 10^{10}$ years, by a factor of $1.07 \times 10^{3}$, which is by itself a sign that something is wrong <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> The core holds $10\%$ of the Sun's mass, of which $70\%$ is hydrogen <strong>(M1)</strong>:</p>
+<p>$$m_{\mathrm{H}} = 0.10 \times 0.70 \times 1.99 \times 10^{30} = 1.39 \times 10^{29}\,\mathrm{kg} \quad\text{(A1)}.$$</p>
+<p>At the consumption rate of part (b),</p>
+<p>$$t_{\mathrm{ms}} = \frac{1.393 \times 10^{29}}{6.08 \times 10^{11}} = 2.29 \times 10^{17}\,\mathrm{s} = 7.26 \times 10^{9}\,\mathrm{years} \quad\text{(M1)(A1)}.$$</p>
+<p>The fraction already consumed is</p>
+<p>$$\frac{4.6 \times 10^{9}}{7.26 \times 10^{9}} = 0.634 \quad\text{(A1)},$$</p>
+<p>so the Sun is about sixty-three per cent of the way through its core hydrogen and has roughly $5.11 \times 10^{28}\,\mathrm{kg}$ of it left.</p>
+<p><strong>Part (e).</strong> The characteristic thermal energy is $kT$ <strong>(M1)</strong>:</p>
+<p>$$kT = 1.381 \times 10^{-23} \times 1.5 \times 10^{7} = 2.07 \times 10^{-16}\,\mathrm{J} = 1.29\,\mathrm{keV} \quad\text{(A1)},$$</p>
+<p>and the mean translational kinetic energy, $\frac{3}{2}kT$, is $1.94\,$keV <strong>(A1)</strong>. Two protons must approach within about $1\,\mathrm{fm}$ for the strong force to act, and at that separation the Coulomb potential energy is</p>
+<p>$$U = \frac{ke^2}{r} = \frac{1.44\,\mathrm{MeV\,fm}}{1.0\,\mathrm{fm}} = 1.44\,\mathrm{MeV} = 1.44 \times 10^{3}\,\mathrm{keV} \quad\text{(M1)(A1)},$$</p>
+<p>which exceeds $kT$ by a factor of $1.44 \times 10^{3} / 1.29 = 1.11 \times 10^{3}$ and exceeds the mean by a factor of $7.42 \times 10^{2}$ <strong>(A1)</strong>. The typical proton therefore cannot fuse.</p>
+<p>Fusion proceeds anyway for two reasons <strong>(M1)</strong>. The first is that the Maxwell-Boltzmann distribution has a tail: a small but non-zero fraction of protons have energies of several kiloelectron-volts, and the reaction rate weights that fraction by the tunnelling probability, which grows exponentially as the energy rises. The product of the two is largest in a narrow band, the Gamow window, sitting a few times $kT$ above the mean and far below the barrier. The second is quantum tunnelling itself: a proton with a few kiloelectronvolts has a small but finite probability of passing through the barrier rather than over it <strong>(A1)</strong>.</p>
+<p>The sensitivity follows from the same two exponentials. The rate per unit volume scales roughly as $T^4$ through the pp chain, so a $10\%$ rise in the core temperature raises the fusion rate by about $46\%$ <strong>(A1)</strong>. That steep dependence is what makes a star stable: if the core cools, fusion slows, the core contracts under gravity, and the contraction heats it back up.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $L/c^2$; (A1) for $4.26 \times 10^{9}\,\mathrm{kg\,s^{-1}}$. Accept $4.25$ or $4.3$ in the first significant figure.</p>
+<p><strong>(b)</strong> (M1) for recognising that the energy released per kilogram is $fc^2$; (M1) for the substitution; (A1) for $6.30 \times 10^{14}\,\mathrm{J\,kg^{-1}}$; (A1) for $6.08 \times 10^{11}\,\mathrm{kg\,s^{-1}}$. A candidate who quotes $6.3 \times 10^{14}$ from the data booklet earns the marks.</p>
+<p><strong>(c)</strong> (M1) for forming $M/\dot m$; (A1) for $1.48 \times 10^{13}$ years; (M1) for identifying that not all the mass is available; (A1) for the factor $2.04 \times 10^{3}$ with the two contributions $143$ and $14.3$ named; (A1) for the remark about the age of the universe. Award the last mark for any statement that the estimate exceeds the age of the universe or of the Sun.</p>
+<p><strong>(d)</strong> (M1) for applying both the $10\%$ and the $70\%$; (A1) for $1.39 \times 10^{29}\,\mathrm{kg}$; (M1) for dividing by the hydrogen rate rather than the mass-loss rate; (A1) for $7.26 \times 10^{9}$ years; (A1) for $0.634$ or $63\%$. Accept a candidate who uses $3.156 \times 10^{7}\,\mathrm{s}$ per year or $3.15 \times 10^{7}$.</p>
+<p><strong>(e)</strong> (M1) for $kT$ or for $\frac{3}{2}kT$; (A1) for $1.29\,$keV or $1.94\,$keV as appropriate to the expression used; (M1) for $U = ke^2/r$ at $r = 1\,$fm; (A1) for $1.44\,$MeV; (A1) for the ratio $1.11 \times 10^{3}$ or $7.42 \times 10^{2}$; (M1) for the high-energy tail; (A1) for tunnelling; (A1) for the temperature sensitivity with a number. The part carries four marks in the paper but eight items are listed; award them as one for the energy comparison, one for the tail, one for tunnelling and one for the sensitivity, and accept a candidate who omits the sensitivity.</p>
+<p>Throughout, accept three significant figures, and accept $L = 3.8 \times 10^{26}\,\mathrm{W}$, which gives $\dot m = 4.2 \times 10^{9}\,\mathrm{kg\,s^{-1}}$ and a lifetime of $7.4 \times 10^{9}$ years.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The ledger in this item is the single most useful piece of arithmetic in stellar physics, and it is worth seeing why each step is a separate physical claim rather than a unit conversion.</p>
+<p>The first step, $\dot m = L/c^2$, is special relativity applied to a star. The Sun is not a rocket ejecting mass; it is a body whose mass is falling as energy leaves. At $4.26 \times 10^{9}\,\mathrm{kg\,s^{-1}}$ the loss is imperceptible on human timescales but decisive on stellar ones, and it is the reason a star's mass budget is a real constraint.</p>
+<p>The second step is where most of the physics lives. The energy released per kilogram of hydrogen is $fc^2$ with $f = 0.00700$, and $f$ is the mass defect of the reaction divided by the mass of the reactants. Four protons weigh $4.029$ atomic mass units and a helium nucleus weighs $4.002$, so the defect is $0.027$ units, which is $0.67\%$ of the input; the extra few hundredths come from the annihilation of the two positrons the chain produces. The important structural point is that $f$ is small and fixed by nuclear physics, so the fuel is consumed a hundred and forty-three times faster than the mass disappears. Any estimate of a star's life that forgets this factor is out by two orders of magnitude before any astrophysics is done at all.</p>
+<p>The third step is a question about where the fuel is. The Sun is not a well-mixed reactor: fusion needs temperatures of order $10^{7}\,\mathrm{K}$, which in the Sun exist only in the core. The envelope is far too cool, and although it contains ninety per cent of the mass it contributes nothing to the luminosity. This is why the main-sequence lifetime is set by the core mass and not the total mass, and why the naive $M/\dot m$ estimate, which silently assumes the whole star is available, fails by a further factor of fourteen.</p>
+<p>The two errors compose multiplicatively, $143 \times 14.3 = 2.04 \times 10^{3}$, and it is a useful discipline to separate them: one is a nuclear-physics error, the other a stellar-structure error, and they have nothing to do with each other. The composite figure of $1.48 \times 10^{13}$ years is also larger than the age of the universe, which is a cheap reality check available to anyone who knows that number.</p>
+<p>Part (e) removes the ground under the whole picture. At $1.5 \times 10^{7}\,\mathrm{K}$ the characteristic energy $kT$ is $1.29\,$keV, and the barrier at one femtometre is $1.44\,$MeV, a thousand times larger. On the mean, fusion in the Sun is impossible, and a candidate who computes the mean and stops has proved that the Sun cannot shine. What rescues the calculation is that the rate is not set by the mean at all. The number of reactions is the number of proton pairs in the high-energy tail of the Maxwell-Boltzmann distribution, weighted by the geometrical cross-section and by the quantum tunnelling probability through the barrier. The first factor falls exponentially with energy, the second rises exponentially, and their product peaks in a narrow band called the Gamow window, which in the Sun sits a few times $kT$ above the mean. Fusion therefore samples a population that is rare but enormously more probable to tunnel, and the result is a rate that is finite, steady and extremely temperature sensitive.</p>
+<p>That sensitivity, roughly $T^4$ for the proton-proton chain, is the mechanism of stellar thermostasis. If the core cools slightly, the rate falls, the outward pressure no longer balances gravity, the core contracts, and the contraction heats it until the rate recovers. The Sun has been running this feedback loop for four and a half billion years, which is why its luminosity has changed by only a few tens of per cent over that time.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme E: Nuclear and quantum physics — The solar mass ledger from the luminosity down to the available core hydrogen, the failure of the naive mass-over-loss-rate estimate, and the reason fusion happens at all when the characteristic proton energy is a thousand times short of the Coulomb barrier</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item opens with a division that every candidate can do, $\dot m = L/c^2$, and then asks them to defend it. The naive estimate $M_\odot/\dot m$ is too large by a factor of $2.04 \times 10^{3}$, and the two errors that produce it are of completely different kinds: one is a fuel-supply error of a factor of $14.3$, the other an efficiency error of a factor of $142.9$. Part (e) then removes the ground under the whole calculation by showing that the characteristic proton energy in the core is a thousand times short of the Coulomb barrier, so fusion depends on the tail of the distribution and on tunnelling rather than on the mean.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>E.5 Fusion and stars: the proton-proton chain, mass defect and energy release, the solar luminosity, the Coulomb barrier, the Gamow window and the main-sequence lifetime of a star</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The luminosity, the mass and the core fractions are the standard published values; the arithmetic chain and the two-error decomposition were written for this item.</dd></div>
+  <div><dt>Verification</dt><dd>the mass ledger computed from the luminosity, the conversion fraction and the core fractions; the two errors in the naive estimate separated and shown to multiply to the total discrepancy</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P2_2008Nov_HL_q01 (similarity 0.003)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.3-802 (similarity 0.012)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

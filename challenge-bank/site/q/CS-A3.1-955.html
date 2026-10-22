@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A3.1-955 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Counting rows through a left join whose nullable side is filtered, and the four different answers the same two tables give</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A3.1-955</p>
+<button type="button" class="q-done-page" data-qid="CS-A3.1-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A3.1-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A3.1 Database fundamentals (A3.1.4 the role of NULL, the three-valued logic of comparisons involving it, and the semantics of outer joins when the join predicate fails)</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Determine</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rounded rectangles side by side. The left one is labelled orders and twelve thousand rows, the right one is labelled customers and two thousand rows. A double-headed arrow between them is labelled with the join condition. Below the two boxes three lines of text state the three key numbers."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="20" text-anchor="middle" font-size="12" fill="#1e293b">the join the report runs</text><rect x="40" y="56" width="160" height="62" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3" rx="2"/><text x="120" y="80" text-anchor="middle" font-size="12" fill="#1d4ed8">orders</text><text x="120" y="100" text-anchor="middle" font-size="11" fill="#334155">12,000 rows</text><rect x="270" y="56" width="160" height="62" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3" rx="2"/><text x="350" y="80" text-anchor="middle" font-size="12" fill="#15803d">customers</text><text x="350" y="100" text-anchor="middle" font-size="11" fill="#334155">2,000 rows</text><line x1="200" y1="74" x2="270" y2="74" stroke="#475569" stroke-width="1.4"/><line x1="270" y1="96" x2="200" y2="96" stroke="#475569" stroke-width="1.4"/><text x="235" y="68" text-anchor="middle" font-size="10" fill="#475569">o.customer_id</text><text x="235" y="112" text-anchor="middle" font-size="10" fill="#475569">c.id</text><text x="235" y="146" text-anchor="middle" font-size="11" fill="#334155">340 order rows carry a NULL customer_id</text><text x="235" y="168" text-anchor="middle" font-size="11" fill="#334155">360 customers are recorded in Bangkok</text><text x="235" y="190" text-anchor="middle" font-size="11" fill="#334155">1,730 matched orders belong to a Bangkok customer</text><text x="235" y="222" text-anchor="middle" font-size="10.5" fill="#64748b">every query below reads these same two tables</text></g></svg><figcaption>The two tables and the join condition. The orders table has twelve thousand rows and its customer_id column is nullable, so three hundred and forty of those rows carry no reference to any customer at all. The customers table has two thousand rows, three hundred and sixty of them recorded in Bangkok. The join condition matches an order to a customer when the order's customer_id equals the customer's primary key, and it matches nothing when the customer_id is NULL, because a comparison with NULL is never true. The three numbers annotated below the tables are the only quantities any of the queries in the item can distinguish.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A retail database holds two tables.</p>
+<p><code>orders</code> has 12,000 rows. Its primary key is <code>order_id</code> and its <code>customer_id</code> column is a nullable foreign key referencing <code>customers.customer_id</code>. 340 of the 12,000 rows have a NULL <code>customer_id</code>, because orders placed by guest checkout carry no customer reference.</p>
+<p><code>customers</code> has 2,000 rows. Its primary key is <code>customer_id</code> and its <code>city</code> column is nullable. 360 customers are recorded in Bangkok.</p>
+<p>Of the orders that do match a customer, 1,730 belong to a customer recorded in Bangkok.</p>
+<p>Recall that in SQL a comparison with NULL evaluates to UNKNOWN rather than to TRUE or FALSE, that a WHERE clause keeps only the rows for which its predicate evaluates to TRUE, and that <code>COUNT(*)</code> counts rows while <code>COUNT(column)</code> counts the rows in which that column is not NULL.</p>
+<p>Four queries are run against these tables:</p>
+<pre><code>Q1  SELECT COUNT(*) FROM orders o
+      LEFT JOIN customers c ON o.customer_id = c.customer_id;</code></pre>
+<p>Q2  SELECT COUNT(c.customer_id) FROM orders o<br>      LEFT JOIN customers c ON o.customer_id = c.customer_id;</p>
+<p>Q3  SELECT COUNT(*) FROM orders o<br>      LEFT JOIN customers c ON o.customer_id = c.customer_id<br>      WHERE c.city = 'Bangkok';</p>
+<p>Q4  SELECT COUNT(*) FROM orders o<br>      LEFT JOIN customers c ON o.customer_id = c.customer_id<br>                              AND c.city = 'Bangkok';<br>```</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the cardinality of the inner join of the two tables and of the left join, and state how many rows of the left join have every customer column NULL.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the results of Q1 and Q2, and state in one sentence why they differ.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the result of Q3, and determine how many of the 12,000 rows it discards and why each group is discarded.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the result of Q4 and of the same query with <code>COUNT(c.customer_id)</code>, and explain why Q4 does not equal Q3.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Explain why the text of Q3 gives no indication that 340 rows are discarded, and state the general rule for preserving unmatched rows through a filter.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-A3.1-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A retail database holds two tables.
+
+`orders` has 12,000 rows. Its primary key is `order_id` and its `customer_id` column is a nullable foreign key referencing `customers.customer_id`. 340 of the 12,000 rows have a NULL `customer_id`, because orders placed by guest checkout carry no customer reference.
+
+`customers` has 2,000 rows. Its primary key is `customer_id` and its `city` column is nullable. 360 customers are recorded in Bangkok.
+
+Of the orders that do match a customer, 1,730 belong to a customer recorded in Bangkok.
+
+Recall that in SQL a comparison with NULL evaluates to UNKNOWN rather than to TRUE or FALSE, that a WHERE clause keeps only the rows for which its predicate evaluates to TRUE, and that `COUNT(*)` counts rows while `COUNT(column)` counts the rows in which that column is not NULL.
+
+Four queries are run against these tables:
+
+```
+Q1  SELECT COUNT(*) FROM orders o
+      LEFT JOIN customers c ON o.customer_id = c.customer_id;
+
+Q2  SELECT COUNT(c.customer_id) FROM orders o
+      LEFT JOIN customers c ON o.customer_id = c.customer_id;
+
+Q3  SELECT COUNT(*) FROM orders o
+      LEFT JOIN customers c ON o.customer_id = c.customer_id
+      WHERE c.city = &#x27;Bangkok&#x27;;
+
+Q4  SELECT COUNT(*) FROM orders o
+      LEFT JOIN customers c ON o.customer_id = c.customer_id
+                              AND c.city = &#x27;Bangkok&#x27;;
+```
+
+(a) Determine the cardinality of the inner join of the two tables and of the left join, and state how many rows of the left join have every customer column NULL. [3 marks] (Determine)
+(b) Determine the results of Q1 and Q2, and state in one sentence why they differ. [3 marks] (Determine)
+(c) Determine the result of Q3, and determine how many of the 12,000 rows it discards and why each group is discarded. [4 marks] (Determine)
+(d) Determine the result of Q4 and of the same query with `COUNT(c.customer_id)`, and explain why Q4 does not equal Q3. [3 marks] (Determine)
+(e) Explain why the text of Q3 gives no indication that 340 rows are discarded, and state the general rule for preserving unmatched rows through a filter. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The join predicate matches an order to a customer whenever <code>customer_id</code> equals a <code>customer_id</code> in the customers table. A NULL <code>customer_id</code> matches nothing, because the comparison evaluates to UNKNOWN <strong>(M1)</strong>, so the inner join keeps</p>
+<p>$$12\,000 - 340 = 11\,660 \quad\text{(A1)}$$</p>
+<p>rows. The left join keeps every order row regardless, so it has 12,000 rows <strong>(A1)</strong>, and in 340 of them every customer column is NULL, because there is no matching customer row to copy values from <strong>(AG)</strong>.</p>
+<p><strong>Part (b).</strong> Q1 counts the rows of the left join, so</p>
+<p>$$\text{Q1} = 12\,000 \quad\text{(A1)}.$$</p>
+<p>Q2 counts the non-NULL values of <code>c.customer_id</code>, so it counts only the rows that matched <strong>(M1)</strong>:</p>
+<p>$$\text{Q2} = 11\,660 \quad\text{(A1)}.$$</p>
+<p>They differ because <code>COUNT(*)</code> counts rows and <code>COUNT(c.customer_id)</code> counts non-NULL values of that column, and the 340 unmatched rows have a NULL there.</p>
+<p><strong>Part (c).</strong> The WHERE clause keeps only rows for which <code>c.city = 'Bangkok'</code> is TRUE <strong>(M1)</strong>. The 340 unmatched rows have <code>c.city</code> NULL, so the predicate is UNKNOWN and they are discarded. The 11,660 matched rows split into 1,730 whose customer is in Bangkok and $11\,660 - 1\,730 = 9\,930$ whose customer is not, and the second group is discarded too. So</p>
+<p>$$\text{Q3} = 1\,730 \quad\text{(A1)},$$</p>
+<p>and the rows discarded number</p>
+<p>$$340 + 9\,930 = 10\,270 \quad\text{(A1)},$$</p>
+<p>of which 340 are discarded for having no customer at all and 9,930 for having a customer recorded somewhere other than Bangkok <strong>(AG)</strong>.</p>
+<p><strong>Part (d).</strong> In Q4 the predicate sits in the ON clause, so it is part of the join condition rather than a filter applied afterwards <strong>(M1)</strong>. An order whose customer is not in Bangkok finds no matching row under the restricted condition, and the left join still emits the order row with NULL customer columns, so</p>
+<p>$$\text{Q4} = 12\,000 \quad\text{(A1)}.$$</p>
+<p>Counting <code>c.customer_id</code> instead counts only the rows that did match under the restricted condition, so</p>
+<p>$$\text{COUNT}(c\text{.customer\_id}) = 1\,730 \quad\text{(A1)}.$$</p>
+<p>Q4 does not equal Q3 because the same predicate has two different jobs: in the ON clause it decides which rows match, and unmatched rows survive as NULL-extended rows; in the WHERE clause it discards rows after the join has been formed, and NULL-extended rows do not survive it.</p>
+<p><strong>Part (e).</strong> The text of Q3 mentions the customers table only inside the ON clause, where it looks as though the join is being described, and then adds a WHERE clause whose subject is a column of that table. Nothing in the syntax signals that the second reference changes the join from an outer join to an inner one <strong>(M1)</strong>: the conversion is a consequence of the semantics, because a predicate that must evaluate to TRUE cannot be satisfied by a row whose every column is NULL.</p>
+<p>The general rule is that any predicate on the nullable side of an outer join belongs in the ON clause if unmatched rows are to be preserved <strong>(M1)</strong>, and that a predicate on the preserved side may safely sit in the WHERE clause, because it cannot eliminate a row that the join has already decided to keep. The diagnostic is to ask what the query would return if the filter matched nothing at all: if the answer is an empty result rather than the preserved rows with NULLs, the predicate is in the wrong clause <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the observation that a NULL matches nothing; (A1) for $11\,660$; (A1) for $12\,000$; (AG) for 340 rows with every customer column NULL.</p>
+<p><strong>(b)</strong> (A1) for $12\,000$; (M1) for counting non-NULL values only; (A1) for $11\,660$. Award the sentence mark within the part, not separately.</p>
+<p><strong>(c)</strong> (M1) for the predicate requiring TRUE; (A1) for $1\,730$; (A1) for $10\,270$; (AG) for the split into 340 and $9\,930$ with the reason for each. Accept $10\,270$ written as $12\,000 - 1\,730$.</p>
+<p><strong>(d)</strong> (M1) for the predicate being part of the join condition; (A1) for $12\,000$; (A1) for $1\,730$; the explanation mark is carried by the (M1). Do not award a mark for a candidate who says Q4 counts the matched rows.</p>
+<p><strong>(e)</strong> (M1) for the observation that the syntax gives no signal; (M1) for the rule that a predicate on the nullable side belongs in the ON clause; (A1) for the diagnostic of asking what the query returns when the filter matches nothing. Accept a candidate who states the rule for the preserved side as well.</p>
+<p>Throughout, accept answers to three significant figures. Do not award the part (c) mark for the discarded total to a candidate who reports only the 340 NULL rows, and do not award the part (d) explanation mark to a candidate who says the two clauses are equivalent, because the whole point of the part is that they are not. Accept a candidate who works the item with the counts written as $12\,000$, $340$ and $1\,730$ throughout.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>NULL is not a value and SQL does not pretend it is. Every comparison involving it evaluates to a third truth value, UNKNOWN, and a WHERE clause keeps only the rows for which its predicate is TRUE, so UNKNOWN behaves exactly like FALSE as far as filtering is concerned. That single design decision is the source of every answer in this item, and it is invisible in the query text: nothing in Q3 mentions the 340 guest-checkout orders, and yet they are the reason Q3 returns a seventh of what Q1 returns.</p>
+<p>The mechanism is the interaction between three-valued logic and the position of a predicate. A left join produces a row for every row of the preserved table, and when no row of the other table satisfies the ON condition, every column of that table is set to NULL in the emitted row. If a predicate on one of those columns is then applied in the WHERE clause, it evaluates to UNKNOWN for exactly those rows, and they are discarded. The outer join has been silently converted into an inner join, and the conversion is not visible anywhere in the syntax.</p>
+<p>The same predicate in the ON clause does the opposite. It restricts which rows of the other table are considered as match candidates, so an order whose only customer is recorded outside Bangkok finds no candidate, and the left join emits the order row with NULL customer columns exactly as it would for a guest checkout. Q4 therefore returns all 12,000 rows, and counting the nullable column instead of the star recovers the 1,730 that matched. The four answers 12,000, 11,660, 1,730 and 12,000 differ by a factor of seven while the SQL differs by a single clause position.</p>
+<p>The diagnostic in part (e) is the transferable skill. Ask what the query returns when the filter matches nothing: if the answer is an empty result, the predicate is discarding the preserved rows and belongs in the ON clause; if the answer is the preserved rows with NULLs, it is safe where it is. The general form of the rule is that a predicate on the preserved side of an outer join may sit in either clause, because it cannot eliminate a row the join has already decided to keep, while a predicate on the nullable side must sit in the ON clause if unmatched rows are to survive.</p>
+<p>This is why NULLable foreign keys are a modelling decision with query-level consequences. The column is nullable because guest checkout is a real business case, and the moment it is nullable, every report that filters on the referenced table has to decide whether guest-checkout orders belong in the answer. Q3 decides they do not, without saying so, and the 10,270 rows it discards include 340 that were never customers at all.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — Counting rows through a left join whose nullable side is filtered, and the four different answers the same two tables give</dd></div>
+  <div><dt>Challenge lever</dt><dd>Four counts are taken over the same two tables and they return 12,000, 11,660, 1,730 and 12,000. The queries differ only in whether a predicate sits in the WHERE clause or in the ON clause, and whether COUNT takes a star or a nullable column, yet the answers span a factor of seven. Nothing in the SQL text mentions the 340 order rows whose customer_id is NULL, and every one of the four answers is decided by them, because a predicate on the nullable side of a left join silently converts it into an inner join and discards exactly those rows.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A3.1 Database fundamentals (A3.1.4 the role of NULL, the three-valued logic of comparisons involving it, and the semantics of outer joins when the join predicate fails)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The row counts, the NULL count, the city distribution and the matched Bangkok order count were chosen so that every answer is a whole number and the four query results span a factor of seven.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity derived from the order count, the NULL count, the customer count, the Bangkok customer count and the matched Bangkok order count; the four query results cross-checked against the partition of the 12,000 rows into NULL, Bangkok and non-Bangkok groups</dd></div>
+  <div><dt>Nearest bank match</dt><dd>no shared 5-grams with the 12,796-question corpus (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B2.4-401 (similarity 0.003)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.3-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>SL 3.3 The ambiguous case of the sine rule: data that specify two non-congruent triangles, and the range of the given angle over which the ambiguity persists</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.3-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.3-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.3-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">SL 3.3 (applications of right and non-right angled trigonometry: the sine rule)</span><span class="chip">P2 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Find</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An angle of 34 degrees at A, a side of length 10 to C, and an arc of radius 8 centred on C cutting the ray from A in two places"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="117.647" y1="230" x2="435.294" y2="230" stroke="#1e293b" stroke-width="1.5"/><line x1="117.647" y1="230" x2="525.826" y2="56.6502" stroke="#1e293b" stroke-width="1.5"/><polyline points="651.9,313.6 657.1,308.1 661.9,302.5 666.3,296.7 670.3,290.8 674.0,284.9 677.3,278.8 680.2,272.7 682.7,266.5 684.8,260.2 686.6,253.9 687.9,247.6 688.8,241.2 689.3,234.8 689.4,228.4 689.1,222.0 688.4,215.6 687.3,209.3 685.7,202.9 683.8,196.6 681.5,190.4 678.8,184.2 675.7,178.2 672.2,172.1 668.4,166.2 664.1,160.4 659.5,154.7 654.5,149.1 649.2,143.7 643.6,138.3 637.6,133.2 631.3,128.2 624.7,123.3 617.7,118.6 610.5,114.1 603.0,109.8 595.2,105.7 587.2,101.7 578.9,98.0 570.4,94.5 561.7,91.2 552.8,88.1 543.7,85.3 534.4,82.7 525.0,80.3 515.4,78.2 505.7,76.3 495.9,74.6 486.0,73.2 476.0,72.1 465.9,71.2 455.8,70.5 445.7,70.1 435.5,70.0 425.3,70.1 415.2,70.5 405.1,71.1 395.0,72.0 385.0,73.2 375.1,74.6 365.3,76.2 355.5,78.1 346.0,80.2 336.5,82.6 327.2,85.2 318.1,88.0 309.2,91.1 300.5,94.4 292.0,97.9 283.7,101.6 275.7,105.5 267.9,109.6 260.4,113.9 253.1,118.4 246.2,123.1 239.6,128.0 233.2,133.0 227.2,138.1 221.6,143.4 216.2,148.9 211.3,154.5 206.7,160.2 202.4,166.0 198.5,171.9 195.0,177.9 191.9,184.0 189.2,190.2 186.8,196.4 184.9,202.7 183.4,209.0 182.2,215.4 181.5,221.7 181.2,228.1 181.3,234.5 181.8,240.9 182.7,247.3 184.0,253.7 185.7,260.0 187.8,266.2 190.3,272.4 193.2,278.6 196.4,284.6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 3"/><line x1="435.294" y1="230" x2="185.308" y2="201.265" stroke="#b91c1c" stroke-width="1.7"/><line x1="435.294" y1="230" x2="486.626" y2="73.2983" stroke="#047857" stroke-width="1.7"/><circle cx="117.647" cy="230" r="2.4" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="435.294" cy="230" r="2.4" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="185.308" cy="201.265" r="2.4" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/><circle cx="486.626" cy="73.2983" r="2.4" fill="#047857" stroke="#047857" stroke-width="0"/><text x="109.647" y="226" text-anchor="end" font-size="11" fill="#334155">A</text><text x="443.294" y="226" text-anchor="start" font-size="11" fill="#334155">C</text><text x="195.308" y="205.265" text-anchor="start" font-size="9.5" fill="#b91c1c">B (near)</text><text x="494.626" y="77.2983" text-anchor="start" font-size="9.5" fill="#047857">B (far)</text><text x="184.353" y="219" text-anchor="start" font-size="9.5" fill="#334155">34 degrees</text><text x="276.471" y="245" text-anchor="middle" font-size="9.5" fill="#334155">AC = 10</text><text x="600.471" y="142" text-anchor="start" font-size="9.5" fill="#2563eb">radius 8</text><text x="340" y="310" text-anchor="middle" font-size="10" fill="#334155">both intersections lie on the ray, so both give a triangle</text></g></svg><figcaption>The ray from A makes 34 degrees with AC. The arc centred on C has radius 8 and cuts the ray twice, so both intersections are possible positions of B.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>In a triangle ABC, $\mathrm{BC} = 8$, $\mathrm{AC} = 10$ and $\mathrm{B\hat{A}C} = 34^{\circ}$. The figure shows the construction: A and C are fixed, B lies on the ray from A, and the dashed arc is the set of points at distance $8$ from C.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that $\sin \mathrm{A\hat{B}C} = 0.699$, and hence write down the two possible values of $\mathrm{A\hat{B}C}$, giving each to one decimal place.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>For each of the two triangles, find the length AB and the area of the triangle.</p> <em>(Find)</em></li><li><span class="marks">[5 marks]</span><strong>(c)</strong> <p>The lengths $8$ and $10$ are kept fixed and the angle at A is allowed to vary. Determine the range of values of $\mathrm{B\hat{A}C}$ for which two different triangles exist, and show that at the upper end of this range the triangle is right-angled at B.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>A candidate states that the triangle is uniquely determined because two sides and an angle are given. Explain what is special about this combination of data and what extra piece of information would remove the ambiguity.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="MATH-AHL3.3-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>In a triangle ABC, $\mathrm{BC} = 8$, $\mathrm{AC} = 10$ and $\mathrm{B\hat{A}C} = 34^{\circ}$. The figure shows the construction: A and C are fixed, B lies on the ray from A, and the dashed arc is the set of points at distance $8$ from C.
+
+(a) Show that $\sin \mathrm{A\hat{B}C} = 0.699$, and hence write down the two possible values of $\mathrm{A\hat{B}C}$, giving each to one decimal place. [3 marks] (Show that)
+(b) For each of the two triangles, find the length AB and the area of the triangle. [4 marks] (Find)
+(c) The lengths $8$ and $10$ are kept fixed and the angle at A is allowed to vary. Determine the range of values of $\mathrm{B\hat{A}C}$ for which two different triangles exist, and show that at the upper end of this range the triangle is right-angled at B. [5 marks] (Determine)
+(d) A candidate states that the triangle is uniquely determined because two sides and an angle are given. Explain what is special about this combination of data and what extra piece of information would remove the ambiguity. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> The sine rule gives $\frac{\sin B}{10} = \frac{\sin 34^{\circ}}{8}$, so $\sin B = \frac{10\sin 34^{\circ}}{8} = 0.698991$ (M1)(A1). The two angles in $(0^{\circ}, 180^{\circ})$ with this sine are $B = 44.35^{\circ}$ and $B = 180^{\circ} - 44.35^{\circ} = 135.7^{\circ}$ (A1).</p>
+<p><strong>(b)</strong> Triangle 1, with $B = 44.35^{\circ}$: $C = 180^{\circ} - 34^{\circ} - 44.35^{\circ} = 101.7^{\circ}$, so $\mathrm{AB} = \frac{8\sin C}{\sin 34^{\circ}} = 14.0114$ (M1)(A1). Its area is $\frac{1}{2}(10)(14.011)\sin 34^{\circ} = 39.1754$ (A1).<br>Triangle 2, with $B = 135.7^{\circ}$: $C = 10.35^{\circ}$, so $\mathrm{AB} = 2.56933$ and the area is $7.18376$ (M1)(A1).</p>
+<p><strong>(c)</strong> Two triangles exist exactly when the equation $\sin B = \frac{10\sin A}{8}$ has two solutions in $(0^{\circ}, 180^{\circ})$ that both leave room for the third angle (M1). The first solution always exists when $\frac{10\sin A}{8} \le 1$; the second, $180^{\circ} - B$, leaves room precisely when $A + (180^{\circ} - B) &lt; 180^{\circ}$, that is $B &gt; A$, which holds automatically here because $b &gt; a$ (M1). So the condition reduces to $\sin A &lt; \frac{8}{10}$, that is $A &lt; 53.13^{\circ}$ (A1)(A1). At $A = 53.13^{\circ}$ the equation gives $\sin B = 1$, so $B = 90^{\circ}$ and the two solutions coincide: there is then exactly one triangle, right-angled at B (A1).</p>
+<p><strong>(d)</strong> The data are two sides and a <strong>non-included</strong> angle. The sine rule determines the sine of the unknown angle, and a sine does not determine an angle: it is shared by an acute angle and its supplement (A1). Had the given angle been the <strong>included</strong> angle between the two given sides, the cosine rule would have determined the third side uniquely and there would be no ambiguity (A1). Any one extra fact removes it here — the actual size of angle B, the length AB, or the information that B is acute (or obtuse) (A1).</p>
+<p>It is worth being explicit about what the figure does and does not settle. The dashed arc shows that the points at distance $8$ from C meet the ray from A in two places, which is the geometric statement behind the ambiguity; it does not give either length, and a candidate who measures them off the drawing instead of computing them should be reminded that no scale is stated.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the first mark is for setting up the sine rule with the correct pairing; a candidate who writes $\frac{\sin B}{8} = \frac{\sin 34^{\circ}}{10}$ has inverted it and forfeits the accuracy mark but may still earn follow-through in (b) if the arithmetic is consistent.</p>
+<p>In (b) award one method mark for the third angle and one accuracy mark per triangle; the areas earn one mark each and may be found by any correct formula. Condone a candidate who uses $\frac{1}{2}ab\sin C$ with the wrong angle pairing provided the substitution is shown.</p>
+<p>In (c) the hardest mark is the observation that the supplement is automatically admissible when $b &gt; a$. Accept a clear diagram argument in place of the inequality. The final mark is for recognising the boundary case as right-angled; a candidate who gives the range but does not treat the endpoint loses it.</p>
+<p>In (d) the key phrase is 'non-included'. A candidate who says only 'the sine rule is ambiguous' without saying why earns one of the three marks.</p>
+<p>Watch for the candidate who discards the supplement on the grounds that 'an angle of a triangle cannot be obtuse'. That is false, and it is worth a note on the script: a triangle may contain one obtuse angle, and the supplement here is $135.7^{\circ}$, which leaves $10.35^{\circ}$ for the third angle — positive, so the triangle exists.</p>
+<p>Do not penalise a candidate who uses the cosine rule throughout: $64 = 100 + c^2 - 20c\cos 34^{\circ}$ is a quadratic in $c$ with two positive roots, which is the same ambiguity seen algebraically, and it is arguably the better method.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Everything follows from one fact: $\sin\theta = \sin(180 ^{\circ} - \theta)$. The sine rule does not give the angle at B, it gives the sine of the angle at B, and the calculator's inverse sine is hard-wired to return the value in $[-90^{\circ}, 90^{\circ}]$. The second solution is not a spurious root to be discarded; it is a second triangle, and the figure shows both of them built from exactly the given data.</p>
+<p>The two answers are not close. One triangle has third side $14.01$ and area $39.18$; the other has third side $2.569$ and area $7.184$. A candidate who reports either one alone has answered a different question from the one asked.</p>
+<p>The boundary is the instructive part. As the angle at A grows, the arc centred on C sweeps and eventually stops meeting the ray twice: the moment of tangency is when CB is perpendicular to the ray, that is $B = 90^{\circ}$, which forces $\sin A = \frac{8}{10}$ and $A = 53.13^{\circ}$. Beyond that the given side BC is simply too short to reach the ray at all and no triangle exists — a fact a candidate who only ever substitutes into the formula never notices.</p>
+<p>The general rule worth carrying away: two sides and a non-included angle can determine two triangles, one triangle or none, and which of the three happens depends on the given angle relative to $\arcsin\frac{a}{b}$. Two sides and the included angle, or three sides, never do this.</p>
+<p>The cosine rule route is worth seeing once, because it explains why the ambiguity exists rather than merely recording it. Writing $a^2 = b^2 + c^2 - 2bc\cos A$ with $a = 8$, $b = 10$ and $A = 34^{\circ}$ gives $64 = 100 + c^2 - 20c\cos 34^{\circ}$, a quadratic in the unknown side $c$. Its discriminant is positive, so it has two positive roots — and those two roots are exactly the two values of AB computed above. The geometry of the intersecting arc and the algebra of the quadratic are the same fact written twice; when the discriminant reaches zero the arc is tangent to the ray and the two triangles merge into the right-angled one.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — SL 3.3 The ambiguous case of the sine rule: data that specify two non-congruent triangles, and the range of the given angle over which the ambiguity persists</dd></div>
+  <div><dt>Challenge lever</dt><dd>Two sides and a non-included angle are given, and the sine rule returns an angle whose sine belongs to two different angles. Both give a genuine triangle, so the data do not determine the triangle, and the two answers differ by more than a factor of five.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 3.3 (applications of right and non-right angled trigonometry: the sine rule)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>Both triangles were rebuilt from their own side lengths and checked with the cosine rule, and the boundary angle was checked by verifying that a 6-8-10 triangle is right-angled and has the stated angle opposite the side of length 8.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2020Nov_TZ0_q08 (similarity 0.01)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.3-001 (similarity 0.019)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

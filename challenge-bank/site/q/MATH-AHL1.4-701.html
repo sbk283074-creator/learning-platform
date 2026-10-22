@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.4-701 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A recurrence that adds interest and subtracts a fixed withdrawal is not a simple geometric sequence, and its closed form is found by translating to the fixed point</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.4-701</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.4-701" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.4-701">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">SL 1.4 and AHL 1.4 (financial applications of geometric sequences and series, including annuities)</span><span class="chip">P2 · Section A</span><span class="chip">6 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: required</span><span class="chip">Show that</span><span class="chip">Find</span><span class="chip">Hence</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A scatter plot of an account balance at the end of each year. The horizontal axis is labelled n, the number of years, and runs from 0 to 13; the vertical axis is labelled P sub n and runs from 1100 to 2150. Thirteen plotted points, for n equals 0 to n equals 12, rise steadily and flatten slightly. A dashed horizontal line is drawn at the height 2000. Every plotted point lies below that line."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="40" y1="260" x2="430" y2="260" stroke="#1e293b" stroke-width="1.4"/><line x1="40" y1="260" x2="40" y2="40" stroke="#1e293b" stroke-width="1.4"/><line x1="40" y1="71.4286" x2="430" y2="71.4286" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="6 3"/><circle cx="40" cy="239.048" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="70" cy="231.505" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="100" cy="223.358" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="130" cy="214.56" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="160" cy="205.059" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="190" cy="194.797" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="220" cy="183.714" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="250" cy="171.744" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="280" cy="158.817" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="310" cy="144.856" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="340" cy="129.778" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="370" cy="113.493" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="400" cy="95.9059" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><text x="40" y="276" text-anchor="middle" font-size="10" fill="#334155">0</text><text x="190" y="276" text-anchor="middle" font-size="10" fill="#334155">5</text><text x="340" y="276" text-anchor="middle" font-size="10" fill="#334155">10</text><text x="32" y="243.048" text-anchor="end" font-size="10" fill="#334155">1200</text><text x="32" y="159.238" text-anchor="end" font-size="10" fill="#334155">1600</text><text x="32" y="75.4286" text-anchor="end" font-size="10" fill="#334155">2000</text><text x="442" y="264" text-anchor="middle" font-size="11" fill="#334155">n</text><text x="426" y="63.4286" text-anchor="end" font-size="10" fill="#dc2626">2000</text><text x="40" y="30" text-anchor="start" font-size="11" fill="#334155">P<tspan dy="3" font-size="8">n</tspan></text></g></svg><figcaption>The balance $P_n$ at the end of each year for $n = 0, 1, \ldots, 12$, with the target balance 2000 shown as a dashed line. The plotted points all lie below the line.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>An account holds 1200 at the start of the first year. At the end of each year interest of 8% is added to the balance and then 60 is withdrawn. Let $P_n$ be the balance, in the same units, at the end of year $n$, so that $P_0 = 1200$. The figure shows the balances for $n = 0, 1, \ldots, 12$.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Show that the balance approaches a limiting value, and find that value.</p> <em>(Show that)</em></li><li><span class="marks">[2 marks]</span><strong>(b)</strong> <p>Find an expression for the balance $P_n$ at the end of year $n$, in terms of $n$.</p> <em>(Find)</em></li><li><span class="marks">[2 marks]</span><strong>(c)</strong> <p>Hence find the smallest value of $n$ for which the balance first exceeds 2000.</p> <em>(Hence)</em></li></ol>
+<p class="reveal-note">Total: 6 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="6" data-ai-ref="MATH-AHL1.4-701">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>An account holds 1200 at the start of the first year. At the end of each year interest of 8% is added to the balance and then 60 is withdrawn. Let $P_n$ be the balance, in the same units, at the end of year $n$, so that $P_0 = 1200$. The figure shows the balances for $n = 0, 1, \ldots, 12$.
+
+(a) Show that the balance approaches a limiting value, and find that value. [2 marks] (Show that)
+(b) Find an expression for the balance $P_n$ at the end of year $n$, in terms of $n$. [2 marks] (Find)
+(c) Hence find the smallest value of $n$ for which the balance first exceeds 2000. [2 marks] (Hence)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> One year of the process is</p>
+<p>$P_{n+1} = 1.08P_n - 60$.</p>
+<p>If the balance settles down, it settles at a value $L$ that is unchanged by one year of interest and withdrawal, so</p>
+<p>$L = 1.08L - 60$ <strong>(M1)</strong>,  which gives  $0.08L = 60$,  so  $L = 750$ <strong>(A1)</strong>.</p>
+<p>This is a genuine limit and not merely a solution of the equation. Writing $P_n = 750 + Q_n$, the recurrence becomes $750 + Q_{n+1} = 1.08(750 + Q_n) - 60 = 810 + 1.08Q_n - 60 = 750 + 1.08Q_n$, so $Q_{n+1} = 1.08Q_n$. The deviation from 750 grows by a factor of 1.08 each year, and since $Q_0 = 1200 - 750 = 450$, the balance rises away from 750 rather than towards it. The value 750 is the level at which the withdrawals exactly consume the interest, and it is the balance the account approaches as the number of years increases, from below in this case.</p>
+<p><strong>Part (b).</strong> From $Q_{n+1} = 1.08Q_n$ <strong>(M1)</strong> with $Q_0 = 450$, we get $Q_n = 450(1.08)^n$, and therefore</p>
+<p>$P_n = 750 + 450(1.08)^n$ <strong>(A1)</strong>.</p>
+<p>Checking: $P_0 = 750 + 450 = 1200$, $P_1 = 750 + 450(1.08) = 750 + 486 = 1236$, and $P_2 = 750 + 450(1.1664) = 750 + 524.88 = 1274.88$, which agree with the recurrence.</p>
+<p><strong>Part (c).</strong> The condition is $750 + 450(1.08)^n &gt; 2000$ <strong>(M1)</strong>, so $450(1.08)^n &gt; 1250$ and therefore</p>
+<p>$(1.08)^n &gt; \frac{1250}{450} = \frac{25}{9}$.</p>
+<p>Taking logarithms, $n &gt; \frac{\ln(25/9)}{\ln(1.08)} = \frac{1.021651}{0.0769610} \approx 13.275$. The smallest integer greater than this is $n = 14$. Checking the two neighbouring years, $P_{13} = 750 + 450(1.08)^{13} \approx 750 + 1223.83 = 1973.83$, which is below 2000, while $P_{14} = 750 + 450(1.08)^{14} \approx 750 + 1321.74 = 2071.74$, which is above it. The balance first exceeds 2000 at the end of year 14 <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) M1 for writing the fixed-point equation $L = 1.08L - 60$ or for solving $0.08L = 60$. A1 for $L = 750$. A candidate who gives 750 with no justification scores M0 A0; the mark is for the equation, not the number.</p>
+<p>(b) M1 for the substitution $P_n = 750 + Q_n$ and the reduction to a pure geometric recurrence. A1 for $P_n = 750 + 450(1.08)^n$. Accept any equivalent form, including $P_n = 1200(1.08)^n + 750\left(1 - (1.08)^n\right)$.</p>
+<p>(c) M1 for reaching $1.08^n &gt; \frac{25}{9}$ and taking logarithms. A1 for $n = 14$; a candidate who writes 13.275 and rounds to 13 has made an error of direction, and a candidate who gives 14 with no supporting inequality scores M1 only.</p>
+<p>The wrong answer the markscheme expects is $n = 11$, and it comes from a model in which the withdrawals are not compounded: writing $P_n = 1200(1.08)^n - 60n$ gives $1990.71$ at $n = 10$ and $2137.97$ at $n = 11$. That model is wrong because the 60 withdrawn at the end of year 1 is no longer in the account when the interest for year 2 is calculated, so each withdrawal also removes all the interest it would have earned. The correct model crosses the target three years later. A second wrong answer is $n = 13$, obtained by rounding 13.275 down; since the balance at $n = 13$ is 1973.83, below the target, that answer is refuted by the candidate's own formula.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The recurrence $P_{n+1} = 1.08P_n - 60$ looks like a geometric sequence with something taken away, and the temptation is to treat the two operations as independent: compound the whole balance, then subtract 60 for each year. That is not what the recurrence says. It subtracts 60 and then compounds what is left, so every withdrawal also removes the interest that the withdrawn money would have earned in all the later years. The difference between the two models grows with $n$, and by year 10 it is worth about 180 units -- enough to move the crossing from year 14 to year 11.</p>
+<p>The technique that makes the recurrence manageable is to look for the value at which nothing changes. If the balance were exactly 750, the interest for the year would be $0.08 \times 750 = 60$, which is exactly what is withdrawn, so the balance would be reproduced. That level is the fixed point of the recurrence, and subtracting it from both sides turns the recurrence into a pure geometric one: the amount by which the balance exceeds 750 grows by 8% a year, and it is that excess, not the balance, which is a geometric sequence. Reading 750 as the account's natural level also explains why the balance is always above it here: the starting balance is 1200, which is above the fixed point, so the excess grows and the balance rises away from 750 without bound.</p>
+<p>The figure is drawn only as far as $n = 12$. The point that crosses the dashed target line lies at $n = 14$, and plotting it would state the answer to part (c); what the figure does show is the shape of the growth and how far the balance still has to travel, which is enough to see that the answer is not near the right-hand edge of the picture.</p>
+<p>The final part is a discrete search with a strict inequality, and the two ways to lose it are to round 13.275 down and to accept a boundary case. There is no boundary case here -- 13.275 is not an integer -- but the discipline of checking $n = 13$ and $n = 14$ against the formula is the same discipline the boundary case demands, and the markscheme asks for it.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — A recurrence that adds interest and subtracts a fixed withdrawal is not a simple geometric sequence, and its closed form is found by translating to the fixed point</dd></div>
+  <div><dt>Challenge lever</dt><dd>The recurrence compounds the balance and then removes a fixed amount, so the withdrawals are themselves compounded in every later year. Treating them as a simple linear deduction produces a model that crosses the target a full year early, and the figure stops one year short of the crossing so that the answer has to be computed rather than read.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 1.4 and AHL 1.4 (financial applications of geometric sequences and series, including annuities)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>Three changes. Context: the source uses a loan or an annuity, whereas here the same recurrence describes a savings account whose balance rises, which reverses the direction of the question. Given and asked: the A-Level original gives the closed form and asks for a term, whereas here the fixed point is the first thing asked for and the closed form follows from it, so the structure of the recurrence has to be understood before it is used. Structure: the numerical search for the first crossing is separated into a third part, and the figure is supplied as data that stops short of the answer.</dd></div>
+  <div><dt>Verification</dt><dd>the recurrence iterated and compared with the closed form for 25 terms, and the crossing searched directly</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P3_2008Nov_TZ0_q03 (similarity 0.033)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL1.11-701 (similarity 0.03)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

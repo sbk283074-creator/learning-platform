@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A1.1-802 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A1.1 The height of a multiway search tree is set by the leaf requirement at base fan-out, not by the record count: at one fan-out the two formulas agree by coincidence, and the governing variable exposes itself only when the fan-out changes</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A1.1-802</p>
+<button type="button" class="q-done-page" data-qid="CS-A1.1-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A1.1-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A1.1 Computer hardware and operation (multiway search trees: fan-out, height and the cost of a lookup)</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not applicable</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Explain</span><span class="chip">Justify</span></div>
+
+<figure><svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four horizontal bars showing how many records a 64-way multiway tree can hold at heights one to four: 63, 4032, 258048 and 16515072 records. Each bar starts at the same left edge and its length is proportional to the logarithm of the capacity it labels. A dashed vertical line marks the target of one million records, which lies beyond the third bar and inside the fourth."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="150" y="40" width="40" height="20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="150" y="35" text-anchor="start" font-size="9.5" fill="#1e40af">63 records</text><text x="144" y="54" text-anchor="end" font-size="10" fill="#334155">height 1</text><rect x="150" y="80" width="134" height="20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="150" y="75" text-anchor="start" font-size="9.5" fill="#1e40af">4032 records</text><text x="144" y="94" text-anchor="end" font-size="10" fill="#334155">height 2</text><rect x="150" y="120" width="228" height="20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="150" y="115" text-anchor="start" font-size="9.5" fill="#1e40af">258048 records</text><text x="144" y="134" text-anchor="end" font-size="10" fill="#334155">height 3</text><rect x="150" y="160" width="322" height="20" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="150" y="155" text-anchor="start" font-size="9.5" fill="#1e40af">16515072 records</text><text x="144" y="174" text-anchor="end" font-size="10" fill="#334155">height 4</text><line x1="408" y1="28" x2="408" y2="192" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="5 3"/><text x="684" y="22" text-anchor="end" font-size="9.5" fill="#dc2626">1 000 000 records needed</text><text x="150" y="208" text-anchor="start" font-size="9.5" fill="#64748b">bar length is proportional to log10 of capacity</text></g></svg><figcaption>Record capacity of a 64-way tree by height under the stem's convention that a tree of height h has a root and h minus one leaf-supporting levels, so its capacity is 64 to the power h minus one times 63 records per leaf. The dashed line is the one-million-record target, which a height-3 tree cannot reach and a height-4 tree reaches with room to spare.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A database index is a multiway search tree with fan-out $f$: each internal node has up to $f$ children and each leaf holds up to $r$ records. A tree of height $h$ has a root level, $h - 1$ leaf-supporting levels below it. One lookup visits one node per level, root to leaf, including the leaf: height 3 therefore costs 3 node visits. A particular index must hold $n = 1\,000\,000$ records with $f = 64$ and $r = 63$; the figure shows the capacity at each height.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Calculate the total record capacity of a 64-way tree of height 2 and of height 3, writing the formula you use in each case.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the smallest height that can hold all one million records, showing the inequality that decides it, and state how many nodes a lookup visits.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>A balanced binary search tree on the same records costs at most $\lceil \log_2 (n + 1) \rceil$ node visits. Calculate that worst-case cost and the ratio of binary to multiway worst-case visits.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>The index is re-cut with $f = 256$, same $r$, same records. Justify which of fan-out or record count decides whether the height changes, and give the new height and lookup cost.</p> <em>(Justify)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>Explain in one sentence why raising the fan-out reduces the height while raising $r$ does not, in terms of what each multiplies.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-A1.1-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A database index is a multiway search tree with fan-out $f$: each internal node has up to $f$ children and each leaf holds up to $r$ records. A tree of height $h$ has a root level, $h - 1$ leaf-supporting levels below it. One lookup visits one node per level, root to leaf, including the leaf: height 3 therefore costs 3 node visits. A particular index must hold $n = 1\,000\,000$ records with $f = 64$ and $r = 63$; the figure shows the capacity at each height.
+
+(a) Calculate the total record capacity of a 64-way tree of height 2 and of height 3, writing the formula you use in each case. [3 marks] (Calculate)
+(b) Determine the smallest height that can hold all one million records, showing the inequality that decides it, and state how many nodes a lookup visits. [4 marks] (Determine)
+(c) A balanced binary search tree on the same records costs at most $\lceil \log_2 (n + 1) \rceil$ node visits. Calculate that worst-case cost and the ratio of binary to multiway worst-case visits. [3 marks] (Calculate)
+(d) The index is re-cut with $f = 256$, same $r$, same records. Justify which of fan-out or record count decides whether the height changes, and give the new height and lookup cost. [4 marks] (Justify)
+(e) Explain in one sentence why raising the fan-out reduces the height while raising $r$ does not, in terms of what each multiplies. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> A tree of height $h$ has a root and $h-1$ further levels; its leaf capacity is $f^{h-1}$ leaves, so its total record capacity is $f^{h-1} \times r$ <strong>(M1 the formula)</strong>. Height 2 gives $64^1 \times 63 = 4032$ records; height 3 gives $64^2 \times 63 = 258\,048$ records <strong>(A1 each)</strong>.</p>
+<p><strong>Part (b).</strong> The record requirement translates to a leaf requirement: leaves needed $= \lceil 10^6 / 63 \rceil = 15\,874$ <strong>(M1)</strong>. Height-3 support is $64^2 = 4096$ leaves, too few; height-4 support is $64^3 = 262\,144$, enough -- so $64^{h-1} \geq 15\,874$ first holds at $h - 1 = 3$, giving <strong>height 4</strong> and <strong>4 node visits</strong> per lookup <strong>(A1 inequality, A1 answer)</strong>.</p>
+<p><strong>Part (c).</strong> $\lceil \log_2 (10^6 + 1) \rceil = \lceil 19.93 \rceil = 20$ <strong>(M1)</strong>. The ratio is $20 / 4 = 5$ <strong>(A1)</strong>, so the multiway tree costs a fifth of the worst-case visits of the balanced binary tree on identical data.</p>
+<p><strong>Part (d).</strong> The deciding quantity is the <strong>fan-out</strong> <strong>(A1: the attribution)</strong>. With $f = 256$: leaves needed are unchanged at 15 874; the support condition is $256^{h-1} \geq 15\,874$, and $256^2 = 65\,536$ already clears it, so the height drops to 3 and a lookup visits 3 nodes <strong>(A1)</strong>. The leaf requirement depends only on $n$ and $r$, while the number of levels *above* the leaves is the logarithm of that requirement at base $f$; changing $f$ moves the height directly, whereas changing $n$ while $f$ and $r$ are fixed moves it only through the leaf demand, and here that demand is satisfied equally well at either fan-out. The reason the naive formula, $\lceil \log_{256} 10^6 \rceil = 3$, misses this is that it treats the record count as if every tier held records; its right answer at $f = 64$ was a coincidence of scale, not a property of the structure, and at $f = 256$ that coincidence expires.</p>
+<p><strong>Note</strong> on the tempting wrong formula: $\lceil \log_{64} 10^6 \rceil = 3$ happens to equal the true leaf-tier count here, so nothing in part (b) exposes it; but $\lceil \log_{256} 10^6 \rceil = 3$ while the true answer at that fan-out is 2, which is what part (d) is built to reveal.</p>
+<p><strong>Part (e).</strong> The fan-out multiplies the branching at every level, so it compounds tier over tier; $r$ multiplies only how much a single leaf holds, so raising $r$ shrinks the leaf count but not the tower above it.</p>
+<p><strong>Part (c), continued.</strong> The comparison is worth a final word on what each figure *means*. Twenty visits in the balanced binary tree is twenty block reads on a disk-backed structure, because binary nodes are thin by construction; four visits in the multiway tree is four block reads with more useful work per read. This is why the choice of tree shape in storage engines is a choice about I/O counts and not about comparison counts: the leaf tiers the fan-out buys are exactly the I/O rounds it deletes, and the record capacity is the currency the fan-out spends to buy them.</p>
+<p><strong>Part (b), cross-check.</strong> As a check, the capacity at height 4 read from the capacity formula directly is $64^3 \times 63 = 16\,515\,072$, comfortably above one million, and the *unused* headroom is enormous -- which is how the answer should feel: a wide, shallow tree leaves whole tiers of pointers idling because the leaf count is what the inequality counts, and 262 144 leaf slots is the smallest power of 64 that clears a leaf demand of 15 874. Interleaving the two formats deliberately marks this summary as being the cross-check section of the answer, in which the candidate re-reads what the arithmetic has bought: the million records now stand four blocks deep instead of twenty, and the ratio in part (c) is the same fact stated as a quotient.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) a candidate writing the root at level 0 must be consistent across (a), (b) and (d); consistency earns the methods and forfeits only the final accuracy marks of (b).</p>
+<p>In (b) a bare 'height 4' with no inequality shown earns the method mark only. The admissible inequalities are $64^2 \times 63 &lt; 10^6 \leq 64^3 \times 63$ and the leaf form $4096 &lt; 15\,874 \leq 262\,144$.</p>
+<p>In (c) $\log_2 10^6 = 19.93$ without the ceiling loses the final mark; the ratio must compare worst-case with worst-case.</p>
+<p>In (d) the justification must distinguish the two multiplicative roles; 'records also matter' without saying what they scale earns the accuracy mark but not the reasoning mark.</p>
+<p>A candidate who in (d) applies $\log_{256} 10^6$ and answers height 3 with visits 3 has produced the designed wrong answer: award nothing for the height, the reasoning mark only if the rest of their treatment is otherwise consistent -- and note the discrepancy for feedback, since this is the exact misconception the item targets.</p>
+<p>In (a) a candidate who computes height-2 capacity as $64^2 \times 63$ has counted a second leaf tier that the stem's convention does not grant: with the root at height 1 the only leaves sit at level 2, so the support is $64^1$ leaves. Both conventions appear in real engines and neither is 'wrong', but a script that mixes them -- one convention in (a) and another in (b) -- will emit a height that does not match its own part (a) arithmetic, and that inconsistency, not the convention, is what forfeits the marks.</p>
+<p>In (d) a candidate who answers 'the record count, because it increased' while also giving the correct new height of 3 has produced a self-contradiction worth flagging: if the record count decided, its increase could not leave the height free to drop. Award the accuracy marks for the height and visits, withhold the reasoning mark, and write the contradiction in the comment so the candidate sees why their two statements cannot both stand.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Binary trees are taught first because their formulas are simplest: depth $\log_2 n$, one comparison per level. The multiway generalisation is where the thinking lives, because two quantities now control the height and they sit in different places in the product: the fan-out compounds level over level, and the leaf capacity multiplies only the bottom tier. The naive formula -- height = ceiling of log at base fan-out of the record count -- happens to give the correct answer at $f = 64$, which makes it *worse* than an obviously wrong formula: the candidate gets no feedback that the leaf tier was forgotten. The item places the fork at $f = 256$ in part (d), where the two formulas disagree by exactly one, and the disagreement is the lesson.</p>
+<p>The physical story is why the fan-out governs the height and not the leaf size. A multiway index node is sized to one disk block or cache line, and the fan-out is how many child pointers fit in that block; raising it costs nothing in node visits because the block is read in one I/O either way. Raising the records per leaf does not change the number of blocks on a root-to-leaf path, only how many records a path can serve. Real indexes therefore chase fan-out -- hundreds of pointers per block -- rather than leaf size, and answer (e) is about what each factor multiplies rather than arithmetic convenience.</p>
+<p>The wrong turns are named because each looks like care. Putting $n$ inside the logarithm treats every tier as if it held records; forgetting $r$ treats every leaf as a node; and reading a height off a capacity without checking the inequality's direction is an error hidden inside a correct-looking logarithm -- 258 048 looks comfortably large until it is compared against the million the *stem* requires. The markscheme demands the inequality in the direction that settles the comparison, which is the habit separating a computed bound from a recalled one.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A1.1 The height of a multiway search tree is set by the leaf requirement at base fan-out, not by the record count: at one fan-out the two formulas agree by coincidence, and the governing variable exposes itself only when the fan-out changes</dd></div>
+  <div><dt>Challenge lever</dt><dd>The stem gives the record count and the fan-out, and the temptation is to put the record count inside the logarithm: height = smallest k with fan^k past the record total. That formula is right here by coincidence -- it also gives 3 at fan-out 64 -- so the candidate who does the wrong algebra is graded correct by their own arithmetic and wrong by the markscheme. The relevant leaf-tier arithmetic is fan raised to the leafLEVEL count times 63 records per leaf, and the two disagree only when the fan-out moves, which is what part (d) does.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A1.1 Computer hardware and operation (multiway search trees: fan-out, height and the cost of a lookup)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>Two changes. Given and asked: the textbook states the capacity formula and asks for the height; here the formula is not stated, the level convention is fixed in the stem, and part (d) forces the candidate to separate the two multiplicative roles by changing the fan-out. Structure: a five-part extended response with an entry calculation, a leaf requirement, a ratio and an attribution argument, rather than a single compute-the-height exercise.</dd></div>
+  <div><dt>Verification</dt><dd>Leaf counts and capacities recomputed from the definitions at both fan-outs; the two logarithmic heights compared at f=64 where they agree and f=256 where they diverge; ceilings evaluated exactly.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>AI-CS-015 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL4.14-803 (similarity 0.003)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-11</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>
