@@ -1,0 +1,275 @@
+/* Unit Practice Papers — shares the hub's palette (assets/css/main.css :root). */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #fafbfd;
+  --surface-3: #f1f4f9;
+  --border: #e3e8f0;
+  --border-strong: #ccd5e4;
+  --text: #151923;
+  --text-2: #3c4553;
+  --muted: #6c7788;
+  --faint: #94a0b2;
+  --accent: #3653d6;
+  --accent-hover: #2a44b8;
+  --accent-soft: #eef1ff;
+  --green: #0d7f57;
+  --green-soft: #e6f6ef;
+  --amber: #9a5b00;
+  --amber-soft: #fff4e2;
+  --red: #b02a1f;
+  --red-soft: #fdeceb;
+  --purple: #6b40d8;
+  --purple-soft: #f2ecfe;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow: 0 1px 3px rgba(16, 24, 40, .07), 0 10px 30px rgba(16, 24, 40, .05);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Noto Sans",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Dark theme.  The hub owns the preference -- localStorage "dp.theme", a
+   JSON-encoded string -- and sets data-theme on <html>.  This space reads and
+   writes that same key, so arriving from a dark hub does not flash a white
+   page.  The values are copied from assets/css/main.css so the two palettes
+   cannot drift apart. */
+html[data-theme="dark"] {
+  --bg: #0f1319;
+  --surface: #161b23;
+  --surface-2: #1b212b;
+  --surface-3: #202834;
+  --border: #2a3341;
+  --border-strong: #3a4453;
+  --text: #e8ecf3;
+  --text-2: #c3cbd8;
+  --muted: #94a0b2;
+  --faint: #6c7788;
+  --accent: #7d93ff;
+  --accent-hover: #93a6ff;
+  --accent-soft: #1c2340;
+  --green: #4ec99a;
+  --green-soft: #12291f;
+  --amber: #e6a855;
+  --amber-soft: #2b2114;
+  --red: #f08a80;
+  --red-soft: #2c1715;
+  --purple: #b39bff;
+  --purple-soft: #221a3d;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .3);
+}
+
+/* The four places this stylesheet hard-codes white rather than using a token.
+   --accent is a light blue in the dark palette, so white-on-accent has to
+   become ink-on-accent or the primary button and the section letter go soft. */
+html[data-theme="dark"] .utopbar { background: rgba(22, 27, 35, .88); }
+html[data-theme="dark"] .utoolbar { background: rgba(22, 27, 35, .94); }
+html[data-theme="dark"] .ubtn.primary,
+html[data-theme="dark"] .ubtn.primary:hover,
+html[data-theme="dark"] .usection > header .uletter { color: #0f1319; }
+html[data-theme="dark"] .uq.udone { border-color: #1f4436; background: #121a16; }
+html[data-theme="dark"] .uq.udone .uq-head .umini.udone-btn { border-color: #1f4436; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-2);
+  font: 15px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+.utopbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  height: 58px; padding: 0 22px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.utopbar .brand { font-weight: 700; color: var(--text); font-size: 15px; }
+.utopbar .brand a { color: inherit; }
+.utopbar .spacer { flex: 1; }
+.utopbar .uchip {
+  font-size: 12px; color: var(--muted); border: 1px solid var(--border);
+  border-radius: 999px; padding: 3px 11px; background: var(--surface);
+}
+.utheme-btn { cursor: pointer; font: inherit; line-height: 1; }
+
+.uwrap { max-width: 62rem; margin: 0 auto; padding: 30px 22px 90px; }
+
+.uhero { margin-bottom: 26px; }
+.uhero .ueyebrow {
+  font-size: 12px; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700;
+}
+.uhero h1 { font-size: 34px; line-height: 1.15; letter-spacing: -.02em; color: var(--text); margin: 8px 0 8px; }
+.uhero p.ulede { font-size: 16px; color: var(--text-2); max-width: 46rem; margin: 0 0 16px; }
+
+.ustats { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+.ustat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 15px; box-shadow: var(--shadow-sm); min-width: 104px;
+}
+.ustat .v { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.15; }
+.ustat .k { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ubtn {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  border-radius: var(--radius-sm); padding: 8px 14px; font: 600 14px/1 var(--sans);
+  cursor: pointer; box-shadow: var(--shadow-sm);
+}
+.ubtn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.ubtn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ubtn.primary:hover { background: var(--accent-hover); color: #fff; }
+
+.upanel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow-sm); margin: 18px 0;
+}
+.upanel h2, .upanel h3 { margin-top: 0; color: var(--text); }
+
+details.unote {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 0; margin: 16px 0; box-shadow: var(--shadow-sm);
+}
+details.unote > summary {
+  cursor: pointer; padding: 13px 18px; font-weight: 600; color: var(--text);
+  list-style: none; display: flex; align-items: center; gap: 8px;
+}
+details.unote > summary::-webkit-details-marker { display: none; }
+details.unote > summary::before { content: "▸"; color: var(--faint); transition: transform .15s; }
+details.unote[open] > summary::before { transform: rotate(90deg); }
+details.unote .unote-body { padding: 0 18px 16px; border-top: 1px solid var(--border); }
+details.unote ul { margin: 10px 0 0; padding-left: 20px; }
+details.unote li { margin: 5px 0; }
+
+.utoolbar {
+  position: sticky; top: 58px; z-index: 30;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 14px; margin: 22px 0 8px;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: saturate(180%) blur(12px);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.useg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; }
+.useg button {
+  border: 0; background: var(--surface); color: var(--muted);
+  font: 600 13px/1 var(--sans); padding: 7px 12px; cursor: pointer;
+}
+.useg button + button { border-left: 1px solid var(--border); }
+.useg button.uon { background: var(--accent-soft); color: var(--accent); }
+.uprogress { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); }
+.uprogress .utrack { width: 130px; height: 7px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.uprogress .utrack i { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; }
+
+.usection { margin: 34px 0 0; }
+.usection > header {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 9px; border-bottom: 2px solid var(--border);
+}
+.usection > header .uletter {
+  font: 700 13px/1 var(--mono); color: #fff; background: var(--accent);
+  border-radius: 6px; padding: 5px 9px;
+}
+.usection > header h2 { font-size: 21px; margin: 0; color: var(--text); letter-spacing: -.01em; }
+.usection > header .urange { font-size: 13px; color: var(--faint); margin-left: auto; }
+.usection > p.ublurb { color: var(--muted); font-size: 14px; margin: 10px 0 4px; }
+
+.uq {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 15px 18px 13px; margin: 12px 0; box-shadow: var(--shadow-sm);
+  scroll-margin-top: 130px;
+}
+.uq.udone { border-color: #bfe3d2; background: #fbfefc; }
+.uq.udone .uq-head .unum { color: var(--green); }
+.uq-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
+.uq-head .unum { font: 700 15px/1 var(--mono); color: var(--text); }
+.uq-head .umarks, .uq-head .ugdc {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+  border-radius: 6px; padding: 3px 8px;
+}
+.uq-head .umarks { background: var(--accent-soft); color: var(--accent); }
+.uq-head .ugdc { background: var(--surface-3); color: var(--muted); }
+.uq-head .ugdc.ugdc-req { background: var(--amber-soft); color: var(--amber); }
+.uq-head .ugrow { flex: 1; }
+.uq-head .umini {
+  font: 600 12px/1 var(--sans); border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--muted); border-radius: 6px; padding: 5px 9px; cursor: pointer;
+}
+.uq-head .umini:hover { border-color: var(--accent); color: var(--accent); }
+.uq.udone .uq-head .umini.udone-btn { background: var(--green-soft); border-color: #bfe3d2; color: var(--green); }
+
+.ustem { margin: 0 0 10px; }
+.uparts { list-style: none; margin: 0; padding: 0; }
+.uparts > li {
+  display: flex; gap: 11px; padding: 7px 0 7px 2px;
+  border-top: 1px dashed var(--border);
+}
+.uparts > li:first-child { border-top: 0; }
+.uparts .ulab {
+  flex: 0 0 30px; font: 700 13px/1.6 var(--mono); color: var(--accent);
+}
+.uparts .utxt { flex: 1; }
+.uparts .um {
+  flex: 0 0 auto; font: 700 12px/1.6 var(--mono); color: var(--faint);
+}
+.uq.uhide { display: none; }
+
+.ugrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 16px; margin: 20px 0; }
+.ucard {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 18px 16px; box-shadow: var(--shadow-sm);
+  color: inherit;
+}
+.ucard:hover { border-color: var(--accent); text-decoration: none; box-shadow: var(--shadow); }
+.ucard .no {
+  font: 700 12px/1 var(--mono); color: var(--accent); letter-spacing: .06em;
+}
+.ucard h3 { margin: 9px 0 6px; font-size: 18px; color: var(--text); }
+.ucard .umeta { font-size: 13px; color: var(--muted); }
+.ucard .utags { margin-top: 11px; display: flex; flex-wrap: wrap; gap: 6px; }
+.ucard .utag {
+  font-size: 11px; background: var(--surface-3); color: var(--muted);
+  border-radius: 5px; padding: 3px 7px;
+}
+.ucard.uplanned { opacity: .62; }
+.ucard.uplanned:hover { border-color: var(--border); box-shadow: var(--shadow-sm); }
+.ucard .usoon {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--faint);
+}
+
+footer.ufoot {
+  margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted);
+  padding-bottom: 46px;
+}
+
+@media (max-width: 620px) {
+  .uhero h1 { font-size: 26px; }
+  .uwrap { padding: 20px 14px 70px; }
+  .utoolbar { top: 0; position: static; }
+}
+
+@media print {
+  .utopbar, .utoolbar, .actions, .uq-head .umini, footer.ufoot { display: none !important; }
+  body { background: #fff; font-size: 11.5pt; }
+  .uwrap { max-width: none; padding: 0; }
+  .uq, .upanel, details.unote { box-shadow: none; border-color: #ccc; break-inside: avoid; page-break-inside: avoid; }
+  .uq { margin: 10px 0; }
+  details.unote { border: 0; }
+  details.unote > summary { padding: 0 0 6px; }
+  .usection { break-before: page; page-break-before: always; }
+  .usection:first-of-type { break-before: auto; page-break-before: auto; }
+}
