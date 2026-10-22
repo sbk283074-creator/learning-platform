@@ -8,8 +8,8 @@ Read this before changing anything in `~/Downloads/dp learning final`.
 ## 0. The one-paragraph version
 
 `https://sbk283074-creator.github.io/dp-study-site/` is **one GitHub Pages site** built from **repo A**
-(`~/Downloads/dp learning final`). Inside it sit **six "study spaces"** plus seven subject pages.
-Only **one** of the six owns a backend (the Question Bank). Three separate backends exist in total,
+(`~/Downloads/dp-learning-final`). Inside it sit **ten "study spaces"** plus seven subject pages.
+Only **one** of the ten owns a backend (the Question Bank). Three separate backends exist in total,
 and they are **not interchangeable** — two of them serve the *same API*, but one of those is 17 days stale.
 
 ---
@@ -29,23 +29,32 @@ content); only heavy local tooling (the 234 MB venv) stays out.
 
 ---
 
-## 2. The six study spaces — this is the "six websites"
+## 2. The ten study spaces — this is the "ten websites"
 
-The hub's nav-card row ("Choose where you want to study") numbers them **01–06**:
+The hub's nav-card row ("Choose where you want to study") numbers them **01–10**:
 
 | # | Name | Path in repo A | Live URL | Kind | Backend |
 |---|---|---|---|---|---|
 | 01 | DP Learning hub | `index.html` | `/dp-study-site/` | static HTML + shared widgets | none |
 | 02 | Question Bank | `qbank/` | `/dp-study-site/qbank/` | **React SPA** (pre-built) | **Cloudflare API** + Netlify figures |
-| 03 | Code Mastery | `code/` (hub) + `code/python/index.html` (book) | `/dp-study-site/code/` | platform hub + one self-contained book per track | none |
+| 03 | Code Mastery | `code/` (hub) + one `code/<lang>/index.html` per track | `/dp-study-site/code/` | platform hub + one self-contained book per track | none |
 | 04 | The World's Wife Lab | `Eng learning/index.html` | `/dp-study-site/Eng%20learning/` | single-file app, 504 KB | none |
 | 05 | Challenge Bank | `challenge-bank/site/` | `/dp-study-site/challenge-bank/site/` | **generated static** | Cloudflare (**AI only**) |
 | 06 | BPhO Round 0 | `bpho/` | `/dp-study-site/bpho/` | static SPA, hash-routed | Cloudflare (**AI only**) |
+| 07 | Vocabulary | `vocab/` | `/dp-study-site/vocab/` | single static page | none |
+| 08 | English Essays | `essays/` | `/dp-study-site/essays/` | static HTML, 7 pages | none |
+| 09 | Scientific Report Writing | `reports/` | `/dp-study-site/reports/` | static HTML, 7 pages | none |
+| 10 | Unit Practice Papers | `units/` | `/dp-study-site/units/` | **generated static** | Cloudflare (**AI only**) |
 
-In the repo but **not** one of the six (the hub has no nav card for these): the subject pages
+**The count is the hub's, not this file's.** It was six for a long time while cards 07–10 were
+added, and this heading was the last thing to notice. Read the cards out of `index.html`
+(`grep -c 'class="platform-card' index.html`) rather than trusting a number written here.
+
+In the repo but **not** one of the ten (the hub has no nav card for these): the subject pages
 `math/ physics/ cs/ english/ chinese/ business/ core/` (static study pages),
 `study-plan.html` + `exam-toolkit.html`, and the two vocabulary spaces
-`ib-english-vocab/` and `vocab-review/` (§5·07).
+`ib-english-vocab/` and `vocab-review/` (§5·07) — note that card 07 points at `vocab/`, which is
+a different, much smaller thing than either of those.
 
 ---
 
@@ -189,6 +198,11 @@ What the index covers, and the two things it cannot scrape:
 
 ## 5. Per-site detail
 
+**These `0N ·` headings are a document index, not the hub's card numbers.** They are close for
+cards 01–06 and then diverge: `5·07` covers the two vocabulary spaces, which have no card at all,
+and `5·08` covers `units/`, which is **card 10**. Cards 07–09 (`vocab/`, `essays/`, `reports/`) are
+single static pages or small static sets with nothing to document beyond §2's table.
+
 ### 01 · Hub — `index.html` (22 KB)
 Hand-written static HTML. Carries `data-page-node-id` attributes (92 of them) injected by an external
 page builder — harmless, and a rebuild may re-add them. Loads `main.css`, `app.js`, and `ai-widget.js`
@@ -280,13 +294,30 @@ code/
 │   ├── build.py            ←   python3 build.py [<lang-id>]  →  builds books + hub
 │   │                           (positional, not --lang; no arg = every live track)
 │   ├── languages.json      ←   the registry: every track, its status and its store key
+│   ├── check-standard.py   ←   the structural gate: 55–70 chapters, five layer parts,
+│   │                           capstones, projects, per-chapter depth, and both harnesses
 │   ├── template.html       ←   book shell (incl. the two top-bar links back to the DP site)
 │   ├── hub-template.html   ←   hub shell
 │   └── assets/             ←   style.css + app.js, shared by every book
-├── python/                 ← track 1 (live): chapters/ (40 md) + parts.json + STYLE.md
-│   └── index.html          ←   2.2 MB built book
+├── python/                 ← track 1 (live, 63 ch)  chapters/ + parts.json + STYLE.md + OUTLINE.md
+├── cpp/                    ← track 2 (live, 70 ch)  + tools/verify_examples.py + tools/gen/<NN>/
+├── java/                   ← track 3 (live, 64 ch)  + tools/verify_kotlin.py (the Kotlin module)
+├── javascript/             ← track 4 (live, 3 of 67 ch)  js and ts in one harness
 └── verify/python/          ← runnable reference implementations (TaskForge, StudyHub) + bug log
 ```
+
+**Every track's code is machine-checked, and the checker is part of the track.** A chapter's fenced
+blocks carry a *directive* (`run`, `compile`, `bad`, `sh run`, …) and `tools/verify_examples.py` acts
+on it: a `run` block's stdout is compared byte-for-byte against the `text` fence beneath it, a `bad`
+block must fail in the way the prose claims. Transcripts are **captured** by `tools/gen/<NN>/gen.py`,
+never typed. Each harness carries a `--self-test` whose fixtures must half-pass and half-fail, so a
+harness that has gone blind cannot certify anything.
+
+A track may carry a **second** harness for a second language — Java has one for its Kotlin module,
+and the JavaScript track's single harness dispatches on the fence's language, running `js` blocks
+under Node alone and compiling `ts` blocks first. The two halves are separate criteria in
+`check-standard.py`, because "the Java half is green" and "the Kotlin half is green" are different
+claims.
 
 **Rebuild:** `cd code/_build && python3 build.py` → rewrites every live track's book and the hub.
 Adding a language = add a directory with `chapters/` + `parts.json`, then register it in
@@ -359,9 +390,13 @@ Ships a **single 504 KB `index.html`**; `data-page-node-id` injected (52). Sourc
   other; the surviving pair was refiled as `batch22c.json`. **One wave, one filename.**)
 - Builder: `challenge-bank/build.py` (55 KB) — emits the entire `site/`.
 - Tooling: `challenge-bank/tools/*.py` — `validate.py` (43 KB), `make_figures.py` (40 KB), `fix_json.py`,
-  `ship.py`, `coverage.py`, `difficulty_audit.py`, …
+  `ship.py`, `coverage.py`, `difficulty_audit.py`, `figure_answer_scan.py` (a screen, not a gate),
+  `redistribute_mcq_keys.py` (the one-off MCQ key rotation; `--check` reports, `--apply` moves),
+  plus the figure-readability chain (`figure_geometry_probe.py`, `figure_readability_scan.py`,
+  `figure_label_halo.py`, `figure_fit_viewbox.py`, `plain_figure_labels.py`, `figure_contact_sheet.py`
+  — see the Figures bullet below).
 - Docs: `README.md`, `STANDARD.md`, `PLAN.md`, `AUDIT_*.md`.
-- Output: `challenge-bank/site/` — `index.html`, `q/` (337 question pages), one index per
+- Output: `challenge-bank/site/` — `index.html`, `q/` (396 question pages), one index per
   subject, `papers/`, `assets/site.js`.
 - **AI:** four launcher buttons per question (full worked solution / hint only / guided steps /
   mark my attempt), generated into `site/assets/site.js` from a Python string in `build.py`. They call
@@ -372,19 +407,51 @@ Ships a **single 504 KB `index.html`**; `data-page-node-id` injected (52). Sourc
 - **Figures:** hand-authored inline SVG stored in the question JSON as
   `figure = {type:"svg", content, caption}`. `build.py::figure_html` handles **three** types, not one —
   `svg` (`<figure>` + optional `<figcaption>`), `table` (delegates to `table_html`) and `code`
-  (`<pre><code>`, content HTML-escaped) — and returns `""` for anything else. At 337 items: **110
-  figure-bearing (104 svg / 4 code / 2 table) = 33%**, with every subject above the 15% per-subject
-  target (Maths 22%, Physics 39%, CS 52%, BM 21%). No charting library is involved anywhere: every
+  (`<pre><code>`, content HTML-escaped) — and returns `""` for anything else. At 435 items: **192
+  figure-bearing (186 svg / 4 code / 2 table) = 44%**, with every subject above the 15% per-subject
+  target (Maths 35%, Physics 54%, CS 57%, BM 21%). No charting library is involved anywhere: every
   figure is a plain-Python SVG string builder — the named set in `tools/make_figures.py`, the rest
   inline in the batch generator that authored the item (which is `/tmp`-only, so the JSON copy is the
   only durable one — see the trap note below), and `validate.py` fails on the
   fingerprints of matplotlib / Chart.js / plotly / vega / bokeh / `<canvas` / `data:image/`, so the
   "without other tools" rule is gate-enforced. `FIGURE_COVERAGE_FLOOR` in `difficulty_audit.py` is a
-  **ratchet** (now 0.32): it may rise and may never fall, and it is now the binding constraint — six
-  non-figure items of headroom remain, so a new batch must carry figures. A stimulus table is separate
+  **ratchet** (now 0.44): it may rise and may never fall, and it is now the binding constraint — an
+  eight-item wave carrying no figure at all fails, so a new batch must carry figures. (It stood at 0.32
+  from Batch 31 until Batch 42, by which time coverage had climbed to 44% and the floor could no longer
+  be tripped by a plain-text wave at all; Batch 42 reset it to the measured share.) A stimulus table is separate
   from a figure: it
   lives in `stimulus.table` and is emitted by `stimulus_html`, so an item can carry a table with no
   `figure`.
+- **Figure readability is measured by rendering, not by reading.** "Some of them are not good for read"
+  is not an auditable claim, so the wave that answered it built a screen first. `figure_geometry_probe.py`
+  is the measurement and the authority: it writes every `<svg>` into one HTML page pinned to its own
+  viewBox — the bank's tags carry **no** `width`/`height`, so a browser falls back to 300×150 and folds
+  that scale into `getCTM()` — renders it in headless Chrome, and maps each `<text>`'s four `getBBox()`
+  corners through `getCTM()`, so a `rotate(-90 …)` axis title is measured where it is drawn rather than
+  lying on its side. `figure_readability_scan.py` is the thin reporter over that measurement; its fault
+  classes are `dollar` (a hard error, and the only one that exits non-zero), `crossed`, `darkfill`,
+  `offcanvas`, `overlap` and `tiny`. `figure_label_halo.py` cleared `crossed` for good — 2200 labels in
+  185 figures took `paint-order="stroke" stroke="#ffffff" stroke-width="0.28×font-size"`, so a gridline no
+  longer cuts a glyph in half; `plain_figure_labels.py` converted the 60 literal `$…$` labels in 17 figures
+  to plain text; `figure_fit_viewbox.py` grows a viewBox until every **label** fits (strokes and fills are
+  deliberately ignored, and a shrink past `MAX_SHRINK = 0.80` is escalated to a human instead of applied);
+  `figure_contact_sheet.py` renders a contact sheet so the eye can check what the numbers claim. As of
+  2026-10-08 **all six classes are 0 across 186 svg figures**.
+  Three constants are the contract, and **two of them exist because the first screen cried wolf**:
+  `MIN_FONT = 9.0`; `MIN_CROSS = 2.5` — `getBBox()` returns the font's full ascent-to-descent box, not the
+  ink, so two lines of one stacked caption sit about 1 px apart and registered as a collision, while every
+  genuine glyph collision in the bank measured **≥ 2.9 px**, so an overlap now needs both an area above
+  `OVERLAP_MIN` *and* 2.5 px of thickness in both directions (this removed 5 false reports); and
+  `LABEL_SLACK = 3.0` — a box already carries ascender/descender padding, so a 1–2 px overhang is layout
+  rather than ink (this removed 3 false reports). `figure_fit_viewbox.py` reads the **same** constant as
+  its `SLACK`; if the two ever disagree, one of them is lying. `figure_nudge_labels.py` was written, tested
+  and then **deleted**: its proposals were legal but meaningless — it lifted `n = 4` off its own energy
+  level — and a generator whose output must be overridden more often than accepted is a liability. The 28
+  placements it would have made were made by hand instead, each expressed as an exact-match edit so a
+  silent no-op fails loudly. Two of the defects were arithmetic rather than cosmetic: `CS-P2B-003`'s eleven
+  interleaved x-tick labels were a linear axis under `2^k` data (rebuilt on log2, which also corrected
+  every bar's height), and `MATH-AHL4.13-801`'s viewBox stopped at y=262 while its third legend box and
+  red bar both ran to y=268 — six pixels of each were clipped.
 - **MCQ options are printed now, and the key is measured.** Until 2026-09-23 `build.py` rendered
   `parts[].options` **nowhere** — not on the question page, not in the printable paper — so a Physics
   P1A candidate met "Which statement is correct?" with no statements on 95 questions, and the fact that
@@ -393,13 +460,18 @@ Ships a **single 504 KB `index.html`**; `data-page-node-id` injected (52). Sourc
   badged and each `rationale` shown in the markscheme (for an MCQ the per-option rationale *is* the
   markscheme). Two gates came with the fix: `validate.py` fails any part whose answer states a letter
   different from the option flagged `correct` (and warns where no letter is stated at all), and
-  `difficulty_audit.py` section 6 reports the key distribution against `KEY_SPREAD_CEILING` (0.80, a
-  ratchet that may only fall) plus `KEY_MONO_CLUSTERS_MAX` (14). Measured 2026-09-23: **A 76, B 6, C 7,
-  D 6** over 95 questions, with **14 clusters keying all five parts at A**. Redistributing them is the
-  published backlog and it is *not* a regex job — 14 of those clusters name other options by letter in
-  their markscheme prose ("Option B inverts it, option C assumes…"), so a blind reorder would turn a
-  markscheme sentence into a false statement. That is exactly why the letter-versus-key assertion ships
-  first, as STANDARD §4.3 already said it must.
+  `difficulty_audit.py` section 6 reports the key distribution against `KEY_SPREAD_CEILING` (0.27, a
+  ratchet that may only fall) plus `KEY_MONO_CLUSTERS_MAX` (0). Measured 2026-09-23 the bank stood at
+  **A 76, B 6, C 7, D 6** over 95 questions with **14 clusters keying all five parts at A**. The
+  redistribution that assertion was built for ran on 2026-10-08 through
+  `tools/redistribute_mcq_keys.py`, which transposes two options in each question whose key is not
+  already where it should be and transposes the same two letters in that question's prose; the bank now
+  reads **A 26, B 27, C 28, D 24** over 105 questions with **0** single-letter clusters, and both
+  ceilings were reset to the measured state so they bind. It was *not* a regex job: the clusters name
+  other options by letter in their prose ("Option B inverts it, option C assumes…"), letters inside
+  `$...$` are never options (the ampere `$\mathrm{A}$`, the field `$\mathbf{B}$`, a reservoir `$T_{C}$`),
+  and `markscheme_notes` and `explanation` mix the two in one sentence — so the tool leaves those two
+  fields alone and its six genuine references were edited by hand.
 - **Difficulty is evidenced, and the top-tier debt is cleared.** Every item must carry
   `difficulty_evidence` (`lever_type` from a closed 13-term taxonomy + `naive_path` + `failure_point` +
   `wrong_answer`); the rubric scores it out of 9 and the label must be earned (d5 needs 8). As of
@@ -625,7 +697,7 @@ Built 2026-09-16. **Hand-authored static SPA — no build step, no bundler, no `
 
 ### 07 · The two vocabulary spaces — `ib-english-vocab/` and `vocab-review/`
 
-Neither is in the hub's 01–06 row; both are reached from the widget's **🧭 Sites** map.
+Neither is in the hub's 01–10 row; both are reached from the widget's **🧭 Sites** map.
 
 **`vocab-review/`** — "词汇复习站 · Vocabulary Review", a **Chinese-UI** Leitner spaced-repetition
 drill over ~1,450 curated words (`data.js` + `data_extra*.js`). Single `index.html`, no build.
@@ -656,6 +728,72 @@ Two consequences worth remembering:
 
 ---
 
+### 08 · Unit Practice Papers — `units/`
+
+**Card 10.** A paper-per-unit practice space for **Mathematics AA HL**, separate from the Challenge
+Bank on purpose: these are whole papers in the order of the course, not a difficulty-graded bank.
+`units/index.html` is the space hub, `units/unit-N.html` is one paper.
+
+```
+units/data/manifest.json     which units exist, which are live, where the source lives
+units/data/unit-N.json       written by tools/extract_unit.py, read by tools/build.py
+units/files/<paper>.docx     the original document, committed -- this is the download
+units/tools/extract_unit.py  .docx -> JSON
+units/tools/build.py         JSON -> HTML   (also a gate; see below)
+units/tools/test_units.cjs   drives the real page in Chrome (20 checks)
+```
+
+**Adding a unit is three steps and no code**: drop the `.docx` in `units/files/`, run
+`extract_unit.py`, flip the manifest entry to `"live"`, rebuild.
+
+**The source is a Word file whose equations are OMML, not images.** `word/media` is empty and all
+641 equations are `m:oMath`, so any reader that flattens them prints `[Math]` and is useless here.
+`extract_unit.py` reads `word/document.xml` straight out of the zip and converts `m:sSup`,
+`m:sSub`, `m:f`, `m:nary`, `m:rad`, `m:d` to LaTeX itself. Unit 1: 100 questions, 303 parts,
+**1206 marks**, sections A 1–25 / B 26–50 / C 51–68 / D 69–86 / E 87–100, 22 GDC-required.
+The extraction is verified end to end: question numbers run 1..N with no gap, every question's
+parts sum to the mark printed in its own header, and the grand total equals the front page's.
+**35 of the 100 open straight into part (a)** with no stem — that is the paper's own layout, not a
+parse failure, so it is reported as a count rather than treated as a problem.
+
+**`build.py` is a gate as well as a generator**, and it refuses to write anything if a check
+fails. It checks the JSON's counts against the items, the counts against the paper's stated total,
+that a live unit's `.docx` is on disk **and the same byte size the manifest records** (the download
+link is a promise), that no page is written for a unit marked `planned`, and then two structural
+checks described below.
+
+**Every class this space owns is prefixed `u-`.** This is not style. `assets/ai-widget.js` injects
+its own DOM into every page and uses a handful of **bare** class names — `q` for its quota chip,
+plus `chip`, `meta`, `on`, `sub`, `top`, `nm`, `ic`, `dot`, `off`… Our `.q` therefore styled the
+widget's chip and `querySelectorAll(".q")` **counted it: 107 elements for 100 questions**, which
+silently broke the progress counter and both filters while every other gate passed. The prefix
+kills the class of collision, and `build.py`'s `class_gate()` keeps it killed — it fails the build
+if the script drives a class no element carries, if a page emits a class the stylesheet never
+styles, or if we share a name with the widget. (`bare_html()` strips comments first: a comment that
+*mentions* `<body>` otherwise reads as markup.)
+
+**`<body data-unit="unit-N">` is load-bearing.** `units.js` buckets progress in `localStorage` by
+that attribute, and falls back to `"unit-1"` when it is absent — so a paper missing it would file
+every unit's progress under one key and Unit 2 would open half-finished. `build.py` asserts the
+attribute is present and that there is exactly one `<body>` tag. The page template takes the whole
+body open tag from its caller for this reason.
+
+**The theme is the hub's, not this space's.** The hub stores `dp.theme` in `localStorage`
+**JSON-encoded** (`'"dark"'`, not `dark`) and sets `data-theme` on `<html>`; `units/` reads and
+writes the same key, and its topbar carries a toggle that writes back to it. The bootstrap script
+sits **above** the stylesheet — a classic script blocks on a pending `<link>`, so putting it below
+would apply the theme only after the first paint. `units/assets/units.css` copies the dark palette
+from `assets/css/main.css` so the two cannot drift, plus four overrides for the places it
+hard-codes white; without those, white-on-`--accent` is ≈2.1:1 in dark (with them, 6.6:1).
+
+**`units/tools/test_units.cjs` is the only thing that runs the page.** It fails on **any** uncaught
+page error, not just wrong counts: the `u-` rename turned `document.body` into
+`document.unote-body`, which is valid *syntax* (subtraction) and so passed `node --check` while
+throwing at load and killing every click handler. Run it with
+`NODE_PATH=…/node/workspace/node_modules node units/tools/test_units.cjs`.
+
+---
+
 ## 6. Build & deploy map
 
 | Artifact | Build | Deploy |
@@ -665,6 +803,7 @@ Two consequences worth remembering:
 | `bpho/` | **none** — hand-authored data files, no bundler | push repo A → Pages |
 | `qbank/` | repo B frontend, `VITE_API_BASE_URL` **set** | copy into repo A → push |
 | `challenge-bank/site/` | `python3 build.py` | commit the output → push repo A |
+| `units/` | `python3 units/tools/build.py` (new paper: `extract_unit.py` first) | commit the output → push repo A |
 | platform frontend | `npm run build` | Actions `.github/workflows/deploy.yml` → Pages |
 | platform backend — **Netlify** | — | **manual `netlify deploy --prod` only; NOT git-connected** |
 | platform backend — **Cloudflare** | config not in repo | dashboard / Git-connected; currently the live one |
@@ -699,4 +838,4 @@ Two consequences worth remembering:
 13. **A second agent session may push to repo A mid-task.** Re-run `git ls-remote origin main` before pushing, and audit which paths the intervening commits touched before assuming your build is intact.
 14. **The live API cannot be deployed from this repo.** `ib-dp-platform-api.pages.dev` does **not** auto-deploy. A backend change was pushed (`daa0fc0`, adding `exclude_category`) and the live API ignored it across 12 checks over ~5 minutes — `exclude_category=book` kept returning 17,273 instead of 9,969. There is no `wrangler` config in the repo, and `netlify deploy` cannot run in the agent environment. **Treat any `backend/` change as local-only** until the user deploys it, and never make the frontend depend on a new API param.
 15. **The qbank has no SPA fallback.** A hard load of `/dp-study-site/qbank/books` returns a **404** page — GitHub Pages has no rewrite for `qbank/` sub-paths — even though in-app navigation to Books works. Test routes by clicking the nav, not by typing the URL.
-16. **TWO checkouts of repo A exist on disk, and only one is authoritative.** `~/Downloads/dp learning final` is the real one (tracked: has `STRUCTURE.md`, `backend/`, `challenge-bank/`, HEAD in step with `origin/main`). `~/Downloads/FOOTBALL STADIUM/dp learning final` is a **stale clone frozen at `56b7bd4`** — Sept-9 state, `qbank/assets/index-B0bvnfED.js`, no `STRUCTURE.md`, no `challenge-bank/` — carrying its own unrelated uncommitted edits to `core/ cs/ english/ math/ physics/`. The agent *workspace* (`.workbuddy-ai/memory/`) sits under the stale one, so `cd`-ing by habit lands in the wrong tree and it will happily accept a commit. Before editing: `git rev-parse HEAD` **and** confirm `STRUCTURE.md` exists. Do not delete the stale clone; it is not yours.
+16. **THREE lookalike paths exist on disk, and only one is authoritative.** The real checkout is **`~/Downloads/dp-learning-final`** (hyphens; HEAD in step with `origin/main`, has `STRUCTURE.md`, `challenge-bank/`, `backend/`). `~/Downloads/FOOTBALL STADIUM/dp learning final` is a **stale clone frozen at `56b7bd4`** — Sept-9 state, no `STRUCTURE.md`, no `challenge-bank/`, carrying its own unrelated uncommitted edits to `core/ cs/ english/ math/ physics/`. **`~/Downloads/dp learning final` is no longer a checkout at all** — it was renamed to `dp-learning-final` on 2026-09-26 and now holds only an unrelated `3D City/` folder, so `cd`-ing into it fails outright or lands in a stranger's directory. The agent *workspace* (`.workbuddy-ai/memory/`) still sits under the stale one, so `cd`-ing by habit lands in the wrong tree and it will happily accept a commit. Before editing: `git rev-parse HEAD` **and** confirm `STRUCTURE.md` exists. Do not delete the stale clone; it is not yours.

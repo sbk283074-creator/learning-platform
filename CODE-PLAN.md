@@ -15,7 +15,7 @@
 | **P1.5** | Python 赛道本身 | ✅ **63 / 63 章**（ch00–62），全部机器验证；`check-standard.py` 全项通过 |
 | **P2** | C/C++ 赛道 | ✅ **70 / 70 章**（ch00–69），全部机器验证；`check-standard.py` 全项通过（ch65 的 maps 计时判决已改为计数比）。权威清单见 `code/cpp/OUTLINE.md` |
 | **P3** | Java (+Kotlin) 赛道 | ✅ **64 / 64 章**（ch00–63），全部机器验证；`check-standard.py` 全项通过。**Kotlin 不再是"第 60 章"，而是一个模块**（ch60–62 教学 + ch63 收尾），由**第二个校验器** `tools/verify_kotlin.py` 独立验证（22 blocks / 0 失败），Java 校验器只统计不评判 |
-| **P4** | TypeScript / C# / Go / Rust 赛道 + 迷你赛道 | 🔶 进行中 — **JS/TS 赛道 6 / 67 章**（ch00–05），`tools/verify_examples.py` 90 blocks / 0 失败 / 0 未编译片段；`check-standard.py` 仍差 8 项（五个层、2 个 capstone、3 个 project） |
+| **P4** | TypeScript / C# / Go / Rust 赛道 + 迷你赛道 | 🔶 进行中 — **JS/TS 赛道 16 / 67 章**（ch00–15；Part I 完成，Part II 进行中），`tools/verify_examples.py` **240 blocks / 0 失败 / 0 未编译片段**（207 js + 28 ts）；`check-standard.py` 全部质量项通过，仍差 8 项整书指标（55–70 章、五个层、2 个 capstone、3 个 project） |
 | **P5** | 终极项目 Nebula Arena（全栈多语言） | ⬜ 未开始 |
 
 **两条与部署有关的事实（2026-10-12 实测）：**
