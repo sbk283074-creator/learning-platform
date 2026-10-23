@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A3.3-801 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A3.3 The lost update: two symmetrical sessions each correct in isolation interleave so that the second write erases the first sale, and a stock-adequacy check inside the session inspects the stale read and prevents nothing</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A3.3-801</p>
+<button type="button" class="q-done-page" data-qid="CS-A3.3-801" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A3.3-801">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A3.3 Database programming (A3.3.6 describe how transactions maintain data integrity in a database, including the concurrent update problem)</span><span class="chip">P1 · Section A</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not applicable</span><span class="chip">State</span><span class="chip">Construct</span><span class="chip">Determine</span><span class="chip">Justify</span></div>
+
+<figure><svg viewBox="0 0 610 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A two-row timeline of two concurrent database sessions. Session A reads stock 25, then session B reads stock 25 while A is still computing, then A writes stock 21, then B writes stock 22 last. An arrow marks session B's read as landing between A's read and A's write."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="30" y="64" text-anchor="start" font-size="10.5" fill="#334155">session A</text><text x="30" y="144" text-anchor="start" font-size="10.5" fill="#334155">session B</text><line x1="90" y1="38" x2="490" y2="38" stroke="#1e293b" stroke-width="1.3"/><text x="90" y="28" text-anchor="start" font-size="9.5" fill="#334155">time</text><rect x="130" y="46" width="98" height="24" fill="#f8fafc" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="179" y="62" text-anchor="middle" font-size="9.3" fill="#334155">read stock = 25</text><rect x="250" y="126" width="98" height="24" fill="#f8fafc" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="299" y="142" text-anchor="middle" font-size="9.3" fill="#334155">read stock = 25</text><rect x="370" y="46" width="98" height="24" fill="#f8fafc" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="419" y="62" text-anchor="middle" font-size="9.3" fill="#334155">write stock = 21</text><rect x="490" y="126" width="98" height="24" fill="#f8fafc" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="539" y="142" text-anchor="middle" font-size="9.3" fill="#334155">write stock = 22</text><line x1="299" y1="122" x2="299" y2="79" stroke="#dc2626" stroke-width="1.3"/><polygon points="299.0,72.0 302.1,79.0 295.9,79.0" fill="#dc2626"/><text x="304" y="104" text-anchor="start" font-size="9" fill="#dc2626">reads a value A is about to overwrite</text></g></svg><figcaption>The interleaving that loses an update: B's read sits between A's read and A's write, so B's write is computed from a value that no longer holds.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A stock system holds one row per item. Session $A$ and session $B$ run the same program body, overlapping in time: read the row, check that the stock read is at least the sale about to be made, write the row with stock minus sale. The database commits every statement immediately (autocommit); no explicit transaction boundary is declared. The figure shows the actual interleaving for one item, initially 25 in stock, with $A$ selling 4 and $B$ selling 3.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>State the final value of the row after both sessions finish, and the value it would hold if the two sessions had been fully serialised with $A$ first.</p> <em>(State)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Construct the ordered sequence of reads and writes that produces the final value in (a), and name the property of the interleaving that made it possible.</p> <em>(Construct)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>The situation is re-run with $A$ selling 20 and $B$ selling 20 under the same interleaving, each session's pre-write check compared against the stock it read. Determine the final recorded stock, state whether an oversell occurred, and explain why the check failed to prevent it.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Justify a change to the program or the database that removes the lost update for any two such sessions, naming the transaction property the change restores.</p> <em>(Justify)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="CS-A3.3-801">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A stock system holds one row per item. Session $A$ and session $B$ run the same program body, overlapping in time: read the row, check that the stock read is at least the sale about to be made, write the row with stock minus sale. The database commits every statement immediately (autocommit); no explicit transaction boundary is declared. The figure shows the actual interleaving for one item, initially 25 in stock, with $A$ selling 4 and $B$ selling 3.
+
+(a) State the final value of the row after both sessions finish, and the value it would hold if the two sessions had been fully serialised with $A$ first. [2 marks] (State)
+(b) Construct the ordered sequence of reads and writes that produces the final value in (a), and name the property of the interleaving that made it possible. [4 marks] (Construct)
+(c) The situation is re-run with $A$ selling 20 and $B$ selling 20 under the same interleaving, each session&#x27;s pre-write check compared against the stock it read. Determine the final recorded stock, state whether an oversell occurred, and explain why the check failed to prevent it. [4 marks] (Determine)
+(d) Justify a change to the program or the database that removes the lost update for any two such sessions, naming the transaction property the change restores. [4 marks] (Justify)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The row finishes at <strong>22</strong>, the value of $B$'s write $25 - 3$ <strong>(A1)</strong>. Fully serialised with $A$ first it would be $25 - 4 - 3 = 18$: $A$ writes 21, then $B$ reads *21* rather than 25 and writes 18 <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> The execution order is: $A$ reads 25; $B$ reads 25; $A$ writes 21; $B$ writes 22 <strong>(M1: the four steps ordered)</strong>. The last write lands on a row $B$ believes holds 25, so $A$'s sale of 4 vanishes from the record while having happened physically. The enabling property is the <strong>stale read</strong>: one session's read sat in the window between the other's read and write, so both sessions computed from a value that had stopped being current <strong>(A1 with the window and the consequence named)</strong>.</p>
+<p><strong>Part (c).</strong> Both sessions read 25; both checks pass, since $25 \geq 20$; $A$ writes $25 - 20 = 5$, then $B$ writes $25 - 20 = 5$ over it <strong>(M1: the trace)</strong>. The recorded stock is <strong>5</strong>, but 40 units were sold against 25 held, so <strong>15 units were oversold</strong> -- stock should stand at $-15$, which the physical process cannot honour <strong>(A1: the oversell arithmetic)</strong>. The check failed because it ran against the <strong>stale read of 25</strong>: a check inside the session inspects what the session *read*, not what is true in the row *at commit time*, so a policy evaluated on stale data binds nothing <strong>(A1: the binding identified)</strong>.</p>
+<p><strong>Part (d).</strong> Wrap the read and the write in an explicit transaction that holds a lock -- or runs at serialisable isolation -- on the row from first read to commit, so $B$ cannot read inside $A$'s read-to-write window: it waits, or retries, or aborts <strong>(M1: the mechanism)</strong>. The property restored is <strong>isolation</strong>, the I of ACID: the interleaved pair behaves as if one session ran wholly before the other <strong>(A1: the property)</strong>. Equally accepted is collapsing the whole read-check-write into one atomic SQL statement -- <code>UPDATE stock SET quantity = quantity - sale WHERE quantity &gt;= sale</code> -- which asks the database to serialise the read-modify-write itself and re-evaluates the condition against the true row <strong>(A1: accepted on a correct description)</strong>.</p>
+<p><strong>Part (a), amplified.</strong> The two figures are worth holding side by side once more before the marks are stated. Twenty-two is not a midway value between the two 'candidate' outcomes 21 and 18; it is exactly the row $A$ wrote, minus the one unit $B$'s write replaced it with. The record keeping has lost a whole sale of four units even though every arithmetic step in both programs was correct, and that gap between physical activity and recorded state is what a transaction boundary is for. A candidate who reports 18 here has computed the answer the system *wants* to give and has not read the interleaving the figure shows; awarding them follow-through into (b) would be rewarding the misreading, which is why (a) is the first, cheapest and most diagnostic mark in the item.</p>
+<p><strong>Part (c), restated in one line.</strong> Both checks passed; both writes landed; the row finished at 5; the physical stock stands at $-15$; and the check that was supposed to prevent all of this compared 20 against a 25 that had already ceased to exist when either session used it. That one sentence is the entire content of part (c), and a candidate who can produce it has the marks even if their layout is untidy.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) both numbers must be right for the first mark; a candidate reporting 18 for the concurrent case has not read the figure.</p>
+<p>In (b) the property may be called a stale read, a read inside another session's update window, or 'B computed from a value A had already superseded'; 'race condition' alone is too vague and earns the mark only once the interleaving itself is described.</p>
+<p>In (c) the marks split across the trace, the oversell arithmetic and the reason. The reason is the substance: 'the check was too late' earns nothing unless it notes that the check compared against the stale 25, the same operand the wrong arithmetic used.</p>
+<p>In (d) 'use transactions' with no statement of what changes about the read-write pair is the classical half-answer: either name the exclusion of the interleaving by a lock or isolation level, or name the single atomic statement, and name the ACID letter. Alternatives that genuinely fix the problem -- optimistic version columns with a conditional commit, or a database-enforced constraint -- earn full marks when the window they close is described.</p>
+<p>Do not award the reasoning mark in (c) for 'the check should have been bigger' or 'the value should have been refreshed'; refreshing without a lock re-reads a value that can be stale again, which is the point of part (d).</p>
+<p>In (c) a candidate who gives the correct final stock of 5 but then argues there is no oversell because the row is non-negative has confused the *recorded* row with the *physical* stock: 40 units left the building against 25 on the shelf, and the negative balance of 15 is exactly what the row would show if the arithmetic were allowed to run serially. The distinction between record state and physical state is the whole of the mark for the oversell arithmetic.</p>
+<p>In (b) the four steps must come out in the order A-read, B-read, A-write, B-write; a script that lists them correctly but then attributes the erasure to $B$'s *read* rather than $B$'s *write* has half the story, since the read alone damages nothing -- the damage is done by the write that follows and the stale operand it carries.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Concurrency faults are rarely visible in either copy of the code, because each copy implements its own contract correctly. What carries the fault is the interleaving -- the set of moments at which one session's steps land relative to the other's -- and no single program contains an interleaving. This is why the figure, not the stem, carries the data: reading the four steps as one ordered sequence is the act that makes the bug visible at all.</p>
+<p>The lost update has a signature worth memorising: the second write applies its own effect and erases the first, which is only possible when its operand is *stale*. Compare the sibling failures: a dirty read shows one session a value that is wrong for it, and a non-repeatable read shows two different values inside one session. Here nothing is wrong for either session alone -- each holds the row it read and does correct arithmetic -- and the damage is visible only by comparing the row's final state with the sum of the physical events that claimed to update it. That gap between log and reality is the whole defect.</p>
+<p>Why the stock check fails is the deepest of the three lessons. The check is a correct policy evaluated against the wrong value: it tests stock-read greater-than-or-equal sale, but the condition that would actually prevent the oversell concerns the row's value at commit time. A database can restate that condition in one place because it evaluates it under the lock against the true row -- which is exactly what the conditional UPDATE form does, and why the atomic form fixes the oversell even for sessions that never share a transaction. The candidate's instinct that 'a check was added, therefore the situation is handled' is the single most expensive misconception in concurrent data handling, because the code containing it passes every test run at low concurrency.</p>
+<p>Isolation is the one ACID letter whose default sits *below* serialisable in most systems -- databases ship at read-committed or snapshot isolation because full isolation serialises every conflicting pair and costs throughput. Correct concurrent code therefore has to choose which updates to protect and how; the lock-or-atomic-update decision in part (d) is that choice made explicitly, which is why it, rather than the arithmetic, is where the final marks sit.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A3.3 The lost update: two symmetrical sessions each correct in isolation interleave so that the second write erases the first sale, and a stock-adequacy check inside the session inspects the stale read and prevents nothing</dd></div>
+  <div><dt>Challenge lever</dt><dd>The two sessions are written symmetrically and each is *individually* correct: both read the true stock at some moment, both sell what was asked, both write a row whose arithmetic is right. The wrongness lives only in the interleaving, which the figure supplies -- and adding the obvious fix, a stock-adequacy check before each write, does not bind, because the check compares against the same stale value the wrong arithmetic used. A candidate who reads the two program bodies looking for a broken line finds nothing to cite.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A3.3 Database programming (A3.3.6 describe how transactions maintain data integrity in a database, including the concurrent update problem)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>Three changes. Given and asked: the standard treatment presents two bare update statements; here the sessions carry an adequacy check inside them, so the naive fix is pre-installed and must be seen through. Structure: a four-part extended response that moves from state to sequence to a scaled variant that turns a record-keeping failure into a physical oversell, ending at the transaction property. Reasoning chain: the figure carries the interleaving, which the textbook states in prose.</dd></div>
+  <div><dt>Verification</dt><dd>Every stock value in the stem, the answers and the oversell arithmetic recomputed from the read-modify-write model; the lost-update and serialised orders evaluated step by step; the check&#x27;s stale operand identified explicitly.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>AI-CS-T4-04 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-A1.2-803 (similarity 0.003)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-11</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

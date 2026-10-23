@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL4.8-955 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Binomial distribution: recognising when n independent trials share one probability of success, and recognising when they do not, so that the binomial formula is the wrong tool however neatly it seems to fit</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL4.8-955</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL4.8-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL4.8-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 4: Statistics and probability</span><span class="chip chip-key">AHL 4.8 Binomial distribution.</span><span class="chip">P1 · Section A</span><span class="chip">6 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Find</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A three-level probability tree for three independent inspections"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="340" y1="46" x2="200" y2="150" stroke="#94a3b8" stroke-width="1.1"/><text x="270" y="94" text-anchor="middle" font-size="9" fill="#2563eb">0.9</text><line x1="340" y1="46" x2="480" y2="150" stroke="#94a3b8" stroke-width="1.1"/><text x="410" y="94" text-anchor="middle" font-size="9" fill="#dc2626">0.1</text><line x1="200" y1="150" x2="110" y2="254" stroke="#94a3b8" stroke-width="1.1"/><text x="155" y="198" text-anchor="middle" font-size="9" fill="#2563eb">0.8</text><line x1="200" y1="150" x2="290" y2="254" stroke="#94a3b8" stroke-width="1.1"/><text x="245" y="198" text-anchor="middle" font-size="9" fill="#dc2626">0.2</text><line x1="480" y1="150" x2="110" y2="254" stroke="#94a3b8" stroke-width="1.1"/><text x="295" y="198" text-anchor="middle" font-size="9" fill="#2563eb">0.8</text><line x1="480" y1="150" x2="290" y2="254" stroke="#94a3b8" stroke-width="1.1"/><text x="385" y="198" text-anchor="middle" font-size="9" fill="#dc2626">0.2</text><line x1="110" y1="254" x2="50" y2="350" stroke="#94a3b8" stroke-width="1.1"/><text x="80" y="298" text-anchor="middle" font-size="9" fill="#2563eb">0.3</text><line x1="110" y1="254" x2="130" y2="350" stroke="#94a3b8" stroke-width="1.1"/><text x="120" y="298" text-anchor="middle" font-size="9" fill="#dc2626">0.7</text><line x1="290" y1="254" x2="50" y2="350" stroke="#94a3b8" stroke-width="1.1"/><text x="170" y="298" text-anchor="middle" font-size="9" fill="#2563eb">0.3</text><line x1="290" y1="254" x2="130" y2="350" stroke="#94a3b8" stroke-width="1.1"/><text x="210" y="298" text-anchor="middle" font-size="9" fill="#dc2626">0.7</text><line x1="390" y1="254" x2="50" y2="350" stroke="#94a3b8" stroke-width="1.1"/><text x="220" y="298" text-anchor="middle" font-size="9" fill="#2563eb">0.3</text><line x1="390" y1="254" x2="130" y2="350" stroke="#94a3b8" stroke-width="1.1"/><text x="260" y="298" text-anchor="middle" font-size="9" fill="#dc2626">0.7</text><line x1="570" y1="254" x2="50" y2="350" stroke="#94a3b8" stroke-width="1.1"/><text x="310" y="298" text-anchor="middle" font-size="9" fill="#2563eb">0.3</text><line x1="570" y1="254" x2="130" y2="350" stroke="#94a3b8" stroke-width="1.1"/><text x="350" y="298" text-anchor="middle" font-size="9" fill="#dc2626">0.7</text><circle cx="50" cy="350" r="2.6" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="130" cy="350" r="2.6" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="210" cy="350" r="2.6" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="290" cy="350" r="2.6" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="370" cy="350" r="2.6" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="450" cy="350" r="2.6" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="530" cy="350" r="2.6" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><circle cx="610" cy="350" r="2.6" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><text x="340" y="22" text-anchor="middle" font-size="10.5" fill="#1e40af">first inspection</text><text x="140" y="128" text-anchor="middle" font-size="10.5" fill="#1e40af">second inspection</text><text x="540" y="128" text-anchor="middle" font-size="10.5" fill="#1e40af">second inspection</text><text x="200" y="232" text-anchor="middle" font-size="10.5" fill="#1e40af">third inspection</text><text x="480" y="232" text-anchor="middle" font-size="10.5" fill="#1e40af">third inspection</text><text x="340" y="386" text-anchor="middle" font-size="10" fill="#64748b">eight equally reachable leaves</text></g></svg><figcaption>A three-level probability tree. Each level is one inspection, and because the three inspections are independent the same pair of branch probabilities appears at every node of a level.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A factory operates three independent quality-control inspections on every batch it receives. Inspection 1 detects a given defect with probability $0.9$, inspection 2 with probability $0.8$ and inspection 3 with probability $0.3$. The three inspections are independent of one another, and their probabilities are not equal.</p>
+<p>A defect is <strong>confirmed</strong> when at least two of the three inspections detect it.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Show that the probability that exactly two of the three inspections detect the defect is $0.582$.</p> <em>(Show that)</em></li><li><span class="marks">[2 marks]</span><strong>(b)</strong> <p>Hence find the probability that a defect is confirmed.</p> <em>(Find)</em></li><li><span class="marks">[2 marks]</span><strong>(c)</strong> <p>A colleague models the number of inspections that detect the defect as a binomial random variable with $n = 3$ and $p = \frac{2}{3}$, the mean of the three probabilities. Explain why the model is wrong, and find the value it gives.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 6 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="6" data-ai-ref="MATH-AHL4.8-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A factory operates three independent quality-control inspections on every batch it receives. Inspection 1 detects a given defect with probability $0.9$, inspection 2 with probability $0.8$ and inspection 3 with probability $0.3$. The three inspections are independent of one another, and their probabilities are not equal.
+
+A defect is **confirmed** when at least two of the three inspections detect it.
+
+(a) Show that the probability that exactly two of the three inspections detect the defect is $0.582$. [2 marks] (Show that)
+(b) Hence find the probability that a defect is confirmed. [2 marks] (Find)
+(c) A colleague models the number of inspections that detect the defect as a binomial random variable with $n = 3$ and $p = \frac{2}{3}$, the mean of the three probabilities. Explain why the model is wrong, and find the value it gives. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Exactly two inspections detect the defect in three mutually exclusive ways: the first two detect it and the third misses, the first and third detect it and the second misses, or the second and third detect it and the first misses. Because the inspections are independent, each of these is a product of three factors, so</p>
+<p>$$\mathrm{P}(\text{exactly two}) = 0.9 \times 0.8 \times 0.7 + 0.9 \times 0.2 \times 0.3 + 0.1 \times 0.8 \times 0.3$$</p>
+<p>$$= 0.504 + 0.054 + 0.024 = 0.582 \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (b).</strong> A defect is confirmed when exactly two detect it or when all three do, and these are disjoint, so</p>
+<p>$$\mathrm{P}(\text{confirmed}) = 0.582 + 0.9 \times 0.8 \times 0.3 = 0.582 + 0.216 = 0.798 \quad\text{(A1)}.$$</p>
+<p>As a check that nothing has been lost, the four remaining outcomes have probabilities $0.9 \times 0.2 \times 0.7 = 0.126$, $0.1 \times 0.8 \times 0.7 = 0.056$, $0.1 \times 0.2 \times 0.3 = 0.006$ and $0.1 \times 0.2 \times 0.7 = 0.014$, and $0.582 + 0.216 + 0.126 + 0.056 + 0.006 + 0.014 = 1$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> The binomial distribution describes the number of successes in a fixed number of independent trials <strong>that all have the same probability of success</strong>. Here the three trials have probabilities $0.9$, $0.8$ and $0.3$, so the condition fails and no choice of a single $p$ can repair it <strong>(M1)</strong>. The mean $\frac{2}{3}$ is the average of the three probabilities, not a probability that any inspection has, and averaging discards exactly the information the answer depends on.</p>
+<p>Evaluated anyway, the model gives</p>
+<p>$$\binom{3}{2}\left(\frac{2}{3}\right)^2\frac{1}{3} + \left(\frac{2}{3}\right)^3 = \frac{12}{27} + \frac{8}{27} = \frac{20}{27} = 0.7407 \quad\text{(A1)},$$</p>
+<p>which is $0.0573$ below the correct value. The discrepancy comes from the term $0.1 \times 0.8 \times 0.3 = 0.024$: the averaged model cannot tell that the third inspection is the weak one, so it spreads the two-detection probability evenly over the three pairs instead of weighting the pair that involves the weakest inspection most heavily.</p>
+<p>The correct technique is the one used in part (a): enumerate the mutually exclusive ways the event can happen and add the products. It is longer, and it is the only one the data supports <strong>(AG)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the sum of the three products $0.9 \times 0.8 \times 0.7$, $0.9 \times 0.2 \times 0.3$ and $0.1 \times 0.8 \times 0.3$, obtained by multiplying along the branches of the tree; (A1) for $0.582$. Accept the three products in any order, and accept $0.5820$.</p>
+<p><strong>(b)</strong> (M1) for adding the all-three case $0.216$; (A1) for $0.798$. Award the method mark for a candidate who lists all five outcomes that contain two or three detections and adds them. Accept $0.7980$.</p>
+<p><strong>(c)</strong> (M1) for stating that the binomial model requires equal success probabilities across the trials, or that the three inspections have different probabilities so a single $p$ cannot represent them; (A1) for $\frac{20}{27}$ or $0.7407$ or $0.741$. Do not award the answer mark for $0.74$ without the reasoning mark. A candidate who says only that the model is wrong because the probabilities differ, without computing the value, earns the method mark and no more.</p>
+<p>Throughout, accept answers given as exact fractions and accept probabilities rounded to three significant figures. The commonest slip is to multiply by $\binom{3}{2}$ and stop, which gives $0.582$ for part (b); award the method mark only, since the all-three case has been omitted.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is about the conditions attached to a model rather than about the algebra of using it. The binomial distribution is one of the few formulae in the syllabus that a candidate can apply correctly and still get the wrong answer, because the formula itself never checks whether its hypotheses hold. The whole difficulty is therefore upstream of the arithmetic: the candidate must notice that three probabilities that are not equal cannot be replaced by their mean.</p>
+<p>The decoy is well built because it survives the checks candidates actually run. The value $\frac{20}{27}$ is between zero and one, it is larger than a half, and it is close enough to $0.798$ that a candidate who is not looking for it will not see a problem. Only a candidate who computes the correct value by another route notices the gap, and by then the damage is done.</p>
+<p>The general lesson generalises. Whenever a model needs a single parameter and the data supplies several, the parameter has to be either derived or chosen, and choosing it by averaging is a decision that must be justified rather than assumed. In this item the average is not merely inaccurate: it is not a probability that any inspection in the factory actually has, so it names nothing real.</p>
+<p>The tree in the figure is there to make the enumeration unmistakable. Each path from the root to a leaf is one outcome, the probability along a path is the product of the branch probabilities, and the eight leaves exhaust the possibilities. A candidate who reads the figure correctly cannot accidentally multiply by $\binom{3}{2}$, because the tree shows that the three two-detection paths have different probabilities and so cannot be collected into one term.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 4: Statistics and probability — Binomial distribution: recognising when n independent trials share one probability of success, and recognising when they do not, so that the binomial formula is the wrong tool however neatly it seems to fit</dd></div>
+  <div><dt>Challenge lever</dt><dd>The three inspections are independent but they do not share a success probability, which is the condition the binomial model needs. Averaging the three probabilities produces a number that looks like a probability of success and is not one, and the binomial formula then returns a value that is wrong by more than five percentage points while looking entirely reasonable.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 4.8 Binomial distribution.</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not applicable: this is an original item.</dd></div>
+  <div><dt>Verification</dt><dd>every probability is a product of the three inspectors&#x27; detection rates and their complements; the confirmation probability is cross-checked as the sum of the exactly-two and exactly-three cases, and the decoy binomial value is cross-checked as a different number</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_SPM_2_SL_TZ0_8 (similarity 0.008)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL4.12-001 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

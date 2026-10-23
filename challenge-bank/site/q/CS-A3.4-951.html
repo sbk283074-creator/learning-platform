@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A3.4-951 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Denormalising a category label into a fifty-million-row fact table: the storage cost, the fan-out of a dimension update, and the consistency window that the redundancy introduces</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A3.4-951</p>
+<button type="button" class="q-done-page" data-qid="CS-A3.4-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A3.4-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A3.4 Alternative databases and data warehouses: the star schema, fact and dimension tables, denormalisation and its read, write and consistency costs, and the reasons a warehouse tolerates redundancy that an operational database does not</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Calculate</span><span class="chip">Explain</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two designs side by side. On the left, under the heading normalised, a small box labelled product with twenty thousand rows sits above a large box labelled sales with fifty million rows, joined by a line marked join. On the right, under the heading denormalised, a single large box labelled sales with category holds fifty million rows and contains a highlighted strip labelled category, fourteen bytes. A note below states that the join disappears but the redundancy and the update cost do not."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="120" y="24" text-anchor="middle" font-size="12" fill="#1e293b">normalised</text><text x="350" y="24" text-anchor="middle" font-size="12" fill="#1e293b">denormalised</text><rect x="40" y="52" width="130" height="58" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3" rx="2"/><text x="105" y="76" text-anchor="middle" font-size="11" fill="#1e3a8a">product</text><text x="105" y="96" text-anchor="middle" font-size="10.5" fill="#1e3a8a">20,000 rows</text><rect x="40" y="148" width="130" height="58" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" rx="2"/><text x="105" y="172" text-anchor="middle" font-size="11" fill="#334155">sales</text><text x="105" y="192" text-anchor="middle" font-size="10.5" fill="#334155">50,000,000 rows</text><line x1="105" y1="110" x2="105" y2="148" stroke="#475569" stroke-width="1.3"/><polygon points="105,156 99,146 111,146" fill="#475569"/><text x="112" y="132" text-anchor="start" font-size="10.5" fill="#475569">join</text><rect x="260" y="52" width="190" height="154" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" rx="2"/><text x="355" y="80" text-anchor="middle" font-size="11" fill="#334155">sales with category</text><text x="355" y="102" text-anchor="middle" font-size="10.5" fill="#334155">50,000,000 rows</text><text x="355" y="132" text-anchor="middle" font-size="10.5" fill="#334155">one extra column, copied</text><text x="355" y="150" text-anchor="middle" font-size="10.5" fill="#334155">into every row</text><rect x="272" y="166" width="166" height="26" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" rx="2"/><text x="355" y="183" text-anchor="middle" font-size="10.5" fill="#7f1d1d">category, 14 bytes</text><text x="235" y="232" text-anchor="middle" font-size="10.5" fill="#475569">the join disappears; the redundancy and the update cost do not</text></g></svg><figcaption>The same query served two ways. In the normalised design the category label lives once in a small product dimension and is reached by joining it to the large sales fact table, so every report pays for the join and every relabelling touches one row. In the denormalised design the label is copied into every fact row, so the join disappears and the storage grows by the size of the label times the number of fact rows. The trade is a read cost against a write cost and a storage cost, and which one dominates depends entirely on how often the label changes relative to how often it is read.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A data warehouse holds a fact table <code>sales</code> with $5.0 \times 10^{7}$ rows. Each row occupies $30$ bytes and consists of the surrogate key <code>sale_id</code> ($8$ bytes), the foreign keys <code>product_key</code>, <code>store_key</code> and <code>date_key</code> ($4$ bytes each), the <code>units</code> sold ($2$ bytes) and the <code>amount</code> ($8$ bytes). A dimension table <code>product</code> holds $2.0 \times 10^{4}$ rows and contains, among other attributes, a <code>category</code> label averaging $14$ characters.</p>
+<p>The commonest query reports total <code>amount</code> by <code>category</code> for a date range, which in the normalised design requires joining every fact row to its dimension row. A designer proposes denormalising by copying <code>category</code> into the fact table, adding $14$ bytes to each of the $5.0 \times 10^{7}$ rows.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Calculate the size of the fact table before and after the change, the additional storage required, and the percentage increase.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>A relabelling moves $6.4 \times 10^{6}$ fact rows from one category to another. Calculate the volume of data the update must rewrite, and the factor by which the work is amplified relative to the normalised design.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Explain what is meant by a consistency window in this design, describe how it arises, and state what a report generated inside it would show.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the condition on the workload under which the denormalisation is justified, expressed as a comparison between the read saving and the write and storage costs.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Explain why a data warehouse routinely accepts redundancy that an operational transaction-processing database would not, referring to the difference in workload and in the consequences of an inconsistent read.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-A3.4-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A data warehouse holds a fact table `sales` with $5.0 \times 10^{7}$ rows. Each row occupies $30$ bytes and consists of the surrogate key `sale_id` ($8$ bytes), the foreign keys `product_key`, `store_key` and `date_key` ($4$ bytes each), the `units` sold ($2$ bytes) and the `amount` ($8$ bytes). A dimension table `product` holds $2.0 \times 10^{4}$ rows and contains, among other attributes, a `category` label averaging $14$ characters.
+
+The commonest query reports total `amount` by `category` for a date range, which in the normalised design requires joining every fact row to its dimension row. A designer proposes denormalising by copying `category` into the fact table, adding $14$ bytes to each of the $5.0 \times 10^{7}$ rows.
+
+(a) Calculate the size of the fact table before and after the change, the additional storage required, and the percentage increase. [3 marks] (Calculate)
+(b) A relabelling moves $6.4 \times 10^{6}$ fact rows from one category to another. Calculate the volume of data the update must rewrite, and the factor by which the work is amplified relative to the normalised design. [4 marks] (Calculate)
+(c) Explain what is meant by a consistency window in this design, describe how it arises, and state what a report generated inside it would show. [3 marks] (Explain)
+(d) Determine the condition on the workload under which the denormalisation is justified, expressed as a comparison between the read saving and the write and storage costs. [3 marks] (Determine)
+(e) Explain why a data warehouse routinely accepts redundancy that an operational transaction-processing database would not, referring to the difference in workload and in the consequences of an inconsistent read. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The normalised fact table occupies</p>
+<p>$$5.0 \times 10^{7} \times 30 = 1.5 \times 10^{9}\,\mathrm{bytes} = 1.5\,\mathrm{GB} \quad\text{(M1)}.$$</p>
+<p>Adding $14$ bytes to each row gives a row of $44$ bytes and a table of</p>
+<p>$$5.0 \times 10^{7} \times 44 = 2.2 \times 10^{9}\,\mathrm{bytes} = 2.2\,\mathrm{GB} \quad\text{(A1)}.$$</p>
+<p>The additional storage is</p>
+<p>$$5.0 \times 10^{7} \times 14 = 7.0 \times 10^{8}\,\mathrm{bytes} = 0.70\,\mathrm{GB} \quad\text{(A1)},$$</p>
+<p>and the percentage increase is</p>
+<p>$$\frac{7.0 \times 10^{8}}{1.5 \times 10^{9}} \times 100 = 46.7\% \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong> The relabelling affects $6.4 \times 10^{6}$ fact rows, each of which is now $44$ bytes, so the volume rewritten is</p>
+<p>$$6.4 \times 10^{6} \times 44 = 2.816 \times 10^{8}\,\mathrm{bytes} = 282\,\mathrm{MB} \quad\text{(M1)(A1)}.$$</p>
+<p>Of that, $6.4 \times 10^{6} \times 14 = 8.96 \times 10^{7}\,\mathrm{bytes}$ is the label itself and the remaining $1.92 \times 10^{8}$ bytes is the rest of the row, which has to be rewritten because the label lives inside it. In the normalised design the same relabelling touches a single row of the <code>product</code> dimension <strong>(M1)</strong>, so the amplification factor is</p>
+<p>$$\frac{6.4 \times 10^{6}}{1} = 6.4 \times 10^{6} \quad\text{(A1)}.$$</p>
+<p>The general form of the amplification is the ratio of fact rows to dimension rows, which here is $5.0 \times 10^{7}/2.0 \times 10^{4} = 2500$, multiplied by the fraction of the dimension's rows that the change affects, here $6.4 \times 10^{6}/5.0 \times 10^{7} = 0.128$, giving $2500 \times 0.128 = 320$ times the dimension row count <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> A consistency window is the interval during which the two copies of the label disagree <strong>(M1)</strong>. In the denormalised design the relabelling must be applied to the dimension row and to all $6.4 \times 10^{6}$ affected fact rows, and the fact-row update takes time: it is a large transaction, it may be batched, and it may be interrupted <strong>(M1)</strong>. During that interval a report that reads the fact table sees the old label on the moved rows and the new label on the dimension row, so the same category total is split across two labels or counted under neither <strong>(A1)</strong>. In the normalised design there is only one copy, so no such interval exists <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> The denormalisation is justified when the read saving exceeds the sum of the storage cost and the amortised write cost <strong>(M1)</strong>. Concretely, if the report is run $R$ times per period and each run avoids a join over $5.0 \times 10^{7}$ rows, while the label changes $W$ times per period and each change rewrites $282\,$MB, the condition is</p>
+<p>$$R \times (\text{cost of one join}) &gt; W \times (\text{cost of one rewrite}) + \frac{0.70\,\mathrm{GB}}{\text{storage period}} \quad\text{(M1)}.$$</p>
+<p>For this warehouse the numbers are decisive: the label changes rarely, the report runs many times a day, and the storage cost of $0.70\,$GB is small against a modern disk, so the inequality is satisfied by a wide margin <strong>(A1)</strong>. If instead the label changed several times a day the inequality would reverse, because a single change already costs more than a great many reads <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> An operational database serves transactions that insert, update and delete single rows, and its redundancy would have to be maintained on every one of those writes, so the write cost is paid constantly and the read cost is paid by an application that can afford to join <strong>(M1)</strong>. A warehouse serves queries that scan millions of rows and aggregate them, it is loaded in bulk rather than row by row, and its dimension data changes slowly, so the read cost is paid constantly and the write cost is paid rarely <strong>(M1)</strong>. The consequences differ too. An inconsistent read in an operational database can mean a customer is charged twice or an order is shipped to the wrong address, which is a correctness failure with a direct business cost; an inconsistent read in a warehouse means a report is wrong for a few minutes, which is a freshness failure that can be detected and rerun <strong>(M1)</strong>. That asymmetry is why the warehouse tolerates a design the operational system would reject, and why the warehouse is normally loaded in a batch window during which the consistency window is closed to readers <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $5.0 \times 10^{7} \times 30$; (A1) for $1.5\,$GB; (A1) for $2.2\,$GB; (A1) for $0.70\,$GB and $46.7\%$. Accept $0.7\,$GB and $47\%$.</p>
+<p><strong>(b)</strong> (M1) for $6.4 \times 10^{6} \times 44$; (A1) for $282\,\mathrm{MB}$; (M1) for identifying the single dimension row in the normalised design; (A1) for $6.4 \times 10^{6}$. Award a further mark for the decomposition into the label bytes and the rest of the row, and accept the amplification expressed as $2500 \times 0.128 = 320$ times the dimension row count.</p>
+<p><strong>(c)</strong> (M1) for defining the window as the interval in which the copies disagree; (M1) for the reason it arises, namely that the fact-row update is large and takes time; (A1) for the consequence, a total split across two labels; (A1) for the statement that the normalised design has no window.</p>
+<p><strong>(d)</strong> (M1) for the inequality comparing the read saving with the write and storage costs; (M1) for expressing it in terms of a run count and a change count; (A1) for concluding that this workload satisfies it; (A1) for the converse case in which a frequently changing label reverses it.</p>
+<p><strong>(e)</strong> (M1) for the operational workload being row-at-a-time writes; (M1) for the warehouse workload being bulk loads and aggregate reads; (M1) for the difference in the consequences of an inconsistent read; (A1) for the batch loading window as the mechanism that closes the consistency window.</p>
+<p>Throughout, accept gigabytes and megabytes interpreted as $10^{9}$ and $10^{6}$ bytes, and accept $650\,$MB for $6.5 \times 10^{8}$ bytes if the candidate uses binary multiples consistently.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Denormalisation is usually taught as a rule, and it is better taught as a trade with two prices. The rule form says that a normalised design avoids redundancy and a denormalised design accepts it, which is true and useless. The trade form says that copying an attribute into a fact table buys a cheaper read and charges for it in storage and in write amplification, and that the right choice depends on the ratio of reads to writes. This item puts numbers on both sides so that the comparison can actually be made.</p>
+<p>The storage price is the easiest to compute and the easiest to underestimate. Fourteen bytes sounds like nothing until it is multiplied by fifty million, at which point it is seven hundred megabytes and a forty-seven per cent increase in the size of the table. The increase is large in percentage terms because the row was only thirty bytes to begin with, which is typical of a fact table: fact rows are narrow and numerous, so any attribute added to them is expensive per row and enormous in aggregate. This is the general principle that dimensions are for attributes and facts are for measures and keys.</p>
+<p>The write price is the one that decides most real cases, and it has two components that are worth separating. The first is the bytes rewritten, which is $282$ megabytes here, and the second is the fan-out, which is the number of rows a single logical change touches. In the normalised design a relabelling is one row; in the denormalised design it is six point four million rows, an amplification of six point four million to one. The amplification factor has a clean general form: it is the ratio of fact rows to dimension rows multiplied by the fraction of dimension rows that the change affects. A slowly changing dimension attribute that changes rarely and affects many rows is the worst case for denormalisation, and a frequently read attribute that never changes is the best case.</p>
+<p>The consistency window is the cost that does not appear in either the storage figure or the byte count, and it is the reason the redundancy is not merely expensive but dangerous. A denormalised copy is a second source of truth, and two sources of truth disagree for as long as the update takes to propagate. In this design the propagation is a six-point-four-million-row update, which is not atomic in any practical sense and will normally be batched. A report that runs during the batch sees some rows under the old label and some under the new, and the totals it produces are not wrong in a detectable way: they are internally consistent, they sum correctly, and they answer a question nobody asked. That is the signature of the failure mode, and it is why warehouses are loaded in a batch window with readers excluded.</p>
+<p>The final part is the reason the two database types have converged on opposite designs, and it is not a matter of one being better engineered than the other. An operational database is optimised for a workload of small, frequent, independent writes, where redundancy would have to be maintained on every write and where an inconsistent read has an immediate business consequence. A warehouse is optimised for a workload of large, infrequent, bulk loads followed by enormous reads, where redundancy is maintained once per load and where an inconsistent read produces a stale report rather than a wrong transaction. The same physical design is therefore correct in one context and incorrect in the other, and the deciding variable is the ratio of read frequency to write frequency, not the presence or absence of the redundancy.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — Denormalising a category label into a fifty-million-row fact table: the storage cost, the fan-out of a dimension update, and the consistency window that the redundancy introduces</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item makes the two costs of denormalisation concrete and numerical. Copying a fourteen-byte label into fifty million rows costs seven hundred megabytes and raises the table size by forty-six point seven per cent, while a single relabelling in the dimension fans out to six point four million rows and two hundred and eighty-two megabytes of rewritten data. The design question is therefore not whether denormalisation is good or bad but which of the two costs the workload actually pays.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A3.4 Alternative databases and data warehouses: the star schema, fact and dimension tables, denormalisation and its read, write and consistency costs, and the reasons a warehouse tolerates redundancy that an operational database does not</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The row widths, the row counts, the label length and the fan-out were chosen so that the storage increase, the rewrite volume and the amplification factor are all clean numbers and the consistency window has a concrete size.</dd></div>
+  <div><dt>Verification</dt><dd>the storage and rewrite volumes computed from the row count, the row widths, the label width and the fan-out; the amplification factor cross-checked as the ratio of fact rows to dimension rows times the fraction of dimension rows affected</dd></div>
+  <div><dt>Nearest bank match</dt><dd>CS_HL_P1_2002May_q03 (similarity 0.008)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL4.1-001 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

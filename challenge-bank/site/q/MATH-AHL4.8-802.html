@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL4.8-802 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>SL 4.8 Recovering the two parameters of a binomial distribution from its mean and variance, and using the relationship between them to reject an impossible pair</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL4.8-802</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL4.8-802" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL4.8-802">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 4: Statistics and probability</span><span class="chip chip-key">SL 4.8 (binomial distribution: its mean and variance)</span><span class="chip">P2 · Section A</span><span class="chip">12 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Find</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar chart of the binomial distribution with n equals 16 and p equals 0.3"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="64" y="242.991" width="24.9412" height="3.00853" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="76.4706" y="261" text-anchor="middle" font-size="8" fill="#334155">0</text><rect x="96.9412" y="225.37" width="24.9412" height="20.6299" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="109.412" y="261" text-anchor="middle" font-size="8" fill="#334155">1</text><rect x="129.882" y="179.689" width="24.9412" height="66.3105" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="142.353" y="261" text-anchor="middle" font-size="8" fill="#334155">2</text><rect x="162.824" y="113.379" width="24.9412" height="132.621" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="175.294" y="261" text-anchor="middle" font-size="8" fill="#334155">3</text><rect x="195.765" y="61.2778" width="24.9412" height="184.722" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="208.235" y="261" text-anchor="middle" font-size="8" fill="#334155">4</text><rect x="228.706" y="56" width="24.9412" height="190" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="241.176" y="261" text-anchor="middle" font-size="8" fill="#334155">5</text><rect x="261.647" y="96.7143" width="24.9412" height="149.286" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="274.118" y="261" text-anchor="middle" font-size="8" fill="#334155">6</text><rect x="294.588" y="154.601" width="24.9412" height="91.3994" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="307.059" y="261" text-anchor="middle" font-size="8" fill="#334155">7</text><rect x="327.529" y="201.932" width="24.9412" height="44.0676" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="340" y="261" text-anchor="middle" font-size="8" fill="#334155">8</text><rect x="360.471" y="229.212" width="24.9412" height="16.7876" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="372.941" y="261" text-anchor="middle" font-size="8" fill="#334155">9</text><rect x="393.412" y="240.964" width="24.9412" height="5.03629" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="405.882" y="261" text-anchor="middle" font-size="8" fill="#334155">10</text><rect x="426.353" y="244.823" width="24.9412" height="1.17732" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="438.824" y="261" text-anchor="middle" font-size="8" fill="#334155">11</text><rect x="459.294" y="245.79" width="24.9412" height="0.210235" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="471.765" y="261" text-anchor="middle" font-size="8" fill="#334155">12</text><rect x="492.235" y="245.972" width="24.9412" height="0.0277233" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="504.706" y="261" text-anchor="middle" font-size="8" fill="#334155">13</text><rect x="525.176" y="245.997" width="24.9412" height="0.00254602" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="537.647" y="261" text-anchor="middle" font-size="8" fill="#334155">14</text><rect x="558.118" y="246" width="24.9412" height="0.000145487" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="570.588" y="261" text-anchor="middle" font-size="8" fill="#334155">15</text><rect x="591.059" y="246" width="24.9412" height="3.89696e-06" fill="#dbeafe" stroke="#2563eb" stroke-width="1" rx="2"/><text x="603.529" y="261" text-anchor="middle" font-size="8" fill="#334155">16</text><line x1="60" y1="246" x2="620" y2="246" stroke="#1e293b" stroke-width="1.4"/><text x="340" y="280" text-anchor="middle" font-size="10.5" fill="#334155">number of successes k, with n = 16 and p = 0.3</text><text x="340" y="46" text-anchor="middle" font-size="10.5" fill="#334155">P(X = k)</text></g></svg><figcaption>The binomial distribution recovered in part (a).</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A random variable $X$ is known to follow a binomial distribution $\mathrm{B}(n, p)$. An experiment records a mean of $4.8$ and a variance of $3.36$ for $X$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that $p = 0.3$ and $n = 16$, stating the two formulae you use.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Using the parameters found in part (a), calculate $\mathrm{P}(X = 5)$.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Using the same parameters, find the probability that $X$ lies between $3$ and $6$ inclusive, that is $\mathrm{P}(3 \le X \le 6)$.</p> <em>(Find)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>A second experiment reports a mean of $4.8$ and a variance of $4.8$ for a binomial variable. Explain why these two numbers cannot both be correct for any binomial distribution with $p &gt; 0$.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 12 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="12" data-ai-ref="MATH-AHL4.8-802">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A random variable $X$ is known to follow a binomial distribution $\mathrm{B}(n, p)$. An experiment records a mean of $4.8$ and a variance of $3.36$ for $X$.
+
+(a) Show that $p = 0.3$ and $n = 16$, stating the two formulae you use. [3 marks] (Show that)
+(b) Using the parameters found in part (a), calculate $\mathrm{P}(X = 5)$. [3 marks] (Calculate)
+(c) Using the same parameters, find the probability that $X$ lies between $3$ and $6$ inclusive, that is $\mathrm{P}(3 \le X \le 6)$. [3 marks] (Find)
+(d) A second experiment reports a mean of $4.8$ and a variance of $4.8$ for a binomial variable. Explain why these two numbers cannot both be correct for any binomial distribution with $p &gt; 0$. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> For a binomial variable $\mathrm{E}(X) = np$ and $\mathrm{Var}(X) = np(1 - p)$ (A1). Dividing, $\frac{\mathrm{Var}(X)}{\mathrm{E}(X)} = 1 - p = q$, so $q = 3.36 \div 4.8 = 0.7$ and $p = 0.3$ (M1)(A1). Then $n = \frac{\mathrm{E}(X)}{p} = 4.8 \div 0.3 = 16$.</p>
+<p><strong>(b)</strong> $\mathrm{P}(X = 5) = \binom{16}{5}(0.3)^{5}(0.7)^{11}$ (M1) $= 0.209878$ (A1), that is $0.21$ to three significant figures (A1).</p>
+<p><strong>(c)</strong> $\mathrm{P}(3 \le X \le 6) = \sum_{k=3}^{6}\binom{16}{k}(0.3)^{k}(0.7)^{16-k}$ (M1), which evaluates to $0.725327$ (A1), or $0.725$ to three significant figures (A1).</p>
+<p>A useful check on (c): the distribution has mean $4.8$ and standard deviation $1.833$, so the interval from $3$ to $6$ covers roughly the mean plus or minus one standard deviation and a probability of about two thirds is exactly the right order of magnitude. A candidate whose answer is $0.02$ or $0.98$ should suspect a slipped index before submitting.</p>
+<p><strong>(d)</strong> For any binomial distribution $\mathrm{Var}(X) = np(1-p) = (1-p)\,\mathrm{E}(X)$, so the variance is strictly smaller than the mean whenever $p &gt; 0$ (M1). Equal mean and variance would force $1 - p = 1$, that is $p = 0$ (A1), and then the mean $np$ would be $0$ as well, not $4.8$: no binomial distribution with $p &gt; 0$ has equal mean and variance, so the two reported numbers are inconsistent (A1).</p>
+<p>The second pair is not, however, impossible for *every* model. A Poisson distribution has $\mathrm{Var}(X) = \mathrm{E}(X)$ by definition, so a reported mean and variance of $4.8$ each is perfectly consistent with $\mathrm{Po}( 4.8)$. The correct conclusion is therefore narrower than 'the data are wrong': the data rule out a binomial distribution with $p &gt; 0$, and they point at a different model instead. Making that distinction rather than reaching for 'impossible' is precisely what part (d) is testing, and it is the reason the mark scheme reserves its last mark for it.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the first mark is for quoting both moment formulae. The division step is the discriminating one; a candidate who tries to solve the two equations by substitution in another order earns the marks if the algebra is correct.</p>
+<p>In (b) and (c) allow the use of the binomial cumulative distribution function on a calculator, but require the substitution to be written down for the method mark. In (c) condone a candidate who computes $F(6) - F(2)$; do not condone $F(6) - F(3)$, which omits the outcome $X = 3$ and is a genuine error rather than a slip.</p>
+<p>If a candidate has mis-recovered $n$ or $p$ in (a), apply follow-through throughout: mark (b) and (c) on the parameters they actually used, provided the method is sound, and say so on the script so that the candidate can see where the loss occurred. A candidate who uses $n = 16$ and $p = 0.3$ but computes $\mathrm{P}(X = 5)$ as $\binom{16}{5}p^{5}q^{11}$ with $q = 0.3$ has made a fresh error and earns no accuracy mark.</p>
+<p>In (d) the argument must reach p = 0. A candidate who says only that the variance 'should be smaller' earns one mark. Note that a Poisson distribution does have equal mean and variance, and credit a candidate who observes that the reported pair would be plausible for a different model.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The mean and the variance of a binomial are $np$ and $np(1-p)$, and that pair of formulae is a two-way street. Their ratio is $\frac{np(1-p)}{np} = 1 - p$: the mean cancels and the parameter $q$ falls out directly, with $n$ never involved. Once $p$ is known, $n = \frac{\mathrm{E}(X)}{p}$ finishes the job. Reading the formulae in this direction is the whole item.</p>
+<p>The ratio is also a diagnostic, which is what part (d) is for. Because $\mathrm{Var}(X) = (1-p)\,\mathrm{E}(X)$ with $0 &lt; 1 - p &lt; 1$, the variance of a binomial is always strictly less than its mean. A reported variance equal to the mean therefore cannot come from a binomial at all — it is the signature of a Poisson distribution, where the two are equal by construction. Recognising which model a pair of moments is compatible with is a skill the forwards direction of the formulae never exercises.</p>
+<p>One caution the item also teaches: the recovered $n$ must be a whole number. Had the data given, say, a mean of $4.8$ and a variance of $3.00$, the ratio would give $q = 0.625$ and $n = 12.8$, and the honest conclusion would be that the data are not binomial at all.</p>
+<p>That integrality check is a genuine diagnostic and it is rarely taught. Experimental moments are noisy: a sample mean and a sample variance computed from data will almost never divide to give a clean $q$, and will almost never give a whole number for $n$. When the numbers in a question do come out clean, as they do here, that is a signal that the data were constructed from a binomial distribution rather than measured from one — and the candidate's job is to recover which.</p>
+<p>The inequality $\mathrm{Var}(X) &lt; \mathrm{E}(X)$ also has a probabilistic reading worth stating. The ratio of the variance to the mean is $1 - p$, the probability of failure on a single trial. As $p$ approaches $1$ the distribution tightens towards the single outcome $X = n$ and the variance shrinks towards zero, while the mean stays near $n$; as $p$ approaches $0$ the ratio approaches $1$ and the two moments converge. The whole family is squeezed between those two limits, which is why a variance equal to the mean sits outside it.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 4: Statistics and probability — SL 4.8 Recovering the two parameters of a binomial distribution from its mean and variance, and using the relationship between them to reject an impossible pair</dd></div>
+  <div><dt>Challenge lever</dt><dd>Normally n and p are given and the moments are asked for. Here the moments are given and the parameters must be recovered from two simultaneous equations, and the ratio of the variance to the mean gives q directly. The same ratio then serves as a consistency test that rejects a second reported data set.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 4.8 (binomial distribution: its mean and variance)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>The recovered parameters were substituted back into both moment formulae, and the probabilities were recomputed by summing the exact rational expansion of (q + p)^16 term by term rather than by the binomial formula.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2008May_TZ2_q04 (similarity 0.022)</dd></div>
+  <div><dt>Nearest item here</dt><dd>no shared 5-grams with any other question here (similarity 0.0)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

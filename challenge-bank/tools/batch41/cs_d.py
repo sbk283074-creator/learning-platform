@@ -687,7 +687,7 @@ def it_lossy_decomposition():
                             "form decomposition, when joining them back turns "
                             "two rows into four, two of which are fabricated.",
         },
-        command_terms=["Identify", "Show that", "Construct", "Explain"],
+        command_terms=["Determine", "Show that", "Construct", "Explain"],
         figure=L.figures(
             "lossy-decomposition", fig(),
             "The original relation and the two relations produced by splitting "
@@ -707,8 +707,8 @@ def it_lossy_decomposition():
             "its own relation."
         ),
         parts=[
-            {"label": "a", "marks": 4, "command_term": "Identify",
-             "text": "Identify the candidate key of Session, and show that the "
+            {"label": "a", "marks": 4, "command_term": "Determine",
+             "text": "Determine the candidate key of Session, and show that the "
                      "relation is in neither second nor third normal form, "
                      "naming the type of dependency that fails in each case."},
             {"label": "b", "marks": 4, "command_term": "Show that",
@@ -1477,7 +1477,7 @@ def it_join_fanout():
                             "against them also total $" +
                             L.pl(float(pay_sum), 4) + "$.",
         },
-        command_terms=["State", "Write", "Determine", "Explain"],
+        command_terms=["Determine", "Construct", "Determine", "Explain"],
         figure=L.figures(
             "join-fanout", fig(),
             "The two tables and the one-to-many relationship between them. "
@@ -1494,12 +1494,12 @@ def it_join_fanout():
             "O.OrderID = P.OrderID;\\n```"
         ),
         parts=[
-            {"label": "a", "marks": 4, "command_term": "State",
-             "text": "State the value the query returns, and explain why it is "
-                     "not the total value of the orders, referring to the "
-                     "number of rows the join produces for each order."},
-            {"label": "b", "marks": 4, "command_term": "Write",
-             "text": "Write a query that returns the correct total of $" +
+            {"label": "a", "marks": 4, "command_term": "Determine",
+             "text": "Determine the value the query returns, and explain why "
+                     "it is not the total value of the orders, referring to "
+                     "the number of rows the join produces for each order."},
+            {"label": "b", "marks": 4, "command_term": "Construct",
+             "text": "Construct a query that returns the correct total of $" +
                      L.pl(float(true_sum), 4) + "$, and explain why your "
                      "version is not affected by the repetition."},
             {"label": "c", "marks": 4, "command_term": "Determine",

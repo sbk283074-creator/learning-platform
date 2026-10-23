@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-B2.3-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A forward iteration that deletes matching elements skips the element that shifts into the vacated position, so adjacent matches survive</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-B2.3-901</p>
+<button type="button" class="q-done-page" data-qid="CS-B2.3-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-B2.3-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: Computational thinking and problem-solving</span><span class="chip chip-key">B2.3 Programming constructs (iteration over a collection, and the effect of modifying the collection being iterated over)</span><span class="chip">P1 · Section B</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Describe</span><span class="chip">Determine</span><span class="chip">Construct</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rows of ten boxes holding the values 5, 5, 3, 5, 5, 7, 5, 5, 9, 11. In the lower row three boxes have been marked as skipped, with an arrow showing the index moving past them."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="20" y="24" text-anchor="start" font-size="10.5" fill="#334155">original, indices 0 to 9</text><rect x="20" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="40" y="56" text-anchor="middle" font-size="12" fill="#334155">5</text><text x="40" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">0</text><rect x="64" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="84" y="56" text-anchor="middle" font-size="12" fill="#334155">5</text><text x="84" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">1</text><rect x="108" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="128" y="56" text-anchor="middle" font-size="12" fill="#334155">3</text><text x="128" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">2</text><rect x="152" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="172" y="56" text-anchor="middle" font-size="12" fill="#334155">5</text><text x="172" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">3</text><rect x="196" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="216" y="56" text-anchor="middle" font-size="12" fill="#334155">5</text><text x="216" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">4</text><rect x="240" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="260" y="56" text-anchor="middle" font-size="12" fill="#334155">7</text><text x="260" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">5</text><rect x="284" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="304" y="56" text-anchor="middle" font-size="12" fill="#334155">5</text><text x="304" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">6</text><rect x="328" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="348" y="56" text-anchor="middle" font-size="12" fill="#334155">5</text><text x="348" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">7</text><rect x="372" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="392" y="56" text-anchor="middle" font-size="12" fill="#334155">9</text><text x="392" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">8</text><rect x="416" y="34" width="40" height="34" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="436" y="56" text-anchor="middle" font-size="12" fill="#334155">11</text><text x="436" y="80" text-anchor="middle" font-size="9" fill="#94a3b8">9</text><text x="20" y="112" text-anchor="start" font-size="10.5" fill="#b91c1c">after the forward loop, three 5s remain</text><rect x="20" y="122" width="40" height="34" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" rx="2"/><text x="40" y="144" text-anchor="middle" font-size="12" fill="#b91c1c">5</text><text x="40" y="166" text-anchor="middle" font-size="8.5" fill="#b91c1c">survivor</text><rect x="64" y="122" width="40" height="34" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="84" y="144" text-anchor="middle" font-size="12" fill="#166534">3</text><rect x="108" y="122" width="40" height="34" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" rx="2"/><text x="128" y="144" text-anchor="middle" font-size="12" fill="#b91c1c">5</text><text x="128" y="166" text-anchor="middle" font-size="8.5" fill="#b91c1c">survivor</text><rect x="152" y="122" width="40" height="34" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="172" y="144" text-anchor="middle" font-size="12" fill="#166534">7</text><rect x="196" y="122" width="40" height="34" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" rx="2"/><text x="216" y="144" text-anchor="middle" font-size="12" fill="#b91c1c">5</text><text x="216" y="166" text-anchor="middle" font-size="8.5" fill="#b91c1c">survivor</text><rect x="240" y="122" width="40" height="34" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="260" y="144" text-anchor="middle" font-size="12" fill="#166534">9</text><rect x="284" y="122" width="40" height="34" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="304" y="144" text-anchor="middle" font-size="12" fill="#166534">11</text><line x1="20" y1="186" x2="240" y2="186" stroke="#cbd5e1" stroke-width="1"/><text x="20" y="208" text-anchor="start" font-size="10" fill="#475569">the index advances past the element that shifted into the vacated slot</text><polygon points="86,196 78,190 78,202" fill="#dc2626"/><text x="132" y="212" text-anchor="start" font-size="10" fill="#b91c1c">index jumps 0 to 1 while the second 5 moves into slot 0</text><text x="20" y="236" text-anchor="start" font-size="10" fill="#166534">the backward loop leaves 3, 7, 9, 11</text></g></svg><figcaption>The same list before and after the defective forward loop. The elements that survive are exactly the ones that shifted into a position the loop had already passed.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A program stores the list</p>
+<p>$$[5, 5, 3, 5, 5, 7, 5, 5, 9, 11]$$</p>
+<p>and is required to remove every element equal to $5$, leaving the other elements in their original order.</p>
+<p>A developer writes the following loop, where <code>delete</code> removes the element at the given index and shifts every later element one place to the left, and <code>length</code> is evaluated afresh each time it is called:</p>
+<pre><code>i = 0
+while i is less than length(list) do
+    if list[i] equals 5 then
+        delete(list, i)
+    end if
+    i = i + 1
+end while
+</code></pre>
+<p>The figure shows the list before the loop and the list after it.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Describe the execution of the loop on the given list. State the contents of the list when the loop terminates, the number of elements deleted, and the number of elements equal to $5$ that remain.</p> <em>(Describe)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the sum of the elements of the list after the loop, and compare it with the sum the specification requires.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Construct a corrected version of the loop that iterates from the last index down to the first, and trace it on the same list to show that it meets the specification.</p> <em>(Construct)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why the defect does not appear on a list in which no two elements equal to $5$ are adjacent, and state the property of the test data that allowed the defect to pass unnoticed.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="14" data-ai-ref="CS-B2.3-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A program stores the list
+
+$$[5, 5, 3, 5, 5, 7, 5, 5, 9, 11]$$
+
+and is required to remove every element equal to $5$, leaving the other elements in their original order.
+
+A developer writes the following loop, where `delete` removes the element at the given index and shifts every later element one place to the left, and `length` is evaluated afresh each time it is called:
+
+```
+i = 0
+while i is less than length(list) do
+    if list[i] equals 5 then
+        delete(list, i)
+    end if
+    i = i + 1
+end while
+```
+
+The figure shows the list before the loop and the list after it.
+
+(a) Describe the execution of the loop on the given list. State the contents of the list when the loop terminates, the number of elements deleted, and the number of elements equal to $5$ that remain. [4 marks] (Describe)
+(b) Determine the sum of the elements of the list after the loop, and compare it with the sum the specification requires. [3 marks] (Determine)
+(c) Construct a corrected version of the loop that iterates from the last index down to the first, and trace it on the same list to show that it meets the specification. [4 marks] (Construct)
+(d) Explain why the defect does not appear on a list in which no two elements equal to $5$ are adjacent, and state the property of the test data that allowed the defect to pass unnoticed. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The index advances after every iteration, including the iterations that delete. Tracing:</p>
+<p>| i | list before | action | list after |<br>|---|---|---|---|<br>| 0 | 5 5 3 5 5 7 5 5 9 11 | delete at 0 | 5 3 5 5 7 5 5 9 11 |<br>| 1 | 5 3 5 5 7 5 5 9 11 | no match | unchanged |<br>| 2 | 5 3 5 5 7 5 5 9 11 | delete at 2 | 5 3 5 7 5 5 9 11 |<br>| 3 | 5 3 5 7 5 5 9 11 | no match | unchanged |<br>| 4 | 5 3 5 7 5 5 9 11 | delete at 4 | 5 3 5 7 5 9 11 |<br>| 5, 6 | 5 3 5 7 5 9 11 | no match | unchanged |</p>
+<p>The loop terminates with the list $[5, 3, 5, 7, 5, 9, 11]$ <strong>(M1)</strong>, three elements deleted <strong>(A1)</strong> and three elements equal to $5$ remaining <strong>(A1)</strong>. The specification requires six deletions and none remaining, so the loop fails <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> The sum after the loop is $5 + 3 + 5 + 7 + 5 + 9 + 11 = 45$ <strong>(M1)</strong>. The specification requires the sum of the elements that are not $5$, which is $3 + 7 + 9 + 11 = 30$ <strong>(A1)</strong>, so the result is too large by $15$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> Iterating downwards removes the dependency on the shift:</p>
+<pre><code>i = length(list) - 1
+while i is greater than or equal to 0 do
+    if list[i] equals 5 then
+        delete(list, i)
+    end if
+    i = i - 1
+end while
+</code></pre>
+<p>Deleting at index $i$ shifts only elements after $i$, and those have already been visited <strong>(M1)</strong>. Tracing on the same list: indices 9 and 8 do not match, index 7 deletes leaving $[5, 5, 3, 5, 5, 7, 5, 9, 11]$, index 6 deletes leaving $[5, 5, 3, 5, 5, 7, 9, 11]$, index 5 does not match, index 4 deletes leaving $[5, 5, 3, 5, 7, 9, 11]$, index 3 deletes leaving $[5, 5, 3, 7, 9, 11]$, index 2 does not match, index 1 deletes leaving $[5, 3, 7, 9, 11]$ and index 0 deletes leaving $[3, 7, 9, 11]$ <strong>(A1)</strong>. Six deletions, no $5$ remaining, sum $30$ <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> When no two matching elements are adjacent, the element that shifts into the vacated position never matches, so skipping it costs nothing <strong>(M1)</strong>. The property of the test data is that it contained no run of two or more matching elements, which is precisely the input class that exercises the defect <strong>(A1)</strong>. The test data was not wrong, it was unrepresentative: it covered the case the developer thought about and not the case the code depends on <strong>(A1)</strong>.</p>
+<p>A second observation is worth making about the shape of the defect. The loop deletes exactly one element from each run of matching elements, so the number that survives is the number of runs rather than the number of matches. In this list there are three runs of two, and three elements survive; had the list contained a run of four, one element would have survived from that run as well. That regularity is a useful diagnostic, because it means a candidate who suspects the defect can predict the output from the run structure of the input without tracing the loop at all, and can then use the trace to confirm the prediction.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the final list; (A1) for three deletions; (A1) for three remaining; (A1) for stating that the specification requires six and none. Award the trace marks on the basis of the final state and the counts, not on the completeness of the table. A candidate who produces $[3, 5, 7, 5, 9, 11]$ has made a different indexing error and should be marked on their own trace.</p>
+<p><strong>(b)</strong> (M1) for $45$; (A1) for $30$; (A1) for the difference of $15$. Accept an answer that gives the two sums without the difference.</p>
+<p><strong>(c)</strong> (M1) for the corrected loop structure, including starting at the last index and decrementing; (A1) for the trace ending at $[3, 7, 9, 11]$; (A1) for the counts and the sum. Accept an alternative correct construction, such as building a new list of the elements to keep, provided it is traced correctly. Do not accept a loop that deletes and then does not change the index, without the downward iteration, unless the candidate explains why that also works.</p>
+<p><strong>(d)</strong> (M1) for the adjacency observation; (A1) for naming the absence of runs in the test data; (A1) for the comment on representativeness. A candidate who says only that the test data was too small earns the first mark.</p>
+<p>Accept a corrected loop written in any of the three standard idioms: iterating downwards by index, building a new list of the elements to keep, or deleting and not advancing the index. The third is correct only if the candidate states that the index is deliberately left unchanged after a deletion, and a candidate who writes it without that explanation should be asked what happens to the element that shifts into the vacated position.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The defect is a single line: <code>i = i + 1</code> executes on every iteration, including the ones that delete. Deleting at index $i$ moves the element that was at $i+1$ into position $i$, and then the increment moves the loop's attention to $i+1$, which now holds what used to be at $i+2$. The element that moved into the vacated slot is never examined.</p>
+<p>That is invisible unless two matching elements are adjacent. With the list $[5, 3, 5, 7, 5, 9]$ the loop deletes at index 0, moves to index 1 which now holds $3$, and never revisits the $5$ that shifted into index 0. The result happens to be correct anyway, because the shifted element did not match. The defect only produces a wrong answer when the shifted element does match, and in this list that happens three times, at the three runs of two $5$s, which is why three survive.</p>
+<p>Iterating downwards fixes it because deletion shifts elements to the left, and everything to the left of the deletion point keeps its index. When the loop is at index $i$ and deletes, the elements it has yet to visit are all at indices below $i$, and none of them has moved. The decrement then moves to $i-1$, which still holds the same value it held before the deletion. This is why the backwards loop is the standard idiom for removal by index, and it is worth noticing that it works for exactly the same reason the forward loop fails.</p>
+<p>The broader lesson is about test data rather than about loops. The developer's tests passed because the test data had no adjacent matches, and the code was correct on all of it. The input class that exposes the defect is precisely the class the tests did not contain, and no amount of re-running the same tests would have found it. The property that matters is not the size of the test set but whether it contains the boundary structure the algorithm depends on, which here is runs of matching elements.</p>
+<p>It is worth adding that the same reasoning applies to the corrected loop. Iterating downwards is correct on every input, not only on the inputs with adjacent matches, and the reason is structural rather than statistical: the decrement moves the cursor away from the elements that a deletion shifts, so no element can move across the cursor. That is the property a candidate should look for when judging whether a loop that mutates a collection is safe, and it is checkable by reading the code rather than by testing it.</p>
+<p>The same defect appears under other names: removing items from a list while a for-each loop walks it, filtering a dictionary in place while iterating its keys, and compacting an array while a cursor advances. In each case the structure is identical, a cursor and a mutating operation acting on the same collection, and the fix is either to move the cursor against the direction of the shift or to separate the walk from the mutation.</p>
+<p>A second correct construction is worth mentioning because it is the one most languages encourage. Building a new list that contains only the elements to keep avoids the index arithmetic entirely, at the cost of an allocation, and it is the idiom a candidate is most likely to produce. A candidate who offers it should be required to state what happens to the original list, since the specification requires the original to be modified in place.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: Computational thinking and problem-solving — A forward iteration that deletes matching elements skips the element that shifts into the vacated position, so adjacent matches survive</dd></div>
+  <div><dt>Challenge lever</dt><dd>The loop is correct on any list with no two matching elements adjacent, which is what the developer&#x27;s test data looked like. The defect appears only when two targets are neighbours, and then it removes exactly one of each run rather than all of it. The candidate has to trace the index rather than the values, and the item supplies the list precisely so that the trace is short enough to do by hand and long enough that guessing the answer is unreliable.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B2.3 Programming constructs (iteration over a collection, and the effect of modifying the collection being iterated over)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The mutation-during-iteration defect is a standard example; the list, the trace and the comparison with the backward loop are written for this item.</dd></div>
+  <div><dt>Verification</dt><dd>the two loops are executed in the item module and their results asserted</dd></div>
+  <div><dt>Nearest bank match</dt><dd>AI-PHY-T3-CHL-01 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B2.4-401 (similarity 0.004)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

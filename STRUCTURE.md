@@ -37,7 +37,7 @@ The hub's nav-card row ("Choose where you want to study") numbers them **01–10
 |---|---|---|---|---|---|
 | 01 | DP Learning hub | `index.html` | `/dp-study-site/` | static HTML + shared widgets | none |
 | 02 | Question Bank | `qbank/` | `/dp-study-site/qbank/` | **React SPA** (pre-built) | **Cloudflare API** + Netlify figures |
-| 03 | Code Mastery | `code/` (hub) + `code/python/index.html` (book) | `/dp-study-site/code/` | platform hub + one self-contained book per track | none |
+| 03 | Code Mastery | `code/` (hub) + one `code/<lang>/index.html` per track | `/dp-study-site/code/` | platform hub + one self-contained book per track | none |
 | 04 | The World's Wife Lab | `Eng learning/index.html` | `/dp-study-site/Eng%20learning/` | single-file app, 504 KB | none |
 | 05 | Challenge Bank | `challenge-bank/site/` | `/dp-study-site/challenge-bank/site/` | **generated static** | Cloudflare (**AI only**) |
 | 06 | BPhO Round 0 | `bpho/` | `/dp-study-site/bpho/` | static SPA, hash-routed | Cloudflare (**AI only**) |
@@ -294,13 +294,30 @@ code/
 │   ├── build.py            ←   python3 build.py [<lang-id>]  →  builds books + hub
 │   │                           (positional, not --lang; no arg = every live track)
 │   ├── languages.json      ←   the registry: every track, its status and its store key
+│   ├── check-standard.py   ←   the structural gate: 55–70 chapters, five layer parts,
+│   │                           capstones, projects, per-chapter depth, and both harnesses
 │   ├── template.html       ←   book shell (incl. the two top-bar links back to the DP site)
 │   ├── hub-template.html   ←   hub shell
 │   └── assets/             ←   style.css + app.js, shared by every book
-├── python/                 ← track 1 (live): chapters/ (40 md) + parts.json + STYLE.md
-│   └── index.html          ←   2.2 MB built book
+├── python/                 ← track 1 (live, 63 ch)  chapters/ + parts.json + STYLE.md + OUTLINE.md
+├── cpp/                    ← track 2 (live, 70 ch)  + tools/verify_examples.py + tools/gen/<NN>/
+├── java/                   ← track 3 (live, 64 ch)  + tools/verify_kotlin.py (the Kotlin module)
+├── javascript/             ← track 4 (live, 3 of 67 ch)  js and ts in one harness
 └── verify/python/          ← runnable reference implementations (TaskForge, StudyHub) + bug log
 ```
+
+**Every track's code is machine-checked, and the checker is part of the track.** A chapter's fenced
+blocks carry a *directive* (`run`, `compile`, `bad`, `sh run`, …) and `tools/verify_examples.py` acts
+on it: a `run` block's stdout is compared byte-for-byte against the `text` fence beneath it, a `bad`
+block must fail in the way the prose claims. Transcripts are **captured** by `tools/gen/<NN>/gen.py`,
+never typed. Each harness carries a `--self-test` whose fixtures must half-pass and half-fail, so a
+harness that has gone blind cannot certify anything.
+
+A track may carry a **second** harness for a second language — Java has one for its Kotlin module,
+and the JavaScript track's single harness dispatches on the fence's language, running `js` blocks
+under Node alone and compiling `ts` blocks first. The two halves are separate criteria in
+`check-standard.py`, because "the Java half is green" and "the Kotlin half is green" are different
+claims.
 
 **Rebuild:** `cd code/_build && python3 build.py` → rewrites every live track's book and the hub.
 Adding a language = add a directory with `chapters/` + `parts.json`, then register it in

@@ -1,4 +1,8 @@
-"""Driver for Batch 42 -- writes data/math-aa-hl/section-a-batch42.json.
+"""Driver for Batch 42 -- writes three data files.
+
+  data/math-aa-hl/section-a-batch42.json        8 items  (Paper 1/2 Section A)
+  data/physics-hl/batch42.json                  6 items  (Paper 2)
+  data/computer-science-hl/batch42.json         4 items  (P1 Section B and P2)
 
 Refuses to write unless every check passes:
   * no id collides with an id already in the bank
@@ -12,6 +16,7 @@ sample point or a label placed outside the plotted box renders as a figure with
 a piece missing, and nothing else in the pipeline looks at it.
 """
 
+import collections
 import json
 import re
 import sys
@@ -25,18 +30,37 @@ sys.path.insert(0, str(ROOT / "tools"))
 import validate as V  # noqa: E402
 import math_g1        # noqa: E402
 import math_g2        # noqa: E402
+import phys_g         # noqa: E402
+import phys_g2        # noqa: E402
+import phys_g3        # noqa: E402
+import cs_e           # noqa: E402
+import cs_e2          # noqa: E402
 
-OUT = ROOT / "data" / "math-aa-hl" / "section-a-batch42.json"
-
-ITEMS = [
-    math_g1.it_ap_equal_sums,
-    math_g1.it_no_consecutive,
-    math_g1.it_reciprocal_cube,
-    math_g1.it_telescoping_bound,
-    math_g2.it_geometric_two_roots,
-    math_g2.it_recurrence_fixed_point,
-    math_g2.it_binomial_two_conditions,
-    math_g2.it_log_exponential_equation,
+WAVES = [
+    ("math-aa-hl", "section-a-batch42.json", [
+        math_g1.it_ap_equal_sums,
+        math_g1.it_no_consecutive,
+        math_g1.it_reciprocal_cube,
+        math_g1.it_telescoping_bound,
+        math_g2.it_geometric_two_roots,
+        math_g2.it_recurrence_fixed_point,
+        math_g2.it_binomial_two_conditions,
+        math_g2.it_log_exponential_equation,
+    ]),
+    ("physics-hl", "batch42.json", [
+        phys_g.it_rel_inelastic,
+        phys_g.it_doppler_asymmetry,
+        phys_g2.it_composite_wall,
+        phys_g2.it_missing_orders,
+        phys_g3.it_fission_from_curve,
+        phys_g3.it_fusion_barrier,
+    ]),
+    ("computer-science-hl", "batch42.json", [
+        cs_e.it_decomposition,
+        cs_e.it_password_storage,
+        cs_e2.it_iterate_mutate,
+        cs_e2.it_deadlock_bound,
+    ]),
 ]
 
 # ---------------------------------------------------------------- figure gate
@@ -80,51 +104,55 @@ def figure_bounds(q):
 
 def main():
     problems = []
-    items = [fn() for fn in ITEMS]
+    seen_all = set()
 
-    seen = set()
-    for q in items:
-        if q["id"] in seen:
-            problems.append("duplicate id inside the batch: %s" % q["id"])
-        seen.add(q["id"])
-        problems.extend(figure_bounds(q))
+    for subject_dir, filename, factories in WAVES:
+        out = ROOT / "data" / subject_dir / filename
+        items = [fn() for fn in factories]
 
-    # Collisions are checked against the rest of the bank only. Ids that come
-    # from this batch's own output file are excluded, so re-running the driver
-    # to correct a batch is idempotent rather than self-blocking.
-    existing = {q["id"] for f, q in V.load()
-                if Path(f).resolve() != OUT.resolve()}
-    for q in items:
-        if q["id"] in existing:
-            problems.append("id already in the bank: %s" % q["id"])
+        for q in items:
+            if q["id"] in seen_all:
+                problems.append("duplicate id inside the batch: %s" % q["id"])
+            seen_all.add(q["id"])
+            problems.extend(figure_bounds(q))
+
+        # Collisions are checked against the rest of the bank only.  Ids that
+        # come from this batch's own output file are excluded, so re-running
+        # the driver to correct a batch is idempotent rather than self-blocking.
+        existing = {q["id"] for f, q in V.load()
+                    if Path(f).resolve() != out.resolve()}
+        for q in items:
+            if q["id"] in existing:
+                problems.append("id already in the bank: %s" % q["id"])
+
+        if problems:
+            continue
+
+        out.write_text(json.dumps({"questions": items}, ensure_ascii=False,
+                                  indent=2) + "\n", encoding="utf-8")
+
+        print("wrote %s" % out.relative_to(ROOT))
+        print("  items      : %d" % len(items))
+        print("  marks      : %d" % sum(q["marks"] for q in items))
+        print("  figures    : %d" % sum(1 for q in items if q.get("figure")))
+        print("  assertions : %d" % sum(len(q["verification"]["assertions"])
+                                        for q in items))
+        print("  difficulty : %s" % dict(sorted(collections.Counter(
+            q["difficulty"] for q in items).items())))
+        print("  papers     : %s" % dict(sorted(collections.Counter(
+            (q["paper"], q["section"]) for q in items).items())))
+        print("  levers     : %s" % dict(collections.Counter(
+            q["difficulty_evidence"]["lever_type"] for q in items)))
+        print("  families   : %s" % dict(collections.Counter(
+            q["provenance"]["source_family"] for q in items)))
+        print("  ids        : %s" % ", ".join(q["id"] for q in items))
+        print()
 
     if problems:
         print("REFUSING TO WRITE:")
         for p in problems:
             print("  " + p)
         raise SystemExit(1)
-
-    OUT.write_text(json.dumps({"questions": items}, ensure_ascii=False, indent=2)
-                   + "\n", encoding="utf-8")
-
-    import collections
-    print("wrote %s" % OUT.relative_to(ROOT))
-    print("  items      : %d" % len(items))
-    print("  marks      : %d" % sum(q["marks"] for q in items))
-    print("  figures    : %d" % sum(1 for q in items if q.get("figure")))
-    print("  assertions : %d" % sum(len(q["verification"]["assertions"])
-                                    for q in items))
-    print("  difficulty : %s" % dict(sorted(collections.Counter(
-        q["difficulty"] for q in items).items())))
-    print("  papers     : %s" % dict(sorted(collections.Counter(
-        (q["paper"], q["section"]) for q in items).items())))
-    print("  topics     : %s" % dict(collections.Counter(
-        q["topic"] for q in items)))
-    print("  levers     : %s" % dict(collections.Counter(
-        q["difficulty_evidence"]["lever_type"] for q in items)))
-    print("  families   : %s" % dict(collections.Counter(
-        q["provenance"]["source_family"] for q in items)))
-    print("  ids        : %s" % ", ".join(q["id"] for q in items))
 
 
 if __name__ == "__main__":

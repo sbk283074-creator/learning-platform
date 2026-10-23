@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-D.4-955 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Induction in a moving conductor: the emf generated across a rod cutting field lines, the current it drives through a load, and the retarding force that the resulting current produces in the same field</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-D.4-955</p>
+<button type="button" class="q-done-page" data-qid="PHYS-D.4-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-D.4-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme D: Fields</span><span class="chip chip-key">D.4 Induction.</span><span class="chip">P1 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Derive</span><span class="chip">Calculate</span><span class="chip">Calculate</span></div>
+<div class="box"><h4>Falling-rod data</h4><p>Two vertical conducting rails are separated by 0.25 m and joined at the top by a resistor of 2.0 ohm. A conducting rod of mass 0.050 kg slides down the rails without friction, staying horizontal and in contact with both rails. The whole apparatus sits in a uniform horizontal magnetic field of 0.80 T directed into the page. The resistor is marked 2.0 ohm with a tolerance of 0.1 ohm, and the rail separation is measured to the nearest millimetre.</p></div>
+<figure><svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A conducting rod sliding down vertical rails through a horizontal magnetic field"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="210" y1="40" x2="210" y2="340" stroke="#334155" stroke-width="3"/><line x1="430" y1="40" x2="430" y2="340" stroke="#334155" stroke-width="3"/><line x1="210" y1="40" x2="260" y2="40" stroke="#334155" stroke-width="2"/><line x1="380" y1="40" x2="430" y2="40" stroke="#334155" stroke-width="2"/><rect x="260" y="26" width="120" height="28" fill="#fef9c3" stroke="#a16207" stroke-width="1.1" rx="2"/><text x="320" y="45" text-anchor="middle" font-size="11" fill="#854d0e">R = 2.0 ohm</text><rect x="210" y="200" width="220" height="12" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.1" rx="2"/><text x="320" y="192" text-anchor="middle" font-size="11" fill="#1e293b">rod, m = 0.050 kg</text><circle cx="250" cy="110" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="246" y1="106" x2="254" y2="114" stroke="#1d4ed8" stroke-width="1.2"/><line x1="246" y1="114" x2="254" y2="106" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="250" cy="160" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="246" y1="156" x2="254" y2="164" stroke="#1d4ed8" stroke-width="1.2"/><line x1="246" y1="164" x2="254" y2="156" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="250" cy="250" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="246" y1="246" x2="254" y2="254" stroke="#1d4ed8" stroke-width="1.2"/><line x1="246" y1="254" x2="254" y2="246" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="250" cy="300" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="246" y1="296" x2="254" y2="304" stroke="#1d4ed8" stroke-width="1.2"/><line x1="246" y1="304" x2="254" y2="296" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="320" cy="110" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="316" y1="106" x2="324" y2="114" stroke="#1d4ed8" stroke-width="1.2"/><line x1="316" y1="114" x2="324" y2="106" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="320" cy="160" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="316" y1="156" x2="324" y2="164" stroke="#1d4ed8" stroke-width="1.2"/><line x1="316" y1="164" x2="324" y2="156" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="320" cy="250" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="316" y1="246" x2="324" y2="254" stroke="#1d4ed8" stroke-width="1.2"/><line x1="316" y1="254" x2="324" y2="246" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="320" cy="300" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="316" y1="296" x2="324" y2="304" stroke="#1d4ed8" stroke-width="1.2"/><line x1="316" y1="304" x2="324" y2="296" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="390" cy="110" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="386" y1="106" x2="394" y2="114" stroke="#1d4ed8" stroke-width="1.2"/><line x1="386" y1="114" x2="394" y2="106" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="390" cy="160" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="386" y1="156" x2="394" y2="164" stroke="#1d4ed8" stroke-width="1.2"/><line x1="386" y1="164" x2="394" y2="156" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="390" cy="250" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="386" y1="246" x2="394" y2="254" stroke="#1d4ed8" stroke-width="1.2"/><line x1="386" y1="254" x2="394" y2="246" stroke="#1d4ed8" stroke-width="1.2"/><circle cx="390" cy="300" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.2"/><line x1="386" y1="296" x2="394" y2="304" stroke="#1d4ed8" stroke-width="1.2"/><line x1="386" y1="304" x2="394" y2="296" stroke="#1d4ed8" stroke-width="1.2"/><text x="320" y="265" text-anchor="middle" font-size="11" fill="#1d4ed8">B = 0.80 T into the page</text><line x1="320" y1="232" x2="320" y2="288" stroke="#dc2626" stroke-width="2"/><polygon points="320,296 313,284 327,284" fill="#dc2626"/><text x="360" y="268" text-anchor="middle" font-size="13" fill="#b91c1c" font-style="italic">v</text><line x1="210" y1="360" x2="430" y2="360" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/><line x1="210" y1="352" x2="210" y2="368" stroke="#64748b" stroke-width="1"/><line x1="430" y1="352" x2="430" y2="368" stroke="#64748b" stroke-width="1"/><text x="320" y="384" text-anchor="middle" font-size="11" fill="#475569">rail separation L = 0.25 m</text></g></svg><figcaption>The apparatus. The rails are vertical, the magnetic field is horizontal and into the page, and the resistor completes the circuit across the top. The rod is released from rest and slides down.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The rod is released from rest at the top of the rails and slides downwards. Take $g = 9.81\,\mathrm{m\,s^{-2}}$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the direction of the current induced in the circuit as the rod moves downwards, and state the law that decides it.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Derive an expression for the retarding force acting on the rod in terms of its speed $v$, the field strength $B$, the rail separation $L$ and the resistance $R$.</p> <em>(Derive)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Calculate the terminal speed of the rod, that is the speed at which its acceleration becomes zero.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Calculate the emf across the rod, the current in the circuit and the power dissipated in the resistor when the rod is at its terminal speed.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>The resistor is $2.0 \pm 0.1\,\mathrm{\Omega}$. Determine the terminal speed and its absolute uncertainty, and determine the speed at which the retarding force is equal to half the weight of the rod.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="PHYS-D.4-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The rod is released from rest at the top of the rails and slides downwards. Take $g = 9.81\,\mathrm{m\,s^{-2}}$.
+
+(a) Determine the direction of the current induced in the circuit as the rod moves downwards, and state the law that decides it. [3 marks] (Determine)
+(b) Derive an expression for the retarding force acting on the rod in terms of its speed $v$, the field strength $B$, the rail separation $L$ and the resistance $R$. [3 marks] (Derive)
+(c) Calculate the terminal speed of the rod, that is the speed at which its acceleration becomes zero. [3 marks] (Calculate)
+(d) Calculate the emf across the rod, the current in the circuit and the power dissipated in the resistor when the rod is at its terminal speed. [3 marks] (Calculate)
+(e) The resistor is $2.0 \pm 0.1\,\mathrm{\Omega}$. Determine the terminal speed and its absolute uncertainty, and determine the speed at which the retarding force is equal to half the weight of the rod. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> As the rod moves down, the flux through the circuit increases, because the area of the circuit grows. By <strong>Lenz's law</strong> the induced current opposes that increase, so it produces a field out of the page, which requires an <strong>anticlockwise</strong> current in the circuit as seen in the figure <strong>(M1)(A1)</strong>.</p>
+<p><strong>Part (b).</strong> The emf across the rod is $\varepsilon = BLv$. The current is therefore</p>
+<p>$$I = \frac{BLv}{R} \quad\text{(M1)},$$</p>
+<p>and the force on a current-carrying conductor in a field is $F = BIL$, so</p>
+<p>$$F = \frac{B^2L^2v}{R} \quad\text{(A1)}.$$</p>
+<p>The direction of this force is upwards, opposing the motion, which is exactly what Lenz's law requires.</p>
+<p><strong>Part (c).</strong> At terminal speed the acceleration is zero, so the retarding force equals the weight:</p>
+<p>$$\frac{B^2L^2v}{R} = mg \quad\Rightarrow\quad v = \frac{mgR}{B^2L^2} = \frac{0.050 \times 9.81 \times 2.0}{0.80^2 \times 0.25^2}$$</p>
+<p>$$= \frac{0.981}{0.0400} = 24.5\,\mathrm{m\,s^{-1}} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (d).</strong> At this speed the emf is</p>
+<p>$$\varepsilon = BLv = 0.80 \times 0.25 \times 24.5 = 4.91\,\mathrm{V} \quad\text{(M1)},$$</p>
+<p>the current is</p>
+<p>$$I = \frac{\varepsilon}{R} = \frac{4.91}{2.0} = 2.45\,\mathrm{A} \quad\text{(A1)},$$</p>
+<p>and the power dissipated is</p>
+<p>$$P = I^2R = 2.45^2 \times 2.0 = 12.0\,\mathrm{W} \quad\text{(A1)}.$$</p>
+<p>This equals the gravitational power $mgv = 0.050 \times 9.81 \times 24.5 = 12.0\,\mathrm{W}$, which is the energy check on the whole item <strong>(AG)</strong>.</p>
+<p><strong>Part (e).</strong> Since $v = mgR/(B^2L^2)$ is proportional to $R$,</p>
+<p>$$\frac{\Delta v}{v} = \frac{\Delta R}{R} = \frac{0.1}{2.0} = 0.05,$$</p>
+<p>so $\Delta v = 0.05 \times 24.5 = 1.2\,\mathrm{m\,s^{-1}}$ and</p>
+<p>$$v = 24.5 \pm 1.2\,\mathrm{m\,s^{-1}} \quad\text{(M1)(A1)}.$$</p>
+<p>The retarding force is $F = mg$ at terminal speed and is proportional to $v$, so it equals $mg/2$ when $v$ is half the terminal speed:</p>
+<p>$$v = \frac{24.5}{2} = 12.3\,\mathrm{m\,s^{-1}} \quad\text{(A1)}.$$</p>
+<p>The uncertainty is quoted to the same number of significant figures as the tolerance that produced it, which is two, so the terminal speed is reported as $24.5 \pm 1.2\,\mathrm{m\,s^{-1}}$ rather than to the three figures the untreated calculation supports. The half-weight speed is exactly half the terminal speed whatever the resistance is, because the retarding force is proportional to the speed and the constant of proportionality cancels when the force is compared with the weight.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for stating Lenz's law and applying it to the increasing area; (A1) for the direction, anticlockwise as seen in the figure, or an equivalent statement that the induced field is out of the page. Accept a candidate who establishes the direction from the force on the charge carriers instead.</p>
+<p><strong>(b)</strong> (M1) for $\varepsilon = BLv$ and $I = BLv/R$; (A1) for $F = B^2L^2v/R$; (A1) for the upwards direction, or for the statement that the force opposes the motion. Do not award the direction mark to a candidate who has the magnitude right and the force assisting the motion.</p>
+<p><strong>(c)</strong> (M1) for equating $B^2L^2v/R$ to $mg$; (A1) for $24.5$ m s^-1. Accept $24.53$ m s^-1.</p>
+<p><strong>(d)</strong> (M1) for $4.91$ V; (A1) for $2.45$ A; (A1) for $12.0$ W. Award the power mark for $12.0$ W or for the equivalent statement that the electrical power equals the gravitational power.</p>
+<p><strong>(e)</strong> (M1) for the proportionality $\Delta v/v = \Delta R/R$; (A1) for $24.5 \pm 1.2$ m s^-1, or for $24.5$ m s^-1 with an uncertainty of $1.2$ m s^-1 stated separately; (A1) for $12.3$ m s^-1. Accept $12.26$ m s^-1.</p>
+<p>Throughout, accept answers to two or three significant figures and award follow-through marks in later parts for arithmetic consistent with a candidate's own earlier values.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is about a limit that comes from a force balance rather than from a constraint. Nothing in the apparatus stops the rod: the rails are long, the resistor is fixed, and there is no friction. The speed nevertheless stops growing, because the mechanism that dissipates the energy gets stronger as the speed rises. That is a different kind of limit from the ones candidates usually meet, which come from something running out.</p>
+<p>The numbers are chosen so that the balance is clean. $B^2L^2 = 0.0400$ exactly, $mgR = 0.981$ exactly, and the quotient is $24.5$ m s^-1 to three significant figures. The electrical power and the gravitational power agree to the precision quoted, which gives the item an internal check that a candidate can run without being told to.</p>
+<p>Part (b) is the part that carries the item. The derivation is three lines long, but the third line, $F = BIL$ with $I$ substituted, is where candidates usually stop, because they have a force and it looks like an answer. Writing it as $B^2L^2v/R$ and noticing the $v$ is what makes part (c) possible.</p>
+<p>The uncertainty in part (e) is there because the resistor tolerance is the dominant one and it propagates linearly. That is worth saying out loud: a five percent tolerance on $R$ is a five percent uncertainty on the terminal speed, and no amount of care with the other measurements will improve it. The rail separation measured to the nearest millimetre contributes eight times less, because the speed depends on $L^2$ and the relative uncertainty doubles.</p>
+<p>What the item is not about is a maximum. Candidates who meet a terminal speed for the first time often assume it is a property of the apparatus, as though the rod could not exceed it, and then they are surprised when part (e) moves it. The limit is derived rather than given, and it moves whenever any of the four parameters moves, which is the whole reason the resistor tolerance is not a decoration.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme D: Fields — Induction in a moving conductor: the emf generated across a rod cutting field lines, the current it drives through a load, and the retarding force that the resulting current produces in the same field</dd></div>
+  <div><dt>Challenge lever</dt><dd>The retarding force is proportional to the speed, so the rod accelerates under gravity but the acceleration falls as the speed rises, and the speed approaches a ceiling instead of growing without bound. A candidate who treats the induced current as fixed, or who applies energy conservation without noticing that the rod keeps accelerating, will report a speed that grows without limit.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>D.4 Induction.</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not applicable: this is an original item.</dd></div>
+  <div><dt>Verification</dt><dd>the retarding force is derived from the motional emf, the current and the force on a conductor, and the terminal speed is cross-checked as the weight divided by that force per unit speed; the electrical power is cross-checked against the gravitational power, and the tolerance is cross-checked by evaluating both ends of the resistor range</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PH_HL_Topic_11_HL-paper1_q41 (similarity 0.013)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-A.3-103 (similarity 0.018)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.15-901 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Three statements proved by induction: a finite sum, a divisibility by a power of two, and a divisibility by three whose inductive step needs regrouping</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.15-901</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.15-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.15-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.15 Proof by mathematical induction, including the sum of a finite series and divisibility statements</span><span class="chip">P2 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: required</span><span class="chip">Prove</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A chain of five boxes labelled P of one, P of two, P of three, an ellipsis and P of n, joined by arrows pointing to the right. The first box is outlined in red and marked as the base case, and the arrow between two later boxes is marked as the inductive step."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="40" y="60" width="60" height="42" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3" rx="2"/><text x="70" y="86" text-anchor="middle" font-size="12" fill="#b91c1c">P(1)</text><line x1="102" y1="81" x2="126" y2="81" stroke="#475569" stroke-width="1.3"/><polygon points="130,81 124,77 124,85" fill="#475569"/><rect x="130" y="60" width="60" height="42" fill="#f8fafc" stroke="#334155" stroke-width="1.3" rx="2"/><text x="160" y="86" text-anchor="middle" font-size="12" fill="#334155">P(2)</text><line x1="192" y1="81" x2="216" y2="81" stroke="#475569" stroke-width="1.3"/><polygon points="220,81 214,77 214,85" fill="#475569"/><rect x="220" y="60" width="60" height="42" fill="#f8fafc" stroke="#334155" stroke-width="1.3" rx="2"/><text x="250" y="86" text-anchor="middle" font-size="12" fill="#334155">P(3)</text><line x1="282" y1="81" x2="306" y2="81" stroke="#475569" stroke-width="1.3"/><polygon points="310,81 304,77 304,85" fill="#475569"/><rect x="310" y="60" width="60" height="42" fill="#f8fafc" stroke="#334155" stroke-width="1.3" rx="2"/><text x="340" y="86" text-anchor="middle" font-size="12" fill="#334155">...</text><line x1="372" y1="81" x2="396" y2="81" stroke="#475569" stroke-width="1.3"/><polygon points="400,81 394,77 394,85" fill="#475569"/><rect x="400" y="60" width="60" height="42" fill="#f8fafc" stroke="#334155" stroke-width="1.3" rx="2"/><text x="430" y="86" text-anchor="middle" font-size="12" fill="#334155">P(n)</text><text x="70" y="124" text-anchor="middle" font-size="10.5" fill="#b91c1c">base case</text><text x="255" y="124" text-anchor="middle" font-size="10.5" fill="#475569">inductive step: P(k) true implies P(k+1) true</text><text x="235" y="44" text-anchor="middle" font-size="11" fill="#334155">the two together close the chain at P(n)</text></g></svg><figcaption>The structure every induction proof has to supply: one base case that starts the chain and one inductive step that carries each statement to the next. Nothing in the method verifies the statements themselves, so an error inside the inductive step is invisible to the structure.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Throughout this question $n$ and $k$ denote positive integers.</p>
+<p>You may use the principle of mathematical induction: to prove that a statement $P(n)$ holds for every positive integer $n$, it is enough to show that $P(1)$ is true and that, whenever $P(k)$ is true for some positive integer $k$, the statement $P(k+1)$ is also true.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Prove by mathematical induction that</p>
+<p>$$1 \times 2 + 2 \times 3 + 3 \times 4 + \ldots + n(n+1) = \frac{n(n+1)(n+2)}{3}$$</p>
+<p>for every positive integer $n$.</p> <em>(Prove)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Prove by mathematical induction that $3^{2n} - 1$ is divisible by $8$ for every positive integer $n$.</p> <em>(Prove)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Prove by mathematical induction that $n^3 + 2n$ is divisible by $3$ for every positive integer $n$.</p> <em>(Prove)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>A student attempts the inductive step of part (c) as follows.</p>
+<p>Assume $k^3 + 2k = 3m$ for some integer $m$. Then</p>
+<p>$$(k+1)^3 + 2(k+1) = k^3 + 3k^2 + 3k + 1 + 2k + 2 = 3m + 3k^2 + 5k + 3.$$</p>
+<p>Since $3m$, $3k^2$ and $3$ are all multiples of $3$, the result is a multiple of $3$.</p>
+<p>Identify the error in this argument, and complete the inductive step correctly.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL1.15-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Throughout this question $n$ and $k$ denote positive integers.
+
+You may use the principle of mathematical induction: to prove that a statement $P(n)$ holds for every positive integer $n$, it is enough to show that $P(1)$ is true and that, whenever $P(k)$ is true for some positive integer $k$, the statement $P(k+1)$ is also true.
+
+(a) Prove by mathematical induction that
+
+$$1 \times 2 + 2 \times 3 + 3 \times 4 + \ldots + n(n+1) = \frac{n(n+1)(n+2)}{3}$$
+
+for every positive integer $n$. [4 marks] (Prove)
+(b) Prove by mathematical induction that $3^{2n} - 1$ is divisible by $8$ for every positive integer $n$. [4 marks] (Prove)
+(c) Prove by mathematical induction that $n^3 + 2n$ is divisible by $3$ for every positive integer $n$. [4 marks] (Prove)
+(d) A student attempts the inductive step of part (c) as follows.
+
+Assume $k^3 + 2k = 3m$ for some integer $m$. Then
+
+$$(k+1)^3 + 2(k+1) = k^3 + 3k^2 + 3k + 1 + 2k + 2 = 3m + 3k^2 + 5k + 3.$$
+
+Since $3m$, $3k^2$ and $3$ are all multiples of $3$, the result is a multiple of $3$.
+
+Identify the error in this argument, and complete the inductive step correctly. [4 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Let $P(n)$ be the statement</p>
+<p>$$1 \times 2 + 2 \times 3 + \ldots + n(n+1) = \frac{n(n+1)(n+2)}{3}.$$</p>
+<p>For $n = 1$ the left side is $1 \times 2 = 2$ and the right side is $\frac{1 \times 2 \times 3}{3} = 2$, so $P(1)$ is true <strong>(M1)</strong>.</p>
+<p>Assume $P(k)$ for some positive integer $k$, so that</p>
+<p>$$1 \times 2 + \ldots + k(k+1) = \frac{k(k+1)(k+2)}{3}.$$</p>
+<p>Then</p>
+<p>$$1 \times 2 + \ldots + (k+1)(k+2) = \frac{k(k+1)(k+2)}{3} + (k+1)(k+2)$$</p>
+<p>$$= (k+1)(k+2)\left(\frac{k}{3} + 1\right) = \frac{(k+1)(k+2)(k+3)}{3} \quad\text{(M1)(A1)},$$</p>
+<p>which is $P(k+1)$ <strong>(A1)</strong>. Hence $P(n)$ holds for every positive integer $n$.</p>
+<p><strong>Part (b).</strong> Let $Q(n)$ be the statement that $3^{2n} - 1$ is divisible by $8$. For $n = 1$, $3^2 - 1 = 8$, which is divisible by $8$, so $Q(1)$ is true <strong>(M1)</strong>.</p>
+<p>Assume $3^{2k} - 1 = 8m$ for some integer $m$. Then</p>
+<p>$$3^{2(k+1)} - 1 = 9 \cdot 3^{2k} - 1 = 9(8m + 1) - 1 = 72m + 9 - 1 = 72m + 8 \quad\text{(M1)},$$</p>
+<p>and $72m + 8 = 8(9m + 1)$, which is divisible by $8$ <strong>(A1)</strong>. So $Q(k)$ implies $Q(k+1)$, and $Q(n)$ holds for every positive integer $n$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> Let $R(n)$ be the statement that $n^3 + 2n$ is divisible by $3$. For $n = 1$, $1 + 2 = 3$, so $R(1)$ is true <strong>(M1)</strong>.</p>
+<p>Assume $k^3 + 2k = 3m$. Then</p>
+<p>$$(k+1)^3 + 2(k+1) = k^3 + 3k^2 + 3k + 1 + 2k + 2$$</p>
+<p>$$= k^3 + 3k^2 + 5k + 3$$</p>
+<p>$$= (k^3 + 2k) + 3k^2 + 3k + 3 = 3m + 3k^2 + 3k + 3$$</p>
+<p>$$= 3(m + k^2 + k + 1) \quad\text{(M1)(A1)},$$</p>
+<p>which is divisible by $3$ <strong>(A1)</strong>. The regrouping is the whole content of the step: the hypothesis is an equation about the sum $k^3 + 2k$, so the $2k$ it contains has to be carried across as well, and it is that $2k$ which turns the leftover $5k$ from the expansion into the $3k$ the bracket needs.</p>
+<p><strong>Part (d).</strong> The error is in the substitution. The hypothesis is $k^3 + 2k = 3m$, not $k^3 = 3m$, so replacing $k^3 + 2k$ by $3m$ is legitimate but replacing $k^3$ by $3m$ is not <strong>(A1)</strong>. The student's line $3m + 3k^2 + 5k + 3$ has kept the $5k$ from the expansion while silently discarding the $2k$ that the hypothesis contains, and $5k$ is not a multiple of $3$ in general: for $k = 1$ it gives $5$ and for $k = 2$ it gives $10$, neither of which is divisible by $3$ <strong>(A1)</strong>.</p>
+<p>The correct completion is to substitute $k^3 = 3m - 2k$ instead:</p>
+<p>$$(k+1)^3 + 2(k+1) = (3m - 2k) + 3k^2 + 5k + 3 = 3m + 3k^2 + 3k + 3 = 3(m + k^2 + k + 1) \quad\text{(M1)(A1)},$$</p>
+<p>which is visibly a multiple of three.</p>
+<p>A check that applies to all three proofs is to test the statements at a second value of $n$: the sum formula gives $2 + 6 + 12 + 20 = 40$ at $n = 4$ against $\frac{4 \times 5 \times 6}{3} = 40$; the powers give $3^4 - 1 = 80$ at $n = 2$; and the cubic gives $27 + 6 = 33$ at $n = 3$. None of these checks replaces the induction, but a statement that fails one of them cannot be proved by induction from a true base case.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the base case at $n = 1$ with both sides evaluated; (M1) for adding $(k+1)(k+2)$ to the hypothesis; (A1) for the factorisation $(k+1)(k+2)\left(\frac{k}{3} + 1\right)$; (A1) for reaching $\frac{(k+1)(k+2)(k+3)}{3}$ and naming it $P(k+1)$. A candidate who factors out $(k+1)(k+2)$ and then writes $\frac{k+3}{3}$ without the common factor has the right idea; award the mark for the algebra shown.</p>
+<p><strong>(b)</strong> (M1) for the base case $8$; (M1) for writing $3^{2(k+1)} = 9 \cdot 3^{2k}$ and substituting $8m + 1$; (A1) for $72m + 8$; (A1) for the conclusion with the factor of $8$ extracted. Accept $3^{2(k+1)} - 1 = 3^{2k} \cdot 9 - 1 = (8m+1)9 - 1$.</p>
+<p><strong>(c)</strong> (M1) for the base case; (M1) for expanding $(k+1)^3 + 2(k+1)$ to $k^3 + 3k^2 + 5k + 3$; (A1) for the regrouping into $3(m + k^2 + k + 1)$; (A1) for the conclusion. A candidate who reaches $3m + 3k^2 + 5k + 3$ and then asserts divisibility has made the same error as part (d) and should not receive the final two marks.</p>
+<p><strong>(d)</strong> (A1) for identifying that the hypothesis replaces $k^3 + 2k$ and not $k^3$ alone; (A1) for a counterexample to $5k$ being a multiple of three, or the equivalent statement that $5k$ is not divisible by three for every $k$; (M1) for substituting $k^3 = 3m - 2k$; (A1) for $3(m + k^2 + k + 1)$. Accept a candidate who instead groups $3k^2 + 5k + 3 = 3k^2 + 3k + 3 + 2k$ and then notes that the $2k$ cancels the $-2k$ from the hypothesis.</p>
+<p>Throughout, accept the statements named in words rather than as $P(n)$, $Q(n)$ and $R(n)$, provided the base case and the implication are both present and clearly labelled.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Induction is the only technique in the syllabus that proves infinitely many statements at once, and it does so by exploiting a single structural fact: the positive integers are generated from $1$ by the successor operation. A proof by induction therefore has exactly two obligations. The base case plants the first statement, and the inductive step shows that the successor operation carries truth from one statement to the next. Nothing else is checked, which is both the power of the method and its danger: the structure of the argument is so rigid that a proof can be formally complete and still be wrong, because nothing in the structure examines the algebra inside the step.</p>
+<p>That is precisely what part (d) is about. The student's expansion of $(k+1)^3 + 2(k+1)$ is correct, and the substitution is where the argument breaks. The hypothesis is $k^3 + 2k = 3m$, an equation about a sum, and the student uses it as though it were an equation about $k^3$ alone. The result is a line, $3m + 3k^2 + 5k + 3$, in which every term except $5k$ is visibly a multiple of three, and the natural move is to declare victory. But $5k$ is not a multiple of three: it is one when $k = 2$ and two when $k = 1$. The correct route is to solve the hypothesis for $k^3$ rather than to substitute it as a block, which gives $k^3 = 3m - 2k$ and produces $3m + 3k^2 + 3k + 3$. The $2k$ that was dropped is exactly what turns the leftover $5k$ into $3k$.</p>
+<p>The three statements themselves are chosen to show three different shapes of inductive step. Part (a) is the standard sum: the hypothesis supplies a closed form, the new term is added, and the work is a factorisation. The transferable habit is to factor out the common $(k+1)(k+2)$ before simplifying, because the target expression $\frac{(k+1)(k+2)(k+3)}{3}$ has that factor in it. Part (b) is a divisibility proof where the exponent structure does the work: $3^{2(k+1)} = 9 \cdot 3^{2k}$, so the hypothesis enters multiplied by $9$ and the residue is a fixed $8$. Part (c) is the awkward one, because the difference between successive statements, $3k^2 + 3k + 3$, is not visible until the expansion has been regrouped.</p>
+<p>A general lesson from the difference in part (c). For a statement of the form $f(n)$ is divisible by $d$, the inductive step is equivalent to showing that $f(k+1) - f(k)$ is divisible by $d$, given that $f(k)$ is. Here $f(n) = n^3 + 2n$ and $f(k+1) - f(k) = 3k^2 + 3k + 3 = 3(k^2 + k + 1)$, which is divisible by three immediately. Computing the difference first rather than expanding the whole expression is a reliable way to see what the step actually needs, and it is the computation that exposes the student's error: their expression differs from the correct one by exactly $2k$.</p>
+<p>Finally, a word on the checks quoted at the end of the answer. Testing a statement at a second value of $n$ is not part of the proof and cannot replace it, but it is a cheap filter: a statement that fails at $n = 2$ cannot be proved by induction from a true base case, because the inductive step would have to be false. All three statements here survive that filter, and the base cases are small enough to check by inspection.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — Three statements proved by induction: a finite sum, a divisibility by a power of two, and a divisibility by three whose inductive step needs regrouping</dd></div>
+  <div><dt>Challenge lever</dt><dd>The three statements are each straightforward, but part (d) supplies an inductive step that is arithmetically correct up to the substitution and wrong at the substitution: the hypothesis k cubed plus two k equals three m is used as though k cubed alone equalled three m, and the two k that the hypothesis also contains is dropped. The result still looks like a multiple of three term by term, so only a candidate who expands the difference between the two statements catches it.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 1.15 Proof by mathematical induction, including the sum of a finite series and divisibility statements</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The three statements are standard induction exercises; the flawed attempt in part (d) was written for this item.</dd></div>
+  <div><dt>Verification</dt><dd>every identity checked numerically at several values of n and k; the difference between successive statements computed directly</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_18M_1_AHL_TZ1_H_6 (similarity 0.026)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL1.11-001 (similarity 0.016)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

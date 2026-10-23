@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A3.2-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A3.2 A decomposition that satisfies third normal form but is not lossless: joining the two relations back produces rows that were never in the original</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A3.2-901</p>
+<button type="button" class="q-done-page" data-qid="CS-A3.2-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A3.2-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A3.2 Database design (A3.2.5 normalisation to third normal form, and the properties a decomposition must have)</span><span class="chip">P1 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not applicable</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Construct</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The original relation with three attributes, beside the two relations produced by splitting it on its two functional dependencies"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="130" y="42" text-anchor="middle" font-size="10" fill="#1e293b">Session (original)</text><rect x="40" y="50" width="78" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="79" y="64" text-anchor="middle" font-size="9" fill="#334155">Student</text><rect x="118" y="50" width="78" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="157" y="64" text-anchor="middle" font-size="9" fill="#334155">Slot</text><rect x="196" y="50" width="78" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="235" y="64" text-anchor="middle" font-size="9" fill="#334155">Supervisor</text><rect x="40" y="70" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="79" y="84" text-anchor="middle" font-size="9" fill="#334155">S1</text><rect x="118" y="70" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="157" y="84" text-anchor="middle" font-size="9" fill="#334155">T1</text><rect x="196" y="70" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="235" y="84" text-anchor="middle" font-size="9" fill="#334155">P1</text><rect x="40" y="90" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="79" y="104" text-anchor="middle" font-size="9" fill="#334155">S2</text><rect x="118" y="90" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="157" y="104" text-anchor="middle" font-size="9" fill="#334155">T2</text><rect x="196" y="90" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="235" y="104" text-anchor="middle" font-size="9" fill="#334155">P1</text><text x="450" y="42" text-anchor="middle" font-size="10" fill="#2563eb">R1</text><rect x="360" y="50" width="78" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="399" y="64" text-anchor="middle" font-size="9" fill="#334155">Student</text><rect x="438" y="50" width="78" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="477" y="64" text-anchor="middle" font-size="9" fill="#334155">Supervisor</text><rect x="360" y="70" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="399" y="84" text-anchor="middle" font-size="9" fill="#334155">S1</text><rect x="438" y="70" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="477" y="84" text-anchor="middle" font-size="9" fill="#334155">P1</text><rect x="360" y="90" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="399" y="104" text-anchor="middle" font-size="9" fill="#334155">S2</text><rect x="438" y="90" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="477" y="104" text-anchor="middle" font-size="9" fill="#334155">P1</text><text x="610" y="42" text-anchor="middle" font-size="10" fill="#b91c1c">R2</text><rect x="520" y="50" width="78" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="559" y="64" text-anchor="middle" font-size="9" fill="#334155">Slot</text><rect x="598" y="50" width="78" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="637" y="64" text-anchor="middle" font-size="9" fill="#334155">Supervisor</text><rect x="520" y="70" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="559" y="84" text-anchor="middle" font-size="9" fill="#334155">T1</text><rect x="598" y="70" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="637" y="84" text-anchor="middle" font-size="9" fill="#334155">P1</text><rect x="520" y="90" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="559" y="104" text-anchor="middle" font-size="9" fill="#334155">T2</text><rect x="598" y="90" width="78" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="637" y="104" text-anchor="middle" font-size="9" fill="#334155">P1</text><text x="40" y="170" text-anchor="start" font-size="9.5" fill="#334155">Student determines Supervisor</text><text x="40" y="188" text-anchor="start" font-size="9.5" fill="#334155">Slot determines Supervisor</text><text x="40" y="220" text-anchor="start" font-size="9.5" fill="#334155">Every row of the original has the same supervisor, so both projections share one value of it</text></g></svg><figcaption>The original relation and the two relations produced by splitting on the two functional dependencies.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A college stores examination arrangements in a single relation $$\textsc{Session}(\underline{\text{Student}}, \underline{\text{Slot}}, \text{Supervisor})$$ in which each student is assigned to one examination slot and is accompanied throughout by one supervisor. Two functional dependencies hold:</p>
+<ul><li>$\text{Student} \to \text{Supervisor}$: each student has one designated supervisor.</li><li>$\text{Slot} \to \text{Supervisor}$: each slot is staffed by one supervisor on duty.</li></ul>
+<p>The figure shows the relation with two rows, together with the projections that a designer obtains by placing each dependency in its own relation.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine the candidate key of Session, and show that the relation is in neither second nor third normal form, naming the type of dependency that fails in each case.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>For the two-relation decomposition R1(Student, Supervisor) and R2(Slot, Supervisor) shown in the figure, show that the natural join of R1 and R2 contains four rows, list them, and identify the two that were not in the original relation.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Construct a decomposition of Session into third normal form that is both lossless and dependency-preserving, and justify both of those properties for your answer.</p> <em>(Construct)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why adding the relation containing only the key repairs the loss, and state the general condition under which splitting a relation into two is lossless.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="CS-A3.2-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A college stores examination arrangements in a single relation $$\textsc{Session}(\underline{\text{Student}}, \underline{\text{Slot}}, \text{Supervisor})$$ in which each student is assigned to one examination slot and is accompanied throughout by one supervisor. Two functional dependencies hold:
+
+- $\text{Student} \to \text{Supervisor}$: each student has one designated supervisor.
+- $\text{Slot} \to \text{Supervisor}$: each slot is staffed by one supervisor on duty.
+
+The figure shows the relation with two rows, together with the projections that a designer obtains by placing each dependency in its own relation.
+
+(a) Determine the candidate key of Session, and show that the relation is in neither second nor third normal form, naming the type of dependency that fails in each case. [4 marks] (Determine)
+(b) For the two-relation decomposition R1(Student, Supervisor) and R2(Slot, Supervisor) shown in the figure, show that the natural join of R1 and R2 contains four rows, list them, and identify the two that were not in the original relation. [4 marks] (Show that)
+(c) Construct a decomposition of Session into third normal form that is both lossless and dependency-preserving, and justify both of those properties for your answer. [4 marks] (Construct)
+(d) Explain why adding the relation containing only the key repairs the loss, and state the general condition under which splitting a relation into two is lossless. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> Neither Student alone nor Slot alone determines the other, and Supervisor is determined by each of them separately, so the only candidate key is $\{\text{Student}, \text{Slot}\}$ (A1). Both dependencies have a determinant that is a proper subset of the key, so they are partial dependencies and the relation is not in second normal form (A1). Since Supervisor depends on Student, which is not a key, and on Slot, which is not a key, there is also a dependency on a non-key attribute (A1), so third normal form fails as well: the relation is in first normal form only (A1).</p>
+<p><strong>(b)</strong> R1 holds $\{(S1, P1), (S2, P1)\}$ and R2 holds $\{(T1, P1), (T2, P1)\}$ (A1). Joining on Supervisor, every row of R1 matches every row of R2 because all four rows carry $P1$, so the join is the Cartesian product of the two sets of non-shared values (M1): it contains $(S1, T1, P1)$, $(S1, T2, P1)$, $(S2, T1, P1)$ and $(S2, T2, P1)$ (A1). The original relation held only $(S1, T1, P1)$ and $(S2, T2, P1)$; the rows $(S1, T2, P1)$ and $(S2, T1, P1)$ are fabricated by the join and state that each student sat in a slot they never sat in (A1). The decomposition is therefore not lossless.</p>
+<p><strong>(c)</strong> Take R1(Student, Supervisor), R2(Slot, Supervisor) and R3(Student, Slot) (A1). Each relation is in third normal form: in R1 and R2 the determinant is the key of that relation and there is nothing else to depend on it, and R3 has no non-key attributes at all (A1). The decomposition is dependency-preserving because Student $\to$ Supervisor is enforced inside R1 and Slot $\to$ Supervisor inside R2, so both original dependencies can be checked without a join (A1). It is lossless because R3 carries the candidate key of the original relation, so any instance can be recovered exactly by joining R3 with R1 and R2 (A1).</p>
+<p><strong>(d)</strong> R1 and R2 between them record *which* supervisor each student has and *which* supervisor each slot has, but they do not record *which student was in which slot*; that fact lived only in the pairing, and splitting on the two dependencies threw the pairing away (A1). R3 restores it. The general condition for a decomposition of R into R1 and R2 to be lossless is that the attributes common to R1 and R2 form a superkey of R1 or of R2 (A1). Here the common attribute is Supervisor, which is not a key of either relation, which is exactly why the two-way split fails (A1).</p>
+<p>The practical consequence is worth stating: if the college ran the two-relation design, any query built on the joined result would report that both students sat in both slots, and a report of seating or invigilation would be wrong in a way that no constraint on either relation would detect.</p>
+<p>A mechanical test confirms what the row count suggests. The chase begins with the four tuples produced by the join and asks whether any dependency available in the decomposition can force two of them together. The only dependencies are Student to Supervisor and Slot to Supervisor, and each can only equate tuples that already agree on Supervisor, which is precisely why the four rows appeared; no dependency ever equates two Slot values for the same Student, so nothing removes the two invented tuples and the chase terminates with four rows. That is the definition of a lossy decomposition, and it is a property of the dependencies rather than of the data. Introducing R3 supplies exactly the missing constraint: its key is Student together with Slot, so any tuple pairing a student with a slot that the original relation never listed now agrees with R3 on the determinant while disagreeing elsewhere, and the chase discards it, terminating with the two rows the college actually had.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) award the key mark only for the full composite key; 'Student' alone is a common wrong answer. The second-normal-form failure must be named as a partial dependency and the third-normal-form failure as a transitive or non-key dependency; a candidate who says 'it is not normalised' three times earns one mark.</p>
+<p>In (b) the list of four rows is required for the accuracy mark; the identification of the two spurious rows earns a separate mark and should not be given for a bare statement that the join is bigger.</p>
+<p>In (c) accept any decomposition that includes a relation containing the key. A candidate who gives R1(Student, Supervisor) and R4(Student, Slot) only has produced a lossless decomposition that does not preserve Slot $\to$ Supervisor, and should be credited for losslessness but not for dependency preservation.</p>
+<p>In (d) the general condition should be stated in terms of the common attributes being a key of one side. Describing it as 'the join must not lose rows' is a restatement and earns nothing.</p>
+<p>Candidates often assume that a decomposition which produces relations in third normal form is automatically safe. Mark the two properties separately and say so on the script: normal form is a property of each relation, losslessness is a property of the set, and the item exists because the two come apart.</p>
+<p>If a candidate queries whether the original relation is realistic — whether a college really assigns one supervisor per slot — that is a fair point and should be acknowledged. The dependencies define the scenario; the question is what follows from them, not whether they are good design.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Normalisation asks two questions and the syllabus answer to one of them is not an answer to the other. The first is whether each relation is in the required normal form, which is a question about dependencies inside a single relation. The second is whether the set of relations carries the same information as the original, which is a question about the decomposition as a whole. Splitting on dependencies answers the first and says nothing about the second.</p>
+<p>The instance makes the failure concrete. Because every row shares one supervisor, the two projections each collapse to two rows that all carry $P1$, and nothing in either of them records that S1 went with T1 rather than with T2. The join has no basis for choosing, so it produces both. That is what 'lossy' means in practice: not that rows were deleted, but that distinctions were, and the join fills the gaps with guesses. The general condition — the shared attributes must be a key of one side — is exactly the condition that lets the join choose uniquely.</p>
+<p>The repair is the standard third step of the synthesis algorithm, and it is the one students omit: after creating a relation for each dependency in a minimal cover, check whether any of them contains a key of the original relation, and if none does, add one that does. That extra relation looks redundant, since it holds no data beyond the key, and it is the only reason the decomposition can be reversed.</p>
+<p>The condition for a lossless two-way split is worth deriving rather than memorising, because the derivation explains why the shared attributes have to be a key. If the common attributes form a key of R1, then each row of R1 matches at most one row of R2 that could have come from the same original row, so the join cannot pair a row of R1 with an unrelated row of R2. If they do not, two rows of R1 can share the same values of the common attributes, and the join has no way to tell which row of R2 each of them came from — so it produces both pairings, which is exactly the multiplication seen in part (b).</p>
+<p>Seen that way, the extra relation holding the key is not a redundant afterthought but the component that carries the pairing information the split destroyed. It is the only part of the decomposition that records which student was in which slot.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A3.2 A decomposition that satisfies third normal form but is not lossless: joining the two relations back produces rows that were never in the original</dd></div>
+  <div><dt>Challenge lever</dt><dd>Splitting the relation along its two functional dependencies looks like the correct route to third normal form, and it is not: the shared attribute is a determinant of neither relation, so the decomposition fails the lossless-join test and the natural join manufactures two rows that no data ever supported.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A3.2 Database design (A3.2.5 normalisation to third normal form, and the properties a decomposition must have)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>The join was enumerated by hand and independently by forming the Cartesian product of the two projections and filtering on the shared attribute; the row counts were cross-checked against the product of the two projection sizes.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>no shared 5-grams with the 12,796-question corpus (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.1-951 (similarity 0.009)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

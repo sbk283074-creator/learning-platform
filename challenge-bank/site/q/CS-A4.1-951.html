@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A4.1-951 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Choosing a training-set size when the labelling cost is linear and the validation error falls as one over the training-set size, and separating the accuracy break-even from the cost break-even</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A4.1-951</p>
+<button type="button" class="q-done-page" data-qid="CS-A4.1-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A4.1-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A4.1 Machine learning fundamentals: supervised and unsupervised approaches, the learning curve, the cost of labelled training data, overfitting and the use of validation data</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A graph with no numeric axis labels. The vertical axis is the annual cost and the horizontal axis is the number of labelled examples. A dashed horizontal line represents the cost of the keyword baseline. A U-shaped curve starts above the baseline, falls below it, reaches a minimum, and rises to cross the baseline a second time. The two crossings and the minimum are marked with dots, and the region between the crossings is labelled as cheaper than the baseline."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="60" y1="200" x2="440" y2="200" stroke="#1e293b" stroke-width="1.4"/><line x1="60" y1="200" x2="60" y2="30" stroke="#1e293b" stroke-width="1.4"/><polyline points="64.8,66.7 71.9,139.1 83.8,161.8 122.4,171.2 155.0,169.5 250.0,158.4 390.2,138.8 440.0,131.6" fill="none" stroke="#1d4ed8" stroke-width="1.6"/><line x1="60" y1="139" x2="440" y2="139" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5 3"/><text x="66" y="131" text-anchor="start" font-size="10.5" fill="#b91c1c">keyword baseline</text><circle cx="71.8077" cy="139" r="4" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/><circle cx="390.192" cy="139" r="4" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/><circle cx="122.44" cy="171.177" r="4.4" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0"/><text x="122.44" y="190" text-anchor="middle" font-size="10.5" fill="#1d4ed8">minimum</text><text x="240" y="192" text-anchor="middle" font-size="10.5" fill="#1d4ed8">cheaper than the baseline</text><text x="240" y="80" text-anchor="middle" font-size="10.5" fill="#b91c1c">more expensive than the baseline</text><text x="64" y="26" text-anchor="start" font-size="10" fill="#64748b">annual cost</text><text x="250" y="220" text-anchor="middle" font-size="10" fill="#64748b">n, the number of labelled examples</text></g></svg><figcaption>The annual cost of the supervised approach plotted against the number of labelled examples, with the cost of the keyword baseline drawn as a horizontal line. The curve is U-shaped because the labelling cost rises linearly with the number of examples while the misclassification cost falls as one over that number. It crosses the baseline twice, so there is a smallest training set that pays for itself and a largest one beyond which the labelling cost exceeds the benefit again, and the minimum lies between them. No axis carries numeric labels because reading the minimum off the graph is not the task.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>All costs in this question are quoted in US dollars. A support desk classifies $4000$ incoming tickets each year. A misclassified ticket has to be handled twice, at a cost of $18$ per ticket. A keyword baseline classifies $70\%$ of tickets correctly and requires no training data.</p>
+<p>A supervised classifier trained on $n$ labelled examples has validation error</p>
+<p>$$e(n) = 0.05 + \frac{60}{n},$$</p>
+<p>where the constant $0.05$ is the irreducible error and the term $60/n$ is the error due to the finite training set. Labelling one example costs $2.50$, paid once. Take one year as the period over which costs are compared.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the model gives a validation error of $0.11$ at $n = 1000$ and that the error cannot fall below $0.05$ however large the training set.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Write down the total annual cost as a function of $n$, and calculate the training-set size that minimises it and the minimum annual cost.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the annual saving against the keyword baseline at the optimal training-set size, and the smallest training-set size at which the accuracy of the supervised model matches that of the baseline.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why the cost-optimal training-set size is not the largest one available, and state the second training-set size beyond which the supervised approach becomes more expensive than the baseline again.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Explain the risk of overfitting when the training set is small relative to the number of features, and describe how $k$-fold cross-validation is used to detect it.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-A4.1-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>All costs in this question are quoted in US dollars. A support desk classifies $4000$ incoming tickets each year. A misclassified ticket has to be handled twice, at a cost of $18$ per ticket. A keyword baseline classifies $70\%$ of tickets correctly and requires no training data.
+
+A supervised classifier trained on $n$ labelled examples has validation error
+
+$$e(n) = 0.05 + \frac{60}{n},$$
+
+where the constant $0.05$ is the irreducible error and the term $60/n$ is the error due to the finite training set. Labelling one example costs $2.50$, paid once. Take one year as the period over which costs are compared.
+
+(a) Show that the model gives a validation error of $0.11$ at $n = 1000$ and that the error cannot fall below $0.05$ however large the training set. [3 marks] (Show that)
+(b) Write down the total annual cost as a function of $n$, and calculate the training-set size that minimises it and the minimum annual cost. [4 marks] (Calculate)
+(c) Determine the annual saving against the keyword baseline at the optimal training-set size, and the smallest training-set size at which the accuracy of the supervised model matches that of the baseline. [3 marks] (Determine)
+(d) Explain why the cost-optimal training-set size is not the largest one available, and state the second training-set size beyond which the supervised approach becomes more expensive than the baseline again. [3 marks] (Explain)
+(e) Explain the risk of overfitting when the training set is small relative to the number of features, and describe how $k$-fold cross-validation is used to detect it. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Substituting,</p>
+<p>$$e(1000) = 0.05 + \frac{60}{1000} = 0.05 + 0.06 = 0.11 \quad\text{(M1)}.$$</p>
+<p>As $n$ grows the term $60/n$ tends to zero, so</p>
+<p>$$\lim_{n \to \infty} e(n) = 0.05 \quad\text{(A1)},$$</p>
+<p>and no amount of training data reduces the error below the irreducible $0.05$ <strong>(A1)</strong>. This is the floor set by the ambiguity of the task itself, and it is the reason the curve flattens.</p>
+<p><strong>Part (b).</strong> The annual cost has two parts. The labelling cost is $2.50n$, linear in $n$ <strong>(M1)</strong>. The misclassification cost is the number of tickets times the cost per ticket times the error rate,</p>
+<p>$$4000 \times 18 \times e(n) = 72000\left(0.05 + \frac{60}{n}\right) = 3600 + \frac{4.32 \times 10^{6}}{n} \quad\text{(M1)}.$$</p>
+<p>So the total is</p>
+<p>$$C(n) = 2.50n + 3600 + \frac{4.32 \times 10^{6}}{n} \quad\text{(A1)}.$$</p>
+<p>Differentiating and setting the derivative to zero <strong>(M1)</strong>,</p>
+<p>$$\frac{\mathrm{d}C}{\mathrm{d}n} = 2.50 - \frac{4.32 \times 10^{6}}{n^2} = 0 \quad\Rightarrow\quad n^2 = \frac{4.32 \times 10^{6}}{2.50} = 1.728 \times 10^{6},$$</p>
+<p>$$n = \sqrt{1.728 \times 10^{6}} = 1314.5 \quad\text{(A1)},$$</p>
+<p>which is a minimum because the second derivative $2 \times 4.32 \times 10^{6}/n^3$ is positive. The minimum annual cost is</p>
+<p>$$C(1314.5) = 2.50 \times 1314.5 + 3600 + \frac{4.32 \times 10^{6}}{1314.5} = 3286 + 3600 + 3286 = 10173 \quad\text{(A1)}.$$</p>
+<p>As a check on the optimum, the marginal cost of one more labelled example is $2.50$ and the marginal benefit is $4.32 \times 10^{6}/1314.5^2 = 2.50$, and the two are equal exactly at the minimum.</p>
+<p><strong>Part (c).</strong> The baseline cost is the misclassification cost with no labelling <strong>(M1)</strong>:</p>
+<p>$$4000 \times 18 \times 0.30 = 21600.$$</p>
+<p>The saving at the optimum is</p>
+<p>$$21600 - 10173 = 11427 \quad\text{(A1)},$$</p>
+<p>which is a reduction of $52.9\%$. Equivalently, the error at the optimum is $0.05 + 60/1314.5 = 0.0956$, so $4000 \times 0.0956 = 382$ tickets are misclassified per year against $1200$ at baseline, a saving of $817$ tickets worth $817 \times 18 = 14713$, from which the $3286$ of labelling is deducted.</p>
+<p>The accuracy break-even is the $n$ at which $e(n) = 0.30$:</p>
+<p>$$0.05 + \frac{60}{n} = 0.30 \quad\Rightarrow\quad \frac{60}{n} = 0.25 \quad\Rightarrow\quad n = 240 \quad\text{(M1)(A1)}.$$</p>
+<p>Note that at $n = 240$ the accuracies match but the cost does not: $C(240) = 600 + 3600 + 18000 = 22200$, which is $600$ more than the baseline, because the labelling has not yet paid for itself.</p>
+<p><strong>Part (d).</strong> The cost is U-shaped. The labelling term $2.50n$ grows without bound, while the misclassification term $4.32 \times 10^{6}/n$ is bounded below by $3600$, so beyond the optimum every additional labelled example costs $2.50$ and returns less than that in avoided misclassification <strong>(M1)</strong>. The second crossing of the baseline is the larger root of $C(n) = 21600$:</p>
+<p>$$2.50n + \frac{4.32 \times 10^{6}}{n} = 18000,$$</p>
+<p>$$2.50n^2 - 18000n + 4.32 \times 10^{6} = 0,$$</p>
+<p>$$n = \frac{18000 \pm \sqrt{18000^2 - 4 \times 2.50 \times 4.32 \times 10^{6}}}{2 \times 2.50} = \frac{18000 \pm 16757.1}{5.00} \quad\text{(M1)},$$</p>
+<p>$$n = 248.6 \quad\text{or}\quad n = 6951 \quad\text{(A1)}.$$</p>
+<p>So the supervised approach is cheaper than the baseline only between roughly $249$ and $6951$ labelled examples, and the optimum at $1314$ sits well inside that interval <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> With few examples and many features the model can fit the training set almost perfectly without learning the underlying pattern, because a flexible model has enough capacity to memorise the noise <strong>(M1)</strong>. The signature is a training error that keeps falling while the validation error rises, and the learning curve in this item is a validation curve, so the split between the two is what makes the phenomenon visible at all <strong>(M1)</strong>.</p>
+<p>$k$-fold cross-validation detects it by repeatedly re-splitting the data. The labelled set is divided into $k$ parts; the model is trained on $k-1$ of them and validated on the held-out part; and the process is rotated so that every part serves as the validation set once <strong>(M1)</strong>. The $k$ validation errors are then averaged, which gives a much less variable estimate of the true error than a single split, and the spread across the folds indicates how much the result depends on the particular split <strong>(A1)</strong>. If the averaged validation error rises as the model becomes more flexible while the training error falls, the model is overfitting and the less flexible one should be chosen <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the substitution; (A1) for $0.11$; (A1) for the limit $0.05$ identified as the irreducible error. Accept a candidate who argues that $60/n \to 0$.</p>
+<p><strong>(b)</strong> (M1) for the linear labelling term $2.50n$; (M1) for the misclassification term $72000(0.05 + 60/n)$; (A1) for the combined expression; (M1) for differentiating and setting to zero; (A1) for $n = 1314$ or $1315$; (A1) for $10170$ or $10200$. Accept a candidate who locates the minimum by evaluating $C(n)$ at a table of values, provided the value is within twenty of the optimum.</p>
+<p><strong>(c)</strong> (M1) for the baseline cost $21600$; (A1) for the saving $11400$ or $11430$; (M1) for setting $e(n) = 0.30$; (A1) for $n = 240$. Award the accuracy mark for $240$ and the method mark for the equation, and award a further mark for the observation that the cost at $n = 240$ still exceeds the baseline.</p>
+<p><strong>(d)</strong> (M1) for the argument that the labelling cost is unbounded while the error term is bounded; (M1) for forming the quadratic; (A1) for the two roots $249$ and $6951$; (A1) for stating the interval in which the supervised approach is cheaper. Accept $249$ and $6950$.</p>
+<p><strong>(e)</strong> (M1) for the memorisation argument; (M1) for the training error falling while the validation error rises; (M1) for the rotation over $k$ folds; (A1) for the averaging and the reduced variance; (A1) for the decision rule based on the validation error.</p>
+<p>Throughout, accept answers to three significant figures and accept $2.50$ per label and $18$ per ticket used exactly as given.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The shape of the cost curve is the whole content of this item, and it comes from putting two monotone functions of opposite curvature in competition. The labelling cost is linear in $n$: every additional example costs the same $2.50$, so the marginal cost is constant. The misclassification cost is proportional to $e(n) = 0.05 + 60/n$, and its derivative is $-60/n^2$, so the marginal benefit of one more example falls as the square of the number already collected. A constant marginal cost against a falling marginal benefit has exactly one crossing, and that crossing is the minimum. The second derivative is positive everywhere, so the curve really is U-shaped and the stationary point really is a minimum rather than a maximum.</p>
+<p>The $1/n$ form of the learning curve is not arbitrary. For a model whose error is dominated by the variance of its parameter estimate, the generalisation error falls as one over the sample size, which is the standard rate for averaging $n$ independent observations. The constant $60$ sets how quickly the curve falls and the $0.05$ sets where it stops, and the two together say something important: there is a floor. No amount of data reduces the error below the irreducible level, because part of the variation in the outcome is not predictable from the features at all. A team that keeps buying labels in the expectation of continued improvement is buying a curve that has already flattened.</p>
+<p>The two break-even points are the part most candidates get wrong, and they are wrong in an instructive way. The accuracy break-even at $n = 240$ answers the question of when the supervised model becomes as good as the baseline. The cost break-even at $n = 249$ answers the question of when it becomes as cheap. These are different questions and they have different answers, because at $n = 240$ the model matches the baseline's accuracy but the labelling bill of $600$ has not been repaid by the $600$ of avoided misclassification cost. In general the cost break-even always lies to the right of the accuracy break-even, and the gap between them is the payback period for the annotation investment.</p>
+<p>The upper root at $n = 6951$ is the point candidates never think to look for, and it is the one that makes the item a genuine optimisation rather than a monotone trade-off. Beyond it the supervised approach is more expensive than doing nothing, because the remaining error is almost entirely irreducible and each label bought to attack it costs $2.50$ and returns a fraction of a cent. The interval between the two roots, roughly $249$ to $6951$ examples, is the region in which the project is worth doing at all, and the optimum at $1314$ sits at about one sixth of the way along it. That asymmetry is typical: the minimum of a U-shaped cost curve with a linear term and a reciprocal term always lies much closer to the lower root than to the upper one, because the reciprocal falls steeply at first and then very slowly.</p>
+<p>Part (e) is a reminder that the validation error in the model is a measurement, and measurements have conditions. The $1/n$ curve describes the expected validation error over the randomness of the training sample, and it is only an expectation if the validation set is genuinely held out. A model trained and evaluated on the same data reports a training error, which falls monotonically with capacity and with training time and therefore carries no information about generalisation. $k$-fold cross-validation exists to make the held-out estimate less noisy: a single split of a small data set can be unrepresentative by chance, and rotating the split $k$ times and averaging reduces that variance by roughly a factor of $k$ while using all the data for both training and validation across the rounds.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — Choosing a training-set size when the labelling cost is linear and the validation error falls as one over the training-set size, and separating the accuracy break-even from the cost break-even</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item puts two costs in opposition and asks for the training-set size that minimises their sum. The labelling cost rises linearly with the number of examples and the misclassification cost falls as one over it, so the total is U-shaped and has a genuine interior minimum. Two different break-even points then have to be kept apart: the smallest training set whose accuracy matches the baseline, and the smallest whose total cost is lower, which is a larger number because the labelling has to be paid for as well.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A4.1 Machine learning fundamentals: supervised and unsupervised approaches, the learning curve, the cost of labelled training data, overfitting and the use of validation data</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The error model, the ticket volume, the cost per ticket and the cost per label were chosen so that the optimum, the two break-even roots and the irreducible floor are all clean numbers.</dd></div>
+  <div><dt>Verification</dt><dd>the cost model built from the ticket volume, the cost per ticket and the cost per label; the optimum located by differentiation and cross-checked by equating the marginal cost to the marginal benefit</dd></div>
+  <div><dt>Nearest bank match</dt><dd>no shared 5-grams with the 12,796-question corpus (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B2.4-301 (similarity 0.003)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -729,7 +729,16 @@ printf 'body { color: red; }\n' > live/style.css
 ./prog 8791 live > server.log 2>&1 &
 srv=$!
 trap 'kill $srv 2>/dev/null' EXIT
-sleep 1
+
+# Wait for the listener rather than guessing with a sleep. The server prints its
+# "serving" line after listen(), so that line is a readiness signal; a fixed
+# second is a race, and a race is a failure that comes and goes.
+tries=0
+while ! grep -q serving server.log 2>/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -ge 200 ] && break
+    sleep 0.05
+done
 
 cat server.log
 curl -s -i http://127.0.0.1:8791/
@@ -777,7 +786,13 @@ printf '<h1>live</h1>\n' > live/index.html
 ./prog 8792 live > server.log 2>&1 &
 srv=$!
 trap 'kill $srv 2>/dev/null' EXIT
-sleep 1
+
+tries=0
+while ! grep -q serving server.log 2>/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -ge 200 ] && break
+    sleep 0.05
+done
 
 curl -s -o /dev/null -w "status=%{http_code}\n" http://127.0.0.1:8792/nope
 curl -s -o /dev/null -w "status=%{http_code}\n" http://127.0.0.1:8792/../../../../etc/passwd
@@ -848,15 +863,22 @@ Writing that by hand does not scale, and the standard tool for it is the compile
 emit the dependency list as a side effect of compiling:
 
 ```sh run-project
-cc -MM http.c
+# cc -MM writes the rule make needs: the object, its source, and every header
+# that source includes. This toolchain also names its own SDK settings file, by
+# absolute path -- which SDK is installed is a fact about the machine, not about
+# the program -- so drop the absolute paths and show the project's own rule.
+cc -MM http.c | tr ' \\' '\n\n' | grep -v '^/' | grep -v '^$' | paste -sd' ' -
 ```
 
 ```text
 http.o: http.c http.h path.h
 ```
 
-`-MM` prints the rule `make` needs, including the headers it found, and omits system headers. The
-conventional way to use it is to generate a `.d` file per source and include those files:
+`-MM` prints the rule `make` needs, including the headers it found, and omits system headers.
+On this toolchain the list also carries an absolute path to the SDK's own settings file, which is
+why the pipeline above drops absolute paths: which SDK is installed is a fact about the machine,
+and it does not belong in a rule about your program. The conventional way to use `-MM` is to
+generate a `.d` file per source and include those files:
 
 ```make
 CFLAGS += -MMD
@@ -999,8 +1021,8 @@ reference — it takes the list `main.o path.o ...` and replaces the `.o` suffix
 `main.d path.d ...`.
 
 The block below writes that Makefile over the project's own and then drives it, so the recipe is
-checked rather than described. It compiles from clean, prints the dependency file the compiler wrote,
-and then touches `http.h` to see what `make` decides to redo:
+checked rather than described. It compiles from clean, prints the rule from the dependency file the
+compiler wrote, and then touches `http.h` to see what `make` decides to redo:
 
 ```sh run-project
 cat > Makefile <<'EOF'
@@ -1022,7 +1044,10 @@ EOF
 
 make clean
 make
-cat http.d
+# http.d is the rule the compiler wrote. Show it without the toolchain's own
+# absolute SDK entry, for the same reason as above: the SDK is the machine's,
+# not the project's.
+tr ' \\' '\n\n' < http.d | grep -v '^/' | grep -v '^$' | paste -sd' ' -
 sleep 1
 touch http.h
 make

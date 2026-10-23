@@ -160,22 +160,22 @@ python3 _build/check-standard.py --self-test  # prove the checker can fail
 The checker is a gate, so it carries its own self-test and its own fixtures — a criterion it cannot
 fail is not a criterion.
 
-### Current conformance, 2026-09-21
+### Current conformance, 2026-10-03
 
 Produced by `_build/check-standard.py --no-verify`. Every failure below is a real gap.
 
 | Track | Kind | Chapters | Unmet | Verdict |
 |---|---|---|---|---|
-| `python` | full | 50 / 63 | 6 | **FAIL** — chapters 49–61 unwritten; 28 chapters still have no verified block; layers 4 (security), 5 (architecture), 6 (performance) absent |
-| `cpp` | full | 38 / 67 | 8 | **FAIL** — ch00–37 written and contiguous, 602 blocks green; 0 capstones (45, 54 unwritten); 1 project of 3; layers 2–6 absent |
-| `java` | full | 4 / 40 | 9 | **FAIL** — early build-out; median 2,306 words is under the 2,400 floor; layers absent |
+| `python` | full | 63 / 63 | 0 (structural) | **PASS** — all six layers present, 2 capstones, 3 projects, median 6,215 words; the remaining work was the verification build-out, measured in `python/AUDIT.md` |
+| `cpp` | full | 45 / 70 | 8 | **FAIL** — ch00–44 written and contiguous; Parts VII–XII (ch45–69: capstone 45, internals, cost, architecture, performance, security) unwritten; 1 project of 3 |
+| `java` | full | 61 / 61 | 0 (structural) | **PASS** — all 61 chapters written and machine-verified (2026-09-28 through 2026-10-03); median 5,352 words; all six layers present; 2 capstones; 3 projects; idempotent build; full harness green |
 | the other 11 | mixed | 0 | — | **not started** — build to this standard, not to a copy of Python |
 
-What the checker *passes* is worth stating too, because it shows the existing tracks are not
-broken: Python's median chapter is 3,917 words and C++'s is 4,211 (floor 2,400); Python has its
-2 capstones and 3 projects; **every C++ chapter passes the per-chapter template**; and C++ has no
-stub chapters. Python's remaining 28 per-chapter issues are all the same one — a chapter with no
-verified block yet, which the harness build-out is clearing.
+What the checker *passes* is worth stating too, because it shows the existing tracks are
+not broken: Python's median chapter is 6,215 words and Java's is 5,352 (floor 2,400);
+Python and Java each have their 2 capstones and 3 projects; every written chapter passes
+the per-chapter template; and every chapter of both tracks carries at least one
+machine-verified block.
 
 No track is conformant today. That is the honest state and the reason the standard exists: it
 converts "is it deep enough?" from an opinion into a list of things to build.

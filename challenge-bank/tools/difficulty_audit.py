@@ -46,14 +46,12 @@ SUBJECT_ORDER = ["Math AA HL", "Physics HL", "Computer Science HL", "Business Ma
 # The bank-wide floor is a RATCHET -- it may rise and may not fall -- and the
 # per-subject target is reported as a gap rather than a debt, so it stays visible
 # without turning the pipeline red on a backlog that is being paid down.
-FIGURE_COVERAGE_FLOOR = 0.44        # bank-wide, ratchet (measured 192/435 = 44.1%, 2026-10-06)
-                                    # Batch 31 set this to 0.32 at 110/337 = 32.6% and it then
-                                    # stood unmoved while coverage climbed to 188/427 = 44.0%,
-                                    # so a wave carrying no figure at all would still have cleared
-                                    # it -- a ratchet that cannot be tripped. Batch 42 reset it to
-                                    # the measured share: 192/435 = 44.1% passes, and an eight-item
-                                    # wave with no figures (192/443 = 43.34%) now fails.
-                                    # Maths is still the thinnest at 61/173 = 35%.
+FIGURE_COVERAGE_FLOOR = 0.51        # bank-wide, ratchet (measured 266/510 = 52.2%, 2026-10-21;
+                                    # reset just BELOW the measured share so a figure-free wave of
+                                    # 16 items (266/526 = 50.6%) trips it while a 4-item one
+                                    # (266/514 = 51.8%) still passes. At 0.52 even the four-item
+                                    # wave would trip; the Batch 43 reset to 0.40 was below any
+                                    # trippable value -- 211/470 = 44.9% cleared a 40% floor)
 FIGURE_SUBJECT_TARGET = 0.15        # per subject, reported gap
 
 # Every MCQ option set is authored with the correct answer written first, so a

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A3.3-901 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A3.3 Row multiplication in a one-to-many join, and the consequences for aggregates, for COUNT and for the choice between an inner and an outer join</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A3.3-901</p>
+<button type="button" class="q-done-page" data-qid="CS-A3.3-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A3.3-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A3.3 Database programming (A3.3.4 the construction and behaviour of SQL queries over several tables)</span><span class="chip">P1 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not applicable</span><span class="chip">Determine</span><span class="chip">Construct</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Orders table with three rows and the Payments table with six rows, joined on OrderID, showing that one order can have several payments"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="100" y="42" text-anchor="middle" font-size="10.5" fill="#2563eb">Orders</text><rect x="40" y="50" width="86" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="83" y="64" text-anchor="middle" font-size="8.5" fill="#334155">OrderID</text><rect x="126" y="50" width="86" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="169" y="64" text-anchor="middle" font-size="8.5" fill="#334155">CustID</text><rect x="212" y="50" width="86" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="255" y="64" text-anchor="middle" font-size="8.5" fill="#334155">Value</text><rect x="40" y="70" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="83" y="84" text-anchor="middle" font-size="8.5" fill="#334155">O1</text><rect x="126" y="70" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="169" y="84" text-anchor="middle" font-size="8.5" fill="#334155">C1</text><rect x="212" y="70" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="255" y="84" text-anchor="middle" font-size="8.5" fill="#334155">120</text><rect x="40" y="90" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="83" y="104" text-anchor="middle" font-size="8.5" fill="#334155">O2</text><rect x="126" y="90" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="169" y="104" text-anchor="middle" font-size="8.5" fill="#334155">C1</text><rect x="212" y="90" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="255" y="104" text-anchor="middle" font-size="8.5" fill="#334155">80</text><rect x="40" y="110" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="83" y="124" text-anchor="middle" font-size="8.5" fill="#334155">O3</text><rect x="126" y="110" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="169" y="124" text-anchor="middle" font-size="8.5" fill="#334155">C2</text><rect x="212" y="110" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="255" y="124" text-anchor="middle" font-size="8.5" fill="#334155">200</text><text x="410" y="42" text-anchor="middle" font-size="10.5" fill="#b91c1c">Payments</text><rect x="350" y="50" width="86" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="393" y="64" text-anchor="middle" font-size="8.5" fill="#334155">PayID</text><rect x="436" y="50" width="86" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="479" y="64" text-anchor="middle" font-size="8.5" fill="#334155">OrderID</text><rect x="522" y="50" width="86" height="20" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" rx="2"/><text x="565" y="64" text-anchor="middle" font-size="8.5" fill="#334155">Amount</text><rect x="350" y="70" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="393" y="84" text-anchor="middle" font-size="8.5" fill="#334155">P1</text><rect x="436" y="70" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="479" y="84" text-anchor="middle" font-size="8.5" fill="#334155">O1</text><rect x="522" y="70" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="565" y="84" text-anchor="middle" font-size="8.5" fill="#334155">60</text><rect x="350" y="90" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="393" y="104" text-anchor="middle" font-size="8.5" fill="#334155">P2</text><rect x="436" y="90" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="479" y="104" text-anchor="middle" font-size="8.5" fill="#334155">O1</text><rect x="522" y="90" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="565" y="104" text-anchor="middle" font-size="8.5" fill="#334155">60</text><rect x="350" y="110" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="393" y="124" text-anchor="middle" font-size="8.5" fill="#334155">P3</text><rect x="436" y="110" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="479" y="124" text-anchor="middle" font-size="8.5" fill="#334155">O2</text><rect x="522" y="110" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="565" y="124" text-anchor="middle" font-size="8.5" fill="#334155">80</text><rect x="350" y="130" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="393" y="144" text-anchor="middle" font-size="8.5" fill="#334155">P4</text><rect x="436" y="130" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="479" y="144" text-anchor="middle" font-size="8.5" fill="#334155">O3</text><rect x="522" y="130" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="565" y="144" text-anchor="middle" font-size="8.5" fill="#334155">50</text><rect x="350" y="150" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="393" y="164" text-anchor="middle" font-size="8.5" fill="#334155">P5</text><rect x="436" y="150" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="479" y="164" text-anchor="middle" font-size="8.5" fill="#334155">O3</text><rect x="522" y="150" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="565" y="164" text-anchor="middle" font-size="8.5" fill="#334155">50</text><rect x="350" y="170" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="393" y="184" text-anchor="middle" font-size="8.5" fill="#334155">P6</text><rect x="436" y="170" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="479" y="184" text-anchor="middle" font-size="8.5" fill="#334155">O3</text><rect x="522" y="170" width="86" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="1" rx="2"/><text x="565" y="184" text-anchor="middle" font-size="8.5" fill="#334155">100</text><line x1="300" y1="96" x2="350" y2="96" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="300" y1="116" x2="350" y2="136" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="300" y1="136" x2="350" y2="176" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="325" y="88" text-anchor="middle" font-size="8.5" fill="#64748b">1 to many</text><text x="40" y="260" text-anchor="start" font-size="10" fill="#334155">O1 has two payments, O2 has one and O3 has three</text></g></svg><figcaption>The two tables and the one-to-many relationship between them. Order O1 has two payments, O2 has one and O3 has three.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A shop keeps two tables. $\textsc{Orders}$ holds one row per order, and $\textsc{Payments}$ holds one row per payment received against an order; an order may be paid in several instalments. The figure shows both tables and the one-to-many relationship between them.</p>
+<p>An analyst writes the following query to find the total value of the orders that have received at least one payment:</p>
+<pre><code>SELECT SUM(O.OrderValue)
+FROM Orders O
+JOIN Payments P
+  ON O.OrderID = P.OrderID;
+</code></pre>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Determine the value the query returns, and explain why it is not the total value of the orders, referring to the number of rows the join produces for each order.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Construct a query that returns the correct total of $400$, and explain why your version is not affected by the repetition.</p> <em>(Construct)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>A fourth order O4 worth $150$ is added and has received no payment yet. Determine how many rows the join in part (a) now returns, how many a LEFT JOIN version would return, and what COUNT(*), COUNT(DISTINCT O.OrderID) and COUNT(P.PaymentID) each give over the LEFT JOIN result.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why SUM over the joined table gives the right answer for the total of the payments and the wrong answer for the total of the orders, and state the rule a programmer should apply.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="CS-A3.3-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A shop keeps two tables. $\textsc{Orders}$ holds one row per order, and $\textsc{Payments}$ holds one row per payment received against an order; an order may be paid in several instalments. The figure shows both tables and the one-to-many relationship between them.
+
+An analyst writes the following query to find the total value of the orders that have received at least one payment:
+
+```sql
+SELECT SUM(O.OrderValue)
+FROM Orders O
+JOIN Payments P
+  ON O.OrderID = P.OrderID;
+```
+
+(a) Determine the value the query returns, and explain why it is not the total value of the orders, referring to the number of rows the join produces for each order. [4 marks] (Determine)
+(b) Construct a query that returns the correct total of $400$, and explain why your version is not affected by the repetition. [4 marks] (Construct)
+(c) A fourth order O4 worth $150$ is added and has received no payment yet. Determine how many rows the join in part (a) now returns, how many a LEFT JOIN version would return, and what COUNT(*), COUNT(DISTINCT O.OrderID) and COUNT(P.PaymentID) each give over the LEFT JOIN result. [4 marks] (Determine)
+(d) Explain why SUM over the joined table gives the right answer for the total of the payments and the wrong answer for the total of the orders, and state the rule a programmer should apply. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> The join produces one row per payment: two for O1, one for O2 and three for O3, six rows in all (M1). The OrderValue column belongs to Orders, so it is repeated as many times as the order has payments (M1), giving $2 \times 120 + 1 \times 80 + 3 \times 200 = 920$ (A1). The orders are actually worth $120 + 80 + 200 = 400$, so the query overstates the total by $520$ (A1).</p>
+<p><strong>(b)</strong> One correct form is to aggregate the many side first and join to that:</p>
+<pre><code>SELECT SUM(O.OrderValue)
+FROM Orders O
+WHERE O.OrderID IN
+  (SELECT DISTINCT P.OrderID FROM Payments P);
+</code></pre>
+<p>(A1) The subquery collapses Payments to one row per order before anything is joined, so each Orders row is used at most once (M1). Equivalently, join to $\textsc{(SELECT DISTINCT OrderID FROM Payments)}$ as a derived table (A1). The result is $400$ (A1).</p>
+<p><strong>(c)</strong> O4 has no payment, so the inner join produces no row for it and still returns $6$ rows (A1). A LEFT JOIN keeps O4 with a NULL payment, so it returns $7$ rows (A1). Over that result, COUNT(*) counts rows and gives $7$; COUNT(DISTINCT O.OrderID) counts orders and gives $4$; and COUNT(P.PaymentID) ignores NULLs and gives $6$ (A1)(A1).</p>
+<p><strong>(d)</strong> Every row of Payments appears exactly once in the join, so SUM over a Payments column counts each payment once and is correct; the total of the payments is $400$, which is also the true total of the orders here (A1). Rows of Orders appear once per matching payment, so SUM over an Orders column counts some orders several times (A1). The rule is to aggregate each measure at the granularity of the table it belongs to — reduce the many side to one row per key before joining, or aggregate the two tables separately and combine the results (A1).</p>
+<p>A second correct form is worth giving, because it is the one a production system would usually prefer:</p>
+<pre><code>SELECT SUM(O.OrderValue)
+FROM Orders O
+WHERE EXISTS
+  (SELECT 1 FROM Payments P
+   WHERE P.OrderID = O.OrderID);
+</code></pre>
+<p>The correlated subquery is evaluated once per order row and returns as soon as one match is found, so no intermediate row set is ever multiplied and no DISTINCT is needed. It also scales better than the IN form on large tables, since the engine can stop searching at the first matching payment.</p>
+<p>Either form returns $400$. A third approach — aggregating the two tables separately and subtracting — is not available here, because the requirement is the total for orders that have received a payment, which is a filtered total rather than a difference of two totals.</p>
+<p>The rule in (d) can be stated tightly enough to be checked mechanically. In a join, every row of the table on the many side survives exactly once and every row of the table on the one side survives as many times as it has matches, so any aggregate taken over a column of the one side is weighted by fan-out while the same aggregate over a column of the many side is not. That single observation explains both results in (d): the payment column lives on the many side and may be summed freely, while the order value column lives on the one side and is counted once per instalment.</p>
+<p>The dependable defence is not to remember the rule but to test the join before aggregating it. Comparing COUNT(*) with COUNT(DISTINCT key) on the joined result exposes fan-out at once, and a programmer who checks it discovers the duplication while the query is being written rather than after the figure has reached a report. Where the aggregate must survive a one-to-many join anyway, the clean remedy is to collapse the child table to a per-parent subtotal first and join that, since the relation being joined is then one-to-one and repetition is impossible by construction.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the method mark is for counting the joined rows per order; a candidate who spots that the answer is too large but cannot say why earns the conclusion mark only.</p>
+<p>In (b) accept any correct SQL: a DISTINCT derived table, a correlated EXISTS, or SUM(DISTINCT ...) is not acceptable because it silently drops two orders of equal value — a candidate who proposes it should be told why it is wrong even if it happens to give the right number here.</p>
+<p>In (c) award one mark per figure. The COUNT(DISTINCT ...) figure is the discriminating one; candidates who give 6 for it have confused orders with payments.</p>
+<p>In (d) the rule must be stated in terms of granularity. 'Be careful with joins' earns nothing.</p>
+<p>Insist on SQL that would actually run: the column references must be qualified, the join condition must name the key on both sides, and the aggregate must not be wrapped around a column of the many side unless that is what is wanted. A candidate who writes pseudocode earns the method marks only if the structure is unambiguous.</p>
+<p>Note for (c): a candidate who gives COUNT(*) as $6$ for the LEFT JOIN has forgotten the unmatched order, which is the one thing an outer join exists to preserve. That is worth a specific comment rather than a silent cross. Conversely, a candidate who gives COUNT(DISTINCT O.OrderID) as $3$ has dropped the unpaid order from the count of orders, which is a different error and should be marked separately.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A join is a set operation on rows, and it has a multiplicity: each row of the output is a pair of matching rows, one from each side. When the relationship is one to many the multiplicity is greater than one on the 'one' side, which means the columns coming from that side are duplicated in the output. Nothing in the syntax of SQL flags this; SUM simply adds up whatever rows it is given.</p>
+<p>The reason the error is so easy to miss is that the same query is correct for a different column. Summing the payment amounts over the join gives $400$, which is right, because each payment appears exactly once. A developer who tests the query by checking the payment total, finds it correct, and concludes that the join is sound has validated the wrong column — and the two totals agree here, which removes the last chance of noticing.</p>
+<p>The discipline is to ask, for each measure, at what granularity it is defined, and to build the query so that the rows reaching the aggregate are at that granularity. Order values are defined per order, so the rows must be one per order; payment amounts are defined per payment, so the rows must be one per payment. Those two requirements cannot both be met by the same flat join, which is why the correct solution reduces the many side first or aggregates separately and combines.</p>
+<p>The same trap has a second disguise worth knowing, because it bites in the opposite direction. Replacing the inner join with a LEFT JOIN changes which rows survive, and therefore which orders contribute to any aggregate at all: an INNER JOIN silently excludes orders with no payments, so a query intended to report on all orders reports on a subset and nobody notices, because the query returns a number rather than an error. That is the reason the counts in part (c) differ by one, and it is the reason COUNT(*) and COUNT(column) differ by one as well: COUNT(*) counts the preserved row and COUNT(column) skips its NULL.</p>
+<p>Putting the two together, the safe habit when aggregating across a relationship is to state the intended population first — all orders, or only paid ones — and then to check that the join type and the aggregate's granularity both match it. Most reporting bugs in SQL are one of those two mismatches, and both are invisible in the output.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A3.3 Row multiplication in a one-to-many join, and the consequences for aggregates, for COUNT and for the choice between an inner and an outer join</dd></div>
+  <div><dt>Challenge lever</dt><dd>Joining Orders to Payments repeats each order row once per payment, so summing a column that lives in the Orders table over the joined result counts some orders twice or three times. Summing a column that lives in the Payments table over the same join is nevertheless correct, which is what makes the error invisible to a candidate who only sanity-checks one of the two.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A3.3 Database programming (A3.3.4 the construction and behaviour of SQL queries over several tables)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>The joined row set was enumerated explicitly in code, once by nested loops over the two tables and once by building the multiplicity dictionary, and both sums and all three counts were read from that enumeration.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>CS_HL_P1_2002May_q04 (similarity 0.005)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-3.13-401 (similarity 0.009)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

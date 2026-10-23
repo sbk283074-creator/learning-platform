@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL2.13-955 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Rational functions: factorising numerator and denominator, cancelling a common factor while recording the value it removes from the domain, and tracing that removed value through to the range and the inverse</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL2.13-955</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL2.13-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL2.13-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 2: Functions</span><span class="chip chip-key">AHL 2.13 Rational functions of the form f(x) = (ax + b)/(cx + d) and f(x) = (ax^2 + bx + c)/(dx + e).</span><span class="chip">P2 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: required</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Find</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 680 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The graph of the rational function"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="46" y1="334" x2="634" y2="334" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="334" x2="46" y2="46" stroke="#1e293b" stroke-width="1.4"/><polyline points="46.0,179.3 47.8,179.1 49.7,178.9 51.5,178.6 53.4,178.4 55.2,178.2 57.0,177.9 58.9,177.7 60.7,177.4 62.5,177.2 64.4,176.9 66.2,176.6 68.0,176.4 69.9,176.1 71.7,175.8 73.6,175.5 75.4,175.2 77.2,174.9 79.1,174.6 80.9,174.3 82.8,174.0 84.6,173.7 86.4,173.3 88.3,173.0 90.1,172.7 91.9,172.3 93.8,172.0 95.6,171.6 97.5,171.2 99.3,170.8 101.1,170.4 103.0,170.0 104.8,169.6 106.6,169.2 108.5,168.8 110.3,168.4 112.1,167.9 114.0,167.4 115.8,167.0 117.7,166.5 119.5,166.0 121.3,165.5 123.2,165.0 125.0,164.4 126.9,163.9 128.7,163.3 130.5,162.8 132.4,162.2 134.2,161.6 136.0,160.9 137.9,160.3 139.7,159.6 141.5,158.9 143.4,158.2 145.2,157.5 147.1,156.8 148.9,156.0 150.7,155.2 152.6,154.4 154.4,153.5 156.2,152.7 158.1,151.8 159.9,150.8 161.8,149.9 163.6,148.9 165.4,147.8 167.3,146.7 169.1,145.6 171.0,144.5 172.8,143.3 174.6,142.0 176.5,140.7 178.3,139.3 180.1,137.9 182.0,136.4 183.8,134.9 185.7,133.3 187.5,131.6 189.3,129.8 191.2,128.0 193.0,126.0 194.8,123.9 196.7,121.8 198.5,119.5 200.3,117.1 202.2,114.6 204.0,111.9 205.9,109.0 207.7,106.0 209.5,102.8 211.4,99.3 213.2,95.7 215.1,91.7 216.9,87.5 218.7,82.9 220.6,78.0 222.4,72.7 224.2,66.9 226.1,60.5 227.9,53.6 229.8,46.0" fill="none" stroke="#2563eb" stroke-width="1.6"/><polyline points="312.4,334.0 315.2,326.8 317.9,320.3 320.7,314.5 323.5,309.2 326.2,304.5 329.0,300.1 331.7,296.1 334.5,292.5 337.2,289.1 340.0,286.0 342.8,283.1 345.5,280.4 348.3,277.9 351.0,275.6 353.8,273.4 356.5,271.3 359.3,269.4 362.1,267.5 364.8,265.8 367.6,264.2 370.3,262.6 373.1,261.2 375.8,259.8 378.6,258.5 381.3,257.2 384.1,256.0 386.9,254.9 389.6,253.8 392.4,252.7 395.1,251.7 397.9,250.8 400.6,249.8 403.4,249.0 406.2,248.1 408.9,247.3 411.7,246.5 414.4,245.8 417.2,245.0 419.9,244.3 422.7,243.6 425.4,243.0 428.2,242.4 431.0,241.8 433.7,241.2 436.5,240.6 439.2,240.0 442.0,239.5 444.7,239.0 447.5,238.5 450.2,238.0 453.0,237.5 455.8,237.1 458.5,236.6 461.3,236.2 464.0,235.8 466.8,235.4 469.5,235.0 472.3,234.6 475.1,234.2 477.8,233.8 480.6,233.5 483.3,233.1 486.1,232.8 488.8,232.4 491.6,232.1 494.3,231.8 497.1,231.5 499.9,231.2 502.6,230.9 505.4,230.6 508.1,230.3 510.9,230.1 513.6,229.8 516.4,229.5 519.2,229.3 521.9,229.0 524.7,228.8 527.4,228.5 530.2,228.3 532.9,228.1 535.7,227.8 538.4,227.6 541.2,227.4 544.0,227.2 546.7,227.0 549.5,226.8 552.2,226.6 555.0,226.4 557.7,226.2 560.5,226.0 563.3,225.8 566.0,225.6 568.8,225.5 571.5,225.3 574.3,225.1 577.0,224.9 579.8,224.8 582.5,224.6 585.3,224.4 588.1,224.3 590.8,224.1 593.6,224.0 596.3,223.8 599.1,223.7 601.8,223.5 604.6,223.4 607.4,223.3 610.1,223.1 612.9,223.0 615.6,222.8 618.4,222.7 621.1,222.6 623.9,222.5 626.6,222.3 629.4,222.2 632.2,222.1 634.9,222.0" fill="none" stroke="#dc2626" stroke-width="1.6"/><text x="618" y="358" text-anchor="middle" font-size="12" fill="#1e293b">x</text><text x="68" y="40" text-anchor="middle" font-size="12" fill="#1e293b">y</text></g></svg><figcaption>The graph of the function drawn from its own equation. The two branches are separated by one value of x that the function does not take, and the horizontal line the branches approach is not drawn.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The function $f$ is defined by</p>
+<p>$$f(x) = \frac{x^2 - 5x + 6}{x^2 - 4}.$$</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that $f(x)$ can be written as $\frac{x - 3}{x + 2}$, and state the value of $x$ for which this cancelled form is not equivalent to $f$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the equations of the asymptotes of the graph of $y = f(x)$, justifying which of them is vertical and which is horizontal.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Find the coordinates of the points at which the graph of $y = f(x)$ crosses the coordinate axes.</p> <em>(Find)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>A student states that the range of $f$ is all real numbers except $1$. Explain why this is incorrect, and state the correct range.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Determine the inverse function $f^{-1}$ and state its domain, explaining how the excluded value from part (a) reaches your answer.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="MATH-AHL2.13-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The function $f$ is defined by
+
+$$f(x) = \frac{x^2 - 5x + 6}{x^2 - 4}.$$
+
+(a) Show that $f(x)$ can be written as $\frac{x - 3}{x + 2}$, and state the value of $x$ for which this cancelled form is not equivalent to $f$. [3 marks] (Show that)
+(b) Determine the equations of the asymptotes of the graph of $y = f(x)$, justifying which of them is vertical and which is horizontal. [3 marks] (Determine)
+(c) Find the coordinates of the points at which the graph of $y = f(x)$ crosses the coordinate axes. [3 marks] (Find)
+(d) A student states that the range of $f$ is all real numbers except $1$. Explain why this is incorrect, and state the correct range. [3 marks] (Explain)
+(e) Determine the inverse function $f^{-1}$ and state its domain, explaining how the excluded value from part (a) reaches your answer. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Factorising,</p>
+<p>$$f(x) = \frac{(x - 2)(x - 3)}{(x - 2)(x + 2)} \quad\text{(M1)},$$</p>
+<p>and the factor $x - 2$ cancels to give $\frac{x - 3}{x + 2}$. The cancellation multiplies and divides by $x - 2$, so it is valid only where $x - 2 \neq 0$ <strong>(A1)</strong>. At $x = 2$ the original is $\frac{0}{0}$, which is undefined, whereas the cancelled form gives $-\frac{1}{4}$, so the two forms are not equivalent at $x = 2$ <strong>(AG)</strong>.</p>
+<p><strong>Part (b).</strong> The vertical asymptote comes from a zero of the denominator that is not a zero of the numerator. After cancellation the denominator is $x + 2$, which vanishes at $x = -2$, and the numerator there is $-5 \neq 0$, so $x = -2$ is a vertical asymptote <strong>(M1)</strong>. The zero at $x = 2$ was a common factor, not a pole, so it produces no asymptote. For the horizontal asymptote, numerator and denominator are both linear after cancellation with leading coefficient $1$, so $f(x) \to 1$ as $x \to \pm\infty$ and $y = 1$ is a horizontal asymptote <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> The graph crosses the $x$-axis where the numerator vanishes: $x = 3$, giving $(3, 0)$ <strong>(M1)</strong>. It crosses the $y$-axis at $x = 0$, where $f(0) = \frac{6}{-4} = -\frac{3}{2}$, giving $\left(0, -\frac{3}{2}\right)$ <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> The student has worked from the cancelled form $\frac{x - 3}{x + 2}$. That function does have range $\mathbb{R} \setminus \{1\}$, because $y = 1$ is its horizontal asymptote and every other value is attained <strong>(M1)</strong>. But $f$ is that function with $x = 2$ removed from its domain, so $f$ never attains the value the cancelled form takes at $x = 2$, namely $-\frac{1}{4}$ <strong>(M1)</strong>. The range of $f$ is therefore</p>
+<p>$$\mathbb{R} \setminus \left\{1, -\frac{1}{4}\right\} \quad\text{(A1)}.$$</p>
+<p><strong>Part (e).</strong> Writing $y = \frac{x - 3}{x + 2}$ and solving for $x$,</p>
+<p>$$y(x + 2) = x - 3 \quad\Rightarrow\quad xy + 2y = x - 3 \quad\Rightarrow\quad x(y - 1) = -3 - 2y,$$</p>
+<p>so</p>
+<p>$$f^{-1}(x) = \frac{2x + 3}{1 - x} \quad\text{(M1)}.$$</p>
+<p>The domain of $f^{-1}$ is the range of $f$, so it is $\mathbb{R} \setminus \left\{1, -\frac{1}{4}\right\}$ <strong>(A1)</strong>. The excluded value from part (a) arrives here because the inverse has to send every output of $f$ back to a legal input of $f$, and $f^{-1}\left(-\frac{1}{4}\right) = \frac{-\frac{1}{2} + 3}{1 + \frac{1}{4}} = \frac{5/2}{5/4} = 2$, which is precisely the input $f$ does not accept. The exclusion is not an artefact of the formula; it is the formula reporting the hole <strong>(AG)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the factorised form $\frac{(x - 2)(x - 3)}{(x - 2)(x + 2)}$; (A1) for the cancelled form together with the restriction $x \neq 2$; (A1) for the observation that the original is undefined at $x = 2$ while the cancelled form is not. Accept the value stated as $x = 2$ with either justification.</p>
+<p><strong>(b)</strong> (M1) for $x = -2$ with the reason that the denominator vanishes and the numerator does not; (A1) for $y = 1$ with the reason that numerator and denominator have the same degree and leading coefficient. Do not award the vertical-asymptote mark for $x = 2$.</p>
+<p><strong>(c)</strong> (M1) for $(3, 0)$; (A1) for $\left(0, -\frac{3}{2}\right)$. Accept $-1.5$.</p>
+<p><strong>(d)</strong> (M1) for recognising that the student's range is correct for the cancelled function but not for $f$; (M1) for identifying $-\frac{1}{4}$ as the additional excluded value, whether by evaluating the cancelled form at $x = 2$ or by solving $\frac{x - 3}{x + 2} = -\frac{1}{4}$ and obtaining $x = 2$; (A1) for the range $\mathbb{R} \setminus \{1, -\frac{1}{4}\}$.</p>
+<p><strong>(e)</strong> (M1) for $f^{-1}(x) = \frac{2x + 3}{1 - x}$ or an algebraically equivalent form; (A1) for the domain $\mathbb{R} \setminus \{1, -\frac{1}{4}\}$; (A1) for the explanation, which must connect the domain of the inverse to the range of $f$ and must identify $f^{-1}\left(-\frac{1}{4}\right) = 2$ or an equivalent statement. A candidate who gives the domain as $\mathbb{R} \setminus \{1\}$ earns the first two marks only.</p>
+<p>Throughout, accept set notation, interval notation and prose, and accept $y = 1$ described as a horizontal asymptote or as a limit as $x$ tends to infinity.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is a single idea applied five times. The cancellation in part (a) is legitimate and incomplete at the same time: it is an identity on the domain of $f$, and the domain of $f$ is smaller than the domain of the cancelled expression by exactly one point. Everything downstream inherits that one point.</p>
+<p>The parts are ordered so that the unaffected questions come first and the affected ones last. The asymptotes are unaffected, because an asymptote is a limiting behaviour and one missing point does not change a limit. The intercepts are unaffected, because $x = 2$ is neither axis. The range is affected, and the domain of the inverse is affected in the same way and for the same reason, which is the point of part (e): the inverse is obliged to respect the range of $f$, and the formula $f^{-1}\left(-\frac{1}{4}\right) = 2$ makes the obligation arithmetic rather than a matter of conscience.</p>
+<p>That last identity is the most useful thing in the item. It says that the excluded output of $f$ and the excluded input of $f$ are linked by the inverse, so a candidate who remembers only one of the two exclusions can recover the other. It also explains why the graph of $f$ and the graph of the cancelled function are not the same picture: the second has a point at $\left(2, -\frac{1}{4}\right)$ and the first has a hole.</p>
+<p>The figure is drawn from the cancelled expression, so the hole is not visible in it. That is deliberate: the picture cannot be the evidence, because the picture is the thing that is wrong. A candidate who trusts the graph will agree with the student in part (d).</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 2: Functions — Rational functions: factorising numerator and denominator, cancelling a common factor while recording the value it removes from the domain, and tracing that removed value through to the range and the inverse</dd></div>
+  <div><dt>Challenge lever</dt><dd>The numerator and denominator share a factor, so the function simplifies, and the simplification is valid everywhere except at one value of x where the original is undefined. Every question that follows is affected by that single excluded value: the asymptotes are unaffected, the intercepts are unaffected, but the range loses one extra number and the inverse&#x27;s domain loses the corresponding input. A candidate who cancels and moves on gets the shape right and the range and the inverse wrong.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 2.13 Rational functions of the form f(x) = (ax + b)/(cx + d) and f(x) = (ax^2 + bx + c)/(dx + e).</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not applicable: this is an original item.</dd></div>
+  <div><dt>Verification</dt><dd>every claimed intercept and asymptote is cross-checked by substitution into the original unreduced form, the excluded input is cross-checked as the value that makes the reduced denominator vanish, and the inverse is cross-checked by a round trip through the forward function</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2022Nov_q10 (similarity 0.039)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL2.4-001 (similarity 0.045)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

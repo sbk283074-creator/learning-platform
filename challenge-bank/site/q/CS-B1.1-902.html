@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-B1.1-902 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>B1.1 An abstraction of a pedestrian-crossing controller that deletes the clearance state, where the omitted state carries a timing constraint the model cannot express and the resulting cycle is fifteen seconds short</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-B1.1-902</p>
+<button type="button" class="q-done-page" data-qid="CS-B1.1-902" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-B1.1-902">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: Computational thinking and problem-solving</span><span class="chip chip-key">B1.1 Approaches to computational thinking</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Construct</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two state diagrams side by side. The left one, labelled the controller, has three states: vehicles go, walk, and clearance, arranged in a cycle with arrows between them. The right one, labelled the student's model, has two states: vehicles go and walk, arranged in a cycle. An arrow from the walk state of the left diagram points directly to the vehicles go state, and a label notes that the clearance state has been deleted."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="120" y="30" text-anchor="middle" font-size="11.5" fill="#1e3a8a">the controller</text><text x="350" y="30" text-anchor="middle" font-size="11.5" fill="#7f1d1d">the student's model</text><rect x="60" y="70" width="110" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="115" y="87" text-anchor="middle" font-size="10.5" fill="#166534">vehicles go</text><text x="115" y="103" text-anchor="middle" font-size="9.5" fill="#166534">45 s</text><rect x="60" y="150" width="110" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="115" y="167" text-anchor="middle" font-size="10.5" fill="#1e40af">walk</text><text x="115" y="183" text-anchor="middle" font-size="9.5" fill="#1e40af">20 s</text><rect x="185" y="110" width="110" height="40" fill="#fef3c7" stroke="#ca8a04" stroke-width="1.1" rx="2"/><text x="240" y="127" text-anchor="middle" font-size="10.5" fill="#854d0e">clearance</text><text x="240" y="143" text-anchor="middle" font-size="9.5" fill="#854d0e">15 s</text><line x1="170" y1="90" x2="185" y2="120" stroke="#334155" stroke-width="1.3"/><line x1="240" y1="150" x2="170" y2="190" stroke="#334155" stroke-width="1.3"/><line x1="115" y1="190" x2="115" y2="112" stroke="#334155" stroke-width="1.3"/><polygon points="110,114 120,114 115,106" fill="#334155"/><text x="196" y="96" text-anchor="middle" font-size="10.5" fill="#0f172a">cycle 80 s</text><rect x="300" y="90" width="100" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="1.1" rx="2"/><text x="350" y="107" text-anchor="middle" font-size="10.5" fill="#166534">vehicles go</text><text x="350" y="123" text-anchor="middle" font-size="9.5" fill="#166534">45 s</text><rect x="300" y="160" width="100" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="350" y="177" text-anchor="middle" font-size="10.5" fill="#1e40af">walk</text><text x="350" y="193" text-anchor="middle" font-size="9.5" fill="#1e40af">20 s</text><line x1="400" y1="110" x2="400" y2="160" stroke="#334155" stroke-width="1.3"/><line x1="300" y1="160" x2="300" y2="110" stroke="#334155" stroke-width="1.3"/><polygon points="295,114 305,114 300,106" fill="#334155"/><text x="430" y="135" text-anchor="end" font-size="10.5" fill="#7f1d1d">cycle 65 s</text><text x="235" y="232" text-anchor="middle" font-size="10.5" fill="#475569">the deleted state is the one that keeps pedestrians off the road</text></g></svg><figcaption>The controller as three states and as the student's two states. Deleting the clearance state does not delete the time a pedestrian needs to finish crossing; it only deletes the model's knowledge of it, and the cycle comes out fifteen seconds short.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A pedestrian crossing controls a single carriageway. The road is $16\ \mathrm{m}$ wide and pedestrians walk at $1.2\ \mathrm{m\,s^{-1}}$. The controller is specified as a cycle of three intervals: the vehicle phase lasts $45\ \mathrm{s}$, the walk signal is shown for $20\ \mathrm{s}$, and a clearance interval follows the walk signal before the vehicle phase begins again.</p>
+<p>A student models the controller with two states, $\mathit{vehicles\ go}$ and $\mathit{walk}$, alternating indefinitely, and states that the model is a correct abstraction because it reproduces the two intervals the specification quotes.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Calculate the time a pedestrian needs to cross the road, and hence the smallest whole number of seconds the clearance interval can be. State whether a clearance interval of $13\ \mathrm{s}$ is sufficient.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the state the student's model omits, state the constraint that state carries which the two remaining states cannot express, and describe the failure the omission causes in operation.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Repair the abstraction by adding the missing state, calculate the length of the resulting cycle, and quantify the error in the student's cycle length as an absolute and a relative amount.</p> <em>(Construct)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>A second student models the push button as an input that changes the state to walk whenever it is pressed. Explain what this abstraction hides, and state the longest additional wait a pedestrian can suffer as a result.</p> <em>(Explain)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>Explain the difference between an abstraction that hides a detail of the implementation and an abstraction that hides a constraint of the specification.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-B1.1-902">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A pedestrian crossing controls a single carriageway. The road is $16\ \mathrm{m}$ wide and pedestrians walk at $1.2\ \mathrm{m\,s^{-1}}$. The controller is specified as a cycle of three intervals: the vehicle phase lasts $45\ \mathrm{s}$, the walk signal is shown for $20\ \mathrm{s}$, and a clearance interval follows the walk signal before the vehicle phase begins again.
+
+A student models the controller with two states, $\mathit{vehicles\ go}$ and $\mathit{walk}$, alternating indefinitely, and states that the model is a correct abstraction because it reproduces the two intervals the specification quotes.
+
+(a) Calculate the time a pedestrian needs to cross the road, and hence the smallest whole number of seconds the clearance interval can be. State whether a clearance interval of $13\ \mathrm{s}$ is sufficient. [3 marks] (Calculate)
+(b) Determine the state the student&#x27;s model omits, state the constraint that state carries which the two remaining states cannot express, and describe the failure the omission causes in operation. [4 marks] (Determine)
+(c) Repair the abstraction by adding the missing state, calculate the length of the resulting cycle, and quantify the error in the student&#x27;s cycle length as an absolute and a relative amount. [4 marks] (Construct)
+(d) A second student models the push button as an input that changes the state to walk whenever it is pressed. Explain what this abstraction hides, and state the longest additional wait a pedestrian can suffer as a result. [3 marks] (Explain)
+(e) Explain the difference between an abstraction that hides a detail of the implementation and an abstraction that hides a constraint of the specification. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The crossing time is</p>
+<p>$$t = \frac{16}{1.2} = 13.33\ \mathrm{s} \quad\text{(M1)(A1)}.$$</p>
+<p>A clearance interval of $13\ \mathrm{s}$ covers $1.2 \times 13 = 15.6\ \mathrm{m}$, which is less than the $16\ \mathrm{m}$ width, so it is not sufficient <strong>(A1)</strong>. The smallest whole number of seconds that is sufficient is $14$, which covers $1.2 \times 14 = 16.8\ \mathrm{m}$ <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> The omitted state is the clearance interval, the interval between the end of the walk signal and the start of the vehicle phase <strong>(A1)</strong>. The constraint it carries is that the interval must be at least as long as the crossing time, because a pedestrian who stepped off the kerb at the end of the walk signal is still on the carriageway <strong>(A1)</strong>. Neither of the two surviving states can express it: the walk state describes what the signal shows, not where the pedestrians are, and the vehicle state describes what the traffic does, not what must be true before it does it <strong>(M1)</strong>.</p>
+<p>In operation the failure is that the vehicle phase begins immediately after the walk signal ends, so a pedestrian who started crossing at the last moment is still on the road for up to $13.3\ \mathrm{s}$ while traffic is moving <strong>(A1)</strong>. The model is not merely inaccurate about the timing: it has no state in which the requirement could be checked, so no test of the two surviving states can detect the defect.</p>
+<p><strong>Part (c).</strong> The repaired model has three states, with the clearance state inserted between walk and vehicles go:</p>
+<p>$$\mathit{vehicles\ go} \to \mathit{walk} \to \mathit{clearance} \to \mathit{vehicles\ go} \quad\text{(M1)}.$$</p>
+<p>The cycle is</p>
+<p>$$45 + 20 + 15 = 80\ \mathrm{s} \quad\text{(A1)},$$</p>
+<p>against the student's</p>
+<p>$$45 + 20 = 65\ \mathrm{s} \quad\text{(A1)}.$$</p>
+<p>The error is therefore $15\ \mathrm{s}$ in absolute terms <strong>(A1)</strong> and</p>
+<p>$$\frac{15}{65} \times 100 = 23.1\% \quad\text{(A1)}$$</p>
+<p>of the student's cycle. The clearance interval is $18.75\%$ of the true cycle, so the model omits almost a quarter of the behaviour it claims to reproduce.</p>
+<p><strong>Part (d).</strong> The abstraction hides the fact that a request must be remembered. A pedestrian who presses the button during the walk interval or the clearance interval, that is during $35\ \mathrm{s}$ of every $80\ \mathrm{s}$ cycle, produces a request that the model discards, because the model only acts on a press that arrives while the vehicle phase is running <strong>(M1)</strong>. The consequence is that such a pedestrian is not served in the current cycle and must wait for the whole of the following vehicle phase to end <strong>(A1)</strong>: an additional wait of $45\ \mathrm{s}$, taking the total wait from the press to the walk signal to between $45\ \mathrm{s}$ and $80\ \mathrm{s}$ depending on when in the cycle the press arrived <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> Hiding a detail of the implementation removes information the user of the abstraction does not need: whether the controller is a counter, a timer or a loop over a schedule is invisible from outside and changes nothing observable <strong>(A1)</strong>. Hiding a constraint of the specification removes information the abstraction needs in order to be correct, because the constraint relates states that the abstraction has deleted <strong>(A1)</strong>. The first kind of hiding is what abstraction is for; the second kind produces a model that agrees with every number it was given and is still wrong.</p>
+<p>A check on the whole item is that the repaired cycle must be longer than the student's by exactly the clearance interval, and that the clearance interval must exceed the crossing time computed in (a); $15\ \mathrm{s}$ against $13.33\ \mathrm{s}$ satisfies both, and the $2\ \mathrm{m}$ by which the covered distance exceeds the road width is the margin that absorbs a slow pedestrian.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1)(A1) for $13.33$ s; (A1) for the conclusion that $13$ s is insufficient, with the distance comparison; (A1) for $14$ s. Accept $13.3$ s.</p>
+<p><strong>(b)</strong> (A1) for naming the clearance state; (A1) for the constraint that it must cover the crossing time; (M1) for the argument that neither surviving state can express it; (A1) for the operational failure, with the $13.3$ s figure.</p>
+<p><strong>(c)</strong> (M1) for the three-state cycle; (A1) for $80$ s; (A1) for $65$ s; (A1) for the $15$ s error; (A1) for $23.1$ per cent. Accept $23$ per cent.</p>
+<p><strong>(d)</strong> (M1) for the request being discarded; (A1) for the additional $45$ s; (A1) for the range $45$ s to $80$ s. Accept an answer that gives only the maximum additional wait. The discard is not a fault of the controller: it is what a finite-state machine does with a request it cannot honour inside the current cycle, and the item is asking whether the candidate can say so without calling it a bug.</p>
+<p><strong>(e)</strong> (A1) for the implementation detail, (A1) for the specification constraint. Do not award the second mark to a candidate who says only that one abstraction is better than the other.</p>
+<p>Throughout, accept three significant figures and award follow-through marks for later parts computed from a candidate's own crossing time. Part (b) is the discriminating part of the item: a candidate who names the missing state but does not connect it to the crossing time has described a refactoring rather than identified a defect, and earns the first two marks only.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Abstraction is usually taught as the art of leaving things out, and the examples chosen to illustrate it are usually safe: the colour of a car is left out of a traffic model, the brand of a processor is left out of a cost model. This item is about the other kind, where the thing left out is a constraint that relates two states the abstraction keeps.</p>
+<p>The pedestrian-crossing controller looks like a two-state alternation because the specification names two intervals and two signals. What it also contains, implicitly, is a requirement about the physical world: nobody is still on the carriageway when the vehicles start. That requirement has to live somewhere, and the only place it can live is a state between the end of the walk signal and the start of the vehicle phase. Delete that state and the requirement has no home: the model has nothing to check it against, so it is not that the model gets the timing wrong, it is that the model cannot represent the timing at all.</p>
+<p>The arithmetic makes the omission measurable. A pedestrian needs $13.33$ s to cross a $16$ m road at $1.2$ metres per second, so the clearance interval must be at least $14$ s in whole seconds; the specified $15$ s covers $18$ m and leaves a two-metre margin. The student's cycle of $65$ s is $15$ s short, which is $23.1$ per cent of the model's own cycle, and the missing interval is exactly the interval whose length is set by the constraint the model deleted. A model that is wrong by a quarter is not a rounding error; it is a different system.</p>
+<p>The second student's button model makes the same mistake in a different place. Treating a press as an event that changes the state hides the requirement that a request persists until it is served. A press during the walk or clearance interval, $35$ s out of every $80$ s, is discarded, and the pedestrian waits an extra $45$ s for the next vehicle phase to end. The model is again consistent with everything it was told and wrong about something it was not told.</p>
+<p>The transferable test is to ask of any abstraction what would have to be true for it to be wrong. If the answer names only implementation choices, the abstraction is safe. If the answer names a relationship between quantities the abstraction has kept, the abstraction is unsafe, and the relationship is a state that has been deleted rather than a detail that has been hidden.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: Computational thinking and problem-solving — B1.1 An abstraction of a pedestrian-crossing controller that deletes the clearance state, where the omitted state carries a timing constraint the model cannot express and the resulting cycle is fifteen seconds short</dd></div>
+  <div><dt>Challenge lever</dt><dd>The specification reads as an alternation between two states, vehicles go and people walk, and a two-state model of it reproduces every number the specification quotes. The state it deletes is the clearance interval, and the timing constraint that interval carries is the one number the specification does not quote: a pedestrian needs 13.3 s to cross, so the clearance interval must be at least 14 s, and a model without the state cannot express that requirement at all. The consequence is a cycle that is fifteen seconds short and a traffic phase that begins while a pedestrian is still on the road, which is a defect no test of the two surviving states can reveal.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B1.1 Approaches to computational thinking</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The crossing geometry and the cycle arithmetic are standard; the item is built around the deleted clearance state.</dd></div>
+  <div><dt>Verification</dt><dd>crossing time, covered distances, both cycle lengths and the percentage shortfall computed from the stated geometry and asserted</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P2_2023Nov_TZ1_q02 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL5.19-802 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-20</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

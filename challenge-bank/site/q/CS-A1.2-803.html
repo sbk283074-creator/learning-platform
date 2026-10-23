@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A1.2-803 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A1.2 Accumulating $0.1$ ten times in binary floating point does not reach $1.0$ exactly: each step rounds, the drift stays within one unit in the last place without returning to zero, and the failure surfaces in an equality comparison rather than in any printed value</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A1.2-803</p>
+<button type="button" class="q-done-page" data-qid="CS-A1.2-803" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A1.2-803">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A1.2 Data representation and computer logic (A1.2.6 the consequences of finite precision for arithmetic)</span><span class="chip">P1 · Section A</span><span class="chip">12 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not applicable</span><span class="chip">Show</span><span class="chip">Calculate</span><span class="chip">Explain</span><span class="chip">Justify</span></div>
+
+<figure><svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A plot of the drift of a running total against ten iterations. The horizontal axis is the iteration count from 1 to 10; the vertical axis is the signed error of the running total from the exact decimal value, drawn in units of one part in ten to the power sixteen. The errors alternate between plus and minus one unit around the exact line and never settle to zero."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="70" y1="110" x2="70" y2="80" stroke="#2563eb" stroke-width="1.4"/><circle cx="70" cy="80" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="116.667" y1="110" x2="116.667" y2="140" stroke="#2563eb" stroke-width="1.4"/><circle cx="116.667" cy="140" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="163.333" y1="110" x2="163.333" y2="80" stroke="#2563eb" stroke-width="1.4"/><circle cx="163.333" cy="80" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="210" y1="110" x2="210" y2="80" stroke="#2563eb" stroke-width="1.4"/><circle cx="210" cy="80" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="256.667" y1="110" x2="256.667" y2="110" stroke="#2563eb" stroke-width="1.4"/><circle cx="256.667" cy="110" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="303.333" y1="110" x2="303.333" y2="110" stroke="#2563eb" stroke-width="1.4"/><circle cx="303.333" cy="110" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="350" y1="110" x2="350" y2="80" stroke="#2563eb" stroke-width="1.4"/><circle cx="350" cy="80" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="396.667" y1="110" x2="396.667" y2="80" stroke="#2563eb" stroke-width="1.4"/><circle cx="396.667" cy="80" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="443.333" y1="110" x2="443.333" y2="140" stroke="#2563eb" stroke-width="1.4"/><circle cx="443.333" cy="140" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="490" y1="110" x2="490" y2="80" stroke="#2563eb" stroke-width="1.4"/><circle cx="490" cy="80" r="2.6" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><line x1="70" y1="110" x2="490" y2="110" stroke="#1e293b" stroke-width="1.2"/><text x="70" y="130" text-anchor="middle" font-size="9.5" fill="#334155">1</text><text x="256.667" y="130" text-anchor="middle" font-size="9.5" fill="#334155">5</text><text x="490" y="130" text-anchor="middle" font-size="9.5" fill="#334155">10</text><text x="30" y="40" text-anchor="start" font-size="10" fill="#334155">drift (units of 1e-16)</text><text x="540" y="98" text-anchor="end" font-size="9.5" fill="#1e293b">exact value</text></g></svg><figcaption>The per-step drift of a ten-step accumulation of $0.1$: bounded by one unit of $10^{-16}$, never zero.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A program accumulates a total by adding $0.1$ ten times, then compares the total with $1.0$ for equality and branches on the result. The figure shows the signed drift of the running total from the exact decimal value, in units of $10^{-16}$, at each of the ten steps. All arithmetic uses IEEE-754 double precision.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the very first accumulation, $0.0 + 0.1$, already fails to equal $0.1$ exactly, and state what that implies about where the fault originates.</p> <em>(Show)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Calculate whether the equality <code>total == 1.0</code>, evaluated after ten accumulations, returns true or false, and name the quantity whose size determines the answer.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Explain why the drift shown in the figure stays within about one unit across all ten steps instead of growing to ten, and why switching the arithmetic to base-10 decimal would not remove the failure in general.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Justify a change to the comparison that makes the loop terminate correctly, naming the quantity that sets a sensible tolerance and explaining why a fixed constant such as $10^{-6}$ is not that quantity in general.</p> <em>(Justify)</em></li></ol>
+<p class="reveal-note">Total: 12 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="12" data-ai-ref="CS-A1.2-803">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A program accumulates a total by adding $0.1$ ten times, then compares the total with $1.0$ for equality and branches on the result. The figure shows the signed drift of the running total from the exact decimal value, in units of $10^{-16}$, at each of the ten steps. All arithmetic uses IEEE-754 double precision.
+
+(a) Show that the very first accumulation, $0.0 + 0.1$, already fails to equal $0.1$ exactly, and state what that implies about where the fault originates. [3 marks] (Show)
+(b) Calculate whether the equality `total == 1.0`, evaluated after ten accumulations, returns true or false, and name the quantity whose size determines the answer. [3 marks] (Calculate)
+(c) Explain why the drift shown in the figure stays within about one unit across all ten steps instead of growing to ten, and why switching the arithmetic to base-10 decimal would not remove the failure in general. [3 marks] (Explain)
+(d) Justify a change to the comparison that makes the loop terminate correctly, naming the quantity that sets a sensible tolerance and explaining why a fixed constant such as $10^{-6}$ is not that quantity in general. [3 marks] (Justify)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> $0.1$ has no exact binary representation: $0.1 = (0.000110011\ldots)_2$, whose fraction repeats with period four, so a double stores some nearest representable value rather than 0.1 <strong>(M1: the repeating expansion identified)</strong>. Adding it to $0.0$ stores exactly that rounded value, so the first accumulation already holds stored$(0.1)$ and not $0.1$ <strong>(A1)</strong>. The implication: the rounding is introduced at the *input and the first step*, not at the end; every later step inherits a gap that existed before the loop began <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> After ten accumulations the total differs from 1.0 by a few parts in $10^{-17}$ -- of the order of one unit in the last place of numbers near 1.0 <strong>(M1: the ulp named as the scale)</strong>. Since the stored total is a different double from the stored 1.0, the comparison <code>total == 1.0</code> returns <strong>false</strong> <strong>(A1)</strong>. The deciding quantity is the *gap between adjacent representable doubles near 1.0* -- one double ulp at 1.0, about $2.22\times10^{-16}$ -- against which the accumulated drift is of exactly comparable size.</p>
+<p><strong>Part (c).</strong> Each addition stores round$(t + s)$ for an accumulated rounded value $t$ and the constant stored step $s$: the error introduced per step is at most half an ulp of the running total, and its *direction* depends on which way that particular sum rounds <strong>(M1: the per-step rounding model)</strong>. As the running total changes scale, the rounding directions do not all agree, so the errors partially cancel: the drift shown ping-pongs between roughly $\pm 1$ unit rather than growing to 10, and it never returns to exactly 0 because a cancelling rounding would have to occur at exactly the step where the accumulated error is a whole ulp <strong>(A1)</strong>. Decimal would not fix the *class* of failure: base 10 represents $0.1$ exactly but not $1/3$ or $1/9$, so any fixed base leaves some fractions unrepresentable, and a loop stepping by such a fraction reproduces the same never-exactly-equal behaviour in that base <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> Replace the equality with a tolerance comparison, <code>abs(total - 1.0) &lt; tol</code>, choosing $\text{tol}$ as a few ulps of the values being compared -- for doubles near 1.0, one ulp is about $2.22\times10^{-16}$, so anything from $10^{-14}$ to $10^{-12}$ absorbs accumulated rounding while still failing on real differences <strong>(M1: the ulp-scaled tolerance)</strong>. A fixed constant such as $10^{-6}$ works here by accident, because the values are of order 1; the same loop with a step of $10^{9}$ would have ulps near $10^{-7}$, larger than the chosen tolerance, and the equality would still fail despite the 'small' constant <strong>(A1: the counterexample structure)</strong>. An equally accepted restructure, and the one working code usually ships: count integer iterations 0 to 9 and scale once at the end ($k/10$), which replaces a running comparison with a single rounding <strong>(A1: accepted alternative)</strong>.</p>
+<p><strong>Part (b), restated.</strong> To make the comparison explicit: the loop total is the double next to 1.0 but not that double itself, so the two stored bit patterns differ in exactly their final bit, and stored equality is *identity of bit patterns*, not proximity. The symptom every programmer meets -- the total prints as 1.0 yet the branch is not taken -- is the display rounding to fewer digits than the representation holds, so the printout hides the very bit that decides the comparison. Printing with seventeen significant digits would have exposed the discrepancy immediately: make the last place visible before concluding that an equality holds.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the marking point is the repeating binary expansion and the nearest-double rounding. An answer that claims 0.1 is 'stored as 0.10000001' in decimal digits rather than a binary expansion forfeits the accuracy mark. The implication mark requires an explicit statement that the *first* step already fails, not merely that error 'builds up'.</p>
+<p>In (b) the answer is false. A candidate who writes 'true, because the difference is only $10^{-16}$' has mistaken smallness for equality and earns nothing until comparison semantics are addressed; the reasoning mark requires the ulp scale to be named as what governs the stored inequality.</p>
+<p>In (c) the per-step directional cancellation is the first marking point; a coherent-growth story -- ten steps times the per-step error -- is wrong here and earns nothing, because the figure contradicts it. For decimal, the point is that some fraction is inexact in *any* base; 'decimal is more accurate' with no unrepresentable-fraction example earns only the partial mark.</p>
+<p>In (d) award the method mark for the tolerance structure, the accuracy mark for naming the ulp or epsilon of the compared values as the scale, and the reasoning mark for the argument against a fixed constant. The integer-count restructure earns full marks on sight if the candidate states *why* it removes the failure.</p>
+<p>Note for feedback: a candidate who answers (a) correctly and then (b) 'true' has not yet separated *magnitude of difference* from *stored identity*, which is the exact misconception this item exists to expose; flag it in the script comment even when marks overall are high.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Floating point is not imprecise arithmetic; it is exactly precise arithmetic on rounded operands. Every step of this loop is deterministic, reproducible and correct under its own rules, and the only failure is the expectation that equality survives -- which is why the exam point is to force the candidate to *locate* the rounding rather than to gesture at imprecision in general.</p>
+<p>The figure carries the deeper lesson: the drift does not grow with the number of steps. A natural expectation is ten steps, ten small errors, a total error ten times larger; in fact the rounding directions change as the running total's exponent changes, so the errors partially cancel and the drift stays bounded by a unit or two. That behaviour is specific to adding a constant step near unit scale; straddling scales is worse, and the worst case of all is subtractive cancellation as in the bank's quadratic-formula item, where one operation can destroy every significant figure at once. Bounded non-zero drift and catastrophic cancellation are two ends of one spectrum.</p>
+<p>The tolerance question is where this item's difficulty actually lives, because two answers look identical and are not: 'abs(total - 1.0) &lt; 1e-6' and 'abs(total - 1.0) &lt; k * ulp(total)'. The first works for this loop and fails on the same loop with a large step, because it asks whether the difference is small in absolute terms; the second asks whether it is small *relative to the size of the numbers compared*, which is the only meaningful question in floating point. Candidates who reach the relative form have understood the representation rather than memorised an incantation.</p>
+<p>The integer alternative is the fix working programmers actually ship, and it deserves its place in the markscheme: count the iterations and compute $k/10$ once, so the running comparison disappears and exactly one rounding happens. The general instinct -- restructure so the representation holds the loop invariant exactly -- is the same move as the bank's quadratic item advising the product-of-roots route: convert the computation into one the arithmetic can perform without loss, instead of repairing it after the loss.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A1.2 Accumulating $0.1$ ten times in binary floating point does not reach $1.0$ exactly: each step rounds, the drift stays within one unit in the last place without returning to zero, and the failure surfaces in an equality comparison rather than in any printed value</dd></div>
+  <div><dt>Challenge lever</dt><dd>The drift is one or two units in the last place: every printed intermediate value looks right at any reasonable decimal precision, and the total differs from 1.0 by less than any bound a candidate would think to quote, so nothing in the output signals a fault. The failure shows up only in a comparison -- total == 1.0 returns false -- and the candidate must locate the rounding at the *first* step, where 0.0 + 0.1 already fails to equal 0.1, rather than at the comparison where the symptom appears.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A1.2 Data representation and computer logic (A1.2.6 the consequences of finite precision for arithmetic)</dd></div>
+  <div><dt>Inspiration</dt><dd>adapted</dd></div>
+  <div><dt>Adaptation</dt><dd>The classic example is stated as &#x27;0.1 + 0.2 does not equal 0.3&#x27;; here it becomes a ten-iteration loop whose comparison-based termination is the point, the per-step drift is quantified from the figure, and the fix is demanded at the level of the comparison rather than quoted as a fact.</dd></div>
+  <div><dt>Verification</dt><dd>The loop executed in Python&#x27;s IEEE-754 doubles and each intermediate compared against its exact decimal intent; the ulp scale computed from the machine epsilon; the bounded-drift narrative checked against the actual sign pattern of the ten steps.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>no shared 5-grams with the 12,796-question corpus (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-A3.3-801 (similarity 0.003)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-11</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

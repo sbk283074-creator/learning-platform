@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A1.3-902 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A wait-for cycle among six processes competing for five printers, and the bound on the number of identical resources that makes such a cycle impossible</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A1.3-902</p>
+<button type="button" class="q-done-page" data-qid="CS-A1.3-902" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A1.3-902">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A1.3 Operating systems and control systems (resource allocation, the four conditions for deadlock, detection through wait-for graphs, and prevention through resource ordering)</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: not allowed</span><span class="chip">Construct</span><span class="chip">Explain</span><span class="chip">Determine</span><span class="chip">Evaluate</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A wait-for graph with six processes arranged in a ring. Each process holds one printer and waits for another, and the arrows form a single cycle through all six."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><circle cx="235" cy="46" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="235" y="50" text-anchor="middle" font-size="11" fill="#1e40af">P1</text><circle cx="321.603" cy="83" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="321.603" y="87" text-anchor="middle" font-size="11" fill="#1e40af">P2</text><circle cx="321.603" cy="157" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="321.603" y="161" text-anchor="middle" font-size="11" fill="#1e40af">P3</text><circle cx="235" cy="194" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="235" y="198" text-anchor="middle" font-size="11" fill="#1e40af">P4</text><circle cx="148.397" cy="157" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="148.397" y="161" text-anchor="middle" font-size="11" fill="#1e40af">P5</text><circle cx="148.397" cy="83" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="148.397" y="87" text-anchor="middle" font-size="11" fill="#1e40af">P6</text><path d="M 235 46 Q 266 80.1628 321.603 83" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#a)"/><path d="M 321.603 83 Q 297 120 321.603 157" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#a)"/><path d="M 321.603 157 Q 266 159.837 235 194" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#a)"/><path d="M 235 194 Q 204 159.837 148.397 157" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#a)"/><path d="M 148.397 157 Q 173 120 148.397 83" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#a)"/><path d="M 148.397 83 Q 204 80.1628 235 46" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#a)"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#dc2626"/></marker></defs><text x="235" y="40" text-anchor="middle" font-size="10" fill="#b91c1c">each process holds one printer and waits for another</text><text x="235" y="216" text-anchor="middle" font-size="10" fill="#b91c1c">the wait-for arrows close into one cycle: no process can proceed</text><text x="235" y="234" text-anchor="middle" font-size="10" fill="#334155">6 processes, each needing 2 of 5 printers</text></g></svg><figcaption>The wait-for graph of the system in its deadlocked state. Every process holds one printer and waits for a second, and the waiting relation forms a single cycle, so no process can ever be satisfied.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A print server manages a pool of $5$ identical printers. Six processes, $P_1$ to $P_6$, each submit a job that requires $2$ printers at the same time: the process acquires one printer, holds it, and then requests a second before it will release the first.</p>
+<p>The scheduler grants requests in whatever order they arrive and never preempts a printer from a process that already holds one.</p>
+<p>At one moment each process holds exactly one printer and is waiting for a second. The figure shows the wait-for graph at that moment.</p>
+<p>A printer, once granted, is released only when the process that holds it finishes. No process can finish while it is waiting.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Construct the wait-for graph for the state described, and state the condition on the graph that shows the system is deadlocked rather than merely slow.</p> <em>(Construct)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Explain why no process in this state can proceed, and identify which of the four necessary conditions for deadlock the scheduler's behaviour guarantees.</p> <em>(Explain)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the smallest number of identical printers for which deadlock is impossible, given six processes each needing at most two. Show the reasoning, and state by how much the current pool falls short.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>A colleague proposes that adding two printers, bringing the pool to seven, removes the need for any other measure. Evaluate this proposal, and determine the smallest pool size that would make deadlock impossible if each process needed three printers instead of two.</p> <em>(Evaluate)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="16" data-ai-ref="CS-A1.3-902">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A print server manages a pool of $5$ identical printers. Six processes, $P_1$ to $P_6$, each submit a job that requires $2$ printers at the same time: the process acquires one printer, holds it, and then requests a second before it will release the first.
+
+The scheduler grants requests in whatever order they arrive and never preempts a printer from a process that already holds one.
+
+At one moment each process holds exactly one printer and is waiting for a second. The figure shows the wait-for graph at that moment.
+
+A printer, once granted, is released only when the process that holds it finishes. No process can finish while it is waiting.
+
+(a) Construct the wait-for graph for the state described, and state the condition on the graph that shows the system is deadlocked rather than merely slow. [4 marks] (Construct)
+(b) Explain why no process in this state can proceed, and identify which of the four necessary conditions for deadlock the scheduler&#x27;s behaviour guarantees. [4 marks] (Explain)
+(c) Determine the smallest number of identical printers for which deadlock is impossible, given six processes each needing at most two. Show the reasoning, and state by how much the current pool falls short. [4 marks] (Determine)
+(d) A colleague proposes that adding two printers, bringing the pool to seven, removes the need for any other measure. Evaluate this proposal, and determine the smallest pool size that would make deadlock impossible if each process needed three printers instead of two. [4 marks] (Evaluate)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The wait-for graph has one node per process. $P_i$ waits for the printer held by $P_{i+1}$ for $i = 1, \ldots, 5$, and $P_6$ waits for the printer held by $P_1$ <strong>(M1)</strong>. The edges therefore form a single directed cycle through all six nodes, which is the graph in the figure <strong>(A1)</strong>. A cycle in the wait-for graph means every process in it is waiting for a process that is itself waiting, so none can proceed <strong>(A1)</strong>. That is the condition that distinguishes deadlock from a transient queue <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> No process can proceed because each is waiting for a printer that is held by another process that is also waiting, and no process releases what it holds until it finishes <strong>(M1)</strong>. The scheduler guarantees hold and wait: a process acquires one printer and then requests a second while still holding the first <strong>(A1)</strong>. It also guarantees no preemption, because a granted printer is never taken back <strong>(A1)</strong>. Mutual exclusion is inherent in the resource itself, and circular wait is the cycle drawn in part (a), so all four conditions hold <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> Let the pool contain $n$ printers. Each process needs at most $k = 2$, and there are $p = 6$ processes. Deadlock is impossible when at least one process can always acquire everything it needs, which requires</p>
+<p>$$n \ge p(k - 1) + 1 = 6 \times 1 + 1 = 7 \quad\text{(M1)}.$$</p>
+<p>The reasoning is that the worst case allocates $k - 1$ printers to every process, using $6 \times 1 = 6$, and leaves none free; one further printer lets one process reach its full claim of $2$, finish, and release both <strong>(M1)</strong>. The current pool of $5$ falls short by $7 - 5 = 2$ <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> With seven printers the bound is met, so the deadlocked state described in part (a) becomes unreachable <strong>(M1)</strong>: in the worst case six processes hold one printer each and the seventh is free, so some process can complete its claim <strong>(A1)</strong>. The proposal is sound as far as it goes, and it is the cheapest of the available measures because it attacks the resource bound directly rather than the scheduling discipline <strong>(A1)</strong>. With $k = 3$ the bound becomes</p>
+<p>$$n \ge p(k - 1) + 1 = 6 \times 2 + 1 = 13 \quad\text{(M1)(A1)}.$$</p>
+<p>The proposal is therefore correct for the stated claim of two, and its cost grows faster than the claim: moving from two to three more than doubles the pool the bound requires, from seven printers to thirteen. A measure that attacks circular wait directly, such as requiring every process to request printers in a fixed global order, would make deadlock impossible at any pool size and would not have this scaling problem.</p>
+<p>The distinction between the two measures is worth stating explicitly, because they are often presented as interchangeable. Raising the pool size makes the deadlocked state unreachable by ensuring that some process can always complete, and it costs nothing in code but scales with the maximum claim. Resource ordering breaks circular wait at source by making the wait-for graph acyclic by construction, and it costs a convention that every process must follow but no additional resources. Either measure alone is sufficient, and the bound computed above is the condition that tells you when the first of them has done enough.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for one node per process; (A1) for the single directed cycle; (A1) for the statement that a cycle means no process can proceed; (A1) for distinguishing that from a transient wait. Accept a graph drawn as a ring or as any equivalent six-cycle.</p>
+<p><strong>(b)</strong> (M1) for the mutual-waiting explanation; (A1) for hold and wait; (A1) for no preemption; (A1) for completing the four conditions with mutual exclusion and circular wait. A candidate who names only two of the four earns two of the four marks.</p>
+<p><strong>(c)</strong> (M1) for the bound $p(k-1) + 1$; (M1) for the worst-case allocation argument; (A1) for $7$; (A1) for the shortfall of $2$. Accept a candidate who argues from the specific state rather than the general bound, provided they reach $7$.</p>
+<p><strong>(d)</strong> (M1) for stating that the bound is met; (A1) for the explanation in terms of the free printer; (A1) for evaluating the proposal as sound; (M1)(A1) for $13$. Do not award the final marks to a candidate who answers $6 \times 3 = 18$ without subtracting the one printer that can be completed.</p>
+<p>Accept a wait-for graph drawn as a ring, as a chain with a closing edge, or as a table of who waits for whom, provided the cycle is visible. Accept the four conditions named in any order. Do not require the candidate to distinguish deadlock from starvation, but reward a candidate who notes that a process could also wait forever here without any cycle at all, if the scheduler were unfair, and that the two failures have different cures. Award follow-through on part (d) for a candidate who computed the bound in part (c) incorrectly.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A wait-for graph replaces the resource allocation graph with something shorter to reason about. Each node is a process, and an edge from $P_i$ to $P_j$ means $P_i$ is waiting for a resource that $P_j$ holds. A cycle in that graph is a deadlock: every process on the cycle is waiting for a process that is itself waiting, and since no process on the cycle can proceed, none of them can release anything, so none of them can ever be satisfied. A path that is not a cycle is not a deadlock, which is why the drawing is worth doing rather than describing.</p>
+<p>The four conditions are not independent discoveries but a checklist, and the scheduler's behaviour supplies two of them outright. A process that acquires one printer and then requests a second is holding and waiting. A scheduler that never takes a granted printer back has removed preemption. Mutual exclusion is a property of the resource: a printer cannot serve two jobs at once. Circular wait is the cycle in the graph. Deadlock prevention works by attacking any one of the four, and the cheapest one to attack depends on the system.</p>
+<p>The resource bound is the other half of the item. The worst case for a pool of $n$ identical resources, with $p$ processes each needing at most $k$, is that every process holds $k - 1$ resources and is waiting for one more. That uses $p(k-1)$ resources and leaves $n - p(k-1)$ free. If that difference is at least one, some process can complete its claim, finish, and release everything it holds, which unblocks the next process and so on. Hence the condition $n \ge p(k-1) + 1$. With $p = 6$ and $k = 2$ that is $7$, and the pool of $5$ falls short by exactly $2$, which is the size of the deficit that makes the deadlocked state reachable at all.</p>
+<p>It is worth being clear what the bound does and does not do. It makes deadlock impossible, which is stronger than making it unlikely, and it costs nothing in code. What it does not do is bound the waiting time: with $n = 7$ a process can still wait a long time for its second printer, and the system can still be slow. If resource ordering were used instead, by requiring every process to request printers in ascending order of some fixed numbering, circular wait would be broken at source and no bound on the pool size would be needed. The two measures are alternatives, and the item's comparison with $k = 3$ shows how the cost of the bound grows with the maximum claim: from $7$ to $13$, more than double.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — A wait-for cycle among six processes competing for five printers, and the bound on the number of identical resources that makes such a cycle impossible</dd></div>
+  <div><dt>Challenge lever</dt><dd>Two things have to be held at once. The first is the wait-for graph and the cycle in it, which is a drawing exercise with a consequence: a cycle in the wait-for graph is a deadlock, and the candidate has to say why rather than merely identify it. The second is the resource bound. The system has five printers and six processes that each need two, and the candidate has to compute the smallest supply that makes the cycle impossible rather than the one that makes the current state safe. Those are different numbers, and confusing them is the characteristic error.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A1.3 Operating systems and control systems (resource allocation, the four conditions for deadlock, detection through wait-for graphs, and prevention through resource ordering)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The deadlock conditions and the resource bound are standard operating-systems material; the six-process configuration and the comparison at $k = 3$ are written for this item.</dd></div>
+  <div><dt>Verification</dt><dd>the bound computed from the process count and the maximum claim, and cross-checked against the worst-case allocation</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2016May_HL_OPT_B_q08 (similarity 0.002)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-4.10-301 (similarity 0.004)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

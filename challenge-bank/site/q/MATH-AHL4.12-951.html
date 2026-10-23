@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL4.12-951 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A normal distribution identified from two equal and opposite tail probabilities, with the conditional probability of one tail given the other, and the central ninety-five per cent interval recovered from the two-tailed critical value</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL4.12-951</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL4.12-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL4.12-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 4: Statistics and probability</span><span class="chip chip-key">SL 4.12 Standardization of normal variables (z-values); SL 4.9 The normal distribution and curve</span><span class="chip">P2 · Section B</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: required</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Calculate</span><span class="chip">Compare</span></div>
+
+<figure><svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A normal distribution curve with the axis marked at twenty and at thirty, and the two tails beyond those values shaded."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="40" y1="220" x2="380" y2="220" stroke="#1e293b" stroke-width="1.4"/><line x1="40" y1="220" x2="40" y2="40" stroke="#1e293b" stroke-width="1.4"/><polyline points="40.0,220.0 40.0,219.9 57.0,219.8 74.0,219.0 91.0,216.8 108.0,211.0 125.0,198.4 142.0,175.6 159.0,142.3 167.5,220.0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0"/><polyline points="252.5,220.0 261.0,142.3 278.0,175.6 295.0,198.4 312.0,211.0 329.0,216.8 346.0,219.0 363.0,219.8 380.0,219.9 380.0,220.0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0"/><polyline points="40.0,219.9 57.0,219.8 74.0,219.0 91.0,216.8 108.0,211.0 125.0,198.4 142.0,175.6 159.0,142.3 176.0,104.1 193.0,72.7 210.0,60.4 227.0,72.7 244.0,104.1 261.0,142.3 278.0,175.6 295.0,198.4 312.0,211.0 329.0,216.8 346.0,219.0 363.0,219.8 380.0,219.9" fill="none" stroke="#2563eb" stroke-width="1.8"/><line x1="167.5" y1="220" x2="167.5" y2="123.2" stroke="#475569" stroke-width="1" stroke-dasharray="3 2"/><line x1="252.5" y1="220" x2="252.5" y2="123.2" stroke="#475569" stroke-width="1" stroke-dasharray="3 2"/><text x="167.5" y="238" text-anchor="middle" font-size="11" fill="#334155">20</text><text x="252.5" y="238" text-anchor="middle" font-size="11" fill="#334155">30</text><text x="99.5" y="196" text-anchor="middle" font-size="10.5" fill="#475569">0.1587</text><text x="320.5" y="196" text-anchor="middle" font-size="10.5" fill="#475569">0.1587</text><text x="210" y="254" text-anchor="middle" font-size="11" fill="#334155">x</text></g></svg><figcaption>The normal curve with the axis marked at the two given values and the two tails beyond them shaded. Each shaded tail has probability 0.1587, as stated in the question.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The continuous random variable $X$ is normally distributed with mean $\mu$ and standard deviation $\sigma$. It is given that</p>
+<p>$$\mathrm{P}(X &lt; 20) = 0.1587 \quad\text{and}\quad \mathrm{P}(X &lt; 30) = 0.8413.$$</p>
+<p>The figure shows the distribution with the two tails beyond $20$ and $30$ shaded.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that $\mu = 25$, without using a table of normal probabilities.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Hence determine the standard deviation $\sigma$ of this normal distribution, and state the two values $\mu + \sigma$ and $\mu - \sigma$.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Calculate $\mathrm{P}(20 &lt; X &lt; 30)$ and $\mathrm{P}(X &gt; 30 \mid X &gt; 20)$.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine the value of $k$ for which $\mathrm{P}(25 - k &lt; X &lt; 25 + k) = 0.95$.</p> <em>(Determine)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>Without carrying out any calculation, compare $\mathrm{P}(X &lt; 22)$ with $\mathrm{P}(X &gt; 28)$.</p> <em>(Compare)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL4.12-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The continuous random variable $X$ is normally distributed with mean $\mu$ and standard deviation $\sigma$. It is given that
+
+$$\mathrm{P}(X &lt; 20) = 0.1587 \quad\text{and}\quad \mathrm{P}(X &lt; 30) = 0.8413.$$
+
+The figure shows the distribution with the two tails beyond $20$ and $30$ shaded.
+
+(a) Show that $\mu = 25$, without using a table of normal probabilities. [3 marks] (Show that)
+(b) Hence determine the standard deviation $\sigma$ of this normal distribution, and state the two values $\mu + \sigma$ and $\mu - \sigma$. [3 marks] (Determine)
+(c) Calculate $\mathrm{P}(20 &lt; X &lt; 30)$ and $\mathrm{P}(X &gt; 30 \mid X &gt; 20)$. [4 marks] (Calculate)
+(d) Determine the value of $k$ for which $\mathrm{P}(25 - k &lt; X &lt; 25 + k) = 0.95$. [4 marks] (Determine)
+(e) Without carrying out any calculation, compare $\mathrm{P}(X &lt; 22)$ with $\mathrm{P}(X &gt; 28)$. [2 marks] (Compare)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The two given probabilities sum to one:</p>
+<p>$$0.1587 + 0.8413 = 1 \quad\text{(M1)},$$</p>
+<p>so</p>
+<p>$$\mathrm{P}(X &gt; 30) = 1 - \mathrm{P}(X &lt; 30) = 1 - 0.8413 = 0.1587 = \mathrm{P}(X &lt; 20) \quad\text{(A1)}.$$</p>
+<p>The normal curve is symmetric about its mean, so two values with equal tail probabilities on opposite sides are equally far from the mean <strong>(A1)</strong>. The mean is therefore the midpoint of $20$ and $30$:</p>
+<p>$$\mu = \frac{20 + 30}{2} = 25 \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong> Standardizing $x = 30$,</p>
+<p>$$z = \frac{30 - \mu}{\sigma} = \frac{30 - 25}{\sigma} = \frac{5}{\sigma} \quad\text{(M1)}.$$</p>
+<p>The value $30$ is one standard deviation above the mean, because the probability below it is $0.8413$, which is the value corresponding to $z = 1$ <strong>(A1)</strong>, so</p>
+<p>$$\frac{5}{\sigma} = 1 \quad\Rightarrow\quad \sigma = 5 \quad\text{(A1)}.$$</p>
+<p>It follows that $\mu + \sigma = 25 + 5 = 30$ and $\mu - \sigma = 25 - 5 = 20$ <strong>(A1)</strong>, so the two values named in the question are exactly the points one standard deviation either side of the mean, which is the internal check on the whole item.</p>
+<p><strong>Part (c).</strong> The first probability is the difference of the two given values:</p>
+<p>$$\mathrm{P}(20 &lt; X &lt; 30) = 0.8413 - 0.1587 = 0.6826 \quad\text{(M1)(A1)}.$$</p>
+<p>For the conditional probability the conditioning event $X &gt; 20$ replaces the whole sample space, so the denominator is $\mathrm{P}(X &gt; 20)$ and not $1$ <strong>(M1)</strong>:</p>
+<p>$$\mathrm{P}(X &gt; 30 \mid X &gt; 20) = \frac{\mathrm{P}(X &gt; 30)}{\mathrm{P}(X &gt; 20)} = \frac{0.1587}{0.8413} = 0.1886 \quad\text{(A1)(A1)}.$$</p>
+<p>The answer is larger than $0.1587$, as it must be: restricting to values above $20$ makes the region above $30$ a larger share of what remains <strong>(AG)</strong>.</p>
+<p><strong>Part (d).</strong> The interval $25 - k &lt; X &lt; 25 + k$ is the central interval of width $2k$ about the mean, and it is to contain probability $0.95$, so each tail beyond it contains $0.025$ <strong>(M1)</strong>. The critical value with $0.025$ in the upper tail is $z = 1.960$ <strong>(A1)</strong>, so</p>
+<p>$$k = 1.960 \times 5 = 9.80 \quad\text{(A1)}.$$</p>
+<p>The interval is $15.2 &lt; X &lt; 34.8$ <strong>(AG)</strong>.</p>
+<p><strong>Part (e).</strong> The values $22$ and $28$ are symmetric about the mean $25$, since $25 - 22 = 3$ and $28 - 25 = 3$ <strong>(M1)</strong>, and the normal curve is symmetric about its mean <strong>(A1)</strong>, so</p>
+<p>$$\mathrm{P}(X &lt; 22) = \mathrm{P}(X &gt; 28) \quad\text{(A1)}.$$</p>
+<p>Both are $0.2743$ to four decimal places.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for noting the probabilities sum to one; (A1) for $\mathrm{P}(X &gt; 30) = 0.1587$; (A1) for the symmetry argument; (A1) for $\mu = 25$. A candidate who solves the two standardization equations simultaneously earns full marks, but the question asks for the symmetry route and the mark scheme does not require it.</p>
+<p><strong>(b)</strong> (M1) for the standardized value at $30$; (A1) for identifying $z = 1$ from $0.8413$; (A1) for $\sigma = 5$. Accept $z = -1$ at $x = 20$ used the same way.</p>
+<p><strong>(c)</strong> (M1)(A1) for $0.6826$; (M1) for the correct denominator; (A1) for the quotient; (A1) for $0.1886$ or better; (AG) for the comparison with $0.1587$. A candidate who answers $0.1587$ has ignored the conditioning and earns the method mark only. Accept $0.189$.</p>
+<p><strong>(d)</strong> (M1) for $0.025$ in each tail; (A1) for $z = 1.960$; (A1) for $k = 9.80$; (AG) for the interval. <strong>The value $1.6449$ is the one-tailed critical value and is not accepted here</strong>: it gives $k = 8.22$ and a central probability of $0.90$, not $0.95$. A candidate who uses it earns the first method mark only.</p>
+<p><strong>(e)</strong> (M1) for the symmetry of $22$ and $28$ about $25$; (A1) for the conclusion; (A1) for the statement that they are equal. No calculation is required and none should be rewarded.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item opens with a piece of data that is more informative than it looks. Two tail probabilities that sum to one are equal and opposite, and equal opposite tails sit at equal distances from the mean, so the mean is the midpoint of the two values with no table consulted at all. Candidates who miss this set up two equations in two unknowns and solve them, which works, but the symmetry observation is what the paper is testing and it is what part (e) reuses.</p>
+<p>Part (c) carries the conditional-probability trap. The question asks for $\mathrm{P}(X &gt; 30 \mid X &gt; 20)$, and the reflex is to report $\mathrm{P}(X &gt; 30) = 0.1587$, which is the unconditional answer to a different question. The conditioning event $X &gt; 20$ has probability $0.8413$, and dividing by it gives $0.1886$. The direction of the correction is worth checking: the answer is larger than $0.1587$, because restricting to the upper $84$ per cent of the distribution makes the top $16$ per cent a bigger share of what is left.</p>
+<p>Part (d) is the critical-value trap, and it is the one that separates a candidate who has understood the two tails from one who has memorised a number. A central interval containing $95$ per cent leaves $2.5$ per cent in each tail, so the critical value is $1.960$, giving $k = 9.80$. The value $1.6449$ is the one-tailed critical value: it leaves $5$ per cent in one tail and $90$ per cent in the centre, and it is the number most often reached for. The two differ by about $16$ per cent, which is far more than the rounding in any table, so the error is visible in the answer if the candidate checks the central probability their own $k$ produces.</p>
+<p>Part (e) closes the item with a question that requires no arithmetic at all. The values $22$ and $28$ are symmetric about the mean, so the two probabilities are equal, and any candidate who reaches for a calculator has missed the point. The habit being trained is to read the symmetry of the normal curve before computing anything, which is the same habit part (a) rewards.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 4: Statistics and probability — A normal distribution identified from two equal and opposite tail probabilities, with the conditional probability of one tail given the other, and the central ninety-five per cent interval recovered from the two-tailed critical value</dd></div>
+  <div><dt>Challenge lever</dt><dd>Two tail probabilities that sum to one pin the mean by symmetry without any table, and the standard deviation follows from a single z-value. The item then asks for a conditional probability in which the conditioning event is not the whole sample space, and for the central ninety-five per cent interval, where the one-tailed critical value is the number candidates reach for and the two-tailed one is the number the question needs.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 4.12 Standardization of normal variables (z-values); SL 4.9 The normal distribution and curve</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The two given probabilities are chosen to be the values at z equals minus one and z equals plus one, so that the mean and the standard deviation are both integers and the symmetry argument in part (a) is exact.</dd></div>
+  <div><dt>Verification</dt><dd>the mean and standard deviation are checked against both given probabilities, the conditional probability is checked against the unconditional one, and both critical values are evaluated so that the accepted answer can be told apart from the one-tailed decoy</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2016Nov_TZ0_q08 (similarity 0.132)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL4.12-001 (similarity 0.038)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

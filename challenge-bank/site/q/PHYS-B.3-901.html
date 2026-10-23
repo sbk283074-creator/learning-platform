@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-B.3-901 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>B.3 Two ideal gases at different pressures, volumes and temperatures mixed in a rigid insulated container, where the final temperature is weighted by amount of substance and the final pressure is independent of the gas constant</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-B.3-901</p>
+<button type="button" class="q-done-page" data-qid="PHYS-B.3-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-B.3-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: The particulate nature of matter</span><span class="chip chip-key">B.3 Gas laws</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Calculate</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rigid insulated container divided by a partition into two compartments. The left compartment, three times the volume of the right, holds helium at four hundred kilopascals and three hundred kelvin. The right compartment holds argon at two hundred kilopascals and six hundred kelvin. The partition is shown being removed."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="34" y="60" width="258" height="130" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6" rx="2"/><rect x="292" y="60" width="86" height="130" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" rx="2"/><rect x="280" y="54" width="8" height="142" fill="#94a3b8" stroke="#475569" stroke-width="1.1" rx="2"/><text x="120" y="84" text-anchor="middle" font-size="12.5" fill="#1e3a8a">helium</text><text x="120" y="106" text-anchor="middle" font-size="10.5" fill="#1e3a8a">$V_1 = 3.00 \times 10^{-3}$ m$^3$</text><text x="120" y="126" text-anchor="middle" font-size="10.5" fill="#1e3a8a">$p_1 = 4.00 \times 10^5$ Pa</text><text x="120" y="146" text-anchor="middle" font-size="10.5" fill="#1e3a8a">$T_1 = 300$ K</text><text x="335" y="84" text-anchor="middle" font-size="12" fill="#7f1d1d">argon</text><text x="335" y="106" text-anchor="middle" font-size="10" fill="#7f1d1d">$V_2 = 1.00 \times 10^{-3}$ m$^3$</text><text x="335" y="126" text-anchor="middle" font-size="10" fill="#7f1d1d">$p_2 = 2.00 \times 10^5$ Pa</text><text x="335" y="146" text-anchor="middle" font-size="10" fill="#7f1d1d">$T_2 = 600$ K</text><text x="284" y="210" text-anchor="middle" font-size="10" fill="#475569">partition removed</text><text x="284" y="228" text-anchor="middle" font-size="10" fill="#475569">rigid, insulated</text><text x="34" y="34" text-anchor="middle" font-size="11" fill="#0f172a">$V = V_1 + V_2$,  $Q = 0$,  $W = 0$</text></g></svg><figcaption>The container before mixing. The partition is removed and the two gases reach one uniform state; because the box is rigid and insulated the total internal energy is what is conserved, not the pressure and not the temperature separately.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The rigid, insulated container shown in the figure is divided into two compartments by a partition.</p>
+<p>Compartment 1 has volume $V_1 = 3.00 \times 10^{-3}\ \mathrm{m^3}$ and holds helium at pressure $p_1 = 4.00 \times 10^{5}\ \mathrm{Pa}$ and temperature $T_1 = 300\ \mathrm{K}$. Compartment 2 has volume $V_2 = 1.00 \times 10^{-3}\ \mathrm{m^3}$ and holds argon at $p_2 = 2.00 \times 10^{5}\ \mathrm{Pa}$ and $T_2 = 600\ \mathrm{K}$. The molar gas constant is $R = 8.31\ \mathrm{J\,K^{-1}\,mol^{-1}}$.</p>
+<p>The partition is removed. The gases mix until one uniform equilibrium state is reached. The container is rigid and perfectly insulated, so no energy is transferred and no work is done. For a monatomic ideal gas the internal energy is $U = \tfrac{3}{2}nRT$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Calculate the amount of substance of helium and of argon in the container before the partition is removed.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>State the physical principle that determines the final temperature, and show that</p>
+<p>$$T_f = \frac{p_1V_1 + p_2V_2}{p_1V_1/T_1 + p_2V_2/T_2}.$$</p>
+<p>Hence calculate the final temperature.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Show that the final pressure is</p>
+<p>$$p_f = \frac{p_1V_1 + p_2V_2}{V_1 + V_2}$$</p>
+<p>and comment on the fact that neither $R$ nor either initial temperature appears in this expression. Calculate $p_f$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Use Dalton's law of partial pressures to determine the partial pressure of each gas in the final state, and check that the two partial pressures sum to the total pressure.</p> <em>(Determine)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>A student weights the two initial temperatures by compartment volume and obtains $375\ \mathrm{K}$. Explain why this weighting is wrong and state the weighting that is correct.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-B.3-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The rigid, insulated container shown in the figure is divided into two compartments by a partition.
+
+Compartment 1 has volume $V_1 = 3.00 \times 10^{-3}\ \mathrm{m^3}$ and holds helium at pressure $p_1 = 4.00 \times 10^{5}\ \mathrm{Pa}$ and temperature $T_1 = 300\ \mathrm{K}$. Compartment 2 has volume $V_2 = 1.00 \times 10^{-3}\ \mathrm{m^3}$ and holds argon at $p_2 = 2.00 \times 10^{5}\ \mathrm{Pa}$ and $T_2 = 600\ \mathrm{K}$. The molar gas constant is $R = 8.31\ \mathrm{J\,K^{-1}\,mol^{-1}}$.
+
+The partition is removed. The gases mix until one uniform equilibrium state is reached. The container is rigid and perfectly insulated, so no energy is transferred and no work is done. For a monatomic ideal gas the internal energy is $U = \tfrac{3}{2}nRT$.
+
+(a) Calculate the amount of substance of helium and of argon in the container before the partition is removed. [3 marks] (Calculate)
+(b) State the physical principle that determines the final temperature, and show that
+
+$$T_f = \frac{p_1V_1 + p_2V_2}{p_1V_1/T_1 + p_2V_2/T_2}.$$
+
+Hence calculate the final temperature. [4 marks] (Show that)
+(c) Show that the final pressure is
+
+$$p_f = \frac{p_1V_1 + p_2V_2}{V_1 + V_2}$$
+
+and comment on the fact that neither $R$ nor either initial temperature appears in this expression. Calculate $p_f$. [4 marks] (Show that)
+(d) Use Dalton&#x27;s law of partial pressures to determine the partial pressure of each gas in the final state, and check that the two partial pressures sum to the total pressure. [3 marks] (Determine)
+(e) A student weights the two initial temperatures by compartment volume and obtains $375\ \mathrm{K}$. Explain why this weighting is wrong and state the weighting that is correct. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong></p>
+<p>$$n_1 = \frac{p_1V_1}{RT_1} = \frac{(4.00 \times 10^5)(3.00 \times 10^{-3})}{(8.31)(300)} = 0.481\ \mathrm{mol} \quad\text{(M1)(A1)}$$</p>
+<p>$$n_2 = \frac{p_2V_2}{RT_2} = \frac{(2.00 \times 10^5)(1.00 \times 10^{-3})}{(8.31)(600)} = 0.0401\ \mathrm{mol} \quad\text{(A1)}.$$</p>
+<p>The helium outnumbers the argon by a factor of twelve, which is the fact that governs every later part.</p>
+<p><strong>Part (b).</strong> The container is rigid and insulated, so $Q = 0$ and $W = 0$, and the first law of thermodynamics gives $\Delta U = 0$ <strong>(M1)</strong>. The internal energies of the two gases add, so</p>
+<p>$$\tfrac{3}{2}n_1RT_1 + \tfrac{3}{2}n_2RT_2 = \tfrac{3}{2}(n_1 + n_2)RT_f,$$</p>
+<p>and the common factor $\tfrac{3}{2}R$ cancels, leaving</p>
+<p>$$T_f = \frac{n_1T_1 + n_2T_2}{n_1 + n_2} \quad\text{(M1)(A1)}.$$</p>
+<p>Since $n_iT_i = p_iV_i/R$ for each compartment, multiplying the numerator and the denominator by $R$ gives the quoted form <strong>(M1)</strong>:</p>
+<p>$$T_f = \frac{p_1V_1 + p_2V_2}{p_1V_1/T_1 + p_2V_2/T_2} = \frac{1400}{4 + 1/3} = 323\ \mathrm{K} \quad\text{(A1)}.$$</p>
+<p>The numerator terms are $n_1T_1 = 144\ \mathrm{mol\,K}$ and $n_2T_2 = 24.1\ \mathrm{mol\,K}$, a ratio of exactly $6:1$, so the final temperature sits far closer to $300\ \mathrm{K}$ than to $600\ \mathrm{K}$.</p>
+<p><strong>Part (c).</strong> The final state obeys $p_fV = (n_1+n_2)RT_f$ with $V = V_1 + V_2$ <strong>(M1)</strong>. Substituting $(n_1+n_2)T_f = (p_1V_1+p_2V_2)/R$ from part (b), the factor $R$ cancels and</p>
+<p>$$p_f = \frac{p_1V_1 + p_2V_2}{V_1 + V_2} = \frac{1400}{4.00 \times 10^{-3}} = 3.50 \times 10^5\ \mathrm{Pa} \quad\text{(M1)(A1)(A1)}.$$</p>
+<p>The cancellation is not an algebraic accident. The product $pV$ is $nRT$, and $nRT$ is the internal energy of a monatomic gas up to the factor $\tfrac{3}{2}$; because the internal energy is conserved, the sum $p_1V_1 + p_2V_2$ is conserved, and the only thing that can change it is a change of volume. A candidate who expects the answer to depend on $R$ should notice that $R$ cannot appear: the initial state fixes the energy through pressures and volumes alone.</p>
+<p><strong>Part (d).</strong> The mole fractions are</p>
+<p>$$x_{\mathrm{He}} = \frac{0.481}{0.521} = 0.923, \qquad x_{\mathrm{Ar}} = 0.0769 \quad\text{(M1)},$$</p>
+<p>so Dalton's law gives</p>
+<p>$$p_{\mathrm{He}} = 0.923 \times 3.50 \times 10^5 = 3.23 \times 10^5\ \mathrm{Pa} \quad\text{(A1)}$$</p>
+<p>$$p_{\mathrm{Ar}} = 0.0769 \times 3.50 \times 10^5 = 2.69 \times 10^4\ \mathrm{Pa} \quad\text{(A1)}.$$</p>
+<p>The sum is $3.23 \times 10^5 + 0.269 \times 10^5 = 3.50 \times 10^5\ \mathrm{Pa}$, which is the total pressure found in (c) <strong>(AG)</strong>.</p>
+<p><strong>Part (e).</strong> Temperature is not the quantity that is conserved and it is not the quantity that adds. What adds is the internal energy, and the internal energy of each gas is proportional to $nT$, so the equilibrium temperature is the amount-weighted mean $T_f = (n_1T_1 + n_2T_2)/(n_1+n_2)$ <strong>(A1)</strong>. Weighting by volume would be correct only if the two compartments held equal amounts per unit volume, and they do not: the helium sits at $1.60 \times 10^2\ \mathrm{mol\,m^{-3}}$ and the argon at $4.01 \times 10^1\ \mathrm{mol\,m^{-3}}$, a factor of four apart <strong>(A1)</strong>. The volume-weighted value $375\ \mathrm{K}$ is therefore too high by $52\ \mathrm{K}$, and the direction of the error is systematic: volume weighting always drags the answer towards the gas that occupies the larger compartment, which is the cooler one here.</p>
+<p>A check on the whole item is that the final temperature must lie between the two initial temperatures and must be weighted towards whichever gas carries more $nT$. The value $323\ \mathrm{K}$ satisfies both; $375\ \mathrm{K}$ satisfies only the first.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for substituting into $pV = nRT$ for either gas; (A1) for $0.481$ mol; (A1) for $0.0401$ mol. Accept $0.48$ and $0.040$. A candidate who writes the amounts in the wrong compartments earns the method mark only.</p>
+<p><strong>(b)</strong> (M1) for stating that the internal energy is conserved because $Q = W = 0$; (M1) for writing the energy balance with the $\tfrac{3}{2}R$ factor cancelling; (A1) for the amount-weighted mean; (M1)(A1) for the substitution and $323$ K. Accept $323.1$ K. A candidate who writes $T_f = (T_1 + T_2)/2 = 450$ K has not used the amounts and earns the first mark only.</p>
+<p><strong>(c)</strong> (M1) for applying $pV = nRT$ to the final state with the total volume; (A1)(A1) for the cancellation of $R$ and the value $3.50 \times 10^5$ Pa. Accept a candidate who computes $p_f$ directly as $(n_1+n_2)RT_f/V$; the cancellation is worth one of the answer marks and should be awarded for the observation that $R$ disappears, whether or not it is shown algebraically.</p>
+<p><strong>(d)</strong> (M1) for either mole fraction; (A1) for $3.23 \times 10^5$ Pa; (A1) for $2.69 \times 10^4$ Pa. The sum check is not separately marked; award the AG if the candidate states it.</p>
+<p><strong>(e)</strong> (A1) for the amount weighting; (A1) for the numerical comparison of the two number densities, or for the $6:1$ ratio of the $nT$ products. Do not accept an answer that says only that the student forgot to convert to moles.</p>
+<p>Throughout, accept three significant figures. Where a candidate's amounts in (a) are wrong, award follow-through marks in (b) to (d) for arithmetic consistent with their own values.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is built on one distinction: between the quantities that are conserved and the quantities that are merely descriptive. A rigid insulated container exchanges neither heat nor work with its surroundings, so the first law fixes the total internal energy. Pressure, volume and temperature are all free to change, and each changes in a way that is determined by the equation of state applied to the final state.</p>
+<p>For monatomic ideal gases the internal energy is proportional to $nT$, and that is why the equilibrium temperature is the amount-weighted mean of the initial temperatures. The weight is the amount of substance, not the volume, and the two differ whenever the initial number densities differ. Here the helium is four times denser in moles than the argon, so the volume weighting over-counts the argon by a factor of three and produces a temperature $52$ K too high.</p>
+<p>The pressure result has a structure worth noticing. Adding the two $pV$ products and dividing by the total volume is exactly the statement that $pV$ is conserved, and $pV$ is conserved because it is the internal energy in disguise for a monatomic gas. The same cancellation explains why the answer cannot depend on $R$: the initial state is specified by pressures and volumes, which already contain the energy, and $R$ is only a conversion factor between the $pV$ scale and the $nT$ scale.</p>
+<p>Dalton's law is the natural companion result. In the final state the two gases share one volume and one temperature, so their partial pressures are in the ratio of their amounts, and that ratio is fixed by the initial state. A candidate who computes the partial pressures from $p_iV_i/(RT_f)$ rather than from the mole fractions will get the same numbers by a longer route, which is a useful confirmation that the two descriptions agree.</p>
+<p>The transferable habit is to ask, before averaging anything, which quantity the average is a mean of. Temperature averages weighted by volume, by pressure, or by nothing at all are all computable and all meaningless; the only weighted mean that answers a physical question is the one weighted by the quantity that is conserved.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: The particulate nature of matter — B.3 Two ideal gases at different pressures, volumes and temperatures mixed in a rigid insulated container, where the final temperature is weighted by amount of substance and the final pressure is independent of the gas constant</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item supplies pressures, volumes and temperatures for two compartments and asks for the state after the partition is removed. Every quantity that can be averaged looks averageable, and the two averages that suggest themselves are both wrong: the temperature weighted by volume gives 375 K against the correct 323 K, and the plain mean of the pressures gives 3.00e5 Pa against the correct 3.50e5 Pa. The part (c) identity is the check that separates a candidate who has understood which quantity is conserved from one who has pattern-matched.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B.3 Gas laws</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The mixing configuration is a standard ideal-gas exercise; the item is built around the volume-weighting error and the R-free pressure identity.</dd></div>
+  <div><dt>Verification</dt><dd>every value computed from the stated pressures, volumes and temperatures and asserted; the pressure identity is verified twice, once through nRTf and once through the conserved pV sum</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2010May_TZ2_q06 (similarity 0.003)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-B.3-501 (similarity 0.025)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-20</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

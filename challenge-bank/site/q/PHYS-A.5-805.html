@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.5-805 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A perfectly inelastic collision in which kinetic energy is converted into rest energy, so the composite&#x27;s rest mass exceeds the sum of the two masses that stuck together</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.5-805</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.5-805" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.5-805">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.5 Galilean and special relativity (relativistic momentum, total energy, rest energy and the conservation of relativistic momentum and energy)</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Deduce</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels. Before: two identical circles of rest mass m, the left one moving to the right at 0.6 c towards the right one which is at rest. After: a single circle of rest mass 2.12 m moving to the right at 0.33 c."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="12" y="26" font-size="11.5" fill="#334155" text-anchor="start">before</text><line x1="20" y1="150" x2="450" y2="150" stroke="#cbd5e1" stroke-width="1"/><circle cx="70" cy="150" r="17" fill="none" stroke="#2563eb" stroke-width="1.6"/><circle cx="150" cy="150" r="17" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/><line x1="88" y1="150" x2="128" y2="150" stroke="#2563eb" stroke-width="2.2"/><polygon points="128,150 120,145 120,155" fill="#2563eb"/><text x="104" y="132" text-anchor="middle" font-size="11" fill="#2563eb">0.60$c$</text><text x="160" y="176" text-anchor="middle" font-size="10.5" fill="#475569">rest mass $m$, at rest</text><line x1="12" y1="196" x2="458" y2="196" stroke="#e2e8f0" stroke-width="1"/><text x="12" y="92" font-size="11.5" fill="#334155" text-anchor="start">after</text><line x1="20" y1="116" x2="450" y2="116" stroke="#cbd5e1" stroke-width="1"/><circle cx="200" cy="116" r="26" fill="none" stroke="#dc2626" stroke-width="1.8"/><line x1="228" y1="116" x2="286" y2="116" stroke="#dc2626" stroke-width="2.2"/><polygon points="286,116 278,111 278,121" fill="#dc2626"/><text x="258" y="96" text-anchor="middle" font-size="11" fill="#dc2626">0.33$c$</text><text x="258" y="156" text-anchor="middle" font-size="10.5" fill="#b91c1c">rest mass $2.12\,m$</text></g></svg><figcaption>A perfectly inelastic collision of two identical particles seen in the laboratory frame, before and after. The speed of the composite is one half of the value the non-relativistic calculation gives, and its rest mass is not the sum of the two rest masses.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>In a laboratory frame a particle $P$ of rest mass $m$ travels to the right at a constant speed of $0.60c$ and collides head-on with an identical particle $Q$ that is at rest in the same frame. The two particles stick together on impact, forming a single composite particle. The figure shows the two states in the laboratory frame, with the speed of the composite already marked.</p>
+<p>Take the speed of light in vacuum to be $c$ and express every energy as a multiple of $mc^2$. The rest mass of the composite is unknown and is to be determined, not assumed.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the Lorentz factor of particle $P$ before the collision is $1.25$, and write down the total relativistic momentum of the two-particle system as a multiple of $mc$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Let the composite move at speed $V$ and let its rest mass be $M$. Show that conservation of relativistic momentum alone gives $\gamma_V M V = 0.75\,mc$, where $\gamma_V = (1 - V^2/c^2)^{-1/2}$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Conservation of total energy gives $\gamma_V M c^2 = 2.25\,mc^2$. Deduce that the composite moves at $\frac{1}{3}c$ and that its rest mass is $M = 2.12\,m$, not $M = 2m$.</p> <em>(Deduce)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Deduce the kinetic energy of the system before the collision and after the collision, both as multiples of $mc^2$, and state how much energy has been converted into rest energy.</p> <em>(Deduce)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>A non-relativistic treatment of the same collision gives a composite speed of $0.30c$ and a kinetic energy loss of $0.16\,mc^2$. Explain why both of those numbers are wrong here, and identify which conservation law the non-relativistic treatment silently abandons.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-A.5-805">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>In a laboratory frame a particle $P$ of rest mass $m$ travels to the right at a constant speed of $0.60c$ and collides head-on with an identical particle $Q$ that is at rest in the same frame. The two particles stick together on impact, forming a single composite particle. The figure shows the two states in the laboratory frame, with the speed of the composite already marked.
+
+Take the speed of light in vacuum to be $c$ and express every energy as a multiple of $mc^2$. The rest mass of the composite is unknown and is to be determined, not assumed.
+
+(a) Show that the Lorentz factor of particle $P$ before the collision is $1.25$, and write down the total relativistic momentum of the two-particle system as a multiple of $mc$. [3 marks] (Show that)
+(b) Let the composite move at speed $V$ and let its rest mass be $M$. Show that conservation of relativistic momentum alone gives $\gamma_V M V = 0.75\,mc$, where $\gamma_V = (1 - V^2/c^2)^{-1/2}$. [3 marks] (Show that)
+(c) Conservation of total energy gives $\gamma_V M c^2 = 2.25\,mc^2$. Deduce that the composite moves at $\frac{1}{3}c$ and that its rest mass is $M = 2.12\,m$, not $M = 2m$. [4 marks] (Deduce)
+(d) Deduce the kinetic energy of the system before the collision and after the collision, both as multiples of $mc^2$, and state how much energy has been converted into rest energy. [3 marks] (Deduce)
+(e) A non-relativistic treatment of the same collision gives a composite speed of $0.30c$ and a kinetic energy loss of $0.16\,mc^2$. Explain why both of those numbers are wrong here, and identify which conservation law the non-relativistic treatment silently abandons. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The Lorentz factor of a particle moving at speed $v$ is $\gamma = (1 - v^2/c^2)^{-1/2}$, so for $v = 0.60c$</p>
+<p>$$\gamma_P = \frac{1}{\sqrt{1 - 0.36}} = \frac{1}{0.8} = 1.25 \quad\text{(M1)}.$$</p>
+<p>Relativistic momentum is $p = \gamma m v$, so $P$'s momentum is $1.25 \times m \times 0.60c = 0.75\,mc$ and $Q$'s is zero. The total is therefore $0.75\,mc$ to the right <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> After the collision the whole system moves as one body at speed $V$ with Lorentz factor $\gamma_V$, so its total momentum is $\gamma_V M V$ <strong>(M1)</strong>. Equating this with the value found in (a) gives</p>
+<p>$$\gamma_V M V = 0.75\,mc \quad\text{(A1)}.$$</p>
+<p><strong>Part (c).</strong> The total energy before the collision is the sum of the two total energies, $\gamma_P mc^2 + mc^2 = 1.25mc^2 + mc^2 = 2.25\,mc^2$ <strong>(M1)</strong>. Conservation of total energy gives $\gamma_V M c^2 = 2.25\,mc^2$, so</p>
+<p>$$\gamma_V M = 2.25\,m \quad\text{(A1)}.$$</p>
+<p>Dividing the momentum equation by the energy equation removes both $M$ and $\gamma_V$ at once, because $\gamma_V M V / (\gamma_V M) = V$:</p>
+<p>$$V = \frac{0.75\,mc}{2.25\,m} = \frac{c}{3} \quad\text{(A1)}.$$</p>
+<p>Then $\gamma_V = (1 - 1/9)^{-1/2} = \frac{3}{2\sqrt{2}} = 1.0607$, and the energy equation rearranges to</p>
+<p>$$M = \frac{2.25\,m}{1.0607} = 2.12\,m \quad\text{(A1)}.$$</p>
+<p><strong>Part (d).</strong> Kinetic energy before is $(\gamma - 1)mc^2$ for each particle. $P$ contributes $(1.25 - 1)mc^2 = 0.25\,mc^2$ and $Q$ contributes nothing, so the system kinetic energy before is $0.250\,mc^2$ <strong>(M1)</strong>. After the collision it is $(\gamma_V - 1)Mc^2 = (1.0607 - 1) \times 2.1213\,mc^2 = 0.1287\,mc^2$ <strong>(A1)</strong>. The difference, $0.250 - 0.1287 = 0.1213\,mc^2$, has become rest energy, and this is exactly the amount by which the composite's rest mass exceeds $2m$: $M - 2m = 0.1213\,m$ <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> The non-relativistic speed $V = m(0.60c)/(2m) = 0.30c$ is wrong because the momentum of a particle is not $mv$ but $\gamma m v$, and $\gamma = 1.25$ here is far from $1$ <strong>(M1)</strong>. The non-relativistic energy loss of $0.16\,mc^2$ follows from treating kinetic energy as $\frac{1}{2}mv^2$ and so is wrong for the same reason <strong>(A1)</strong>. The law that is silently abandoned is conservation of rest energy, or equivalently the statement that the total energy $\gamma mc^2$ is conserved: the non-relativistic treatment conserves only $\frac{1}{2}mv^2$, which is the first term of the expansion of $(\gamma - 1)mc^2$ and is not the whole of it <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for substituting $0.60$ into the Lorentz factor and taking the reciprocal of the square root correctly; (A1) for $0.75\,mc$. Accept a candidate who writes $0.750\,mc$ or $\frac{3}{4}mc$. Condone the omission of a direction, but not a momentum of $0.60\,mc$, which is the non-relativistic value.</p>
+<p><strong>(b)</strong> (M1) for recognising that the composite's momentum is $\gamma_V M V$ rather than $MV$; (A1) for the equation itself. A candidate who writes $MV = 0.75\,mc$ has used the wrong momentum and can earn at most one of the three marks, with the second withheld.</p>
+<p><strong>(c)</strong> (M1) for $\gamma_P mc^2 + mc^2 = 2.25\,mc^2$; (A1) for the division of the momentum equation by the energy equation to isolate $V$; (A1) for $V = c/3$; (A1) for $M = 2.12\,m$. Follow-through applies: a candidate who obtained $\gamma_V M = 2.00\,m$ in the energy step, by adding rest masses, will find $V = 0.375c$ and $M = 1.88\,m$ and should lose the first two marks but can still earn the final one for correct arithmetic on their own value.</p>
+<p><strong>(d)</strong> (M1) for the before value; (A1) for the after value; (A1) for the loss and its identification with the rest-mass increase. Accept answers to three significant figures. A candidate who reports a kinetic energy gain has made a sign error and loses the final mark.</p>
+<p><strong>(e)</strong> Award one mark for identifying that momentum is not $mv$, one for the corresponding statement about kinetic energy, and one for naming conservation of total energy, or of rest energy, as the law abandoned. Do not accept an answer that says only that the non-relativistic treatment is an approximation valid for small speeds: that is true but does not answer the question, which asks which conservation law is dropped.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item separates two statements that textbooks usually run together. Conservation of relativistic momentum fixes how fast the composite moves, and conservation of total energy then fixes what its rest mass is. Nothing in the problem states the rest mass, and a candidate who assumes $M = 2m$ is not making a rounding error but asserting that rest mass is conserved, which is a Galilean principle that special relativity does not share.</p>
+<p>The division in part (c) is the move worth noticing. Two equations, $\gamma_V M V = 0.75\,mc$ and $\gamma_V M = 2.25\,m$, both contain the two unknowns $\gamma_V$ and $M$. Their quotient eliminates both and leaves $V$ on its own, because $\gamma_V$ cancels and $M$ cancels and the surviving ratio is a velocity. This is the same trick as dividing momentum by energy in any relativistic problem, and it is why the velocity of a system is the ratio of its total momentum to its total energy. Only after the velocity is known does $\gamma_V$ have a value, and only then can the energy equation be solved for $M$.</p>
+<p>The arithmetic is worth checking for consistency rather than for correctness. The composite's rest mass is $2.1213\,m$, which is $0.1213\,m$ more than $2m$. Its kinetic energy after the collision is $0.1287\,mc^2$, which is $0.1213\,mc^2$ less than the $0.250\,mc^2$ it started with. The two differences are the same number to the last digit, and they must be: the energy that left the kinetic column had nowhere to go except into rest energy, and rest energy and rest mass are the same quantity in different units. A candidate who finds a rest mass that does not match the energy loss has made an arithmetic error, and the item is constructed so that this check is available without a calculator.</p>
+<p>Part (e) is not decoration. The non-relativistic treatment conserves $mv$ and $\frac{1}{2}mv^2$, which are the lowest-order terms of $\gamma m v$ and $(\gamma - 1)mc^2$. At $0.60c$ the Lorentz factor is $1.25$, so the next term in each expansion is $25\%$ of the leading one and cannot be discarded. The classical answer of $0.30c$ is not merely imprecise; it disagrees with the momentum that is actually conserved, and the classical energy loss of $0.16\,mc^2$ disagrees with the true loss by about a third.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A perfectly inelastic collision in which kinetic energy is converted into rest energy, so the composite&#x27;s rest mass exceeds the sum of the two masses that stuck together</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item looks like a one-line momentum problem and is not. Conservation of relativistic momentum fixes the speed of the composite, and conservation of total energy then fixes its rest mass. Neither the speed nor the mass can be obtained by adding the masses the way a Galilean collision allows, because rest mass is not conserved: the kinetic energy that disappears has to go somewhere, and the only thing left for it to go into is rest energy. The figure shows the answer to the speed and to the mass side by side, so a candidate who notices the discrepancy has something to explain rather than a number to check.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.5 Galilean and special relativity (relativistic momentum, total energy, rest energy and the conservation of relativistic momentum and energy)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The collision is a textbook configuration, but the item is built around the invariant-mass constraint and around naming the Galilean principle the naive route abandons.</dd></div>
+  <div><dt>Verification</dt><dd>all quantities derived from beta = 0.6 and cross-checked against the invariant mass of the system</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P2_2025Nov_TZ1_q04 (similarity 0.007)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-A.5-804 (similarity 0.012)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

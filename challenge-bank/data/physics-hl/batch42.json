@@ -1,0 +1,751 @@
+{
+  "questions": [
+    {
+      "id": "PHYS-A.5-805",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "A.5 Galilean and special relativity (relativistic momentum, total energy, rest energy and the conservation of relativistic momentum and energy)",
+      "topic": "Theme A: Space, time and motion",
+      "subtopic": "A perfectly inelastic collision in which kinetic energy is converted into rest energy, so the composite's rest mass exceeds the sum of the two masses that stuck together",
+      "paper": "P2",
+      "section": null,
+      "question_type": "extended_response",
+      "technology": "permitted",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "The item looks like a one-line momentum problem and is not. Conservation of relativistic momentum fixes the speed of the composite, and conservation of total energy then fixes its rest mass. Neither the speed nor the mass can be obtained by adding the masses the way a Galilean collision allows, because rest mass is not conserved: the kinetic energy that disappears has to go somewhere, and the only thing left for it to go into is rest energy. The figure shows the answer to the speed and to the mass side by side, so a candidate who notices the discrepancy has something to explain rather than a number to check.",
+      "difficulty_evidence": {
+        "lever_type": "binding_constraint",
+        "naive_path": "Treat the collision as Galilean: add the rest masses to get a composite of mass $2m$, conserve $mv$ to get a speed of $0.30c$, then compute the kinetic energy loss as the difference of $\\frac{1}{2}mv^2$ before and after.",
+        "failure_point": "The composite's rest mass is fixed by the invariant mass of the system, $M^2c^4 = E_{\\text{tot}}^2 - p_{\\text{tot}}^2 c^2$, and neither term in it is the sum of the two rest masses. A candidate who starts from $M = 2m$ has only one equation left for two unknowns, and cannot satisfy both conservation laws simultaneously; the speed they get from momentum contradicts the energy they then compute.",
+        "wrong_answer": "A composite rest mass of exactly $2m$ with a speed of $0.375c$, which conserves momentum against the classical momentum but not against the relativistic one; or a speed of $0.30c$ with an energy loss of $0.16\\,mc^2$, the fully Galilean answer. Both leave the kinetic energy and the rest mass disagreeing by $0.039\\,mc^2$ or more."
+      },
+      "command_terms": [
+        "Show that",
+        "Deduce",
+        "Explain"
+      ],
+      "tags": [
+        "special relativity",
+        "rest energy",
+        "invariant mass",
+        "inelastic collision",
+        "momentum conservation",
+        "energy conservation"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 210\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Two panels. Before: two identical circles of rest mass m, the left one moving to the right at 0.6 c towards the right one which is at rest. After: a single circle of rest mass 2.12 m moving to the right at 0.33 c.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><text x=\"12\" y=\"26\" font-size=\"11.5\" fill=\"#334155\" text-anchor=\"start\">before</text><line x1=\"20\" y1=\"150\" x2=\"450\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><circle cx=\"70\" cy=\"150\" r=\"17\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><circle cx=\"150\" cy=\"150\" r=\"17\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"150\" x2=\"128\" y2=\"150\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><polygon points=\"128,150 120,145 120,155\" fill=\"#2563eb\"/><text x=\"104\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">0.60$c$</text><text x=\"160\" y=\"176\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">rest mass $m$, at rest</text><line x1=\"12\" y1=\"196\" x2=\"458\" y2=\"196\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"12\" y=\"92\" font-size=\"11.5\" fill=\"#334155\" text-anchor=\"start\">after</text><line x1=\"20\" y1=\"116\" x2=\"450\" y2=\"116\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><circle cx=\"200\" cy=\"116\" r=\"26\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><line x1=\"228\" y1=\"116\" x2=\"286\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><polygon points=\"286,116 278,111 278,121\" fill=\"#dc2626\"/><text x=\"258\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">0.33$c$</text><text x=\"258\" y=\"156\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">rest mass $2.12\\,m$</text></g></svg>",
+        "caption": "A perfectly inelastic collision of two identical particles seen in the laboratory frame, before and after. The speed of the composite is one half of the value the non-relativistic calculation gives, and its rest mass is not the sum of the two rest masses."
+      },
+      "question": "In a laboratory frame a particle $P$ of rest mass $m$ travels to the right at a constant speed of $0.60c$ and collides head-on with an identical particle $Q$ that is at rest in the same frame. The two particles stick together on impact, forming a single composite particle. The figure shows the two states in the laboratory frame, with the speed of the composite already marked.\n\nTake the speed of light in vacuum to be $c$ and express every energy as a multiple of $mc^2$. The rest mass of the composite is unknown and is to be determined, not assumed.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Show that the Lorentz factor of particle $P$ before the collision is $1.25$, and write down the total relativistic momentum of the two-particle system as a multiple of $mc$."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Show that",
+          "text": "Let the composite move at speed $V$ and let its rest mass be $M$. Show that conservation of relativistic momentum alone gives $\\gamma_V M V = 0.75\\,mc$, where $\\gamma_V = (1 - V^2/c^2)^{-1/2}$."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Deduce",
+          "text": "Conservation of total energy gives $\\gamma_V M c^2 = 2.25\\,mc^2$. Deduce that the composite moves at $\\frac{1}{3}c$ and that its rest mass is $M = 2.12\\,m$, not $M = 2m$."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Deduce",
+          "text": "Deduce the kinetic energy of the system before the collision and after the collision, both as multiples of $mc^2$, and state how much energy has been converted into rest energy."
+        },
+        {
+          "label": "e",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "A non-relativistic treatment of the same collision gives a composite speed of $0.30c$ and a kinetic energy loss of $0.16\\,mc^2$. Explain why both of those numbers are wrong here, and identify which conservation law the non-relativistic treatment silently abandons."
+        }
+      ],
+      "answer": "**Part (a).** The Lorentz factor of a particle moving at speed $v$ is $\\gamma = (1 - v^2/c^2)^{-1/2}$, so for $v = 0.60c$\n\n$$\\gamma_P = \\frac{1}{\\sqrt{1 - 0.36}} = \\frac{1}{0.8} = 1.25 \\quad\\text{(M1)}.$$\n\nRelativistic momentum is $p = \\gamma m v$, so $P$'s momentum is $1.25 \\times m \\times 0.60c = 0.75\\,mc$ and $Q$'s is zero. The total is therefore $0.75\\,mc$ to the right **(A1)**.\n\n**Part (b).** After the collision the whole system moves as one body at speed $V$ with Lorentz factor $\\gamma_V$, so its total momentum is $\\gamma_V M V$ **(M1)**. Equating this with the value found in (a) gives\n\n$$\\gamma_V M V = 0.75\\,mc \\quad\\text{(A1)}.$$\n\n**Part (c).** The total energy before the collision is the sum of the two total energies, $\\gamma_P mc^2 + mc^2 = 1.25mc^2 + mc^2 = 2.25\\,mc^2$ **(M1)**. Conservation of total energy gives $\\gamma_V M c^2 = 2.25\\,mc^2$, so\n\n$$\\gamma_V M = 2.25\\,m \\quad\\text{(A1)}.$$\n\nDividing the momentum equation by the energy equation removes both $M$ and $\\gamma_V$ at once, because $\\gamma_V M V / (\\gamma_V M) = V$:\n\n$$V = \\frac{0.75\\,mc}{2.25\\,m} = \\frac{c}{3} \\quad\\text{(A1)}.$$\n\nThen $\\gamma_V = (1 - 1/9)^{-1/2} = \\frac{3}{2\\sqrt{2}} = 1.0607$, and the energy equation rearranges to\n\n$$M = \\frac{2.25\\,m}{1.0607} = 2.12\\,m \\quad\\text{(A1)}.$$\n\n**Part (d).** Kinetic energy before is $(\\gamma - 1)mc^2$ for each particle. $P$ contributes $(1.25 - 1)mc^2 = 0.25\\,mc^2$ and $Q$ contributes nothing, so the system kinetic energy before is $0.250\\,mc^2$ **(M1)**. After the collision it is $(\\gamma_V - 1)Mc^2 = (1.0607 - 1) \\times 2.1213\\,mc^2 = 0.1287\\,mc^2$ **(A1)**. The difference, $0.250 - 0.1287 = 0.1213\\,mc^2$, has become rest energy, and this is exactly the amount by which the composite's rest mass exceeds $2m$: $M - 2m = 0.1213\\,m$ **(A1)**.\n\n**Part (e).** The non-relativistic speed $V = m(0.60c)/(2m) = 0.30c$ is wrong because the momentum of a particle is not $mv$ but $\\gamma m v$, and $\\gamma = 1.25$ here is far from $1$ **(M1)**. The non-relativistic energy loss of $0.16\\,mc^2$ follows from treating kinetic energy as $\\frac{1}{2}mv^2$ and so is wrong for the same reason **(A1)**. The law that is silently abandoned is conservation of rest energy, or equivalently the statement that the total energy $\\gamma mc^2$ is conserved: the non-relativistic treatment conserves only $\\frac{1}{2}mv^2$, which is the first term of the expansion of $(\\gamma - 1)mc^2$ and is not the whole of it **(A1)**.",
+      "markscheme_notes": "**(a)** (M1) for substituting $0.60$ into the Lorentz factor and taking the reciprocal of the square root correctly; (A1) for $0.75\\,mc$. Accept a candidate who writes $0.750\\,mc$ or $\\frac{3}{4}mc$. Condone the omission of a direction, but not a momentum of $0.60\\,mc$, which is the non-relativistic value.\n\n**(b)** (M1) for recognising that the composite's momentum is $\\gamma_V M V$ rather than $MV$; (A1) for the equation itself. A candidate who writes $MV = 0.75\\,mc$ has used the wrong momentum and can earn at most one of the three marks, with the second withheld.\n\n**(c)** (M1) for $\\gamma_P mc^2 + mc^2 = 2.25\\,mc^2$; (A1) for the division of the momentum equation by the energy equation to isolate $V$; (A1) for $V = c/3$; (A1) for $M = 2.12\\,m$. Follow-through applies: a candidate who obtained $\\gamma_V M = 2.00\\,m$ in the energy step, by adding rest masses, will find $V = 0.375c$ and $M = 1.88\\,m$ and should lose the first two marks but can still earn the final one for correct arithmetic on their own value.\n\n**(d)** (M1) for the before value; (A1) for the after value; (A1) for the loss and its identification with the rest-mass increase. Accept answers to three significant figures. A candidate who reports a kinetic energy gain has made a sign error and loses the final mark.\n\n**(e)** Award one mark for identifying that momentum is not $mv$, one for the corresponding statement about kinetic energy, and one for naming conservation of total energy, or of rest energy, as the law abandoned. Do not accept an answer that says only that the non-relativistic treatment is an approximation valid for small speeds: that is true but does not answer the question, which asks which conservation law is dropped.",
+      "explanation": "The item separates two statements that textbooks usually run together. Conservation of relativistic momentum fixes how fast the composite moves, and conservation of total energy then fixes what its rest mass is. Nothing in the problem states the rest mass, and a candidate who assumes $M = 2m$ is not making a rounding error but asserting that rest mass is conserved, which is a Galilean principle that special relativity does not share.\n\nThe division in part (c) is the move worth noticing. Two equations, $\\gamma_V M V = 0.75\\,mc$ and $\\gamma_V M = 2.25\\,m$, both contain the two unknowns $\\gamma_V$ and $M$. Their quotient eliminates both and leaves $V$ on its own, because $\\gamma_V$ cancels and $M$ cancels and the surviving ratio is a velocity. This is the same trick as dividing momentum by energy in any relativistic problem, and it is why the velocity of a system is the ratio of its total momentum to its total energy. Only after the velocity is known does $\\gamma_V$ have a value, and only then can the energy equation be solved for $M$.\n\nThe arithmetic is worth checking for consistency rather than for correctness. The composite's rest mass is $2.1213\\,m$, which is $0.1213\\,m$ more than $2m$. Its kinetic energy after the collision is $0.1287\\,mc^2$, which is $0.1213\\,mc^2$ less than the $0.250\\,mc^2$ it started with. The two differences are the same number to the last digit, and they must be: the energy that left the kinetic column had nowhere to go except into rest energy, and rest energy and rest mass are the same quantity in different units. A candidate who finds a rest mass that does not match the energy loss has made an arithmetic error, and the item is constructed so that this check is available without a calculator.\n\nPart (e) is not decoration. The non-relativistic treatment conserves $mv$ and $\\frac{1}{2}mv^2$, which are the lowest-order terms of $\\gamma m v$ and $(\\gamma - 1)mc^2$. At $0.60c$ the Lorentz factor is $1.25$, so the next term in each expansion is $25\\%$ of the leading one and cannot be discarded. The classical answer of $0.30c$ is not merely imprecise; it disagrees with the momentum that is actually conserved, and the classical energy loss of $0.16\\,mc^2$ disagrees with the true loss by about a third.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not adapted from any source. The collision is a textbook configuration, but the item is built around the invariant-mass constraint and around naming the Galilean principle the naive route abandons.",
+        "resource_origin": "none",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.007,
+        "nearest_bank_id": "PHYS_HL_P2_2025Nov_TZ1_q04",
+        "max_internal_similarity": 0.012,
+        "max_approach_similarity": 0.171,
+        "nearest_approach_id": "PHYS-A.5-804",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-A.5-804"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "compute the Lorentz factor of the moving particle from its speed",
+          "write the total relativistic momentum and total energy before the collision",
+          "divide the momentum equation by the energy equation to isolate the composite speed",
+          "substitute that speed back to solve for the composite rest mass",
+          "form the kinetic energies before and after and take their difference",
+          "identify the lost energy with the increase in rest mass and name the abandoned law"
+        ],
+        "method": "all quantities derived from beta = 0.6 and cross-checked against the invariant mass of the system",
+        "assertions": [
+          "approx(1/sqrt(1-0.6**2), 1.25, 1e-12)",
+          "approx(0.6/sqrt(1-0.6**2), 0.75, 1e-12)",
+          "approx((1/sqrt(1-0.6**2)+1), 2.25, 1e-12)",
+          "approx(0.75/2.25, 1.0/3.0, 1e-12)",
+          "approx(1/sqrt(1-(1.0/3.0)**2), 1.0606601717798212, 1e-12)",
+          "approx(2.25/(1/sqrt(1-(1.0/3.0)**2)), 2.121320343559643, 1e-12)",
+          "approx(2.121320343559643-2, 0.12132034355964283, 1e-12)",
+          "approx((1/sqrt(1-(1.0/3.0)**2)-1)*2.121320343559643, 0.12867965644035725, 1e-12)",
+          "approx(0.25-0.12867965644035725, 0.12132034355964275, 1e-12)",
+          "approx(0.25-0.12132034355964275, 0.12867965644035725, 1e-12)",
+          "approx(0.5*2*(0.6/2)**2, 0.09, 1e-12)",
+          "approx(0.25-0.09, 0.16, 1e-12)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "PHYS-C.5-901",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "C.5 Doppler effect (the Doppler effect for sound and for electromagnetic waves), with A.5 Galilean and special relativity",
+      "topic": "Theme C: Wave behaviour",
+      "subtopic": "The Doppler shift when source and observer are both moving is not symmetric in their speeds for sound, but it depends only on their relative speed for light",
+      "paper": "P2",
+      "section": null,
+      "question_type": "extended_response",
+      "technology": "permitted",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "The formula is offered and the arithmetic is easy, so the whole item rests on whether the candidate notices that the two arrangements are not the same experiment. Swapping the source and observer speeds changes the answer for sound by a few hertz, which is small enough to be invisible unless the candidate is asked to compare. For light the same swap changes nothing at all, and the candidate who sees why will also see that the classical formula for light must be wrong.",
+      "difficulty_evidence": {
+        "lever_type": "variable_swap",
+        "naive_path": "Substitute the two arrangements into the given formula, obtain two frequencies, and assume that because the closing speed is the same the two answers must agree, checking the arithmetic rather than the physics when they do not.",
+        "failure_point": "The two speeds enter the formula in different places, so the arrangement with the faster source and the arrangement with the faster observer are genuinely different experiments. A candidate who believes the answer is fixed by the closing speed will treat the three-hertz difference as a rounding artefact and will then have no way to explain why the relativistic formula, which does depend only on the relative speed, is not simply the classical one.",
+        "wrong_answer": "A single answer of about $933$ Hz for both arrangements, obtained by using the mean of the two speeds or by putting both speeds in the numerator; or the claim that the two frequencies must be equal because the closing speed is $42$ metres per second."
+      },
+      "command_terms": [
+        "Determine",
+        "Compare",
+        "Explain"
+      ],
+      "tags": [
+        "Doppler effect",
+        "sound",
+        "wavefronts",
+        "relative motion",
+        "relativistic Doppler",
+        "symmetry"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Two arrangements of a source and an observer. In the first the source moves at 25 metres per second towards an observer who moves at 17 metres per second towards the source. In the second the two speeds are exchanged. The observed frequency differs.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><text x=\"12\" y=\"24\" font-size=\"11.5\" fill=\"#334155\" text-anchor=\"start\">source 25, observer 17</text><line x1=\"20\" y1=\"150\" x2=\"450\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"107\" cy=\"150\" r=\"8.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"154\" cy=\"150\" r=\"10.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"201\" cy=\"150\" r=\"12.6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"248\" cy=\"150\" r=\"14.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"295\" cy=\"150\" r=\"17\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"342\" cy=\"150\" r=\"19.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"389\" cy=\"150\" r=\"21.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"436\" cy=\"150\" r=\"23.6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"452\" cy=\"150\" r=\"9\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.2\"/><text x=\"452\" y=\"186\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">observer</text><circle cx=\"46\" cy=\"150\" r=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><text x=\"46\" y=\"186\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">source</text><line x1=\"12\" y1=\"212\" x2=\"458\" y2=\"212\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"12\" y=\"76\" font-size=\"11.5\" fill=\"#334155\" text-anchor=\"start\">source 17, observer 25</text><line x1=\"20\" y1=\"102\" x2=\"450\" y2=\"102\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><circle cx=\"60\" cy=\"102\" r=\"6\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"107\" cy=\"102\" r=\"8.2\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"154\" cy=\"102\" r=\"10.4\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"201\" cy=\"102\" r=\"12.6\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"248\" cy=\"102\" r=\"14.8\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"295\" cy=\"102\" r=\"17\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"342\" cy=\"102\" r=\"19.2\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"389\" cy=\"102\" r=\"21.4\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"436\" cy=\"102\" r=\"23.6\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.1\" opacity=\"0.85\"/><circle cx=\"452\" cy=\"102\" r=\"9\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.2\"/><text x=\"452\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">observer</text><circle cx=\"46\" cy=\"102\" r=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><text x=\"46\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">source</text></g></svg>",
+        "caption": "Wavefronts from a moving source, for the two arrangements of source speed and observer speed. The wavefronts are compressed on the side the source moves towards, but the number the observer actually counts per second depends on the observer's own motion through them as well."
+      },
+      "question": "A siren emits sound of frequency $f_0 = 800\\,\\text{Hz}$ in still air. The speed of sound in the air is $340\\,\\text{m s}^{-1}$.\n\nIn the first arrangement the siren moves directly towards an observer at $25.0\\,\\text{m s}^{-1}$ while the observer walks directly towards the siren at $17.0\\,\\text{m s}^{-1}$, so that source and observer approach each other. In the second arrangement the two speeds are exchanged: the siren moves at $17.0\\,\\text{m s}^{-1}$ and the observer at $25.0\\,\\text{m s}^{-1}$, again approaching each other. The figure shows the wavefronts in both arrangements.\n\nFor sound, the frequency measured by an observer moving at $u_o$ relative to the air, from a source moving at $u_s$ relative to the air, is\n\n$$f' = f_0 \\frac{v + u_o}{v - u_s}$$\n\nwhere a speed taken towards the other party is positive and $v$ is the speed of sound.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the frequency measured by the observer in the first arrangement and in the second arrangement, each to the nearest hertz."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Compare",
+          "text": "Compare the two frequencies and comment on whether the result depends on which of the two parties moves faster."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "Explain, in terms of the wavefronts and of the motion of the observer through them, why the two answers differ even though the closing speed is $42.0\\,\\text{m s}^{-1}$ in both arrangements."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "A source of light approaching a receiver at $0.20c$ is measured with the relativistic Doppler factor $\\sqrt{(1+\\beta)/(1-\\beta)}$, where $\\beta = 0.20$. Determine the received frequency as a fraction of the emitted frequency, to four significant figures, and compare it with the classical value $1 + \\beta$."
+        },
+        {
+          "label": "e",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why the classical formula $f'/f_0 = 1 + u/c$, which works reasonably for sound, cannot be correct for light at $\\beta = 0.20$, and state what the relativistic formula depends on instead."
+        }
+      ],
+      "answer": "**Part (a).** First arrangement: $f' = 800 \\times \\frac{340 + 17}{340 - 25} = 800 \\times \\frac{357}{315}$\n\n$$f' = 800 \\times 1.13333 = 907\\,\\text{Hz} \\quad\\text{(M1)(A1)}.$$\n\nSecond arrangement: $f' = 800 \\times \\frac{340 + 25}{340 - 17} = 800 \\times \\frac{365}{323}$\n\n$$f' = 800 \\times 1.13002 = 904\\,\\text{Hz} \\quad\\text{(M1)(A1)}.$$\n\n**Part (b).** The two frequencies differ by about $3\\,\\text{Hz}$, with the first arrangement the higher **(A1)**. The result does depend on which party moves faster, despite the closing speed being identical **(A1)**: the party that moves faster is the one that changes the frequency most **(A1)**.\n\n**Part (c).** The moving source changes the wavelength. It overtakes its own wavefronts on the side it moves towards, so those wavefronts arrive closer together and the wavelength is reduced to $\\lambda' = (v - u_s)/f_0$ **(M1)**. The moving observer changes nothing about the wavefronts but crosses them faster, meeting $(v + u_o)/\\lambda'$ of them per second **(M1)**. The two effects enter as a ratio, so a metre per second of source speed is not worth the same as a metre per second of observer speed: in the numerator it multiplies $f_0$, in the denominator it divides it **(A1)**. The closing speed is the same in both arrangements but the split between the two effects is not **(A1)**.\n\n**Part (d).** With $\\beta = 0.20$,\n\n$$\\sqrt{\\frac{1.20}{0.80}} = \\sqrt{1.5} = 1.2247 \\quad\\text{(M1)(A1)}.$$\n\nThe classical value is $1 + 0.20 = 1.200$, so the relativistic shift is larger by about $2.1\\%$ **(A1)**.\n\n**Part (e).** The classical formula is a first-order approximation, valid only when $u \\ll c$; at $\\beta = 0.20$ the terms of order $\\beta^2$ that it drops are $4\\%$ of the leading term and are no longer negligible **(M1)**. More seriously, the classical formula treats the medium as privileged, so it gives a different answer depending on which body moves, whereas light in vacuum has no medium to be relative to **(M1)**. The relativistic formula depends only on the relative speed of source and receiver, and on nothing else **(A1)**.\n\nNeither sound answer is an artefact of the particular numbers chosen. The gap between the two arrangements scales as $u_s u_o / v^2$ times the emitted frequency, so it grows as the two speeds grow and shrinks only when the speed of sound grows. At the speeds of a car and a pedestrian it is a few hertz in eight hundred; at aircraft speeds it is tens of hertz; and for a source moving at a significant fraction of the speed of sound the two arrangements no longer merely differ, they differ enough that one of them stops being physical at all, because the source catches up with its own wavefronts. That limit is where the formula has to be abandoned rather than corrected.",
+      "markscheme_notes": "**(a)** (M1) for substituting correctly into the formula with the right signs in both arrangements; (A1) for each frequency. Accept $906.7$ and $904.0$ to one decimal place, and accept $907$ and $904$ to the nearest hertz. The commonest error is putting both speeds in the numerator, which gives $800 \\times 377/315 = 957$ Hz in the first arrangement; that candidate earns no marks.\n\n**(b)** One mark for the direction of the difference, one for the explicit statement that the answer depends on which party moves faster, and one for saying that the faster mover contributes more. Accept a statement that the arrangement with the faster source gives the higher frequency, which is the same claim.\n\n**(c)** (M1) for the source compressing the wavelength to $(v - u_s)/f_0$ or an equivalent statement about wavefront spacing; (M1) for the observer crossing more wavefronts per second, or for the ratio structure of the formula; (A1) for identifying the two effects as entering differently, one multiplying and one dividing; (A1) for noting that the closing speed alone does not determine the answer. Do not award the final mark to a candidate who only says the two effects are different without connecting that to the identical closing speed.\n\n**(d)** (M1) for the substitution; (A1) for $1.2247$; (A1) for the comparison with $1.200$. Accept $1.225$ to four significant figures.\n\n**(e)** One mark for the breakdown of the first-order approximation at $\\beta = 0.20$, one for the absence of a medium for light, and one for stating that the relativistic factor depends only on the relative speed. A candidate who says the classical formula is wrong because it can give frequencies above the speed of light, or negative frequencies, earns the first mark only: the argument is sound but does not address $\\beta = 0.20$.",
+      "explanation": "The Doppler formula for sound is a product of two ratios and that product structure is the whole story. The source term sits in the denominator and the observer term in the numerator, so they are not interchangeable even though both describe motion towards the other party. Writing $f'$ as $f_0 (1 + u_o/v)(1 - u_s/v)^{-1}$ and expanding to first order gives $f' \\approx f_0 (1 + u_o/v + u_s/v)$, which is symmetric in the two speeds; the asymmetry only appears at second order, where the expansion carries a term $+ u_o u_s / v^2$ that is symmetric too but is paired with an unequal weighting of the first-order terms. At $25$ and $17$ metres per second against $340$, the asymmetry is worth about three hertz in eight hundred, which is roughly the size of the difference a good siren shows.\n\nThe physical picture behind the algebra is that the source acts on the wavelength and the observer acts on the counting rate. A source moving at $u_s$ emits each successive wavefront from a point that has already moved $u_s/f_0$ metres forward, so the spacing in the medium becomes $\\lambda' = (v - u_s)/f_0$. That change is a property of the air and every observer in it reads the same wavelength. An observer moving at $u_o$ reads $v + u_o$ metres of that wavelength per second and therefore counts $(v + u_o)/\\lambda'$ wavefronts. Because one speed changes a distance and the other changes a rate of covering distance, they do not contribute equally.\n\nFor light there is no medium to carry the wavelength change and no preferred frame against which either speed could be quoted, so the only input the relativistic formula accepts is the relative speed. That is why the relativistic factor is symmetric in the two bodies: swapping source and receiver changes nothing because the relative speed is unchanged. The classical formula $1 + \\beta$ is the first term of the expansion of the relativistic factor, and at $\\beta = 0.20$ the omitted term $\\beta^2/2 = 0.02$ is two per cent of the answer, which is the size of the discrepancy the item asks the candidate to quantify.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not adapted from any source. The asymmetry of the acoustic Doppler formula is standard physics; the item is built as a comparison of two arrangements against the relativistic counterpart.",
+        "resource_origin": "none",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.009,
+        "nearest_bank_id": "PHYS_HL_P1_2004May_TZ1_q20",
+        "max_internal_similarity": 0.013,
+        "max_approach_similarity": 0.103,
+        "nearest_approach_id": "MATH-AHL3.3-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-C.4-802"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "substitute the two speed arrangements into the given acoustic formula",
+          "compare the two results and state which arrangement gives the higher frequency",
+          "explain the source term as a change of wavelength and the observer term as a change of counting rate",
+          "show the two effects enter as a ratio and so are not interchangeable",
+          "evaluate the relativistic factor for the stated beta and compare it with the classical value"
+        ],
+        "method": "direct substitution into the acoustic formula, and into the relativistic factor for beta = 0.20",
+        "assertions": [
+          "approx(800*(340+17)/(340-25), 906.6666666666666, 1e-9)",
+          "approx(800*(340+25)/(340-17), 904.0247678018576, 1e-9)",
+          "approx(800*(340+17)/(340-25) - 800*(340+25)/(340-17), 2.6418988648090362, 1e-9)",
+          "approx(800*(340+17)/(340-25)/800, (340+17)/(340-25), 1e-12)",
+          "approx(17+25, 42, 1e-12)",
+          "approx(sqrt((1+0.20)/(1-0.20)), 1.224744871391589, 1e-12)",
+          "approx(sqrt((1+0.20)/(1-0.20)) - 1.20, 0.02474487139158902, 1e-12)",
+          "approx(1.224744871391589/1.20 - 1, 0.020620726159657518, 1e-12)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "PHYS-B.1-901",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "B.1 Thermal energy transfers (conduction, thermal conductivity and the rate of energy transfer through a conductor)",
+      "topic": "Theme B: The particulate nature of matter",
+      "subtopic": "A composite wall as a series combination of thermal resistances, where the fixed resistance of the structural layer prevents a doubling of the insulation from halving the loss",
+      "paper": "P2",
+      "section": null,
+      "question_type": "extended_response",
+      "technology": "permitted",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "The item asks for a halving, and the trap is that halving the heat current requires halving the total resistance, not halving the resistance of one layer. Because the brick layer's resistance cannot be removed, the insulation has to grow by rather more than twice its thickness, and the candidate has to work out how much more. The second trap is the interface temperature: most candidates place it at the midpoint of the temperature drop, which is only true when the two resistances happen to be equal, and here they differ by a factor of seven and a half.",
+      "difficulty_evidence": {
+        "lever_type": "binding_constraint",
+        "naive_path": "Compute the two resistances, add them, divide the temperature difference by the sum. Then, asked to halve the loss, double the thickness of the insulating layer on the grounds that it dominates the resistance.",
+        "failure_point": "The brick's resistance is $0.0417$ kelvin per watt and is not removable, so the total resistance can only approach $0.0417 + R_2$ from above. Halving the heat current requires a total of $0.7083$, and a candidate who asks only that the insulation reach $0.625$ has left the brick's contribution out of the target and lands on $37.5$ watts instead of $35.3$.",
+        "wrong_answer": "An extra thickness of $0.050$ m, giving a total of $0.6667$ kelvin per watt and a loss of $37.5$ watts, reported as having halved the loss; or an interface temperature of $8.5$ degrees Celsius from assuming the temperature drop splits evenly between the layers."
+      },
+      "command_terms": [
+        "Determine",
+        "Show that",
+        "Explain",
+        "Calculate"
+      ],
+      "tags": [
+        "conduction",
+        "thermal resistance",
+        "composite wall",
+        "heat current",
+        "series",
+        "proportional reasoning"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A cross-section of a wall of area four square metres. From left to right: inside air at 21 degrees Celsius, a 100 millimetre brick layer, a 50 millimetre insulation layer, outside air at minus 4 degrees Celsius. Heat flows left to right through all three in series.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><rect x=\"30\" y=\"60\" width=\"110\" height=\"100\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.1\" rx=\"2\"/><rect x=\"140\" y=\"60\" width=\"60\" height=\"100\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.1\" rx=\"2\"/><rect x=\"200\" y=\"60\" width=\"60\" height=\"100\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.1\" rx=\"2\"/><text x=\"85\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">brick</text><text x=\"85\" y=\"134\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">0.60 W m$^{-1}$ K$^{-1}$</text><text x=\"170\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">insulation</text><text x=\"170\" y=\"134\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">0.040 W m$^{-1}$ K$^{-1}$</text><text x=\"260\" y=\"96\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">series thermal</text><text x=\"260\" y=\"114\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">resistances</text><text x=\"260\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">$R = R_1 + R_2$</text><rect x=\"30\" y=\"45\" width=\"110\" height=\"8\" fill=\"#eef2f7\" stroke=\"#cbd5e1\" stroke-width=\"0.9\" rx=\"2\"/><rect x=\"140\" y=\"45\" width=\"60\" height=\"8\" fill=\"#eef2f7\" stroke=\"#cbd5e1\" stroke-width=\"0.9\" rx=\"2\"/><rect x=\"200\" y=\"45\" width=\"60\" height=\"8\" fill=\"#eef2f7\" stroke=\"#cbd5e1\" stroke-width=\"0.9\" rx=\"2\"/><text x=\"85\" y=\"38\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#64748b\">0.100 m</text><text x=\"170\" y=\"38\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#64748b\">0.050 m</text><line x1=\"14\" y1=\"60\" x2=\"14\" y2=\"160\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"14\" y=\"186\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">in $21.0$ C</text><line x1=\"276\" y1=\"60\" x2=\"276\" y2=\"160\" stroke=\"#334155\" stroke-width=\"1.4\"/><text x=\"282\" y=\"186\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">out $-4.0$ C</text><polygon points=\"320,110 307,102 307,118\" fill=\"#2563eb\"/><polygon points=\"355,110 342,102 342,118\" fill=\"#2563eb\"/><polygon points=\"390,110 377,102 377,118\" fill=\"#2563eb\"/><polygon points=\"425,110 412,102 412,118\" fill=\"#2563eb\"/><text x=\"370\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">heat flow</text><text x=\"370\" y=\"210\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">A = 4.0 m$^2$</text></g></svg>",
+        "caption": "The wall as a stack of series thermal resistances. The heat current is the same through both layers, and the total resistance is their sum, so the layer that is hard to conduct through dominates however thin it is."
+      },
+      "question": "A wall of area $A = 4.0\\,\\text{m}^2$ separates a room at $21.0^{\\circ}\\text{C}$ from the outside air at $-4.0^{\\circ}\\text{C}$. It is built in two layers, as shown in the figure: a structural brick layer of thickness $0.100\\,\\text{m}$ and thermal conductivity $0.60\\,\\text{W m}^{-1}\\text{K}^{-1}$, and an insulating layer of thickness $0.050\\,\\text{m}$ and thermal conductivity $0.040 \\,\\text{W m}^{-1}\\text{K}^{-1}$. The two layers are in firm contact over their whole area.\n\nThe thermal resistance of a layer of thickness $t$, conductivity $k$ and area $A$ is $R = t/(kA)$, and layers in series add. The rate of energy transfer through a stack of total resistance $R_{\\text{tot}}$ across a temperature difference $\\Delta T$ is $P = \\Delta T / R_{\\text{tot}}$. The temperature at a boundary is the temperature of the retained side minus the heat current times the resistance between them.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Calculate",
+          "text": "Calculate the thermal resistance of each layer, the total resistance of the wall, and the rate of energy transfer through it."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the temperature at the brick-insulation interface, and state through which layer the larger share of the temperature drop occurs."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "The insulation is now doubled in thickness to $0.100\\,\\text{m}$. Show that the rate of energy transfer falls to $37.5\\,\\text{W}$, which is $53\\%$ of the original value rather than $50\\%$."
+        },
+        {
+          "label": "d",
+          "marks": 4,
+          "command_term": "Calculate",
+          "text": "Calculate the extra thickness of insulation that would be needed, beyond the $0.050\\,\\text{m}$ already present, to reduce the rate of energy transfer to exactly one half of its original value. Comment on the result."
+        },
+        {
+          "label": "e",
+          "marks": 2,
+          "command_term": "Explain",
+          "text": "Explain why the answer to (d) is not simply $0.050\\,\\text{m}$, in terms of which resistances can and cannot be changed."
+        }
+      ],
+      "answer": "**Part (a).** $R_1 = t_1/(k_1 A) = 0.100/(0.60 \\times 4.0) = 0.100/2.40 = 0.0417\\,\\text{K W}^{-1}$ **(M1)**.\n\n$R_2 = 0.050/(0.040 \\times 4.0) = 0.050/0.160 = 0.3125\\,\\text{K W}^{-1}$ **(M1)**.\n\n$R_{\\text{tot}} = 0.0417 + 0.3125 = 0.3542\\,\\text{K W}^{-1}$, and with $\\Delta T = 21.0 - (-4.0) = 25.0\\,\\text{K}$\n\n$$P = \\frac{25.0}{0.3542} = 70.6\\,\\text{W} \\quad\\text{(M1)(A1)}.$$\n\n**Part (b).** The interface temperature is the inside temperature less the heat current times the brick resistance:\n\n$$T_{\\text{int}} = 21.0 - 70.59 \\times 0.0417 = 21.0 - 2.94 = 18.1^{\\circ}\\text{C} \\quad\\text{(M1)(A1)}.$$\n\nThe brick accounts for only $2.94$ of the $25.0$ kelvin drop and the insulation for the remaining $22.1$, so the larger share of the drop occurs across the insulation **(A1)**.\n\n**Part (c).** Doubling the insulation doubles $R_2$ to $0.625\\,\\text{K W}^{-1}$, so\n\n$$R_{\\text{tot}} = 0.0417 + 0.625 = 0.6667\\,\\text{K W}^{-1}$$\n\nand $P = 25.0/0.6667 = 37.5\\,\\text{W}$ **(M1)**. As a fraction of the original, $37.5/70.6 = 0.531$, or $53\\%$ **(A1)**, which is more than half because the brick's resistance is unchanged and still carries heat **(A1)**.\n\n**Part (d).** Halving $P$ requires doubling $R_{\\text{tot}}$ from $0.3542$ to $0.7083\\,\\text{K W}^{-1}$ **(M1)**. The insulation must therefore supply $0.7083 - 0.0417 = 0.6667\\,\\text{K W}^{-1}$, which at $k_2 A = 0.160\\,\\text{W K}^{-1}$ means a thickness\n\n$$t_2 = 0.6667 \\times 0.160 = 0.1067\\,\\text{m} \\quad\\text{(A1)}.$$\n\nSince $0.050\\,\\text{m}$ is already there, the extra needed is $0.0567\\,\\text{m}$ **(A1)**, and the new total resistance gives $P = 25.0/0.7083 = 35.3\\,\\text{W}$, exactly half **(A1)**.\n\n**Part (e).** The brick's resistance is fixed by the structure of the wall and cannot be reduced by adding insulation, so the insulation has to make up not only its own doubling but also the brick's contribution **(A1)**. The total has to double, not the part that is being changed **(A1)**.\n\nA useful check on the whole calculation is that the heat current is the same at every plane through the wall. The value computed in (a) from the total resistance must equal the value computed from the brick alone using the interface temperature found in (b), namely $(21.0 - 18.06)/0.0417 = 70.6$ W, and it must equal the value computed from the insulation alone using $(18.06 - (-4.0))/0.3125 = 70.6$ W. If any two of these disagree, the error is in the resistance values or in the interface temperature rather than in the method.",
+      "markscheme_notes": "**(a)** (M1) for each resistance and (M1)(A1) for the total and the power. Accept $0.04167$ and $0.3125$ in either order. Condone an answer that uses $\\Delta T = 25.0$ K without writing the subtraction.\n\n**(b)** (M1) for the subtraction of the brick drop; (A1) for $18.1^{\\circ}$C; (A1) for naming the insulation as the larger share. A candidate who gives the midpoint $8.5^{\\circ}$C has assumed equal drops and earns the first mark only.\n\n**(c)** (M1) for the doubled resistance and the resulting power; (A1) for the $53\\%$; (A1) for attributing the shortfall to the unchanged brick resistance. Accept $0.53$ or $53.1\\%$.\n\n**(d)** (M1) for requiring the total to double; (A1) for $0.1067$ m; (A1) for the extra $0.0567$ m; (A1) for a check that the result really does halve the loss. Follow-through: a candidate who asks for the insulation alone to double will get $0.100$ m and an extra $0.050$ m, and should lose the first mark but can still earn the second for correct arithmetic on their own target.\n\n**(e)** One mark for naming the fixed brick resistance, one for stating that the total rather than the changed part must double. A bare answer of 'because resistances add in series' earns neither mark.\n\nThroughout the item, accept answers to two or three significant figures and accept resistances quoted in kelvin per watt or in watt per kelvin provided the units are used consistently. Where a candidate works in heat flux rather than heat current, the area divides out of every resistance and the same numerical answers result; do not penalise the choice. The commonest arithmetic slip is using the outside temperature as positive four, which changes the temperature difference to seventeen kelvin and scales every power by a factor of $0.68$; award follow-through marks on the correctly computed later parts.",
+      "explanation": "The governing idea is that layers in series share a heat current, not a temperature drop. The same watts pass through the brick and through the insulation, so the temperature drop across each is proportional to its own resistance, and the total drop is the sum. That makes the wall a potential divider for temperature exactly as a pair of resistors in series is a potential divider for voltage, and the resistance formulation is not an analogy but the same mathematics.\n\nThe numerical asymmetry is severe and worth noticing. The insulation is ten times less conductive than the brick but only half as thick, so its resistance is $0.3125$ against the brick's $0.0417$, a factor of seven and a half. The insulation therefore carries $88\\%$ of the temperature drop and the brick only $12\\%$, which is why the interface sits at $18.1$ degrees rather than at the midpoint. A candidate who checks the answer against the figure can see this before calculating: the temperature falls sharply across the thin insulating layer and hardly at all across the brick.\n\nPart (d) turns on a distinction that is easy to state and easy to lose in the algebra. Halving the heat current requires doubling the total resistance, because $P = \\Delta T / R_{\\text{tot}}$ and $\\Delta T$ is fixed by the weather. The brick's $0.0417$ is part of that total and does not move, so the insulation must carry $0.6667$ of the $0.7083$ required, which is $0.1067$ metres of material. Doubling the insulation alone, the natural guess, gives $0.6667$ for the total and a loss of $37.5$ watts, which is $53\\%$ of the original rather than $50\\%$. The gap looks small and is real: it is exactly the brick's share, and no amount of insulation removes it.\n\nThere is a general lesson worth drawing out. In any series system, improving the dominant element has sharply diminishing returns, because the fixed elements set a floor. Doubling the insulation buys a $47\\%$ reduction the first time and a further $25\\%$ the second time, and the third doubling buys less again. The same structure appears in electrical circuits, in series of pipe resistances in fluid flow, and in any chain of stages where one stage is much slower than the others.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not adapted from any source. The composite-wall calculation is standard building physics; the item is built around the proportional-reasoning trap in part (d).",
+        "resource_origin": "none",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.003,
+        "nearest_bank_id": "PHYS_HL_P1_2001May_HL_q27",
+        "max_internal_similarity": 0.033,
+        "max_approach_similarity": 0.295,
+        "nearest_approach_id": "PHYS-B.1-951",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-B.1-951"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "form the thermal resistance of each layer from its thickness, conductivity and area",
+          "add the two resistances and divide the temperature difference by the total",
+          "subtract the brick drop from the inside temperature to find the interface",
+          "double the insulation resistance and recompute the heat current for the comparison",
+          "double the required total resistance and solve for the insulation thickness needed",
+          "check the heat current computed from each layer separately agrees with the total"
+        ],
+        "method": "every quantity derived from the four stated material and geometry values, then cross-checked",
+        "assertions": [
+          "approx(0.100/(0.60*4.0), 0.04166666666666667, 1e-15)",
+          "approx(0.050/(0.040*4.0), 0.3125, 1e-15)",
+          "approx(0.100/(0.60*4.0) + 0.050/(0.040*4.0), 0.3541666666666667, 1e-15)",
+          "approx(25.0/(0.100/(0.60*4.0) + 0.050/(0.040*4.0)), 70.58823529411764, 1e-12)",
+          "approx(70.58823529411764/4.0, 17.64705882352941, 1e-12)",
+          "approx(21.0 - 70.58823529411764*0.04166666666666667, 18.058823529411764, 1e-12)",
+          "approx(70.58823529411764*0.04166666666666667, 2.9411764705882355, 1e-12)",
+          "approx(25.0/(0.04166666666666667 + 2*0.3125), 37.5, 1e-12)",
+          "approx(37.5/70.58823529411764, 0.53125, 1e-12)",
+          "approx(2*(0.04166666666666667 + 0.3125), 0.7083333333333334, 1e-12)",
+          "approx(0.7083333333333334 - 0.04166666666666667, 0.6666666666666667, 1e-12)",
+          "approx(0.6666666666666667*0.040*4.0, 0.10666666666666667, 1e-12)",
+          "approx(0.10666666666666667 - 0.050, 0.05666666666666667, 1e-12)",
+          "approx(25.0/(0.04166666666666667 + 0.3125 + 0.05666666666666667/(0.040*4.0)), 35.29411764705882, 1e-12)",
+          "approx(35.29411764705882/70.58823529411764, 0.5, 1e-12)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "PHYS-C.3-902",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "C.3 Wave phenomena (single-slit diffraction, two-slit interference and the intensity distribution of a double slit)",
+      "topic": "Theme C: Wave behaviour",
+      "subtopic": "The single-slit diffraction envelope modulates a double-slit interference pattern, and the interference orders that coincide with the envelope minima are missing from the observed pattern",
+      "paper": "P2",
+      "section": null,
+      "question_type": "extended_response",
+      "technology": "permitted",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "Two approximations are in play and they disagree in the region the candidate is asked about. The exact condition for a missing order is a statement about $\\sin\\theta$, and it puts the third order exactly on the envelope minimum. The small-angle formula for fringe spacing, $\\Delta y = \\lambda L/d$, is the one the candidate reaches for first, and it puts the third order $3.6\\%$ away from the envelope minimum, which is enough to conclude, wrongly, that the orders do not coincide. The item asks for the exact position and then asks the candidate to account for the difference.",
+      "difficulty_evidence": {
+        "lever_type": "derived_limit",
+        "naive_path": "Use the small-angle fringe spacing $\\Delta y = \\lambda L/d$ to place the orders, use $\\sin\\theta = \\lambda/a$ to place the envelope minimum, and compare the two numbers directly to decide whether they coincide.",
+        "failure_point": "The two approximations are not applied consistently. The envelope minimum is exact in $\\sin\\theta$ while the fringe position is a small-angle estimate in $y/L$, and at $\\sin\\theta = 0.266$ the latter is low by $3.6\\%$. A candidate who compares them concludes the orders do not coincide and then cannot explain the missing orders that the figure plainly shows.",
+        "wrong_answer": "A claim that the third order sits $24$ mm away from the envelope minimum and so is not suppressed; or a prediction that the second maximum is as bright as the central one because the two slits arrive in phase there; or missing orders at half-integers $m = 1.5, 4.5, \\ldots$ from halving $d/a$ instead of multiplying."
+      },
+      "command_terms": [
+        "Determine",
+        "Show that",
+        "Explain",
+        "Predict"
+      ],
+      "tags": [
+        "double slit",
+        "single slit",
+        "diffraction envelope",
+        "missing orders",
+        "intensity",
+        "small-angle approximation"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Intensity on the screen against the interference order number m from minus two to twelve. A broad single-slit envelope with minima at m equals 3, 6 and 9 modulates a set of narrow double-slit maxima at every integer. The maxima at 3, 6 and 9 are absent.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"42\" y1=\"208\" x2=\"428\" y2=\"208\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"42\" y1=\"208\" x2=\"42\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"-233.7,208.0 -232.3,208.0 -231.0,208.0 -229.6,208.0 -228.2,208.0 -226.8,207.9 -225.4,207.9 -224.1,207.9 -222.7,207.8 -221.3,207.8 -219.9,207.7 -218.5,207.7 -217.2,207.6 -215.8,207.6 -214.4,207.5 -213.0,207.4 -211.7,207.4 -210.3,207.3 -208.9,207.2 -207.5,207.2 -206.1,207.1 -204.8,207.0 -203.4,207.0 -202.0,206.9 -200.6,206.9 -199.2,206.8 -197.9,206.8 -196.5,206.8 -195.1,206.7 -193.7,206.7 -192.4,206.7 -191.0,206.7 -189.6,206.7 -188.2,206.7 -186.8,206.7 -185.5,206.7 -184.1,206.7 -182.7,206.8 -181.3,206.8 -180.0,206.9 -178.6,206.9 -177.2,207.0 -175.8,207.0 -174.4,207.1 -173.1,207.2 -171.7,207.2 -170.3,207.3 -168.9,207.4 -167.5,207.5 -166.2,207.5 -164.8,207.6 -163.4,207.7 -162.0,207.7 -160.7,207.8 -159.3,207.8 -157.9,207.9 -156.5,207.9 -155.1,208.0 -153.8,208.0 -152.4,208.0 -151.0,208.0 -149.6,208.0 -148.2,208.0 -146.9,208.0 -145.5,207.9 -144.1,207.9 -142.7,207.8 -141.4,207.8 -140.0,207.7 -138.6,207.6 -137.2,207.5 -135.8,207.4 -134.5,207.3 -133.1,207.2 -131.7,207.1 -130.3,206.9 -128.9,206.8 -127.6,206.7 -126.2,206.6 -124.8,206.4 -123.4,206.3 -122.0,206.2 -120.7,206.1 -119.3,206.0 -117.9,205.9 -116.5,205.8 -115.2,205.7 -113.8,205.6 -112.4,205.5 -111.0,205.5 -109.6,205.4 -108.3,205.4 -106.9,205.4 -105.5,205.4 -104.1,205.4 -102.8,205.4 -101.4,205.5 -100.0,205.5 -98.6,205.6 -97.2,205.7 -95.9,205.8 -94.5,205.9 -93.1,206.0 -91.7,206.1 -90.3,206.3 -89.0,206.4 -87.6,206.6 -86.2,206.7 -84.8,206.9 -83.5,207.0 -82.1,207.1 -80.7,207.3 -79.3,207.4 -77.9,207.5 -76.6,207.7 -75.2,207.8 -73.8,207.8 -72.4,207.9 -71.0,208.0 -69.7,208.0 -68.3,208.0 -66.9,208.0 -65.5,208.0 -64.1,207.9 -62.8,207.8 -61.4,207.7 -60.0,207.6 -58.6,207.4 -57.3,207.2 -55.9,207.0 -54.5,206.8 -53.1,206.6 -51.7,206.3 -50.4,206.0 -49.0,205.7 -47.6,205.4 -46.2,205.1 -44.9,204.7 -43.5,204.4 -42.1,204.0 -40.7,203.7 -39.3,203.3 -38.0,203.0 -36.6,202.7 -35.2,202.3 -33.8,202.0 -32.4,201.8 -31.1,201.5 -29.7,201.3 -28.3,201.1 -26.9,200.9 -25.6,200.7 -24.2,200.6 -22.8,200.6 -21.4,200.5 -20.0,200.6 -18.7,200.6 -17.3,200.7 -15.9,200.8 -14.5,201.0 -13.1,201.2 -11.8,201.5 -10.4,201.8 -9.0,202.1 -7.6,202.5 -6.2,202.9 -4.9,203.3 -3.5,203.7 -2.1,204.2 -0.7,204.6 0.6,205.1 2.0,205.5 3.4,205.9 4.8,206.4 6.2,206.7 7.5,207.1 8.9,207.4 10.3,207.6 11.7,207.8 13.1,208.0 14.4,208.0 15.8,208.0 17.2,207.8 18.6,207.6 19.9,207.2 21.3,206.7 22.7,206.1 24.1,205.4 25.5,204.5 26.8,203.4 28.2,202.2 29.6,200.9 31.0,199.4 32.3,197.7 33.7,195.8 35.1,193.8 36.5,191.6 37.9,189.2 39.2,186.6 40.6,183.9 42.0,181.0 43.4,177.9 44.8,174.7 46.1,171.3 47.5,167.8 48.9,164.1 50.3,160.3 51.7,156.3 53.0,152.3 54.4,148.2 55.8,143.9 57.2,139.6 58.5,135.2 59.9,130.8 61.3,126.4 62.7,121.9 64.1,117.4 65.4,113.0 66.8,108.6 68.2,104.2 69.6,99.9 71.0,95.6 72.3,91.5 73.7,87.5 75.1,83.6 76.5,79.9 77.8,76.3 79.2,72.9 80.6,69.6 82.0,66.6 83.4,63.8 84.7,61.3 86.1,58.9 87.5,56.9 88.9,55.0 90.2,53.5 91.6,52.2 93.0,51.2 94.4,50.5 95.8,50.0 97.1,49.9 98.5,50.0 99.9,50.5 101.3,51.2 102.7,52.2 104.0,53.5 105.4,55.0 106.8,56.9 108.2,58.9 109.6,61.3 110.9,63.8 112.3,66.6 113.7,69.6 115.1,72.9 116.4,76.3 117.8,79.9 119.2,83.6 120.6,87.5 122.0,91.5 123.3,95.6 124.7,99.9 126.1,104.2 127.5,108.6 128.9,113.0 130.2,117.4 131.6,121.9 133.0,126.4 134.4,130.8 135.7,135.2 137.1,139.6 138.5,143.9 139.9,148.2 141.3,152.3 142.6,156.3 144.0,160.3 145.4,164.1 146.8,167.8 148.2,171.3 149.5,174.7 150.9,177.9 152.3,181.0 153.7,183.9 155.0,186.6 156.4,189.2 157.8,191.6 159.2,193.8 160.6,195.8 161.9,197.7 163.3,199.4 164.7,200.9 166.1,202.2 167.4,203.4 168.8,204.5 170.2,205.4 171.6,206.1 173.0,206.7 174.3,207.2 175.7,207.6 177.1,207.8 178.5,208.0 179.9,208.0 181.2,208.0 182.6,207.8 184.0,207.6 185.4,207.4 186.8,207.1 188.1,206.7 189.5,206.4 190.9,205.9 192.3,205.5 193.6,205.1 195.0,204.6 196.4,204.2 197.8,203.7 199.2,203.3 200.5,202.9 201.9,202.5 203.3,202.1 204.7,201.8 206.0,201.5 207.4,201.2 208.8,201.0 210.2,200.8 211.6,200.7 212.9,200.6 214.3,200.6 215.7,200.5 217.1,200.6 218.5,200.6 219.8,200.7 221.2,200.9 222.6,201.1 224.0,201.3 225.4,201.5 226.7,201.8 228.1,202.0 229.5,202.3 230.9,202.7 232.2,203.0 233.6,203.3 235.0,203.7 236.4,204.0 237.8,204.4 239.1,204.7 240.5,205.1 241.9,205.4 243.3,205.7 244.7,206.0 246.0,206.3 247.4,206.6 248.8,206.8 250.2,207.0 251.5,207.2 252.9,207.4 254.3,207.6 255.7,207.7 257.1,207.8 258.4,207.9 259.8,208.0 261.2,208.0 262.6,208.0 264.0,208.0 265.3,208.0 266.7,207.9 268.1,207.8 269.5,207.8 270.8,207.7 272.2,207.5 273.6,207.4 275.0,207.3 276.4,207.1 277.7,207.0 279.1,206.9 280.5,206.7 281.9,206.6 283.2,206.4 284.6,206.3 286.0,206.1 287.4,206.0 288.8,205.9 290.1,205.8 291.5,205.7 292.9,205.6 294.3,205.5 295.7,205.5 297.0,205.4 298.4,205.4 299.8,205.4 301.2,205.4 302.5,205.4 303.9,205.4 305.3,205.5 306.7,205.5 308.1,205.6 309.4,205.7 310.8,205.8 312.2,205.9 313.6,206.0 315.0,206.1 316.3,206.2 317.7,206.3 319.1,206.4 320.5,206.6 321.8,206.7 323.2,206.8 324.6,206.9 326.0,207.1 327.4,207.2 328.7,207.3 330.1,207.4 331.5,207.5 332.9,207.6 334.3,207.7 335.6,207.8 337.0,207.8 338.4,207.9 339.8,207.9 341.2,208.0 342.5,208.0 343.9,208.0 345.3,208.0 346.7,208.0 348.0,208.0 349.4,208.0 350.8,207.9 352.2,207.9 353.6,207.8 354.9,207.8 356.3,207.7 357.7,207.7 359.1,207.6 360.5,207.5 361.8,207.5 363.2,207.4 364.6,207.3 366.0,207.2 367.3,207.2 368.7,207.1 370.1,207.0 371.5,207.0 372.9,206.9 374.2,206.9 375.6,206.8 377.0,206.8 378.4,206.7 379.8,206.7 381.1,206.7 382.5,206.7 383.9,206.7 385.3,206.7 386.6,206.7 388.0,206.7 389.4,206.7 390.8,206.8 392.2,206.8 393.5,206.8 394.9,206.9 396.3,206.9 397.7,207.0 399.0,207.0 400.4,207.1 401.8,207.2 403.2,207.2 404.6,207.3 405.9,207.4 407.3,207.4 408.7,207.5 410.1,207.6 411.5,207.6 412.8,207.7 414.2,207.7 415.6,207.8 417.0,207.8 418.3,207.9 419.7,207.9 421.1,207.9 422.5,208.0 423.9,208.0 425.2,208.0 426.6,208.0 428.0,208.0\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><polyline points=\"42.0,49.9 69.6,49.9 97.1,49.9 124.7,49.9 152.3,49.9 179.9,49.9 207.4,49.9 235.0,49.9 262.6,49.9 290.1,49.9 317.7,49.9 345.3,49.9 372.9,49.9 400.4,49.9 428.0,49.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><circle cx=\"42\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"69.5714\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"97.1429\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"124.714\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"152.286\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"207.429\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"235\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"290.143\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"317.714\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"372.857\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"400.429\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"42\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"69.5714\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"97.1429\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"124.714\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"152.286\" cy=\"49.9048\" r=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><text x=\"179.857\" y=\"33.9048\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b91c1c\">missing</text><text x=\"179.857\" y=\"198.514\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b91c1c\">3</text><text x=\"262.571\" y=\"33.9048\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b91c1c\">missing</text><text x=\"262.571\" y=\"198.514\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b91c1c\">6</text><text x=\"345.286\" y=\"33.9048\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b91c1c\">missing</text><text x=\"345.286\" y=\"198.514\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b91c1c\">9</text><text x=\"97.1429\" y=\"224\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">0</text><text x=\"179.857\" y=\"224\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">3</text><text x=\"262.571\" y=\"224\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">6</text><text x=\"345.286\" y=\"224\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">9</text><text x=\"428\" y=\"224\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">12</text><text x=\"442\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">m</text><text x=\"42\" y=\"30\" text-anchor=\"start\" font-size=\"11\" fill=\"#334155\">I / I<tspan dy=\"3\" font-size=\"8\">0</tspan></text><text x=\"361.829\" y=\"62.5524\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">single-slit envelope</text></g></svg>",
+        "caption": "The predicted pattern. The dashed curve is the single-slit envelope $(\\sin\\beta/\\beta)^2$ with minima at $m = 3, 6, 9$; the dots are the double-slit maxima, which sit at every integer order. The maxima that fall on the envelope minima are absent from the observed pattern."
+      },
+      "question": "Light of wavelength $\\lambda = 532\\,\\text{nm}$ falls normally on a double slit in an opaque screen. Each slit has width $a = 2.00\\,\\mu\\text{m}$ and the centres of the two slits are $d = 6.00\\,\\mu\\text{m}$ apart. The pattern is observed on a screen a distance $L = 2.40\\,\\text{m}$ beyond the slits, as sketched in the figure, which shows the predicted pattern against order number $m$.\n\nFor a double slit the interference maxima satisfy $d\\sin\\theta = m\\lambda$ for integer $m$, and the single-slit diffraction minima from one slit satisfy $a\\sin\\theta = p\\lambda$ for non-zero integer $p$. The intensity at angle $\\theta$ is proportional to $\\cos^2\\alpha\\,(\\sin\\beta/\\beta)^2$ where $\\alpha = \\pi d\\sin\\theta/\\lambda$ and $\\beta = \\pi a\\sin\\theta/\\lambda$. You may use the small-angle relation $\\sin\\theta \\approx \\tan\\theta \\approx y/L$ where it is valid, and you should say when it is not.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the angular positions, in degrees to three significant figures, of the interference maxima for $m = 1, 2, 3$ and of the first diffraction minimum."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Show that",
+          "text": "Show that the third interference order coincides exactly with the first diffraction minimum, and determine how many interference orders lie inside the central diffraction envelope."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Explain",
+          "text": "Using the small-angle formula $\\Delta y = \\lambda L/d$, a candidate estimates the position of the third order as $0.638\\,\\text{m}$ and concludes that it does not coincide with the envelope minimum. Explain why the candidate's conclusion is wrong, and quantify the error in the estimated position."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Predict",
+          "text": "Predict the intensity of the observed pattern at the position of the second interference maximum as a fraction of the intensity of the central maximum, and state the value the candidate would obtain if the diffraction envelope were ignored."
+        },
+        {
+          "label": "e",
+          "marks": 2,
+          "command_term": "Explain",
+          "text": "Explain, in one or two sentences, why the missing orders occur at $m = 3, 6, 9, \\ldots$ and not at some other set of orders."
+        }
+      ],
+      "answer": "**Part (a).** $\\sin\\theta_m = m\\lambda/d = m \\times 532\\times10^{-9}/(6.00\\times10^{-6}) = m \\times 0.088667$.\n\n$$\\theta_1 = 5.09^{\\circ}, \\quad \\theta_2 = 10.2^{\\circ}, \\quad \\theta_3 = 15.4^{\\circ} \\quad\\text{(M1)(A1)}.$$\n\nThe first diffraction minimum satisfies $\\sin\\theta = \\lambda/a = 532\\times10^{-9}/(2.00\\times10^{-6}) = 0.266$, so\n\n$$\\theta_{\\text{min}} = 15.4^{\\circ} \\quad\\text{(A1)}.$$\n\n**Part (b).** The two conditions coincide when $m\\lambda/d = p\\lambda/a$, that is when $m = pd/a$ **(M1)**. Here $d/a = 3$, so the coincidence happens at $m = 3p$, and for $p = 1$ that is $m = 3$ **(A1)**. The envelope minimum at $15.4^{\\circ}$ and the third interference maximum at $15.4^{\\circ}$ are therefore the same position **(A1)**. The orders inside the central envelope are $m = 1$ and $m = 2$, so there are two **(A1)**.\n\n**Part (c).** The small-angle formula replaces $\\sin\\theta$ by $y/L$, and $\\sin\\theta_3 = 0.266$ is not small enough for that to be accurate **(M1)**. The exact position is $y = L\\tan\\theta = 2.40\\tan 15.43^{\\circ} = 0.662\\,\\text{m}$ **(M1)**, whereas $3\\Delta y = 3\\times 0.2128 = 0.638\\,\\text{m}$ **(A1)**. The underestimate is\n\n$$\\frac{0.662 - 0.638}{0.662} = 3.6\\% \\quad\\text{(A1)}.$$\n\nThe candidate's error is to compare two positions that are both approximate in the same direction but by different amounts: the envelope minimum computed with $\\sin\\theta$ and the fringe position computed with $y/L$ are not on the same footing **(A1)**.\n\n**Part (d).** At $m = 2$, $\\alpha = \\pi d\\sin\\theta/\\lambda = 2\\pi$ so $\\cos^2\\alpha = 1$, and $\\beta = \\pi a\\sin\\theta/\\lambda = \\pi \\times (2\\lambda/d)/\\lambda = 2\\pi/3$. Hence\n\n$$\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2 = \\left(\\frac{\\sin(2\\pi/3)}{2\\pi/3}\\right)^2 = \\left(\\frac{0.8660}{2.094}\\right)^2 = 0.171 \\quad\\text{(M1)(A1)}.$$\n\nSo the observed intensity at the second maximum is $17\\%$ of the central maximum **(A1)**. Ignoring the envelope gives $100\\%$ **(A1)**.\n\n**Part (e).** A missing order needs an interference maximum and a diffraction minimum at the same angle, so $m\\lambda/d = p\\lambda/a$ and therefore $m = p\\,d/a$ **(A1)**. Since $d/a = 3$ is an integer, every third order is suppressed and the others are untouched **(A1)**.",
+      "markscheme_notes": "**(a)** (M1) for forming $m\\lambda/d$ and inverting it; (A1) for the three angles; (A1) for the diffraction minimum. Accept $5.09$, $10.2$ and $15.4$ degrees, and $15.4$ degrees for the minimum. Condone the use of degrees throughout.\n\n**(b)** (M1) for the coincidence condition $m = pd/a$; (A1) for $d/a = 3$ and $m = 3$; (A1) for stating the two angles are equal; (A1) for two orders inside the central envelope. A candidate who counts $m = 0$ as an order and answers three loses the final mark.\n\n**(c)** (M1) for identifying $\\sin\\theta_3 = 0.266$ as too large for the small-angle replacement; (M1) for the exact $0.662$ m; (A1) for the small-angle $0.638$ m; (A1) for the $3.6\\%$ error. Accept $3.5\\%$ or $4\\%$ from rounding. The final mark is for the statement that the two approximations are not comparable, not for the numerical difference.\n\n**(d)** (M1) for $\\beta = 2\\pi/3$ at the second order; (A1) for $0.171$; (A1) for the $17\\%$; (A1) for $100\\%$. Accept $0.17$ and $17\\%$. A candidate who reports $\\cos^2(2\\pi/3) = 0.25$ has confused $\\alpha$ with $\\beta$ and can earn the first mark only.\n\n**(e)** One mark for the coincidence condition, one for noting that $d/a$ is an integer so the suppression repeats at a fixed interval. Accept a statement that the ratio $d/a = 3$ fixes which orders are suppressed.",
+      "explanation": "A double slit produces two patterns at once and they multiply. The interference between the two slits would give maxima of equal brightness at $\\sin\\theta = m\\lambda/d$ if each slit radiated equally in every direction. Each slit does not: a slit of finite width diffracts its own light into a broad central lobe with minima at $\\sin\\theta = p\\lambda/a$, and that single-slit pattern multiplies the interference pattern. The result is a comb of sharp fringes under a broad envelope, which is exactly what the figure shows.\n\nThe missing orders are the arithmetic consequence of the two conditions sharing the same angle. An order is suppressed when $m\\lambda/d = p\\lambda/a$, that is when $m = p\\,d/a$. The wavelength cancels, so the set of missing orders depends only on the geometry: with $d/a = 3$ every third order falls on a minimum of the envelope and disappears, and the others are untouched. This is a useful thing to know before looking, because it predicts the pattern without any integration.\n\nPart (c) is about the honesty of approximations. The exact position of a maximum is $y = L\\tan(\\arcsin(m\\lambda/d))$ and the small-angle formula replaces both $\\tan$ and $\\arcsin$ by their arguments. At $m = 1$ the argument is $0.0887$ and the replacement costs a fraction of a per cent. At $m = 3$ it is $0.266$, and the second-order term in the expansion of $\\tan$ is $\\theta^3/3$, which is $3.6\\%$ of the leading term. The candidate who compares the small-angle fringe position with the exact envelope minimum is comparing two numbers that have been rounded by different amounts, and the difference they see is an artefact of the rounding rather than a physical separation.\n\nPart (d) makes the envelope quantitative. At the second interference order the two paths differ by exactly two wavelengths, so the two slits arrive in phase and the interference factor is one. But the direction is $\\sin\\theta = 2\\lambda/d = 0.177$, which is $0.67$ of the way to the envelope minimum at $0.266$, so the single-slit factor is $\\sin(2\\pi/3)/(2\\pi/3) = 0.414$ and its square is $0.171$. The observed second maximum is therefore about a sixth of the brightness of the central one. A candidate who predicts equal brightness has kept the comb and lost the envelope.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not adapted from any source. The modulation of a double-slit pattern by the single-slit envelope is textbook optics; the item is built around the small-angle discrepancy and the missing-order condition.",
+        "resource_origin": "none",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.012,
+        "nearest_bank_id": "PHYS_HL_P1_2021May_TZ1_q13",
+        "max_internal_similarity": 0.019,
+        "max_approach_similarity": 0.166,
+        "nearest_approach_id": "PHYS-B.5-103",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-C.3-001"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "invert the interference condition to get the angular positions of the first three maxima",
+          "invert the diffraction condition to get the first envelope minimum",
+          "equate the two conditions and solve for the missing order numbers",
+          "compute the exact screen position with the tangent and compare it with the small-angle estimate",
+          "evaluate the diffraction factor at the second maximum and square it for the intensity"
+        ],
+        "method": "angles from the two exact conditions; positions from L tan(arcsin(.)); envelope factors from the closed form",
+        "assertions": [
+          "approx(degrees(asin(532e-9/6.00e-6)), 5.0869060450419274, 1e-12)",
+          "approx(degrees(asin(2*532e-9/6.00e-6)), 10.214472381521484, 1e-12)",
+          "approx(degrees(asin(3*532e-9/6.00e-6)), 15.426381422694531, 1e-12)",
+          "approx(degrees(asin(532e-9/2.00e-6)), 15.426381422694531, 1e-12)",
+          "approx(asin(3*532e-9/6.00e-6) - asin(532e-9/2.00e-6), 0.0, 1e-15)",
+          "approx(6.00e-6/2.00e-6, 3.0, 1e-12)",
+          "approx(532e-9*2.40/6.00e-6, 0.2128, 1e-12)",
+          "approx(2.40*tan(asin(3*532e-9/6.00e-6)), 0.6622591929588614, 1e-12)",
+          "approx(3*532e-9*2.40/6.00e-6, 0.6384, 1e-12)",
+          "approx((0.6622591929588614 - 0.6384)/0.6622591929588614, 0.03602697133166637, 1e-12)",
+          "approx(pi*2.00e-6*sin(asin(2*532e-9/6.00e-6))/532e-9, 2*pi/3, 1e-12)",
+          "approx((sin(2*pi/3)/(2*pi/3))**2, 0.17097949739644505, 1e-12)",
+          "approx((sin(2*pi/3)/(2*pi/3))**2, 0.171, 1e-3)",
+          "approx((sin(pi/3)/(pi/3))**2, 0.6839179895857799, 1e-12)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "PHYS-E.4-901",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "E.4 Fission (binding energy per nucleon, the energy released in fission and the conditions for a self-sustained chain reaction)",
+      "topic": "Theme E: Nuclear and quantum physics",
+      "subtopic": "Reading the energy released by a fission reaction off the binding-energy-per-nucleon curve, and carrying that energy through to a fuel consumption rate",
+      "paper": "P2",
+      "section": null,
+      "question_type": "extended_response",
+      "technology": "permitted",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "The usual answer of about $200$ MeV per fission is quoted from memory and includes the energy carried off by the radioactive decay chains that follow the split. The curve gives only the binding-energy difference, which is about $174$ MeV, and the item asks the candidate to work from the curve and then to explain the discrepancy rather than to reconcile it silently. The second trap is the bookkeeping of nucleon number: the products are heavier in total than the nucleus that split, because the incident neutron is counted too.",
+      "difficulty_evidence": {
+        "lever_type": "derived_limit",
+        "naive_path": "Recall that a fission releases about $200$ MeV, use that value directly for the power calculation, and count the nucleons as $235$ on both sides of the reaction so that the binding energies can be compared without worrying about the neutrons.",
+        "failure_point": "The curve gives $174$ MeV, not $200$ MeV, and the difference is the decay energy that the single-reaction balance excludes. A candidate who quotes the remembered figure gets the fission rate wrong by $13\\%$ and has no way to explain why the curve and the textbook disagree. The nucleon bookkeeping is the second trap: the incident neutron is consumed and three are released, so the bound nucleon count is not the same on both sides.",
+        "wrong_answer": "An energy release of $200$ MeV taken from memory, giving $9.4\\times10^{19}$ fissions per second and $3.2$ kg per day; or an energy release of $172$ MeV from counting $235$ nucleons among the products; or the claim that binding energy decreases because the products are lighter."
+      },
+      "command_terms": [
+        "Determine",
+        "Estimate",
+        "Calculate",
+        "Explain"
+      ],
+      "tags": [
+        "binding energy",
+        "fission",
+        "mass defect",
+        "energy release",
+        "chain reaction",
+        "fuel burn-up"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Binding energy per nucleon in MeV against mass number A from 0 to 250. The curve rises steeply to a maximum of about 8.8 MeV per nucleon near A equals 56, then falls slowly to about 7.6 MeV per nucleon at A equals 240. Points are marked at A equals 92 with 8.51, A equals 141 with 8.33 and A equals 235 with 7.59.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"46\" y1=\"214\" x2=\"424\" y2=\"214\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"46\" y1=\"214\" x2=\"46\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"76.2,96.4 91.4,88.0 106.5,79.6 121.6,67.0 130.7,63.6 136.7,64.5 151.8,71.2 167.0,75.4 182.1,79.6 197.2,88.0 227.4,96.4 257.7,104.8 287.9,113.2 318.2,121.6 348.4,134.2 378.6,142.6 408.9,163.6 424.0,167.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\"/><circle cx=\"76.24\" cy=\"96.4\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"91.36\" cy=\"88\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"106.48\" cy=\"79.6\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"121.6\" cy=\"67\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"130.672\" cy=\"63.64\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"136.72\" cy=\"64.48\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"151.84\" cy=\"71.2\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"166.96\" cy=\"75.4\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"182.08\" cy=\"79.6\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"197.2\" cy=\"88\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"227.44\" cy=\"96.4\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"257.68\" cy=\"104.8\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"287.92\" cy=\"113.2\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"318.16\" cy=\"121.6\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"348.4\" cy=\"134.2\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"378.64\" cy=\"142.6\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"408.88\" cy=\"163.6\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"424\" cy=\"167.8\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><circle cx=\"185.104\" cy=\"87.16\" r=\"4.2\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"185.104\" y=\"107.16\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">92Kr</text><circle cx=\"259.192\" cy=\"102.28\" r=\"4.2\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"259.192\" y=\"122.28\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">141Ba</text><circle cx=\"401.32\" cy=\"164.44\" r=\"4.2\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"401.32\" y=\"184.44\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">235U</text><line x1=\"46\" y1=\"164.44\" x2=\"424\" y2=\"164.44\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"46\" y1=\"63.64\" x2=\"424\" y2=\"63.64\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"420.976\" y=\"158.44\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#64748b\">7.59</text><text x=\"420.976\" y=\"57.64\" text-anchor=\"end\" font-size=\"9.5\" fill=\"#64748b\">8.79</text><text x=\"46\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">0</text><text x=\"121.6\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">50</text><text x=\"197.2\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">100</text><text x=\"272.8\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">150</text><text x=\"348.4\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">200</text><text x=\"424\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">250</text><text x=\"38\" y=\"218\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">7</text><text x=\"38\" y=\"134\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">8</text><text x=\"38\" y=\"50\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">9</text><text x=\"440\" y=\"218\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">A</text><text x=\"46\" y=\"30\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">MeV per nucleon</text><text x=\"130.672\" y=\"51.64\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#64748b\">peak near A = 56</text></g></svg>",
+        "caption": "The binding energy per nucleon against mass number, with the three nuclides of the reaction marked. The energy released by the fission is the vertical distance between the products and the original nucleus, multiplied by the number of nucleons."
+      },
+      "question": "A reactor is fuelled with uranium-235 and operates at a thermal power of $3.0\\,\\text{GW}$. One of the reactions that occurs is\n\n$$^{1}_{0}\\text{n} + {}^{235}_{92}\\text{U} \\rightarrow {}^{141}_{56}\\text{Ba} + {}^{92}_{36}\\text{Kr} + 3\\,{}^{1}_{0}\\text{n}.$$\n\nThe figure shows the binding energy per nucleon against mass number, with the three nuclides of the reaction marked. Use the following values read from the curve:\n\n- ${}^{235}\\text{U}$: $7.59$ MeV per nucleon\n- ${}^{141}\\text{Ba}$: $8.33$ MeV per nucleon\n- ${}^{92}\\text{Kr}$: $8.51$ MeV per nucleon\n\nTake the neutron rest energy to be negligible in the binding-energy balance, and take $1$ u $= 1.66\\times10^{-27}$ kg and $1$ MeV $= 1.60\\times10^{-13}$ J.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Determine",
+          "text": "Determine the total binding energy of the uranium nucleus and the total binding energy of the two fission products, each to the nearest MeV, and hence the energy released by the reaction."
+        },
+        {
+          "label": "b",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why the total binding energy increases even though the total number of nucleons also increases, and state what happens to the nucleon that is not accounted for by the products."
+        },
+        {
+          "label": "c",
+          "marks": 4,
+          "command_term": "Calculate",
+          "text": "Calculate the number of fissions of this type that occur each second in the reactor, and the mass of uranium-235 consumed per day. Give each to two significant figures."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Estimate",
+          "text": "A widely quoted figure for the energy released per fission is about $200$ MeV. Estimate the number of fissions per second that figure would imply for the same power, and explain the difference."
+        },
+        {
+          "label": "e",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "The fission products are themselves radioactive and decay after the reactor has been shut down. Explain why the energy released per fission computed from the binding-energy curve is not the whole of the energy ultimately released, and identify where the rest comes from."
+        }
+      ],
+      "answer": "**Part (a).** ${}^{235}\\text{U}$: $235 \\times 7.59 = 1784$ MeV **(M1)**.\n\n${}^{141}\\text{Ba}$: $141 \\times 8.33 = 1175$ MeV, and ${}^{92}\\text{Kr}$: $92 \\times 8.51 = 783$ MeV, so the products together carry $1175 + 783 = 1958$ MeV **(M1)**.\n\n$$Q = 1958 - 1784 = 174\\,\\text{MeV} \\quad\\text{(A1)}.$$\n\n**Part (b).** The number of nucleons is conserved apart from the three released neutrons: $235 + 1 = 141 + 92 + 3$, so the total is unchanged at $236$ **(M1)**. What changes is not the number of nucleons but how tightly they are bound: the products sit further up the curve than the parent, so each nucleon is bound more strongly and the total binding energy is larger **(A1)**. The missing nucleon is accounted for by the three free neutrons, whose binding energy is zero and which carry away most of the released energy as kinetic energy **(A1)**.\n\n**Part (c).** In joules, $Q = 174 \\times 1.60\\times10^{-13} = 2.78\\times10^{-11}$ J **(M1)**. The number of fissions per second is\n\n$$N = \\frac{3.0\\times10^{9}}{2.78\\times10^{-11}} = 1.08\\times10^{20}\\,\\text{s}^{-1} \\quad\\text{(A1)}.$$\n\nThe mass consumed per second is $N \\times 235\\,\\text{u} = 1.08\\times10^{20} \\times 235 \\times 1.66\\times10^{-27} = 4.2\\times10^{-5}$ kg **(M1)**, and per day\n\n$$m = 4.2\\times10^{-5} \\times 86400 = 3.6\\,\\text{kg} \\quad\\text{(A1)}.$$\n\n**Part (d).** With $200$ MeV, $Q = 200 \\times 1.60\\times10^{-13} = 3.20\\times10^{-11}$ J and\n\n$$N = \\frac{3.0\\times10^{9}}{3.20\\times10^{-11}} = 9.4\\times10^{19}\\,\\text{s}^{-1} \\quad\\text{(M1)(A1)}.$$\n\nThe figure is lower by about $13\\%$ **(A1)** because the binding-energy curve gives only the energy of the split itself and excludes the energy released when the fission products decay **(A1)**.\n\n**Part (e).** The binding-energy difference is fixed at the instant of the fission and accounts for the kinetic energy of the fragments and the neutrons plus the prompt gamma rays **(M1)**. The products are neutron-rich and undergo a series of beta decays, each releasing energy that was already present in the mass difference but was not part of the binding-energy balance of the single reaction **(A1)**. The remainder comes from those decay chains and from the gamma rays the decaying fragments emit, which is why the decay heat after shutdown is a substantial fraction of the operating power **(A1)**.\n\nA useful check on the arithmetic is that the energy computed from the curve must be less than the energy that would be released if both products sat at the peak of the curve. The barium and krypton together hold $233$ nucleons, and at the peak value of $8.79$ MeV per nucleon their binding energy would be $2049$ MeV, so no rearrangement of these nucleons can release more than $2049 - 1784 = 265$ MeV. The value of $174$ MeV obtained from the curve is comfortably below that ceiling, which is the expected result because neither product sits at the peak. A candidate who obtains a figure above the ceiling has made a bookkeeping error.",
+      "markscheme_notes": "**(a)** (M1) for $1784$ MeV; (M1) for the sum $1958$ MeV; (A1) for $174$ MeV. Accept $173.8$ MeV and $1174.5 + 782.9 = 1957.4$ from unrounded values. A candidate who uses $235$ nucleons for the products has forgotten the incident neutron and will get $1956 - 1784 = 172$ MeV; that earns the first two marks but loses the answer mark.\n\n**(b)** One mark for the nucleon count including the neutron, one for the statement that the products are bound more tightly per nucleon, and one for identifying the free neutrons as the zero-binding remainder. Do not award the second mark to a candidate who says only that the products are heavier, which is not the point.\n\n**(c)** (M1) for the conversion to joules; (A1) for $1.1\\times10^{20}$ per second; (M1) for the mass rate; (A1) for $3.6$ kg per day. Accept $1.08\\times10^{20}$ and $3.63$ kg. A candidate who divides by $200$ MeV here has anticipated part (d) and should be steered back.\n\n**(d)** (M1) for the joule conversion; (A1) for $9.4\\times10^{19}$; (A1) for the direction and size of the difference; (A1) for attributing it to the decay energy. Accept $13\\%$ or $15\\%$.\n\n**(e)** One mark for identifying the binding-energy balance as covering only the prompt energy, one for the beta decays of neutron-rich products, and one for the gamma rays and the decay heat after shutdown. A candidate who says the missing energy is the mass defect converted to energy has not answered the question and earns the first mark at most.",
+      "explanation": "The binding energy per nucleon is a measure of how far below its constituents a nucleus sits, and the energy released by any rearrangement of nucleons is the change in the total binding energy, because the total rest mass changes by exactly that much. The curve rises from the lightest nuclei to a maximum near iron at about $8.8$ MeV per nucleon and then falls gently to about $7.6$ at uranium. Both directions of travel release energy, which is why fusing light nuclei and splitting heavy ones both work, and why nothing past iron releases energy by either route.\n\nFor this reaction the arithmetic is straightforward once the bookkeeping is right. The uranium nucleus carries $1784$ MeV of binding; the barium and krypton nuclei carry $1958$ between them; the difference of $174$ MeV is the energy released. The trap in the bookkeeping is the neutron. The reaction consumes one neutron and releases three, so the products contain $233$ bound nucleons and three free ones, against $236$ going in. The free neutrons have no binding energy, so they contribute nothing to the total on either side, and the balance is between $235$ bound nucleons and $233$ bound nucleons. A candidate who counts $236$ on both sides has double-counted a free particle.\n\nCarrying the energy through to a consumption rate is a unit exercise with one useful check. At $3.0$ GW and $2.78 \\times 10^{-11}$ J per fission the reactor performs $1.08 \\times 10^{20}$ fissions per second, and at $235$ u each that is $4.2 \\times 10^{-5}$ kg per second, or $3.6$ kg per day. The check is that a mole of uranium-235 contains Avogadro's number of atoms and weighs $235$ grams, so $3.6$ kg is about fifteen moles, or $9 \\times 10^{24}$ atoms, which is indeed of the order of $10^{20}$ per second times $10^{5}$ seconds per day.\n\nThe discrepancy with the quoted $200$ MeV is not an error in either figure. The binding-energy curve describes one rearrangement of nucleons; the full energy budget of a fission includes the kinetic energy of the fragments and neutrons, the prompt gammas, the capture gammas in the moderator, and then the beta and gamma decays of the neutron-rich products, which continue for years after the fission. The curve gives the first of these. The gap between $174$ and $200$ MeV is roughly the decay-chain contribution, and it is the reason a shut-down reactor still needs cooling.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not adapted from any source. The binding-energy calculation is standard; the item is built around using the curve rather than the remembered 200 MeV figure.",
+        "resource_origin": "none",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.005,
+        "nearest_bank_id": "PH_HL_Topic_7_HL-paper2_q07",
+        "max_internal_similarity": 0.02,
+        "max_approach_similarity": 0.314,
+        "nearest_approach_id": "PHYS-E.4-001",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Topic 7",
+        "nearest_internal_id": "PHYS-E.5-801"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "multiply each binding energy per nucleon by its nucleon count and total them",
+          "subtract the parent total from the product total to get the released energy",
+          "convert the energy to joules using the given conversion factor",
+          "divide the reactor power by the energy per fission to get the fission rate",
+          "multiply the fission rate by the mass per nucleus and scale to a day",
+          "repeat the rate with the remembered figure and attribute the difference"
+        ],
+        "method": "totals formed from the three stated values and cross-checked against the nucleon balance and against the molar route",
+        "assertions": [
+          "approx(235*7.59, 1783.65, 1e-9)",
+          "approx(141*8.33, 1174.53, 1e-9)",
+          "approx(92*8.51, 782.92, 1e-9)",
+          "approx(141*8.33 + 92*8.51, 1957.45, 1e-9)",
+          "approx(141*8.33 + 92*8.51 - 235*7.59, 173.80, 1e-9)",
+          "approx(235 + 1, 141 + 92 + 3, 1e-12)",
+          "approx((141*8.33 + 92*8.51 - 235*7.59)*1.602176634e-13, 2.784582989891999e-11, 1e-20)",
+          "approx(3.0e9/((141*8.33 + 92*8.51 - 235*7.59)*1.602176634e-13), 1.0773605997343092e+20, 1e12)",
+          "approx(3.0e9/((141*8.33 + 92*8.51 - 235*7.59)*1.602176634e-13)*235*1.66053906660e-27, 4.2041485069849006e-05, 1e-15)",
+          "approx(3.0e9/((141*8.33 + 92*8.51 - 235*7.59)*1.602176634e-13)*235*1.66053906660e-27*86400*1e3, 3632.384310034954, 1e-6)",
+          "approx(3.0e9/(200*1.602176634e-13), 9.362263611691144e+19, 1e11)",
+          "approx(3.0e9/((141*8.33 + 92*8.51 - 235*7.59)*1.602176634e-13)/ (3.0e9/(200*1.602176634e-13)) - 1, 0.15074798619102436, 1e-9)",
+          "approx(235/6.02214076e23*1e-3, 3.90226680785854e-25, 1e-28)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    },
+    {
+      "id": "PHYS-E.5-902",
+      "subject": "Physics HL",
+      "level": "HL",
+      "syllabus_ref": "E.5 Fusion and stars (the Coulomb barrier, the conditions for fusion, and the temperatures reached in stellar cores)",
+      "topic": "Theme E: Nuclear and quantum physics",
+      "subtopic": "The Coulomb barrier between two light nuclei compared with the mean thermal energy in a stellar core, and why the naive estimate of the required temperature exceeds the actual core temperature by two orders of magnitude",
+      "paper": "P2",
+      "section": null,
+      "question_type": "extended_response",
+      "technology": "permitted",
+      "language": null,
+      "marks": 16,
+      "difficulty": 4,
+      "challenge_mechanism": "The estimate is a two-line calculation that produces an answer wrong by a factor of about $250$, and the reason is not arithmetic. The barrier is real and the mean thermal energy in the Sun's core really is far below it, so a candidate who finishes the calculation and stops will conclude that the Sun cannot be fusing hydrogen at all. The item forces the candidate to confront that conclusion, to check the geometric factor that the naive route often gets wrong, and to name the two effects that close the gap.",
+      "difficulty_evidence": {
+        "lever_type": "derived_limit",
+        "naive_path": "Compute the barrier height at contact, equate it with $\\frac{3}{2}kT$, obtain a temperature of about $3.7\\times10^{9}$ K, and report that as the temperature required for deuterium fusion.",
+        "failure_point": "The estimate is not wrong in its arithmetic but in the quantity it compares. The reaction rate is an integral over the Maxwell-Boltzmann tail weighted by the tunnelling probability, and that integral peaks at an energy far below the barrier. A candidate who stops at the mean comparison concludes that the Sun's core cannot fuse hydrogen, which contradicts the observed luminosity, and has no account of why the conclusion is wrong.",
+        "wrong_answer": "A barrier of $0.95$ MeV from using $r = R$ instead of $r = 2R$, giving $7.4\\times10^{9}$ K; or a temperature of $5.5\\times10^{9}$ K from using $kT$ instead of $\\frac{3}{2}kT$; or the claim that the Sun's core temperature is sufficient because it is within an order of magnitude of the barrier, which it is not."
+      },
+      "command_terms": [
+        "Estimate",
+        "Determine",
+        "Compare",
+        "Explain"
+      ],
+      "tags": [
+        "Coulomb barrier",
+        "fusion",
+        "ignition temperature",
+        "quantum tunnelling",
+        "stellar core",
+        "Maxwell-Boltzmann"
+      ],
+      "stimulus": null,
+      "figure": {
+        "type": "svg",
+        "content": "<svg viewBox=\"0 0 470 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Electrostatic potential energy in MeV against separation in femtometres. The curve falls steeply from a large value at small separation towards zero. A horizontal dashed line marks the mean thermal energy of a proton in the core of the Sun, about 0.0013 MeV, far below the barrier height.\"><g font-family=\"ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"><line x1=\"48\" y1=\"212\" x2=\"422\" y2=\"212\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"48\" y1=\"212\" x2=\"48\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><polyline points=\"48.0,-216.4 50.8,-145.0 53.5,-94.0 56.3,-55.7 59.1,-26.0 61.9,-2.2 64.6,17.3 67.4,33.5 70.2,47.2 72.9,59.0 75.7,69.2 78.5,78.1 81.2,86.0 84.0,93.0 86.8,99.3 89.6,104.9 92.3,110.0 95.1,114.6 97.9,118.9 100.6,122.8 103.4,126.3 106.2,129.6 108.9,132.7 111.7,135.5 114.5,138.1 117.3,140.6 120.0,142.9 122.8,145.1 125.6,147.1 128.3,149.0 131.1,150.8 133.9,152.5 136.7,154.1 139.4,155.6 142.2,157.1 145.0,158.5 147.7,159.8 150.5,161.0 153.3,162.2 156.0,163.3 158.8,164.4 161.6,165.4 164.4,166.4 167.1,167.4 169.9,168.3 172.7,169.2 175.4,170.0 178.2,170.8 181.0,171.6 183.7,172.3 186.5,173.1 189.3,173.8 192.1,174.4 194.8,175.1 197.6,175.7 200.4,176.3 203.1,176.9 205.9,177.5 208.7,178.0 211.5,178.5 214.2,179.0 217.0,179.5 219.8,180.0 222.5,180.5 225.3,181.0 228.1,181.4 230.8,181.8 233.6,182.3 236.4,182.7 239.2,183.1 241.9,183.4 244.7,183.8 247.5,184.2 250.2,184.5 253.0,184.9 255.8,185.2 258.5,185.6 261.3,185.9 264.1,186.2 266.9,186.5 269.6,186.8 272.4,187.1 275.2,187.4 277.9,187.7 280.7,187.9 283.5,188.2 286.3,188.5 289.0,188.7 291.8,189.0 294.6,189.2 297.3,189.5 300.1,189.7 302.9,189.9 305.6,190.1 308.4,190.4 311.2,190.6 314.0,190.8 316.7,191.0 319.5,191.2 322.3,191.4 325.0,191.6 327.8,191.8 330.6,192.0 333.3,192.2 336.1,192.3 338.9,192.5 341.7,192.7 344.4,192.9 347.2,193.0 350.0,193.2 352.7,193.4 355.5,193.5 358.3,193.7 361.1,193.8 363.8,194.0 366.6,194.2 369.4,194.3 372.1,194.4 374.9,194.6 377.7,194.7 380.4,194.9 383.2,195.0 386.0,195.1 388.8,195.3 391.5,195.4 394.3,195.5 397.1,195.6 399.8,195.8 402.6,195.9 405.4,196.0 408.1,196.1 410.9,196.3 413.7,196.4 416.5,196.5 419.2,196.6 422.0,196.7 424.8,196.8 427.5,196.9 430.3,197.0 433.1,197.1 435.9,197.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><line x1=\"48\" y1=\"141.163\" x2=\"422\" y2=\"141.163\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"48\" y1=\"211.808\" x2=\"422\" y2=\"211.808\" stroke=\"#16a34a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"117.919\" y1=\"212\" x2=\"117.919\" y2=\"141.163\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><circle cx=\"117.919\" cy=\"141.163\" r=\"4.2\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"0\"/><text x=\"125.919\" y=\"133.163\" text-anchor=\"start\" font-size=\"10\" fill=\"#b91c1c\">barrier $0.48$ MeV at contact</text><text x=\"416.459\" y=\"203.808\" text-anchor=\"end\" font-size=\"10\" fill=\"#15803d\">Sun core mean $0.0013$ MeV</text><text x=\"89.5556\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">2</text><text x=\"144.963\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">4</text><text x=\"200.37\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">6</text><text x=\"255.778\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">8</text><text x=\"311.185\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">10</text><text x=\"366.593\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">12</text><text x=\"422\" y=\"228\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">14</text><text x=\"40\" y=\"216\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">0.00</text><text x=\"40\" y=\"176.952\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">0.25</text><text x=\"40\" y=\"137.905\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">0.50</text><text x=\"40\" y=\"98.8571\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">0.75</text><text x=\"40\" y=\"59.8095\" text-anchor=\"end\" font-size=\"10\" fill=\"#334155\">1.00</text><text x=\"438\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">r (fm)</text><text x=\"48\" y=\"30\" text-anchor=\"start\" font-size=\"10.5\" fill=\"#334155\">potential energy (MeV)</text></g></svg>",
+        "caption": "The electrostatic potential energy of two deuterons against their separation. The barrier at contact is about $0.48$ MeV, roughly $370$ times the mean thermal energy of a particle in the core of the Sun."
+      },
+      "question": "Deuterium fusion begins when two deuterons ${}^{2}_{1}\\text{H}$ are close enough for the strong nuclear force to act. A useful model of the nuclear radius is\n\n$$R = r_0 A^{1/3}$$\n\nwith $r_0 = 1.2\\,\\text{fm}$ and $A$ the mass number, so a deuteron of mass number $2$ has $R = 1.51\\,\\text{fm}$. Two nuclei are in contact when their surfaces touch, that is when their centres are $2R$ apart.\n\nThe electrostatic potential energy of two charges $e$ a distance $r$ apart is $U = e^2/(4\\pi\\varepsilon_0 r)$, and the constant $e^2/4\\pi\\varepsilon_0 = 1.44\\,\\text{MeV fm}$. The mean translational kinetic energy of a particle at temperature $T$ is $\\frac{3}{2}kT$ with $k = 8.62\\times10^{-11}\\,\\text{MeV K}^{-1}$. The figure shows the barrier and, for scale, the mean thermal energy in the core of the Sun.\n\nThe measured temperature of the core of the Sun is $1.5\\times10^{7}\\,\\text{K}$.",
+      "parts": [
+        {
+          "label": "a",
+          "marks": 3,
+          "command_term": "Estimate",
+          "text": "Estimate the height of the Coulomb barrier, in MeV, for two deuterons in contact."
+        },
+        {
+          "label": "b",
+          "marks": 4,
+          "command_term": "Determine",
+          "text": "Determine the temperature at which the mean translational kinetic energy of a particle equals the barrier height, and compare it with the temperature of the core of the Sun."
+        },
+        {
+          "label": "c",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "A candidate uses $r = R$ rather than $r = 2R$ in the potential-energy expression and obtains a barrier twice as high. Explain which value is correct for nuclei in contact, and state the effect of the error on the temperature obtained."
+        },
+        {
+          "label": "d",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "The estimate in (b) exceeds the actual core temperature by a factor of about $250$. Explain two separate reasons why fusion nevertheless proceeds at the Sun's core temperature."
+        },
+        {
+          "label": "e",
+          "marks": 3,
+          "command_term": "Explain",
+          "text": "Explain why the mean kinetic energy is the wrong quantity to compare with the barrier height, and state which feature of the energy distribution of the particles is relevant."
+        }
+      ],
+      "answer": "**Part (a).** Contact separation $r = 2R = 2 \\times 1.51 = 3.02\\,\\text{fm}$ **(M1)**, so\n\n$$U = \\frac{1.44}{3.02} = 0.476\\,\\text{MeV} \\quad\\text{(M1)(A1)}.$$\n\n**Part (b).** Setting $\\frac{3}{2}kT = 0.476$ MeV,\n\n$$T = \\frac{0.476}{1.5 \\times 8.62\\times10^{-11}} = 3.68\\times10^{9}\\,\\text{K} \\quad\\text{(M1)(A1)}.$$\n\nThe ratio to the solar core temperature is\n\n$$\\frac{3.68\\times10^{9}}{1.5\\times10^{7}} = 245 \\quad\\text{(A1)}.$$\n\n**Part (c).** The correct separation is the distance between centres, which for two touching spheres of radius $R$ is $2R$ and not $R$ **(M1)**. Using $r = R$ doubles the barrier to $0.952$ MeV **(A1)** and therefore doubles the estimated temperature to $7.4\\times10^{9}$ K, compounding the error rather than correcting it **(A1)**.\n\n**Part (d).** First, the energies are distributed: the Maxwell-Boltzmann distribution has a high-energy tail, and the reaction rate is dominated by the rare deuterons whose kinetic energy is far above the mean **(M1)**. Second, the particles need not go over the barrier at all; quantum tunnelling lets them through it, and the tunnelling probability rises steeply with energy, so the rate is weighted towards energies that are high but not equal to the barrier **(M1)**. The two effects combine into the Gamow peak, which sits far below the barrier height and far above the mean **(A1)**.\n\n**Part (e).** The mean describes the centre of a distribution and says nothing about its tail, and the reaction rate is an average over particles weighted by both the number of them and the tunnelling probability, not an average over energies **(M1)**. The relevant feature is the exponential tail of the Maxwell-Boltzmann distribution, $\\exp(-E/kT)$, multiplied by the tunnelling factor, which rises with $E$ **(A1)**. Their product has a maximum at an energy well below the barrier **(A1)**.\n\nIt is worth adding that the naive estimate is not useless, it is a bound. It establishes that no particle climbs the barrier, which rules out the classical picture, and it does so without any knowledge of the tunnelling probability. The reason the Sun works is not that the estimate is slightly wrong but that it answers a different question: the estimate asks what a typical particle can do, and the reaction asks what the most favourable particle in the whole distribution can do, weighted by how favourable it is. Those are different questions, and the second one has an answer many orders of magnitude larger than the first.",
+      "markscheme_notes": "**(a)** (M1) for $r = 2R = 3.02$ fm; (M1) for the substitution; (A1) for $0.476$ MeV. Accept $0.48$ MeV. A candidate who uses $r = R$ gets $0.95$ MeV and loses the first mark only, with the second and third retained if the arithmetic is right.\n\n**(b)** (M1) for setting $\\frac{3}{2}kT$ equal to the barrier; (A1) for $3.7\\times10^{9}$ K; (A1) for the ratio of about $250$. Accept $245$ or $2.5\\times10^{2}$. Condone a candidate who compares energies rather than temperatures, provided the ratio is stated.\n\n**(c)** One mark for the centre-to-centre distance $2R$, one for the doubled barrier $0.95$ MeV, one for stating that the temperature also doubles. Do not award the final mark to a candidate who says only that the answer is wrong.\n\n**(d)** One mark for the high-energy tail of the distribution, one for quantum tunnelling through the barrier, one for the combination into the Gamow peak or for noting that the rate is weighted towards energies below the barrier. A candidate who mentions only the tail, or only tunnelling, earns two of the three marks at most, because the question asks for two reasons.\n\n**(e)** One mark for the mean being the wrong statistic, one for the exponential tail, one for the product with the tunnelling factor having a maximum below the barrier. Accept an answer that names the Gamow peak here.",
+      "explanation": "The Coulomb barrier is a genuine obstacle and the arithmetic that measures it is not in dispute. Two deuterons in contact have their centres $3.02$ fm apart, and the electrostatic potential energy at that separation is $1.44/3.02 = 0.476$ MeV. The strong force acts only over about a femtometre, so the deuterons must arrive at that separation with enough energy to climb the repulsive potential, or tunnel through it.\n\nThe naive comparison then fails badly. Equating the mean thermal energy $\\frac{3}{2}kT$ with the barrier gives a temperature of $3.7 \\times 10^{9}$ K, whereas the core of the Sun sits at $1.5 \\times 10^{7}$ K, a factor of about $250$ cooler. The mean kinetic energy there is $1.3$ keV, which is $1/370$ of the barrier. Taken at face value this says the Sun cannot fuse hydrogen, which is false, so at least one of the steps must be misused.\n\nTwo things rescue the estimate. The first is the shape of the energy distribution. The Maxwell-Boltzmann distribution falls exponentially but never reaches zero, so a small fraction of particles always carries an energy many times the mean. The second is that going over the barrier is not required. Quantum tunnelling gives a finite probability of crossing a barrier that is classically forbidden, and that probability increases very steeply with energy. The fusion rate is proportional to the product of the two: the number of particles at energy $E$ times the probability that they tunnel. The first factor falls with $E$ and the second rises, so the product peaks at an energy well below the barrier height and well above the mean. That peak is the Gamow peak, and it is the energy at which essentially all stellar fusion happens.\n\nThe comparison with the mean is therefore not merely imprecise, it answers the wrong question. A reaction rate is not determined by the typical particle but by the rare favourable one, weighted by how favourable it is. This is a recurring structure in physics: activation energies, tunnelling rates and escape probabilities all depend on the tail of a distribution rather than on its centre, and an estimate built from the mean will routinely be wrong by orders of magnitude without any arithmetic error at all.\n\nThe estimate is therefore best read as a bound rather than as a prediction. It says that fusion cannot proceed by particles climbing the barrier, which is true, and it rules out the classical picture without ruling out the reaction. The two effects that replace it are not small corrections to the arithmetic: the high-energy tail supplies particles far above the mean, tunnelling lets them through without reaching the barrier height at all, and the product of the two peaks at an energy of roughly a tenth of the barrier. That is why a star whose core sits two and a half orders of magnitude below the naive ignition temperature is nevertheless the brightest object in its neighbourhood, and why the same reasoning sets the minimum mass a body must have before it can fuse hydrogen at all.",
+      "provenance": {
+        "inspired_by": "original",
+        "adaptation": "Not adapted from any source. The barrier estimate is standard stellar physics; the item is built around the failure of the mean-energy comparison and the geometry trap in part (c).",
+        "resource_origin": "none",
+        "source_url": null,
+        "rights": "original",
+        "source_family": "original"
+      },
+      "originality": {
+        "max_similarity": 0.006,
+        "nearest_bank_id": "PHYS_HL_P3_2012May_TZ1_OPT_J_q04",
+        "max_internal_similarity": 0.012,
+        "max_approach_similarity": 0.121,
+        "nearest_approach_id": "PHYS-D.1-901",
+        "checked_at": "2026-10-21",
+        "nearest_bank_label": "bank:Physics/Physics HL",
+        "nearest_internal_id": "PHYS-E.1-301"
+      },
+      "verification": {
+        "solution_skeleton": [
+          "form the deuteron radius from the cube root of its mass number",
+          "double that radius for the contact separation and evaluate the potential energy",
+          "equate the mean thermal energy with the barrier and solve for the temperature",
+          "compare that temperature with the stated solar core temperature",
+          "identify the centre-to-centre distance as the correct separation and the effect of the error",
+          "name the distribution tail and the tunnelling probability as the two missing effects"
+        ],
+        "method": "barrier from the stated constant and geometry; temperatures from the stated Boltzmann constant; cross-checked against the solar core value",
+        "assertions": [
+          "approx(1.2*2**(1.0/3.0), 1.5119052598738478, 1e-15)",
+          "approx(2*1.2*2**(1.0/3.0), 3.0238105197476957, 1e-15)",
+          "approx(1.4399645/(2*1.2*2**(1.0/3.0)), 0.47620857543684636, 1e-15)",
+          "approx(1.4399645/(1.2*2**(1.0/3.0)), 0.9524171508736927, 1e-15)",
+          "approx(0.47620857543684636/(1.5*8.617333262e-11), 3684114028.925022, 1e3)",
+          "approx(0.47620857543684636/8.617333262e-11, 5526171043.387533, 1e3)",
+          "approx(0.9524171508736927/(1.5*8.617333262e-11), 7368228057.850044, 1e3)",
+          "approx(0.47620857543684636/(1.5e7*8.617333262e-11), 368.4114028925022, 1e-9)",
+          "approx(1.5e7*8.617333262e-11, 0.0012925999893, 1e-15)",
+          "approx(0.47620857543684636/(1.5e7*8.617333262e-11)/245, 1.5047, 1e-3)",
+          "approx(0.47620857543684636/1.5/8.617333262e-11/1.5e7, 245.6076019283348, 1e-9)"
+        ]
+      },
+      "status": "published",
+      "authored_by": "ai",
+      "created_at": "2026-10-06",
+      "updated_at": "2026-10-06"
+    }
+  ]
+}

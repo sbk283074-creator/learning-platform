@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.4-903 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A.4 A body drawn towards the axis of a rotating platform: angular momentum is fixed, kinetic energy is not, and the difference is the work done by the inward force</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.4-903</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.4-903" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.4-903">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.4 Rigid body mechanics (AHL): moment of inertia, angular momentum and its conservation</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span><span class="chip">Compare</span></div>
+
+<figure><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A turntable carrying a block that is drawn from a radius of 0.40 m to a radius of 0.15 m, beside a bar chart of the kinetic energy before and after"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><circle cx="150" cy="150" r="110" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/><circle cx="150" cy="150" r="88" fill="none" stroke="#94a3b8" stroke-width="1"/><circle cx="150" cy="150" r="33" fill="none" stroke="#94a3b8" stroke-width="1"/><text x="150" y="32" text-anchor="middle" font-size="10.5" fill="#64748b">plan view</text><line x1="150" y1="150" x2="246" y2="150" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/><line x1="204.178" y1="80.6551" x2="170.317" y2="123.996" stroke="#dc2626" stroke-width="1.6"/><circle cx="204.178" cy="80.6551" r="4" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="170.317" cy="123.996" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="234.178" y="74.6551" text-anchor="middle" font-size="10.5" fill="#2563eb">start</text><text x="204.317" y="139.996" text-anchor="middle" font-size="10.5" fill="#dc2626">finish</text><text x="220.178" y="106.655" text-anchor="middle" font-size="11" fill="#334155">r₁</text><text x="224" y="142" text-anchor="middle" font-size="10.5" fill="#dc2626">pull</text><text x="150" y="278" text-anchor="middle" font-size="10.5" fill="#334155">I = 0.048</text><line x1="360" y1="262" x2="660" y2="262" stroke="#1e293b" stroke-width="1.4"/><rect x="400" y="200.533" width="34" height="61.4674" fill="#2563eb" stroke="#2563eb" stroke-width="1.1" rx="2"/><text x="417" y="193.533" text-anchor="middle" font-size="10.5" fill="#334155">2.59 J</text><text x="417" y="277" text-anchor="middle" font-size="10.5" fill="#334155">before</text><rect x="470" y="118.076" width="34" height="143.924" fill="#dc2626" stroke="#dc2626" stroke-width="1.1" rx="2"/><text x="487" y="111.076" text-anchor="middle" font-size="10.5" fill="#334155">6.07 J</text><text x="487" y="277" text-anchor="middle" font-size="10.5" fill="#334155">after</text><rect x="540" y="179.544" width="34" height="82.4563" fill="#94a3b8" stroke="#94a3b8" stroke-width="1.1" rx="2"/><text x="557" y="172.544" text-anchor="middle" font-size="10.5" fill="#334155">3.48 J</text><text x="557" y="277" text-anchor="middle" font-size="10.5" fill="#334155">gain</text><text x="510" y="86" text-anchor="middle" font-size="10.5" fill="#334155">rotational kinetic energy / J</text></g></svg><figcaption>Plan view of the platform and the bar chart of the rotational kinetic energy, in which the rise from $2.59$ J to $6.07$ J has to be accounted for</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A horizontal platform rotates freely about a vertical axis through its centre with negligible friction. Its own moment of inertia about that axis is $I_{\rm disc} = 0.048 \ \mathrm{kg\,m^2}$. A block of mass $m = 0.6 \ \mathrm{kg}$ rests on the platform and is held at a radius $r_1 = 0.4 \ \mathrm{m}$ by a light string that runs along a radius to the axis.</p>
+<p>The platform is spinning at $\omega_0 = 6 \ \mathrm{rad\,s^{-1}}$ when the experimenter begins to draw the string in, slowly and steadily, until the block sits at a radius $r_2 = 0.15 \ \mathrm{m}$. The figure gives the arrangement and the change in rotational kinetic energy that has to be explained.</p>
+<p>Assume that no external torque acts about the axis at any stage.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the angular momentum of the platform and block about the axis is $0.864 \ \mathrm{kg\,m^2\,s^{-1}}$, and hence determine the angular speed once the block has reached $r_2$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the kinetic energy of the rotating system before and after the block is drawn in, and hence determine the kinetic energy gained. Comment on whether the answer is compatible with the block moving more slowly than before.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Explain the origin of the kinetic energy gained, and state the size of the quantity you identify. Calculate the tension in the string at the start and at the end of the pull as part of your answer.</p> <em>(Explain)</em></li><li><span class="marks">[5 marks]</span><strong>(d)</strong> <p>The experiment is repeated from the same starting state, but this time the string is simply cut, so that the block slides off along a tangent. Compare the two experiments: determine the total kinetic energy immediately after the string is cut, and explain why angular momentum is conserved in both while kinetic energy changes in one and not in the other.</p> <em>(Compare)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-A.4-903">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A horizontal platform rotates freely about a vertical axis through its centre with negligible friction. Its own moment of inertia about that axis is $I_{\rm disc} = 0.048 \ \mathrm{kg\,m^2}$. A block of mass $m = 0.6 \ \mathrm{kg}$ rests on the platform and is held at a radius $r_1 = 0.4 \ \mathrm{m}$ by a light string that runs along a radius to the axis.
+
+The platform is spinning at $\omega_0 = 6 \ \mathrm{rad\,s^{-1}}$ when the experimenter begins to draw the string in, slowly and steadily, until the block sits at a radius $r_2 = 0.15 \ \mathrm{m}$. The figure gives the arrangement and the change in rotational kinetic energy that has to be explained.
+
+Assume that no external torque acts about the axis at any stage.
+
+(a) Show that the angular momentum of the platform and block about the axis is $0.864 \ \mathrm{kg\,m^2\,s^{-1}}$, and hence determine the angular speed once the block has reached $r_2$. [3 marks] (Show that)
+(b) Determine the kinetic energy of the rotating system before and after the block is drawn in, and hence determine the kinetic energy gained. Comment on whether the answer is compatible with the block moving more slowly than before. [4 marks] (Determine)
+(c) Explain the origin of the kinetic energy gained, and state the size of the quantity you identify. Calculate the tension in the string at the start and at the end of the pull as part of your answer. [3 marks] (Explain)
+(d) The experiment is repeated from the same starting state, but this time the string is simply cut, so that the block slides off along a tangent. Compare the two experiments: determine the total kinetic energy immediately after the string is cut, and explain why angular momentum is conserved in both while kinetic energy changes in one and not in the other. [5 marks] (Compare)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> The moment of inertia at the start is $I_1 = I_{\rm disc} + mr_1^2 = 0.048 + 0.6 \times 0.4^2 = 0.144 \ \mathrm{kg\,m^2}$ (M1), so the angular momentum is $L = I_1\omega_0 = 0.144 \times 6 = 0.864 \ \mathrm{kg\,m^2\,s^{-1}}$ (A1). At the end $I_2 = 0.048 + 0.6 \times 0.15^2 = 0.0615 \ \mathrm{kg\,m^2}$, so $\omega_2 = L/I_2 = 14.05 \ \mathrm{rad\,s^{-1}}$ (A1).</p>
+<p><strong>(b)</strong> Before, $K_1 = \frac12 I_1\omega_0^2 = 2.592 \ \mathrm{J}$ (A1). After, $K_2 = \frac12 I_2\omega_2^2 = 6.069 \ \mathrm{J}$, equivalently $L^2/(2I_2)$, which is the quicker route (A1). The difference is $3.477 \ \mathrm{J}$ (A1). The comment is that the gain is entirely consistent with the block slowing down: its speed falls from $r_1\omega_0 = 2.4 \ \mathrm{m\,s^{-1}}$ to $r_2\omega_2 = 2.107 \ \mathrm{m\,s^{-1}}$ (A1), so the block alone loses $0.396 \ \mathrm{J}$ while the platform gains $3.873 \ \mathrm{J}$; the net change is the second of these minus the first.</p>
+<p><strong>(c)</strong> The extra energy is the work done by the pull (A1). The string tension has a component along the inward displacement of the block, so internal forces here transfer energy into the system rather than merely redistributing it, and $W = 3.477 \ \mathrm{J}$ (A1). The tension rises from $mr_1\omega_0^2 = 8.64 \ \mathrm{N}$ to $mr_2\omega_2^2 = 17.76 \ \mathrm{N}$ (A1); a constant estimate of, say, $13.2 \ \mathrm{N}$ over the $0.25 \ \mathrm{m}$ of travel already gives the right order, which is why the pull has to be slow and steady rather than sudden.</p>
+<p><strong>(d)</strong> Immediately after cutting, the platform keeps its own energy $0.864 \ \mathrm{J}$ and the block keeps its tangential speed $2.4 \ \mathrm{m\,s^{-1}}$, worth $1.728 \ \mathrm{J}$, so the total is unchanged at $2.592 \ \mathrm{J}$ (A1)(A1). Angular momentum is conserved in both experiments because the axis is frictionless and no external torque acts; for the cut string this includes the block moving freely afterwards, since $mrv$ for straight-line motion at constant $v$ is constant too (A1). The energies differ because conservation of angular momentum fixes only one combination of the variables, and the second experiment fixes the other one by removing the force altogether: nothing moves along a constraint force any more, so no work is done (A1). The general statement is that with the same $L$, the energy is $L^2/(2I)$ and so falls as $I$ rises; drawing the block in moves the system up that curve, and cutting the string leaves it where it was (A1).</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) the first mark is for adding the block's $mr^2$ to the platform's own moment of inertia and not forgetting either term; condone a slip in either provided the stated value is reached in (b) by follow-through.</p>
+<p>In (b) award full marks for the $L^2/(2I)$ route, and note that the two routes are worth deliberately comparing in teaching: the direct route is safer arithmetically and the $L^2/(2I)$ route is the one that makes the trend visible. The 'comment' mark is independent of the arithmetic and is available to a candidate who notices that the block's own kinetic energy has fallen.</p>
+<p>In (c) the name of the source must be work done by an internal force, not 'conservation' or 'the energy was stored'; a candidate who says the energy comes from the experimenter without mentioning the displacement along the force gains the first mark but not the reasoning mark. Do not penalise a tension estimate that is approximate, since only the order was asked for; do penalise a candidate who uses the initial tension throughout without comment, since the rise from 8.64 N to 17.76 N is the whole point of asking.</p>
+<p>In (d) apply follow-through to the numerical value but not to the explanation. The distinction being tested is between 'no external torque' and 'no work'; both are true statements about both experiments only if the candidate is careful, because internal forces can do work while external ones do not. Award the final mark for any explicit statement of the $L^2/(2I)$ trend.</p>
+<p>Common errors worth pre-empting: conserving energy and angular momentum simultaneously; assuming the block speeds up because the angular speed does; and treating the string tension as doing no work because it is 'perpendicular to the motion', which is true of circular motion at fixed radius and false once the radius changes.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The whole item turns on one algebraic identity. With angular momentum fixed, the kinetic energy is $K = L^2/(2I)$, so it is large when the moment of inertia is small. Drawing the block in from 0.4 m to 0.15 m cuts the system's moment of inertia by a factor of about 2.34, so the angular speed must rise by that factor, and the energy, being quadratic in the angular speed and linear in the inertia, rises by the same factor once more.</p>
+<p>There is no contradiction with the block getting slower, and the arithmetic is worth doing because it is the part students resist. The block's tangential speed is $v = r\omega = rL/I(r)$, and $I(r)$ grows faster than $r$ once the platform's own inertia is included, so $v$ falls: the numbers are 2.4 m per second before and 2.107 m per second after. What rises is the platform's own rotational energy, from 0.864 J to 4.737 J, because its angular speed has been multiplied by the largest factor of all. The block is the agent of the change and the beneficiary is mostly the platform.</p>
+<p>The source of the energy is the work done by whatever draws the string in. This is visible in the tension: it is not enough that the string is perpendicular to the instantaneous velocity at fixed radius, which is the textbook reason tension does no work in circular motion. Once the radius changes the displacement has an inward component, and the tension, which points inward, does positive work. The tension grows from 8.64 N to 17.76 N during the pull, so a single multiplication is not available; the integral is, and it equals the change in energy because it is the only work term present.</p>
+<p>The comparison in the last part is what separates fluent candidates from mechanical ones. Cutting the string removes the force but changes nothing about torques, so angular momentum is still conserved; what changes is that no force now has a component along a displacement, so no work is done and the energy is unchanged. Both experiments therefore conserve angular momentum for the same reason and differ in energy for a different reason, which is exactly the distinction the conservation laws are supposed to teach: one law constrains a quantity associated with rotational motion, the other constrains a quantity associated with work, and neither implies the other.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A.4 A body drawn towards the axis of a rotating platform: angular momentum is fixed, kinetic energy is not, and the difference is the work done by the inward force</dd></div>
+  <div><dt>Challenge lever</dt><dd>Nothing here removes or adds angular momentum, so the single conserved quantity looks as though it should also fix the energy, and the natural move is to conserve both. It cannot: the angular speed rises by a factor of about 2.34 while the moment of inertia falls by the same factor, so the kinetic energy rises by the same factor again, and the candidate has to account for energy that was not there before. The item is decided by whether that energy is traced to the work done by the pull, and by whether the comparison in the final part separates the two experiments that conserve angular momentum for different reasons.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.4 Rigid body mechanics (AHL): moment of inertia, angular momentum and its conservation</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd></dd></div>
+  <div><dt>Verification</dt><dd>Angular momentum is formed both ways and the two energies are checked against each other through K = L^2/(2I); the energy book is closed by adding the change in the block&#x27;s kinetic energy to the change in the platform&#x27;s, and the cut-string case is checked to leave every quantity except the constraint untouched.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2018Nov_HL_q05 (similarity 0.011)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-A.4-001 (similarity 0.004)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

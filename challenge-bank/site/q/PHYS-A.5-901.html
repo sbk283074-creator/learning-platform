@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-A.5-901 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A journey at a constant relativistic speed, where the distance, the duration, the length of the ship and the speed of an ejected probe each have to be assigned to the correct frame</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-A.5-901</p>
+<button type="button" class="q-done-page" data-qid="PHYS-A.5-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-A.5-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Space, time and motion</span><span class="chip chip-key">A.5 Galilean and special relativity: frames of reference, the Lorentz factor, time dilation, length contraction and the velocity addition formula</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two side by side panels showing the same journey. In the left panel, labelled Earth frame, the distance from Earth to the star is marked as twelve point zero light years and the duration as twenty point zero years. In the right panel, labelled ship frame, the same journey is marked as nine point six zero light years and sixteen point zero years, because the two end events happen at the same place in that frame."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="120" y="30" text-anchor="middle" font-size="12" fill="#1e293b">Earth frame</text><text x="350" y="30" text-anchor="middle" font-size="12" fill="#1e293b">Ship frame</text><line x1="45" y1="105" x2="205" y2="105" stroke="#1e293b" stroke-width="1.4"/><rect x="37" y="95" width="16" height="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><line x1="275" y1="105" x2="435" y2="105" stroke="#1e293b" stroke-width="1.4"/><rect x="267" y="95" width="16" height="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" rx="2"/><circle cx="205" cy="105" r="5.5" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/><circle cx="205" cy="105" r="9" fill="none" stroke="#b91c1c" stroke-width="1.2"/><circle cx="125" cy="105" r="5" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><circle cx="355" cy="105" r="5" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><text x="125" y="88" text-anchor="middle" font-size="11" fill="#1d4ed8">12.0 ly</text><text x="125" y="126" text-anchor="middle" font-size="11" fill="#475569">20.0 y</text><text x="355" y="88" text-anchor="middle" font-size="11" fill="#1d4ed8">9.60 ly</text><text x="355" y="126" text-anchor="middle" font-size="11" fill="#475569">16.0 y</text><text x="45" y="145" text-anchor="middle" font-size="10.5" fill="#334155">Earth</text><text x="205" y="145" text-anchor="middle" font-size="10.5" fill="#334155">star</text><text x="275" y="145" text-anchor="middle" font-size="10.5" fill="#334155">ship</text><text x="435" y="145" text-anchor="middle" font-size="10.5" fill="#334155">star</text><text x="235" y="178" text-anchor="middle" font-size="10.5" fill="#475569">the departure and the arrival happen at the same place only in the ship frame,</text><text x="235" y="194" text-anchor="middle" font-size="10.5" fill="#475569">so the ship measures the proper time, sixteen point zero years</text></g></svg><figcaption>The same two events, departure from Earth and arrival at the star, described in two frames. The Earth frame separates them by twelve light years and twenty years; the ship frame separates them by nine point six light years and sixteen years. The product of speed and time is the same in both, which is the internal consistency check on the whole item.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A spacecraft leaves Earth for a star that is $12.0$ light years away as measured in the frame of the Earth. It travels in a straight line at a constant speed of $0.600c$, where $c = 3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$ is the speed of light in a vacuum.</p>
+<p>Recall that the Lorentz factor is</p>
+<p>$$\gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}},$$</p>
+<p>that a time interval measured in a frame in which the two events occur at the same place is the proper time and is the shortest such interval, and that a length measured in a frame in which the object is at rest is the proper length and is the longest such length. The velocity addition formula for two collinear speeds $u'$ and $v$ is $u = \dfrac{u' + v}{1 + \frac{u'v}{c^2}}$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the Lorentz factor for a speed of $0.600c$ is $1.25$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Calculate the distance from the Earth to the star as measured in the frame of the spacecraft, and the duration of the journey as measured in the frame of the Earth.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the duration of the journey as measured in the frame of the spacecraft, and state which observer measures the proper time for this pair of events.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>On arrival the spacecraft launches a probe directly away from the Earth at $0.800c$ relative to the spacecraft. Calculate the speed of the probe relative to the Earth, and state the speed that Galilean velocity addition would predict.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(e)</strong> <p>The rest length of the spacecraft is $90.0\,$m. Show that an observer on the Earth measures $72.0\,$m, calculate the time the spacecraft takes to pass a fixed marker in each frame, and verify that the two times are related by the Lorentz factor.</p> <em>(Show that)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-A.5-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A spacecraft leaves Earth for a star that is $12.0$ light years away as measured in the frame of the Earth. It travels in a straight line at a constant speed of $0.600c$, where $c = 3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$ is the speed of light in a vacuum.
+
+Recall that the Lorentz factor is
+
+$$\gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}},$$
+
+that a time interval measured in a frame in which the two events occur at the same place is the proper time and is the shortest such interval, and that a length measured in a frame in which the object is at rest is the proper length and is the longest such length. The velocity addition formula for two collinear speeds $u&#x27;$ and $v$ is $u = \dfrac{u&#x27; + v}{1 + \frac{u&#x27;v}{c^2}}$.
+
+(a) Show that the Lorentz factor for a speed of $0.600c$ is $1.25$. [3 marks] (Show that)
+(b) Calculate the distance from the Earth to the star as measured in the frame of the spacecraft, and the duration of the journey as measured in the frame of the Earth. [3 marks] (Calculate)
+(c) Determine the duration of the journey as measured in the frame of the spacecraft, and state which observer measures the proper time for this pair of events. [3 marks] (Determine)
+(d) On arrival the spacecraft launches a probe directly away from the Earth at $0.800c$ relative to the spacecraft. Calculate the speed of the probe relative to the Earth, and state the speed that Galilean velocity addition would predict. [3 marks] (Calculate)
+(e) The rest length of the spacecraft is $90.0\,$m. Show that an observer on the Earth measures $72.0\,$m, calculate the time the spacecraft takes to pass a fixed marker in each frame, and verify that the two times are related by the Lorentz factor. [4 marks] (Show that)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong></p>
+<p>$$\gamma = \frac{1}{\sqrt{1 - 0.600^2}} = \frac{1}{\sqrt{1 - 0.360}} = \frac{1}{\sqrt{0.640}} = \frac{1}{0.800} = 1.25 \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (b).</strong> The distance to the star is measured in the frame in which the Earth and the star are at rest, so it is the proper length and every other frame measures less <strong>(M1)</strong>:</p>
+<p>$$L = \frac{L_0}{\gamma} = \frac{12.0}{1.25} = 9.60\,\text{light years} \quad\text{(A1)}.$$</p>
+<p>The Earth and the star are at rest in the Earth frame, and the two events happen at different places there, so the Earth duration is the dilated one:</p>
+<p>$$\Delta t = \frac{L_0}{v} = \frac{12.0}{0.600} = 20.0\,\text{years} \quad\text{(A1)}.$$</p>
+<p><strong>Part (c).</strong> The departure and the arrival happen at the same place in the spacecraft frame, at the spacecraft itself, so the spacecraft measures the proper time and the Earth measures the longer one <strong>(M1)</strong>:</p>
+<p>$$\Delta t_0 = \frac{\Delta t}{\gamma} = \frac{20.0}{1.25} = 16.0\,\text{years} \quad\text{(A1)}.$$</p>
+<p>As a check, the spacecraft covers $9.60$ light years at $0.600c$ in $9.60 / 0.600 = 16.0$ years, so the contracted distance and the proper time are consistent with the same speed.</p>
+<p><strong>Part (d).</strong> Here $u' = 0.800c$ is the speed of the probe relative to the spacecraft and $v = 0.600c$ is the speed of the spacecraft relative to the Earth, both in the same direction <strong>(M1)</strong>, so</p>
+<p>$$u = \frac{0.800c + 0.600c}{1 + (0.800)(0.600)} = \frac{1.400c}{1.480} = 0.946c \quad\text{(A1)}.$$</p>
+<p>Galilean addition would give $0.800c + 0.600c = 1.400c$ <strong>(A1)</strong>, which exceeds the speed of light and is therefore impossible. The relativistic result is less than $c$ because the denominator $1 + u'v/c^2$ is greater than one.</p>
+<p><strong>Part (e).</strong> The rest length is proper, so the Earth frame measures the contracted length <strong>(M1)</strong>:</p>
+<p>$$L = \frac{90.0}{1.25} = 72.0\,\mathrm{m} \quad\text{(A1)}.$$</p>
+<p>In the Earth frame the marker is at rest and the spacecraft is $72.0\,$m long moving at $0.600 \times 3.00 \times 10^{8} = 1.80 \times 10^{8}\,\mathrm{m\,s^{-1}}$, so the front of the spacecraft reaches the marker and the rear passes it a time</p>
+<p>$$\Delta t = \frac{72.0}{1.80 \times 10^{8}} = 4.00 \times 10^{-7}\,\mathrm{s} \quad\text{(M1)(A1)}$$</p>
+<p>later. In the spacecraft frame the marker moves at the same speed past a spacecraft whose proper length is $90.0\,$m, so</p>
+<p>$$\Delta t_0 = \frac{90.0}{1.80 \times 10^{8}} = 5.00 \times 10^{-7}\,\mathrm{s} \quad\text{(A1)}.$$</p>
+<p>The two events, the front of the spacecraft at the marker and the rear of the spacecraft at the marker, both happen at the marker, which is at rest in the Earth frame, so the Earth measures the proper time and the spacecraft measures the dilated time <strong>(M1)</strong>. The ratio is</p>
+<p>$$\frac{5.00 \times 10^{-7}}{4.00 \times 10^{-7}} = 1.25 = \gamma \quad\text{(A1)},$$</p>
+<p>as required. Note that this is the opposite assignment from part (c): there the two events happened at the same place in the spacecraft frame, and here they happen at the same place in the Earth frame.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for substituting $0.600$ into the formula; (A1) for $1.25$. Accept the working left as $\frac{1}{\sqrt{0.64}}$.</p>
+<p><strong>(b)</strong> (M1) for recognising that the Earth-star distance is the proper length and must be divided by $\gamma$; (A1) for $9.60$ light years; (A1) for $20.0$ years. A candidate who multiplies by $\gamma$ and reports $15.0$ light years has contracted a length that was already contracted and loses the first mark only.</p>
+<p><strong>(c)</strong> (M1) for stating that the two events occur at the same place in the spacecraft frame; (A1) for $16.0$ years. Accept a candidate who computes $\frac{9.60}{0.600}$ directly. The identification of the proper time is worth the method mark.</p>
+<p><strong>(d)</strong> (M1) for identifying $u'$ and $v$ correctly; (A1) for $0.946c$; (A1) for $1.400c$ with a comment that it exceeds $c$. Accept $0.9459c$. A candidate who subtracts the speeds has misread the geometry and earns nothing in this part.</p>
+<p><strong>(e)</strong> (M1) for dividing the rest length by $\gamma$; (A1) for $72.0\,$m; (M1) for either transit time; (A1) for the other; (M1) for identifying the Earth frame as the one in which the two events occur at the same place; (A1) for the ratio $1.25$. Follow through from a wrong contracted length: if a candidate uses $90.0\,$m in the Earth frame and $112.5\,$m in the spacecraft frame, the ratio is still $1.25$ and the final mark should be awarded.</p>
+<p>Throughout, accept answers to three significant figures and accept the use of $c = 3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$ throughout.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Relativity problems are bookkeeping problems. The physics is contained in two statements: the speed of light is the same in every inertial frame, and the laws of physics are the same in every inertial frame. Everything else, including the Lorentz factor, follows, and every calculation reduces to asking which frame a given quantity is proper in.</p>
+<p>The rule for proper quantities is uniform and worth memorising. A proper length is measured where the object is at rest, and every other frame measures it shorter. A proper time is measured where the two events happen at the same place, and every other frame measures it longer. So the frame that has the longer distance has the shorter time, which is why the Earth measures $12.0$ light years and $20.0$ years while the spacecraft measures $9.60$ light years and $16.0$ years: the products $12.0 \times 20.0$ and $9.60 \times 16.0$ are not equal, but the quotients distance over time are both $0.600c$, and that agreement is the check that the frames have been assigned correctly.</p>
+<p>Part (e) is the part that catches candidates who have learned the rule as a formula rather than as a statement about events. In part (c) the two events were the departure and the arrival, which happen at the spacecraft in the spacecraft frame, so the spacecraft had the proper time. In part (e) the two events are the front of the spacecraft reaching the marker and the rear reaching it, and both happen at the marker, which is at rest in the Earth frame, so the Earth has the proper time. Nothing about the spacecraft being fast has changed; what has changed is which pair of events is being timed. A candidate who assumes that the moving observer always measures the shorter time gets part (c) right and part (e) wrong, and the reversal is the whole point of the part.</p>
+<p>The velocity addition formula deserves a comment on its shape. The denominator $1 + u'v/c^2$ is greater than one whenever the two speeds are in the same direction, which is precisely the case that would produce a superluminal result under Galilean addition. Here $0.800 + 0.600 = 1.400$ but the denominator is $1.480$, and the quotient is $0.946$. As $u'$ approaches $c$ with $v$ fixed below $c$, the quotient approaches $c$ from below and never reaches it, which is the algebraic content of the second postulate. It is also worth noting that the formula reduces to simple addition whenever $u'v/c^2$ is negligible, which is why Galilean addition survives as an excellent approximation for everyday speeds: at $u' = v = 30\,$m/s the denominator differs from one by about $10^{-14}$.</p>
+<p>A last structural remark. The Lorentz factor $1.25$ appears in every part, and it is the only place the speed $0.600c$ enters the arithmetic. That is why the item is internally consistent rather than merely long: the same $\gamma$ divides the distance, divides the Earth time, divides the ship length, and finally appears as the ratio of the two transit times.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Space, time and motion — A journey at a constant relativistic speed, where the distance, the duration, the length of the ship and the speed of an ejected probe each have to be assigned to the correct frame</dd></div>
+  <div><dt>Challenge lever</dt><dd>Every quantity in the item belongs to a frame, and the frame changes from part to part. The distance to the star is proper in the Earth frame, the journey time is proper in the ship frame, and the length of the ship is proper in the ship frame again, so the last part reverses which observer has to divide by gamma and which has to multiply. Part (d) is independent of all of them: a candidate who adds the speeds as fractions reports a speed greater than c.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A.5 Galilean and special relativity: frames of reference, the Lorentz factor, time dilation, length contraction and the velocity addition formula</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The speed zero point six hundred c is chosen so that the Lorentz factor is exactly one point two five and every quantity in the item is a clean decimal.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity computed from the single speed zero point six hundred c; both frame assignments cross-checked against a distance over time quotient</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2018Nov_HL_OPT_A_q04 (similarity 0.014)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-A.5-955 (similarity 0.028)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

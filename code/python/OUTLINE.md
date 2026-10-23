@@ -72,22 +72,22 @@
 - ✅ 37 Real-World Scenarios & Solutions
 - ✅ 38 Practice Problem Bank
 
-## Part VII · How Python Actually Works — 39–43 (5) ★
+## Part VII · How Python Actually Works — 39–43 (5)✅
 
 > Placed here deliberately. Every chapter in this part takes features the reader has already used
 > — `@property`, `dataclasses`, `@classmethod`, decorators, `__slots__`-free classes — and shows
 > the single mechanism underneath them.
 
-- ★ 39 From Source to Bytecode — *what actually runs when you press Enter: the AST, `compile()`,
+- ✅ 39 From Source to Bytecode — *what actually runs when you press Enter: the AST, `compile()`,
   the `dis` module, the evaluation loop, `__pycache__`, and why `locals()` is slower than a dict*
-- ★ 40 The Object Model — *every value is an object with identity, type and value: `__new__` vs
+- ✅ 40 The Object Model — *every value is an object with identity, type and value: `__new__` vs
   `__init__`, the `__eq__`/`__hash__` contract, `__repr__`, `__bool__`, and the immutable/mutable
   split that everything else depends on*
-- ★ 41 Memory: Reference Counting and the Cycle Collector — *`sys.getrefcount`, cycles and why they
+- ✅ 41 Memory: Reference Counting and the Cycle Collector — *`sys.getrefcount`, cycles and why they
   need a collector, `__slots__`, string interning, `weakref`, and what a leak looks like in Python*
-- ★ 42 Descriptors — *the one mechanism behind bound methods, `@property`, `@classmethod`,
+- ✅ 42 Descriptors — *the one mechanism behind bound methods, `@property`, `@classmethod`,
   `@staticmethod` and `functools.cached_property`; write your own and watch four features collapse*
-- ★ 43 Metaclasses and Class Creation — *`type()` as a callable, `__init_subclass__`,
+- ✅ 43 Metaclasses and Class Creation — *`type()` as a callable, `__init_subclass__`,
   `__set_name__`, `__prepare__`, a real metaclass (a registry and a validator), and the point at
   which the right answer is "do not"*
 
@@ -180,7 +180,7 @@
   at all. The scenario walks one password reset link and counts six mistakes in six different
   places.*
 
-## Part X · Architecture & Patterns — 54–57 (4) ★
+## Part X · Architecture & Patterns — 54–57 (4)✅
 
 > Chapters 23 and 33 teach architecture by example. This part supplies the names, so the reader can
 > read a codebase they did not write and can argue about a design instead of asserting it.
@@ -354,7 +354,7 @@
 
 ## Part XII · Where Next — 62 (1)
 
-- ★ 62 What to Learn Next — *moved from 39 and rewritten to account for Parts VII–XI: an honest
+- ✅ 62 What to Learn Next — *moved from 39 and rewritten to account for Parts VII–XI: an honest
   inventory, one specialisation, one deep project, and a 30-day plan*
 
 ---

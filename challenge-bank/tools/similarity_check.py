@@ -19,7 +19,10 @@ import json
 import re
 import sqlite3
 import sys
+from datetime import date
 from pathlib import Path
+
+TODAY = date.today().isoformat()
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -184,12 +187,25 @@ def load_corpus():
     """Return [(id, subject_family, label, gram_set), ...]"""
     corpus = []
     if DB.exists():
-        con = sqlite3.connect("file:%s?mode=ro" % DB, uri=True)
-        for qid, subject, topic, question in con.execute(
-                "select id, subject, topic, question from questions"):
-            corpus.append((qid, family(subject), "bank:%s/%s" % (subject, topic or ""),
-                           grams(normalise(question))))
-        con.close()
+        try:
+            con = sqlite3.connect("file:%s?mode=ro" % DB, uri=True)
+            con.execute("select count(*) from questions").fetchone()
+        except sqlite3.OperationalError as exc:
+            # The corpus DB is present but unopenable -- e.g. macOS Gatekeeper
+            # quarantine-ish provenance xattrs on a copy from another host, which
+            # makes even read-only connects fail with "unable to open database
+            # file". Open-able-but-unreadable is not the same as absent: report
+            # it loudly and skip the external corpus rather than either scoring
+            # against nothing or crashing the whole internal-only pass.
+            print("WARNING: corpus DB present but unreadable, skipping external "
+                  "comparison: %s" % exc)
+            con = None
+        if con is not None:
+            for qid, subject, topic, question in con.execute(
+                    "select id, subject, topic, question from questions"):
+                corpus.append((qid, family(subject), "bank:%s/%s" % (subject, topic or ""),
+                               grams(normalise(question))))
+            con.close()
     if GENERATED.is_dir():
         for f in sorted(GENERATED.glob("*.json")):
             try:
@@ -291,7 +307,11 @@ def main():
             if my_skel:
                 q["originality"]["max_approach_similarity"] = round(approach, 3)
                 q["originality"]["nearest_approach_id"] = approach_id
-            q["originality"]["checked_at"] = "2026-09-11"
+            q["originality"]["checked_at"] = TODAY
+            if corpus:
+                q["originality"].pop("external_corpus", None)
+            else:
+                q["originality"]["external_corpus"] = "skipped: corpus DB unreadable"
             changed = True
 
             external_fail = score >= SAME_SUBJECT_REJECT

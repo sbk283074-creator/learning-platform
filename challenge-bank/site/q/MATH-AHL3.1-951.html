@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.1-951 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The locus of points whose distance from one fixed point is twice the distance from another, recovered as a sphere by squaring the distance equation and completing the square, with its extreme distances and a cross-section as consequences</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.1-951</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.1-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.1-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">SL 3.1 The distance between two points in three-dimensional coordinate geometry; AHL 3.12 Concept of a vector; position vectors; displacement vectors</span><span class="chip">P1 · Section B</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Calculate</span></div>
+
+<figure><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An oblique view of a sphere with centre on the x axis, with the two fixed points A and B marked on a dashed line through the centre of the sphere."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><circle cx="300" cy="150" r="55" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/><line x1="90" y1="150" x2="380" y2="150" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 3"/><line x1="300" y1="150" x2="356" y2="150" stroke="#1d4ed8" stroke-width="1.4"/><polygon points="356,150 346,145 346,155" fill="#1d4ed8"/><circle cx="100" cy="150" r="4.5" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><circle cx="163" cy="150" r="4.5" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/><text x="100" y="172" text-anchor="middle" font-size="11.5" fill="#0f172a">A (0, 0, 0)</text><text x="163" y="172" text-anchor="middle" font-size="11.5" fill="#b91c1c">B (3, 0, 0)</text><text x="300" y="138" text-anchor="middle" font-size="10.5" fill="#1d4ed8">centre (4, 0, 0)</text><text x="300" y="224" text-anchor="middle" font-size="10.5" fill="#475569">the locus of P with PA = 2PB</text></g></svg><figcaption>An oblique view of the sphere and of the two fixed points A and B. Every point of the sphere is twice as far from A as from B, so A lies outside the sphere and B lies inside it.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The two fixed points are $A(0, 0, 0)$ and $B(3, 0, 0)$. The point $P(x, y, z)$ moves so that its distance from $A$ is twice its distance from $B$:</p>
+<p>$$PA = 2\,PB.$$</p>
+<p>The locus of $P$ is shown in the figure.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the locus of $P$ is the sphere with equation $(x - 4)^2 + y^2 + z^2 = 4$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Determine the coordinates of the two points of the sphere that lie on the line through $A$ and $B$, and verify that each of them satisfies $PA = 2\,PB$.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the least and the greatest distance from the origin to a point of the sphere.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>The point $R(5, t, 0)$ lies on the sphere, where $t &gt; 0$. Calculate $t$, and hence calculate the area of the triangle $ARB$.</p> <em>(Calculate)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>The point $S(4, 2, 0)$ lies on the sphere. Verify by calculation that it satisfies $PA = 2\,PB$.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL3.1-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The two fixed points are $A(0, 0, 0)$ and $B(3, 0, 0)$. The point $P(x, y, z)$ moves so that its distance from $A$ is twice its distance from $B$:
+
+$$PA = 2\,PB.$$
+
+The locus of $P$ is shown in the figure.
+
+(a) Show that the locus of $P$ is the sphere with equation $(x - 4)^2 + y^2 + z^2 = 4$. [4 marks] (Show that)
+(b) Determine the coordinates of the two points of the sphere that lie on the line through $A$ and $B$, and verify that each of them satisfies $PA = 2\,PB$. [3 marks] (Determine)
+(c) Determine the least and the greatest distance from the origin to a point of the sphere. [4 marks] (Determine)
+(d) The point $R(5, t, 0)$ lies on the sphere, where $t &gt; 0$. Calculate $t$, and hence calculate the area of the triangle $ARB$. [3 marks] (Calculate)
+(e) The point $S(4, 2, 0)$ lies on the sphere. Verify by calculation that it satisfies $PA = 2\,PB$. [2 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Squaring the given condition, which is legitimate because both distances are non-negative,</p>
+<p>$$PA^2 = 4\,PB^2 \quad\text{(M1)}.$$</p>
+<p>Now $PA^2 = x^2 + y^2 + z^2$ and $PB^2 = (x - 3)^2 + y^2 + z^2$, so</p>
+<p>$$x^2 + y^2 + z^2 = 4\big((x - 3)^2 + y^2 + z^2\big) \quad\text{(M1)}.$$</p>
+<p>Expanding the right-hand side and collecting everything on one side,</p>
+<p>$$x^2 + y^2 + z^2 = 4x^2 - 24x + 36 + 4y^2 + 4z^2,$$</p>
+<p>$$0 = 3x^2 - 24x + 36 + 3y^2 + 3z^2 \quad\text{(M1)},$$</p>
+<p>and dividing by $3$ and completing the square in $x$,</p>
+<p>$$x^2 - 8x + 12 + y^2 + z^2 = 0, \qquad (x - 4)^2 + y^2 + z^2 = 4 \quad\text{(A1)},$$</p>
+<p>which is the sphere with centre $(4, 0, 0)$ and radius $2$ <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> On the line through $A$ and $B$ we have $y = z = 0$, so the sphere gives $(x - 4)^2 = 4$ <strong>(M1)</strong>, hence $x - 4 = \pm 2$ and the two points are</p>
+<p>$$(2, 0, 0) \quad\text{and}\quad (6, 0, 0) \quad\text{(A1)}.$$</p>
+<p>For $(2, 0, 0)$: $PA = 2$ and $PB = 1$, so $PA = 2\,PB$. For $(6, 0, 0)$: $PA = 6$ and $PB = 3$, so again $PA = 2\,PB$ <strong>(A1)</strong>. The two points sit on opposite sides of $B$, one between $A$ and $B$ and one beyond $B$ <strong>(AG)</strong>.</p>
+<p><strong>Part (c).</strong> The origin is at distance $4$ from the centre of the sphere, and the radius is $2$, so the origin is outside the sphere <strong>(M1)</strong>. The nearest point of the sphere is therefore on the segment from the origin to the centre, at distance $4 - 2 = 2$ <strong>(A1)</strong>, and the farthest is on the same line on the far side, at distance $4 + 2 = 6$ <strong>(A1)</strong>. So the least distance is $2$ and the greatest is $6$ <strong>(AG)</strong>.</p>
+<p><strong>Part (d).</strong> Substituting $x = 5$ and $z = 0$ into the sphere,</p>
+<p>$$(5 - 4)^2 + t^2 = 4, \qquad t^2 = 3 \quad\text{(M1)},$$</p>
+<p>so $t = \sqrt{3}$ since $t &gt; 0$ <strong>(A1)</strong>. The triangle $ARB$ has base $AB = 3$ along the $x$-axis and height $\sqrt{3}$, the perpendicular distance from $R$ to that axis <strong>(M1)</strong>, so</p>
+<p>$$\text{area} = \frac{1}{2} \times 3 \times \sqrt{3} = \frac{3\sqrt{3}}{2} \approx 2.60 \quad\text{(A1)}.$$</p>
+<p><strong>Part (e).</strong> For $S(4, 2, 0)$,</p>
+<p>$$PA = \sqrt{4^2 + 2^2} = \sqrt{20} = 2\sqrt{5} \quad\text{(M1)},$$</p>
+<p>and</p>
+<p>$$PB = \sqrt{(4 - 3)^2 + 2^2} = \sqrt{5} \quad\text{(A1)}.$$</p>
+<p>Since $2\sqrt{5} = 2 \times \sqrt{5}$, the point satisfies $PA = 2\,PB$ <strong>(A1)</strong>, as every point of the sphere must.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for squaring; (M1) for substituting the two distance formulae; (M1) for the collection to $3x^2 - 24x + 36 + 3y^2 + 3z^2 = 0$; (A1) for completing the square; (A1) for the centre and radius. Accept the unscaled form $3(x - 4)^2 + 3y^2 + 3z^2 = 12$. A candidate who cancels a common factor of $x^2 + y^2 + z^2$ before expanding loses the method marks and cannot reach the result.</p>
+<p><strong>(b)</strong> (M1) for setting $y = z = 0$; (A1) for both points; (A1) for both verifications; (AG) for noting the two points lie on opposite sides of $B$. Accept decimals to three significant figures. Follow through from an incorrect sphere in (a) is appropriate.</p>
+<p><strong>(c)</strong> (M1) for the distance from the origin to the centre compared with the radius; (A1) for the least distance $2$; (A1) for the greatest $6$; (AG) for the reasoning that both lie on the line through the origin and the centre.</p>
+<p><strong>(d)</strong> (M1) for $t^2 = 3$; (A1) for $t = \sqrt{3}$; (M1) for identifying the base and the height; (A1) for $3\sqrt{3}/2$ or $2.60$. Accept $1.73$ for $t$ with the area $2.60$.</p>
+<p><strong>(e)</strong> (M1) for $\sqrt{20}$; (A1) for $\sqrt{5}$; (A1) for the conclusion. A candidate who checks only that the point lies on the sphere earns the first two marks only.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The familiar locus question asks for the points equidistant from two fixed points, and the answer is a plane. This item changes the ratio from one to two, and the answer becomes a sphere. The change is small in the statement and large in the geometry, and the reason is visible in the algebra: with ratio one the $x^2 + y^2 + z^2$ terms cancel exactly and the $x$ terms survive alone, giving a linear equation; with ratio two they do not cancel, and what survives is a quadratic with equal coefficients on $y^2$ and $z^2$, which is the signature of a sphere.</p>
+<p>The centre of that sphere is the result candidates distrust. It sits at $(4, 0, 0)$, which is outside the segment $AB$ and indeed outside the interval between the two points. The check that makes it believable is part (b): the two points where the sphere meets the line $AB$ are at $x = 2$ and $x = 6$, one between $A$ and $B$ and one beyond $B$, and both satisfy the ratio. A sphere through two points of a line, with its centre on that line outside the segment between them, is exactly what a ratio greater than one produces.</p>
+<p>Part (c) is a question about distances rather than about the equation, and the efficient route is geometric: the origin is $4$ units from the centre and the radius is $2$, so the extreme distances are $4 - 2$ and $4 + 2$. The trap is to answer $2$ and $6$ by substituting $y = z = 0$ into the sphere and taking the two $x$-values, which happens to give the same numbers here and is not the same reasoning. The two routes agree because the origin, the centre and both extreme points are collinear, which is a property of this configuration and not of spheres in general.</p>
+<p>Part (e) is the item's own consistency check. The point $S(4, 2, 0)$ was constructed to lie on the sphere, and verifying that it satisfies the original ratio $PA = 2\,PB$ confirms that squaring in part (a) introduced no extraneous points. That matters: squaring an equation can add solutions, and here it does not, because both sides of $PA = 2\,PB$ are non-negative and the squared equation is equivalent to the original.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — The locus of points whose distance from one fixed point is twice the distance from another, recovered as a sphere by squaring the distance equation and completing the square, with its extreme distances and a cross-section as consequences</dd></div>
+  <div><dt>Challenge lever</dt><dd>The set of points with a fixed ratio of distances to two fixed points is a sphere, but the familiar case of ratio one is a plane, and the plane intuition is the first thing a candidate reaches for. Squaring the distance equation and completing the square is the only route, and it produces a sphere whose centre lies outside the segment joining the two fixed points, which is the result candidates find hardest to believe.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 3.1 The distance between two points in three-dimensional coordinate geometry; AHL 3.12 Concept of a vector; position vectors; displacement vectors</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The two fixed points are placed on the x axis with a separation of three so that the completed square has integer centre and radius, and the point R is placed at x equals five so that its off-axis coordinate is the square root of three.</dd></div>
+  <div><dt>Verification</dt><dd>every claimed point is substituted into both the sphere and the original ratio condition, the extreme distances are checked against the centre and radius, and the area is checked against base times height</dd></div>
+  <div><dt>Nearest bank match</dt><dd>AI-MATH-T3-CHL-02 (similarity 0.012)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.1-001 (similarity 0.021)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-E.5-902 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The Coulomb barrier between two light nuclei compared with the mean thermal energy in a stellar core, and why the naive estimate of the required temperature exceeds the actual core temperature by two orders of magnitude</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-E.5-902</p>
+<button type="button" class="q-done-page" data-qid="PHYS-E.5-902" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-E.5-902">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme E: Nuclear and quantum physics</span><span class="chip chip-key">E.5 Fusion and stars (the Coulomb barrier, the conditions for fusion, and the temperatures reached in stellar cores)</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Estimate</span><span class="chip">Determine</span><span class="chip">Compare</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Electrostatic potential energy in MeV against separation in femtometres. The curve falls steeply from a large value at small separation towards zero. A horizontal dashed line marks the mean thermal energy of a proton in the core of the Sun, about 0.0013 MeV, far below the barrier height."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="48" y1="212" x2="422" y2="212" stroke="#1e293b" stroke-width="1.4"/><line x1="48" y1="212" x2="48" y2="48" stroke="#1e293b" stroke-width="1.4"/><polyline points="48.0,-216.4 50.8,-145.0 53.5,-94.0 56.3,-55.7 59.1,-26.0 61.9,-2.2 64.6,17.3 67.4,33.5 70.2,47.2 72.9,59.0 75.7,69.2 78.5,78.1 81.2,86.0 84.0,93.0 86.8,99.3 89.6,104.9 92.3,110.0 95.1,114.6 97.9,118.9 100.6,122.8 103.4,126.3 106.2,129.6 108.9,132.7 111.7,135.5 114.5,138.1 117.3,140.6 120.0,142.9 122.8,145.1 125.6,147.1 128.3,149.0 131.1,150.8 133.9,152.5 136.7,154.1 139.4,155.6 142.2,157.1 145.0,158.5 147.7,159.8 150.5,161.0 153.3,162.2 156.0,163.3 158.8,164.4 161.6,165.4 164.4,166.4 167.1,167.4 169.9,168.3 172.7,169.2 175.4,170.0 178.2,170.8 181.0,171.6 183.7,172.3 186.5,173.1 189.3,173.8 192.1,174.4 194.8,175.1 197.6,175.7 200.4,176.3 203.1,176.9 205.9,177.5 208.7,178.0 211.5,178.5 214.2,179.0 217.0,179.5 219.8,180.0 222.5,180.5 225.3,181.0 228.1,181.4 230.8,181.8 233.6,182.3 236.4,182.7 239.2,183.1 241.9,183.4 244.7,183.8 247.5,184.2 250.2,184.5 253.0,184.9 255.8,185.2 258.5,185.6 261.3,185.9 264.1,186.2 266.9,186.5 269.6,186.8 272.4,187.1 275.2,187.4 277.9,187.7 280.7,187.9 283.5,188.2 286.3,188.5 289.0,188.7 291.8,189.0 294.6,189.2 297.3,189.5 300.1,189.7 302.9,189.9 305.6,190.1 308.4,190.4 311.2,190.6 314.0,190.8 316.7,191.0 319.5,191.2 322.3,191.4 325.0,191.6 327.8,191.8 330.6,192.0 333.3,192.2 336.1,192.3 338.9,192.5 341.7,192.7 344.4,192.9 347.2,193.0 350.0,193.2 352.7,193.4 355.5,193.5 358.3,193.7 361.1,193.8 363.8,194.0 366.6,194.2 369.4,194.3 372.1,194.4 374.9,194.6 377.7,194.7 380.4,194.9 383.2,195.0 386.0,195.1 388.8,195.3 391.5,195.4 394.3,195.5 397.1,195.6 399.8,195.8 402.6,195.9 405.4,196.0 408.1,196.1 410.9,196.3 413.7,196.4 416.5,196.5 419.2,196.6 422.0,196.7 424.8,196.8 427.5,196.9 430.3,197.0 433.1,197.1 435.9,197.2" fill="none" stroke="#2563eb" stroke-width="1.8"/><line x1="48" y1="141.163" x2="422" y2="141.163" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="48" y1="211.808" x2="422" y2="211.808" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="117.919" y1="212" x2="117.919" y2="141.163" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/><circle cx="117.919" cy="141.163" r="4.2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="125.919" y="133.163" text-anchor="start" font-size="10" fill="#b91c1c">barrier $0.48$ MeV at contact</text><text x="416.459" y="203.808" text-anchor="end" font-size="10" fill="#15803d">Sun core mean $0.0013$ MeV</text><text x="89.5556" y="228" text-anchor="middle" font-size="10" fill="#334155">2</text><text x="144.963" y="228" text-anchor="middle" font-size="10" fill="#334155">4</text><text x="200.37" y="228" text-anchor="middle" font-size="10" fill="#334155">6</text><text x="255.778" y="228" text-anchor="middle" font-size="10" fill="#334155">8</text><text x="311.185" y="228" text-anchor="middle" font-size="10" fill="#334155">10</text><text x="366.593" y="228" text-anchor="middle" font-size="10" fill="#334155">12</text><text x="422" y="228" text-anchor="middle" font-size="10" fill="#334155">14</text><text x="40" y="216" text-anchor="end" font-size="10" fill="#334155">0.00</text><text x="40" y="176.952" text-anchor="end" font-size="10" fill="#334155">0.25</text><text x="40" y="137.905" text-anchor="end" font-size="10" fill="#334155">0.50</text><text x="40" y="98.8571" text-anchor="end" font-size="10" fill="#334155">0.75</text><text x="40" y="59.8095" text-anchor="end" font-size="10" fill="#334155">1.00</text><text x="438" y="216" text-anchor="middle" font-size="11" fill="#334155">r (fm)</text><text x="48" y="30" text-anchor="start" font-size="10.5" fill="#334155">potential energy (MeV)</text></g></svg><figcaption>The electrostatic potential energy of two deuterons against their separation. The barrier at contact is about $0.48$ MeV, roughly $370$ times the mean thermal energy of a particle in the core of the Sun.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Deuterium fusion begins when two deuterons ${}^{2}_{1}\text{H}$ are close enough for the strong nuclear force to act. A useful model of the nuclear radius is</p>
+<p>$$R = r_0 A^{1/3}$$</p>
+<p>with $r_0 = 1.2\,\text{fm}$ and $A$ the mass number, so a deuteron of mass number $2$ has $R = 1.51\,\text{fm}$. Two nuclei are in contact when their surfaces touch, that is when their centres are $2R$ apart.</p>
+<p>The electrostatic potential energy of two charges $e$ a distance $r$ apart is $U = e^2/(4\pi\varepsilon_0 r)$, and the constant $e^2/4\pi\varepsilon_0 = 1.44\,\text{MeV fm}$. The mean translational kinetic energy of a particle at temperature $T$ is $\frac{3}{2}kT$ with $k = 8.62\times10^{-11}\,\text{MeV K}^{-1}$. The figure shows the barrier and, for scale, the mean thermal energy in the core of the Sun.</p>
+<p>The measured temperature of the core of the Sun is $1.5\times10^{7}\,\text{K}$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Estimate the height of the Coulomb barrier, in MeV, for two deuterons in contact.</p> <em>(Estimate)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the temperature at which the mean translational kinetic energy of a particle equals the barrier height, and compare it with the temperature of the core of the Sun.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>A candidate uses $r = R$ rather than $r = 2R$ in the potential-energy expression and obtains a barrier twice as high. Explain which value is correct for nuclei in contact, and state the effect of the error on the temperature obtained.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>The estimate in (b) exceeds the actual core temperature by a factor of about $250$. Explain two separate reasons why fusion nevertheless proceeds at the Sun's core temperature.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Explain why the mean kinetic energy is the wrong quantity to compare with the barrier height, and state which feature of the energy distribution of the particles is relevant.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-E.5-902">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Deuterium fusion begins when two deuterons ${}^{2}_{1}\text{H}$ are close enough for the strong nuclear force to act. A useful model of the nuclear radius is
+
+$$R = r_0 A^{1/3}$$
+
+with $r_0 = 1.2\,\text{fm}$ and $A$ the mass number, so a deuteron of mass number $2$ has $R = 1.51\,\text{fm}$. Two nuclei are in contact when their surfaces touch, that is when their centres are $2R$ apart.
+
+The electrostatic potential energy of two charges $e$ a distance $r$ apart is $U = e^2/(4\pi\varepsilon_0 r)$, and the constant $e^2/4\pi\varepsilon_0 = 1.44\,\text{MeV fm}$. The mean translational kinetic energy of a particle at temperature $T$ is $\frac{3}{2}kT$ with $k = 8.62\times10^{-11}\,\text{MeV K}^{-1}$. The figure shows the barrier and, for scale, the mean thermal energy in the core of the Sun.
+
+The measured temperature of the core of the Sun is $1.5\times10^{7}\,\text{K}$.
+
+(a) Estimate the height of the Coulomb barrier, in MeV, for two deuterons in contact. [3 marks] (Estimate)
+(b) Determine the temperature at which the mean translational kinetic energy of a particle equals the barrier height, and compare it with the temperature of the core of the Sun. [4 marks] (Determine)
+(c) A candidate uses $r = R$ rather than $r = 2R$ in the potential-energy expression and obtains a barrier twice as high. Explain which value is correct for nuclei in contact, and state the effect of the error on the temperature obtained. [3 marks] (Explain)
+(d) The estimate in (b) exceeds the actual core temperature by a factor of about $250$. Explain two separate reasons why fusion nevertheless proceeds at the Sun&#x27;s core temperature. [3 marks] (Explain)
+(e) Explain why the mean kinetic energy is the wrong quantity to compare with the barrier height, and state which feature of the energy distribution of the particles is relevant. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Contact separation $r = 2R = 2 \times 1.51 = 3.02\,\text{fm}$ <strong>(M1)</strong>, so</p>
+<p>$$U = \frac{1.44}{3.02} = 0.476\,\text{MeV} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (b).</strong> Setting $\frac{3}{2}kT = 0.476$ MeV,</p>
+<p>$$T = \frac{0.476}{1.5 \times 8.62\times10^{-11}} = 3.68\times10^{9}\,\text{K} \quad\text{(M1)(A1)}.$$</p>
+<p>The ratio to the solar core temperature is</p>
+<p>$$\frac{3.68\times10^{9}}{1.5\times10^{7}} = 245 \quad\text{(A1)}.$$</p>
+<p><strong>Part (c).</strong> The correct separation is the distance between centres, which for two touching spheres of radius $R$ is $2R$ and not $R$ <strong>(M1)</strong>. Using $r = R$ doubles the barrier to $0.952$ MeV <strong>(A1)</strong> and therefore doubles the estimated temperature to $7.4\times10^{9}$ K, compounding the error rather than correcting it <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> First, the energies are distributed: the Maxwell-Boltzmann distribution has a high-energy tail, and the reaction rate is dominated by the rare deuterons whose kinetic energy is far above the mean <strong>(M1)</strong>. Second, the particles need not go over the barrier at all; quantum tunnelling lets them through it, and the tunnelling probability rises steeply with energy, so the rate is weighted towards energies that are high but not equal to the barrier <strong>(M1)</strong>. The two effects combine into the Gamow peak, which sits far below the barrier height and far above the mean <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> The mean describes the centre of a distribution and says nothing about its tail, and the reaction rate is an average over particles weighted by both the number of them and the tunnelling probability, not an average over energies <strong>(M1)</strong>. The relevant feature is the exponential tail of the Maxwell-Boltzmann distribution, $\exp(-E/kT)$, multiplied by the tunnelling factor, which rises with $E$ <strong>(A1)</strong>. Their product has a maximum at an energy well below the barrier <strong>(A1)</strong>.</p>
+<p>It is worth adding that the naive estimate is not useless, it is a bound. It establishes that no particle climbs the barrier, which rules out the classical picture, and it does so without any knowledge of the tunnelling probability. The reason the Sun works is not that the estimate is slightly wrong but that it answers a different question: the estimate asks what a typical particle can do, and the reaction asks what the most favourable particle in the whole distribution can do, weighted by how favourable it is. Those are different questions, and the second one has an answer many orders of magnitude larger than the first.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $r = 2R = 3.02$ fm; (M1) for the substitution; (A1) for $0.476$ MeV. Accept $0.48$ MeV. A candidate who uses $r = R$ gets $0.95$ MeV and loses the first mark only, with the second and third retained if the arithmetic is right.</p>
+<p><strong>(b)</strong> (M1) for setting $\frac{3}{2}kT$ equal to the barrier; (A1) for $3.7\times10^{9}$ K; (A1) for the ratio of about $250$. Accept $245$ or $2.5\times10^{2}$. Condone a candidate who compares energies rather than temperatures, provided the ratio is stated.</p>
+<p><strong>(c)</strong> One mark for the centre-to-centre distance $2R$, one for the doubled barrier $0.95$ MeV, one for stating that the temperature also doubles. Do not award the final mark to a candidate who says only that the answer is wrong.</p>
+<p><strong>(d)</strong> One mark for the high-energy tail of the distribution, one for quantum tunnelling through the barrier, one for the combination into the Gamow peak or for noting that the rate is weighted towards energies below the barrier. A candidate who mentions only the tail, or only tunnelling, earns two of the three marks at most, because the question asks for two reasons.</p>
+<p><strong>(e)</strong> One mark for the mean being the wrong statistic, one for the exponential tail, one for the product with the tunnelling factor having a maximum below the barrier. Accept an answer that names the Gamow peak here.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The Coulomb barrier is a genuine obstacle and the arithmetic that measures it is not in dispute. Two deuterons in contact have their centres $3.02$ fm apart, and the electrostatic potential energy at that separation is $1.44/3.02 = 0.476$ MeV. The strong force acts only over about a femtometre, so the deuterons must arrive at that separation with enough energy to climb the repulsive potential, or tunnel through it.</p>
+<p>The naive comparison then fails badly. Equating the mean thermal energy $\frac{3}{2}kT$ with the barrier gives a temperature of $3.7 \times 10^{9}$ K, whereas the core of the Sun sits at $1.5 \times 10^{7}$ K, a factor of about $250$ cooler. The mean kinetic energy there is $1.3$ keV, which is $1/370$ of the barrier. Taken at face value this says the Sun cannot fuse hydrogen, which is false, so at least one of the steps must be misused.</p>
+<p>Two things rescue the estimate. The first is the shape of the energy distribution. The Maxwell-Boltzmann distribution falls exponentially but never reaches zero, so a small fraction of particles always carries an energy many times the mean. The second is that going over the barrier is not required. Quantum tunnelling gives a finite probability of crossing a barrier that is classically forbidden, and that probability increases very steeply with energy. The fusion rate is proportional to the product of the two: the number of particles at energy $E$ times the probability that they tunnel. The first factor falls with $E$ and the second rises, so the product peaks at an energy well below the barrier height and well above the mean. That peak is the Gamow peak, and it is the energy at which essentially all stellar fusion happens.</p>
+<p>The comparison with the mean is therefore not merely imprecise, it answers the wrong question. A reaction rate is not determined by the typical particle but by the rare favourable one, weighted by how favourable it is. This is a recurring structure in physics: activation energies, tunnelling rates and escape probabilities all depend on the tail of a distribution rather than on its centre, and an estimate built from the mean will routinely be wrong by orders of magnitude without any arithmetic error at all.</p>
+<p>The estimate is therefore best read as a bound rather than as a prediction. It says that fusion cannot proceed by particles climbing the barrier, which is true, and it rules out the classical picture without ruling out the reaction. The two effects that replace it are not small corrections to the arithmetic: the high-energy tail supplies particles far above the mean, tunnelling lets them through without reaching the barrier height at all, and the product of the two peaks at an energy of roughly a tenth of the barrier. That is why a star whose core sits two and a half orders of magnitude below the naive ignition temperature is nevertheless the brightest object in its neighbourhood, and why the same reasoning sets the minimum mass a body must have before it can fuse hydrogen at all.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme E: Nuclear and quantum physics — The Coulomb barrier between two light nuclei compared with the mean thermal energy in a stellar core, and why the naive estimate of the required temperature exceeds the actual core temperature by two orders of magnitude</dd></div>
+  <div><dt>Challenge lever</dt><dd>The estimate is a two-line calculation that produces an answer wrong by a factor of about $250$, and the reason is not arithmetic. The barrier is real and the mean thermal energy in the Sun&#x27;s core really is far below it, so a candidate who finishes the calculation and stops will conclude that the Sun cannot be fusing hydrogen at all. The item forces the candidate to confront that conclusion, to check the geometric factor that the naive route often gets wrong, and to name the two effects that close the gap.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>E.5 Fusion and stars (the Coulomb barrier, the conditions for fusion, and the temperatures reached in stellar cores)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The barrier estimate is standard stellar physics; the item is built around the failure of the mean-energy comparison and the geometry trap in part (c).</dd></div>
+  <div><dt>Verification</dt><dd>barrier from the stated constant and geometry; temperatures from the stated Boltzmann constant; cross-checked against the solar core value</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P3_2012May_TZ1_OPT_J_q04 (similarity 0.006)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-E.1-301 (similarity 0.012)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

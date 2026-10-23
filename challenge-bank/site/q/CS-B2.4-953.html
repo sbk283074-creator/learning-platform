@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-B2.4-953 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Insertion sort traced and counted, selection sort&#x27;s comparison count shown to be independent of the input, and binary search run on an absent key</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-B2.4-953</p>
+<button type="button" class="q-done-page" data-qid="CS-B2.4-953" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-B2.4-953">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: Computational thinking and problem-solving</span><span class="chip chip-key">B2.4 Programming algorithms: linear search, binary search, bubble sort, selection sort and insertion sort</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">pseudocode</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three rows of seven boxes holding the sorted array one three five seven nine twelve fourteen. In the first row the middle box holding seven is outlined, in the second row the box holding twelve is outlined and the boxes to its left are shaded out, and in the third row the box holding nine is outlined. The shaded region shrinks from both sides as the search proceeds."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="22" text-anchor="middle" font-size="12" fill="#1e293b">binary search for 8 in a 7-element array</text><text x="63" y="46" text-anchor="start" font-size="10.5" fill="#475569">lo 0, hi 6, mid 3, value 7</text><rect x="63" y="52" width="44" height="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="85" y="74" text-anchor="middle" font-size="12" fill="#0f172a">1</text><rect x="113" y="52" width="44" height="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="135" y="74" text-anchor="middle" font-size="12" fill="#0f172a">3</text><rect x="163" y="52" width="44" height="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="185" y="74" text-anchor="middle" font-size="12" fill="#0f172a">5</text><rect x="213" y="52" width="44" height="34" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" rx="2"/><text x="235" y="74" text-anchor="middle" font-size="12" fill="#0f172a">7</text><rect x="263" y="52" width="44" height="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="285" y="74" text-anchor="middle" font-size="12" fill="#0f172a">9</text><rect x="313" y="52" width="44" height="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="335" y="74" text-anchor="middle" font-size="12" fill="#0f172a">12</text><rect x="363" y="52" width="44" height="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="385" y="74" text-anchor="middle" font-size="12" fill="#0f172a">14</text><text x="63" y="106" text-anchor="start" font-size="10.5" fill="#475569">lo 4, hi 6, mid 5, value 12</text><rect x="63" y="112" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="85" y="134" text-anchor="middle" font-size="12" fill="#0f172a">1</text><rect x="113" y="112" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="135" y="134" text-anchor="middle" font-size="12" fill="#0f172a">3</text><rect x="163" y="112" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="185" y="134" text-anchor="middle" font-size="12" fill="#0f172a">5</text><rect x="213" y="112" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="235" y="134" text-anchor="middle" font-size="12" fill="#0f172a">7</text><rect x="263" y="112" width="44" height="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="285" y="134" text-anchor="middle" font-size="12" fill="#0f172a">9</text><rect x="313" y="112" width="44" height="34" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" rx="2"/><text x="335" y="134" text-anchor="middle" font-size="12" fill="#0f172a">12</text><rect x="363" y="112" width="44" height="34" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="385" y="134" text-anchor="middle" font-size="12" fill="#0f172a">14</text><text x="63" y="166" text-anchor="start" font-size="10.5" fill="#475569">lo 4, hi 4, mid 4, value 9</text><rect x="63" y="172" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="85" y="194" text-anchor="middle" font-size="12" fill="#0f172a">1</text><rect x="113" y="172" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="135" y="194" text-anchor="middle" font-size="12" fill="#0f172a">3</text><rect x="163" y="172" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="185" y="194" text-anchor="middle" font-size="12" fill="#0f172a">5</text><rect x="213" y="172" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="235" y="194" text-anchor="middle" font-size="12" fill="#0f172a">7</text><rect x="263" y="172" width="44" height="34" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" rx="2"/><text x="285" y="194" text-anchor="middle" font-size="12" fill="#0f172a">9</text><rect x="313" y="172" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="335" y="194" text-anchor="middle" font-size="12" fill="#0f172a">12</text><rect x="363" y="172" width="44" height="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" rx="2"/><text x="385" y="194" text-anchor="middle" font-size="12" fill="#0f172a">14</text><text x="235" y="232" text-anchor="middle" font-size="10" fill="#475569">lo becomes 5 and hi becomes 4, so the interval is empty and the search fails after three comparisons</text></g></svg><figcaption>Binary search for a value that is not in the array. Each comparison eliminates half of the remaining interval, and the search ends when the low index passes the high index rather than when a match is found.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>An array $A$ holds the seven integers</p>
+<p>$$12, \; 5, \; 9, \; 3, \; 7, \; 14, \; 1$$</p>
+<p>in that order, indexed from $0$ to $6$.</p>
+<p>Insertion sort builds a sorted prefix by repeatedly taking the next element and inserting it into its correct position among the elements already sorted, counting one comparison each time the key is compared with an element of the prefix and one shift each time an element is moved one place to the right. Selection sort repeatedly finds the minimum of the unsorted suffix and swaps it into place, comparing every element of the suffix with the current minimum. Binary search maintains a low index and a high index, compares the key with the element at the midpoint, and discards half of the remaining interval.</p>
+<p>After sorting, the array is $1, 3, 5, 7, 9, 12, 14$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the contents of the array after each pass of insertion sort on the given array.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Show that insertion sort makes $16$ comparisons and $13$ shifts on this array, and that selection sort on the same array makes exactly $21$ comparisons, giving the array after each pass of selection sort.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Use binary search to look for the value $8$ in the sorted array, stating the number of comparisons made and the final values of the low and high indices.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>State the maximum number of comparisons binary search needs on an array of $1000$ elements, and explain why that figure is a worst case rather than an average.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Explain why binary search cannot be applied to a sorted singly linked list, and state which of insertion sort and selection sort is stable, justifying your answer with an example.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="CS-B2.4-953">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>An array $A$ holds the seven integers
+
+$$12, \; 5, \; 9, \; 3, \; 7, \; 14, \; 1$$
+
+in that order, indexed from $0$ to $6$.
+
+Insertion sort builds a sorted prefix by repeatedly taking the next element and inserting it into its correct position among the elements already sorted, counting one comparison each time the key is compared with an element of the prefix and one shift each time an element is moved one place to the right. Selection sort repeatedly finds the minimum of the unsorted suffix and swaps it into place, comparing every element of the suffix with the current minimum. Binary search maintains a low index and a high index, compares the key with the element at the midpoint, and discards half of the remaining interval.
+
+After sorting, the array is $1, 3, 5, 7, 9, 12, 14$.
+
+(a) Determine the contents of the array after each pass of insertion sort on the given array. [3 marks] (Determine)
+(b) Show that insertion sort makes $16$ comparisons and $13$ shifts on this array, and that selection sort on the same array makes exactly $21$ comparisons, giving the array after each pass of selection sort. [4 marks] (Show that)
+(c) Use binary search to look for the value $8$ in the sorted array, stating the number of comparisons made and the final values of the low and high indices. [3 marks] (Determine)
+(d) State the maximum number of comparisons binary search needs on an array of $1000$ elements, and explain why that figure is a worst case rather than an average. [3 marks] (Explain)
+(e) Explain why binary search cannot be applied to a sorted singly linked list, and state which of insertion sort and selection sort is stable, justifying your answer with an example. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The sorted prefix grows one element at a time:</p>
+<p>start: $[12, 5, 9, 3, 7, 14, 1]$</p>
+<p>insert $5$: $[5, 12, 9, 3, 7, 14, 1]$</p>
+<p>insert $9$: $[5, 9, 12, 3, 7, 14, 1]$</p>
+<p>insert $3$: $[3, 5, 9, 12, 7, 14, 1]$</p>
+<p>insert $7$: $[3, 5, 7, 9, 12, 14, 1]$</p>
+<p>insert $14$: $[3, 5, 7, 9, 12, 14, 1]$ (no change)</p>
+<p>insert $1$: $[1, 3, 5, 7, 9, 12, 14]$ <strong>(M1)(A1)</strong></p>
+<p><strong>Part (b).</strong> The comparison and shift counts per pass are:</p>
+<p>$$1, 2, 3, 3, 1, 6 \quad\text{comparisons, summing to } 16,$$</p>
+<p>$$1, 1, 3, 2, 0, 6 \quad\text{shifts, summing to } 13.$$</p>
+<p>The $6$ in the last pass arises because $1$ is smaller than every element of the prefix, so it travels to the front <strong>(M1)(A1)</strong>.</p>
+<p>Selection sort compares the running minimum with each remaining element, so the counts per pass are $6, 5, 4, 3, 2, 1$, summing to $21$ <strong>(M1)</strong>. The arrays after each pass are:</p>
+<p>$[1, 5, 9, 3, 7, 14, 12]$, $[1, 3, 9, 5, 7, 14, 12]$, $[1, 3, 5, 9, 7, 14, 12]$, $[1, 3, 5, 7, 9, 14, 12]$, $[1, 3, 5, 7, 9, 14, 12]$ (no change, the minimum is already in place), then $[1, 3, 5, 7, 9, 12, 14]$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> The interval starts as $[0, 6]$:</p>
+<p>$\mathrm{mid} = 3$, $A[3] = 7 &lt; 8$, so the interval becomes $[4, 6]$ <strong>(M1)</strong>;</p>
+<p>$\mathrm{mid} = 5$, $A[5] = 12 &gt; 8$, so the interval becomes $[4, 4]$ <strong>(M1)</strong>;</p>
+<p>$\mathrm{mid} = 4$, $A[4] = 9 &gt; 8$, so the interval becomes $[4, 3]$ <strong>(A1)</strong>.</p>
+<p>The low index now exceeds the high index, so the interval is empty and $8$ is not in the array <strong>(A1)</strong>. The search made $3$ comparisons and ended with $\mathrm{lo} = 4$ and $\mathrm{hi} = 3$.</p>
+<p><strong>Part (d).</strong> The maximum is $10$ <strong>(A1)</strong>. Each comparison discards half of the remaining interval, so after $k$ comparisons at most $2^k$ positions can still be distinguished; $2^9 = 512 &lt; 1000$, so $9$ comparisons cannot always suffice, while $2^{10} = 1024 \geq 1000$ shows that $10$ always do <strong>(A1)</strong>. The figure is a worst case because it is the length of the longest root-to-leaf path in the implicit decision tree, attained only when the key is absent or sits at the end of a chain of halvings <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> Binary search requires random access: it computes a midpoint by index and jumps to it, and in a singly linked list reaching index $i$ from the head takes $i$ steps, so each probe costs $O(n)$ and the total cost is $O(n)$, destroying the $O(\log n)$ behaviour that is the whole reason for using the method <strong>(A1)</strong>.</p>
+<p>Insertion sort is stable <strong>(A1)</strong>. Its inner loop stops at the first element that is not greater than the key, so equal elements are never swapped past one another and their relative order is preserved. Selection sort is not stable in general <strong>(A1)</strong>: on the array $[5a, 5b, 2]$ the minimum is $2$, which is swapped with position $0$ to give $[2, 5b, 5a]$, and the two equal keys have changed places.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the first two or three passes; (A1) for the complete sequence of seven arrays. Accept the passes shown as a table. A candidate who gives only the final array earns the method mark at most.</p>
+<p><strong>(b)</strong> (M1) for the comparison sequence $1, 2, 3, 3, 1, 6$; (A1) for $16$ and $13$; (M1) for the selection sort comparison sequence $6, 5, 4, 3, 2, 1$; (A1) for $21$ and the six arrays. Accept a candidate who counts the selection sort comparisons as $n(n-1)/2 = 21$ without listing the passes, provided the formula is stated.</p>
+<p><strong>(c)</strong> (M1) for the first midpoint and the resulting interval; (M1) for the second; (A1) for the third interval $[4, 3]$; (A1) for the conclusion that the key is absent, with $\mathrm{lo} = 4$ and $\mathrm{hi} = 3$. A candidate who reports $3$ comparisons but claims the search found $8$ loses the final mark.</p>
+<p><strong>(d)</strong> (A1) for $10$; (A1) for the halving argument with $2^9 &lt; 1000 \leq 2^{10}$; (A1) for the statement that this is a worst case tied to the depth of the decision tree. Accept $\lceil \log_2 1001 \rceil = 10$.</p>
+<p><strong>(e)</strong> (A1) for the random-access argument with the cost of reaching a midpoint in a linked list; (A1) for naming insertion sort as stable; (A1) for the selection sort counterexample. Accept any pair of equal keys, and accept the counterexample given as a sequence of arrays.</p>
+<p>Throughout, accept the arrays written with square brackets or as a list, and accept the counts given per pass or only as totals provided the totals are right.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The two sorting algorithms differ in what they spend. Insertion sort spends comparisons and shifts in proportion to how far each element has to travel, so its cost is driven by the number of inversions in the input: here the array has sixteen inversions, and the algorithm makes sixteen comparisons and thirteen shifts, the two numbers differing only because the final element stops the inner loop without shifting. Selection sort spends comparisons in proportion to the size of the array and nothing else: it scans the whole unsorted suffix on every pass, so the count is $6 + 5 + 4 + 3 + 2 + 1 = 21$ on this input, on a sorted input, and on a reverse-sorted input alike.</p>
+<p>That asymmetry is the reason both algorithms survive in the syllabus. Selection sort's comparison count is predictable, which makes it a poor choice for large arrays but a useful one when the cost of a swap is negligible and the cost of a comparison is not, because it performs at most $n - 1$ swaps however disordered the input. Insertion sort is adaptive: on an already sorted array it makes $n - 1 = 6$ comparisons and no shifts at all, which is optimal, and on a reverse-sorted array it makes the full $21$. So neither algorithm dominates the other, and the choice depends on what is known about the input.</p>
+<p>The binary search in part (c) is deliberately run on a key that is absent, because that is the case that shows how the search terminates. When the key is present the loop ends on a match; when it is absent the interval shrinks until the low index passes the high index, and the exit condition is $\mathrm{lo} &gt; \mathrm{hi}$ rather than a comparison. The final state, $\mathrm{lo} = 4$ and $\mathrm{hi} = 3$, carries information: it says that $8$ would belong between positions $3$ and $4$ if it were inserted, which is exactly the insertion point a sorted-container implementation needs. That is why real libraries expose a lower-bound search rather than a boolean contains.</p>
+<p>Part (d) is the standard worst-case analysis, and the number $10$ comes from $2^{10} = 1024$ being the first power of two at or above $1001$. The reason the bound is on the worst case and not on the average is structural: the implicit decision tree has one internal node per possible comparison, its depth is at most $\lceil \log_2(n+1) \rceil$, and a search terminates at a leaf. The average number of comparisons for a successful search is lower, close to $\log_2 n - 1$, because roughly half the keys sit in the bottom two levels of the tree.</p>
+<p>Part (e) collects two facts that are usually taught separately and belong together, because both are about what an algorithm assumes about its data structure. Binary search assumes that reaching an arbitrary index is cheap, which is true of an array and false of a linked list; the fix, if a sorted linked list is what you have, is either to copy it into an array first or to walk it linearly. Stability is the other assumption, and it matters whenever the sort key is not the whole record: a stable sort preserves the order established by an earlier pass, which is what makes it possible to sort by several keys in sequence. Insertion sort is stable because its inner loop halts on equality; selection sort is not, because its swap can carry an element across an equal one that sits earlier in the array.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: Computational thinking and problem-solving — Insertion sort traced and counted, selection sort&#x27;s comparison count shown to be independent of the input, and binary search run on an absent key</dd></div>
+  <div><dt>Challenge lever</dt><dd>The two sorts are compared by their comparison counts, and the count that looks larger is the one that is fixed. Insertion sort makes sixteen comparisons here and selection sort makes twenty-one, but selection sort makes twenty-one on every input of this size while insertion sort&#x27;s count ranges from six to twenty-one. Part (c) then runs binary search on a key that is absent, which is the only case in which the search terminates with the low index above the high index rather than on a match.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B2.4 Programming algorithms: linear search, binary search, bubble sort, selection sort and insertion sort</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The array is chosen so that insertion sort makes sixteen comparisons and thirteen shifts and selection sort twenty-one, and so that the binary search for an absent key terminates in exactly three comparisons.</dd></div>
+  <div><dt>Verification</dt><dd>every count obtained by tracing the algorithms step by step on the given array; the binary search bound checked against the powers of two</dd></div>
+  <div><dt>Nearest bank match</dt><dd>SPEC2014-CS-HL-P1-Q8 (similarity 0.008)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B2.4-001 (similarity 0.002)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

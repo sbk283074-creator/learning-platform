@@ -661,10 +661,14 @@ _N_LATEX = re.compile(r"\\+(nu|ne|neg|nabla|notin|newline|nleq|ngeq|neq|nplus"
                       r"|nmid|nprec|nsucc|nrightarrow)\b")
 _BREAK = re.compile(r"\\+n")
 # Several authoring waves wrote LaTeX with doubled backslashes, which MathJax
-# reads as a line break followed by the command name.  A run of two or more
-# backslashes immediately before a letter is always a command, never a genuine
-# line break (those are followed by whitespace), so it collapses to one.
-_TEX_RUN = re.compile(r"\\{2,}(?=[A-Za-z])")
+# reads as a line break followed by the command name.  Every run of two or more
+# backslashes collapses to one -- but only outside a LaTeX environment, because
+# inside pmatrix, cases, aligned and the rest a doubled backslash is the row
+# separator and must survive untouched.
+_TEX_RUN = re.compile(r"\\{2,}")
+# The environments that use \\ as a row break. Their bodies are parked whole
+# before the collapse runs and put back afterwards.
+_TEX_ENV = re.compile(r"\\begin\{[A-Za-z*]+\}.*?\\end\{[A-Za-z*]+\}", re.S)
 
 
 def _real_breaks(text):
@@ -676,6 +680,12 @@ def _real_breaks(text):
         parked.append("\\" + m.group(0).lstrip("\\"))
         return "\x00%d\x00" % (len(parked) - 1)
 
+    def park_env(m):
+        # restored verbatim: a doubled backslash here is a row break
+        parked.append(m.group(0))
+        return "\x00%d\x00" % (len(parked) - 1)
+
+    s = _TEX_ENV.sub(park_env, s)
     s = _N_LATEX.sub(park, s)
     s = _TEX_RUN.sub(lambda m: "\\", s)
     s = _BREAK.sub("\n", s)

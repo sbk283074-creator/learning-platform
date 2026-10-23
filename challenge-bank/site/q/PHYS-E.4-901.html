@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-E.4-901 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Reading the energy released by a fission reaction off the binding-energy-per-nucleon curve, and carrying that energy through to a fuel consumption rate</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-E.4-901</p>
+<button type="button" class="q-done-page" data-qid="PHYS-E.4-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-E.4-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme E: Nuclear and quantum physics</span><span class="chip chip-key">E.4 Fission (binding energy per nucleon, the energy released in fission and the conditions for a self-sustained chain reaction)</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Estimate</span><span class="chip">Calculate</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binding energy per nucleon in MeV against mass number A from 0 to 250. The curve rises steeply to a maximum of about 8.8 MeV per nucleon near A equals 56, then falls slowly to about 7.6 MeV per nucleon at A equals 240. Points are marked at A equals 92 with 8.51, A equals 141 with 8.33 and A equals 235 with 7.59."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="46" y1="214" x2="424" y2="214" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="214" x2="46" y2="46" stroke="#1e293b" stroke-width="1.4"/><polyline points="76.2,96.4 91.4,88.0 106.5,79.6 121.6,67.0 130.7,63.6 136.7,64.5 151.8,71.2 167.0,75.4 182.1,79.6 197.2,88.0 227.4,96.4 257.7,104.8 287.9,113.2 318.2,121.6 348.4,134.2 378.6,142.6 408.9,163.6 424.0,167.8" fill="none" stroke="#2563eb" stroke-width="1.7"/><circle cx="76.24" cy="96.4" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="91.36" cy="88" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="106.48" cy="79.6" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="121.6" cy="67" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="130.672" cy="63.64" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="136.72" cy="64.48" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="151.84" cy="71.2" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="166.96" cy="75.4" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="182.08" cy="79.6" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="197.2" cy="88" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="227.44" cy="96.4" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="257.68" cy="104.8" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="287.92" cy="113.2" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="318.16" cy="121.6" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="348.4" cy="134.2" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="378.64" cy="142.6" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="408.88" cy="163.6" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="424" cy="167.8" r="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="185.104" cy="87.16" r="4.2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="185.104" y="107.16" text-anchor="middle" font-size="10" fill="#b91c1c">92Kr</text><circle cx="259.192" cy="102.28" r="4.2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="259.192" y="122.28" text-anchor="middle" font-size="10" fill="#b91c1c">141Ba</text><circle cx="401.32" cy="164.44" r="4.2" fill="#dc2626" stroke="#dc2626" stroke-width="0"/><text x="401.32" y="184.44" text-anchor="middle" font-size="10" fill="#b91c1c">235U</text><line x1="46" y1="164.44" x2="424" y2="164.44" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/><line x1="46" y1="63.64" x2="424" y2="63.64" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/><text x="420.976" y="158.44" text-anchor="end" font-size="9.5" fill="#64748b">7.59</text><text x="420.976" y="57.64" text-anchor="end" font-size="9.5" fill="#64748b">8.79</text><text x="46" y="230" text-anchor="middle" font-size="10" fill="#334155">0</text><text x="121.6" y="230" text-anchor="middle" font-size="10" fill="#334155">50</text><text x="197.2" y="230" text-anchor="middle" font-size="10" fill="#334155">100</text><text x="272.8" y="230" text-anchor="middle" font-size="10" fill="#334155">150</text><text x="348.4" y="230" text-anchor="middle" font-size="10" fill="#334155">200</text><text x="424" y="230" text-anchor="middle" font-size="10" fill="#334155">250</text><text x="38" y="218" text-anchor="end" font-size="10" fill="#334155">7</text><text x="38" y="134" text-anchor="end" font-size="10" fill="#334155">8</text><text x="38" y="50" text-anchor="end" font-size="10" fill="#334155">9</text><text x="440" y="218" text-anchor="middle" font-size="11" fill="#334155">A</text><text x="46" y="30" text-anchor="start" font-size="10.5" fill="#334155">MeV per nucleon</text><text x="130.672" y="51.64" text-anchor="middle" font-size="9.5" fill="#64748b">peak near A = 56</text></g></svg><figcaption>The binding energy per nucleon against mass number, with the three nuclides of the reaction marked. The energy released by the fission is the vertical distance between the products and the original nucleus, multiplied by the number of nucleons.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A reactor is fuelled with uranium-235 and operates at a thermal power of $3.0\,\text{GW}$. One of the reactions that occurs is</p>
+<p>$$^{1}_{0}\text{n} + {}^{235}_{92}\text{U} \rightarrow {}^{141}_{56}\text{Ba} + {}^{92}_{36}\text{Kr} + 3\,{}^{1}_{0}\text{n}.$$</p>
+<p>The figure shows the binding energy per nucleon against mass number, with the three nuclides of the reaction marked. Use the following values read from the curve:</p>
+<ul><li>${}^{235}\text{U}$: $7.59$ MeV per nucleon</li><li>${}^{141}\text{Ba}$: $8.33$ MeV per nucleon</li><li>${}^{92}\text{Kr}$: $8.51$ MeV per nucleon</li></ul>
+<p>Take the neutron rest energy to be negligible in the binding-energy balance, and take $1$ u $= 1.66\times10^{-27}$ kg and $1$ MeV $= 1.60\times10^{-13}$ J.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the total binding energy of the uranium nucleus and the total binding energy of the two fission products, each to the nearest MeV, and hence the energy released by the reaction.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Explain why the total binding energy increases even though the total number of nucleons also increases, and state what happens to the nucleon that is not accounted for by the products.</p> <em>(Explain)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Calculate the number of fissions of this type that occur each second in the reactor, and the mass of uranium-235 consumed per day. Give each to two significant figures.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>A widely quoted figure for the energy released per fission is about $200$ MeV. Estimate the number of fissions per second that figure would imply for the same power, and explain the difference.</p> <em>(Estimate)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>The fission products are themselves radioactive and decay after the reactor has been shut down. Explain why the energy released per fission computed from the binding-energy curve is not the whole of the energy ultimately released, and identify where the rest comes from.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-E.4-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A reactor is fuelled with uranium-235 and operates at a thermal power of $3.0\,\text{GW}$. One of the reactions that occurs is
+
+$$^{1}_{0}\text{n} + {}^{235}_{92}\text{U} \rightarrow {}^{141}_{56}\text{Ba} + {}^{92}_{36}\text{Kr} + 3\,{}^{1}_{0}\text{n}.$$
+
+The figure shows the binding energy per nucleon against mass number, with the three nuclides of the reaction marked. Use the following values read from the curve:
+
+- ${}^{235}\text{U}$: $7.59$ MeV per nucleon
+- ${}^{141}\text{Ba}$: $8.33$ MeV per nucleon
+- ${}^{92}\text{Kr}$: $8.51$ MeV per nucleon
+
+Take the neutron rest energy to be negligible in the binding-energy balance, and take $1$ u $= 1.66\times10^{-27}$ kg and $1$ MeV $= 1.60\times10^{-13}$ J.
+
+(a) Determine the total binding energy of the uranium nucleus and the total binding energy of the two fission products, each to the nearest MeV, and hence the energy released by the reaction. [3 marks] (Determine)
+(b) Explain why the total binding energy increases even though the total number of nucleons also increases, and state what happens to the nucleon that is not accounted for by the products. [3 marks] (Explain)
+(c) Calculate the number of fissions of this type that occur each second in the reactor, and the mass of uranium-235 consumed per day. Give each to two significant figures. [4 marks] (Calculate)
+(d) A widely quoted figure for the energy released per fission is about $200$ MeV. Estimate the number of fissions per second that figure would imply for the same power, and explain the difference. [3 marks] (Estimate)
+(e) The fission products are themselves radioactive and decay after the reactor has been shut down. Explain why the energy released per fission computed from the binding-energy curve is not the whole of the energy ultimately released, and identify where the rest comes from. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> ${}^{235}\text{U}$: $235 \times 7.59 = 1784$ MeV <strong>(M1)</strong>.</p>
+<p>${}^{141}\text{Ba}$: $141 \times 8.33 = 1175$ MeV, and ${}^{92}\text{Kr}$: $92 \times 8.51 = 783$ MeV, so the products together carry $1175 + 783 = 1958$ MeV <strong>(M1)</strong>.</p>
+<p>$$Q = 1958 - 1784 = 174\,\text{MeV} \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong> The number of nucleons is conserved apart from the three released neutrons: $235 + 1 = 141 + 92 + 3$, so the total is unchanged at $236$ <strong>(M1)</strong>. What changes is not the number of nucleons but how tightly they are bound: the products sit further up the curve than the parent, so each nucleon is bound more strongly and the total binding energy is larger <strong>(A1)</strong>. The missing nucleon is accounted for by the three free neutrons, whose binding energy is zero and which carry away most of the released energy as kinetic energy <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> In joules, $Q = 174 \times 1.60\times10^{-13} = 2.78\times10^{-11}$ J <strong>(M1)</strong>. The number of fissions per second is</p>
+<p>$$N = \frac{3.0\times10^{9}}{2.78\times10^{-11}} = 1.08\times10^{20}\,\text{s}^{-1} \quad\text{(A1)}.$$</p>
+<p>The mass consumed per second is $N \times 235\,\text{u} = 1.08\times10^{20} \times 235 \times 1.66\times10^{-27} = 4.2\times10^{-5}$ kg <strong>(M1)</strong>, and per day</p>
+<p>$$m = 4.2\times10^{-5} \times 86400 = 3.6\,\text{kg} \quad\text{(A1)}.$$</p>
+<p><strong>Part (d).</strong> With $200$ MeV, $Q = 200 \times 1.60\times10^{-13} = 3.20\times10^{-11}$ J and</p>
+<p>$$N = \frac{3.0\times10^{9}}{3.20\times10^{-11}} = 9.4\times10^{19}\,\text{s}^{-1} \quad\text{(M1)(A1)}.$$</p>
+<p>The figure is lower by about $13\%$ <strong>(A1)</strong> because the binding-energy curve gives only the energy of the split itself and excludes the energy released when the fission products decay <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> The binding-energy difference is fixed at the instant of the fission and accounts for the kinetic energy of the fragments and the neutrons plus the prompt gamma rays <strong>(M1)</strong>. The products are neutron-rich and undergo a series of beta decays, each releasing energy that was already present in the mass difference but was not part of the binding-energy balance of the single reaction <strong>(A1)</strong>. The remainder comes from those decay chains and from the gamma rays the decaying fragments emit, which is why the decay heat after shutdown is a substantial fraction of the operating power <strong>(A1)</strong>.</p>
+<p>A useful check on the arithmetic is that the energy computed from the curve must be less than the energy that would be released if both products sat at the peak of the curve. The barium and krypton together hold $233$ nucleons, and at the peak value of $8.79$ MeV per nucleon their binding energy would be $2049$ MeV, so no rearrangement of these nucleons can release more than $2049 - 1784 = 265$ MeV. The value of $174$ MeV obtained from the curve is comfortably below that ceiling, which is the expected result because neither product sits at the peak. A candidate who obtains a figure above the ceiling has made a bookkeeping error.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $1784$ MeV; (M1) for the sum $1958$ MeV; (A1) for $174$ MeV. Accept $173.8$ MeV and $1174.5 + 782.9 = 1957.4$ from unrounded values. A candidate who uses $235$ nucleons for the products has forgotten the incident neutron and will get $1956 - 1784 = 172$ MeV; that earns the first two marks but loses the answer mark.</p>
+<p><strong>(b)</strong> One mark for the nucleon count including the neutron, one for the statement that the products are bound more tightly per nucleon, and one for identifying the free neutrons as the zero-binding remainder. Do not award the second mark to a candidate who says only that the products are heavier, which is not the point.</p>
+<p><strong>(c)</strong> (M1) for the conversion to joules; (A1) for $1.1\times10^{20}$ per second; (M1) for the mass rate; (A1) for $3.6$ kg per day. Accept $1.08\times10^{20}$ and $3.63$ kg. A candidate who divides by $200$ MeV here has anticipated part (d) and should be steered back.</p>
+<p><strong>(d)</strong> (M1) for the joule conversion; (A1) for $9.4\times10^{19}$; (A1) for the direction and size of the difference; (A1) for attributing it to the decay energy. Accept $13\%$ or $15\%$.</p>
+<p><strong>(e)</strong> One mark for identifying the binding-energy balance as covering only the prompt energy, one for the beta decays of neutron-rich products, and one for the gamma rays and the decay heat after shutdown. A candidate who says the missing energy is the mass defect converted to energy has not answered the question and earns the first mark at most.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The binding energy per nucleon is a measure of how far below its constituents a nucleus sits, and the energy released by any rearrangement of nucleons is the change in the total binding energy, because the total rest mass changes by exactly that much. The curve rises from the lightest nuclei to a maximum near iron at about $8.8$ MeV per nucleon and then falls gently to about $7.6$ at uranium. Both directions of travel release energy, which is why fusing light nuclei and splitting heavy ones both work, and why nothing past iron releases energy by either route.</p>
+<p>For this reaction the arithmetic is straightforward once the bookkeeping is right. The uranium nucleus carries $1784$ MeV of binding; the barium and krypton nuclei carry $1958$ between them; the difference of $174$ MeV is the energy released. The trap in the bookkeeping is the neutron. The reaction consumes one neutron and releases three, so the products contain $233$ bound nucleons and three free ones, against $236$ going in. The free neutrons have no binding energy, so they contribute nothing to the total on either side, and the balance is between $235$ bound nucleons and $233$ bound nucleons. A candidate who counts $236$ on both sides has double-counted a free particle.</p>
+<p>Carrying the energy through to a consumption rate is a unit exercise with one useful check. At $3.0$ GW and $2.78 \times 10^{-11}$ J per fission the reactor performs $1.08 \times 10^{20}$ fissions per second, and at $235$ u each that is $4.2 \times 10^{-5}$ kg per second, or $3.6$ kg per day. The check is that a mole of uranium-235 contains Avogadro's number of atoms and weighs $235$ grams, so $3.6$ kg is about fifteen moles, or $9 \times 10^{24}$ atoms, which is indeed of the order of $10^{20}$ per second times $10^{5}$ seconds per day.</p>
+<p>The discrepancy with the quoted $200$ MeV is not an error in either figure. The binding-energy curve describes one rearrangement of nucleons; the full energy budget of a fission includes the kinetic energy of the fragments and neutrons, the prompt gammas, the capture gammas in the moderator, and then the beta and gamma decays of the neutron-rich products, which continue for years after the fission. The curve gives the first of these. The gap between $174$ and $200$ MeV is roughly the decay-chain contribution, and it is the reason a shut-down reactor still needs cooling.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme E: Nuclear and quantum physics — Reading the energy released by a fission reaction off the binding-energy-per-nucleon curve, and carrying that energy through to a fuel consumption rate</dd></div>
+  <div><dt>Challenge lever</dt><dd>The usual answer of about $200$ MeV per fission is quoted from memory and includes the energy carried off by the radioactive decay chains that follow the split. The curve gives only the binding-energy difference, which is about $174$ MeV, and the item asks the candidate to work from the curve and then to explain the discrepancy rather than to reconcile it silently. The second trap is the bookkeeping of nucleon number: the products are heavier in total than the nucleus that split, because the incident neutron is counted too.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>E.4 Fission (binding energy per nucleon, the energy released in fission and the conditions for a self-sustained chain reaction)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The binding-energy calculation is standard; the item is built around using the curve rather than the remembered 200 MeV figure.</dd></div>
+  <div><dt>Verification</dt><dd>totals formed from the three stated values and cross-checked against the nucleon balance and against the molar route</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PH_HL_Topic_7_HL-paper2_q07 (similarity 0.005)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-E.5-801 (similarity 0.02)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

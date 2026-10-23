@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.16-901 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A plane fixed by three points through the vector product of two edge vectors, a line meeting that plane, the acute angle between the line and the plane, and the shortest distance from a point to the plane recovered two ways</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.16-901</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.16-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.16-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">AHL 3.16 The definition of the vector product of two vectors; AHL 3.17 Vector equations of a plane; AHL 3.18 Intersections of a line with a plane</span><span class="chip">P2 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: required</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An oblique sketch of a plane through three marked points A, B and C, with a normal arrow leaving A and a line L crossing the plane at a marked point Q. The point P sits on the line to one side of the plane, and the perpendicular from P to the plane is the shortest of the infinitely many routes between them."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><polygon points="201,178 167,88 235,78 269,168" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><line x1="235" y1="150" x2="286" y2="177" stroke="#64748b" stroke-width="1.2"/><line x1="235" y1="150" x2="184" y2="177" stroke="#64748b" stroke-width="1.2"/><line x1="235" y1="150" x2="235" y2="111" stroke="#64748b" stroke-width="1.2"/><text x="292" y="181" text-anchor="start" font-size="11" fill="#64748b">x</text><text x="178" y="181" text-anchor="end" font-size="11" fill="#64748b">y</text><text x="243" y="111" text-anchor="start" font-size="11" fill="#64748b">z</text><line x1="201" y1="178" x2="252" y2="126" stroke="#b91c1c" stroke-width="1.8"/><polygon points="252,126 244,132 247,139" fill="#b91c1c"/><text x="256" y="124" text-anchor="start" font-size="12" fill="#b91c1c" font-style="italic">n</text><line x1="243.5" y1="221.5" x2="209.5" y2="223.5" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5 3"/><circle cx="167" cy="88" r="4" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><circle cx="269" cy="168" r="4" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><circle cx="235" cy="222" r="4" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><circle cx="218" cy="223" r="4" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><circle cx="201" cy="178" r="4" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0"/><text x="167" y="76" text-anchor="middle" font-size="11.5" fill="#0f172a">B</text><text x="281" y="168" text-anchor="start" font-size="11.5" fill="#0f172a">C</text><text x="205" y="172" text-anchor="end" font-size="11.5" fill="#1d4ed8">A</text><text x="248" y="214" text-anchor="start" font-size="11.5" fill="#0f172a">P</text><text x="214" y="246" text-anchor="end" font-size="11.5" fill="#0f172a">Q</text><text x="296" y="118" text-anchor="start" font-size="11" fill="#1d4ed8">plane 2x - 3y + 6z = 2</text><text x="296" y="134" text-anchor="start" font-size="10.5" fill="#475569">L: direction (1, 2, 2)</text></g></svg><figcaption>The plane through A, B and C with its normal, and the line L meeting it at Q. The normal is the cross product of two edge vectors of the triangle, the angle asked for is the angle between the line and the plane, and the shortest distance from P is the component of PQ along that normal.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The plane $\pi$ passes through the three points $A(1, 2, 1)$, $B(-2, 0, 1)$ and $C(1, 0, 0)$, as shown in the figure.</p>
+<p>The line $L$ has vector equation</p>
+<p>$$\mathbf{r} = (2, 2, 0) + t(1, 2, 2)$$</p>
+<p>where $t$ is a parameter.</p>
+<p>Recall that the vector product $\mathbf{u} \times \mathbf{v}$ is perpendicular to both $\mathbf{u}$ and $\mathbf{v}$, that $|\mathbf{u} \times \mathbf{v}| = |\mathbf{u}||\mathbf{v}|\sin\theta$ where $\theta$ is the angle between the two vectors, and that the plane through the point with position vector $\mathbf{a}$ and normal $\mathbf{n}$ has equation $(\mathbf{r} - \mathbf{a}) \cdot \mathbf{n} = 0$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the plane through $A$, $B$ and $C$ has equation $2x - 3y + 6z = 2$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Calculate the area of the triangle $ABC$.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the coordinates of the point at which the line $L$ meets the plane $\pi$.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Let $\alpha$ be the acute angle between the line $L$ and the plane $\pi$. Show that $\sin\alpha = \frac{8}{21}$ and find $\alpha$ to three significant figures.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(e)</strong> <p>Determine the shortest distance from the point $P(2, 2, 0)$ to the plane, and verify your answer by multiplying the distance from $P$ to the point found in part (c) by $\sin\alpha$.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL3.16-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The plane $\pi$ passes through the three points $A(1, 2, 1)$, $B(-2, 0, 1)$ and $C(1, 0, 0)$, as shown in the figure.
+
+The line $L$ has vector equation
+
+$$\mathbf{r} = (2, 2, 0) + t(1, 2, 2)$$
+
+where $t$ is a parameter.
+
+Recall that the vector product $\mathbf{u} \times \mathbf{v}$ is perpendicular to both $\mathbf{u}$ and $\mathbf{v}$, that $|\mathbf{u} \times \mathbf{v}| = |\mathbf{u}||\mathbf{v}|\sin\theta$ where $\theta$ is the angle between the two vectors, and that the plane through the point with position vector $\mathbf{a}$ and normal $\mathbf{n}$ has equation $(\mathbf{r} - \mathbf{a}) \cdot \mathbf{n} = 0$.
+
+(a) Show that the plane through $A$, $B$ and $C$ has equation $2x - 3y + 6z = 2$. [3 marks] (Show that)
+(b) Calculate the area of the triangle $ABC$. [3 marks] (Calculate)
+(c) Determine the coordinates of the point at which the line $L$ meets the plane $\pi$. [3 marks] (Determine)
+(d) Let $\alpha$ be the acute angle between the line $L$ and the plane $\pi$. Show that $\sin\alpha = \frac{8}{21}$ and find $\alpha$ to three significant figures. [3 marks] (Show that)
+(e) Determine the shortest distance from the point $P(2, 2, 0)$ to the plane, and verify your answer by multiplying the distance from $P$ to the point found in part (c) by $\sin\alpha$. [4 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Two vectors lying in the plane are</p>
+<p>$$\overrightarrow{AB} = (-3, -2, 0), \qquad \overrightarrow{AC} = (0, -2, -1).$$</p>
+<p>Their vector product is</p>
+<p>$$\overrightarrow{AB} \times \overrightarrow{AC} = \big((-2)(-1) - (0)(-2),\; (0)(0) - (-3)(-1),\; (-3)(-2) - (-2)(0)\big) = (2, -3, 6) \quad\text{(M1)},$$</p>
+<p>which is perpendicular to both edge vectors and is therefore a normal to the plane <strong>(A1)</strong>. Since $A$ lies in the plane, the equation is $(\mathbf{r} - (1, 2, 1)) \cdot (2, -3, 6) = 0$, that is</p>
+<p>$$2(x - 1) - 3(y - 2) + 6(z - 1) = 0 \quad\text{(M1)},$$</p>
+<p>which simplifies to</p>
+<p>$$2x - 3y + 6z = 2 \quad\text{(A1)}.$$</p>
+<p>As a check, $B$ gives $2(-2) - 3(0) + 6(1) = 2$ and $C$ gives $2(1) - 3(0) + 6(0) = 2$, so both points lie on the plane as they must.</p>
+<p><strong>Part (b).</strong> The area of the triangle is half the magnitude of the same vector product:</p>
+<p>$$\text{area} = \frac{1}{2}\left|\overrightarrow{AB} \times \overrightarrow{AC}\right| = \frac{1}{2}\sqrt{4 + 9 + 36} = \frac{7}{2} = 3.5 \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (c).</strong> A point of $L$ has position vector</p>
+<p>$$(2, 2, 0) + t(1, 2, 2) = (2 + t,\; 2 + 2t,\; 2t).$$</p>
+<p>Substituting into the plane equation gives</p>
+<p>$$2(2 + t) - 3(2 + 2t) + 6(2t) = 2,$$</p>
+<p>that is $4 + 2t - 6 - 6t + 12t = 2$, so $8t - 2 = 2$ and $t = \frac{1}{2}$ <strong>(M1)</strong>. The point of intersection is therefore</p>
+<p>$$\left(2 + \tfrac{1}{2},\; 2 + 1,\; 1\right) = \left(\tfrac{5}{2}, 3, 1\right) \quad\text{(A1)},$$</p>
+<p>and it does lie on the plane: $2 \times \frac{5}{2} - 3 \times 3 + 6 \times 1 = 5 - 9 + 6 = 2$ <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> The direction vector of $L$ is $\mathbf{d} = (1, 2, 2)$ and the normal to the plane is $\mathbf{n} = (2, -3, 6)$. Then</p>
+<p>$$|\mathbf{n}| = 7, \qquad |\mathbf{d}| = \sqrt{1 + 4 + 4} = 3, \qquad \mathbf{n} \cdot \mathbf{d} = 2 - 6 + 12 = 8 \quad\text{(M1)}.$$</p>
+<p>The angle $\beta$ between the line and the normal satisfies $\cos\beta = \frac{8}{21}$, and the angle $\alpha$ between the line and the plane is the complement of $\beta$, so</p>
+<p>$$\sin\alpha = \cos\beta = \frac{8}{21} \quad\text{(A1)}$$</p>
+<p>and $\alpha = \sin^{-1}\!\left(\frac{8}{21}\right) = 22.4^{\circ}$ to three significant figures <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> The point $P(2, 2, 0)$ gives $2(2) - 3(2) + 6(0) - 2 = -4$, so the perpendicular distance is</p>
+<p>$$d = \frac{|-4|}{7} = \frac{4}{7} \approx 0.571 \quad\text{(M1)(A1)}.$$</p>
+<p>The distance from $P$ to the intersection point found in (c) is</p>
+<p>$$|PQ| = \left|\left(\tfrac{5}{2} - 2,\; 3 - 2,\; 1 - 0\right)\right| = \left|\left(\tfrac{1}{2}, 1, 1\right)\right| = \sqrt{\tfrac{1}{4} + 1 + 1} = \frac{3}{2} \quad\text{(M1)}.$$</p>
+<p>Multiplying by $\sin\alpha$ gives</p>
+<p>$$\frac{3}{2} \times \frac{8}{21} = \frac{24}{42} = \frac{4}{7} \quad\text{(A1)},$$</p>
+<p>which agrees with the perpendicular distance, as it must: the perpendicular is the component of $PQ$ along the normal, and the angle between $PQ$ and the plane is $\alpha$.</p>
+<p>A check on the whole item is that the three points really are not collinear. If $\overrightarrow{AB}$ were a multiple of $\overrightarrow{AC}$ then $(-3, -2, 0) = \lambda(0, -2, -1)$, which forces $\lambda = 0$ from the first component and $\lambda = 1$ from the second, so no such $\lambda$ exists and the three points do determine a unique plane.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for forming $\overrightarrow{AB}$ and $\overrightarrow{AC}$ and taking their vector product; (A1) for the normal $(2, -3, 6)$; (M1) for using $(\mathbf{r}-\mathbf{a})\cdot\mathbf{n}=0$; (A1) for $2x - 3y + 6z = 2$. Accept the equation multiplied through by any non-zero constant, and accept any pair of edge vectors. A candidate who finds the normal by solving two linear equations in the components earns the same marks.</p>
+<p><strong>(b)</strong> (M1) for halving the magnitude found in (a); (A1) for $3.5$ or $\frac{7}{2}$. The three choices of edge pair all give the same magnitude up to sign, so follow through is appropriate.</p>
+<p><strong>(c)</strong> (M1) for substituting the parametric point into the plane equation; (A1) for $t = \frac{1}{2}$; (A1) for $\left(\frac{5}{2}, 3, 1\right)$ together with a check that it satisfies the plane equation. Do not award the final mark for the coordinates alone if the parameter is never verified.</p>
+<p><strong>(d)</strong> (M1) for the three quantities $|\mathbf{n}| = 7$, $|\mathbf{d}| = 3$ and $\mathbf{n}\cdot\mathbf{d} = 8$; (A1) for $\sin\alpha = \frac{8}{21}$ with the complement argument stated; (A1) for $22.4^{\circ}$. Accept $0.391$ radians. A candidate who writes $\cos\alpha = \frac{8}{21}$ has used the wrong angle and loses the second mark, but may earn the third if the numerical work is consistent with their own value.</p>
+<p><strong>(e)</strong> (M1) for the perpendicular-distance formula with the correct numerator $-4$; (A1) for $\frac{4}{7}$; (M1) for $|PQ| = \frac{3}{2}$; (A1) for the product $\frac{4}{7}$. Follow through from an incorrect $\sin\alpha$ in (d): if the ratio is wrong but the multiplication is right, award the final mark.</p>
+<p>Throughout, accept decimals to at least three significant figures and accept distances left as exact fractions.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The vector product is the right tool here for a structural reason rather than a computational one. A plane is fixed by a point and a direction perpendicular to it, and the only operation on two vectors that manufactures a perpendicular is the cross product. Taking the two edge vectors $\overrightarrow{AB}$ and $\overrightarrow{AC}$ produces a normal without solving anything, and the same vector then does three further jobs: it supplies the plane equation, its magnitude supplies the area of the triangle, and its direction supplies the angle the line makes with the plane.</p>
+<p>The angle is where candidates lose marks, and the reason is a confusion between two complementary angles. The scalar product formula $\mathbf{u}\cdot\mathbf{v} = |\mathbf{u}||\mathbf|\cos\theta$ gives the angle between the line and the normal, which is $67.6^{\circ}$ here. The angle between the line and the plane is measured down from the plane, not from the normal, so it is the complement, $22.4^{\circ}$, and its sine is the cosine of the other. The reliable habit is to draw the right angle between the normal and the plane in the figure before choosing a ratio.</p>
+<p>Part (e) is a consistency check disguised as a calculation, and it is worth seeing why it must work. Of all the lines from $P$ to the plane, the perpendicular is the shortest, and the slant line $PQ$ makes the angle $\alpha$ with the plane. The component of $PQ$ along the normal is $|PQ|\sin\alpha$, and that component is exactly the perpendicular distance. So the two routes, one through the plane equation and one through the slant distance and the angle, are the same statement written twice. Any disagreement between them localises the error immediately, which is why the part is worth four marks.</p>
+<p>There is also a scaling remark worth making. The plane $2x - 3y + 6z = 2$ has normal of length $7$, so the distance formula divides by $7$; a candidate who forgets the division reports $4$ instead of $\frac{4}{7}$, an error of a factor of exactly the length of the normal. Multiplying the equation through by a constant changes the numerator and the denominator together, which is why the answer is invariant and why any multiple of the equation is acceptable.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — A plane fixed by three points through the vector product of two edge vectors, a line meeting that plane, the acute angle between the line and the plane, and the shortest distance from a point to the plane recovered two ways</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item asks for the angle between a line and a plane, which is the complement of the angle between the line and the normal. A candidate who equates the two takes the cosine where the sine belongs and reports 67.6 degrees instead of 22.4. Part (e) then catches that error independently, because multiplying the slant distance by the wrong trigonometric ratio no longer reproduces the perpendicular distance computed directly from the plane equation.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 3.16 The definition of the vector product of two vectors; AHL 3.17 Vector equations of a plane; AHL 3.18 Intersections of a line with a plane</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The three points and the line are chosen so that the normal has integer components of length seven, the parameter at the meeting is one half, and the two distances agree exactly.</dd></div>
+  <div><dt>Verification</dt><dd>the cross product and every derived quantity are computed from the three given points; both distance routes are asserted to agree</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_SPM_1_AHL_TZ0_8 (similarity 0.029)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.17-802 (similarity 0.027)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

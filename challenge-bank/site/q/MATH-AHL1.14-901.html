@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL1.14-901 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A quartic with real coefficients and one given non-real root, where the remaining real roots are recovered from the sum and the product of the roots without dividing the polynomial</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL1.14-901</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL1.14-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL1.14-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.14 Complex conjugate roots of polynomial equations with real coefficients</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">State</span><span class="chip">Determine</span><span class="chip">Justify</span><span class="chip">Find</span></div>
+
+<figure><svg viewBox="0 0 470 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An Argand diagram on the window minus one to five along the real axis and minus four to four along the imaginary axis. The point three minus two i is marked, and the point three plus two i is shown as its mirror image in the real axis."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="46" y1="274" x2="424" y2="274" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="274" x2="46" y2="46" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="274" x2="46" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><line x1="109" y1="274" x2="109" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><line x1="172" y1="274" x2="172" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><line x1="235" y1="274" x2="235" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><line x1="298" y1="274" x2="298" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><line x1="361" y1="274" x2="361" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><line x1="424" y1="274" x2="424" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="274" x2="424" y2="274" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="245.5" x2="424" y2="245.5" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="217" x2="424" y2="217" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="188.5" x2="424" y2="188.5" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="160" x2="424" y2="160" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="131.5" x2="424" y2="131.5" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="103" x2="424" y2="103" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="74.5" x2="424" y2="74.5" stroke="#e2e8f0" stroke-width="0.7"/><line x1="46" y1="46" x2="424" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><line x1="298" y1="217" x2="298" y2="103" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/><circle cx="298" cy="217" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0"/><circle cx="298" cy="217" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.1"/><text x="310" y="221" text-anchor="start" font-size="12" fill="#1d4ed8">$3 - 2\mathrm{i}$</text><circle cx="298" cy="103" r="4.2" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/><circle cx="298" cy="103" r="7" fill="none" stroke="#b91c1c" stroke-width="1.1"/><text x="310" y="99" text-anchor="start" font-size="12" fill="#b91c1c">$3 + 2\mathrm{i}$</text><text x="422" y="152" text-anchor="end" font-size="11" fill="#334155">Re</text><text x="101" y="50" text-anchor="end" font-size="11" fill="#334155">Im</text><text x="121.6" y="65.95" text-anchor="start" font-size="10.5" fill="#475569">conjugation is reflection in the real axis</text></g></svg><figcaption>A non-real root of a polynomial with real coefficients cannot appear alone: its conjugate is a root too, so the pair contributes a quadratic factor with real coefficients, and the remaining roots are whatever that factor leaves behind.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The equation</p>
+<p>$$z^4 - 11z^3 + 47z^2 - 89z + 52 = 0$$</p>
+<p>has real coefficients, and $3 - 2\mathrm{i}$ is one of its roots. Let the four roots be $z_1, z_2, z_3, z_4$.</p>
+<p>For a monic polynomial of degree four, the sum of the roots is the negative of the coefficient of $z^3$, the sum of the products of the roots taken two at a time is the coefficient of $z^2$, and the product of the roots is the constant term.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>State a second root of the equation, and hence find the quadratic factor of the polynomial that has real coefficients.</p> <em>(State)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>Let the two remaining roots be $\alpha$ and $\beta$, where $\alpha, \beta \in \mathbb{R}$. Without dividing the polynomial by anything, determine $\alpha + \beta$ and $\alpha\beta$, and hence find $\alpha$ and $\beta$.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Justify your values of $\alpha$ and $\beta$ by using the coefficient of $z^2$.</p> <em>(Justify)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>The cubic equation $z^3 - 8z^2 + 25z - 26 = 0$ also has real coefficients and has $3 - 2\mathrm{i}$ as a root. Find its third root.</p> <em>(Find)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>Explain why the conjugate-root theorem needs the coefficients to be real, and write down a quadratic equation with non-real coefficients that has exactly one non-real root.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL1.14-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The equation
+
+$$z^4 - 11z^3 + 47z^2 - 89z + 52 = 0$$
+
+has real coefficients, and $3 - 2\mathrm{i}$ is one of its roots. Let the four roots be $z_1, z_2, z_3, z_4$.
+
+For a monic polynomial of degree four, the sum of the roots is the negative of the coefficient of $z^3$, the sum of the products of the roots taken two at a time is the coefficient of $z^2$, and the product of the roots is the constant term.
+
+(a) State a second root of the equation, and hence find the quadratic factor of the polynomial that has real coefficients. [3 marks] (State)
+(b) Let the two remaining roots be $\alpha$ and $\beta$, where $\alpha, \beta \in \mathbb{R}$. Without dividing the polynomial by anything, determine $\alpha + \beta$ and $\alpha\beta$, and hence find $\alpha$ and $\beta$. [5 marks] (Determine)
+(c) Justify your values of $\alpha$ and $\beta$ by using the coefficient of $z^2$. [3 marks] (Justify)
+(d) The cubic equation $z^3 - 8z^2 + 25z - 26 = 0$ also has real coefficients and has $3 - 2\mathrm{i}$ as a root. Find its third root. [3 marks] (Find)
+(e) Explain why the conjugate-root theorem needs the coefficients to be real, and write down a quadratic equation with non-real coefficients that has exactly one non-real root. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Because the coefficients are real, the conjugate $3 + 2\mathrm{i}$ is also a root <strong>(A1)</strong>. The pair has sum $6$ and product $3^2 + 2^2 = 13$ <strong>(M1)</strong>, so it contributes the factor</p>
+<p>$$z^2 - 6z + 13 \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong> The sum of all four roots is $11$, so</p>
+<p>$$\alpha + \beta = 11 - 6 = 5 \quad\text{(M1)}.$$</p>
+<p>The product of all four roots is $52$, so</p>
+<p>$$\alpha\beta = \frac{52}{13} = 4 \quad\text{(M1)}.$$</p>
+<p>Two real numbers with sum $5$ and product $4$ are the roots of $t^2 - 5t + 4 = 0$, that is $(t - 1)(t - 4) = 0$ <strong>(M1)</strong>, so $\alpha$ and $\beta$ are $1$ and $4$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> The coefficient of $z^2$ is the sum of the products of the roots taken two at a time. Grouping the conjugate pair together, this is</p>
+<p>$$\alpha\beta + (\alpha + \beta)(3 - 2\mathrm{i} + 3 + 2\mathrm{i}) + (3 - 2\mathrm{i})(3 + 2\mathrm{i})$$</p>
+<p>$$= 4 + 5 \times 6 + 13 = 4 + 30 + 13 = 47 \quad\text{(M1)(A1)},$$</p>
+<p>which is the coefficient in the question, so the values check out <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> A cubic with real coefficients that has the non-real root $3 - 2\mathrm{i}$ must also have $3 + 2\mathrm{i}$, and the sum of all three roots is $8$ <strong>(M1)</strong>. The third root is therefore</p>
+<p>$$8 - (3 - 2\mathrm{i}) - (3 + 2\mathrm{i}) = 8 - 6 = 2 \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (e).</strong> The theorem says that if $z$ is a non-real root of a polynomial whose coefficients are all real, then $\bar{z}$ is also a root. The proof takes the conjugate of the whole equation $P(z) = 0$ and uses the fact that conjugating a sum, a difference and a product acts on each part separately and leaves real coefficients alone <strong>(M1)</strong>, so $P(\bar{z}) = \overline{P(z)} = 0$. That step is exactly where reality of the coefficients is used.</p>
+<p>With non-real coefficients the conclusion fails: for example</p>
+<p>$$z^2 - (3 - 2\mathrm{i})z = 0$$</p>
+<p>has roots $0$ and $3 - 2\mathrm{i}$, so it has exactly one non-real root and its coefficients are not all real <strong>(A1)</strong>.</p>
+<p>A check on the whole item is to multiply the two quadratic factors back together:</p>
+<p>$$(z^2 - 6z + 13)(z^2 - 5z + 4) = z^4 - 11z^3 + 47z^2 - 89z + 52,$$</p>
+<p>which is the polynomial given, and substituting $z = 1$ and $z = 4$ into it gives $0$ in both cases.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (A1) for the conjugate; (M1) for the sum $6$ and product $13$ of the pair; (A1) for the factor $z^2 - 6z + 13$. Accept the factor built from the two roots as $(z - 3 + 2\mathrm{i})(z - 3 - 2\mathrm{i})$.</p>
+<p><strong>(b)</strong> (M1) for $\alpha + \beta = 11 - 6$; (M1) for $\alpha\beta = 52/13$; (M1) for forming and solving the quadratic in $t$; (A1) for $1$ and $4$. A candidate who divides the polynomial by the quadratic factor has answered the part correctly by a longer route and should receive full credit; the instruction in the part is a hint, not a restriction on method.</p>
+<p><strong>(c)</strong> (M1) for the grouping of the six pairwise products; (A1) for $47$; (A1) for the statement that this agrees with the coefficient of $z^2$.</p>
+<p><strong>(d)</strong> (M1) for identifying that the conjugate is also a root and that the three roots sum to $8$; (M1)(A1) for the root $2$. Accept a candidate who factors the cubic as $(z^2 - 6z + 13)(z - 2)$.</p>
+<p><strong>(e)</strong> (M1) for the conjugation argument, which must mention that real coefficients are unchanged by conjugation; (A1) for any quadratic with non-real coefficients and exactly one non-real root. The example in the answer is the simplest; accept others provided the candidate checks the root count.</p>
+<p>Throughout, accept $\mathrm{i}$ written as $i$, and accept answers that state the roots as a set.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The conjugate-root theorem is a statement about polynomials with real coefficients, and its proof is one line: if $P(z) = 0$ then $\overline{P(z)} = 0$, and because the coefficients are real the map $z \mapsto P(z)$ commutes with conjugation, so $P(\bar{z}) = 0$. Everything the item asks for follows from the consequence that a non-real root always arrives with a partner, and that the partner contributes a real quadratic factor.</p>
+<p>The method used in part (b) is the classical theory of symmetric functions. The four roots are determined symmetrically by the coefficients: the sum, the pairwise sum and the product are exactly the first three elementary symmetric polynomials in the roots, with signs. Once the conjugate pair has been reduced to its sum $6$ and product $13$, subtracting and dividing leaves the sum and the product of the remaining two roots, and two numbers are fixed by their sum and product. This is why division is unnecessary: division would produce the same quadratic factor by a longer route, and the symmetric-function route generalises to cases where the quotient is not wanted.</p>
+<p>Part (c) is the check that the theory is being used correctly rather than coincidentally. The six pairwise products of the four roots split into three groups: the product of the conjugate pair, the product of the two real roots, and the cross terms, which collapse because the imaginary parts of the conjugate pair cancel. A candidate who cannot see the cancellation should write the six products out explicitly.</p>
+<p>The cubic in part (d) is the same idea with one root fewer. There is a useful structural point: a polynomial of odd degree with real coefficients must have at least one real root, because non-real roots come in pairs and an odd number of roots cannot be partitioned into pairs. That is why the third root exists and why the sum of the roots is enough to find it.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 1: Number and algebra — A quartic with real coefficients and one given non-real root, where the remaining real roots are recovered from the sum and the product of the roots without dividing the polynomial</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item forbids the obvious tool in part (b): the candidate must recover the two real roots from the sum and the product of all four roots rather than by dividing out the quadratic factor, which means the complex pair has to be reduced to its sum and its product first. Part (d) then applies the same reduction to a cubic, where the arithmetic is a single subtraction.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 1.14 Complex conjugate roots of polynomial equations with real coefficients</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The quartic is constructed so that the symmetric-function route and the division route agree.</dd></div>
+  <div><dt>Verification</dt><dd>the quartic is built as a product of two real quadratics, and every derived quantity is asserted against that construction</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P1_2015May_TZ1_q07 (similarity 0.008)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.10-001 (similarity 0.004)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-20</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

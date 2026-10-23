@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS-A4.3-955 — CS HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Splitting a fixed compute budget between model capacity and labelled data when the annotation pool is capped</h1>
+<p class="lede"><a href="../computer-science-hl/index.html">Computer science HL</a> · CS-A4.3-955</p>
+<button type="button" class="q-done-page" data-qid="CS-A4.3-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="CS-A4.3-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme A: Concepts of computer science</span><span class="chip chip-key">A4.3 Machine learning approaches (HL only) (A4.3.2 the bias-variance decomposition of expected error, and the effect of training-set size and model capacity on each term)</span><span class="chip">P1 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Determine</span><span class="chip">Explain</span><span class="chip">Determine</span><span class="chip">Calculate</span></div>
+
+<figure><svg viewBox="0 0 470 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A graph with no numeric axis labels. The horizontal axis is the capacity bought and the vertical axis is the expected test error. A pale shaded band covers the left part of the plot and is labelled as needing more examples than the pool holds. A dashed curve runs from the left edge of the plot, at its lowest point, up to the right-hand boundary of the shaded band, where it becomes a solid curve that continues to rise to the right edge of the plot. A vertical dashed line marks the boundary of the shaded band."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="20" text-anchor="middle" font-size="12" fill="#1e293b">expected test error against the capacity bought</text><text x="235" y="36" text-anchor="middle" font-size="10.5" fill="#64748b">every point on the curve spends the whole 100 GPU-hour budget</text><rect x="40" y="40" width="260" height="190" fill="#fef2f2" stroke="#fecaca" stroke-width="1" rx="2"/><line x1="40" y1="230" x2="430" y2="230" stroke="#1e293b" stroke-width="1.4"/><line x1="40" y1="230" x2="40" y2="40" stroke="#1e293b" stroke-width="1.4"/><polyline points="40.0,211.0 72.5,210.1 105.0,207.8 137.5,204.3 170.0,199.7 202.5,193.9 235.0,186.6 267.5,177.4" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/><polyline points="300.0,165.8 332.5,150.6 365.0,130.2 397.5,101.5 430.0,58.3" fill="none" stroke="#b91c1c" stroke-width="1.6"/><line x1="300" y1="230" x2="300" y2="40" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4 3"/><text x="170" y="42.7143" text-anchor="middle" font-size="10.5" fill="#b91c1c">needs more than 4,000 examples</text><text x="170" y="50.8571" text-anchor="middle" font-size="10.5" fill="#b91c1c">the pool is exhausted here</text><text x="312" y="202.857" text-anchor="start" font-size="10.5" fill="#334155">feasible</text><text x="40" y="246" text-anchor="middle" font-size="10" fill="#64748b">4</text><text x="170" y="246" text-anchor="middle" font-size="10" fill="#64748b">8</text><text x="300" y="246" text-anchor="middle" font-size="10" fill="#64748b">12</text><text x="430" y="246" text-anchor="middle" font-size="10" fill="#64748b">16</text><text x="235" y="262" text-anchor="middle" font-size="10.5" fill="#475569">capacity units</text><text x="46" y="32" text-anchor="start" font-size="10.5" fill="#475569">error</text></g></svg><figcaption>The expected test error as a function of the capacity bought, along the line that spends the whole compute budget. The dashed part of the curve is infeasible: reaching it requires more labelled examples than the annotation pool contains, because the budget line only buys a large training set by buying little capacity. The solid part is feasible, and it rises throughout, so the best feasible point is the left-hand end of it, where the pool is exactly exhausted. The vertical line marks that boundary.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A team trains a classifier on a fixed compute budget of 100 GPU-hours. Capacity is bought at 5 GPU-hours per capacity unit and labelled examples at 10 GPU-hours per thousand, so $n$ examples cost $0.01n$ GPU-hours.</p>
+<p>Measured on validation data, the expected test error of a model with $k$ capacity units trained on $n$ examples is</p>
+<p>$$E(k, n) = \frac{40}{k} + \frac{320\,000}{n} + 4,$$</p>
+<p>where the first term is the squared bias, the second is the variance and the third is the irreducible error. Recall that when a budget $c_k k + c_n n = G$ is fixed, the error is minimised where the reduction in error per GPU-hour is the same on both paths, that is where</p>
+<p>$$\frac{A/k^2}{c_k} = \frac{B/n^2}{c_n}.$$</p>
+<p>Two limits apply. The hardware accepts at most 16 capacity units, and the annotation pool that has already been paid for contains 4,000 examples; further annotation is not funded.</p>
+<p>The team's current model uses 4 capacity units and 4,000 examples.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Determine the allocation of the 100 GPU-hours that minimises the error when neither limit applies, and the error it achieves.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Explain why the allocation found in part (a) cannot be executed.</p> <em>(Explain)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the allocation that minimises the error subject to both limits, and the error it achieves.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>At the optimum found in part (c), express the squared bias, the variance and the irreducible error each as a percentage of the total.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>The team can fund exactly one of two changes: double the compute budget, or double the annotation pool. Explain which reduces the error more and quantify both.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Computer Science HL" data-ai-diff="5" data-ai-marks="16" data-ai-ref="CS-A4.3-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A team trains a classifier on a fixed compute budget of 100 GPU-hours. Capacity is bought at 5 GPU-hours per capacity unit and labelled examples at 10 GPU-hours per thousand, so $n$ examples cost $0.01n$ GPU-hours.
+
+Measured on validation data, the expected test error of a model with $k$ capacity units trained on $n$ examples is
+
+$$E(k, n) = \frac{40}{k} + \frac{320\,000}{n} + 4,$$
+
+where the first term is the squared bias, the second is the variance and the third is the irreducible error. Recall that when a budget $c_k k + c_n n = G$ is fixed, the error is minimised where the reduction in error per GPU-hour is the same on both paths, that is where
+
+$$\frac{A/k^2}{c_k} = \frac{B/n^2}{c_n}.$$
+
+Two limits apply. The hardware accepts at most 16 capacity units, and the annotation pool that has already been paid for contains 4,000 examples; further annotation is not funded.
+
+The team&#x27;s current model uses 4 capacity units and 4,000 examples.
+
+(a) Determine the allocation of the 100 GPU-hours that minimises the error when neither limit applies, and the error it achieves. [3 marks] (Determine)
+(b) Explain why the allocation found in part (a) cannot be executed. [3 marks] (Explain)
+(c) Determine the allocation that minimises the error subject to both limits, and the error it achieves. [4 marks] (Determine)
+(d) At the optimum found in part (c), express the squared bias, the variance and the irreducible error each as a percentage of the total. [3 marks] (Calculate)
+(e) The team can fund exactly one of two changes: double the compute budget, or double the annotation pool. Explain which reduces the error more and quantify both. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Applying the marginal rule with $A = 40$, $B = 320\,000$, $c_k = 5$ and $c_n = 0.01$ <strong>(M1)</strong>,</p>
+<p>$$\frac{n}{k} = \sqrt{\frac{B c_k}{A c_n}} = \sqrt{\frac{320\,000 \times 5}{40 \times 0.01}} = \sqrt{4.0 \times 10^{6}} = 2000 \quad\text{(M1)}.$$</p>
+<p>Substituting into the budget <strong>(M1)</strong>,</p>
+<p>$$5k + 0.01 \times 2000k = 25k = 100 \quad\Rightarrow\quad k = 4, \quad n = 8000 \quad\text{(A1)}.$$</p>
+<p>The error at this allocation is</p>
+<p>$$E = \frac{40}{4} + \frac{320\,000}{8000} + 4 = 10 + 40 + 4 = 54.0 \quad\text{(A1)}.$$</p>
+<p>The budget splits exactly in half: 20 GPU-hours on capacity and 80 on data.</p>
+<p><strong>Part (b).</strong> The allocation requires 8,000 labelled examples <strong>(M1)</strong>, and the annotation pool contains 4,000 <strong>(A1)</strong>. Further annotation is not funded, so the point lies outside the feasible region: it is the optimum of a problem the team cannot actually solve. Nothing else about it is wrong, and its error of 54.0 is a real number that the team cannot reach.</p>
+<p><strong>Part (c).</strong> Because the pool cannot be enlarged, the best feasible point uses all of it <strong>(M1)</strong>, so $n = 4000$, which costs $0.01 \times 4000 = 40$ GPU-hours and leaves 60 for capacity <strong>(M1)</strong>:</p>
+<p>$$k = \frac{100 - 40}{5} = 12 \quad\text{(A1)}.$$</p>
+<p>The hardware limit of 16 units is not reached, so it does not bind <strong>(A1)</strong>. The error is</p>
+<p>$$E = \frac{40}{12} + \frac{320\,000}{4000} + 4 = 3.33 + 80 + 4 = 87.33 \quad\text{(A1)}.$$</p>
+<p>Checking the neighbours confirms the corner: at $k = 13$, $n = 3500$ the error is $98.51$, and at any $k$ below 12 with the pool fixed the error is larger still, because the bias term $40/k$ is decreasing in $k$ <strong>(AG)</strong>.</p>
+<p><strong>Part (d).</strong> The three terms at $k = 12$, $n = 4000$ are $40/12 = 3.33$, $320\,000/4000 = 80$ and $4$ <strong>(M1)</strong>, against a total of $87.33$ <strong>(A1)</strong>:</p>
+<p>$$\frac{3.33}{87.33} = 3.82\%, \quad \frac{80}{87.33} = 91.60\%, \quad \frac{4}{87.33} = 4.58\% \quad\text{(A1)}.$$</p>
+<p>The variance is nineteen twenty-fourths of the total, so the model is data-starved rather than capacity-starved, and the irreducible error is under a twentieth of it.</p>
+<p><strong>Part (e).</strong> Doubling the annotation pool to 8,000 makes the part (a) allocation feasible <strong>(M1)</strong>, and the error falls to $54.0$, a reduction of $87.33 - 54.0 = 33.33$ error units, or $38.2\%$ <strong>(A1)</strong>.</p>
+<p>Doubling the compute budget to 200 GPU-hours leaves the pool binding at 4,000, which costs 40 hours and leaves 160 for capacity, but the hardware accepts only 16 units, which cost 80 hours <strong>(M1)</strong>:</p>
+<p>$$E = \frac{40}{16} + \frac{320\,000}{4000} + 4 = 2.5 + 80 + 4 = 86.5 \quad\text{(A1)},$$</p>
+<p>a reduction of $0.83$ error units, or $0.95\%$. The pool is the binding constraint by a factor of forty, and the extra compute is spent on a bias term that was already the smallest of the three <strong>(AG)</strong>.</p>
+<p>The comparison is worth stating as a rule. When two limits are present, the one that binds is the one whose relaxation moves the feasible region, and the other is decoration. Here the hardware limit is slack by four units at the corner, so doubling the compute cannot move the corner at all until the pool has been relaxed first; the two relaxations are not symmetric, and the one worth buying is the one that is already binding.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the ratio $n/k = \sqrt{A c_n/(B c_k)}$; (M1) for substituting into $5k + 0.01n = 100$; (A1) for $k = 4$ and $n = 8000$; (A1) for $54.0$. Accept $4$ units and $8.0 \times 10^{3}$ examples.</p>
+<p><strong>(b)</strong> (M1) for identifying the requirement of 8,000 examples; (A1) for stating that the pool holds 4,000. Do not award a mark for a candidate who says the allocation is sub-optimal; it is optimal for the wrong problem.</p>
+<p><strong>(c)</strong> (M1) for saturating the pool; (M1) for $k = (100 - 40)/5$; (A1) for $k = 12$ and $n = 4000$; (A1) for $87.33$ or $262/3$; (A1) for noting that the 16-unit hardware limit is slack. Accept $87.3$.</p>
+<p><strong>(d)</strong> (M1) for the three terms $3.33$, $80$ and $4$; (A1) for the total $87.33$; (A1) for the three percentages. Accept $3.8\%$, $91.6\%$ and $4.6\%$.</p>
+<p><strong>(e)</strong> (M1) for recognising that doubling the pool restores the part (a) optimum; (A1) for $33.33$ and $38.2\%$; (M1) for capping the capacity at 16 units; (A1) for $86.5$ and $0.95\%$. Award the final mark for the statement that the pool binds and the compute does not.</p>
+<p>Throughout, accept three significant figures and carry a candidate's own part (c) values into part (e). Award the part (b) mark for a candidate who states that the annotation pool is exhausted rather than that the compute budget is, since the two limits fail for different reasons and only one of them fails here.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The bias-variance decomposition is usually taught as a picture: two curves crossing, with a sweet spot where their sum is smallest. The picture is a function of one variable, because it assumes that capacity and data can be bought independently and without limit. The moment a budget is fixed, the two stop being independent, because every hour spent on one is an hour not spent on the other, and the sweet spot moves onto the budget line. The moment a pool is capped as well, the feasible region stops being the whole line, and the sweet spot can fall outside it.</p>
+<p>That is the whole content of the item, and the arithmetic is arranged so that nothing else can go wrong. The marginal rule is given in the stem, the constants are chosen so that $n/k = 2000$ exactly, and the budget then gives $25k = 100$ and $k = 4$ in one step. A candidate who executes the rule correctly gets 54.0, which is the right answer to the wrong problem, and the item turns on whether they then check it against the pool.</p>
+<p>The constrained optimum is a corner, and corners behave differently from interiors. At an interior optimum the marginal condition holds and the two error terms are usually within a small factor of each other; here the bias term has collapsed to 3.8% of the total and the variance is 91.6%, because the pool cap forces the team to buy capacity it cannot use. A candidate who applies the marginal rule again at the corner will find that it does not hold, and that is not an error: the rule is a necessary condition only when the constraint is slack.</p>
+<p>Part (e) separates the two limits, which is the part candidates find hardest. The hardware limit of 16 units is slack at the constrained optimum, so doubling the compute cannot help: the extra hours have nowhere to go except into a bias term that is already under a twentieth of the total. The pool limit binds, so doubling the pool moves the feasible region out to include the interior optimum and recovers all 33.33 error units. The ratio between the two improvements is forty to one, and it comes entirely from which constraint is active.</p>
+<p>The practical lesson is the one the item is really testing: when a model underperforms, the diagnostic question is not 'which term is largest' but 'which constraint is active'. The largest term here is the variance, and the active constraint is the pool, so the answer is more data and not more compute. A team that buys compute because the bias term looks reducible will spend eighty GPU-hours to improve the error by under one per cent.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme A: Concepts of computer science — Splitting a fixed compute budget between model capacity and labelled data when the annotation pool is capped</dd></div>
+  <div><dt>Challenge lever</dt><dd>The budget has two ways to spend it and the error has two terms that respond to them, so the problem looks like a smooth trade-off with an interior optimum. The interior optimum is real and it is clean: four capacity units and eight thousand examples, an error of 54.0. It is also unreachable, because the annotation pool holds four thousand examples and the budget line buys eight thousand only by buying almost no capacity. The achievable optimum is a corner, and the eleven and a third error units between the reported figure and the achievable one are the entire cost of the cap, which is invisible in any solution that never checks the pool.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>A4.3 Machine learning approaches (HL only) (A4.3.2 the bias-variance decomposition of expected error, and the effect of training-set size and model capacity on each term)</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The constants were chosen so that the unconstrained optimum has a whole-number capacity, the budget splits exactly in half, the constrained optimum is also a whole number, and the gap between them is exactly one hundred thirds.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity derived from the two error scales, the two unit costs, the budget, the pool size and the hardware limit; the marginal condition cross-checked as an equality of the two per-hour error reductions, and the corner cross-checked against its neighbours on both sides</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MAAQB_17M_2_SL_TZ2_S_5 (similarity 0.003)</dd></div>
+  <div><dt>Nearest item here</dt><dd>BM-3.8-001 (similarity 0.002)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

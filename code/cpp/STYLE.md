@@ -37,13 +37,24 @@ tags: [pointers, addresses, dereference, nullptr]
 ---
 ```
 
-Part numbers:
+Part numbers (these must match `parts.json` exactly — `_build/check-standard.py` locates a
+layer such as `internals` or `security` by the **part title**, so a part that is renamed in one
+file and not the other silently re-scores the whole track):
 
 ```
-0 = Start Here          1 = I · C Foundations        2 = II · C Advanced
-3 = III · Project 1     4 = IV · Transition to C++   5 = V · Track A · C++ Web Service
-6 = VI · Track B · C++ Game                          7 = VII · Appendices
+ 0 = Start Here                       1 = I · C Foundations
+ 2 = II · C Advanced                  3 = III · Project 1 · A C Systems Tool
+ 4 = IV · Transition to C++           5 = V · Track A · C++ Web Service
+ 6 = VI · Track B · C++ Game          7 = VII · Inside C++ — How the Toolchain, Linker and
+                                           Runtime Actually Works
+ 8 = VIII · Design, Architecture and Patterns
+ 9 = IX · Algorithms & Complexity    10 = X · Performance, Profiling and Scale
+11 = XI · Security and Hardening     12 = XII · Where Next
 ```
+
+Parts 7–12 are the engineering layers. They were added on 2026-09-23 because a track cannot
+conform while a layer has no part to live in; the titles above are the ones the checker matches,
+so copy them rather than retyping them.
 
 ## The fence contract
 

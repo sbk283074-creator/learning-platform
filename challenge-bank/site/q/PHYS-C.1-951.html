@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-C.1-951 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A pendulum and a spring-mass system carried from the Earth to the Moon and then released into free fall, where the two periods respond in opposite ways, and the size of the correction to the pendulum period at an amplitude of thirty degrees</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-C.1-951</p>
+<button type="button" class="q-done-page" data-qid="PHYS-C.1-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-C.1-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme C: Wave behaviour</span><span class="chip chip-key">C.1 Simple harmonic motion: the defining equation, the period of a simple pendulum and of a mass on a spring, the small-angle approximation, energy in simple harmonic motion and the condition for free oscillation</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Derive</span><span class="chip">Explain</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels. On the left a pendulum of length one point two zero metres is shown displaced from the vertical, with the vertical position drawn as a dashed line and the angle between them marked. On the right a mass of zero point four zero zero kilograms hangs from a spring of stiffness twelve newtons per metre, with the natural length drawn as a dashed vertical line and the extension marked."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="125" y="24" text-anchor="middle" font-size="12" fill="#1e293b">pendulum</text><line x1="85" y1="52" x2="165" y2="52" stroke="#1e293b" stroke-width="1.6"/><circle cx="125" cy="55" r="3" fill="#1e293b" stroke="#1e293b" stroke-width="0"/><line x1="125" y1="55" x2="171" y2="135" stroke="#0f172a" stroke-width="1.4"/><circle cx="171" cy="135" r="9" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.2"/><line x1="125" y1="55" x2="125" y2="152" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/><circle cx="125" cy="150" r="9" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><polyline points="125.0,147.0 133.0,146.6 141.0,145.6 148.8,143.9 156.5,141.5 163.9,138.4 171.0,134.7" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 2"/><text x="158" y="152" text-anchor="middle" font-size="12" fill="#475569">θ</text><text x="125" y="192" text-anchor="middle" font-size="10.5" fill="#334155">length 1.20 m</text><text x="125" y="210" text-anchor="middle" font-size="10.5" fill="#334155">small angle</text><text x="350" y="24" text-anchor="middle" font-size="12" fill="#1e293b">spring and mass</text><line x1="310" y1="52" x2="390" y2="52" stroke="#1e293b" stroke-width="1.6"/><polyline points="350.0,55.0 363.0,65.6 337.0,76.2 363.0,86.9 337.0,97.5 363.0,108.1 337.0,118.8 363.0,129.4 350.0,140.0" fill="none" stroke="#0f172a" stroke-width="1.6"/><rect x="325" y="140" width="50" height="40" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2" rx="2"/><text x="350" y="165" text-anchor="middle" font-size="11" fill="#ffffff">0.400 kg</text><line x1="350" y1="55" x2="350" y2="192" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/><text x="322" y="120" text-anchor="end" font-size="10" fill="#475569">extension</text><text x="350" y="208" text-anchor="middle" font-size="10.5" fill="#334155">natural length</text><text x="350" y="226" text-anchor="middle" font-size="10.5" fill="#334155">k = 12.0 N/m</text><text x="235" y="244" text-anchor="middle" font-size="10" fill="#475569">the pendulum is drawn displaced; the spring is drawn hanging at rest</text></g></svg><figcaption>The two oscillators. The pendulum's period depends on its length and on the gravitational field strength, and not on the mass of the bob. The spring's period depends on the mass and on the stiffness, and not on the gravitational field strength at all: gravity only sets where the equilibrium position lies, which the dashed line marking the natural length makes visible. That asymmetry is the whole item.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A simple pendulum consists of a small bob of mass $m$ on a light inextensible string of length $L = 1.20\,$m. A spring of stiffness $k = 12.0\,\mathrm{N\,m^{-1}}$ carries a mass $m = 0.400\,$kg and hangs vertically. The gravitational field strength is $9.81\,\mathrm{m\,s^{-2}}$ on the Earth and $1.62\,\mathrm{m\,s^{-2}}$ on the Moon.</p>
+<p>Recall that for an angle $\theta$ measured from the vertical the equation of motion of the pendulum is $\ddot{\theta} = -\dfrac{g}{L}\sin\theta$, that this reduces to $\ddot{\theta} = -\dfrac{g}{L}\theta$ when $\theta$ is small, and that the period of a system obeying $\ddot{x} = -\omega^2 x$ is $T = 2\pi/\omega$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that on the Earth the pendulum has a period of $2.20\,$s and the spring-mass system a period of $1.15\,$s.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Show that on the Moon the pendulum has a period of $5.41\,$s while the spring-mass system still has a period of $1.15\,$s.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Derive the small-angle equation of motion of the pendulum from $\ddot{\theta} = -\dfrac{g}{L}\sin\theta$, showing that the mass of the bob cancels, and derive the equation of motion of the spring-mass system, showing that the gravitational field strength sets the equilibrium extension but not the period.</p> <em>(Derive)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>The support of each system is released so that both are in free fall. Explain what happens to the motion of each, and state the period of each in that state.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>The pendulum is released on the Earth from an amplitude of $30^\circ$. Determine the correction to its period given by the first-order result $T \approx T_0(1 + \theta_0^2/16)$, and the amplitude below which the simple formula is accurate to better than one per cent.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-C.1-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A simple pendulum consists of a small bob of mass $m$ on a light inextensible string of length $L = 1.20\,$m. A spring of stiffness $k = 12.0\,\mathrm{N\,m^{-1}}$ carries a mass $m = 0.400\,$kg and hangs vertically. The gravitational field strength is $9.81\,\mathrm{m\,s^{-2}}$ on the Earth and $1.62\,\mathrm{m\,s^{-2}}$ on the Moon.
+
+Recall that for an angle $\theta$ measured from the vertical the equation of motion of the pendulum is $\ddot{\theta} = -\dfrac{g}{L}\sin\theta$, that this reduces to $\ddot{\theta} = -\dfrac{g}{L}\theta$ when $\theta$ is small, and that the period of a system obeying $\ddot{x} = -\omega^2 x$ is $T = 2\pi/\omega$.
+
+(a) Show that on the Earth the pendulum has a period of $2.20\,$s and the spring-mass system a period of $1.15\,$s. [3 marks] (Show that)
+(b) Show that on the Moon the pendulum has a period of $5.41\,$s while the spring-mass system still has a period of $1.15\,$s. [3 marks] (Show that)
+(c) Derive the small-angle equation of motion of the pendulum from $\ddot{\theta} = -\dfrac{g}{L}\sin\theta$, showing that the mass of the bob cancels, and derive the equation of motion of the spring-mass system, showing that the gravitational field strength sets the equilibrium extension but not the period. [4 marks] (Derive)
+(d) The support of each system is released so that both are in free fall. Explain what happens to the motion of each, and state the period of each in that state. [3 marks] (Explain)
+(e) The pendulum is released on the Earth from an amplitude of $30^\circ$. Determine the correction to its period given by the first-order result $T \approx T_0(1 + \theta_0^2/16)$, and the amplitude below which the simple formula is accurate to better than one per cent. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> For the pendulum,</p>
+<p>$$T = 2\pi\sqrt{\frac{L}{g}} = 2\pi\sqrt{\frac{1.20}{9.81}} = 2\pi \times 0.3497 = 2.20\,\mathrm{s} \quad\text{(M1)(A1)}.$$</p>
+<p>For the spring,</p>
+<p>$$T = 2\pi\sqrt{\frac{m}{k}} = 2\pi\sqrt{\frac{0.400}{12.0}} = 2\pi \times 0.1826 = 1.15\,\mathrm{s} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (b).</strong> On the Moon the pendulum gives</p>
+<p>$$T = 2\pi\sqrt{\frac{1.20}{1.62}} = 2\pi \times 0.8607 = 5.41\,\mathrm{s} \quad\text{(M1)(A1)},$$</p>
+<p>which is longer by the factor $\sqrt{9.81/1.62} = \sqrt{6.056} = 2.46$. The spring-mass period contains neither $g$ nor the location, so it is still</p>
+<p>$$T = 2\pi\sqrt{\frac{0.400}{12.0}} = 1.15\,\mathrm{s} \quad\text{(A1)}.$$</p>
+<p><strong>Part (c).</strong> For the pendulum, the string tension acts through the pivot and so exerts no torque about it. The weight $mg$ acts at the bob, at a distance $L$ from the pivot, and its component perpendicular to the string is $mg\sin\theta$, so the restoring torque is $-mgL\sin\theta$ <strong>(M1)</strong>. The moment of inertia of a point mass $m$ at a distance $L$ is $mL^2$ <strong>(M1)</strong>, and $\tau = I\ddot{\theta}$ gives</p>
+<p>$$mL^2\ddot{\theta} = -mgL\sin\theta \quad\Rightarrow\quad \ddot{\theta} = -\frac{g}{L}\sin\theta \quad\text{(A1)},$$</p>
+<p>in which $m$ cancels: the period of a pendulum does not depend on the mass of the bob <strong>(A1)</strong>. For $\theta$ small, $\sin\theta \approx \theta$, giving $\ddot{\theta} = -(g/L)\theta$, so $\omega^2 = g/L$ and $T = 2\pi\sqrt{L/g}$.</p>
+<p>For the spring, take $x$ as the extension from the natural length measured positive downwards. The forces on the mass are its weight downwards and the spring force upwards, so</p>
+<p>$$m\ddot{x} = mg - kx \quad\text{(M1)}.$$</p>
+<p>Equilibrium is where these balance, at $x_0 = mg/k$, and writing $x = x_0 + y$ gives</p>
+<p>$$m\ddot{y} = mg - k(x_0 + y) = -ky \quad\Rightarrow\quad \ddot{y} = -\frac{k}{m}y \quad\text{(A1)},$$</p>
+<p>so $\omega^2 = k/m$ and $T = 2\pi\sqrt{m/k}$. The field strength appears only in $x_0$, which is the position of the equilibrium, and has cancelled out of the equation for the motion about that equilibrium <strong>(A1)</strong>.</p>
+<p><strong>Part (d).</strong> In free fall the effective field strength is zero, because the support and the bob accelerate together.</p>
+<p>For the pendulum the tension falls to zero, since nothing is needed to hold the bob up against gravity, and with no tension there is no restoring torque <strong>(M1)</strong>. The equation becomes $\ddot{\theta} = 0$, so $\theta$ is constant if the bob was released from rest and grows linearly if it was moving <strong>(A1)</strong>. There is no oscillation, and the period is infinite: $T \to \infty$ as $g \to 0$ in $T = 2\pi\sqrt{L/g}$ <strong>(A1)</strong>.</p>
+<p>For the spring the mass still obeys $m\ddot{y} = -ky$, because the derivation above never used the value of $g$ <strong>(M1)</strong>. The equilibrium simply moves to the natural length, $x_0 = 0$, and the oscillation about it is unchanged <strong>(A1)</strong>: the period is still $1.15\,$s, with the same amplitude about the new equilibrium <strong>(A1)</strong>. A mass on a spring therefore keeps perfect time in free fall, and a pendulum keeps none.</p>
+<p><strong>Part (e).</strong> The amplitude is $\theta_0 = 30^\circ = 0.5236\,\mathrm{rad}$, so</p>
+<p>$$\frac{\theta_0^2}{16} = \frac{0.5236^2}{16} = 0.01713 \quad\text{(M1)}$$</p>
+<p>and the corrected period is</p>
+<p>$$T = 2.20 \times (1 + 0.01713) = 2.24\,\mathrm{s} \quad\text{(A1)}.$$</p>
+<p>The simple formula is therefore already one point seven per cent too short at thirty degrees. For accuracy to better than one per cent we need</p>
+<p>$$\frac{\theta_0^2}{16} &lt; 0.01 \quad\Rightarrow\quad \theta_0 &lt; 0.400\,\mathrm{rad} = 22.9^\circ \quad\text{(M1)(A1)}.$$</p>
+<p>As a check on the size of the effect, the exact maximum speed from energy conservation is $\sqrt{2gL(1-\cos\theta_0)} = 1.78\,\mathrm{m\,s^{-1}}$ while the simple-harmonic value $\theta_0\sqrt{gL}$ is $1.80\,\mathrm{m\,s^{-1}}$, an overestimate of one point two per cent, consistent with the period overestimate.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $2\pi\sqrt{L/g}$ with the Earth values; (A1) for $2.20\,$s; (M1) for $2\pi\sqrt{m/k}$; (A1) for $1.15\,$s. Accept $2.2$ and $1.1$ to two significant figures.</p>
+<p><strong>(b)</strong> (M1) for substituting the lunar field strength; (A1) for $5.41\,$s; (A1) for stating that the spring period is unchanged, with the value $1.15\,$s. A candidate who reports a lunar spring period of $2.82\,$s has applied the gravity ratio to the wrong formula and earns nothing in this part.</p>
+<p><strong>(c)</strong> (M1) for the restoring torque $-mgL\sin\theta$; (M1) for $I = mL^2$; (A1) for the cancellation of $m$; (A1) for the statement that the period is independent of the mass; (M1) for $m\ddot{x} = mg - kx$; (A1) for the shift $y = x - mg/k$ and the result $\ddot{y} = -(k/m)y$; (A1) for the statement that $g$ sets only the equilibrium extension.</p>
+<p><strong>(d)</strong> (M1) for recognising that the tension vanishes in free fall; (A1) for $\ddot{\theta} = 0$ and no oscillation; (A1) for the infinite period or the limit of $2\pi\sqrt{L/g}$ as $g \to 0$; (M1) for the spring equation being unchanged; (A1) for the equilibrium moving to the natural length; (A1) for the period remaining $1.15\,$s.</p>
+<p><strong>(e)</strong> (M1) for converting $30^\circ$ to radians; (A1) for $0.0171$ or $1.7\%$; (A1) for $2.24\,$s; (M1) for the inequality $\theta_0 &lt; \sqrt{0.16}$; (A1) for $0.40\,$rad or $22.9^\circ$. Accept $23^\circ$.</p>
+<p>Throughout, accept three significant figures, and accept $g = 9.8\,\mathrm{m\,s^{-2}}$ on the Earth, which gives $T = 2.20\,$s unchanged, and $g = 1.6\,\mathrm{m\,s^{-2}}$ on the Moon, which gives $T = 5.44\,$s.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The two periods in this item differ by one symbol, and that symbol is the whole content. The pendulum period $2\pi\sqrt{L/g}$ contains the field strength because the restoring torque is supplied by the weight, and the weight is $mg$. The spring period $2\pi\sqrt{m/k}$ does not contain it because the restoring force is supplied by the deformation of the spring, and a spring does not know which way is down. It is worth seeing the cancellation explicitly, because it is easy to remember the result without understanding it. In the pendulum derivation the mass appears twice, once in the torque $mgL\sin\theta$ and once in the moment of inertia $mL^2$, and the two cancel exactly. In the spring derivation the mass appears twice as well, once in the weight $mg$ and once in the inertia $m$, and again they cancel once the motion is measured from the equilibrium position. In both cases the mass cancels, but in the pendulum case what survives is $g/L$ and in the spring case what survives is $k/m$.</p>
+<p>The free-fall part is where the asymmetry becomes physical rather than algebraic. In free fall there is no weight, in the sense that a free-falling observer measures no gravitational field at all. For the pendulum this is fatal: the restoring torque was the weight's component along the arc, and with no weight there is no torque. The string goes slack, the bob travels in a straight line at constant velocity, and the angle either stays fixed or drifts at a constant rate. The period, which is $2\pi\sqrt{L/g}$, diverges as $g$ goes to zero, and the divergence is not a formality: it is the statement that the motion has ceased to be oscillatory. For the spring nothing of the kind happens, because the restoring force was never gravitational. The equilibrium position moves from the stretched length $mg/k$ to the natural length, and the oscillation about that new equilibrium has exactly the same period, amplitude and energy as before. An  astronaut with a pendulum clock and a spring watch who drops both will find that the watch keeps perfect time and the clock stops.</p>
+<p>The last part is a reminder that the pendulum formula is a small-angle formula. The exact equation $\ddot{\theta} = -(g/L)\sin\theta$ is not linear, and replacing $\sin\theta$ by $\theta$ removes the terms that make the real period depend on the amplitude. The first correction is $T \approx T_0(1 + \theta_0^2/16)$, and its size is worth memorising as a rule of thumb: at ten degrees the correction is $0.19\%$, at twenty degrees $0.76\%$, and at thirty degrees $1.7\%$. So a pendulum swinging through thirty degrees on each side is already two per cent slow relative to the small-angle prediction, which for a clock that keeps time to a minute a month is an error of about half an hour a year. The same non-linearity shows up in the energy: the exact maximum speed at thirty degrees is $\sqrt{2gL(1-\cos\theta_0)} = 1.78\,\mathrm{m\,s^{-1}}$, while the simple-harmonic estimate $\theta_0\sqrt{gL}$ gives $1.80\,\mathrm{m\,s^{-1}}$, because the real motion spends more time near the ends of the swing than a sine wave does.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme C: Wave behaviour — A pendulum and a spring-mass system carried from the Earth to the Moon and then released into free fall, where the two periods respond in opposite ways, and the size of the correction to the pendulum period at an amplitude of thirty degrees</dd></div>
+  <div><dt>Challenge lever</dt><dd>The two systems look interchangeable and are not. The pendulum period carries the field strength under a square root and the spring period does not carry it at all, so the same journey from the Earth to the Moon stretches one period by a factor of two point four six and leaves the other untouched. Releasing the support then does the opposite of what a candidate expects: the pendulum loses its restoring torque and stops oscillating, while the spring keeps its period and merely moves its equilibrium to the natural length.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>C.1 Simple harmonic motion: the defining equation, the period of a simple pendulum and of a mass on a spring, the small-angle approximation, energy in simple harmonic motion and the condition for free oscillation</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The two systems, the two field strengths and the thirty-degree amplitude were chosen so that every quantity in the item is a clean decimal and the free-fall contrast is unambiguous.</dd></div>
+  <div><dt>Verification</dt><dd>both periods computed from the given lengths, masses, stiffnesses and field strengths; the gravity ratio checked against the square root of the ratio of the field strengths; the amplitude correction checked against the exact energy result for the maximum speed</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P1_2022May_TZ2_q29 (similarity 0.006)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.2-955 (similarity 0.004)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

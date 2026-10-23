@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL5.19-901 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The binomial series with a fractional exponent read off term by term as the limit of a telescoping numerator, and an alternating-series bound on the truncation error</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL5.19-901</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL5.19-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL5.19-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 5: Calculus</span><span class="chip chip-key">AHL 5.19 Maclaurin series to obtain expansions for e to the x, sin x, cos x, ln of one plus x, and one plus x to the p</span><span class="chip">P1 · Section B</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">State</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three curves on the window minus zero point six to zero point eight by zero point seven to one point three. The solid blue curve is f of x equals the cube root of one plus x, the dashed grey line is the linear approximation one plus x over three, and the dotted red curve is the five-term polynomial. All three pass through the point zero one and they separate as x moves away from zero."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="46" y1="254" x2="424" y2="254" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="254" x2="46" y2="46" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="254" x2="46" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="46" y="271" text-anchor="middle" font-size="9" fill="#64748b">-0.6</text><line x1="100" y1="254" x2="100" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="100" y="271" text-anchor="middle" font-size="9" fill="#64748b">-0.4</text><line x1="154" y1="254" x2="154" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="154" y="271" text-anchor="middle" font-size="9" fill="#64748b">-0.2</text><line x1="208" y1="254" x2="208" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="208" y="271" text-anchor="middle" font-size="9" fill="#64748b">0.0</text><line x1="262" y1="254" x2="262" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="262" y="271" text-anchor="middle" font-size="9" fill="#64748b">0.2</text><line x1="316" y1="254" x2="316" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="316" y="271" text-anchor="middle" font-size="9" fill="#64748b">0.4</text><line x1="370" y1="254" x2="370" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="370" y="271" text-anchor="middle" font-size="9" fill="#64748b">0.6</text><line x1="424" y1="254" x2="424" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="424" y="271" text-anchor="middle" font-size="9" fill="#64748b">0.8</text><line x1="46" y1="254" x2="424" y2="254" stroke="#e2e8f0" stroke-width="0.7"/><text x="37" y="257.5" text-anchor="end" font-size="9" fill="#64748b">0.70</text><line x1="46" y1="219.333" x2="424" y2="219.333" stroke="#e2e8f0" stroke-width="0.7"/><text x="37" y="222.833" text-anchor="end" font-size="9" fill="#64748b">0.80</text><line x1="46" y1="184.667" x2="424" y2="184.667" stroke="#e2e8f0" stroke-width="0.7"/><text x="37" y="188.167" text-anchor="end" font-size="9" fill="#64748b">0.90</text><line x1="46" y1="150" x2="424" y2="150" stroke="#e2e8f0" stroke-width="0.7"/><text x="37" y="153.5" text-anchor="end" font-size="9" fill="#64748b">1.00</text><line x1="46" y1="115.333" x2="424" y2="115.333" stroke="#e2e8f0" stroke-width="0.7"/><text x="37" y="118.833" text-anchor="end" font-size="9" fill="#64748b">1.10</text><line x1="46" y1="80.6667" x2="424" y2="80.6667" stroke="#e2e8f0" stroke-width="0.7"/><text x="37" y="84.1667" text-anchor="end" font-size="9" fill="#64748b">1.20</text><line x1="46" y1="46" x2="424" y2="46" stroke="#e2e8f0" stroke-width="0.7"/><text x="37" y="49.5" text-anchor="end" font-size="9" fill="#64748b">1.30</text><polyline points="46.0,241.2 49.2,238.8 52.3,236.4 55.5,234.0 58.6,231.7 61.8,229.4 64.9,227.1 68.0,224.9 71.2,222.7 74.3,220.6 77.5,218.5 80.6,216.4 83.8,214.4 86.9,212.3 90.1,210.4 93.2,208.4 96.4,206.5 99.5,204.5 102.7,202.7 105.9,200.8 109.0,199.0 112.2,197.1 115.3,195.3 118.4,193.6 121.6,191.8 124.8,190.1 127.9,188.4 131.1,186.7 134.2,185.0 137.3,183.3 140.5,181.7 143.6,180.1 146.8,178.5 149.9,176.9 153.1,175.3 156.2,173.7 159.4,172.2 162.6,170.7 165.7,169.1 168.9,167.6 172.0,166.1 175.2,164.7 178.3,163.2 181.4,161.8 184.6,160.3 187.7,158.9 190.9,157.5 194.0,156.1 197.2,154.7 200.3,153.3 203.5,151.9 206.7,150.6 209.8,149.2 212.9,147.9 216.1,146.6 219.2,145.3 222.4,143.9 225.5,142.6 228.7,141.4 231.8,140.1 235.0,138.8 238.1,137.5 241.3,136.3 244.4,135.1 247.6,133.8 250.8,132.6 253.9,131.4 257.1,130.2 260.2,129.0 263.4,127.8 266.5,126.6 269.6,125.4 272.8,124.2 275.9,123.1 279.1,121.9 282.2,120.8 285.4,119.6 288.5,118.5 291.7,117.3 294.9,116.2 298.0,115.1 301.1,114.0 304.3,112.9 307.4,111.8 310.6,110.7 313.8,109.6 316.9,108.5 320.1,107.5 323.2,106.4 326.4,105.3 329.5,104.3 332.6,103.2 335.8,102.2 338.9,101.2 342.1,100.1 345.2,99.1 348.4,98.1 351.6,97.1 354.7,96.0 357.8,95.0 361.0,94.0 364.1,93.0 367.3,92.0 370.4,91.1 373.6,90.1 376.8,89.1 379.9,88.1 383.1,87.2 386.2,86.2 389.4,85.2 392.5,84.3 395.7,83.3 398.8,82.4 401.9,81.4 405.1,80.5 408.2,79.6 411.4,78.6 414.5,77.7 417.7,76.8 420.8,75.9 424.0,75.0" fill="none" stroke="#2563eb" stroke-width="1.9"/><polyline points="46.0,219.3 424.0,57.6" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 4"/><polyline points="46.0,239.7 49.2,237.4 52.3,235.1 55.5,232.9 58.6,230.7 61.8,228.5 64.9,226.4 68.0,224.3 71.2,222.2 74.3,220.1 77.5,218.0 80.6,216.0 83.8,214.0 86.9,212.1 90.1,210.1 93.2,208.2 96.4,206.3 99.5,204.4 102.7,202.5 105.9,200.7 109.0,198.9 112.2,197.1 115.3,195.3 118.4,193.5 121.6,191.8 124.8,190.0 127.9,188.3 131.1,186.7 134.2,185.0 137.3,183.3 140.5,181.7 143.6,180.1 146.8,178.5 149.9,176.9 153.1,175.3 156.2,173.7 159.4,172.2 162.6,170.7 165.7,169.1 168.9,167.6 172.0,166.1 175.2,164.7 178.3,163.2 181.4,161.8 184.6,160.3 187.7,158.9 190.9,157.5 194.0,156.1 197.2,154.7 200.3,153.3 203.5,151.9 206.7,150.6 209.8,149.2 212.9,147.9 216.1,146.6 219.2,145.3 222.4,143.9 225.5,142.6 228.7,141.4 231.8,140.1 235.0,138.8 238.1,137.5 241.3,136.3 244.4,135.1 247.6,133.8 250.8,132.6 253.9,131.4 257.1,130.2 260.2,129.0 263.4,127.8 266.5,126.6 269.6,125.4 272.8,124.2 275.9,123.1 279.1,121.9 282.2,120.8 285.4,119.6 288.5,118.5 291.7,117.4 294.9,116.3 298.0,115.1 301.1,114.0 304.3,112.9 307.4,111.9 310.6,110.8 313.8,109.7 316.9,108.6 320.1,107.6 323.2,106.5 326.4,105.5 329.5,104.4 332.6,103.4 335.8,102.4 338.9,101.4 342.1,100.4 345.2,99.4 348.4,98.4 351.6,97.4 354.7,96.4 357.8,95.4 361.0,94.5 364.1,93.5 367.3,92.6 370.4,91.6 373.6,90.7 376.8,89.8 379.9,88.9 383.1,88.0 386.2,87.1 389.4,86.2 392.5,85.3 395.7,84.4 398.8,83.6 401.9,82.7 405.1,81.9 408.2,81.1 411.4,80.3 414.5,79.4 417.7,78.7 420.8,77.9 424.0,77.1" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="208" cy="150" r="4.2" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><text x="224.2" y="132.667" text-anchor="start" font-size="10.5" fill="#0f172a">$(0, 1)$</text><text x="321.4" y="95.0165" text-anchor="start" font-size="11" fill="#1d4ed8">$f(x) = (1+x)^{1/3}$</text><text x="56.8" y="232.711" text-anchor="start" font-size="10.5" fill="#64748b">$1 + x/3$</text><text x="420" y="271" text-anchor="end" font-size="11" fill="#334155">x</text><text x="37" y="52" text-anchor="end" font-size="11" fill="#334155">y</text></g></svg><figcaption>The cube-root curve with its linear approximation and its five-term Maclaurin polynomial. The two approximations agree with the curve and with each other at the origin and in gradient there, which is why the difference begins with a quadratic term, and they separate as x moves away.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The function $f$ is defined by $f(x) = (1 + x)^{1/3}$.</p>
+<p>Recall that the binomial series gives, for $|x| &lt; 1$,</p>
+<p>$$(1 + x)^p = 1 + px + \frac{p(p-1)}{2!}x^2 + \frac{p(p-1)(p-2)}{3!}x^3 + \frac{p(p-1)(p-2)(p-3)}{4!}x^4 + \ldots$$</p>
+<p>and that the Maclaurin series of $\ln(1 + x)$ is</p>
+<p>$$\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \ldots$$</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>State the first four non-zero terms of the Maclaurin series of $f$.</p> <em>(State)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Use the series to evaluate $\displaystyle\lim_{x \to 0}\frac{f(x) - 1 - \frac{x}{3}}{x^2}$.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Use the series to evaluate $\displaystyle\lim_{x \to 0}\frac{f(x) - 1 - \frac{x}{3} + \frac{x^2}{9}}{x^3}$.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Use the first five terms of the series to estimate $f(0.2)$ to five decimal places, and show that the magnitude of the error is less than $1.0 \times 10^{-5}$.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Use the series for $\ln(1 + x)$ to evaluate $\displaystyle\lim_{x \to 0}\frac{\ln(1 + x) - x + \frac{x^2}{2}}{x^3}$.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL5.19-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The function $f$ is defined by $f(x) = (1 + x)^{1/3}$.
+
+Recall that the binomial series gives, for $|x| &lt; 1$,
+
+$$(1 + x)^p = 1 + px + \frac{p(p-1)}{2!}x^2 + \frac{p(p-1)(p-2)}{3!}x^3 + \frac{p(p-1)(p-2)(p-3)}{4!}x^4 + \ldots$$
+
+and that the Maclaurin series of $\ln(1 + x)$ is
+
+$$\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \ldots$$
+
+(a) State the first four non-zero terms of the Maclaurin series of $f$. [3 marks] (State)
+(b) Use the series to evaluate $\displaystyle\lim_{x \to 0}\frac{f(x) - 1 - \frac{x}{3}}{x^2}$. [3 marks] (Determine)
+(c) Use the series to evaluate $\displaystyle\lim_{x \to 0}\frac{f(x) - 1 - \frac{x}{3} + \frac{x^2}{9}}{x^3}$. [3 marks] (Determine)
+(d) Use the first five terms of the series to estimate $f(0.2)$ to five decimal places, and show that the magnitude of the error is less than $1.0 \times 10^{-5}$. [4 marks] (Determine)
+(e) Use the series for $\ln(1 + x)$ to evaluate $\displaystyle\lim_{x \to 0}\frac{\ln(1 + x) - x + \frac{x^2}{2}}{x^3}$. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> With $p = \frac{1}{3}$ the coefficients are</p>
+<p>$$1, \qquad \frac{1}{3}, \qquad \frac{(1/3)(-2/3)}{2} = -\frac{1}{9}, \qquad \frac{(1/3)(-2/3)(-5/3)}{6} = \frac{5}{81} \quad\text{(A1)(A1)(A1)},$$</p>
+<p>so</p>
+<p>$$f(x) = 1 + \frac{x}{3} - \frac{x^2}{9} + \frac{5x^3}{81} - \ldots$$</p>
+<p><strong>Part (b).</strong> Substituting the series,</p>
+<p>$$f(x) - 1 - \frac{x}{3} = -\frac{x^2}{9} + \frac{5x^3}{81} - \frac{10x^4}{243} + \ldots \quad\text{(M1)},$$</p>
+<p>so</p>
+<p>$$\frac{f(x) - 1 - \frac{x}{3}}{x^2} = -\frac{1}{9} + \frac{5x}{81} - \frac{10x^2}{243} + \ldots \to -\frac{1}{9} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (c).</strong> Now the quadratic term is cancelled as well:</p>
+<p>$$f(x) - 1 - \frac{x}{3} + \frac{x^2}{9} = \frac{5x^3}{81} - \frac{10x^4}{243} + \ldots \quad\text{(M1)},$$</p>
+<p>so</p>
+<p>$$\frac{f(x) - 1 - \frac{x}{3} + \frac{x^2}{9}}{x^3} = \frac{5}{81} - \frac{10x}{243} + \ldots \to \frac{5}{81} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (d).</strong> The fifth term is $-\frac{10x^4}{243}$, so the five-term estimate is</p>
+<p>$$1 + \frac{0.2}{3} - \frac{0.04}{9} + \frac{5(0.008)}{81} - \frac{10(0.0016)}{243} = 1 + 0.0666667 - 0.0044444 + 0.0004938 - 0.0000658 = 1.06265 \quad\text{(M1)(A1)}.$$</p>
+<p>The first omitted term is $\frac{22x^5}{729}$, whose magnitude at $x = 0.2$ is</p>
+<p>$$\frac{22}{729} \times 0.2^5 = \frac{22}{729} \times 0.00032 = 9.66 \times 10^{-6} \quad\text{(M1)}.$$</p>
+<p>From the $x^2$ term onwards the signs alternate and the magnitudes decrease, since</p>
+<p>$$\frac{1}{9}(0.2)^2 &gt; \frac{5}{81}(0.2)^3 &gt; \frac{10}{243}(0.2)^4 &gt; \frac{22}{729}(0.2)^5,$$</p>
+<p>so the alternating-series bound applies and the error is smaller than the first omitted term, hence smaller than $1.0 \times 10^{-5}$ <strong>(A1)</strong>. Indeed the true value is $1.2^{1/3} = 1.06266$ to five decimal places, and the estimate differs from it by $8.4 \times 10^{-6}$.</p>
+<p><strong>Part (e).</strong></p>
+<p>$$\ln(1 + x) - x + \frac{x^2}{2} = \frac{x^3}{3} - \frac{x^4}{4} + \ldots \quad\text{(M1)},$$</p>
+<p>so</p>
+<p>$$\frac{\ln(1 + x) - x + \frac{x^2}{2}}{x^3} = \frac{1}{3} - \frac{x}{4} + \ldots \to \frac{1}{3} \quad\text{(M1)(A1)}.$$</p>
+<p>A check on the whole item is that the three limits are the coefficients of $x^2$, $x^3$ and $x^3$ in the three series, and that the sign of each matches the sign of the corresponding coefficient: negative one ninth, positive five over eighty-one and positive one third.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (A1) for $1$, (A1) for $\frac{x}{3}$, (A1) for $-\frac{x^2}{9}$, (A1) for $\frac{5x^3}{81}$. The part carries three marks in the paper but the four coefficients are the content of the answer; award the marks as one for the constant and linear pair, one for the quadratic and one for the cubic. Accept the terms in any order and accept unsimplified coefficients such as $\frac{(1/3)(-2/3)}{2}$.</p>
+<p><strong>(b)</strong> (M1) for substituting the series and cancelling; (M1) for dividing through by $x^2$; (A1) for $-\frac{1}{9}$. A candidate who reports $+\frac{1}{9}$ has lost the sign and earns the method marks only.</p>
+<p><strong>(c)</strong> (M1) for the cancellation including the quadratic term; (M1) for dividing through by $x^3$; (A1) for $\frac{5}{81}$. Accept $0.0617$.</p>
+<p><strong>(d)</strong> (M1) for forming the five-term sum; (A1) for $1.06265$; (M1) for the first omitted term $9.66 \times 10^{-6}$; (A1) for the bound, which must cite either the alternating-series test or the monotone decrease of the terms. A candidate who verifies the bound by direct computation of $1.2^{1/3}$ has not shown what was asked and earns the first three marks only.</p>
+<p><strong>(e)</strong> (M1) for the cancellation; (M1) for dividing through by $x^3$; (A1) for $\frac{1}{3}$.</p>
+<p>Throughout, accept decimals to at least four significant figures for the estimate in (d) and three significant figures elsewhere.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A limit of the form $\lim_{x \to 0}\frac{g(x)}{x^n}$, where $g$ has a zero of some order at the origin, is a machine for reading off coefficients. If $g(x) = a_n x^n + a_{n+1}x^{n+1} + \ldots$ then the quotient is $a_n + a_{n+1}x + \ldots$ and the limit is $a_n$. Every part of this item is that observation applied to a series that has already been written down, and the only work is in subtracting exactly enough terms that the first survivor is the coefficient wanted.</p>
+<p>That is why the three numerators are built the way they are. In part (b) the constant and linear terms are removed, so the difference starts at $x^2$ and the limit is the coefficient of $x^2$, namely $-\frac{1}{9}$. In part (c) the quadratic term is removed as well, so the difference starts at $x^3$ and the limit is $\frac{5}{81}$. In part (e) the same construction is applied to the logarithm, whose series has no constant term, so only two terms are removed and the limit is $\frac{1}{3}$. A candidate who removes too few terms finds $\frac{0}{0}$ and must go back; a candidate who removes too many gets a limit of zero and should notice that the answer has become trivial.</p>
+<p>The signs deserve a remark, because they are the part most often lost. For $0 &lt; p &lt; 1$ the binomial coefficients are positive for $n = 0$ and $n = 1$ and then alternate in sign from $n = 2$ onwards, because the factor $p - n$ is negative for every $n \geq 2$ and the number of such factors grows by one each time. Hence the quadratic coefficient is negative, the cubic positive, the quartic negative, and so on. The same alternation is what makes the error bound in part (d) available.</p>
+<p>On that bound: the alternating-series theorem says that when the terms decrease in magnitude and alternate in sign, truncating after a given term leaves an error smaller than the first omitted term. Here the terms at $x = 0.2$ are $0.00444$, $0.000494$, $0.0000658$ and $0.00000966$, which decrease steadily, so the five-term estimate is good to better than $10^{-5}$ without any need to know the true value. The asymmetry of the actual error, $8.4 \times 10^{-6}$ against a bound of $9.66 \times 10^{-6}$, is typical: the bound is close to tight here because the terms are decreasing by roughly a factor of seven each time.</p>
+<p>Finally, note what the figure shows. The linear approximation and the five-term polynomial both pass through $(0, 1)$ with gradient $\frac{1}{3}$, so both are tangent to the curve at the origin and the difference between either of them and the curve begins with a quadratic term. That is the geometric content of the cancellation in part (b), and it is why the curve and the polynomial are hard to separate by eye near the origin and clearly separate by $x = 0.8$.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 5: Calculus — The binomial series with a fractional exponent read off term by term as the limit of a telescoping numerator, and an alternating-series bound on the truncation error</dd></div>
+  <div><dt>Challenge lever</dt><dd>Each limit in parts (b), (c) and (e) is engineered so that the terms subtracted from the numerator are exactly the terms that cancel, and the value of the limit is the coefficient of the first surviving term. A candidate who expands to fewer terms than the part requires gets zero divided by zero and cannot proceed, while a candidate who expands correctly but forgets that the x squared term carries a minus sign reports positive one ninth instead of negative one ninth.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 5.19 Maclaurin series to obtain expansions for e to the x, sin x, cos x, ln of one plus x, and one plus x to the p</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The exponent one third is chosen so that the coefficients are simple fractions and the truncation error at x equal to zero point two falls just under ten to the minus five.</dd></div>
+  <div><dt>Verification</dt><dd>coefficients computed from the general binomial formula; the estimate, the true value and the error bound all asserted numerically</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P3_2017May_TZ0_q03 (similarity 0.022)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL2.4-001 (similarity 0.018)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

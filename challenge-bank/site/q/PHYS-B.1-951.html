@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-B.1-951 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A four-layer wall whose resistances are in series, the temperature drop across each layer, the concentration of the resistance in the insulation, and the error made by averaging the two conductivities arithmetically</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-B.1-951</p>
+<button type="button" class="q-done-page" data-qid="PHYS-B.1-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-B.1-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme B: The particulate nature of matter</span><span class="chip chip-key">B.1 Thermal energy transfers: conduction, thermal conductivity, the rate of energy transfer through a composite slab, thermal resistance and the U-value of a building element</span><span class="chip">P2</span><span class="chip">18 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Calculate</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cross-section of a wall drawn with its thicknesses to scale. From the inside to the outside there are four layers: a thin inside surface film, a thick brick layer, a thick insulation layer, and a thin outside surface film. Each layer is labelled with its thickness and conductivity, or with its surface resistance for the two films. A horizontal arrow above the wall shows the direction of the energy transfer, and the room and outside air temperatures are marked at each side."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="235" y="22" text-anchor="middle" font-size="12" fill="#1e293b">the wall in cross-section, thicknesses to scale</text><line x1="110" y1="42" x2="360" y2="42" stroke="#0f172a" stroke-width="1.6"/><polygon points="372,42 360,36 360,48" fill="#0f172a"/><text x="235" y="34" text-anchor="middle" font-size="10.5" fill="#334155">energy transfer</text><text x="58" y="62" text-anchor="start" font-size="10.5" fill="#334155">room air, 21 °C</text><text x="412" y="62" text-anchor="end" font-size="10.5" fill="#334155">outside air, -3 °C</text><rect x="60" y="74" width="30" height="110" fill="#e2e8f0" stroke="#64748b" stroke-width="1.1" rx="2"/><rect x="90" y="74" width="175" height="110" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3" rx="2"/><rect x="265" y="74" width="125" height="110" fill="#dcfce7" stroke="#15803d" stroke-width="1.3" rx="2"/><rect x="390" y="74" width="30" height="110" fill="#e2e8f0" stroke="#64748b" stroke-width="1.1" rx="2"/><text x="75" y="116" text-anchor="middle" font-size="10" fill="#475569">film</text><text x="75" y="138" text-anchor="middle" font-size="10" fill="#475569">R =</text><text x="75" y="160" text-anchor="middle" font-size="10" fill="#475569">0.130</text><text x="177" y="116" text-anchor="middle" font-size="11" fill="#7f1d1d">brick</text><text x="177" y="140" text-anchor="middle" font-size="11" fill="#7f1d1d">0.105 m</text><text x="177" y="162" text-anchor="middle" font-size="11" fill="#7f1d1d">k = 0.60</text><text x="327" y="116" text-anchor="middle" font-size="11" fill="#14532d">insulation</text><text x="327" y="140" text-anchor="middle" font-size="11" fill="#14532d">0.075 m</text><text x="327" y="162" text-anchor="middle" font-size="11" fill="#14532d">k = 0.035</text><text x="405" y="116" text-anchor="middle" font-size="10" fill="#475569">film</text><text x="405" y="138" text-anchor="middle" font-size="10" fill="#475569">R =</text><text x="405" y="160" text-anchor="middle" font-size="10" fill="#475569">0.040</text><text x="235" y="206" text-anchor="middle" font-size="10" fill="#475569">the two surface films are surface resistances per unit area and are drawn thicker than scale</text><text x="235" y="224" text-anchor="middle" font-size="10" fill="#475569">the same energy per second crosses every layer, so the four resistances add</text></g></svg><figcaption>The wall as a series chain of four resistances. The brick and the insulation are conduction resistances, proportional to thickness and inversely proportional to conductivity, and the two films are surface resistances that exist whether or not the wall does. Because the same energy per second crosses each layer in turn, the resistances add rather than average, and the temperature falls in steps whose sizes are proportional to the resistances.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A wall of area $A = 12.0\,\mathrm{m^2}$ separates a room at $21\,^\circ\mathrm{C}$ from outside air at $-3\,^\circ\mathrm{C}$. From the inside to the outside it consists of an inside surface film of resistance $0.130\,\mathrm{m^2\,K\,W^{-1}}$, a brick layer $0.105\,$m thick of conductivity $k = 0.60\,\mathrm{W\,m^{-1}\,K^{-1}}$, an insulation layer $0.075\,$m thick of conductivity $k = 0.035\,\mathrm{W\,m^{-1}\,K^{-1}}$, and an outside surface film of resistance $0.040\,\mathrm{m^2\,K\,W^{-1}}$.</p>
+<p>Recall that the resistance of a layer of thickness $L$, conductivity $k$ and area $A$ is $R = \dfrac{L}{kA}$, that resistances in series add, and that the rate of energy transfer is $\dfrac{\Delta Q}{\Delta t} = \dfrac{\Delta T}{R}$.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the total resistance per unit area of the wall is $2.49\,\mathrm{m^2\,K\,W^{-1}}$ and that its U-value is $0.402\,\mathrm{W\,m^{-2}\,K^{-1}}$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Calculate the rate at which energy is transferred through the wall.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Determine the temperature drop across each of the four resistances, the temperature of the inside surface and of the outside surface, and verify that the four drops sum to the total difference.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>The insulation is $0.075\,$m of the $0.180\,$m of solid material, yet it carries most of the resistance. Explain why, with reference to the two conductivities.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>A student averages the two conductivities arithmetically to obtain a single effective conductivity for the $0.180\,$m of solid material. Explain why this is the wrong average for layers in series, and calculate the factor by which it overstates the energy transfer.</p> <em>(Explain)</em></li><li><span class="marks">[3 marks]</span><strong>(f)</strong> <p>Determine the thickness of insulation that would halve the rate of energy transfer, and explain why it is more than twice the present thickness.</p> <em>(Determine)</em></li></ol>
+<p class="reveal-note">Total: 18 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="18" data-ai-ref="PHYS-B.1-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A wall of area $A = 12.0\,\mathrm{m^2}$ separates a room at $21\,^\circ\mathrm{C}$ from outside air at $-3\,^\circ\mathrm{C}$. From the inside to the outside it consists of an inside surface film of resistance $0.130\,\mathrm{m^2\,K\,W^{-1}}$, a brick layer $0.105\,$m thick of conductivity $k = 0.60\,\mathrm{W\,m^{-1}\,K^{-1}}$, an insulation layer $0.075\,$m thick of conductivity $k = 0.035\,\mathrm{W\,m^{-1}\,K^{-1}}$, and an outside surface film of resistance $0.040\,\mathrm{m^2\,K\,W^{-1}}$.
+
+Recall that the resistance of a layer of thickness $L$, conductivity $k$ and area $A$ is $R = \dfrac{L}{kA}$, that resistances in series add, and that the rate of energy transfer is $\dfrac{\Delta Q}{\Delta t} = \dfrac{\Delta T}{R}$.
+
+(a) Show that the total resistance per unit area of the wall is $2.49\,\mathrm{m^2\,K\,W^{-1}}$ and that its U-value is $0.402\,\mathrm{W\,m^{-2}\,K^{-1}}$. [3 marks] (Show that)
+(b) Calculate the rate at which energy is transferred through the wall. [3 marks] (Calculate)
+(c) Determine the temperature drop across each of the four resistances, the temperature of the inside surface and of the outside surface, and verify that the four drops sum to the total difference. [3 marks] (Determine)
+(d) The insulation is $0.075\,$m of the $0.180\,$m of solid material, yet it carries most of the resistance. Explain why, with reference to the two conductivities. [3 marks] (Explain)
+(e) A student averages the two conductivities arithmetically to obtain a single effective conductivity for the $0.180\,$m of solid material. Explain why this is the wrong average for layers in series, and calculate the factor by which it overstates the energy transfer. [3 marks] (Explain)
+(f) Determine the thickness of insulation that would halve the rate of energy transfer, and explain why it is more than twice the present thickness. [3 marks] (Determine)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The resistance of each solid layer per unit area is $L/k$ <strong>(M1)</strong>, so</p>
+<p>$$R_{\mathrm{brick}} = \frac{0.105}{0.60} = 0.175\,\mathrm{m^2\,K\,W^{-1}}, \qquad R_{\mathrm{ins}} = \frac{0.075}{0.035} = 2.143\,\mathrm{m^2\,K\,W^{-1}}.$$</p>
+<p>Adding the two films,</p>
+<p>$$R_{\mathrm{tot}} = 0.130 + 0.175 + 2.143 + 0.040 = 2.49\,\mathrm{m^2\,K\,W^{-1}} \quad\text{(M1)(A1)},$$</p>
+<p>and the U-value is its reciprocal,</p>
+<p>$$U = \frac{1}{R_{\mathrm{tot}}} = \frac{1}{2.488} = 0.402\,\mathrm{W\,m^{-2}\,K^{-1}} \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong> The total resistance of the wall is</p>
+<p>$$R = \frac{R_{\mathrm{tot}}}{A} = \frac{2.488}{12.0} = 0.2073\,\mathrm{K\,W^{-1}}$$</p>
+<p>and the temperature difference across it is $21 - (-3) = 24\,\mathrm{K}$, so</p>
+<p>$$\frac{\Delta Q}{\Delta t} = \frac{24}{0.2073} = 116\,\mathrm{W} \quad\text{(M1)(A1)}.$$</p>
+<p><strong>Part (c).</strong> The same rate crosses every resistance, so each drop is $\Delta T_i = (\Delta Q/\Delta t)\,R_i/A$ <strong>(M1)</strong>:</p>
+<p>$$\Delta T_{\mathrm{si}} = 116 \times \frac{0.130}{12.0} = 1.25\,\mathrm{K},$$</p>
+<p>$$\Delta T_{\mathrm{brick}} = 116 \times \frac{0.175}{12.0} = 1.69\,\mathrm{K},$$</p>
+<p>$$\Delta T_{\mathrm{ins}} = 116 \times \frac{2.143}{12.0} = 20.7\,\mathrm{K},$$</p>
+<p>$$\Delta T_{\mathrm{so}} = 116 \times \frac{0.040}{12.0} = 0.386\,\mathrm{K} \quad\text{(A1)}.$$</p>
+<p>The surface temperatures are therefore</p>
+<p>$$T_{\mathrm{in}} = 21 - 1.25 = 19.7\,^\circ\mathrm{C}, \qquad T_{\mathrm{out}} = -3 + 0.386 = -2.61\,^\circ\mathrm{C} \quad\text{(A1)},$$</p>
+<p>and the brick-to-insulation interface sits at $21 - 1.25 - 1.69 = 18.1\,^\circ\mathrm{C}$. The four drops sum to</p>
+<p>$$1.25 + 1.69 + 20.7 + 0.386 = 24.0\,\mathrm{K} \quad\text{(A1)},$$</p>
+<p>which is the total difference, as it must be.</p>
+<p><strong>Part (d).</strong> The resistance of a conduction layer is $L/k$, so what matters is not the thickness but the thickness divided by the conductivity <strong>(M1)</strong>. The brick contributes $0.105/0.60 = 0.175$ and the insulation $0.075/0.035 = 2.14$, a ratio of twelve to one. The insulation is thin because its conductivity is seventeen times smaller than that of brick <strong>(A1)</strong>: $0.60/0.035 = 17$. In shares of the total resistance the insulation takes $2.143/2.488 = 86.1\%$ and the brick only $7.03\%$, even though the insulation is $41.7\%$ of the thickness <strong>(A1)</strong>. This is the whole point of insulation: it is not thick, it is a poor conductor.</p>
+<p><strong>Part (e).</strong> For layers in series the resistances add, so the effective conductivity of the combined $0.180\,$m is</p>
+<p>$$k_{\mathrm{series}} = \frac{L_1 + L_2}{L_1/k_1 + L_2/k_2} = \frac{0.180}{2.318} = 0.0776\,\mathrm{W\,m^{-1}\,K^{-1}} \quad\text{(M1)},$$</p>
+<p>which is the thickness-weighted harmonic mean, not the arithmetic one <strong>(M1)</strong>. The arithmetic mean is</p>
+<p>$$k_{\mathrm{arith}} = \frac{0.60 + 0.035}{2} = 0.3175\,\mathrm{W\,m^{-1}\,K^{-1}},$$</p>
+<p>four point one times larger, because the arithmetic mean is dominated by the good conductor while the heat flow is throttled by the bad one. It gives</p>
+<p>$$R_{\mathrm{naive}} = \frac{0.180}{0.3175 \times 12.0} = 0.04724\,\mathrm{K\,W^{-1}}, \qquad \frac{\Delta Q}{\Delta t} = \frac{24}{0.04724} = 508\,\mathrm{W} \quad\text{(A1)},$$</p>
+<p>against the correct $116\,$W, an overstatement by a factor of</p>
+<p>$$\frac{508}{116} = 4.39 \quad\text{(A1)}.$$</p>
+<p><strong>Part (f).</strong> Halving the transfer requires doubling the total resistance per unit area, from $2.488$ to $4.976\,\mathrm{m^2\,K\,W^{-1}}$ <strong>(M1)</strong>. The three resistances that are not insulation total $0.130 + 0.175 + 0.040 = 0.345$, so the insulation must supply</p>
+<p>$$R_{\mathrm{ins}} = 4.976 - 0.345 = 4.631\,\mathrm{m^2\,K\,W^{-1}},$$</p>
+<p>and therefore</p>
+<p>$$L = kR = 0.035 \times 4.631 = 0.162\,\mathrm{m} \quad\text{(M1)(A1)}.$$</p>
+<p>That is $2.16$ times the present thickness, not twice, because the films and the brick still resist <strong>(A1)</strong>: doubling only the insulation would take the total from $2.488$ to $0.345 + 2 \times 2.143 = 4.631$, which is a transfer of $24 \times 12.0/4.631 = 62.2\,$W rather than $58.0\,$W.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for $L/k$ for both solid layers; (M1) for adding all four resistances; (A1) for $2.49\,\mathrm{m^2\,K\,W^{-1}}$; (A1) for $0.402\,\mathrm{W\,m^{-2}\,K^{-1}}$. Accept $2.48$ and $0.403$.</p>
+<p><strong>(b)</strong> (M1) for dividing the total resistance by the area, or for using $U A \Delta T$ directly; (A1) for $116\,$W. Accept $115$ or $116\,$W. A candidate who forgets the area and reports $1.39\,$kW has used the resistance per unit area as the resistance and loses the method mark.</p>
+<p><strong>(c)</strong> (M1) for $\Delta T_i = \dot Q R_i/A$ or the equivalent share argument; (A1) for the four drops; (A1) for the two surface temperatures; (A1) for the sum equal to $24\,$K. Award the surface-temperature mark for $19.7\,^\circ\mathrm{C}$ and $-2.6\,^\circ\mathrm{C}$. Follow through from a wrong $\dot Q$ in part (b) throughout this part.</p>
+<p><strong>(d)</strong> (M1) for identifying $L/k$ as the quantity that matters; (A1) for the ratio of the two contributions, about twelve to one; (A1) for the two percentage shares, $86.1\%$ and $7.03\%$, or for the ratio of the conductivities, seventeen. Accept a candidate who argues only from the conductivities.</p>
+<p><strong>(e)</strong> (M1) for the harmonic form $k = (L_1+L_2)/(L_1/k_1 + L_2/k_2)$; (M1) for the statement that series resistances add so the conductivities do not; (A1) for $0.3175$ identified as arithmetic; (A1) for $508\,$W; (A1) for the factor $4.39$. Accept $4.4$.</p>
+<p><strong>(f)</strong> (M1) for doubling the total resistance per unit area; (M1) for subtracting the other three resistances; (A1) for $0.162\,$m; (A1) for the explanation that the other three resistances are unchanged. Accept $0.16\,$m. A candidate who answers $0.150\,$m has doubled only the insulation and should lose the final mark only.</p>
+<p>Throughout, accept three significant figures and accept answers in which the surface films are omitted, with the corresponding values $2.318\,\mathrm{m^2\,K\,W^{-1}}$, $U = 0.431\,\mathrm{W\,m^{-2}\,K^{-1}}$ and $124\,$W.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>Conduction through a composite wall is the clearest example in the syllabus of a quantity that adds when it looks as though it should average. The reason is worth stating once and keeping. The rate of energy transfer is the same through every layer, because in the steady state energy cannot pile up at an interface: whatever enters the brick must leave it and enter the insulation. A common rate with individual temperature differences means the resistances add, exactly as they do for resistors in series. It is only in the parallel arrangement, where the same temperature difference drives several independent paths, that the conductances add and the conductivities average arithmetically.</p>
+<p>That distinction is what part (e) is testing. The thickness-weighted harmonic mean $k = (L_1+L_2)/(L_1/k_1+L_2/k_2)$ is the correct composite for a series stack, and it is always smaller than the arithmetic mean, dramatically so when the two conductivities differ by a factor of seventeen. Here the arithmetic mean is $0.3175$ and the correct value is $0.0776$, and since the heat rate is proportional to the effective conductivity, the naive answer is too large by the ratio of the two, which is $4.09$ for the conductivity and $4.39$ once the surface films are included in the correct total but not in the naive one. The direction of the error is the useful part: averaging conductivities always overestimates the heat loss through a series wall, so a designer who makes this mistake specifies too little insulation.</p>
+<p>Part (d) is the same fact seen from the other side. Resistance is $L/k$, and the two layers have almost the same thickness but conductivities differing by a factor of seventeen, so the resistance ratio is seventeen to one rather than one to one. This is why insulation materials are chosen for a small $k$ rather than for a large thickness: a centimetre of a good insulator is worth many centimetres of brick. It is also why the temperature profile through the wall is a staircase with one enormous step. The inside surface sits at $19.7\,^\circ\mathrm{C}$, only $1.25\,$K below the room air, because the inside film is a thin boundary layer of still air with a small resistance; the outside surface sits at $-2.61\,^\circ\mathrm{C}$, only $0.39\,$K above the outside air; and the remaining $20.7\,$K falls across the insulation. The interface between brick and insulation is at $18.1\,^\circ\mathrm{C}$, which is well above the dew point of typical room air, and that is a second reason for putting the insulation where this wall puts it: it keeps the structure warm and dry.</p>
+<p>Part (f) is a diminishing-returns calculation that is worth doing explicitly because it defeats the intuition that doubling the insulation halves the loss. Doubling the total resistance means the insulation has to supply $4.631\,\mathrm{m^2\,K\,W^{-1}}$ rather than $2.143$, which is $2.16$ times as much, because the films and the brick contribute their $0.345$ either way. As more insulation is added that fixed part comes to dominate, and the transfer rate falls towards zero far more slowly than the thickness rises. Removing the insulation altogether would give $24 \times 12.0/0.345 = 835\,$W, seven times the present value, which is the other end of the same curve: the first few centimetres of insulation buy a great deal and each further centimetre buys less.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme B: The particulate nature of matter — A four-layer wall whose resistances are in series, the temperature drop across each layer, the concentration of the resistance in the insulation, and the error made by averaging the two conductivities arithmetically</dd></div>
+  <div><dt>Challenge lever</dt><dd>The wall presents four resistances in series, and the item is built so that every shortcut a candidate might take lands on a specific wrong number. Averaging the two conductivities arithmetically, which is the natural first move, overstates the heat loss by a factor of four point three nine. Using only the insulation understates it by sixteen per cent. And doubling the insulation thickness does not halve the loss, because the films and the brick do not go away.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>B.1 Thermal energy transfers: conduction, thermal conductivity, the rate of energy transfer through a composite slab, thermal resistance and the U-value of a building element</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The thicknesses, conductivities and surface resistances are typical published values for a brick cavity wall with insulation; the arithmetic-mean trap and the halving calculation were written for this item.</dd></div>
+  <div><dt>Verification</dt><dd>the four resistances computed from the given thicknesses, conductivities and film values; the temperature drops apportioned in proportion to them and checked against the total; the naive arithmetic mean evaluated alongside the correct harmonic mean</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P2_2007May_TZ1_q08 (similarity 0.004)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-B.1-901 (similarity 0.033)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

@@ -71,3 +71,13 @@ echo "shell works"
 ```text
 shell works
 ```
+
+```kotlin run
+fun main() {
+    println("owned by tools/verify_kotlin.py, not by this harness")
+}
+```
+
+```text
+this fence is deliberately never compared here
+```

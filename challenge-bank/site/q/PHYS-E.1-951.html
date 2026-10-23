@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-E.1-951 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Estimating the radius and the density of a gold-197 nucleus, and using the Coulomb potential energy to find how close a 5.50 MeV alpha particle can actually get to it</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-E.1-951</p>
+<button type="button" class="q-done-page" data-qid="PHYS-E.1-951" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-E.1-951">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme E: Nuclear and quantum physics</span><span class="chip chip-key">E.1 Structure of the atom: the nuclear model, the nuclear radius R = r0 A^(1/3) with r0 = 1.2 fm, the density of nuclear matter, and the Coulomb barrier probed by alpha-particle scattering</span><span class="chip">P2</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Derive</span><span class="chip">Calculate</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 470 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels. The left panel shows a large shaded circle labelled as the gold nucleus with its radius marked R, and a small filled dot to its right labelled as an alpha particle with an arrow pointing left towards the nucleus. The right panel is a graph with potential energy on the vertical axis and distance from the nucleus centre on the horizontal axis. A steeply rising curve falls from the top left to the bottom right, a horizontal dashed line crosses it, and the point where they meet is marked as the turning point. A vertical dashed line near the left marks the nuclear surface."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><text x="112" y="26" text-anchor="middle" font-size="12" fill="#1e293b">the encounter</text><circle cx="80" cy="125" r="30" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.6"/><text x="80" y="129" text-anchor="middle" font-size="10" fill="#7f1d1d">gold</text><line x1="80" y1="125" x2="110" y2="125" stroke="#7f1d1d" stroke-width="1" stroke-dasharray="3 2"/><text x="95" y="112" text-anchor="middle" font-size="11" fill="#7f1d1d">R</text><circle cx="196" cy="125" r="5" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><line x1="184" y1="125" x2="126" y2="125" stroke="#0f172a" stroke-width="1.6"/><polygon points="118,125 130,120 130,130" fill="#0f172a"/><text x="196" y="148" text-anchor="middle" font-size="10.5" fill="#334155">alpha</text><text x="150" y="200" text-anchor="middle" font-size="10.5" fill="#475569">head-on, so the speed along the line of centres falls to zero at the turning point</text><text x="150" y="218" text-anchor="middle" font-size="10.5" fill="#475569">and every joule of kinetic energy has become electric potential energy</text><text x="352" y="26" text-anchor="middle" font-size="12" fill="#1e293b">the Coulomb barrier</text><line x1="268" y1="235" x2="452" y2="235" stroke="#1e293b" stroke-width="1.4"/><line x1="268" y1="235" x2="268" y2="45" stroke="#1e293b" stroke-width="1.4"/><polyline points="452.0,221.3 406.0,216.8 394.9,215.2 360.0,207.7 329.3,194.0 314.0,180.4 298.7,153.1 289.5,118.0 283.3,71.2" fill="none" stroke="#b91c1c" stroke-width="1.6"/><line x1="268" y1="215.2" x2="452" y2="215.2" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="5 3"/><text x="272" y="229.2" text-anchor="start" font-size="10.5" fill="#1d4ed8">K = 5.50 MeV</text><circle cx="394.859" cy="215.2" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0"/><text x="394.859" y="203.2" text-anchor="middle" font-size="10.5" fill="#1d4ed8">turning point</text><line x1="289.413" y1="235" x2="289.413" y2="62" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/><text x="289.413" y="54" text-anchor="middle" font-size="10" fill="#64748b">nuclear surface</text><text x="272" y="32" text-anchor="start" font-size="10" fill="#64748b">V / MeV</text><text x="452" y="252" text-anchor="end" font-size="10" fill="#64748b">r / fm</text></g></svg><figcaption>The encounter and the potential it takes place in. The left panel shows the geometry: the alpha particle approaches the gold nucleus along the line of centres, so its speed along that line falls to zero at the turning point. The right panel plots the electric potential energy of the alpha particle against its distance from the centre of the nucleus. The curve is the Coulomb potential, which rises without limit as the distance falls, and the dashed horizontal line is the kinetic energy the alpha arrives with. Where the two meet, the kinetic energy has been entirely converted and the particle turns back. The vertical dashed line marks the nuclear surface: the turning point lies well to the right of it, which is the graphical statement that the alpha never reaches the strong force.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A nucleus may be modelled as a sphere of uniformly distributed positive charge. The radius of a nucleus of mass number $A$ is</p>
+<p>$$R = r_0 A^{1/3},$$</p>
+<p>where $r_0 = 1.2\,\mathrm{fm}$ is an empirical constant and $1\,\mathrm{fm} = 10^{-15}\,\mathrm{m}$. The atomic mass unit is $u = 1.661 \times 10^{-27}\,\mathrm{kg}$, and the product of the Coulomb constant and the square of the elementary charge is $ke^2 = 1.44\,\mathrm{MeV\,fm}$, so that the electric potential energy of two charges $q_1$ and $q_2$ separated by a distance $r$ is $U = \dfrac{q_1 q_2}{4\pi\varepsilon_0 r}$, which equals $\dfrac{ke^2}{r}$ when $q_1q_2 = e^2$.</p>
+<p>An alpha particle of charge $+2e$ and kinetic energy $5.50\,\mathrm{MeV}$ is fired directly at a stationary nucleus of gold-197, which has $Z = 79$ and $A = 197$. The alpha particle is slowed by electrostatic repulsion alone.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Show that the radius of a gold-197 nucleus is $6.98\,\mathrm{fm}$.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Derive an expression for the density of nuclear matter that contains no reference to the mass number, evaluate it, and hence show that a $5.00\,\mathrm{cm^3}$ lump of nuclear matter would have a mass of $1.15 \times 10^{12}\,\mathrm{kg}$.</p> <em>(Derive)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Calculate the electric potential energy of an alpha particle in contact with the surface of the gold nucleus, and state the minimum kinetic energy the alpha particle would need in order to reach that surface.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the distance of closest approach of the $5.50\,\mathrm{MeV}$ alpha particle, its distance from the nuclear surface at that point, and the consequence for the strong nuclear force.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>The mass of an alpha particle is $4.00u$. Show that it is travelling at $1.63 \times 10^{7}\,\mathrm{m\,s^{-1}}$ before the encounter, express this as a fraction of the speed of light, and state why the classical treatment of the encounter is justified.</p> <em>(Show that)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="PHYS-E.1-951">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A nucleus may be modelled as a sphere of uniformly distributed positive charge. The radius of a nucleus of mass number $A$ is
+
+$$R = r_0 A^{1/3},$$
+
+where $r_0 = 1.2\,\mathrm{fm}$ is an empirical constant and $1\,\mathrm{fm} = 10^{-15}\,\mathrm{m}$. The atomic mass unit is $u = 1.661 \times 10^{-27}\,\mathrm{kg}$, and the product of the Coulomb constant and the square of the elementary charge is $ke^2 = 1.44\,\mathrm{MeV\,fm}$, so that the electric potential energy of two charges $q_1$ and $q_2$ separated by a distance $r$ is $U = \dfrac{q_1 q_2}{4\pi\varepsilon_0 r}$, which equals $\dfrac{ke^2}{r}$ when $q_1q_2 = e^2$.
+
+An alpha particle of charge $+2e$ and kinetic energy $5.50\,\mathrm{MeV}$ is fired directly at a stationary nucleus of gold-197, which has $Z = 79$ and $A = 197$. The alpha particle is slowed by electrostatic repulsion alone.
+
+(a) Show that the radius of a gold-197 nucleus is $6.98\,\mathrm{fm}$. [3 marks] (Show that)
+(b) Derive an expression for the density of nuclear matter that contains no reference to the mass number, evaluate it, and hence show that a $5.00\,\mathrm{cm^3}$ lump of nuclear matter would have a mass of $1.15 \times 10^{12}\,\mathrm{kg}$. [4 marks] (Derive)
+(c) Calculate the electric potential energy of an alpha particle in contact with the surface of the gold nucleus, and state the minimum kinetic energy the alpha particle would need in order to reach that surface. [3 marks] (Calculate)
+(d) Determine the distance of closest approach of the $5.50\,\mathrm{MeV}$ alpha particle, its distance from the nuclear surface at that point, and the consequence for the strong nuclear force. [3 marks] (Determine)
+(e) The mass of an alpha particle is $4.00u$. Show that it is travelling at $1.63 \times 10^{7}\,\mathrm{m\,s^{-1}}$ before the encounter, express this as a fraction of the speed of light, and state why the classical treatment of the encounter is justified. [3 marks] (Show that)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> The mass number of gold-197 is $A = 197$, so</p>
+<p>$$R = r_0 A^{1/3} = 1.2 \times 197^{1/3} = 1.2 \times 5.819 = 6.98\,\mathrm{fm} \quad\text{(M1)(A1)}.$$</p>
+<p>The cube root is the point of the formula: doubling the mass number multiplies the radius by $2^{1/3} = 1.26$, not by two, which is why nuclear matter has a constant density <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> The nucleus contains $A$ nucleons, so its mass is $M = Au$ and its volume is $V = \frac{4}{3}\pi R^3 = \frac{4}{3}\pi r_0^3 A$ <strong>(M1)</strong>. Therefore</p>
+<p>$$\rho = \frac{M}{V} = \frac{Au}{\frac{4}{3}\pi r_0^3 A} = \frac{3u}{4\pi r_0^3} \quad\text{(M1)},$$</p>
+<p>and the mass number cancels. Substituting,</p>
+<p>$$\rho = \frac{3 \times 1.661 \times 10^{-27}}{4\pi \times (1.2 \times 10^{-15})^3} = \frac{4.983 \times 10^{-27}}{2.1715 \times 10^{-44}} = 2.29 \times 10^{17}\,\mathrm{kg\,m^{-3}} \quad\text{(A1)}.$$</p>
+<p>As a check on the cancellation, the direct route gives the same answer: $M = 197 \times 1.661 \times 10^{-27} = 3.272 \times 10^{-25}\,\mathrm{kg}$ and $V = \frac{4}{3}\pi (6.98 \times 10^{-15})^3 = 1.43 \times 10^{-42}\,\mathrm{m^3}$, whose quotient is again $2.29 \times 10^{17}\,\mathrm{kg\,m^{-3}}$ <strong>(A1)</strong>.</p>
+<p>A volume of $5.00\,\mathrm{cm^3} = 5.00 \times 10^{-6}\,\mathrm{m^3}$ of this material would therefore have</p>
+<p>$$m = \rho V = 2.29 \times 10^{17} \times 5.00 \times 10^{-6} = 1.15 \times 10^{12}\,\mathrm{kg} \quad\text{(A1)},$$</p>
+<p>which is about the mass of a billion tonnes, or roughly the mass of a small mountain.</p>
+<p><strong>Part (c).</strong> The alpha particle carries charge $+2e$ and the gold nucleus carries $+79e$, so the product of the charges is $2 \times 79 \times e^2$ <strong>(M1)</strong> and the potential energy at the surface is</p>
+<p>$$U = \frac{2 \times 79 \times ke^2}{R} = \frac{2 \times 79 \times 1.44}{6.98} = 32.6\,\mathrm{MeV} \quad\text{(M1)(A1)}.$$</p>
+<p>An alpha particle fired from infinity must therefore arrive with at least $32.6\,\mathrm{MeV}$ of kinetic energy in order to reach the surface <strong>(A1)</strong>; anything less is turned back before it gets there.</p>
+<p><strong>Part (d).</strong> At the turning point the kinetic energy has been entirely converted to potential energy <strong>(M1)</strong>, so</p>
+<p>$$K = \frac{2 \times 79 \times ke^2}{r_{\min}} \quad\Rightarrow\quad r_{\min} = \frac{2 \times 79 \times 1.44}{5.50} = 41.4\,\mathrm{fm} \quad\text{(M1)(A1)}.$$</p>
+<p>The separation from the nuclear surface is</p>
+<p>$$r_{\min} - R = 41.4 - 6.98 = 34.4\,\mathrm{fm} \quad\text{(A1)}.$$</p>
+<p>The strong nuclear force has a range of only a few femtometres, so at a separation of $34.4\,\mathrm{fm}$ the alpha particle feels nothing but the Coulomb repulsion <strong>(A1)</strong>. The turning point is a purely electromagnetic result: the strong force never enters the calculation, which is precisely why alpha-particle scattering maps the charge distribution of the nucleus rather than the nuclear matter distribution.</p>
+<p><strong>Part (e).</strong> The kinetic energy is $5.50\,\mathrm{MeV} = 5.50 \times 10^{6} \times 1.602 \times 10^{-19} = 8.81 \times 10^{-13}\,\mathrm{J}$ and the mass is $4.00 \times 1.661 \times 10^{-27} = 6.64 \times 10^{-27}\,\mathrm{kg}$ <strong>(M1)</strong>, so</p>
+<p>$$v = \sqrt{\frac{2K}{m}} = \sqrt{\frac{2 \times 8.81 \times 10^{-13}}{6.64 \times 10^{-27}}} = 1.63 \times 10^{7}\,\mathrm{m\,s^{-1}} \quad\text{(M1)(A1)}.$$</p>
+<p>As a fraction of the speed of light,</p>
+<p>$$\frac{v}{c} = \frac{1.63 \times 10^{7}}{2.998 \times 10^{8}} = 0.0543 \quad\text{(A1)},$$</p>
+<p>which is about one twentieth of the speed of light. The classical treatment is justified because $v \ll c$, so the relativistic correction to the momentum is of order $v^2/c^2 \approx 3 \times 10^{-3}$, far below the precision of the data given <strong>(A1)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for substituting $A = 197$ into $R = r_0A^{1/3}$; (A1) for $6.98\,$fm. Accept $6.98$ or $7.0\,$fm. A candidate who writes $R = 1.2 \times 197 = 236\,$fm has ignored the cube root and earns nothing.</p>
+<p><strong>(b)</strong> (M1) for $M = Au$ and $V = \frac{4}{3}\pi r_0^3A$; (M1) for forming the quotient and cancelling $A$; (A1) for $2.29 \times 10^{17}\,\mathrm{kg\,m^{-3}}$; (A1) for $1.15 \times 10^{12}\,\mathrm{kg}$. The direct route through $M$ and $V$ with $R = 6.98\,$fm earns the density mark but not the cancellation mark. Award the final mark for any mass consistent with the candidate's own density.</p>
+<p><strong>(c)</strong> (M1) for the product of charges $2 \times 79e^2$; (M1) for dividing by $R$ rather than by $r_{\min}$; (A1) for $32.6\,$MeV; (A1) for stating that this is the minimum kinetic energy needed. A candidate who uses $Z = 197$ instead of $Z = 79$ earns the method marks and reports $81.1\,$MeV.</p>
+<p><strong>(d)</strong> (M1) for equating $K$ to the potential energy; (M1) for rearranging to $r_{\min} = 2Zke^2/K$; (A1) for $41.4\,$fm; (A1) for $34.4\,$fm; (A1) for the statement that the strong force is not involved because its range is a few femtometres. Follow through from a wrong $R$ in part (a): a candidate with $R = 236\,$fm reports a negative separation and should lose the second answer mark only.</p>
+<p><strong>(e)</strong> (M1) for converting $5.50\,$MeV to joules; (M1) for the mass $4.00u = 6.64 \times 10^{-27}\,\mathrm{kg}$; (A1) for $1.63 \times 10^{7}\,\mathrm{m\,s^{-1}}$; (A1) for $0.0543$; (A1) for the non-relativistic justification. Accept $1.6 \times 10^{7}\,\mathrm{m\,s^{-1}}$ and $0.054$.</p>
+<p>Throughout, accept three significant figures and accept $c = 3.00 \times 10^{8}\,\mathrm{m\,s^{-1}}$, which gives $v/c = 0.054$.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The three formulas of this item are one formula applied three times. The radius scales as the cube root of the mass number because a nucleus adds nucleons in three dimensions, so the volume, and therefore the mass, scales as $A$ while the radius scales only as $A^{1/3}$. Everything else follows from that single fact. Divide the mass $Au$ by the volume $\frac{4}{3}\pi r_0^3 A$ and the mass number cancels completely, which is the statement that all nuclei have the same density. That is a remarkable result and it is worth saying out loud: a nucleus of twelve nucleons and a nucleus of one hundred and ninety-seven have radii differing by a factor of about $2.54$, but their densities agree to within a percent or two. The constant density is also the reason the nuclear radius was historically measured by scattering: a uniformly charged sphere of radius $R = r_0A^{1/3}$ is the model that the data supported, and the empirical constant $r_0 = 1.2\,$fm is the number that came out of the fit.</p>
+<p>The number $2.29 \times 10^{17}\,\mathrm{kg\,m^{-3}}$ is difficult to feel, and the $5.00\,\mathrm{cm^3}$ comparison exists to make it concrete. Nuclear matter is about $2.29 \times 10^{14}$ times denser than water. A lump the size of a dessertspoon would outweigh a billion tonnes, which is roughly the mass of a hundred thousand railway wagons. The physical reason for the density is that nucleons are held by the strong force, which is short-range and saturating: each nucleon binds only to its immediate neighbours, so adding nucleons adds volume rather than compressing what is already there.</p>
+<p>The Coulomb part of the item is a pure energy conversion. An alpha particle approaching head-on has no angular momentum about the nucleus, so its motion is one-dimensional and the radial kinetic energy falls monotonically to zero at the turning point. The conservation statement is simply $K_{\infty} = U(r_{\min})$, and since $U = 2Zke^2/r$ the turning distance is inversely proportional to the arrival energy. This is why the number $41.4\,$fm is not a constant to be memorised: it is what $5.50\,$MeV buys you against a charge of $+79e$. Doubling the energy halves the distance. It is also why the calculation says nothing whatever about the strong force, whose range is a few femtometres: the alpha particle turns around thirty-four femtometres short of the surface, so the only force it ever feels is the repulsion. Rutherford's great insight was exactly this. If the alpha particles had been able to touch the nuclei, the scattering pattern would have been complicated by an unknown short-range force; because they could not, the pattern was a clean test of the inverse-square law and of the concentration of the positive charge in a tiny volume.</p>
+<p>The last part is a housekeeping check that the classical treatment is legitimate. At $0.054c$ the Lorentz factor differs from one by $1.5 \times 10^{-3}$, which is smaller than the uncertainty in the empirical constant $r_0$ itself. This is worth doing in any nuclear calculation: nuclear energies are measured in mega-electronvolts, which sounds relativistic, but a mega-electronvolt is a large energy only because the nucleon mass is small. The corresponding speeds are always a few percent of the speed of light.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme E: Nuclear and quantum physics — Estimating the radius and the density of a gold-197 nucleus, and using the Coulomb potential energy to find how close a 5.50 MeV alpha particle can actually get to it</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item looks like a substitution exercise and is actually a scale argument. The radius comes from a cube root, the density from a ratio that cancels the mass number entirely, and the distance of closest approach from an energy that the candidate must recognise as an electric potential energy rather than a kinetic one. The climax is that the turning point sits thirty-four femtometres above the nuclear surface: the strong nuclear force, which is the reason the nucleus holds together at all, contributes nothing to the encounter, and a candidate who invokes it has answered a question that was not asked.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>E.1 Structure of the atom: the nuclear model, the nuclear radius R = r0 A^(1/3) with r0 = 1.2 fm, the density of nuclear matter, and the Coulomb barrier probed by alpha-particle scattering</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The gold-197 target and the five point five mega-electronvolt alpha are chosen so that the turning point lands an order of magnitude outside the nuclear radius, which is the physical point of the item.</dd></div>
+  <div><dt>Verification</dt><dd>every quantity computed from r0, A, Z, u, ke2 and the alpha kinetic energy; the density recomputed by the direct mass over volume route as an independent check on the cancellation</dd></div>
+  <div><dt>Nearest bank match</dt><dd>AI-PHY-X012 (similarity 0.012)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-D.3-802 (similarity 0.019)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

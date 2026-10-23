@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL3.15-955 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Intersecting and skew lines: solving the three scalar equations for the two line parameters, and reading the parameter value at which the solution ceases to exist</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL3.15-955</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL3.15-955" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL3.15-955">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 3: Geometry and trigonometry</span><span class="chip chip-key">AHL 3.15 Coincident, parallel, intersecting and skew lines, points of intersection and their coordinates.</span><span class="chip">P1 · Section B</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Derive</span><span class="chip">Find</span><span class="chip">Show that</span><span class="chip">Determine</span></div>
+
+<figure><svg viewBox="0 0 680 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The graph of mu against k for the two lines"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="46" y1="334" x2="634" y2="334" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="334" x2="46" y2="46" stroke="#1e293b" stroke-width="1.4"/><polyline points="46.0,196.0 47.8,196.0 49.7,196.1 51.5,196.1 53.4,196.2 55.2,196.2 57.0,196.2 58.9,196.3 60.7,196.3 62.5,196.4 64.4,196.4 66.2,196.4 68.0,196.5 69.9,196.5 71.7,196.6 73.6,196.6 75.4,196.7 77.2,196.7 79.1,196.8 80.9,196.8 82.8,196.9 84.6,196.9 86.4,197.0 88.3,197.0 90.1,197.1 91.9,197.1 93.8,197.2 95.6,197.2 97.5,197.3 99.3,197.3 101.1,197.4 103.0,197.4 104.8,197.5 106.6,197.6 108.5,197.6 110.3,197.7 112.1,197.7 114.0,197.8 115.8,197.9 117.7,197.9 119.5,198.0 121.3,198.1 123.2,198.1 125.0,198.2 126.9,198.3 128.7,198.3 130.5,198.4 132.4,198.5 134.2,198.6 136.0,198.6 137.9,198.7 139.7,198.8 141.6,198.9 143.4,199.0 145.2,199.1 147.1,199.1 148.9,199.2 150.7,199.3 152.6,199.4 154.4,199.5 156.2,199.6 158.1,199.7 159.9,199.8 161.8,199.9 163.6,200.0 165.4,200.1 167.3,200.2 169.1,200.3 171.0,200.4 172.8,200.5 174.6,200.7 176.5,200.8" fill="none" stroke="#2563eb" stroke-width="1.6"/><polyline points="354.7,70.0 358.4,94.0 362.1,110.0 365.7,121.4 369.4,130.0 373.1,136.7 376.8,142.0 380.4,146.4 384.1,150.0 387.8,153.1 391.4,155.7 395.1,158.0 398.8,160.0 402.5,161.8 406.2,163.3 409.8,164.7 413.5,166.0 417.2,167.1 420.8,168.2 424.5,169.1 428.2,170.0 431.9,170.8 435.6,171.5 439.2,172.2 442.9,172.9 446.6,173.4 450.2,174.0 453.9,174.5 457.6,175.0 461.3,175.5 464.9,175.9 468.6,176.3 472.3,176.7 476.0,177.0 479.7,177.4 483.3,177.7 487.0,178.0 490.7,178.3 494.3,178.6 498.0,178.8 501.7,179.1 505.4,179.3 509.1,179.6 512.7,179.8 516.4,180.0 520.1,180.2 523.8,180.4 527.4,180.6 531.1,180.8 534.8,180.9 538.5,181.1 542.1,181.3 545.8,181.4 549.5,181.6 553.2,181.7 556.8,181.9 560.5,182.0 564.2,182.1 567.9,182.3 571.5,182.4 575.2,182.5 578.9,182.6 582.5,182.7 586.2,182.8 589.9,182.9 593.6,183.0 597.2,183.1 600.9,183.2 604.6,183.3 608.3,183.4 612.0,183.5 615.6,183.6 619.3,183.7 623.0,183.8 626.6,183.8 630.3,183.9 634.0,184.0" fill="none" stroke="#dc2626" stroke-width="1.6"/><text x="618" y="358" text-anchor="middle" font-size="12" fill="#1e293b">k</text><text x="68" y="40" text-anchor="middle" font-size="12" fill="#1e293b">mu</text></g></svg><figcaption>The value of the parameter on the second line plotted against k. The two branches belong to the same rule, and the value of k at which they part company is the value the question asks about.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>Two lines are given by</p>
+<p>$$L_1: \mathbf{r} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + \lambda \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}, \qquad L_2: \mathbf{r} = \begin{pmatrix} 2 \\ 0 \\ 6 \end{pmatrix} + \mu \begin{pmatrix} 2 \\ 2k \\ 6 \end{pmatrix},$$</p>
+<p>where $k$ is a constant.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>Derive an expression for $\mu$ in terms of $k$, and state the set of values of $k$ for which the two lines intersect.</p> <em>(Derive)</em></li><li><span class="marks">[3 marks]</span><strong>(b)</strong> <p>Find the coordinates of the point of intersection when $k = 4$, and the value of $\lambda$ at that point.</p> <em>(Find)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Show that when $k = 2$ the two lines do not intersect, and state the geometric relationship between them in that case.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Determine the value of $k$ for which the two lines intersect at right angles, and find the coordinates of that point of intersection.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Explain what happens to $\mu$ as $k$ approaches the exceptional value, and relate that behaviour to the geometry of the two lines.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="15" data-ai-ref="MATH-AHL3.15-955">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>Two lines are given by
+
+$$L_1: \mathbf{r} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + \lambda \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}, \qquad L_2: \mathbf{r} = \begin{pmatrix} 2 \\ 0 \\ 6 \end{pmatrix} + \mu \begin{pmatrix} 2 \\ 2k \\ 6 \end{pmatrix},$$
+
+where $k$ is a constant.
+
+(a) Derive an expression for $\mu$ in terms of $k$, and state the set of values of $k$ for which the two lines intersect. [3 marks] (Derive)
+(b) Find the coordinates of the point of intersection when $k = 4$, and the value of $\lambda$ at that point. [3 marks] (Find)
+(c) Show that when $k = 2$ the two lines do not intersect, and state the geometric relationship between them in that case. [3 marks] (Show that)
+(d) Determine the value of $k$ for which the two lines intersect at right angles, and find the coordinates of that point of intersection. [3 marks] (Determine)
+(e) Explain what happens to $\mu$ as $k$ approaches the exceptional value, and relate that behaviour to the geometry of the two lines. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> Equating the two position vectors gives the three scalar equations</p>
+<p>$$1 + \lambda = 2 + 2\mu, \qquad 2 + 2\lambda = 2k\mu, \qquad 3 + 3\lambda = 6 + 6\mu \quad\text{(M1)}.$$</p>
+<p>From the first, $\lambda = 1 + 2\mu$. Substituting into the third gives $3 + 3(1 + 2\mu) = 6 + 6\mu$, that is $6 + 6\mu = 6 + 6\mu$, which is an identity, so the third equation carries no information beyond the first. Substituting into the second gives $2 + 2(1 + 2\mu) = 2k\mu$, so $4 + 4\mu = 2k\mu$ and</p>
+<p>$$\mu = \frac{2}{k - 2} \quad\text{(A1)},$$</p>
+<p>which exists for every $k \neq 2$. The two lines therefore intersect for all $k \in \mathbb{R} \setminus \{2\}$ <strong>(A1)</strong>.</p>
+<p><strong>Part (b).</strong> When $k = 4$, $\mu = \frac{2}{2} = 1$ and $\lambda = 1 + 2 = 3$ <strong>(M1)</strong>. Substituting into $L_1$,</p>
+<p>$$\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + 3\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 4 \\ 8 \\ 12 \end{pmatrix} \quad\text{(A1)},$$</p>
+<p>and the same point is obtained from $L_2$ with $\mu = 1$.</p>
+<p><strong>Part (c).</strong> When $k = 2$ the direction vector of $L_2$ is $\begin{pmatrix} 2 \\ 4 \\ 6 \end{pmatrix} = 2\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$, which is a multiple of the direction vector of $L_1$ <strong>(M1)</strong>, so the lines are parallel. They are not coincident, because the point $\begin{pmatrix} 2 \\ 0 \\ 6 \end{pmatrix}$ would have to be a multiple of $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$, and the first component gives the multiple $2$ while the second would then require $0 = 4$ <strong>(A1)</strong>. Since parallel distinct lines never meet, there is no pair $(\lambda, \mu)$ satisfying all three equations <strong>(AG)</strong>.</p>
+<p><strong>Part (d).</strong> The lines meet at right angles when their direction vectors are perpendicular:</p>
+<p>$$\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ 2k \\ 6 \end{pmatrix} = 2 + 4k + 18 = 0 \quad\text{(M1)},$$</p>
+<p>so $4k = -20$ and $k = -5$. Then $\mu = \frac{2}{-7} = -\frac{2}{7}$ and $\lambda = \frac{-5 + 2}{-5 - 2} = \frac{3}{7}$, giving</p>
+<p>$$\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + \frac{3}{7}\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} = \frac{10}{7}\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 10/7 \\ 20/7 \\ 30/7 \end{pmatrix} \quad\text{(A1)}.$$</p>
+<p><strong>Part (e).</strong> As $k$ approaches $2$ the denominator $k - 2$ approaches zero, so $\mu$ grows without bound: it tends to $+\infty$ from above and to $-\infty$ from below <strong>(M1)</strong>. Geometrically the intersection point is</p>
+<p>$$\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + \lambda\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} = \frac{2k}{k - 2}\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix},$$</p>
+<p>which recedes along $L_1$ without limit <strong>(A1)</strong>. The two lines are rotating towards parallelism as $k$ approaches $2$, and in the limit they are parallel and the meeting point has been pushed to infinity, which is exactly what an infinite parameter value means <strong>(AG)</strong>.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for writing the three scalar equations and eliminating one parameter; (A1) for $\mu = \frac{2}{k - 2}$; (A1) for the domain $k \neq 2$, stated as an exclusion or as $\mathbb{R} \setminus \{2\}$. Accept $k \in \mathbb{R}$, $k \neq 2$.</p>
+<p><strong>(b)</strong> (M1) for $\mu = 1$ and $\lambda = 3$; (A1) for $(4, 8, 12)$. Accept the coordinate pair written as a column vector or as a triple.</p>
+<p><strong>(c)</strong> (M1) for showing the direction vector of $L_2$ is a multiple of that of $L_1$ when $k = 2$; (A1) for showing the lines are distinct, by the argument from the second component or by any equivalent test; (A1) for the conclusion that they do not meet. A candidate who states only that the lines are parallel earns the first mark.</p>
+<p><strong>(d)</strong> (M1) for the scalar product $2 + 4k + 18 = 0$; (A1) for $k = -5$; (A1) for the point $\left(\frac{10}{7}, \frac{20}{7}, \frac{30}{7}\right)$. Accept decimals to three significant figures, and accept a candidate who writes the point as $\frac{10}{7}(1, 2, 3)$.</p>
+<p><strong>(e)</strong> (M1) for stating that $\mu$ tends to infinity, or grows without bound, as $k$ tends to $2$; (A1) for the observation that the intersection point recedes along $L_1$; (A1) for connecting the infinite parameter with the parallel limit. Accept an answer that discusses only one side of the asymptote.</p>
+<p>Throughout, accept any consistent notation for the parameters, and award follow-through marks in later parts for arithmetic consistent with a candidate's own expression in part (a).</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The item is built so that the algebra and the geometry report the same exception in two different languages. The formula $\mu = \frac{2}{k - 2}$ has a denominator that vanishes at $k = 2$; the direction vector of $L_2$ becomes a multiple of the direction vector of $L_1$ at exactly the same value. A candidate who notices only the algebra divides by zero; a candidate who notices only the geometry cannot compute the meeting point for the other values of $k$; a candidate who notices both has the complete picture.</p>
+<p>The construction is worth examining because it is reusable. The first and third scalar equations are dependent by design: the point $(2, 0, 6)$ was chosen to be $2 \times (1, 0, 3)$, which lies in the plane spanned by the direction of $L_1$ and the $x$-axis, so the $z$-equation adds nothing once the $x$-equation is imposed. That dependence is why the system reduces to a single equation in $\mu$ and $k$ and no further, and it is why the meeting point always lies on $L_1$ as a multiple of $(1, 2, 3)$.</p>
+<p>Part (e) is the conceptual climax. An infinite parameter is not a failure of the algebra but a statement about the geometry: the two lines rotate towards parallelism, and the point where they cross slides away along $L_1$ at a rate that outpaces any bound. The figure draws $\mu$ against $k$ precisely so that the asymptote is visible as a shape rather than as a sentence, and it deliberately does not mark the value $k = 2$, because locating that value is part of the task.</p>
+<p>A candidate who has understood the item can answer a family of questions it did not ask: for which $k$ are the lines closest, what is the shortest distance between them when $k = 2$, and what happens to the meeting point as $k$ tends to infinity rather than to $2$.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 3: Geometry and trigonometry — Intersecting and skew lines: solving the three scalar equations for the two line parameters, and reading the parameter value at which the solution ceases to exist</dd></div>
+  <div><dt>Challenge lever</dt><dd>The two lines meet for every value of the parameter except one, and at that one value the direction vectors become parallel. The formula for the meeting parameter has that value in its denominator, so the algebra announces the exception by dividing by zero while the geometry announces it by a change of character. A candidate who solves the system without asking when the solution exists will divide by zero and stop.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>AHL 3.15 Coincident, parallel, intersecting and skew lines, points of intersection and their coordinates.</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not applicable: this is an original item.</dd></div>
+  <div><dt>Verification</dt><dd>the intersection condition is a 3x3 linear system in the two parameters and the constant; each claimed point is cross-checked by substituting it into both line equations, the parallel case is cross-checked by the parameter tending to infinity, and the perpendicular case by the dot product of the direction vectors vanishing</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2008Nov_TZ0_q05 (similarity 0.028)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-AHL3.16-001 (similarity 0.043)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-21</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

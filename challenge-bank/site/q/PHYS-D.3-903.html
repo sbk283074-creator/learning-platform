@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-D.3-903 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>D.3 A particle accelerated through a potential difference and then deflected by a uniform electric field: the charge and the mass cancel, leaving a deflection fixed by two potential differences</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-D.3-903</p>
+<button type="button" class="q-done-page" data-qid="PHYS-D.3-903" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-D.3-903">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme D: Fields</span><span class="chip chip-key">D.3 Motion in electromagnetic fields (AHL): the motion of a charged particle in a uniform electric field</span><span class="chip">P2</span><span class="chip">15 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Show that</span><span class="chip">Hence</span></div>
+
+<figure><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The path of a charged particle between two deflection plates and on to a screen beyond them"><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect x="70" y="118" width="110" height="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.1" rx="2"/><rect x="70" y="174" width="110" height="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.1" rx="2"/><line x1="70" y1="126" x2="70" y2="174" stroke="#64748b" stroke-width="1.2"/><line x1="60" y1="150" x2="522" y2="150" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="5 3"/><line x1="510" y1="72" x2="510" y2="228" stroke="#334155" stroke-width="1.6"/><polyline points="70.0,150.0 73.7,150.0 77.3,150.1 81.0,150.2 84.7,150.3 88.3,150.5 92.0,150.7 95.7,151.0 99.3,151.3 103.0,151.6 106.7,152.0 110.3,152.4 114.0,152.9 117.7,153.4 121.3,153.9 125.0,154.5 128.7,155.1 132.3,155.8 136.0,156.5 139.7,157.2 143.3,158.0 147.0,158.8 150.7,159.7 154.3,160.6 158.0,161.5 161.7,162.5 165.3,163.5 169.0,164.6 172.7,165.7 176.3,166.8 180.0,168.0 183.7,169.2 187.3,170.4 191.0,171.6 194.7,172.8 198.3,174.0 202.0,175.2 205.7,176.4 209.3,177.6 213.0,178.8 216.7,180.0 220.3,181.2 224.0,182.4 227.7,183.6 231.3,184.8 235.0,186.0 238.7,187.2 242.3,188.4 246.0,189.6 249.7,190.8 253.3,192.0 257.0,193.2 260.7,194.4 264.3,195.6 268.0,196.8 271.7,198.0 275.3,199.2 279.0,200.4 282.7,201.6 286.3,202.8 290.0,204.0 293.7,205.2 297.3,206.4 301.0,207.6 304.7,208.8 308.3,210.0 312.0,211.2 315.7,212.4 319.3,213.6 323.0,214.8 326.7,216.0 330.3,217.2 334.0,218.4 337.7,219.6 341.3,220.8 345.0,222.0 348.7,223.2 352.3,224.4 356.0,225.6 359.7,226.8 363.3,228.0 367.0,229.2 370.7,230.4 374.3,231.6 378.0,232.8 381.7,234.0 385.3,235.2 389.0,236.4 392.7,237.6 396.3,238.8 400.0,240.0 403.7,241.2 407.3,242.4 411.0,243.6 414.7,244.8 418.3,246.0 422.0,247.2 425.7,248.4 429.3,249.6 433.0,250.8 436.7,252.0 440.3,253.2 444.0,254.4 447.7,255.6 451.3,256.8 455.0,258.0 458.7,259.2 462.3,260.4 466.0,261.6 469.7,262.8 473.3,264.0 477.0,265.2 480.7,266.4 484.3,267.6 488.0,268.8 491.7,270.0 495.3,271.2 499.0,272.4 502.7,273.6 506.3,274.8 510.0,276.0" fill="none" stroke="#2563eb" stroke-width="1.8"/><line x1="180" y1="150" x2="180" y2="168" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 3"/><circle cx="180" cy="168" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><circle cx="510" cy="276" r="3" fill="#2563eb" stroke="#2563eb" stroke-width="0"/><text x="125" y="106" text-anchor="middle" font-size="10.5" fill="#334155">plates, length 6 cm</text><text x="345" y="292" text-anchor="middle" font-size="10.5" fill="#334155">drift to the screen</text><text x="524" y="280" text-anchor="start" font-size="10.5" fill="#334155">screen</text><text x="214" y="164" text-anchor="middle" font-size="10.5" fill="#dc2626">exit</text><text x="56" y="142" text-anchor="end" font-size="10.5" fill="#334155">axis</text></g></svg><figcaption>The path between the plates and on to the screen. Inside the plates the path is parabolic; beyond them no field acts and the particle travels in a straight line along the exit tangent.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>In the deflection tube shown in the figure, particles leave an accelerating gap having been accelerated from rest through a potential difference of $V_{\rm a} = 2e+03 \ \mathrm{V}$, and enter midway between two parallel plates of length $6 \ \mathrm{cm}$ and separation $1.2 \ \mathrm{cm}$, travelling parallel to them. A potential difference of $V_{\rm p} = 120 \ \mathrm{V}$ is maintained across the plates, and a screen stands a further $18 \ \mathrm{cm}$ beyond the end of them.</p>
+<p>The particles are electrons, with charge $e = 1.6e-19 \ \mathrm{C}$ and mass $m = 9.11e-31 \ \mathrm{kg}$. Take the field between the plates to be uniform and to vanish abruptly at their ends, and ignore gravity and relativistic effects.</p>
+<ol class="parts"><li><span class="marks">[4 marks]</span><strong>(a)</strong> <p>Show that the electrons enter the plates at about $2.65e+07 \ \mathrm{m\,s^{-1}}$, and determine the time they spend between the plates and the vertical acceleration they experience there.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Determine the deflection of the electrons as they leave the plates, and the angle their direction of travel then makes with the axis. State, with a reason, whether the electrons strike a plate before reaching the end of it.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>The electrons then drift to the screen in field-free space. Determine their total deflection when they reach the screen.</p> <em>(Determine)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Show algebraically that the total deflection is $\displaystyle y = \frac{V_{\rm p}\,\ell(\ell/2 + D)}{2d\,V_{\rm a}}$, where $\ell$ is the plate length, $d$ the plate separation and $D$ the distance from the plates to the screen. Hence explain what would change if the beam were replaced by protons accelerated through the same potential difference, and what would change if the accelerating potential difference alone were doubled.</p> <em>(Show that)</em></li></ol>
+<p class="reveal-note">Total: 15 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="15" data-ai-ref="PHYS-D.3-903">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>In the deflection tube shown in the figure, particles leave an accelerating gap having been accelerated from rest through a potential difference of $V_{\rm a} = 2e+03 \ \mathrm{V}$, and enter midway between two parallel plates of length $6 \ \mathrm{cm}$ and separation $1.2 \ \mathrm{cm}$, travelling parallel to them. A potential difference of $V_{\rm p} = 120 \ \mathrm{V}$ is maintained across the plates, and a screen stands a further $18 \ \mathrm{cm}$ beyond the end of them.
+
+The particles are electrons, with charge $e = 1.6e-19 \ \mathrm{C}$ and mass $m = 9.11e-31 \ \mathrm{kg}$. Take the field between the plates to be uniform and to vanish abruptly at their ends, and ignore gravity and relativistic effects.
+
+(a) Show that the electrons enter the plates at about $2.65e+07 \ \mathrm{m\,s^{-1}}$, and determine the time they spend between the plates and the vertical acceleration they experience there. [4 marks] (Show that)
+(b) Determine the deflection of the electrons as they leave the plates, and the angle their direction of travel then makes with the axis. State, with a reason, whether the electrons strike a plate before reaching the end of it. [4 marks] (Determine)
+(c) The electrons then drift to the screen in field-free space. Determine their total deflection when they reach the screen. [3 marks] (Determine)
+(d) Show algebraically that the total deflection is $\displaystyle y = \frac{V_{\rm p}\,\ell(\ell/2 + D)}{2d\,V_{\rm a}}$, where $\ell$ is the plate length, $d$ the plate separation and $D$ the distance from the plates to the screen. Hence explain what would change if the beam were replaced by protons accelerated through the same potential difference, and what would change if the accelerating potential difference alone were doubled. [4 marks] (Show that)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> Energy conservation through the accelerating gap gives $\frac12 mv^2 = eV_{\rm a}$, so $v = \sqrt{2eV_{\rm a}/m} = 2.651e+07 \ \mathrm{m\,s^{-1}}$ (M1)(A1). The time between the plates is $\ell/v = 2.26 \ \mathrm{ns}$ (A1), during which the transverse acceleration is $a = eV_{\rm p}/(md) = 1.756e+15 \ \mathrm{m\,s^{-2}}$, the field being $V_{\rm p}/d = 1e+04 \ \mathrm{V\,m^{-1}}$ (A1).</p>
+<p><strong>(b)</strong> The deflection at the exit is $y_1 = \frac12 at^2 = 4.5 \ \mathrm{mm}$ (A1), and the transverse speed acquired is $v_y = at = 3.976e+06 \ \mathrm{m\,s^{-1}}$ (A1), so $\tan\theta = v_y/v = 0.15$ and $\theta = 8.53^\circ$ (A1). The electrons do clear the plates: they start on the axis, and half the separation is $6 \ \mathrm{mm}$, comfortably more than $4.5 \ \mathrm{mm}$ (A1).</p>
+<p><strong>(c)</strong> Beyond the plates there is no horizontal acceleration, so the drift lasts $D/v = 6.79 \ \mathrm{ns}$ (M1) and adds $v_y D/v = 27 \ \mathrm{mm}$ (A1). The total deflection on the screen is therefore $31.5 \ \mathrm{mm}$ (A1), of which only about one part in seven is contributed between the plates themselves.</p>
+<p><strong>(d)</strong> Substituting $v^2 = 2(q/m)V_{\rm a}$ and $a = (q/m)V_{\rm p}/d$ into $y = \frac12 a(\ell/v)^2 + v_y D/v$ gives</p>
+<p>$$y = \frac{1}{2}\frac{q}{m}\frac{V_{\rm p}}{d}\frac{\ell^2}{2(q/m)V_{\rm a}} + \frac{q}{m}\frac{V_{\rm p}}{d}\frac{\ell}{2(q/m)V_{\rm a}}\frac{D}{1} = \frac{V_{\rm p}\ell(\ell/2+D)}{2dV_{\rm a}},$$</p>
+<p>with every factor $q/m$ cancelling (M1)(A1). Nothing about the particle survives, so protons accelerated through the same potential difference follow the identical path and strike the screen at the same point, differing only in the direction of the bend, because their charge is positive (A1). Doubling $V_{\rm a}$ alone halves the deflection to $15.7 \ \mathrm{mm}$, since the faster particles spend less time in the field and emerge at a shallower angle (A1).</p>
+<p>Two modelling assumptions are worth recording, because the question makes both of them and a real tube does not. The field was taken to end abruptly at the plates, whereas a real fringe field spreads beyond them and adds a little more deflection than this calculation gives. And the particles reach about $0.088c$ here, so ignoring relativistic dynamics changes the entry speed by a few tenths of one per cent, and hence the deflection by rather less than one per cent; neither correction affects the cancellation, which is exact.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>In (a) allow $a = Eq/m$ with the field stated, or the direct ratio $eV_{\rm p}/(md)$; either earns the method mark. Watch for candidates who take 4000 V as the accelerating p.d. by confusing it with the plate p.d., and for those who square the charge.</p>
+<p>In (b) the 'do they hit a plate' mark should be awarded even if the deflection is slightly wrong, provided the comparison with the half-gap is made. This is the moment in the item where a candidate may notice the model would break down; reward it wherever it appears.</p>
+<p>In (d) the algebra must be shown, not asserted. Require the two substitutions to be explicit -- one replacing $v^2$ and one replacing $a$ -- because the cancellation is invisible otherwise. The identity of proton and electron paths must be stated as an identity, not as an approximation, and a candidate who concedes only that the answer is 'similar' has missed the point entirely. Do not insist on the sign discussion for the final mark, but the better answers will volunteer it.</p>
+<p>Numerical check for markers: with these values the accelerating p.d. is 2e+03 V and the plate p.d. 120 V, so the ratio that governs the geometry is 0.06.</p>
+<p>The empirical proton check belongs here too: proton entry speed 6.185e+05 m per second, acceleration 9.564e+11 m per second squared, time in the plates 97 ns, exit deflection 4.5 mm and screen deflection 31.5 mm -- every intermediate number differs from the electron's by orders of magnitude and every final one is identical, which is precisely what the item is about.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>There are two ways to see the cancellation, and a candidate who has met only one of them will still be surprised by the proton. The first is algebraic: the entry speed squared and the transverse acceleration are both proportional to the charge-to-mass ratio, and the deflection is a ratio of the second to the first, so the ratio cancels. The second is dimensional and closer to the physics: a potential difference is energy per unit charge, so specifying two potential differences specifies two energies per unit charge, and a trajectory built only from those cannot depend on how much charge each particle carries or how much inertia it has. Gravity is absent from the answer for the same reason, though here it is negligible rather than cancelling.</p>
+<p>The ratio 0.06 between the deflection p.d. and the accelerating p.d. is the whole story. It is small, which is why the bend is gentle: the plate is doing to each particle work equal to a 6 per cent slice of the energy the gun gave it, and most of that work goes into sideways motion only in the sense that the sideways component is small compared with the forward one. The exit angle of 8.53 degrees is correspondingly shallow.</p>
+<p>The distribution of the deflection between the two regions is worth dwelling on, because it reverses the intuition that the field region is where everything happens. Only 4.5 mm of the 31.5 mm is accumulated inside the plates; the remaining 27 mm accumulates in a region where nothing acts on the particle at all. That happens because the deflection already accumulated scales as the square of the time in the field while the drift term scales linearly in the additional time, and the drift distance here is three times the plate length. A candidate who models the whole thing as a parabola through to the screen therefore overshoots badly, and saying why is a good test of whether the two-region structure has been understood.</p>
+<p>Finally, the item has a straightforward laboratory moral. An oscilloscope tube deflects electrons, a mass spectrometer selects ions, and neither cares about the mass of the particle on its own -- only about mass-to-charge ratios when a magnetic field is involved, and about neither when the deflection is electric and the acceleration was electric too. That is why the classic determination of $e/m$ uses the deflection reversal trick: cancel the electric deflection against a magnetic one, and the surviving combination is exactly the quantity that this geometry has thrown away.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme D: Fields — D.3 A particle accelerated through a potential difference and then deflected by a uniform electric field: the charge and the mass cancel, leaving a deflection fixed by two potential differences</dd></div>
+  <div><dt>Challenge lever</dt><dd>Every candidate will reach for $e$ and $m_{\\rm e}$ because the particle is named, and both appear three times in the working; both then cancel. The deflection depends only on the ratio of two potential differences and three lengths, so a proton on the same apparatus follows exactly the same path, and the only thing the identity of the particle changes is the direction of the bending. Seeing that requires the candidate to finish the algebra instead of stopping at a number, and to recognise that &#x27;accelerated through a p.d.&#x27; and &#x27;deflected by a p.d.&#x27; share the same charge-to-mass ratio.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>D.3 Motion in electromagnetic fields (AHL): the motion of a charged particle in a uniform electric field</dd></div>
+  <div><dt>Inspiration</dt><dd>UK A-level and US AP Physics: the cathode-ray tube and electron deflection between plates</dd></div>
+  <div><dt>Adaptation</dt><dd>The standard treatment asks for a deflection at the end of the plates, or for the field needed to reach a given spot, and stops there. Three changes. The given and asked are inverted: the algebraic form is demanded rather than supplied, so the candidate has to find the cancellation instead of being told it. A drift region is added that contributes more to the answer than the field region does, which removes the shortcut of treating the whole path as one parabola. And the final part changes the particle, so that the invariance which standard questions leave implicit becomes the question itself. All figures are original and were chosen so that the exit deflection clears the plate by a visible margin and the ratio of the two potential differences is exact.</dd></div>
+  <div><dt>Verification</dt><dd>Every stage is checked numerically from both chihe empirical constants and from the closed-form algebraic expression they must match; the proton route is then run through the identical arithmetic with its own constants, so that the invariance claim is tested rather than asserted.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PHYS_HL_P2_2004May_TZ1_q04 (similarity 0.016)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-A.5-802 (similarity 0.013)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

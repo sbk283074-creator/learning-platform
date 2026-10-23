@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL5.4-901 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>A tangent to a cubic that meets the curve a second time, a normal that meets it only at the point of contact, and the area of the region the tangent cuts off</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL5.4-901</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL5.4-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL5.4-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 5: Calculus</span><span class="chip chip-key">SL 5.4 Tangents and normals at a given point; SL 5.11 Definite integrals, including the area between two curves</span><span class="chip">P1 · Section B</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: not allowed</span><span class="chip">Find</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Calculate</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The curve y = x cubed minus six x squared plus eleven x minus six on the window minus one to seven by minus ten to seventy. The curve crosses the x axis three times, falls to a local minimum, rises through the marked point P at zero minus six, and climbs steeply."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="46" y1="254" x2="424" y2="254" stroke="#1e293b" stroke-width="1.4"/><line x1="46" y1="254" x2="46" y2="46" stroke="#1e293b" stroke-width="1.4"/><line x1="93.25" y1="254" x2="93.25" y2="259" stroke="#cbd5e1" stroke-width="0.8"/><text x="93.25" y="271" text-anchor="middle" font-size="9" fill="#64748b">0</text><line x1="140.5" y1="254" x2="140.5" y2="259" stroke="#cbd5e1" stroke-width="0.8"/><text x="140.5" y="271" text-anchor="middle" font-size="9" fill="#64748b">1</text><line x1="187.75" y1="254" x2="187.75" y2="259" stroke="#cbd5e1" stroke-width="0.8"/><text x="187.75" y="271" text-anchor="middle" font-size="9" fill="#64748b">2</text><line x1="235" y1="254" x2="235" y2="259" stroke="#cbd5e1" stroke-width="0.8"/><text x="235" y="271" text-anchor="middle" font-size="9" fill="#64748b">3</text><line x1="282.25" y1="254" x2="282.25" y2="259" stroke="#cbd5e1" stroke-width="0.8"/><text x="282.25" y="271" text-anchor="middle" font-size="9" fill="#64748b">4</text><line x1="329.5" y1="254" x2="329.5" y2="259" stroke="#cbd5e1" stroke-width="0.8"/><text x="329.5" y="271" text-anchor="middle" font-size="9" fill="#64748b">5</text><line x1="376.75" y1="254" x2="376.75" y2="259" stroke="#cbd5e1" stroke-width="0.8"/><text x="376.75" y="271" text-anchor="middle" font-size="9" fill="#64748b">6</text><line x1="424" y1="254" x2="424" y2="259" stroke="#cbd5e1" stroke-width="0.8"/><text x="424" y="271" text-anchor="middle" font-size="9" fill="#64748b">7</text><line x1="46" y1="228" x2="41" y2="228" stroke="#cbd5e1" stroke-width="0.8"/><text x="37" y="231.5" text-anchor="end" font-size="9" fill="#64748b">0</text><line x1="46" y1="202" x2="41" y2="202" stroke="#cbd5e1" stroke-width="0.8"/><text x="37" y="205.5" text-anchor="end" font-size="9" fill="#64748b">10</text><line x1="46" y1="176" x2="41" y2="176" stroke="#cbd5e1" stroke-width="0.8"/><text x="37" y="179.5" text-anchor="end" font-size="9" fill="#64748b">20</text><line x1="46" y1="150" x2="41" y2="150" stroke="#cbd5e1" stroke-width="0.8"/><text x="37" y="153.5" text-anchor="end" font-size="9" fill="#64748b">30</text><line x1="46" y1="124" x2="41" y2="124" stroke="#cbd5e1" stroke-width="0.8"/><text x="37" y="127.5" text-anchor="end" font-size="9" fill="#64748b">40</text><line x1="46" y1="98" x2="41" y2="98" stroke="#cbd5e1" stroke-width="0.8"/><text x="37" y="101.5" text-anchor="end" font-size="9" fill="#64748b">50</text><line x1="46" y1="72" x2="41" y2="72" stroke="#cbd5e1" stroke-width="0.8"/><text x="37" y="75.5" text-anchor="end" font-size="9" fill="#64748b">60</text><line x1="46" y1="46" x2="41" y2="46" stroke="#cbd5e1" stroke-width="0.8"/><text x="37" y="49.5" text-anchor="end" font-size="9" fill="#64748b">70</text><polyline points="79.1,253.7 80.6,252.4 82.1,251.2 83.7,250.1 85.2,248.9 86.8,247.8 88.3,246.8 89.8,245.8 91.4,244.8 92.9,243.8 94.4,242.9 96.0,242.0 97.5,241.2 99.0,240.3 100.6,239.5 102.1,238.8 103.6,238.0 105.2,237.3 106.7,236.7 108.3,236.0 109.8,235.4 111.3,234.8 112.9,234.2 114.4,233.7 115.9,233.2 117.5,232.7 119.0,232.2 120.5,231.8 122.1,231.4 123.6,231.0 125.1,230.6 126.7,230.3 128.2,229.9 129.8,229.6 131.3,229.3 132.8,229.1 134.4,228.8 135.9,228.6 137.4,228.4 139.0,228.2 140.5,228.0 142.0,227.8 143.6,227.7 145.1,227.6 146.6,227.5 148.2,227.3 149.7,227.3 151.2,227.2 152.8,227.1 154.3,227.1 155.9,227.0 157.4,227.0 158.9,227.0 160.5,227.0 162.0,227.0 163.5,227.0 165.1,227.0 166.6,227.1 168.1,227.1 169.7,227.2 171.2,227.2 172.7,227.3 174.3,227.3 175.8,227.4 177.4,227.5 178.9,227.5 180.4,227.6 182.0,227.7 183.5,227.8 185.0,227.9 186.6,227.9 188.1,228.0 189.6,228.1 191.2,228.2 192.7,228.3 194.2,228.4 195.8,228.4 197.3,228.5 198.9,228.6 200.4,228.6 201.9,228.7 203.5,228.8 205.0,228.8 206.5,228.9 208.1,228.9 209.6,228.9 211.1,229.0 212.7,229.0 214.2,229.0 215.7,229.0 217.3,229.0 218.8,229.0 220.4,228.9 221.9,228.9 223.4,228.8 225.0,228.8 226.5,228.7 228.0,228.6 229.6,228.5 231.1,228.4 232.6,228.2 234.2,228.1 235.7,227.9 237.2,227.7 238.8,227.5 240.3,227.3 241.9,227.1 243.4,226.8 244.9,226.5 246.5,226.2 248.0,225.9 249.5,225.6 251.1,225.2 252.6,224.8 254.1,224.4 255.7,224.0 257.2,223.6 258.7,223.1 260.3,222.6 261.8,222.1 263.4,221.5 264.9,220.9 266.4,220.3 268.0,219.7 269.5,219.0 271.0,218.3 272.6,217.6 274.1,216.9 275.6,216.1 277.2,215.3 278.7,214.5 280.2,213.6 281.8,212.7 283.3,211.7 284.8,210.8 286.4,209.8 287.9,208.7 289.5,207.7 291.0,206.6 292.5,205.4 294.1,204.2 295.6,203.0 297.1,201.8 298.7,200.5 300.2,199.1 301.7,197.8 303.3,196.4 304.8,194.9 306.3,193.4 307.9,191.9 309.4,190.3 311.0,188.7 312.5,187.0 314.0,185.3 315.6,183.6 317.1,181.8 318.6,179.9 320.2,178.1 321.7,176.1 323.2,174.2 324.8,172.1 326.3,170.1 327.8,167.9 329.4,165.8 330.9,163.6 332.5,161.3 334.0,159.0 335.5,156.6 337.1,154.2 338.6,151.7 340.1,149.2 341.7,146.6 343.2,144.0 344.7,141.3 346.3,138.5 347.8,135.7 349.3,132.9 350.9,130.0 352.4,127.0 354.0,124.0 355.5,120.9 357.0,117.8 358.6,114.6 360.1,111.3 361.6,108.0 363.2,104.6 364.7,101.2 366.2,97.7 367.8,94.1 369.3,90.5 370.8,86.8 372.4,83.0 373.9,79.2 375.5,75.3 377.0,71.4 378.5,67.4 380.1,63.3 381.6,59.1 383.1,54.9 384.7,50.6 386.2,46.3" fill="none" stroke="#2563eb" stroke-width="1.8"/><circle cx="93.25" cy="243.6" r="4.4" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/><text x="103.25" y="259.6" text-anchor="start" font-size="11" fill="#b91c1c">P $(0, -6)$</text><text x="420" y="271" text-anchor="end" font-size="11" fill="#334155">x</text><text x="37" y="52" text-anchor="end" font-size="11" fill="#334155">y</text><text x="187.75" y="82.4" text-anchor="middle" font-size="11.5" fill="#1d4ed8">$y = x^3 - 6x^2 + 11x - 6$</text></g></svg><figcaption>The cubic with the point P at which the tangent and the normal are to be found. The curve is steep at P, so the tangent is steep and the normal is shallow, and the two lines behave quite differently where they meet the curve again.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The curve $C$ has equation</p>
+<p>$$y = x^3 - 6x^2 + 11x - 6$$</p>
+<p>and the point $P(0, -6)$ lies on $C$, as shown in the figure.</p>
+<p>You may use the fact that $\displaystyle\frac{\mathrm{d}}{\mathrm{d}x}\left(x^3 - 6x^2 + 11x - 6\right) = 3x^2 - 12x + 11$.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Find the equation of the tangent to $C$ at $P$.</p> <em>(Find)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Show that the tangent found in (a) meets $C$ again at a second point $Q$, and find the coordinates of $Q$.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Find the equation of the normal to $C$ at $P$, and show that this normal meets $C$ at $P$ only.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Calculate the area of the region enclosed by the tangent at $P$ and the curve $C$.</p> <em>(Calculate)</em></li><li><span class="marks">[3 marks]</span><strong>(e)</strong> <p>Find the equation of the tangent to $C$ at the point where $x = 1$, and determine the coordinates of the point at which it intersects the tangent at $P$.</p> <em>(Find)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL5.4-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The curve $C$ has equation
+
+$$y = x^3 - 6x^2 + 11x - 6$$
+
+and the point $P(0, -6)$ lies on $C$, as shown in the figure.
+
+You may use the fact that $\displaystyle\frac{\mathrm{d}}{\mathrm{d}x}\left(x^3 - 6x^2 + 11x - 6\right) = 3x^2 - 12x + 11$.
+
+(a) Find the equation of the tangent to $C$ at $P$. [2 marks] (Find)
+(b) Show that the tangent found in (a) meets $C$ again at a second point $Q$, and find the coordinates of $Q$. [4 marks] (Show that)
+(c) Find the equation of the normal to $C$ at $P$, and show that this normal meets $C$ at $P$ only. [3 marks] (Show that)
+(d) Calculate the area of the region enclosed by the tangent at $P$ and the curve $C$. [4 marks] (Calculate)
+(e) Find the equation of the tangent to $C$ at the point where $x = 1$, and determine the coordinates of the point at which it intersects the tangent at $P$. [3 marks] (Find)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong> $\frac{\mathrm{d}y}{\mathrm{d}x} = 3x^2 - 12x + 11$, so at $P$ the gradient is $11$ <strong>(M1)</strong> and the tangent is</p>
+<p>$$y + 6 = 11(x - 0), \quad\text{that is}\quad y = 11x - 6 \quad\text{(A1)}.$$</p>
+<p><strong>Part (b).</strong> A meeting point satisfies</p>
+<p>$$x^3 - 6x^2 + 11x - 6 = 11x - 6$$</p>
+<p>so $x^3 - 6x^2 = 0$, that is $x^2(x - 6) = 0$ <strong>(M1)</strong>. The root $x = 0$ is the double root corresponding to the point of contact $P$ <strong>(A1)</strong>, and the remaining root is $x = 6$ <strong>(A1)</strong>. Then</p>
+<p>$$y = 6^3 - 6 \times 6^2 + 11 \times 6 - 6 = 216 - 216 + 66 - 6 = 60,$$</p>
+<p>so $Q = (6, 60)$ <strong>(A1)</strong>. That the tangent meets the curve again is not an anomaly: a line meets a cubic in three points counted with multiplicity, and tangency uses up two of them.</p>
+<p><strong>Part (c).</strong> The normal is perpendicular to the tangent, so its gradient is $-\frac{1}{11}$ <strong>(M1)</strong> and its equation is</p>
+<p>$$y + 6 = -\frac{x}{11}, \quad\text{that is}\quad y = -6 - \frac{x}{11} \quad\text{(A1)}.$$</p>
+<p>Meetings with $C$ satisfy</p>
+<p>$$x^3 - 6x^2 + 11x - 6 = -6 - \frac{x}{11}$$</p>
+<p>and multiplying by $11$ and collecting terms gives</p>
+<p>$$11x^3 - 66x^2 + 122x = 0, \quad\text{that is}\quad x\left(11x^2 - 66x + 122\right) = 0 \quad\text{(M1)}.$$</p>
+<p>The root $x = 0$ is $P$ itself. The quadratic factor has discriminant</p>
+<p>$$\Delta = (-66)^2 - 4 \times 11 \times 122 = 4356 - 5368 = -1012 &lt; 0 \quad\text{(M1)},$$</p>
+<p>so it has no real roots <strong>(A1)</strong> and the normal meets $C$ at $P$ only.</p>
+<p><strong>Part (d).</strong> The tangent lies above the curve on $[0, 6]$: at $x = 3$, for instance, the tangent gives $33 - 6 = 27$ while the curve gives $0$. The area is therefore</p>
+<p>$$\int_0^6 \left[(11x - 6) - (x^3 - 6x^2 + 11x - 6)\right] \mathrm{d}x = \int_0^6 \left(6x^2 - x^3\right) \mathrm{d}x$$</p>
+<p>$$= \left[2x^3 - \frac{x^4}{4}\right]_0^6 = 432 - 324 = 108 \quad\text{(M1)(A1)(A1)}.$$</p>
+<p><strong>Part (e).</strong> At $x = 1$ the curve has $y = 1 - 6 + 11 - 6 = 0$ and gradient $3 - 12 + 11 = 2$ <strong>(M1)</strong>, so the tangent is</p>
+<p>$$y = 2(x - 1), \quad\text{that is}\quad y = 2x - 2 \quad\text{(A1)}.$$</p>
+<p>It meets $y = 11x - 6$ where $2x - 2 = 11x - 6$, that is $9x = 4$ <strong>(M1)</strong>, so $x = \frac{4}{9}$ and $y = 2 \times \frac{4}{9} - 2 = -\frac{10}{9}$ <strong>(A1)</strong>. The point of intersection is $\left(\tfrac{4}{9}, -\tfrac{10}{9}\right)$, which lies outside the interval $[0, 6]$ on which the region in (d) was computed, so the two tangents do not cut across that region.</p>
+<p>A check on the whole item is to substitute $Q = (6, 60)$ into the tangent from (a): $11 \times 6 - 6 = 60$, which agrees with the curve; and to substitute $x = \frac{4}{9}$ into both tangent equations, each of which gives $-\frac{10}{9}$.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for the gradient $11$ at $x = 0$; (A1) for $y = 11x - 6$. Accept $y + 6 = 11x$.</p>
+<p><strong>(b)</strong> (M1) for setting the curve equal to the tangent and reaching $x^2(x - 6) = 0$; (A1) for identifying $x = 0$ as the double root of contact; (A1) for $x = 6$; (A1) for $Q = (6, 60)$. A candidate who solves by factorising the cubic as $(x - 1)(x - 2)(x - 3)$ first and then subtracting the tangent obtains $(x - 1)(x - 2)(x - 3) - (11x - 6)$ and must still extract the double root; award the marks for the method actually shown.</p>
+<p><strong>(c)</strong> (M1) for the gradient $-1/11$; (A1) for the equation; (M1) for the multiplied intersection equation with the factor $x$ extracted; (A1) for the negative discriminant and the conclusion. Accept $\Delta = -1012$ or the statement that $11x^2 - 66x + 122 &gt; 0$ for all $x$, for instance by completing the square.</p>
+<p><strong>(d)</strong> (M1) for the correct integrand with the tangent above the curve; (A1) for the antiderivative; (A1) for $108$. A candidate who integrates the curve minus the tangent obtains $-108$ and should receive the method mark and the first answer mark with the sign error noted.</p>
+<p><strong>(e)</strong> (M1) for the point and the gradient at $x = 1$; (A1) for $y = 2x - 2$; (M1) for the intersection equation; (A1) for $\left(\tfrac{4}{9}, -\tfrac{10}{9}\right)$.</p>
+<p>Throughout, accept exact fractions and decimals to three significant figures. Where a candidate's arithmetic slips in an early part, award follow-through marks for later parts computed consistently from their own values.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>A straight line meets the graph of a cubic in three points counted with multiplicity, because subtracting the equation of the line from the equation of the curve leaves a cubic, and a cubic has three roots over the complex numbers. Tangency is precisely the situation in which two of those three roots coincide, so a tangent uses up two of them and has exactly one left. That is why the tangent at $P$ meets the curve again at $Q = (6, 60)$ and why the intersection equation factors as $x^2(x - 6)$: the repeated factor $x^2$ is the algebraic signature of contact.</p>
+<p>The normal is a different story, and the discriminant says why. After the factor $x$ corresponding to $P$ is removed, what remains is a quadratic whose discriminant is $-1012$. A negative discriminant means the two remaining meetings are a complex conjugate pair, so there is no third real meeting at all. This is not a coincidence of the numbers: a normal is perpendicular to the tangent, and for a curve that is convex near the point of contact the normal leaves the curve and does not come back. The curve is locally convex at $P$ because the second derivative there is $6x - 12 = -12$, which is negative, so the curve is locally concave and the normal, pointing outward from the concave side, departs from it.</p>
+<p>Part (d) is the standard area-between-curves calculation, and the only thing that can go wrong is the order of the two graphs. The integrand simplifies to $6x^2 - x^3$ because the linear and constant terms cancel, which is a useful check: the cancellation is not an accident but the statement that the two graphs agree in value and in gradient at $x = 0$, so their difference has a double root there and starts with a quadratic term. The area, $108$, is also the value of the definite integral of a non-negative function, which is a second check on the sign.</p>
+<p>The transferable habit is to read the factorisation of the difference before computing anything. $x^2(x - 6)$ tells the whole story of the tangent: where it touches, where it crosses again, and, once the difference is written as a single polynomial, where the enclosed region begins and ends.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 5: Calculus — A tangent to a cubic that meets the curve a second time, a normal that meets it only at the point of contact, and the area of the region the tangent cuts off</dd></div>
+  <div><dt>Challenge lever</dt><dd>The candidate must differentiate, form each line, and then confront the fact that a tangent to a cubic meets it again while a normal need not. The intersection equations factor with a repeated root for the tangent and a negative discriminant for the normal, and only a candidate who actually checks the discriminant can state correctly that the normal meets the curve once. The area part then needs the correct ordering of the two graphs over the interval.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 5.4 Tangents and normals at a given point; SL 5.11 Definite integrals, including the area between two curves</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The cubic is chosen so that the tangent&#x27;s second meeting and the normal&#x27;s failure to meet again both have exact answers.</dd></div>
+  <div><dt>Verification</dt><dd>the cubic is evaluated at integer arguments throughout; the discriminant and the area are computed exactly and asserted</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MATH_AAHL_P2_2021Nov_q08 (similarity 0.053)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-5.4-601 (similarity 0.043)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-20</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>

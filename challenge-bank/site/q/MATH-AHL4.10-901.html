@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH-AHL4.10-901 — Maths AA HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Two regression lines computed from the same summary statistics, the product of their gradients equalling the coefficient of determination, and the error made by inverting the line that must not be inverted</h1>
+<p class="lede"><a href="../math-aa-hl/index.html">Mathematics: analysis and approaches HL</a> · MATH-AHL4.10-901</p>
+<button type="button" class="q-done-page" data-qid="MATH-AHL4.10-901" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="MATH-AHL4.10-901">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Topic 4: Statistics and probability</span><span class="chip chip-key">SL 4.10 Equation of the regression line of x on y; SL 4.4 Linear correlation of bivariate data</span><span class="chip">P2 · Section A</span><span class="chip">16 marks</span><span class="chip chip-hard">difficulty 4</span><span class="chip">technology: permitted</span><span class="chip">Calculate</span><span class="chip">Find</span><span class="chip">Show that</span><span class="chip">Explain</span></div>
+
+<figure><svg viewBox="0 0 470 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two straight lines crossing at a marked point, with the acute angle between them labelled theta. The shallower line is labelled the regression line of y on x and the steeper line the regression line of x on y, drawn as y against x."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="56" y1="250" x2="430" y2="250" stroke="#1e293b" stroke-width="1.4"/><line x1="56" y1="250" x2="56" y2="46" stroke="#1e293b" stroke-width="1.4"/><text x="424" y="268" text-anchor="end" font-size="11" fill="#334155">x</text><text x="48" y="52" text-anchor="end" font-size="11" fill="#334155">y</text><line x1="96" y1="196" x2="392" y2="106" stroke="#2563eb" stroke-width="1.8"/><line x1="150" y1="232" x2="386" y2="76" stroke="#b91c1c" stroke-width="1.8"/><circle cx="243" cy="151" r="4" fill="#0f172a" stroke="#0f172a" stroke-width="0"/><text x="255" y="146" text-anchor="start" font-size="11" fill="#0f172a">$(\bar{x}, \bar{y})$</text><path d="M 300 130 A 62 62 0 0 0 292 160" fill="none" stroke="#475569" stroke-width="1.2"/><text x="316" y="152" text-anchor="middle" font-size="13" fill="#475569">$\theta$</text><text x="300" y="214" text-anchor="middle" font-size="11" fill="#2563eb">y on x</text><text x="352" y="60" text-anchor="middle" font-size="11" fill="#b91c1c">x on y</text><text x="243" y="285" text-anchor="middle" font-size="10" fill="#64748b">both lines pass through the mean point; the angle between them vanishes only when $|r| = 1$</text></g></svg><figcaption>The two regression lines of one data set. They are not the same line and they are not interchangeable: the line of y on x minimises vertical residuals, the line of x on y minimises horizontal ones, and each is the correct predictor for one direction only.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>A sample of $n = 10$ pairs of observations $(x, y)$ has summary statistics</p>
+<p>$$\bar{x} = 12.4, \quad \bar{y} = 7.6, \quad S_{xx} = 32.4, \quad S_{yy} = 21.6, \quad S_{xy} = 24.0$$</p>
+<p>where $S_{xx} = \sum (x - \bar{x})^2$, $S_{yy} = \sum (y - \bar{y})^2$ and $S_{xy} = \sum (x - \bar{x})(y - \bar{y})$.</p>
+<p>The product-moment correlation coefficient is $r = \dfrac{S_{xy}}{\sqrt{S_{xx} S_{yy}}}$, the regression line of $y$ on $x$ is $y - \bar{y} = \dfrac{S_{xy}}{S_{xx}}(x - \bar{x})$, and the regression line of $x$ on $y$ is $x - \bar{x} = \dfrac{S_{xy}}{S_{yy}}(y - \bar{y})$.</p>
+<ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>Calculate the product-moment correlation coefficient $r$, and comment on the strength of the linear relationship between $x$ and $y$.</p> <em>(Calculate)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Find the equation of the regression line of $y$ on $x$ and the equation of the regression line of $x$ on $y$, writing each in the form $y = mx + c$.</p> <em>(Find)</em></li><li><span class="marks">[5 marks]</span><strong>(c)</strong> <p>Show that both lines pass through $(\bar{x}, \bar{y})$, show that the product of their two gradients is equal to $r^2$, and hence find the acute angle between the two lines.</p> <em>(Show that)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Estimate the value of $x$ when $y = 9.0$, using the appropriate regression line. Then state what estimate is obtained by rearranging the line of $y$ on $x$ instead, and explain which estimate is valid.</p> <em>(Estimate)</em></li><li><span class="marks">[2 marks]</span><strong>(e)</strong> <p>Explain why the two regression lines coincide when $|r| = 1$, and why they are perpendicular when $r = 0$.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 16 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="4" data-ai-marks="16" data-ai-ref="MATH-AHL4.10-901">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>A sample of $n = 10$ pairs of observations $(x, y)$ has summary statistics
+
+$$\bar{x} = 12.4, \quad \bar{y} = 7.6, \quad S_{xx} = 32.4, \quad S_{yy} = 21.6, \quad S_{xy} = 24.0$$
+
+where $S_{xx} = \sum (x - \bar{x})^2$, $S_{yy} = \sum (y - \bar{y})^2$ and $S_{xy} = \sum (x - \bar{x})(y - \bar{y})$.
+
+The product-moment correlation coefficient is $r = \dfrac{S_{xy}}{\sqrt{S_{xx} S_{yy}}}$, the regression line of $y$ on $x$ is $y - \bar{y} = \dfrac{S_{xy}}{S_{xx}}(x - \bar{x})$, and the regression line of $x$ on $y$ is $x - \bar{x} = \dfrac{S_{xy}}{S_{yy}}(y - \bar{y})$.
+
+(a) Calculate the product-moment correlation coefficient $r$, and comment on the strength of the linear relationship between $x$ and $y$. [2 marks] (Calculate)
+(b) Find the equation of the regression line of $y$ on $x$ and the equation of the regression line of $x$ on $y$, writing each in the form $y = mx + c$. [4 marks] (Find)
+(c) Show that both lines pass through $(\bar{x}, \bar{y})$, show that the product of their two gradients is equal to $r^2$, and hence find the acute angle between the two lines. [5 marks] (Show that)
+(d) Estimate the value of $x$ when $y = 9.0$, using the appropriate regression line. Then state what estimate is obtained by rearranging the line of $y$ on $x$ instead, and explain which estimate is valid. [3 marks] (Estimate)
+(e) Explain why the two regression lines coincide when $|r| = 1$, and why they are perpendicular when $r = 0$. [2 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>Part (a).</strong></p>
+<p>$$r = \frac{24.0}{\sqrt{32.4 \times 21.6}} = \frac{24.0}{26.453} = 0.907 \quad\text{(M1)(A1)}.$$</p>
+<p>This is close to $1$, so the linear relationship is strong <strong>(A1)</strong>, and $r^2 = 0.823$ of the variation in $y$ is accounted for by the linear model.</p>
+<p><strong>Part (b).</strong> Line of $y$ on $x$: the gradient is $b_{yx} = S_{xy}/S_{xx} = 24.0/32.4 = 0.7407$ <strong>(M1)</strong>, so</p>
+<p>$$y - 7.6 = 0.7407(x - 12.4), \quad\text{that is}\quad y = 0.7407x - 1.585 \quad\text{(A1)}.$$</p>
+<p>Line of $x$ on $y$: the gradient of $x$ against $y$ is $b_{xy} = S_{xy}/S_{yy} = 24.0/21.6 = 1.111$ <strong>(M1)</strong>, so</p>
+<p>$$x - 12.4 = 1.111(y - 7.6), \quad\text{that is}\quad x = 1.111y + 3.956,$$</p>
+<p>which rearranged with $y$ as the subject is $y = 0.900x - 3.560$ <strong>(A1)</strong>.</p>
+<p><strong>Part (c).</strong> At $(\bar{x}, \bar{y})$ the first line gives $y - 7.6 = 0.7407 \times 0 = 0$ and the second gives $x - 12.4 = 1.111 \times 0 = 0$, so both are satisfied <strong>(M1)</strong>; every regression line passes through the mean point because that is the point about which the deviations were taken.</p>
+<p>The product of the gradients, taking the $x$-on-$y$ line as $y$ against $x$ with gradient $1/b_{xy}$, is</p>
+<p>$$b_{yx} \times b_{xy} = \frac{S_{xy}}{S_{xx}} \times \frac{S_{xy}}{S_{yy}} = \frac{S_{xy}^2}{S_{xx} S_{yy}} = r^2 \quad\text{(M1)(A1)}.$$</p>
+<p>Here $b_{yx} \times b_{xy} = 0.7407 \times 1.111 = 0.823$, against $r^2 = 0.907^2 = 0.823$ <strong>(A1)</strong>. The two gradients are $m_1 = 0.7407$ and $m_2 = 0.900$, so</p>
+<p>$$\tan\theta = \left|\frac{0.900 - 0.7407}{1 + (0.7407)(0.900)}\right| = \frac{0.1593}{1.667} = 0.0956,$$</p>
+<p>giving $\theta = 5.46^{\circ}$ <strong>(M1)(A1)</strong>.</p>
+<p><strong>Part (d).</strong> The value of $x$ is being predicted, so the line of $x$ on $y$ is the correct one:</p>
+<p>$$x = 12.4 + 1.111 \times (9.0 - 7.6) = 12.4 + 1.556 = 13.96 \quad\text{(M1)(A1)}.$$</p>
+<p>Rearranging the line of $y$ on $x$ instead gives</p>
+<p>$$x = 12.4 + \frac{9.0 - 7.6}{0.7407} = 12.4 + 1.890 = 14.29,$$</p>
+<p>which is $0.33$ too high <strong>(A1)</strong>. The estimate of $14.29$ is not valid: the line of $y$ on $x$ was fitted by minimising the sum of the squared vertical distances from the points, so inverting it does not give the line that minimises the corresponding horizontal distances, and the two lines are different lines <strong>(A1)</strong>.</p>
+<p><strong>Part (e).</strong> When $|r| = 1$ the points lie exactly on a straight line, so the line that minimises vertical residuals and the line that minimises horizontal residuals are the same line, and the two equations describe it <strong>(A1)</strong>. When $r = 0$ there is no linear association, so $b_{yx} = b_{xy} = 0$: the line of $y$ on $x$ is the horizontal line $y = \bar{y}$ and the line of $x$ on $y$ is the vertical line $x = \bar{x}$, which meet at right angles <strong>(A1)</strong>.</p>
+<p>A self-check on the whole item is that the two lines must cross at the mean point. Substituting $x = 12.4$ into $y = 0.7407x - 1.585$ gives $7.60$, and substituting $x = 12.4$ into $y = 0.900x - 3.560$ also gives $7.60$, so the arithmetic of both lines is consistent with the same data.</p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p><strong>(a)</strong> (M1) for substituting into the formula; (A1) for $0.907$; (A1) for 'strong' with a comparison to $1$. Accept $0.91$ and accept answers to two significant figures.</p>
+<p><strong>(b)</strong> (M1) for each gradient; (A1) for each equation. Accept $y - 7.6 = 0.7407(x - 12.4)$ unsimplified. For the $x$-on-$y$ line accept either $x = 1.111y + 3.956$ or the rearranged $y = 0.900x - 3.560$; a candidate who leaves it as $x$ in terms of $y$ has answered the part correctly and should not be penalised in (c) for using gradient $1.111$ in the angle formula provided they take the reciprocal first.</p>
+<p><strong>(c)</strong> (M1) for the substitution at the mean point; (M1)(A1) for the product identity; (A1) for $0.823$ against $r^2$; (M1)(A1) for the angle. Accept $5.5^{\circ}$. A candidate who uses $1.111$ as the gradient of the $x$-on-$y$ line in the angle formula obtains $19.5^{\circ}$ and should lose the final mark only.</p>
+<p><strong>(d)</strong> (M1) for choosing the $x$-on-$y$ line; (A1) for $13.96$; (A1) for $14.29$ and the size of the discrepancy; (A1) for the explanation in terms of which residuals were minimised. A candidate who gives only $14.29$ earns the third mark for the arithmetic but not the first.</p>
+<p><strong>(e)</strong> One mark for the collinear case, one for the perpendicular case. For the second, the essential content is that one line is horizontal and the other vertical; a bare statement that they are perpendicular earns the mark only if the reasoning is present.</p>
+<p>Throughout, accept three significant figures and do not penalise a candidate who works with the unrounded gradient $20/27$ and $10/9$ throughout, which in fact gives slightly cleaner intermediate values.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>There are two regression lines for one data set because there are two questions that can be asked. The line of $y$ on $x$ answers 'given this $x$, what $y$ would the model predict', and it is built by choosing the gradient and intercept that minimise the sum of the squared vertical distances from the points to the line. The line of $x$ on $y$ answers the transpose question and minimises the horizontal distances instead. Nothing makes the two answers the same line, and the algebra says exactly how far apart they are: the product of the two gradients is $r^2$.</p>
+<p>That single identity carries most of the item. Because $r^2 \leq 1$, the product of the gradients is at most $1$ in magnitude, so the two lines cannot be perpendicular unless $r = 0$, when the product is zero and one line is horizontal while the other is vertical. Because the product is exactly $1$ only when $r^2 = 1$, the two lines can only coincide when the correlation is perfect, which is the same condition as the points lying on a straight line. The angle between the lines is therefore a kind of visible measure of the imperfection of the correlation, and $5.46^{\circ}$ here corresponds to $r = 0.907$.</p>
+<p>Part (d) is the part with a practical stake. The two estimates differ by $0.33$ on a value of $13.96$, which is about $2.4\%$, and the direction of the error is systematic: inverting the $y$-on-$x$ line over-estimates $x$ whenever the correlation is positive and less than one, because dividing by a gradient smaller than one magnifies the deviation. In a calibration setting, where a cheap measurement $y$ is used to recover an expensive measurement $x$, using the wrong line introduces exactly this bias, and the classical remedy is either to use the $x$-on-$y$ line or to fit the calibration the other way round.</p>
+<p>A final remark on the summary statistics. Nothing in the item uses $n$; the three sums $S_{xx}$, $S_{yy}$ and $S_{xy}$ carry all the information the two lines need. A candidate who tries to reconstruct the data from the summary statistics will find that infinitely many data sets share them, all of which give the same two lines, which is why the regression line is a function of the second moments alone.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Topic 4: Statistics and probability — Two regression lines computed from the same summary statistics, the product of their gradients equalling the coefficient of determination, and the error made by inverting the line that must not be inverted</dd></div>
+  <div><dt>Challenge lever</dt><dd>The item supplies the summary statistics rather than the data, so every line must be built from Sxx, Syy and Sxy. The trap is in part (d): the candidate who has just written the line of y on x inverts it to predict x, which is a different line, and the two answers differ by 0.33 at the value asked for. The angle in part (c) is the visible consequence of the same fact, because the product of the two gradients is r squared and not minus one.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>SL 4.10 Equation of the regression line of x on y; SL 4.4 Linear correlation of bivariate data</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Not adapted from any source. The identity b_yx times b_xy equals r squared is standard; the item is built around the inversion error in part (d).</dd></div>
+  <div><dt>Verification</dt><dd>all five summary statistics used; the angle and both estimates computed from unrounded gradients and cross-checked against the mean point</dd></div>
+  <div><dt>Nearest bank match</dt><dd>MA_HL_topic_Topic7_HL-paper3_q38 (similarity 0.026)</dd></div>
+  <div><dt>Nearest item here</dt><dd>MATH-4.10-301 (similarity 0.034)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-10-20</dd></div>
+</dl>
+<div class="pager"><a href="../math-aa-hl/index.html">← All Maths AA HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+</body>
+</html>
