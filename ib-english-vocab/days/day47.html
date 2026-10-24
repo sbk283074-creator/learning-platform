@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 47</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 47 / 112 — Week 7, Day 5 — Descriptive Precision: Verbs of Change &amp; Flux</div>
+  <div class="date">Wednesday, 21 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 7)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">43</div>
+      <div class="dot done">44</div>
+      <div class="dot done">45</div>
+      <div class="dot done">46</div>
+      <div class="dot today">47</div>
+      <div class="dot">48</div>
+      <div class="dot">49</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 43:</strong></td><td>Descriptive Precision — Movement, Motion &amp; Gesture Verbs</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 44:</strong></td><td>Verbs of Speech &amp; Voice — how characters utter</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 45:</strong></td><td>Verbs of Looking &amp; Perception — gaze, glance, peer, glimpse, scan</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 46:</strong></td><td>Verbs of Emotion &amp; Interiority — flush, wince, bristle, tremble</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 47:</strong></td><td><strong>Verbs of Change &amp; Flux — harden, thaw, erode, swell, ebb (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 48:</strong></td><td>Mixed Consolidation (0 new)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 49:</strong></td><td>Week 7 Review &amp; Assessment (0 new)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 10 spaced review<br>(Descriptive Precision — Mood &amp; Atmosphere Adjectives)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 7 has built the <em>verbs of the body</em> — motion (Day 43), voice (Day 44), the eye (Day 45), and feeling (Day 46). Today you add the last piece: the <em>verbs of change and flux</em> — words that capture how a state, a relationship, or an atmosphere <em>shifts over time</em>. A character does not merely <em>be</em> angry or calm; anger <em>surges</em>, calm <em>ebbs</em>, resolve <em>hardens</em>, trust <em>erodes</em>. Flux verbs are the engine of narrative arc — they let you analyse <em>movement</em>, not just static description.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 10 spaced review (the 12 mood &amp; atmosphere adjectives — the <em>felt</em> states: sombre, foreboding, febrile…) &rarr; (2) 12 new change &amp; flux verbs (the <em>becoming</em>) &rarr; (3) three distinction boxes (harden/soften, erode/dissolve, swell/ebb) &rarr; (4) practice. The Day 10 review is deliberate: flux verbs act <em>upon</em> the moods Day 10 named — a <em>foreboding</em> atmosphere can <em>thaw</em> into relief or <em>erode</em> into dread. After ~37 days these foundational mood words are past the 30-day mastery window, so the spaced pass re-locks them before the Week 7 consolidation.
+  </div>
+
+  <!-- ============ DAY 10 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 10 Spaced Review — 12 Descriptive Precision: Mood &amp; Atmosphere Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~37-day spaced pass on the <em>mood</em> toolkit from Day 10 — the words you use to say how a scene <em>feels</em> before any character changes it. Read each, <strong>recall its precise shade before looking</strong>, then check. These pair directly with today's flux verbs: a <em>foreboding</em> hush is what <em>erodes</em> into panic; a <em>glacial</em> silence is what <em>thaws</em> when trust returns. Naming the mood <em>and</em> the change is the full emotional-arc analysis examiners reward. After 37 days these should be firm, but the spaced pass re-locks them before Week 7's verb work.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">sombre</div>
+      <div class="rdef"><em>Dark, serious, gloomy</em>; weighted with sadness or gravity.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">spectral</div>
+      <div class="rdef"><em>Ghostly, unearthly</em>; seeming to belong to another world.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">haunting</div>
+      <div class="rdef"><em>Lingering, unforgettable</em>; a beauty or sorrow that will not leave.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">elegiac</div>
+      <div class="rdef"><em>Mournful, lamenting</em>; marked by loss and tender remembrance.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">foreboding</div>
+      <div class="rdef"><em>Predicting trouble</em>; a dread that something bad will happen.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">melancholic</div>
+      <div class="rdef"><em>Quietly sad</em>; a gentle, persistent sorrow.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">wistful</div>
+      <div class="rdef"><em>Longing, nostalgic</em>; a sad desire for what is past or absent.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">languid</div>
+      <div class="rdef"><em>Slow, dreamy, lacking energy</em>; a soft, dissolving calm.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ethereal</div>
+      <div class="rdef"><em>Delicate, otherworldly</em>; light as if not of this world.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">glacial</div>
+      <div class="rdef"><em>Icy, frozen, cold</em>; emotionally distant or brutally slow.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">febrile</div>
+      <div class="rdef"><em>Feverish, agitated</em>; restless, nervous intensity.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">visceral</div>
+      <div class="rdef"><em>Instinctive, gut-level</em>; felt in the body before the mind.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you map each mood to the <em>change</em> it might undergo? A <em>sombre</em> or <em>elegiac</em> tone can <em>soften</em> into acceptance; a <em>foreboding</em> hush can <em>erode</em> into panic; a <em>glacial</em> silence can <em>thaw</em> when trust returns; a <em>febrile</em> mood can <em>abate</em> or <em>surge</em>; an <em>ethereal</em> calm can <em>dissolve</em> at a single word. If 2–3 adjectives feel fuzzy, write one sentence pairing each with a Day 47 verb before moving on — "the foreboding <em>eroded</em> into panic" is already a top-band emotional-arc clause. Note the kinship with Day 46's feeling verbs (flush, bristle): mood (Day 10) + the body's feeling (Day 46) + the change (Day 47) = the complete emotional analysis. These mood adjectives are the backbone of your atmosphere work (Paper 1 / IO).
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Verbs of Change &amp; Flux</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: VERBS OF CHANGE &amp; FLUX"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing what a state is to describing what it becomes.</strong> Analysis earns its top band when you can say not only the <em>mood</em> (Day 10: foreboding, febrile) or the <em>feeling</em> (Day 46: flush, bristle) but the <em>movement</em> between states. Twelve verbs today, grouped by the kind of change: <em>hardening &amp; softening</em> (harden, soften, thaw, freeze), <em>wearing away &amp; breaking down</em> (erode, dissolve, crumble, splinter), and <em>rising &amp; receding</em> (swell, ebb, surge, abate). Each is a precision upgrade on "change" or "get" — "he changed" &rarr; <em>his resolve hardened</em> (grew rigid/resolved) vs. <em>her tone softened</em> (grew yielding/tender) vs. <em>the silence thawed</em> (defrosted into warmth). Used well, a single flux verb carries an argument about time, decay, or redemption — and links straight back to Day 10's moods and Day 46's feelings. A character does not merely <em>feel</em>; their feeling <em>hardens, erodes, swells, ebbs</em>.
+  </p>
+
+  <!-- Word 1: harden -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">harden</span>
+      <span class="ipa">/ˈhɑːdn/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To become firm, rigid, or unyielding; used metaphorically of a person whose resolve, heart, or attitude becomes resolute, callous, or closed.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[harden] [against her]…" · "his voice [hardened]…" · "the line of his jaw [hardened]"
+    </div>
+    <p class="example">
+      "In A Kestrel for a Knave — Hines lets Billy's face harden against the world, the set of his features encoding a self-protection earned by a grey, unkind home."
+      <span class="source">— A Kestrel for a Knave analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "become determined" / "become cold". Harden means a <em>rigid, often defensive</em> change — resolve or coldness setting in (cf. Day 10's <em>glacial</em> — a harden can freeze feeling into the glacial; cf. Day 46's <em>stiffen</em> — harden is the emotional form of stiffening). Distinct from <em>soften</em> (harden = rigid/closed; soften = yielding/open) and from <em>freeze</em> (harden = gradual setting; freeze = sudden arrest). Pair with Day 46's <em>bristle</em> — a character who bristles often hardens. Connects to Day 24's <em>the male gaze</em> / power — the hardened figure refuses vulnerability. Use: "his voice hardens" to show resolve, defensiveness, or the closing of sympathy.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> harden against · harden into · harden one's heart · harden (one's) resolve · a hardened voice</p>
+  </div>
+
+  <!-- Word 2: soften -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">soften</span>
+      <span class="ipa">/ˈsɒfn/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To become less hard, less severe, or less rigid; used metaphorically of a tone, attitude, or expression that grows tender, yielding, or merciful.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "her expression [softened]…" · "the light [softened]…" · "his stance [softened]"
+    </div>
+    <p class="example">
+      "In Pride and Prejudice — Austen has Darcy's manner soften across the novel, the gradual yielding of pride marking the moral movement the narrator prizes."
+      <span class="source">— Pride and Prejudice analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "become gentle" / "relent". Soften means a <em>yielding, tender</em> change — the opposite pole to harden (cf. Day 10's <em>ethereal</em> / <em>languid</em> — softening light or mood; cf. Day 46's <em>blush</em> — a blush is the body's softest admission). Distinct from <em>harden</em> (soften = open/yielding; harden = closed/rigid) and from <em>thaw</em> (soften = gentle easing; thaw = defrost after ice, often of relations). Pair with Day 43's <em>linger</em> — a softening often lingers in the afterglow. Connects to Day 24's <em>feminist</em> / care readings — softening as the refusal of armour. Use: "her voice softens" to show mercy, affection, or the lowering of guard.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> soften (one's) tone · soften towards · soften the blow · soften (one's) expression · a softened light</p>
+  </div>
+
+  <!-- HARDEN vs SOFTEN distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: harden vs. soften</h4>
+    <p>Both are directed changes of state, but they sit at opposite ends of the <em>openness</em> axis:</p>
+    <p style="margin-top:8px;">
+      <strong>harden</strong> — <em>Become rigid, closed, resolute</em>; the setting of firmness, often defensive or callous.<br>
+      &rarr; "His voice hardened against her plea, and the door stayed shut."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>soften</strong> — <em>Become yielding, tender, merciful</em>; the easing of severity.<br>
+      &rarr; "Her expression softened, and the anger left her eyes."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the character <em>close</em> (harden) or <em>open</em> (soften)? They mark opposite movements of the self — armour versus vulnerability — and the same figure who hardens against a stranger may soften toward a child. Naming which you mean, and what it reveals about power or love, is exactly the kind of emotional-arc distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 3: thaw -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">thaw</span>
+      <span class="ipa">/θɔː/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To melt or unfreeze; used metaphorically of coldness, silence, or hostility that warms and yields into ease or reconciliation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the silence [thawed]…" · "relations [thawed]…" · "his frostiness [thawed] into a smile"
+    </div>
+    <p class="example">
+      "In A Room with a View — Forster has the chilly English reserve thaw once Lucy reaches Italy, the melting of social ice standing for the awakening of feeling."
+      <span class="source">— A Room with a View analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "warm up" / "become friendly again". Thaw means a <em>defrost after cold</em> — the return of ease after freeze (cf. Day 10's <em>glacial</em> — thaw is the melting of the glacial; cf. Day 46's <em>flush</em> — a thaw can bring a warming flush). Distinct from <em>soften</em> (thaw = warmth returning after ice; soften = gentle easing, not necessarily from cold) and from <em>freeze</em> (thaw = the reversal of freeze). Pair with Day 43's <em>sway</em> — a thaw is often a sway back toward openness. Connects to Day 24's <em>the uncanny</em> — the thaw is the uncanny melting of what seemed fixed. Use: "the silence thawed" to show reconciliation, relief, or feeling returning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> thaw the silence · thaw towards · thaw into · relations thaw · a thaw in</p>
+  </div>
+
+  <!-- Word 4: freeze -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">freeze</span>
+      <span class="ipa">/friːz/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To become rigid, motionless, or still; used metaphorically of a person who stops dead with fear, shock, or horror, or of a moment that arrests.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "she [froze] [at the sound]…" · "time [froze]…" · "his smile [froze]"
+    </div>
+    <p class="example">
+      "In The Handmaid's Tale — Atwood has Offred freeze at the knock, the sudden stillness enacting the terror of a body that cannot move under surveillance."
+      <span class="source">— The Handmaid's Tale analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "stop still" / "go rigid". Freeze means a <em>sudden, arrested</em> change — motion or feeling halted by shock (cf. Day 10's <em>glacial</em> — freeze is the making-glacial of a moment; cf. Day 46's <em>stiffen</em> — freeze is the extreme of stiffening). Distinct from <em>harden</em> (freeze = sudden arrest; harden = gradual setting) and from <em>thaw</em> (freeze = the cold that thaw reverses). Pair with Day 43's <em>recoil</em> — the freeze often comes before or instead of a recoil. Connects to Day 24's <em>panopticon</em> — the freeze is the body under the watching eye. Use: "she freezes" to show terror, shock, or the paralysis of power.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> freeze at · freeze with · freeze in place · freeze (one's) smile · time freezes</p>
+  </div>
+
+  <!-- Word 5: erode -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">erode</span>
+      <span class="ipa">/ɪˈrəʊd/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To wear away gradually, by small degrees; used metaphorically of certainty, trust, or resolve that diminishes slowly over time.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "confidence [eroded]…" · "the boundary [eroded]…" · "faith [eroded] by doubt"
+    </div>
+    <p class="example">
+      "In Never Let Me Go — Ishiguro has Kathy's certainties erode as the donations approach, the slow wearing-away of self standing in for the quiet violence of the institution."
+      <span class="source">— Never Let Me Go analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "weaken gradually" / "wear down". Erode means a <em>slow, granular, irreversible</em> loss (cf. Day 10's <em>foreboding</em> — a foreboding can erode certainty into dread; cf. Day 1's <em>undermine</em> — erode is undermine at the level of feeling). Distinct from <em>dissolve</em> (erode = gradual wearing; dissolve = sudden breakdown/merging) and from <em>crumble</em> (erode = surface worn away; crumble = structural collapse). Pair with Day 30's <em>divergence</em> — erosion is divergence of what was whole. Connects to Day 24's <em>Marxist</em> / ideology — erosion as the slow work of time on power. Use: "trust eroded" to show quiet, cumulative loss.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> erode confidence · erode trust · erode (one's) resolve · gradually erode · erode the boundary</p>
+  </div>
+
+  <!-- Word 6: dissolve -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">dissolve</span>
+      <span class="ipa">/dɪˈzɒlv/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To break apart and disperse into liquid; used metaphorically of composure, a bond, or a form that collapses or merges away, often suddenly.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "her composure [dissolved]…" · "[dissolve] into tears…" · "the alliance [dissolved]"
+    </div>
+    <p class="example">
+      "In The Bell Jar — Plath has Esther's composure dissolve at the banquet, the sudden melting of the performed self laying bare the fracture beneath."
+      <span class="source">— The Bell Jar analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "break down" / "fall apart". Dissolve means a <em>sudden, merging</em> collapse — a form losing its edges (cf. Day 10's <em>languid</em> — a dissolve into tears is the languid losing of control; cf. Day 46's <em>choke</em> — a dissolve often follows a choke). Distinct from <em>erode</em> (dissolve = sudden breakdown; erode = gradual wearing) and from <em>crumble</em> (dissolve = merges into liquid/nothing; crumble = breaks into pieces). Pair with Day 12's <em>suffused</em> — a dissolve can be suffused with feeling. Connects to Day 24's <em>the unconscious</em> — the dissolve is the ego giving way. Use: "composure dissolved" to show the sudden failure of control.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> dissolve into tears · dissolve (one's) composure · dissolve the alliance · dissolve away · dissolve into</p>
+  </div>
+
+  <!-- ERODE vs DISSOLVE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: erode vs. dissolve</h4>
+    <p>Both mark loss, but they differ in <em>speed and shape</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>erode</strong> — <em>Gradual, granular, wearing</em>; a surface worn away by small degrees, often irreversible.<br>
+      &rarr; "Her trust in him eroded with every small lie."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>dissolve</strong> — <em>Sudden, merging, breaking apart</em>; a form that loses its edges and melts away at once.<br>
+      &rarr; "His composure dissolved the moment the verdict was read."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the loss <em>slow and surficial</em> (erode — you can watch it wear) or <em>abrupt and total</em> (dissolve — the thing is gone)? Both track decline, but erode is the patient work of time and dissolve is the instant of collapse. Naming which you mean keeps your analysis of a breakdown exact — and the pair is a clean top-band distinction for any scene of failing control.
+    </p>
+  </div>
+
+  <!-- Word 7: crumble -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">crumble</span>
+      <span class="ipa">/ˈkrʌmbl/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To break into small pieces and fall apart; used metaphorically of an order, a belief, or a self that collapses from within.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the empire [crumbled]…" · "his façade [crumbled]…" · "certainty [crumbled]"
+    </div>
+    <p class="example">
+      "In Things Fall Apart — Achebe has Okonkwo's world crumble under colonial pressure, the literal falling of the clan mirroring the breaking of a way of being."
+      <span class="source">— Things Fall Apart analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "collapse" / "fall apart". Crumble means a <em>structural, from-within</em> collapse — the whole breaking into pieces (cf. Day 10's <em>sombre</em> — a crumble leaves a sombre ruin; cf. Day 46's <em>quiver</em> — a crumble begins with a quiver of the foundation). Distinct from <em>dissolve</em> (crumble = breaks into pieces; dissolve = merges into nothing) and from <em>splinter</em> (crumble = whole into dust; splinter = whole into sharp shards). Pair with Day 30's <em>divergence</em> — a crumble is divergence taken to collapse. Connects to Day 24's <em>postcolonial</em> / <em>hegemony</em> — the crumble of a culture under domination. Use: "the façade crumbled" to show the failure of a performed self.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> crumble apart · crumble into · crumble under · the façade crumbles · crumble to dust</p>
+  </div>
+
+  <!-- Word 8: splinter -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">splinter</span>
+      <span class="ipa">/ˈsplɪntə/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To break into sharp, separate fragments; used metaphorically of a group, alliance, or self that splits into hostile or divergent parts.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the alliance [splintered]…" · "the family [splintered]…" · "his mind [splintered]"
+    </div>
+    <p class="example">
+      "In Lord of the Flies — Golding has the boys' fragile order splinter into factions, the sharp breaking of the group staging the collapse of civilisation itself."
+      <span class="source">— Lord of the Flies analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "split" / "break up". Splinter means a <em>sharp, jagged</em> splitting — parts that turn against each other (cf. Day 10's <em>febrile</em> — a splinter feeds the febrile, nervous mood; cf. Day 46's <em>bristle</em> — a splinter leaves everyone bristling). Distinct from <em>crumble</em> (splinter = into sharp hostile shards; crumble = into dust/pieces) and from <em>dissolve</em> (splinter = fragments remain hostile; dissolve = merges away). Pair with Day 30's <em>divergence</em> / <em>counterpoint</em> — splinter is divergence into conflict. Connects to Day 24's <em>ideology</em> / <em>the subaltern</em> — the splinter as the fracturing of a unified front. Use: "the group splintered" to show division, conflict, or lost unity.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> splinter into · splinter apart · splinter under · the alliance splinters · splinter (one's) mind</p>
+  </div>
+
+  <!-- Word 9: swell -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">swell</span>
+      <span class="ipa">/swel/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To increase in size, volume, or intensity; used metaphorically of pride, anger, or feeling that rises and gathers force.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "anger [swelled]…" · "pride [swelled] in him…" · "the crowd [swelled]"
+    </div>
+    <p class="example">
+      "In The Joy Luck Club — Tan has a daughter's pride swell as she hears her mother's story, the feeling rising to fill the space the silence had held."
+      <span class="source">— The Joy Luck Club analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "grow" / "rise". Swell means an <em>inward, gathering</em> rise — feeling or number building (cf. Day 10's <em>febrile</em> — a swell can push the febrile to breaking; cf. Day 46's <em>flush</em> — a swell of feeling often brings a flush). Distinct from <em>surge</em> (swell = gradual gathering; surge = sudden violent rise) and from <em>ebb</em> (swell = rise; ebb = recede — the paired tide). Pair with Day 43's <em>waver</em> — a swell can make the resolve waver. Connects to Day 24's <em>the uncanny</em> — the swell of something nameless. Use: "pride swelled" to show a feeling gathering to fill the self.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> swell with · swell inside · swell to · anger swells · pride swells</p>
+  </div>
+
+  <!-- Word 10: ebb -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">ebb</span>
+      <span class="ipa">/eb/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To recede or diminish, as the tide falls; used metaphorically of courage, fortune, or feeling that drains away and weakens.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "courage [ebbed]…" · "the tide of fortune [ebbed]…" · "his strength [ebbed]"
+    </div>
+    <p class="example">
+      "In The Old Man and the Sea — Hemingway has Santiago's strength ebb with the hours, the slow recession of the body standing for the quiet heroism of endurance."
+      <span class="source">— The Old Man and the Sea analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "fade" / "decrease". Ebb means a <em>tidal, receding</em> loss — something draining away (cf. Day 10's <em>melancholic</em> — an ebb can settle into the melancholic; cf. Day 46's <em>wince</em> — an ebb of courage often follows a wince of pain). Distinct from <em>swell</em> (ebb = recede; swell = rise — the paired tide) and from <em>abate</em> (ebb = slow draining; abate = active lessening of a force). Pair with Day 30's <em>convergence</em> (inverse) — ebb is the drawing-away. Connects to Day 24's <em>the uncanny</em> — the ebb of the familiar. Use: "his courage ebbed" to show quiet depletion.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> ebb away · ebb from · the tide ebbs · courage ebbs · ebb to nothing</p>
+  </div>
+
+  <!-- SWELL vs EBB distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: swell vs. ebb</h4>
+    <p>Both are tidal changes of intensity, but they move in <em>opposite directions</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>swell</strong> — <em>Rise, gather, grow</em>; feeling or number building inward to fill a space.<br>
+      &rarr; "Pride swelled in her as she finished the letter."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>ebb</strong> — <em>Recede, drain, diminish</em>; the same tide falling back, leaving less.<br>
+      &rarr; "His courage ebbed with every step toward the door."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the intensity <em>gathering</em> (swell) or <em>draining</em> (ebb)? They are the same tide seen in two moments, and tracking a character's feeling from swell to ebb (or ebb to swell) is the spine of an emotional arc. Naming which you mean — and using both — turns a flat "he felt things" into a precise account of rise and fall that examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 11: surge -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">surge</span>
+      <span class="ipa">/sɜːdʒ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To rise or move suddenly and powerfully; used metaphorically of emotion, hope, or violence that breaks in a violent, overwhelming wave.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "anger [surged]…" · "a hope [surged] up…" · "the crowd [surged] forward"
+    </div>
+    <p class="example">
+      "In The God of Small Things — Roy has a sudden fury surge through Velutha's pursuers, the overwhelming wave of feeling exposing how quickly ordered society turns to violence."
+      <span class="source">— The God of Small Things analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "rush" / "suddenly rise". Surge means a <em>sudden, violent</em> rise — feeling breaking its banks (cf. Day 10's <em>febrile</em> — a surge tips the febrile into action; cf. Day 46's <em>tremble</em> — a surge often shakes the body into a tremble). Distinct from <em>swell</em> (surge = sudden/violent; swell = gradual gathering) and from <em>abate</em> (surge = sudden rise; abate = the force then lessens). Pair with Day 43's <em>stride</em> — a surge can carry a character forward in a stride. Connects to Day 24's <em>the unconscious</em> / <em>repression</em> — the surge is the repressed breaking through. Use: "anger surged" to show overwhelming, sudden feeling.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> surge through · surge up · surge forward · a surge of · surge with</p>
+  </div>
+
+  <!-- Word 12: abate -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">abate</span>
+      <span class="ipa">/əˈbeɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To lessen in force, intensity, or violence; used metaphorically of a storm, a fury, or a pain that subsides and grows quiet.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the storm [abated]…" · "her fury [abated]…" · "the pain [abated] slowly"
+    </div>
+    <p class="example">
+      "In Wuthering Heights — Brontë has Catherine's feverish passion abate only into a colder obsession, the subsiding of one force revealing the next beneath it."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "die down" / "subside". Abate means a <em>forceful lessening</em> — a storm or passion spending itself (cf. Day 10's <em>febrile</em> — when the febrile abates, calm returns; cf. Day 46's <em>gasp</em> — a gasp often comes as a fury abates). Distinct from <em>ebb</em> (abate = active subsiding of a force; ebb = tidal draining) and from <em>thaw</em> (abate = force lessens; thaw = cold warms). Pair with Day 30's <em>convergence</em> — abate is the drawing-back of a force that had converged. Connects to Day 24's <em>the uncanny</em> — the abating of dread leaves an after-quiet. Use: "the fury abated" to show a force spending itself, often revealing what remains.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> abate slowly · abate into · the storm abates · fury abates · abate without</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Chart the Flux</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 47 verb (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> harden · soften · thaw · freeze · erode · dissolve · crumble · splinter · swell · ebb · surge · abate
+    </div>
+    <ol>
+      <li>The long years of small betrayals ____________ her trust in him until almost nothing remained.</li>
+      <li>At the sound behind her, she ____________ — every muscle arrested in a single instant of terror.</li>
+      <li>His composure ____________ the moment the verdict was read, and he covered his face.</li>
+      <li>The boys' fragile order ____________ into hostile factions the instant the rules broke.</li>
+      <li>A sudden hope ____________ up in her chest as the letter finally arrived.</li>
+      <li>After the shouting, his fury slowly ____________ into a cold, defeated silence.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini flux paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing how a character's inner state changes, using <strong>at least three</strong> Day 47 verbs, and name the <em>effect</em> on our reading of that character's arc.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "[Character]'s resolve ____________ [verb] as the pressure ____________ [verb], then a reluctant pity ____________ [verb] — so we read the arc as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right verb for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise verb and say why.</p>
+    <ol>
+      <li>A person becomes gradually more closed and defensive over years. → ____________ (slow, rigid change)</li>
+      <li>A tide of anger rises abruptly and overwhelms. → ____________ (sudden, violent rise)</li>
+      <li>A group splits into sharp, hostile parts. → ____________ (jagged splitting)</li>
+      <li>A feeling drains away quietly like a falling tide. → ____________ (tidal recede)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>harden</strong> vs. <strong>soften</strong> — show one closes, one opens.</li>
+      <li><strong>erode</strong> vs. <strong>dissolve</strong> — show one is gradual wearing, one is sudden breakdown.</li>
+      <li><strong>swell</strong> vs. <strong>ebb</strong> — show one rises, one recedes (the tide pair).</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Flux as the Engine of Arc</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Mood adjective (Day 10) + flux verb (Day 47) = the emotional arc.</strong> "The atmosphere is foreboding" (Day 10) is a state; "the foreboding eroded into panic" (Day 47) is movement. Each flux verb today <em>activates</em> a Day 10 mood — reach for the precise verb of change and the flat "things changed" caps you at band 4.
+    </li>
+    <li>
+      <strong>Map the change axis — hardening vs. softening = the self opening or closing.</strong> harden &rarr; soften &rarr; freeze &rarr; thaw marks the spectrum from armour to vulnerability. Who hardens against the world (defensive) versus who softens toward it (open) connects straight to Day 24's lenses — the flux of the self is where character becomes argument.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> harden/soften, erode/dissolve, swell/ebb — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a trust erodes rather than merely dissolves, or why a feeling swells rather than just ebbs. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>Flux verb + feeling verb + motion verb = a character in time.</strong> A character who strides in (Day 43), flushes (Day 46), and then freezes (Day 47) — the combination is a complete, time-bound reading of who holds the scene and what is happening to them beneath the surface.
+    </li>
+    <li>
+      <strong>Erode / dissolve / crumble / splinter = the grammar of collapse.</strong> These four scale a breakdown from the inside out: erode (gradual surface), dissolve (sudden merge), crumble (structural fall), splinter (jagged split). Naming which kind of falling-apart you mean turns a vague "everything fell apart" into an exact account of decline — and links to Day 30's divergence and Day 24's postcolonial / hegemony readings.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Week 2 gave the adjectives (place, person, mood, tone); Week 6 gave setting/character, senses, tone, precision verbs, and metaphorical adjectives; Week 7 now gives the <em>verbs of the body in motion</em> (Day 43), the <em>verbs of speech</em> (Day 44), the <em>verbs of looking</em> (Day 45), the <em>verbs of feeling</em> (Day 46), and the <em>verbs of change &amp; flux</em> (Day 47), before the Week 7 consolidation and assessment. By Day 49 you will describe, judge, and chart a character's every gesture, utterance, glance, feeling, and transformation with one coherent, precise vocabulary.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 48 (Next): Week 7, Day 6 — Mixed Consolidation (0 new words)</strong><br>
+    Today completed the Week 7 verb spine with the verbs of change &amp; flux. Day 48 regroups all 60 Week 7 terms (Days 43–47) into functional grids and gives you the 15 distinction pairs plus a consolidation practice — the last step before the Week 7 assessment. No new words, so the whole session is recall and integration.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 420 words learned (of ~1,300). Phase 2 — Descriptive Precision — reaches its verb capstone; the flux-verb phase that turns competent description into vivid, time-bound analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 7, Day 47<br>
+  420 words learned so far (+12 today) · 880 to go · Phase 2 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
