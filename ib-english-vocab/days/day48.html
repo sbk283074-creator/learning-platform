@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 48</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Recall Cards (review grid) */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.15s;
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--gold-soft);
+    min-width: 90px;
+    text-align: center;
+    color: transparent;
+    user-select: none;
+  }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 48 / 112 — Week 7, Day 6 — Descriptive Precision: Mixed Consolidation</div>
+  <div class="date">Thursday, 22 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 7)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">43</div>
+      <div class="dot done">44</div>
+      <div class="dot done">45</div>
+      <div class="dot done">46</div>
+      <div class="dot done">47</div>
+      <div class="dot today">48</div>
+      <div class="dot">49</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 43:</strong></td><td>Descriptive Precision — Movement, Motion &amp; Gesture Verbs</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 44:</strong></td><td>Verbs of Speech &amp; Voice — how characters utter</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 45:</strong></td><td>Verbs of Looking &amp; Perception — gaze, glance, peer, glimpse, scan</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 46:</strong></td><td>Verbs of Emotion &amp; Interiority — flush, wince, bristle, tremble</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 47:</strong></td><td>Verbs of Change &amp; Flux — harden, thaw, erode, swell, ebb</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 48 →</strong></td><td><strong>Mixed Consolidation</strong> — all 60 Week 7 verbs regrouped by function + distinction grid</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 49:</strong></td><td>Week 7 Review &amp; Assessment — apply the full verb toolkit to a live passage</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">60</div>
+      <div class="sr-note">All Week 7 verbs<br>(Days 43–47)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Consolidation day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">60</div>
+      <div class="sr-note">est. 40–55 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 7 is the <em>verbs of the body</em> week — it hands you the vocabulary to make a scene <em>move</em>. Five days, five faces of the same embodied act: <em>motion</em> (Day 43), <em>voice</em> (Day 44), <em>the eye</em> (Day 45), <em>feeling</em> (Day 46), and <em>change &amp; flux</em> (Day 47). Sixty verbs in five sittings is a lot to hold — so today we do <em>not</em> learn anything new. We <strong>regroup</strong> all sixty by <em>function</em> (what each verb lets you SHOW a character doing), so the words stop living in five separate lists and start living as one interconnected kinetic toolkit. The spaced-repetition pass <em>is</em> the week itself: this consolidation rehearses all sixty at the moment just before they would begin to fade.
+    <br><br>
+    <strong>Today's flow:</strong> (1) five functional recall grids (60 verbs, by job not by day) &rarr; (2) fifteen distinction pairs — your Week 7 exam armour &rarr; (3) mixed practice &rarr; (4) Day 49 preview. Note one bridge worth making now: the <em>flux verbs</em> (Day 47) <em>activate</em> the <em>mood adjectives</em> (Day 10) — a <em>foreboding</em> atmosphere can <em>erode</em> into panic; a <em>glacial</em> silence can <em>thaw</em> when trust returns. Keep both the body's verbs and the scene's moods fluent into the Week 7 assessment at Day 49.
+  </div>
+
+  <!-- ============ FUNCTIONAL REGROUPING ============ -->
+  <h2><span class="icon">🔁</span> Week 7 Recall — 60 Verbs by Function</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    Read each verb and <strong>recall its precise shade before looking</strong>. They are ordered by <em>job</em>, not by day — this interleaving is what turns five lists into one toolkit.
+  </p>
+
+  <h3>① Movement, Motion &amp; Gesture Verbs (Day 43 · 12 verbs)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for how a body travels through space and holds itself — the choreography of presence and intention.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">gesticulate</div>
+      <div class="rdef"><em>To make forceful, expressive hand and arm movements</em> while speaking; the gesture as communication.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stride</div>
+      <div class="rdef"><em>To walk with long, decisive steps;</em> conveys purpose, confidence, or command.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">saunter</div>
+      <div class="rdef"><em>To walk slowly, relaxed, unhurried;</em> conveys ease or leisure.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stagger</div>
+      <div class="rdef"><em>To walk unsteadily, losing balance;</em> from injury, drink, shock, or weakness.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scuttle</div>
+      <div class="rdef"><em>To move quickly with short, scurrying steps,</em> often furtively; conveys panic or secrecy.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">recoil</div>
+      <div class="rdef"><em>To draw back suddenly</em> from shock, fear, or disgust; a violent involuntary withdrawal.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">shudder</div>
+      <div class="rdef"><em>To tremble or shake involuntarily</em> from fear, horror, or cold; a full-body ripple of feeling.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">glide</div>
+      <div class="rdef"><em>To move smoothly and effortlessly,</em> as if without friction; grace or stealth.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sway</div>
+      <div class="rdef"><em>To move gently or rhythmically from side to side;</em> literal (a body) or figurative (opinion).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">waver</div>
+      <div class="rdef"><em>To move unsteadily;</em> figuratively, to hesitate or falter in resolve.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pivot</div>
+      <div class="rdef"><em>To turn sharply on a fixed point</em> (heel/toe); a sudden change of direction or focus.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">linger</div>
+      <div class="rdef"><em>To stay longer than necessary;</em> to remain, prolong, or hover.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">② Verbs of Speech &amp; Voice (Day 44 · 12 verbs)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for how a character utters — the register, volume, and intent behind every spoken word.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">mutter</div>
+      <div class="rdef"><em>To speak in a low, grudging, often irritable undertone;</em> barely audible, usually discontent.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stammer</div>
+      <div class="rdef"><em>To speak with involuntary repetition or halting pauses;</em> disrupted by nerves or emotion.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">declaim</div>
+      <div class="rdef"><em>To speak loudly and rhetorically,</em> as in oratory or recitation; public, elevated register.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">whisper</div>
+      <div class="rdef"><em>To speak very softly, breathily,</em> lips close; intimacy, secrecy, or menace.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">retort</div>
+      <div class="rdef"><em>To reply sharply, wittily, or angrily;</em> a quick, often cutting response.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">interject</div>
+      <div class="rdef"><em>To insert a remark or question abruptly</em> into a conversation; interruption.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">murmur</div>
+      <div class="rdef"><em>To speak in a soft, continuous, tender or soothing undertone;</em> gentle, often affectionate.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">snarl</div>
+      <div class="rdef"><em>To speak with a harsh, threatening, angry growl;</em> hostility made vocal.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">exclaim</div>
+      <div class="rdef"><em>To cry out suddenly,</em> with strong feeling (surprise, joy, anger); emphatic utterance.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">drawl</div>
+      <div class="rdef"><em>To speak slowly, prolonging vowels</em> in a lazy or relaxed manner; regional or casual register.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">intone</div>
+      <div class="rdef"><em>To speak or recite in a sustained, monotone, chant-like voice;</em> ritual or authority.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">babble</div>
+      <div class="rdef"><em>To talk rapidly and incoherently,</em> excitedly or foolishly; a spill of words without control.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">③ Verbs of Looking &amp; Perception (Day 45 · 12 verbs)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for what the eye does — from a sustained gaze to a passing glimpse, from straining to survey.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">gaze</div>
+      <div class="rdef"><em>To look long and steadily,</em> often with wonder, love, or absorption; sustained attention.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stare</div>
+      <div class="rdef"><em>To look fixedly,</em> often with shock, rudeness, or intensity; unblinking.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">glare</div>
+      <div class="rdef"><em>To look with fierce, angry, or hostile intensity;</em> a look that burns.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">peer</div>
+      <div class="rdef"><em>To look closely or with difficulty,</em> squinting to make something out; straining sight.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scrutinise</div>
+      <div class="rdef"><em>To examine closely and critically;</em> analytical, probing attention.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">squint</div>
+      <div class="rdef"><em>To look with eyes partly closed,</em> narrowing to see better in light or distance.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">glance</div>
+      <div class="rdef"><em>To take a brief, quick look;</em> a flick of attention.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">glimpse</div>
+      <div class="rdef"><em>To catch a momentary, partial view;</em> the thing seen briefly (not the act of looking).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scan</div>
+      <div class="rdef"><em>To read or look over quickly but comprehensively,</em> taking in the whole.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">survey</div>
+      <div class="rdef"><em>To look over broadly and from a distance,</em> taking in a scene as a whole.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">observe</div>
+      <div class="rdef"><em>To watch carefully and attentively,</em> noting detail; detached perception.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">witness</div>
+      <div class="rdef"><em>To see an event happen,</em> especially one of significance; perceiving as testimony.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">④ Verbs of Emotion &amp; Interiority (Day 46 · 12 verbs)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for what the body does when feeling strikes — the somatic surface of the inner life.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">flush</div>
+      <div class="rdef"><em>To become red in the face from a rush of blood;</em> strong feeling (anger, shame, excitement).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">blush</div>
+      <div class="rdef"><em>To become pink/red from embarrassment, shame, or pleasure;</em> a modest colour.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">blanch</div>
+      <div class="rdef"><em>To become pale, white,</em> from fear, shock, or illness; colour draining.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">wince</div>
+      <div class="rdef"><em>To make a small, involuntary facial reaction</em> to pain or distress; the face/eye flinches.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">flinch</div>
+      <div class="rdef"><em>To draw back bodily from a blow or threat;</em> a whole-body recoil of self-protection.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bristle</div>
+      <div class="rdef"><em>To react with sudden tense hostility or indignation;</em> hair/manner standing on end.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">tremble</div>
+      <div class="rdef"><em>To shake with larger, visible movement</em> from fear, weakness, or emotion; the body's quake.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">quiver</div>
+      <div class="rdef"><em>To shake with fine, rapid, barely-visible vibration;</em> subtler than tremble.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">gasp</div>
+      <div class="rdef"><em>To catch the breath in a sudden, audible intake;</em> shock or effort.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">choke</div>
+      <div class="rdef"><em>To be unable to speak from a tight throat</em> (emotion) or obstruction; voice failing.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">falter</div>
+      <div class="rdef"><em>To speak or move unsteadily,</em> losing strength or confidence; breaking in voice/step.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stiffen</div>
+      <div class="rdef"><em>To become rigid, tensing the body or posture;</em> a hardening of the physical self.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">⑤ Verbs of Change &amp; Flux (Day 47 · 12 verbs)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for how a state, a relationship, or an atmosphere shifts over time — the engine of narrative arc.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">harden</div>
+      <div class="rdef"><em>To become firm, rigid, or unyielding;</em> metaphorically, resolve or heart setting / closing.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">soften</div>
+      <div class="rdef"><em>To become less severe, yielding, or tender;</em> the easing of severity or anger.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">thaw</div>
+      <div class="rdef"><em>To melt or unfreeze;</em> metaphorically, coldness or hostility warming into ease.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">freeze</div>
+      <div class="rdef"><em>To become rigid, motionless;</em> stopped dead with fear or shock; a moment arrested.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">erode</div>
+      <div class="rdef"><em>To wear away gradually by small degrees;</em> trust or certainty slowly diminishing.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dissolve</div>
+      <div class="rdef"><em>To break apart and disperse suddenly;</em> composure or a bond collapsing / merging away.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">crumble</div>
+      <div class="rdef"><em>To break into pieces and fall apart;</em> an order or self collapsing from within.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">splinter</div>
+      <div class="rdef"><em>To break into sharp, separate, hostile fragments;</em> a group or self splitting.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">swell</div>
+      <div class="rdef"><em>To increase in size, volume, or intensity;</em> feeling or number gathering inward.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ebb</div>
+      <div class="rdef"><em>To recede or diminish like a falling tide;</em> courage or feeling draining away.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">surge</div>
+      <div class="rdef"><em>To rise suddenly and powerfully;</em> emotion or force breaking in an overwhelming wave.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">abate</div>
+      <div class="rdef"><em>To lessen in force or intensity;</em> a storm or fury subsiding.</div>
+    </div>
+  </div>
+
+  <div class="review-prompt">
+    <strong>Self-assessment:</strong> The five grids answer five different kinetic questions. <em>① Movement</em> = "how does the body travel and hold itself?" <em>② Speech</em> = "how does the character utter — register, volume, intent?" <em>③ Looking</em> = "what does the eye do?" <em>④ Emotion</em> = "what does the body do when feeling strikes?" <em>⑤ Flux</em> = "how does a state change over time?" A strong IOC commentary or Paper 2 paragraph reaches for at least one verb from each grid when describing a character or scene. Today's job is to make all sixty retrievable — not as five lists, but as one web. Notice the bridges: <em>recoil</em> (①) is the body's echo of a <em>glare</em> (③) it cannot meet; <em>blush</em> (④) is the body's answer to a <em>whisper</em> (②) of intimacy; <em>thaw</em> (⑤) is what turns a <em>glacial</em> mood (Day 10) back toward warmth.
+  </div>
+
+  <!-- ============ DISTINCTION GRID ============ -->
+  <h2><span class="icon">⚖️</span> The 15 Distinction Pairs (Your Week 7 Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    IB markers reward precise discrimination. These are the pairs most often confused across the five Week 7 grids — know the exact seam between each (three per grid).
+  </p>
+
+  <div class="distinction-box">
+    <h4>① stride vs. saunter</h4>
+    <p><strong>stride</strong> — <em>long, decisive, purposeful steps</em>; the walk of command or confidence (a stride takes the head of the table).<br>
+    <strong>saunter</strong> — <em>slow, relaxed, unhurried steps</em>; the walk of ease or leisure.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are confident walks (①), but stride is <em>intent</em> (forward thrust) while saunter is <em>ease</em> (no destination). A stranger who strides in owns the room; one who saunters in is already at home in it. Name which you mean — the gait is the first reading of a character's relation to the space.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>② recoil vs. shudder</h4>
+    <p><strong>recoil</strong> — <em>a sudden drawing-back of the whole body</em> from shock, fear, or disgust (withdrawal).<br>
+    <strong>shudder</strong> — <em>a full-body tremor or ripple</em> from fear, horror, or cold (involuntary shake).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are involuntary bodily reactions (①/④), but recoil is <em>movement away</em> (the body flees) while shudder is <em>vibration in place</em> (the body stays but quakes). A witness recoils from the wound; the same witness shudders at the memory. Together they let you separate flight from felt horror.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>③ linger vs. waver</h4>
+    <p><strong>linger</strong> — <em>to stay longer than necessary</em>; presence prolonged in a place, a glance, or a moment.<br>
+    <strong>waver</strong> — <em>to move unsteadily or hesitate</em>; resolve or balance faltering.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both carry instability (①), but linger is about <em>time</em> (staying, prolonging) while waver is about <em>certainty</em> (hesitating, losing balance). A look may linger on a face; a decision may waver. One enriches description of presence; the other enriches description of doubt.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>④ declaim vs. whisper</h4>
+    <p><strong>declaim</strong> — <em>loud, rhetorical, public utterance</em>; oratory, recitation, elevated register.<br>
+    <strong>whisper</strong> — <em>very soft, breathy, close utterance</em>; intimacy, secrecy, or menace.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Opposite poles of volume and register (②). Declaim fills the room with authority; whisper collapses it to two bodies. A character who declaims performs for an audience; one who whispers performs for a confidant (or hides from one). Name the register and you name the power relation.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑤ mutter vs. murmur</h4>
+    <p><strong>mutter</strong> — <em>low, grudging, irritable undertone</em>; barely audible discontent.<br>
+    <strong>murmur</strong> — <em>soft, continuous, tender or soothing undertone</em>; gentle, often affectionate.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are quiet, under-the-breath voices (②), but mutter carries <em>irritation</em> (a complaint held back) while murmur carries <em>tenderness</em> (a comfort given). The same low voice can mutter a curse or murmur a lullaby — the emotion in the undertone is the whole point.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑥ stammer vs. babble</h4>
+    <p><strong>stammer</strong> — <em>halting speech with involuntary repetition</em>; disrupted by nerves or emotion (speech dammed).<br>
+    <strong>babble</strong> — <em>rapid, incoherent spill of words</em>; excited or foolish excess (speech flooding).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are broken speech (②), but stammer is <em>too little</em> (the words block, choke) while babble is <em>too much</em> (the words spill, uncontrolled). A witness stammer under questioning; a child babbles with excitement. One signals suppression, the other overflow.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑦ gaze vs. glance</h4>
+    <p><strong>gaze</strong> — <em>a long, steady, absorbed look</em>; sustained attention, often with feeling.<br>
+    <strong>glance</strong> — <em>a brief, quick flick of attention</em>; a look that lands and leaves.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are acts of looking (③), but gaze is <em>duration and depth</em> while glance is <em>brevity and reach</em>. A lover gazes; a spy glances. The difference is how much of the self is invested in the seeing — and what it reveals about desire or surveillance.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑧ stare vs. glare</h4>
+    <p><strong>stare</strong> — <em>a fixed, unblinking look</em>; shock, rudeness, or absorbed intensity.<br>
+    <strong>glare</strong> — <em>a fierce, angry, hostile look</em>; a gaze that burns.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both lock the eyes on a target (③), but stare is <em>neutral intensity</em> (could be wonder or rudeness) while glare is <em>charged hostility</em>. A child stares at a miracle; an enemy glares across a room. Name the charge and the look becomes an argument about power.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑨ scan vs. survey</h4>
+    <p><strong>scan</strong> — <em>a quick but comprehensive sweep</em>; taking in details, often line by line (a page, a face).<br>
+    <strong>survey</strong> — <em>a broad, distancing overview</em>; taking in a whole scene from above or afar.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both take in a field (③), but scan is <em>close and searching</em> (the detective scans the letter) while survey is <em>wide and detached</em> (the general surveys the battlefield). One is investigation; the other is command. The verb positions the seer's distance from the seen.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑩ flush vs. blush</h4>
+    <p><strong>flush</strong> — <em>any rising colour from a strong feeling</em>; anger, shame, excitement, or exertion.<br>
+    <strong>blush</strong> — <em>colour specifically from embarrassment, shame, or pleasure</em>; a modest, tender reddening.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are rising colour in the face (④), but flush is the <em>general</em> term (any surge of blood) while blush is the <em>specific</em> modest one. A soldier flushes with rage; a suitor blushes with shyness. Naming blush rather than flush tells the examiner you can read the exact emotion in the body.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑪ wince vs. flinch</h4>
+    <p><strong>wince</strong> — <em>a small, involuntary facial/eye reflex</em> to pain or distress (the face only).<br>
+    <strong>flinch</strong> — <em>a whole-body draw-back from a blow or threat</em> (self-protection in full).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are reactions to threat (④), but wince is <em>local and inward</em> (the eye contracts, the mouth twitches) while flinch is <em>global and outward</em> (the body retreats). A witness winces at the wound; the same witness flinches from the raised hand. One is felt; the other is fled.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑫ tremble vs. quiver</h4>
+    <p><strong>tremble</strong> — <em>a larger, visible shake</em> of the whole body from fear, weakness, or emotion.<br>
+    <strong>quiver</strong> — <em>a fine, rapid, barely-visible vibration</em>; subtler than a tremble.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are shaking (④), but tremble is <em>large and legible</em> (anyone can see it) while quiver is <em>small and hidden</em> (a lip, a hand, a leaf). A terrified prisoner trembles; a restrained mourner's lip quivers. The scale of the shake is the scale of the feeling's exposure.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑬ harden vs. soften</h4>
+    <p><strong>harden</strong> — <em>become rigid, closed, resolute</em>; the setting of firmness, often defensive or callous.<br>
+    <strong>soften</strong> — <em>become yielding, tender, merciful</em>; the easing of severity.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Opposite poles of the openness axis (⑤). Harden is armour (the self closes); soften is vulnerability (the self opens). The same figure who hardens against a stranger may soften toward a child. Naming which movement you mean is exactly the emotional-arc distinction examiners reward.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑭ erode vs. dissolve</h4>
+    <p><strong>erode</strong> — <em>gradual, granular wearing-away</em> by small degrees, often irreversible (trust, certainty).<br>
+    <strong>dissolve</strong> — <em>sudden, merging breakdown</em>; a form losing its edges and melting away at once.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both mark loss (⑤), but erode is <em>slow and surficial</em> (you watch it wear) while dissolve is <em>abrupt and total</em> (the thing is gone). Her trust erodes with every small lie; his composure dissolves the moment the verdict is read. The speed and shape of the decline is the precise claim.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑮ swell vs. ebb</h4>
+    <p><strong>swell</strong> — <em>rise, gather, grow inward</em>; feeling or number building to fill a space.<br>
+    <strong>ebb</strong> — <em>recede, drain, diminish</em> like a falling tide; leaving less.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">The same tide seen in two moments (⑤). Pride swells in her as she finishes the letter; his courage ebbs with every step toward the door. Tracking a character's feeling from swell to ebb (or back) is the spine of an emotional arc — and the pair is a clean top-band distinction for any scene of rising or failing force.</span></p>
+  </div>
+
+  <!-- ============ PRACTICE EXERCISES ============ -->
+  <h2><span class="icon">✏️</span> Practice Exercises</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Name the Verb</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Identify the single best Week 7 verb for each extract. Use the functional grids above.</p>
+    <div class="word-bank">
+      <strong>Pool:</strong> gesticulate · stride · saunter · stagger · scuttle · recoil · shudder · glide · sway · waver · pivot · linger · mutter · stammer · declaim · whisper · retort · interject · murmur · snarl · exclaim · drawl · intone · babble · gaze · stare · glare · peer · scrutinise · squint · glance · glimpse · scan · survey · observe · witness · flush · blush · blanch · wince · flinch · bristle · tremble · quiver · gasp · choke · falter · stiffen · harden · soften · thaw · freeze · erode · dissolve · crumble · splinter · swell · ebb · surge · abate
+    </div>
+    <ol>
+      <li>"He ____________ across the room, all confidence and long, deliberate steps, taking the seat at the head of the table." &rarr; <span class="blank">________</span></li>
+      <li>"She ____________ the letter in the lamplight, her eyes narrowed as she tried to make out the faded ink." &rarr; <span class="blank">________</span></li>
+      <li>"At the sight of the wound, his face went white and he ____________, stepping back from the bed." &rarr; <span class="blank">________</span></li>
+      <li>"The old man began to ____________ his speech, each vowel stretched long and lazy, as if the afternoon itself were slowing." &rarr; <span class="blank">________</span></li>
+      <li>"When the verdict was read, her composure ____________ and she covered her face with both hands." &rarr; <span class="blank">________</span></li>
+      <li>"He did not answer at once; he ____________, his eyes fixed on the horizon, torn between two choices." &rarr; <span class="blank">________</span></li>
+      <li>"The crowd ____________ back as the dog lunged, a single instinctive movement of fear." &rarr; <span class="blank">________</span></li>
+      <li>"She ____________ at him across the café, her look hard and burning with anger." &rarr; <span class="blank">________</span></li>
+      <li>"His voice ____________ as he reached the difficult part of the story, and the words came out in broken halves." &rarr; <span class="blank">________</span></li>
+      <li>"After years of small betrayals, her trust in him had ____________ away to almost nothing." &rarr; <span class="blank">________</span></li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 2: Mini Kinetic Paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Below is a short literary extract. Write ONE analytical paragraph (6–8 sentences) naming <strong>at least eight</strong> Week 7 verbs (across the five grids) and explaining how the passage renders a character's body and voice in motion, and how that movement carries meaning.</p>
+    <div class="usage-box" style="margin-bottom:14px;">
+      <span class="label">Text</span>
+      "He strode into the room and paused, his eyes scanning the faces that turned to watch. She flushed and looked away, but his gaze lingered on her, unblinking. 'You knew,' he said, his voice hardening. When she did not answer, he leaned closer and whispered something that made her blanch, and the silence between them seemed to freeze."
+    </div>
+    <ol>
+      <li><strong>Your analysis:</strong> (deploy ≥8 verbs — e.g. stride, scan, flush, gaze, linger, harden, whisper, blanch, freeze…)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 3: Distinguish &amp; Defend</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">In 1–2 sentences each, explain the seam between the pair and give a literary / essay example.</p>
+    <ol>
+      <li><strong>stride</strong> vs. <strong>saunter</strong> — intent or ease?</li>
+      <li><strong>mutter</strong> vs. <strong>murmur</strong> — grudging or tender undertone?</li>
+      <li><strong>gaze</strong> vs. <strong>glance</strong> — absorbed duration or brief flick?</li>
+      <li><strong>flush</strong> vs. <strong>blush</strong> — any rising colour, or modest shame specifically?</li>
+    </ol>
+  </div>
+
+  <!-- ============ BUILDING YOUR TOOLKIT ============ -->
+  <h2><span class="icon">🎯</span> Building Your Week 7 Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Week 7 completes the verb spine of Phase 2.</strong> Weeks 2–6 gave you the adjectives (place, person, mood, tone, texture) and the precision/evaluative verbs; Week 7 gives you the <em>verbs of the body in motion</em> — how a character moves (43), utters (44), looks (45), feels (46), and changes (47). Together they are the vocabulary for a scene that breathes, not a static description.
+    </li>
+    <li>
+      <strong>Regroup, don't re-list.</strong> Today you met the same sixty verbs ordered by <em>function</em>. That interleaving is the difference between memorising five lists and owning one toolkit. When you write a real commentary, reach for one verb from each grid rather than twelve from one — motion, voice, eye, feeling, change.
+    </li>
+    <li>
+      <strong>The fifteen distinction pairs are where marks are won or lost.</strong> Saying "he walked in" caps you low; saying "he <em>strode</em> in, then his voice <em>hardened</em>" earns the top band by naming the precise seam. Precision of discrimination is the IB differentiator — keep the pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>The grids combine into a character-in-time.</strong> A figure who strides in (①), flushes (④), freezes (⑤), and then softens (⑤) is a complete, time-bound reading — body, feeling, and transformation named in one breath. Pair a movement verb with a flux verb and the flat "he felt things" becomes a precise account of rise and fall.
+    </li>
+    <li>
+      <strong>Flux verbs (Day 47) activate the mood adjectives (Day 10).</strong> A <em>foreboding</em> atmosphere (Day 10) can <em>erode</em> into panic; a <em>glacial</em> silence can <em>thaw</em> when trust returns. Naming the mood <em>and</em> the change is the full emotional-arc analysis examiners reward — description and evaluation in one move.
+    </li>
+    <li>
+      <strong>This is the "lock it in" day — then assess.</strong> Week 7's building blocks are now complete: motion, voice, eye, feeling, flux. Day 49 is the week's <em>assessment day</em> (0 new verbs): a flash-recall of all 60 Week 7 verbs + a guided mini-analysis of a live passage using the whole kinetic toolkit, with a self-marking rubric. By then you should describe and chart a character's every gesture, utterance, glance, feeling, and transformation with one precise vocabulary. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 49 (Next): Week 7 Review &amp; Assessment</strong><br>
+    With Day 48 you complete the Week 7 consolidation. Day 49 is the week's <em>assessment day</em> (0 new words): a flash-recall of all 60 Week 7 verbs (self-test grids, no peeking) + a guided mini-analysis of a live literary passage using the whole kinetic toolkit, with a four-criterion self-marking rubric (Identify / Distinguish / Five-grid balance / Integrate, 1–3 / 4–6 / 7–9) and a distinction quick-ref. Week 7 then closes — and the programme's verb power phase is complete, ready to carry into the Phase 4 mastery weeks.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 420 words learned (of ~1,300). Phase 2 — Descriptive Precision — reaches its verb capstone; the embodied, kinetic vocabulary that turns competent description into vivid, time-bound analysis. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 7, Day 48<br>
+  420 words learned so far (+0 today) · 880 to go · Mixed consolidation 🔀
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
