@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 50</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 50 / 112 — Week 8, Day 1 — Descriptive Precision: Nouns of Scene &amp; Image</div>
+  <div class="date">Tuesday, 27 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 8)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot today">50</div>
+      <div class="dot">51</div>
+      <div class="dot">52</div>
+      <div class="dot">53</div>
+      <div class="dot">54</div>
+      <div class="dot">55</div>
+      <div class="dot">56</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 50:</strong></td><td><strong>Descriptive Precision — Nouns of Scene &amp; Image (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 51:</strong></td><td>Nouns of Character &amp; Interiority (preview — reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Days 52–56:</strong></td><td>Week 8 — Descriptive Precision noun spine continues (topics TBC)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 15 spaced review<br>(Foundational Tropes — metaphor, imagery, symbolism…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Weeks 2–7 built the <em>adjectives</em> (place, person, mood, tone — Days 8–12) and the <em>verbs of the body</em> (motion, voice, the eye, feeling, change — Days 43–47). Week 8 opens the <em>noun</em> phase of Phase 2: the concrete stuff a writer renders to build a scene or an image. Today's twelve nouns — <em>tableau, vignette, vista, panorama, backdrop, setting, landscape, canvas, milieu, still, locale, composition</em> — name the units of a scene and the image itself. A character does not merely <em>stand in a place</em>; the <em>tableau</em> they form, the <em>backdrop</em> behind them, the <em>landscape</em> they inhabit, and the <em>composition</em> that frames them are all arguments about meaning.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 15 spaced review — the 12 foundational <em>tropes</em> (metaphor, simile, symbolism, imagery's kin…) &rarr; (2) 12 new nouns of scene &amp; image &rarr; (3) three distinction boxes (tableau/vignette, backdrop/setting, still/tableau) &rarr; (4) practice. The Day 15 review is deliberate: scene/image nouns are the <em>vehicles</em> of imagery and symbolism — a metaphor has to land in a <em>tableau</em>; symbolism often rides a single object in the <em>landscape</em>. Day 15 was last surfaced at its ~15-day gap (around Day 30); ~20 days on, it is approaching the 30-day mastery window, so the spaced pass re-locks the trope toolkit before the Week 8 noun work.
+  </div>
+
+  <!-- ============ DAY 15 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 15 Spaced Review — 12 Foundational Tropes</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~20-day spaced pass on the <em>trope</em> toolkit from Day 15 — the figures of speech that turn a described scene into an <em>image</em> charged with meaning. Read each, <strong>recall its precise shade before looking</strong>, then check. These are the very devices today's scene/image nouns carry: a <em>metaphor</em> or <em>symbol</em> needs a concrete <em>tableau</em> or <em>still</em> to land in; <em>juxtaposition</em> is composition made spatial; <em>imagery</em> is what a <em>landscape</em> or <em>vignette</em> builds. After ~20 days these should be firm, but the spaced pass re-locks them before Week 8's noun phase.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">metaphor</div>
+      <div class="rdef"><em>Implicit comparison</em>; calls one thing another without "like/as".</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">simile</div>
+      <div class="rdef"><em>Explicit comparison</em>; links two unlike things with "like/as".</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">personification</div>
+      <div class="rdef"><em>Human traits to non-human</em>; things or ideas given life.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">symbolism</div>
+      <div class="rdef"><em>Object stands for more</em>; a concrete sign of abstract meaning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">irony</div>
+      <div class="rdef"><em>Gap between seeming &amp; being</em>; verbal, situational, dramatic.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">motif</div>
+      <div class="rdef"><em>Recurring element</em>; image or idea gaining meaning by repetition.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">juxtaposition</div>
+      <div class="rdef"><em>Side-by-side placement</em>; contrast or comparison by adjacency.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hyperbole</div>
+      <div class="rdef"><em>Deliberate exaggeration</em>; overstatement for emphasis or effect.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">allusion</div>
+      <div class="rdef"><em>Indirect reference</em>; a second text summoned within the first.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">metonymy</div>
+      <div class="rdef"><em>Associated substitution</em>; part for whole, name for institution.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">oxymoron</div>
+      <div class="rdef"><em>Contradictory pairing</em>; opposites yoked within one phrase.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">anaphora</div>
+      <div class="rdef"><em>Repetition at line/clause start</em>; builds rhythm and accumulating force.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you map each trope to the scene/image noun that carries it? A <em>metaphor</em> needs a <em>tableau</em> or a <em>still</em> to land in; <em>symbolism</em> often rides a single object in the <em>landscape</em>; <em>juxtaposition</em> is <em>composition</em> made spatial; <em>motif</em> recurs across the <em>vignettes</em> of a novel; <em>anaphora</em> controls the <em>composition</em> of a speech. If 2–3 tropes feel fuzzy, write one clause pairing each with a Day 50 noun before moving on — "the <em>symbol</em> of the caged bird sits in the <em>landscape</em> of the courtyard" is already a top-band image clause. Note the kinship with Day 8's place adjectives (oppressive, desolate) and Day 43–47's verbs: trope (Day 15) + scene noun (Day 50) + verb (Week 7) = a fully realised image. These tropes are the backbone of your imagery work (Paper 1 / IO).
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Nouns of Scene &amp; Image</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: NOUNS OF SCENE &amp; IMAGE"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing a scene to naming its parts.</strong> Analysis earns its top band when you can say not only the <em>mood</em> (Day 10) or the <em>verb of movement</em> (Day 43) but the <em>image-units</em> a writer composes: the framed picture (<em>tableau</em>), the brief sketch (<em>vignette</em>), the long view (<em>vista</em>), the wide sweep (<em>panorama</em>), the context behind (<em>backdrop</em>), the where-and-when (<em>setting</em>), the readable terrain (<em>landscape</em>), the medium (<em>canvas</em>), the social air (<em>milieu</em>), the frozen frame (<em>still</em>), the site of action (<em>locale</em>), and the arrangement itself (<em>composition</em>). Each is a precision upgrade on "scene" or "place" or "picture" — and each plugs straight into Day 15's tropes (a metaphor lands in a tableau; symbolism rides a landscape; juxtaposition is composition). A writer does not merely <em>set</em> a scene; they compose a <em>tableau</em> against a <em>backdrop</em> within a <em>landscape</em> — and naming which is the work of close reading.
+  </p>
+
+  <!-- Word 1: tableau -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">tableau</span>
+      <span class="ipa">/ˈtæbləʊ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A static, picture-like arrangement of figures, objects, or a scene; a striking grouping that reads like a composed image, frozen for the viewer to read.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a silent] tableau of…" · "the [family] [forms] a tableau" · "a tableau of [grief / stillness]"
+    </div>
+    <p class="example">
+      "In A Streetcar Named Desire — Williams stages the final tableau of Blanche being led away, the frozen grouping of bodies encoding the collapse of a fragile self before the gaze of the others."
+      <span class="source">— A Streetcar Named Desire analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "scene" / "picture". Tableau means a <em>deliberately composed, static</em> grouping — the scene as a painting the author has arranged (cf. Day 15's imagery — a tableau is imagery made spatial; cf. Day 43's linger — a tableau is a moment that lingers into stillness). Distinct from <em>vignette</em> (tableau = one frozen composed picture; vignette = a brief episode with movement) and from <em>panorama</em> (tableau = a single framed moment; panorama = a wide sweeping view). Pair with Day 8's oppressive / desolate — a desolate room can become a tableau of isolation. Connects to Day 24's the male gaze — the tableau is what is looked at. Use: "the tableau of the family at dinner" to show a composed, readable moment.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a silent tableau · a tableau of · form a tableau · the final tableau · a living tableau</p>
+  </div>
+
+  <!-- Word 2: vignette -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">vignette</span>
+      <span class="ipa">/vɪnˈjet/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A brief, evocative description, scene, or episode that captures a moment, character, or mood without full plot development; a small, sharp sketch.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] vignette of [childhood / poverty]" · "the novel [opens with] a vignette" · "a tender vignette"
+    </div>
+    <p class="example">
+      "In To Kill a Mockingbird — Lee frames the Radley house through a series of childhood vignettes, each small scene accumulating into the myth of Boo before he ever appears."
+      <span class="source">— To Kill a Mockingbird analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "short scene" / "sketch". Vignette means a <em>brief, evocative, self-contained</em> episode — a snapshot with mood, not plot (cf. Day 15's motif — a vignette can carry a motif; cf. Day 43's saunter — a vignette often catches a character mid-saunter). Distinct from <em>tableau</em> (vignette = brief episode with life; tableau = frozen composed picture) and from <em>panorama</em> (vignette = small close focus; panorama = wide sweep). Pair with Day 12's evocative / redolent — a vignette is evocative by design. Connects to Day 24's the uncanny — the vignette that hints at more. Use: "a vignette of the market at dawn" to show a small, charged scene.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a vignette of · a brief vignette · open with a vignette · a tender vignette · childhood vignettes</p>
+  </div>
+
+  <!-- TABLEAU vs VIGNETTE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: tableau vs. vignette</h4>
+    <p>Both name a scene rendered as image, but one is <em>frozen</em> and the other is <em>alive</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>tableau</strong> — <em>A composed, static picture</em>; figures arranged and held still for the reader to read.<br>
+      &rarr; "The novel closes on a tableau of the couple at the window, unmoving."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>vignette</strong> — <em>A brief, living episode</em>; a small scene with movement and mood, no full plot.<br>
+      &rarr; "The memoir opens with a vignette of the grandfather mending nets at dusk."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the scene <em>held still like a painting</em> (tableau) or <em>caught in motion like a snapshot with life</em> (vignette)? A tableau invites the reader to dwell on a fixed composition; a vignette carries the reader through a moment. Naming which you mean — and why the author chose stasis over movement — is exactly the kind of image-analysis distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 3: backdrop -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">backdrop</span>
+      <span class="ipa">/ˈbækdrɒp/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The painted scenery behind the main action on a stage; by extension, the context, setting, or historical situation against which events and characters are framed.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[against] the backdrop of [war / the city]" · "the [political] backdrop" · "set against a backdrop"
+    </div>
+    <p class="example">
+      "In The Reluctant Fundamentalist — Hamid sets Changez's crisis against the backdrop of post-9/11 America, the national mood functioning as the silent scene behind every intimate exchange."
+      <span class="source">— The Reluctant Fundamentalist analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "background" / "context". Backdrop means the <em>scene behind the action</em> — the context that is present without being the focus (cf. Day 8's forbidding / austere — a backdrop can be forbidding; cf. Day 15's irony — a calm backdrop can ironise a turbulent foreground). Distinct from <em>setting</em> (backdrop = background context, often historical; setting = the full where-and-when) and from <em>milieu</em> (backdrop = the scene behind; milieu = the social atmosphere surrounding). Pair with Day 43's stride — a character strides across a backdrop. Connects to Day 24's Marxist / ideology — the backdrop as the historical conditions. Use: "against the backdrop of war" to name context without losing the foreground.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> against the backdrop of · a backdrop of · the political backdrop · set against a backdrop · a backdrop of</p>
+  </div>
+
+  <!-- Word 4: setting -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">setting</span>
+      <span class="ipa">/ˈsetɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The time and place in which the events of a narrative occur; the concrete environment that shapes action, character, and meaning.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] setting of [the novel]" · "a [claustrophobic] setting" · "the setting mirrors"
+    </div>
+    <p class="example">
+      "In Jane Eyre — Brontë makes Thornfield's setting a character in itself, the decaying manor externalising Rochester's concealed past."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "where / when" / "background". Setting means the <em>full where-and-when</em> — the environment that is active, not mere backdrop (cf. Day 8's claustrophobic / oppressive — setting can be claustrophobic; cf. Day 15's symbolism — setting is frequently symbolic). Distinct from <em>backdrop</em> (setting = the active where-and-when; backdrop = passive context behind) and from <em>locale</em> (setting = time + place + atmosphere; locale = the place alone). Pair with Day 43's stagger / shudder — a setting can make a character stagger. Connects to Day 24's feminist / space — setting as gendered geography. Use: "the setting mirrors the protagonist's mind" to argue environment = meaning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the setting of · a claustrophobic setting · the setting mirrors · set in a setting · the historical setting</p>
+  </div>
+
+  <!-- Word 5: vista -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">vista</span>
+      <span class="ipa">/ˈvɪstə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A pleasing view, especially one seen through a long opening such as a corridor or between trees; by extension, a mental prospect or range of possibilities opened up by a text.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] vista of [hills / the future]" · "the [doorway] revealed a vista" · "open up a vista"
+    </div>
+    <p class="example">
+      "In Great Expectations — Dickens sends Pip's eye down the misty vista of the marshes, the long view standing in for the unknown future the novel will unfold."
+      <span class="source">— Great Expectations analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "view" / "outlook". Vista means a <em>view through a frame of distance</em> — a prospect seen as if down a tunnel (cf. Day 8's verdant / bucolic — a vista often opens onto the verdant; cf. Day 45's gaze / peer — a vista is what a gaze travels down). Distinct from <em>panorama</em> (vista = a view seen through depth or an opening; panorama = a wide unbroken sweep) and from <em>landscape</em> (vista = a seen-through prospect; landscape = the terrain itself). Pair with Day 15's foreshadowing — a vista often foreshadows. Connects to Day 24's postcolonial — the vista as the coloniser's surveying eye. Use: "a vista of the city" to show a framed, distance-bound view.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a vista of · open up a vista · a distant vista · the vista beyond · a vista of possibilities</p>
+  </div>
+
+  <!-- Word 6: panorama -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">panorama</span>
+      <span class="ipa">/ˌpænəˈrɑːmə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">An unbroken view over a wide area; by extension, a comprehensive survey or sweeping representation of events, society, or a life.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] panorama of [the city / war]" · "the novel [offers] a panorama" · "a sweeping panorama"
+    </div>
+    <p class="example">
+      "In War and Peace — Tolstoy unfolds a panorama of Russian society, the wide canvas letting private grief and historical catastrophe share the same frame."
+      <span class="source">— War and Peace analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "overview" / "wide view". Panorama means a <em>wide, unbroken sweep</em> — many elements seen at once (cf. Day 8's sprawling settings; cf. Day 45's survey — a panorama is what a survey takes in). Distinct from <em>vista</em> (panorama = wide sweep; vista = depth down an opening) and from <em>tableau</em> (panorama = moving wide view; tableau = single frozen frame). Pair with Day 50's own composition — a panorama is a composition at the largest scale. Connects to Day 24's Marxist — the panorama as social totality. Use: "a panorama of the slums" to show breadth of representation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a panorama of · a sweeping panorama · offer a panorama · the panorama of · a panorama of life</p>
+  </div>
+
+  <!-- BACKDROP vs SETTING distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: backdrop vs. setting</h4>
+    <p>Both name the context of a scene, but one stays <em>behind</em> and the other is <em>active</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>backdrop</strong> — <em>The scene behind the action</em>; context present but not the focus, often historical or atmospheric.<br>
+      &rarr; "Against the backdrop of the strikes, the marriage quietly fails."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>setting</strong> — <em>The full where-and-when</em>; the environment that shapes characters and is itself meaningful.<br>
+      &rarr; "The setting — a flooded village in 1947 — is the novel's true protagonist."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the context <em>passive scenery behind</em> (backdrop) or <em>an active force with time and place</em> (setting)? A backdrop can be swapped without changing the story; a setting cannot — it makes the story. Naming which you mean, and whether the context is doing work or merely decorating, is a clean top-band distinction for any passage of scene-setting.
+    </p>
+  </div>
+
+  <!-- Word 7: landscape -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">landscape</span>
+      <span class="ipa">/ˈlændskeɪp/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The visible features of an area of land; by extension, a particular situation, field, or social terrain treated as a scene to be read (e.g., "the emotional landscape").</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] barren / inner landscape" · "the [political] landscape" · "map the landscape"
+    </div>
+    <p class="example">
+      "In The Bell Jar — Plath renders Esther's inner landscape as a flat, grey plain, the external geography standing in for a mind from which colour has drained."
+      <span class="source">— The Bell Jar analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "scene" / "situation". Landscape means a <em>terrain to be read</em> — exterior or interior, treated as image (cf. Day 8's bleak / desolate — the external landscape mirrors the bleak; cf. Day 46's blanch / tremble — the inner landscape is where the body reacts). Distinct from <em>backdrop</em> (landscape = the terrain itself; backdrop = what is behind the action) and from <em>panorama</em> (landscape = a region read as image; panorama = a wide moving sweep). Pair with Day 15's symbolism — a landscape is often symbolic. Connects to Day 24's ecocriticism — the landscape as more than background. Use: "the moral landscape of the novel" to map a figurative terrain.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a barren landscape · an inner landscape · the political landscape · map the landscape · a moral landscape</p>
+  </div>
+
+  <!-- Word 8: canvas -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">canvas</span>
+      <span class="ipa">/ˈkænvəs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The surface on which a painting is made; by extension, the page, stage, or text itself as the medium on which a scene or image is composed.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] blank canvas" · "the novel [as] a canvas" · "paint on the canvas of"
+    </div>
+    <p class="example">
+      "In Beloved — Morrison treats memory as a canvas, the page re-painted with the horrors of 124 Bluestone Road until the image overwhelms the frame."
+      <span class="source">— Beloved analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "medium" / "page". Canvas means the <em>ground on which the image is made</em> — the text as a painter's surface (cf. Day 15's imagery — the canvas is where imagery is laid; cf. Day 50's composition — the canvas is what composition arranges). Distinct from <em>frame</em> (canvas = the surface; frame = the boundary enclosing it) and from <em>tableau</em> (canvas = the medium; tableau = the composed picture on it). Pair with Day 12's luminous / palette — the canvas catches the luminous. Connects to Day 24's the unconscious — the canvas as the dream-surface. Use: "the city as a canvas" to show the text as image-making medium.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a blank canvas · on the canvas of · the novel as canvas · paint on the canvas · a vast canvas</p>
+  </div>
+
+  <!-- Word 9: milieu -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">milieu</span>
+      <span class="ipa">/miːlˈjɜː/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The social environment, surroundings, or set of conditions in which a person or text is situated; the atmosphere of a world.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] literary / social milieu" · "born into a milieu" · "the milieu of [the court]"
+    </div>
+    <p class="example">
+      "In Madame Bovary — Flaubert renders the provincial milieu so precisely that Emma's boredom becomes the inevitable product of her narrow world."
+      <span class="source">— Madame Bovary analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "environment" / "world". Milieu means the <em>social atmosphere that shapes</em> — the air a character breathes (cf. Day 9's mercurial / gregarious — milieu explains the character; cf. Day 10's languid / foreboding — milieu carries the mood). Distinct from <em>setting</em> (milieu = social atmosphere; setting = physical where-and-when) and from <em>backdrop</em> (milieu = the surrounding life; backdrop = the scene behind). Pair with Day 24's Marxist / ideology — milieu as the determinist social field. Connects to Day 24's the subaltern — whose milieu is centred, whose is erased. Use: "the bourgeois milieu" to name the social world producing a character.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the social milieu · a literary milieu · born into a milieu · the milieu of · the cultural milieu</p>
+  </div>
+
+  <!-- Word 10: still -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">still</span>
+      <span class="ipa">/stɪl/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A single static image or photograph, especially one extracted from a film or sequence; by extension, a frozen moment in a narrative held for the reader to examine.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] film still" · "the [novel] [lingers on] a still" · "freeze into a still"
+    </div>
+    <p class="example">
+      "In Never Let Me Go — Ishiguro holds a still of Kathy watching the students from her window, the arrested moment charging an ordinary scene with quiet grief."
+      <span class="source">— Never Let Me Go analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "moment" / "frame". Still means a <em>frozen image held for viewing</em> — a scene paused (cf. Day 43's linger — a still is a linger made permanent; cf. Day 47's freeze — a still is the freeze of a moment). Distinct from <em>tableau</em> (still = a captured frame, often from motion; tableau = a deliberately composed grouping) and from <em>vignette</em> (still = a frozen image; vignette = a brief living episode). Pair with Day 45's gaze / glance — a still is what a gaze fixes. Connects to Day 24's the uncanny — the still that should move but doesn't. Use: "the novel pauses on a still" to show deliberate arrest.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a film still · a single still · freeze into a still · hold a still · a still of</p>
+  </div>
+
+  <!-- STILL vs TABLEAU distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: still vs. tableau</h4>
+    <p>Both are static images, but one is <em>captured from motion</em> and the other is <em>composed to be still</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>still</strong> — <em>A frozen frame</em>; an instant excerpted from movement and held up to the reader.<br>
+      &rarr; "The camera of the prose stops on a still of her hand on the door."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>tableau</strong> — <em>A composed grouping</em>; figures arranged by the author into a deliberate, readable picture.<br>
+      &rarr; "The courtroom assembles into a tableau of accuser, accused, and silent witness."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: was the image <em>caught mid-motion and arrested</em> (still) or <em>staged by the author as a painting</em> (tableau)? A still emphasises interruption and surprise; a tableau emphasises design and meaning. Tracking when a narrative freezes a still versus when it composes a tableau is a precise way to discuss pacing and authorial control.
+    </p>
+  </div>
+
+  <!-- Word 11: locale -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">locale</span>
+      <span class="ipa">/ləʊˈkɑːl/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A place, especially one where a particular event or scene occurs; the specific setting or site of action.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] locale of [the murder / the meeting]" · "shift the locale" · "a [remote] locale"
+    </div>
+    <p class="example">
+      "In Heart of Darkness — Conrad moves the locale from Brussels to the Congo, the shift in place enacting the journey from civilisation's façade to its brutal core."
+      <span class="source">— Heart of Darkness analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "place" / "location". Locale means the <em>specific site of action</em> — the where a scene happens, stripped of atmosphere (cf. Day 8's labyrinthine / sepulchral — a locale can be labyrinthine; cf. Day 43's scuttle / recoil — a locale shapes how a body moves). Distinct from <em>setting</em> (locale = the place alone; setting = place + time + mood) and from <em>milieu</em> (locale = geographic site; milieu = social atmosphere). Pair with Day 45's witness / observe — the locale is what is witnessed. Connects to Day 24's postcolonial — the locale as contested ground. Use: "the urban locale" to specify where, before layering meaning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the locale of · a remote locale · shift the locale · the actual locale · the locale in which</p>
+  </div>
+
+  <!-- Word 12: composition -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">composition</span>
+      <span class="ipa">/ˌkɒmpəˈzɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The arrangement of elements — figures, objects, light, words — within a scene or image; how the parts relate to form a whole.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] composition of [the scene / the stanza]" · "the [deliberate] composition" · "an unbalanced composition"
+    </div>
+    <p class="example">
+      "In The Great Gatsby — Fitzgerald controls the composition of every party scene, placing Gatsby at the margin so the image itself enacts his outsiderhood."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "arrangement" / "structure". Composition means the <em>placement that makes meaning</em> — not just what is shown but where (cf. Day 15's juxtaposition — composition is juxtaposition made spatial; cf. Day 50's frame / canvas — composition works within the frame on the canvas). Distinct from <em>frame</em> (composition = the arrangement inside; frame = the boundary around it) and from <em>panorama</em> (composition = the ordering of parts; panorama = the wide sweep containing them). Pair with Day 43's pivot — a composition pivots attention. Connects to Day 24's formalism — composition as the text's built argument. Use: "the composition centres the mother" to argue through placement.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the composition of · a deliberate composition · an unbalanced composition · control the composition · the visual composition</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Scene</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 50 noun (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> tableau · vignette · backdrop · setting · vista · panorama · landscape · canvas · milieu · still · locale · composition
+    </div>
+    <ol>
+      <li>The novel opens on a ____________ of the three sisters frozen around the breakfast table, unmoving.</li>
+      <li>We first meet the hero through a brief ____________ of him mending a fence at dawn.</li>
+      <li>Against the ____________ of the Great Depression, the family's small hopes flicker.</li>
+      <li>The ____________ — a flooded village in 1947 — is the novel's true protagonist.</li>
+      <li>From the hilltop, the narrator surveys a ____________ of the entire valley below.</li>
+      <li>The memoir unfolds a ____________ of post-war European society across three generations.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini scene paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing a literary scene using <strong>at least three</strong> Day 50 nouns, and name the <em>effect</em> this composition has on our reading.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The [noun] of the courtyard, set against the [noun] of war and framed by the [noun], makes us read the moment as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right noun for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise noun and say why.</p>
+    <ol>
+      <li>The author arranges three characters into a frozen, readable grouping. → ____________ (composed, static picture)</li>
+      <li>The story's time and place actively shape the protagonist's fate. → ____________ (full where-and-when)</li>
+      <li>A single instant is excerpted from a film and held up to the reader. → ____________ (frozen frame)</li>
+      <li>The social world that produces a character's boredom. → ____________ (social atmosphere)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>tableau</strong> vs. <strong>vignette</strong> — show one is frozen, one is alive.</li>
+      <li><strong>backdrop</strong> vs. <strong>setting</strong> — show one is passive context, one is active force.</li>
+      <li><strong>still</strong> vs. <strong>tableau</strong> — show one is captured from motion, one is composed.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Noun Phase of Phase 2</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Scene noun + trope (Day 15) = the realised image.</strong> A metaphor or symbol (Day 15) has to land in something concrete — a tableau, a still, a landscape. "The caged bird is a symbol of freedom" is abstract; "the symbol of the caged bird sits in the barren landscape of the courtyard" is an image. Each noun today gives the trope a place to live.
+    </li>
+    <li>
+      <strong>Map the scale axis — vista / panorama vs. still / vignette.</strong> vista &rarr; panorama &rarr; landscape marks widening scope (a seen-through prospect, a wide sweep, a readable terrain); still &rarr; vignette &rarr; tableau marks narrowing to the single moment or grouping. Who controls the camera's distance — and when the text zooms in or pulls back — is a precise reading move.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> tableau/vignette, backdrop/setting, still/tableau — these three distinctions are your edge. An examiner rewards a student who can say <em>why</em> a scene is composed as a tableau rather than merely described, or why a context is a backdrop rather than an active setting. Keep the three pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>setting + verb + adjective = a complete scene.</strong> A character who strides into a claustrophobic setting (Day 8 / Day 43) and freezes (Day 47) — the noun names the where, the verb the motion, the adjective the mood. Composition is what arranges them; the three together are a full, controlled reading of a moment.
+    </li>
+    <li>
+      <strong>Naming the placement is argument (composition).</strong> When you say "the composition centres the mother" or "Gatsby is placed at the margin," you are arguing through arrangement, not just content. Composition (and its kin juxtaposition, Day 15) is where formal analysis becomes an argument about power, attention, and meaning.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Week 2 gave the adjectives (place, person, mood, tone); Weeks 6–7 gave setting/character, senses, tone, precision verbs, metaphorical adjectives, and the verbs of the body; Week 8 now gives the <em>nouns of scene &amp; image</em> (Day 50), before the rest of the noun spine. By the end of the phase you will name not only how a thing feels or moves but the very image-units a writer composes to make you see.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 51 (Next): Week 8, Day 2 — Descriptive Precision: Nouns of Character &amp; Interiority (reasoned default)</strong><br>
+    Today opened the noun phase with the <em>scene &amp; image</em> nouns — the units of a composed picture. Day 51 continues the noun spine with the words that name the <em>person and the inner life</em> (e.g., persona, psyche, facade, disposition, temperament, dichotomy, tension, yearning — exact set pending confirmation). Together the two noun days give you the full vocabulary to describe both the world a text builds and the selves moving inside it.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 432 words learned (of ~1,300). Phase 2 — Descriptive Precision — turns now from describing how things look and move to naming the very images and scenes that carry meaning. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 8, Day 50<br>
+  432 words learned so far (+12 today) · 868 to go · Phase 2 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
