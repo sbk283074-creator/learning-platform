@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 51</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 51 / 112 — Week 8, Day 2 — Descriptive Precision: Nouns of Character &amp; Interiority</div>
+  <div class="date">Wednesday, 28 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 8)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">50</div>
+      <div class="dot today">51</div>
+      <div class="dot">52</div>
+      <div class="dot">53</div>
+      <div class="dot">54</div>
+      <div class="dot">55</div>
+      <div class="dot">56</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 50:</strong></td><td><strong>Descriptive Precision — Nouns of Scene &amp; Image (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 51:</strong></td><td>Nouns of Character &amp; Interiority (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Days 52–56:</strong></td><td>Week 8 — Descriptive Precision noun spine continues (topics TBC)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 18 spaced review<br>(Tone &amp; Attitude Terms — connotation, subtext, stance…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 8 is opening the <em>noun</em> phase of Phase 2: the concrete names a writer reaches for. Day 50 gave the nouns of <em>scene &amp; image</em> — the world a text builds. Today's twelve nouns name the <em>person and the inner life</em> — <em>persona, facade, veneer, psyche, disposition, temperament, resolve, dichotomy, tension, angst, yearning, introspection</em>. Where Day 50 let you say <em>what</em> a scene is made of, today lets you say <em>who</em> is in it and <em>what is happening inside them</em>. This is the vocabulary of character analysis (Paper 2 / IO): the difference between a character who <em>performs</em> a self and one who <em>is</em> one; between a quiet <em>yearning</em> and an articulate <em>resolve</em>.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 18 spaced review — the 12 <em>tone &amp; attitude</em> terms (connotation, subtext, stance, register…) &rarr; (2) 12 new nouns of character &amp; interiority &rarr; (3) three distinction boxes (persona/facade, disposition/temperament, dichotomy/tension) &rarr; (4) practice. The Day 18 review is deliberate: tone &amp; attitude are <em>how</em> a character's inner state is conveyed to the reader, and today's nouns are <em>what</em> that inner state is called — persona is performed through <em>stance</em>; the gap between <em>facade</em> and truth is read through <em>subtext</em>. Day 18 was last surfaced at its short 5-day gap (~Day 23) and is now at the ~28-day mark, so the spaced pass re-locks the tone toolkit at its 30-day mastery window, right as you begin naming character interiority directly.
+  </div>
+
+  <!-- ============ DAY 18 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 18 Spaced Review — 12 Tone &amp; Attitude Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~28-day spaced pass on the <em>tone &amp; attitude</em> toolkit from Day 18 — the words that name how a speaker or character positions themselves toward a subject. Read each, <strong>recall its precise shade before looking</strong>, then check. These are the very instruments that reveal the character nouns you meet today: a <em>persona</em> is built through <em>stance</em>; a <em>facade</em> is exposed through <em>subtext</em>; <em>sarcasm</em> or <em>understatement</em> betrays a hidden <em>tension</em>. After ~28 days these should be firm, but the spaced pass re-locks them at the 30-day mastery window before Week 8's character work.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">connotation</div>
+      <div class="rdef"><em>Associative charge</em>; the feelings/culture a word carries beyond its literal sense.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">denotation</div>
+      <div class="rdef"><em>Literal meaning</em>; the dictionary sense, free of association.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">register</div>
+      <div class="rdef"><em>Level of formality</em>; the social variety of language suited to a context.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">subtext</div>
+      <div class="rdef"><em>Unspoken meaning</em>; what is implied beneath the explicit words.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">inference</div>
+      <div class="rdef"><em>Reader's conclusion</em>; a meaning drawn from textual evidence.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">modality</div>
+      <div class="rdef"><em>Degree of certainty</em>; shades of possibility (will / may / must).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">equivocation</div>
+      <div class="rdef"><em>Deliberate ambiguity</em>; wording that dodges or misleads.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hedge</div>
+      <div class="rdef"><em>Cautious qualifier</em>; softens a claim (perhaps, seems, somewhat).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stance</div>
+      <div class="rdef"><em>Adopted position</em>; the speaker's attitude toward the subject.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sarcasm</div>
+      <div class="rdef"><em>Bitter irony</em>; saying the opposite to wound or mock.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">innuendo</div>
+      <div class="rdef"><em>Indirect hint</em>; a suggestive, usually disparaging implication.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">understatement</div>
+      <div class="rdef"><em>Less than is so</em>; deliberate restraint for emphasis or irony.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you map each tone term onto the character noun it helps reveal? A <em>persona</em> is performed through <em>stance</em> and <em>register</em>; a <em>facade</em> collapses when the <em>subtext</em> leaks through <em>inference</em>; a buried <em>tension</em> surfaces as <em>sarcasm</em> or <em>understatement</em>; the gap between <em>denotation</em> and <em>connotation</em> is often where a character lies to themselves. If 2–3 terms feel fuzzy, write one clause pairing each with a Day 51 noun before moving on — "his <em>stance</em> of ease is a <em>persona</em> built to hide the <em>tension</em> beneath" is already a top-band character clause. Note the kinship with Day 11's tone adjectives (lyrical, sardonic) and Day 36's character adjectives (enigmatic, volatile): tone term (Day 18) + character noun (Day 51) + adjective (Day 11/36) = a fully realised person on the page.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Nouns of Character &amp; Interiority</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: NOUNS OF CHARACTER &amp; INTERIORITY"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing a person to naming the self.</strong> Analysis earns its top band when you can say not only the <em>mood</em> (Day 10) or the <em>character adjective</em> (Day 9 / Day 36) but the <em>structures of the self</em> a writer builds: the role performed for others (<em>persona</em>), the front that hides (<em>facade</em>), the polish that conceals (<em>veneer</em>), the inner life itself (<em>psyche</em>), the habitual bent (<em>disposition</em>), the inborn nature (<em>temperament</em>), the firm will (<em>resolve</em>), the split within (<em>dichotomy</em>), the strain of opposites (<em>tension</em>), the nameless dread (<em>angst</em>), the deep want (<em>yearning</em>), and the act of looking inward (<em>introspection</em>). Each is a precision upgrade on "character" or "personality" — and each plugs straight into Day 18's tone terms (a persona is performed through stance) and Day 24's critical lenses (the unconscious, repression). A character is not merely "complex"; they are a <em>persona</em> over a <em>psyche</em> riven by a <em>dichotomy</em> — and naming which is the work of character analysis.
+  </p>
+
+  <!-- Word 1: persona -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">persona</span>
+      <span class="ipa">/pəˈsəʊnə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The social mask or adopted role a person presents to the world; the self as performed for an audience, distinct from the private self.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] crafted / public persona" · "the [narrator's] persona [slips]" · "hide behind a persona"
+    </div>
+    <p class="example">
+      "In The Great Gatsby — Fitzgerald presents Gatsby's genial-host persona as a deliberate construction, the performed self concealing the vulnerable James Gatz beneath the spectacle."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "character" / "role". Persona means the <em>self performed for others</em> — a mask, not the essence (cf. Day 18's stance — a persona is enacted through stance; cf. Day 9's mercurial / Day 36's enigmatic — those adjectives describe the temperament a persona may hide). Distinct from <em>facade</em> (persona = an adopted role, often functional; facade = a deceptive front hiding something shameful) and from <em>character</em> (persona = the presented face; character = the whole being). Pair with Day 24's the male gaze — the persona is what is looked at and judged. Connects to Day 1's foreground / subvert — foreground the persona to subvert it. Use: "his warmth is a persona" to show performance, not essence.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a crafted persona · a public persona · adopt a persona · hide behind a persona · the narrator's persona</p>
+  </div>
+
+  <!-- Word 2: facade -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">facade</span>
+      <span class="ipa">/fəˈsɑːd/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The outward front or appearance of a person or thing, especially one that conceals an unpleasant or contradictory reality; a false show.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] genteel / cheerful facade" · "the facade [cracks / slips]" · "beneath the facade"
+    </div>
+    <p class="example">
+      "In Rebecca — du Maurier sustains Manderley's facade of effortless grandeur, the house's polished front masking the rot of Rebecca's legacy and the narrator's precarious self."
+      <span class="source">— Rebecca analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "front" / "appearance". Facade means a <em>deceptive outward show</em> — the surface that hides a truth (cf. Day 18's subtext — the facade is what the subtext undermines; cf. Day 24's repression — a facade is repressed truth made visible). Distinct from <em>persona</em> (facade = a false front hiding something shameful; persona = an adopted role, not necessarily deceptive) and from <em>veneer</em> (facade = the whole deceptive front; veneer = a thin surface layer of polish). Pair with Day 10's foreboding — a facade often cracks into foreboding. Connects to Day 24's the uncanny — the facade that should hold but doesn't. Use: "beneath the facade of calm" to name hidden truth.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a genteel facade · the facade cracks · beneath the facade · maintain a facade · a polished facade</p>
+  </div>
+
+  <!-- PERSONA vs FACADE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: persona vs. facade</h4>
+    <p>Both name the self as presented to others, but one is <em>adopted</em> and the other is <em>deceptive</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>persona</strong> — <em>An adopted role or mask</em>; the self performed for an audience, functional rather than necessarily false.<br>
+      &rarr; "The detective's avuncular persona is a professional tool, not a lie."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>facade</strong> — <em>A deceptive front</em>; an outward show that conceals an unpleasant or contradictory reality.<br>
+      &rarr; "Beneath the family's cheerful facade lies years of resentment."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the presented self a <em>role the character knowingly plays</em> (persona) or a <em>false front hiding a truth they deny</em> (facade)? A persona can be honest and strategic; a facade is built on concealment. Naming which you mean — and whether the author invites us to see through it — is exactly the character-analysis distinction examiners reward.
+    </p>
+  </div>
+
+  <!-- Word 3: veneer -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">veneer</span>
+      <span class="ipa">/vəˈnɪə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A thin surface layer, especially of polish or refinement, that covers or disguises a coarser reality; a superficial appearance of civility or quality.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] thin veneer of [civilisation / polish]" · "the veneer [wears thin]" · "strip the veneer"
+    </div>
+    <p class="example">
+      "In A Streetcar Named Desire — Williams strips Blanche's veneer of refinement to expose the desperation beneath, the social polish proven fatal when it meets Stanley's blunt reality."
+      <span class="source">— A Streetcar Named Desire analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "surface" / "pretence". Veneer means a <em>thin layer of polish over something base</em> — refinement as disguise (cf. Day 18's register — veneer is often a matter of register; cf. Day 24's ideology — the veneer of civility masks ideological violence). Distinct from <em>facade</em> (veneer = a thin surface layer; facade = the whole deceptive front) and from <em>persona</em> (veneer = the polished coating; persona = the performed role). Pair with Day 8's sepulchral / Day 12's jarring — the veneer and the raw beneath make a jarring contrast. Connects to Day 24's class — the veneer that marks social standing. Use: "a thin veneer of politeness" to name surface over substance.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a thin veneer · a veneer of civility · the veneer wears thin · strip the veneer · a veneer of polish</p>
+  </div>
+
+  <!-- Word 4: psyche -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">psyche</span>
+      <span class="ipa">/ˈsaɪki/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The human soul, mind, or inner self; the total mental and emotional constitution of a person.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] fractured / collective psyche" · "the [national] psyche" · "haunt the psyche"
+    </div>
+    <p class="example">
+      "In Hamlet — Shakespeare externalises Hamlet's fractured psyche through the ghost and the play-within, the inner turmoil made theatrical and public."
+      <span class="source">— Hamlet analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "mind" / "soul". Psyche means the <em>inner life as a whole</em> — the deep self (cf. Day 24's the unconscious — the psyche's hidden chamber; cf. Day 17's stream of consciousness / interior monologue — the techniques that render the psyche). Distinct from <em>persona</em> (psyche = the real inner self; persona = the presented mask) and from <em>temperament</em> (psyche = the whole mind; temperament = the inborn emotional constitution). Pair with Day 46's tremble / shudder — the body betrays the psyche. Connects to Day 24's psychoanalytic — the psyche as the site of repression. Use: "the fractured psyche" to name a divided inner world.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the fractured psyche · the national psyche · haunt the psyche · the collective psyche · probe the psyche</p>
+  </div>
+
+  <!-- Word 5: disposition -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">disposition</span>
+      <span class="ipa">/ˌdɪspəˈzɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A person's habitual tendency of mind or temperament; the characteristic way they are inclined to think, feel, or act.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] cheerful / suspicious disposition" · "a [natural] disposition to [trust]" · "[of] a genial disposition"
+    </div>
+    <p class="example">
+      "In Pride and Prejudice — Austen maps Elizabeth's cheerful, probing disposition against Darcy's guarded one, the clash of temperaments driving the novel's irony."
+      <span class="source">— Pride and Prejudice analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "nature" / "tendency". Disposition means the <em>habitual bent</em> — how one is inclined to respond (cf. Day 9's gregarious / circumspect — those are dispositional adjectives; cf. Day 18's stance — disposition is the settled tendency, stance the momentary position). Distinct from <em>temperament</em> (disposition = habitual tendency shaped by experience; temperament = inborn emotional constitution) and from <em>persona</em> (disposition = the real inclination; persona = the presented front). Pair with Day 43's stride / saunter — disposition shows in movement. Connects to Day 24's the subaltern — whose disposition is centred. Use: "a trusting disposition" to name a settled tendency.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a cheerful disposition · a suspicious disposition · a natural disposition to · of a genial disposition · a contrary disposition</p>
+  </div>
+
+  <!-- Word 6: temperament -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">temperament</span>
+      <span class="ipa">/ˈtempərəmənt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A person's inborn emotional constitution; the characteristic nature that governs how they feel and react.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] brooding / volatile temperament" · "a clash of temperaments" · "[of] a mercurial temperament"
+    </div>
+    <p class="example">
+      "In Wuthering Heights — Emily Brontë sets Heathcliff's brooding temperament against Edgar's mild one, the elemental natures propelling the tragedy."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "nature" / "character". Temperament means the <em>inborn emotional make-up</em> — the wiring beneath disposition (cf. Day 9's stoic / saturnine — temperament adjectives; cf. Day 36's volatile / capricious — temperament rendered as adjective). Distinct from <em>disposition</em> (temperament = inborn constitution; disposition = habitual tendency shaped by life) and from <em>psyche</em> (temperament = the emotional constitution; psyche = the whole mind/soul). Pair with Day 10's febrile / languid — temperament colours the mood. Connects to Day 24's determinism — temperament as the given. Use: "a clash of temperaments" to name inborn incompatibility.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a brooding temperament · a volatile temperament · a clash of temperaments · of a mercurial temperament · an artistic temperament</p>
+  </div>
+
+  <!-- DISPOSITION vs TEMPERAMENT distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: disposition vs. temperament</h4>
+    <p>Both name a person's characteristic nature, but one is <em>acquired</em> and the other is <em>inborn</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>disposition</strong> — <em>The habitual tendency</em>; how one is inclined to think or act, shaped by experience.<br>
+      &rarr; "Years of exile gave him a suspicious disposition."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>temperament</strong> — <em>The inborn constitution</em>; the emotional wiring one is born with.<br>
+      &rarr; "Her volatile temperament was evident from infancy."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the trait <em>formed by life</em> (disposition) or <em>given at birth</em> (temperament)? A character may have a calm temperament yet a bitter disposition earned through suffering — or the reverse. Tracking the distinction lets you argue whether a novelist blames nature or nurture, fate or history, for who a person becomes.
+    </p>
+  </div>
+
+  <!-- Word 7: resolve -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">resolve</span>
+      <span class="ipa">/rɪˈzɒlv/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Firm determination; the fixed purpose or strength of will that carries a person through difficulty.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] quiet / steely resolve" · "her [moral] resolve [holds]" · "test / break one's resolve"
+    </div>
+    <p class="example">
+      "In Jane Eyre — Brontë tests Jane's resolve at the threshold of bigamy, the firm inward determination that defines her as a moral agent rather than a victim."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "determination" / "will". Resolve means the <em>fixed inner purpose</em> — will as a noun (cf. Day 36's resilient / austere — resolve is what resilience enacts; cf. Day 18's stance — resolve is stance hardened into decision). Distinct from <em>disposition</em> (resolve = a deliberate firm purpose; disposition = a passive habitual bent) and from <em>temperament</em> (resolve = chosen strength; temperament = given nature). Pair with Day 43's pivot — resolve often shows at the moment of pivot. Connects to Day 24's feminist agency — resolve as self-possession. Use: "a steely resolve" to name moral strength.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a quiet resolve · a steely resolve · her resolve holds · test one's resolve · break one's resolve</p>
+  </div>
+
+  <!-- Word 8: dichotomy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">dichotomy</span>
+      <span class="ipa">/daɪˈkɒtəmi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A division or contrast between two mutually exclusive or opposed things; a split into two.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] mind/body dichotomy" · "the [appearance/reality] dichotomy" · "a false dichotomy"
+    </div>
+    <p class="example">
+      "In Dr Jekyll and Mr Hyde — Stevenson literalises the dichotomy of respectable/public and monstrous/private selves, the split rendered as two bodies inhabiting one."
+      <span class="source">— Dr Jekyll and Mr Hyde analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "split" / "contrast". Dichotomy means a <em>clean two-part division</em> — opposed halves (cf. Day 15's juxtaposition — dichotomy is juxtaposition made structural; cf. Day 24's the unconscious — the conscious/unconscious dichotomy). Distinct from <em>tension</em> (dichotomy = the split itself; tension = the strain between the halves) and from <em>facade</em> (dichotomy = the two opposed truths; facade = the false front hiding one of them). Pair with Day 1's subvert / undermine — a dichotomy is subverted when the halves leak. Connects to Day 24's postcolonial — the coloniser/colonised dichotomy. Use: "the appearance/reality dichotomy" to name a structural split.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a false dichotomy · the mind/body dichotomy · the appearance/reality dichotomy · a sharp dichotomy · a rigid dichotomy</p>
+  </div>
+
+  <!-- Word 9: tension -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">tension</span>
+      <span class="ipa">/ˈtenʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The strained relation between opposed forces, ideas, or impulses; the inner or interpersonal stress produced by conflicting demands.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] tension between [duty and desire]" · "inner / sexual tension" · "sustain the tension"
+    </div>
+    <p class="example">
+      "In 1984 — Orwell sustains the tension between Winston's inner dissent and his outward conformity, the strain of the divided self the novel's engine."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "conflict" / "strain". Tension means the <em>stress of opposed forces</em> — the live pull, not just the split (cf. Day 18's subtext — tension often lives in what is unspoken; cf. Day 24's repression — tension is the energy of the repressed). Distinct from <em>dichotomy</em> (tension = the strain between halves; dichotomy = the clean two-part split) and from <em>conflict</em> (tension = the sustained pull; conflict = the open clash). Pair with Day 45's gaze / witness — tension is what the witness feels. Connects to Day 24's Marxist — the tension of class contradiction. Use: "the tension between duty and desire" to name a live pull.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the tension between · inner tension · sexual tension · sustain the tension · a source of tension</p>
+  </div>
+
+  <!-- DICHOTOMY vs TENSION distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: dichotomy vs. tension</h4>
+    <p>Both name inner division, but one is the <em>split</em> and the other is the <em>strain</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>dichotomy</strong> — <em>The division itself</em>; a clean two-part split into opposed halves.<br>
+      &rarr; "The novel rests on the dichotomy of civilized surface and savage depth."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>tension</strong> — <em>The strain between them</em>; the live, stressful pull of opposed forces.<br>
+      &rarr; "The tension between her ambition and her guilt drives every choice."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you naming the <em>structure of the split</em> (dichotomy) or the <em>energy of the pull</em> (tension)? A dichotomy can exist quietly; tension is what we feel. Most strong character analysis names both — the dichotomy of public/private self, and the tension it produces. Tracking the distinction turns "he is conflicted" into precise structural and emotional commentary.
+    </p>
+  </div>
+
+  <!-- Word 10: angst -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">angst</span>
+      <span class="ipa">/æŋst/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A deep, existential anxiety or dread, especially a diffuse unease about meaning, freedom, or one's place in the world.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[adolescent / existential] angst" · "a mood of angst" · "[voices / carries] the angst"
+    </div>
+    <p class="example">
+      "In The Catcher in the Rye — Salinger voices Holden's adolescent angst as a pervasive dread of phoniness and loss, an existential unease that never quite names itself."
+      <span class="source">— The Catcher in the Rye analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "anxiety" / "worry". Angst means <em>existential dread</em> — anxiety about meaning itself, not mere fear (cf. Day 24's the uncanny — angst often accompanies the uncanny; cf. Day 10's foreboding — angst is foreboding without an object). Distinct from <em>tension</em> (angst = diffuse existential dread; tension = the strain of specific opposites) and from <em>yearning</em> (angst = dread of what is lacking; yearning = desire for it). Pair with Day 46's tremble / gasp — angst reaches the body. Connects to Day 24's psychoanalytic — angst as the mark of the divided subject. Use: "a mood of existential angst" to name unspecified dread.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> adolescent angst · existential angst · a mood of angst · voice the angst · carry an undercurrent of angst</p>
+  </div>
+
+  <!-- Word 11: yearning -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">yearning</span>
+      <span class="ipa">/ˈjɜːnɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A deep, wistful longing or desire, especially for something absent, lost, or unattainable.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] quiet / unspoken yearning" · "a yearning for [home / belonging]" · "[charged with] yearning"
+    </div>
+    <p class="example">
+      "In Frankenstein — Shelley renders the creature's yearning for companionship as the emotional core that flips our sympathy away from its creator and toward the abandoned."
+      <span class="source">— Frankenstein analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "longing" / "desire". Yearning means a <em>deep wistful want</em> — desire tinged with lack (cf. Day 12's evocative / poignant — yearning is what makes a scene poignant; cf. Day 10's wistful — the adjective of yearning). Distinct from <em>angst</em> (yearning = desire for what is absent; angst = dread of it) and from <em>resolve</em> (yearning = the pull toward; resolve = the firm push through). Pair with Day 43's linger / waver — yearning shows in lingering. Connects to Day 24's the subaltern — the yearning of the erased. Use: "a quiet yearning for belonging" to name desire-plus-loss.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a quiet yearning · a yearning for · an unspoken yearning · charged with yearning · a deep yearning</p>
+  </div>
+
+  <!-- Word 12: introspection -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">introspection</span>
+      <span class="ipa">/ˌɪntrəˈspekʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The examination of one's own thoughts, feelings, and motives; the turning of the mind inward upon itself.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a moment of] introspection" · "given to introspection" · "the novel [turns to] introspection"
+    </div>
+    <p class="example">
+      "In Mrs Dalloway — Woolf grants Clarissa a long passage of introspection in which a single London morning unfolds the whole of a life inwardly reviewed."
+      <span class="source">— Mrs Dalloway analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "self-reflection" / "thinking". Introspection means the <em>mind turning inward</em> — the act, not just the inner life (cf. Day 17's stream of consciousness / interior monologue — the techniques that perform introspection; cf. Day 24's the unconscious — introspection is the attempt to read it). Distinct from <em>psyche</em> (introspection = the act of examining; psyche = the thing examined) and from <em>yearning</em> (introspection = looking inward; yearning = wanting outward). Pair with Day 45's observe / witness — introspection is self-witness. Connects to Day 24's modernist — introspection as the modernist mode. Use: "a passage of introspection" to name the inward turn.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a moment of introspection · given to introspection · turn to introspection · deep introspection · a flash of introspection</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Self</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 51 noun (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> persona · facade · veneer · psyche · disposition · temperament · resolve · dichotomy · tension · angst · yearning · introspection
+    </div>
+    <ol>
+      <li>The politician's warmth is a ____________ he adopts for the cameras, not a feeling.</li>
+      <li>Beneath the family's cheerful ____________ lies a decade of unspoken resentment.</li>
+      <li>Blanche's social ____________ of refinement cannot survive Stanley's bluntness.</li>
+      <li>The novel externalises the protagonist's fractured ____________ through dreams and flashbacks.</li>
+      <li>Elizabeth's probing ____________ clashes with Darcy's guarded reserve.</li>
+      <li>Heathcliff's brooding ____________ is set against Edgar's mild nature.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini character paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing a literary character using <strong>at least three</strong> Day 51 nouns, and name the <em>effect</em> on our reading of them.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Behind [character]'s [noun] of calm lies a [noun] of [trait], and the [noun] between who they perform and who they are makes us read them as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right noun for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise noun and say why.</p>
+    <ol>
+      <li>A character knowingly plays a warm role for an audience. → ____________ (adopted mask)</li>
+      <li>The inborn emotional wiring that makes someone brooding. → ____________ (given constitution)</li>
+      <li>A clean split between a character's public and private selves. → ____________ (two-part division)</li>
+      <li>The deep wistful want for a lost home. → ____________ (desire plus lack)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>persona</strong> vs. <strong>facade</strong> — show one is adopted, one is deceptive.</li>
+      <li><strong>disposition</strong> vs. <strong>temperament</strong> — show one is acquired, one is inborn.</li>
+      <li><strong>dichotomy</strong> vs. <strong>tension</strong> — show one is the split, one is the strain.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Naming the Self in Phase 2</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Character noun + tone term (Day 18) = the revealed self.</strong> A persona is performed through stance; a facade is exposed through subtext; a buried tension surfaces as sarcasm or understatement. Pair today's nouns with Day 18's tone toolkit and you can say not only <em>who</em> a character is but <em>how the text lets us see through them</em> — the move that separates a description from an analysis.
+    </li>
+    <li>
+      <strong>The persona / facade / veneer triad maps the surface.</strong> All three name the presented self, but at different depths: persona = the role adopted, facade = the false front hiding shame, veneer = the thin polish over something base. When you can place a character on this triad — and show where it cracks — you have a ready-made paragraph on appearance versus reality.
+    </li>
+    <li>
+      <strong>disposition vs. temperament is your nature/nurture lever.</strong> Disposition is the tendency shaped by experience; temperament the inborn wiring. Naming which one a novelist emphasises lets you argue whether a character is made by life or born this way — a clean, examinable claim about authorial intent.
+    </li>
+    <li>
+      <strong>dichotomy + tension is the inner-conflict engine.</strong> Dichotomy names the structural split (public/private, appearance/reality, duty/desire); tension names the strain it produces. Most strong characters run on both. Say the split and the strain, and you have explained why a person is "conflicted" without ever using the word.
+    </li>
+    <li>
+      <strong>psyche + introspection + the unconscious (Day 24) = the deep self.</strong> The psyche is the whole inner life; introspection is the act of examining it; the unconscious (Day 24) is the part that resists examination. Stream of consciousness and interior monologue (Day 17) are the techniques that render all three. Together they give you the full vocabulary of modernist and psychoanalytic character work.
+    </li>
+    <li>
+      <strong>Phase 2 is building your descriptive palette systematically.</strong> Week 2 gave the adjectives (place, person, mood, tone); Weeks 6–7 gave senses, precision verbs, metaphorical adjectives, and the verbs of the body; Week 8 now gives the <em>nouns of scene &amp; image</em> (Day 50) and the <em>nouns of character &amp; interiority</em> (Day 51). By the end of the phase you will name not only how a thing looks, moves, and feels but the very images and selves a writer composes to make a world and the people in it.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 52 (Next): Week 8, Day 3 — Descriptive Precision: Nouns of Theme &amp; Argument (reasoned default)</strong><br>
+    Days 50–51 gave the nouns of the <em>world</em> and the <em>self</em>; Day 52 continues the noun spine with the words that name a text's <em>ideas</em> — the conceptual nouns an essay reaches for (e.g., theme, paradox, ethos, axiom, leitmotif, dialectic — exact set pending confirmation). Together the three noun days give you the full vocabulary to describe both the scene a text builds and the argument it makes.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 444 words learned (of ~1,300). Phase 2 — Descriptive Precision — turns now from describing how things look and move to naming the very images, scenes, and selves that carry meaning. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 8, Day 51<br>
+  444 words learned so far (+12 today) · 856 to go · Phase 2 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
