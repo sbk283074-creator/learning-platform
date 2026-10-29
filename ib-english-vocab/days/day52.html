@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 52</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 52 / 112 — Week 8, Day 3 — Descriptive Precision: Nouns of Theme &amp; Argument</div>
+  <div class="date">Thursday, 29 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 8)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">50</div>
+      <div class="dot done">51</div>
+      <div class="dot today">52</div>
+      <div class="dot">53</div>
+      <div class="dot">54</div>
+      <div class="dot">55</div>
+      <div class="dot">56</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 50:</strong></td><td><strong>Descriptive Precision — Nouns of Scene &amp; Image (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 51:</strong></td><td><strong>Nouns of Character &amp; Interiority (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 52:</strong></td><td>Nouns of Theme &amp; Argument (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Days 53–56:</strong></td><td>Week 8 — Descriptive Precision noun spine continues (topics TBC)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 24 spaced review<br>(Critical Theory Vocabulary — feminist, Marxist, hegemony…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 8 is completing the <em>noun</em> phase of Phase 2: the concrete names a writer reaches for. Day 50 gave the nouns of <em>scene &amp; image</em> — the world a text builds. Day 51 gave the nouns of <em>character &amp; interiority</em> — the self within it. Today's twelve nouns name a text's <em>ideas</em> — <em>theme, symbol, ethos, axiom, leitmotif, emblem, trope, conceit, sentiment, refrain, preoccupation, argument</em>. Where Days 50–51 let you say <em>what</em> a text pictures and <em>who</em> is in it, today lets you say <em>what it argues and means</em>. This is the vocabulary of the essay's spine (Paper 2 / IO): the difference between a passage that "is about love" and one built on a <em>theme</em> of love sustained by a <em>leitmotif</em> and mounted as an <em>argument</em>.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 24 spaced review — the 12 <em>critical-theory</em> lenses (feminist, Marxist, postcolonial, psychoanalytic, hegemony, ideology…) &rarr; (2) 12 new nouns of theme &amp; argument &rarr; (3) three distinction boxes (theme/motif, symbol/emblem, argument/thesis) &rarr; (4) practice. The Day 24 review is deliberate: a critical lens is exactly what lets you name a text's <em>theme</em> as political rather than personal, and its <em>argument</em> as ideological — hegemony and ideology (Day 24) are the unstated <em>axioms</em> a text assumes, and <em>discourse</em> is the very medium of the <em>argument</em> you meet today. Day 24 was last studied in Week 4 and is now at the ~28-day mark, so the spaced pass re-locks the theory toolkit at its 30-day mastery window, right as you begin naming themes and arguments directly.
+  </div>
+
+  <!-- ============ DAY 24 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 24 Spaced Review — 12 Critical Theory Vocabulary</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~28-day spaced pass on the <em>critical-theory</em> toolkit from Day 24 — the lenses and concepts through which you read a text's arguments and themes. Read each, <strong>recall its precise shade before looking</strong>, then check. These are the very frameworks that turn today's theme/argument nouns into examined claims: a feminist or Marxist lens (Day 24) lets you name a <em>theme</em> as political; hegemony and ideology are the unstated <em>axioms</em> a text assumes; <em>discourse</em> is the medium of the <em>argument</em>. After ~28 days these should be firm, but the spaced pass re-locks them at the 30-day mastery window before Week 8's idea-work.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">feminist</div>
+      <div class="rdef"><em>Gender-power lens</em>; reads texts for how they construct, reinforce, or contest patriarchy.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">Marxist</div>
+      <div class="rdef"><em>Class-power lens</em>; reads texts through capital, labour, and economic inequality.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">postcolonial</div>
+      <div class="rdef"><em>Empire lens</em>; examines colonial history, representation, and resistance.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">psychoanalytic</div>
+      <div class="rdef"><em>Unconscious lens</em>; reads texts through desire, repression, and the divided self.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hegemony</div>
+      <div class="rdef"><em>Invisible dominance</em>; one group's values naturalised as "common sense".</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ideology</div>
+      <div class="rdef"><em>World-shaping belief system</em>; often unspoken, colours how a text sees the world.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">patriarchy</div>
+      <div class="rdef"><em>Male-dominance system</em>; a structure texts may embed or contest.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">subaltern</div>
+      <div class="rdef"><em>Subordinated, voiceless group</em>; excluded from the dominant discourse.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">othering</div>
+      <div class="rdef"><em>Marking as alien</em>; framing a person/group as fundamentally different and inferior.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">intersectionality</div>
+      <div class="rdef"><em>Overlapping identities</em>; how race, gender, class combine to shape experience.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dialectic</div>
+      <div class="rdef"><em>Opposed-idea method</em>; resolving contrary positions into a synthesis.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">discourse</div>
+      <div class="rdef"><em>Language-knowledge system</em>; the medium through which a topic is constructed.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you map each lens onto the idea-noun it helps expose? A <em>feminist</em> or <em>Marxist</em> lens (Day 24) is what lets you name a text's <em>theme</em> as political rather than personal; <em>hegemony</em> and <em>ideology</em> are the unstated <em>axioms</em> a text assumes; <em>discourse</em> is the very medium of the <em>argument</em> you meet today; <em>othering</em> and the <em>subaltern</em> are the human cost a <em>theme</em> of empire leaves out. If 2–3 lenses feel fuzzy, write one clause pairing each with a Day 52 noun before moving on — "the novel's <em>theme</em> of submission is exposed by a <em>feminist</em> lens as complicity, not choice" is already a top-band critical clause. Note the kinship with Day 22's contention and Day 29's thesis: a lens (Day 24) + an argument noun (Day 52) + a claim verb (Day 22/29) = a fully theorised reading.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Nouns of Theme &amp; Argument</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: NOUNS OF THEME &amp; ARGUMENT"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing a text to naming what it says.</strong> Analysis earns its top band when you can say not only the <em>scene</em> (Day 50) or the <em>character</em> (Day 51) but the <em>ideas</em> a text advances: the central <em>theme</em> it returns to, the <em>symbol</em> that carries meaning beyond itself, the <em>ethos</em> of its age, the <em>axiom</em> it takes for granted, the <em>leitmotif</em> that binds its scenes, the <em>emblem</em> that stands for an idea, the <em>trope</em> it deploys, the <em>conceit</em> that structures a poem, the prevailing <em>sentiment</em>, the <em>refrain</em> that hardens into a thesis, the writer's recurrent <em>preoccupation</em>, and the <em>argument</em> the whole makes. Each is a precision upgrade on "message" or "point" — and each plugs straight into Day 24's critical lenses (a theme is political when a feminist or Marxist lens reads it) and Day 22/29's argumentative metalanguage (contention, thesis, premise). A text does not merely "have a meaning"; it advances an <em>argument</em> about a <em>theme</em> through <em>symbols</em> and a <em>trope</em> — and naming which is the work of literary criticism.
+  </p>
+
+  <!-- Word 1: theme -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">theme</span>
+      <span class="ipa">/θiːm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The central, unifying idea or concern a text explores, distinct from its plot or surface subject; what the work is "about" at the level of meaning.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] central / dominant / recurring theme" · "the theme of [alienation]" · "[a text] explores the theme"
+    </div>
+    <p class="example">
+      "In Frankenstein — Shelley's dominant theme of ambition unchecked by responsibility resounds through both creator and creature, an idea larger than either plot."
+      <span class="source">— Frankenstein analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "topic" / "message". Theme means the <em>abstract idea the text keeps returning to</em> — not the story (cf. Day 15's motif — theme is what motif develops; cf. Day 24's ideology — theme is often where ideology surfaces). Distinct from <em>motif</em> (theme = the abstract idea; motif = the recurring concrete element that carries it) and from <em>argument</em> (theme = the subject explored; argument = the claim made about it). Pair with Day 29's corroborate — a theme is corroborated across passages. Connects to Day 24's Marxist/feminist — lenses name the theme's politics. Use: "the theme of alienation" to name meaning, not plot.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the central theme · a recurring theme · the theme of · a dominant theme · explore a theme</p>
+  </div>
+
+  <!-- Word 2: symbol -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">symbol</span>
+      <span class="ipa">/ˈsɪmbl/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A person, object, or event that stands for a larger, often abstract meaning beyond its literal sense; a sign resonant with significance.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] potent / recurring symbol" · "a symbol of [innocence]" · "[the object] functions as a symbol"
+    </div>
+    <p class="example">
+      "In Lord of the Flies — Golding makes the conch a symbol of civilised order, its shattering marking the collapse of the social contract."
+      <span class="source">— Lord of the Flies analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "sign" / "thing". Symbol means a <em>resonant sign carrying meaning beyond itself</em> (cf. Day 15's symbolism — the device; symbol is the unit of it; cf. Day 24's the unconscious — symbols often encode the unconscious). Distinct from <em>emblem</em> (symbol = open-ended resonance; emblem = a fixed, explicit sign) and from <em>motif</em> (symbol = a single standing-for; motif = a recurring element). Pair with Day 16's allegory — allegory is extended symbol. Connects to Day 24's postcolonial — the symbol that resists a colonial reading. Use: "a symbol of innocence" to name meaning beyond the literal.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a potent symbol · a recurring symbol · a symbol of · function as a symbol · the central symbol</p>
+  </div>
+
+  <!-- THEME vs MOTIF distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: theme vs. motif</h4>
+    <p>Both name a text's recurring preoccupation, but one is the <em>idea</em> and the other is the <em>vehicle</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>theme</strong> — <em>The abstract idea explored</em>; what the work means (love, alienation, power).<br>
+      &rarr; "The theme of the novel is the corruption of innocence."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>motif</strong> — <em>The recurring concrete element</em> that develops the theme; a pattern of image, object, or action (Day 15).<br>
+      &rarr; "The green light is a motif that keeps returning to develop the theme of longing."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you naming the <em>idea</em> (theme) or the <em>thing that repeats</em> to carry it (motif)? A theme is abstract and may be stated; a motif is embodied and must be tracked. "Love" is a theme; "the letter that is never sent" is a motif that develops it. Naming both — and how the motif enacts the theme — is the move that turns plot-summary into literary analysis.
+    </p>
+  </div>
+
+  <!-- Word 3: ethos -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">ethos</span>
+      <span class="ipa">/ˈiːθɒs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The characteristic spirit, values, or guiding beliefs of a community, period, or text; in rhetoric, the appeal to the speaker's credibility or moral character.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] cultural / moral ethos" · "the ethos of [an age]" · "an appeal to ethos"
+    </div>
+    <p class="example">
+      "In The Great Gatsby — Fitzgerald conjures the ethos of the Jazz Age, a society's values laid bare through its rituals of excess and reinvention."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "character" / "values" (of a culture). Ethos means the <em>defining spirit or credibility</em> — of an age or a speaker (cf. Day 24's hegemony — ethos is how hegemony feels from inside; cf. Day 18's stance — ethos is stance at the level of a whole culture). Distinct from <em>sentiment</em> (ethos = the spirit of a community; sentiment = a felt attitude) and from <em>argument</em> (ethos = the values appealed to; argument = the reasoning advanced). Pair with Day 29's evaluate — evaluate a text's ethos. Connects to Day 24's ideological critique. Use: "the ethos of an age" to name a period's values.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the cultural ethos · the moral ethos · the ethos of an age · an appeal to ethos · the national ethos</p>
+  </div>
+
+  <!-- Word 4: axiom -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">axiom</span>
+      <span class="ipa">/ˈaksɪəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A self-evident principle or assumed truth on which a system of thought or argument rests; a bedrock belief rarely questioned within its world.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an] unstated / founding axiom" · "the axioms of [a worldview]" · "challenge an axiom"
+    </div>
+    <p class="example">
+      "In 1984 — Orwell exposes the Party's founding axiom that power is an end in itself, the silent premise beneath every decree."
+      <span class="source">— 1984 analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "assumption" / "rule". Axiom means the <em>taken-for-granted truth a text never argues</em> (cf. Day 29's premise — axiom is the unexamined premise; cf. Day 24's ideology — an axiom is ideology made invisible). Distinct from <em>thesis</em> (axiom = the bedrock assumption; thesis = the proposition argued) and from <em>argument</em> (axiom = what the argument rests on; argument = the case built on it). Pair with Day 33's triangulate — triangulate an unstated axiom. Connects to Day 24's Marxist — the axioms capital takes for granted. Use: "an unstated axiom" to name the unseen foundation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an unstated axiom · a founding axiom · the axioms of · challenge an axiom · an underlying axiom</p>
+  </div>
+
+  <!-- Word 5: leitmotif -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">leitmotif</span>
+      <span class="ipa">/ˈlaɪtməʊtiːf/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A recurring musical, verbal, or visual element associated with a particular idea, character, or theme; a binding thread that gains meaning through repetition.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] verbal / visual leitmotif" · "the [colour] leitmotif" · "recur as a leitmotif"
+    </div>
+    <p class="example">
+      "In Beloved — Morrison threads the colour red as a leitmotif of memory and blood, the repetition binding scattered scenes into one wound."
+      <span class="source">— Beloved analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "pattern" / "repeat". Leitmotif means the <em>recurring element tied to one idea or character</em> (cf. Day 15's motif — leitmotif is motif in the Wagnerian, often aural/visual sense; cf. Day 24's intertextuality — a leitmotif can bridge texts). Distinct from <em>motif</em> (leitmotif = specifically associated with one idea/character; motif = any recurring element) and from <em>refrain</em> (leitmotif = an element; refrain = a repeated phrase). Pair with Day 30's comparative — track a leitmotif across texts. Connects to Day 24's memory/the uncanny. Use: "a recurring leitmotif" to name the binding thread.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a verbal leitmotif · a visual leitmotif · a recurring leitmotif · the colour leitmotif · function as a leitmotif</p>
+  </div>
+
+  <!-- Word 6: emblem -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">emblem</span>
+      <span class="ipa">/ˈembləm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A fixed sign or object that distinctly represents an idea, quality, or group, often with an explicit, agreed meaning; a public symbol.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an] national / moral emblem" · "an emblem of [oppression]" · "serve as an emblem"
+    </div>
+    <p class="example">
+      "In A Tale of Two Cities — Dickens fixes the guillotine as an emblem of revolutionary terror, the object that stands unambiguously for the age's violence."
+      <span class="source">— A Tale of Two Cities analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "symbol" / "sign". Emblem means a <em>fixed, explicit sign with an agreed meaning</em> (cf. Day 15's symbolism — emblem is symbolism made public and closed; cf. Day 24's patriarchy — the emblem that marks gendered power). Distinct from <em>symbol</em> (emblem = closed, explicit meaning; symbol = open resonance) and from <em>motif</em> (emblem = a single standing-for; motif = a recurring pattern). Pair with Day 9's adjectives — the emblem often names a quality already described. Connects to Day 24's postcolonial — the colonial emblem. Use: "an emblem of oppression" to name a fixed sign.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a national emblem · a moral emblem · an emblem of · serve as an emblem · a potent emblem</p>
+  </div>
+
+  <!-- SYMBOL vs EMBLEM distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: symbol vs. emblem</h4>
+    <p>Both stand for something larger, but one is <em>open</em> and the other is <em>fixed</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>symbol</strong> — <em>Open resonance</em>; a sign whose meaning is layered, debatable, multiple.<br>
+      &rarr; "The conch is a symbol of order — but also of exclusion and fragile hope."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>emblem</strong> — <em>Fixed, explicit meaning</em>; a sign that stands unambiguously for one idea.<br>
+      &rarr; "The guillotine is an emblem of revolutionary terror — its meaning is not in doubt."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the sign <em>invite interpretation</em> (symbol) or <em>declare a meaning</em> (emblem)? A symbol rewards the essay that unpacks its contradictions; an emblem is a shorthand the text uses to assert. Most texts mix both — a symbol that hardens into an emblem at the climax. Naming which you face tells the examiner whether to analyse or to cite.
+    </p>
+  </div>
+
+  <!-- Word 7: trope -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">trope</span>
+      <span class="ipa">/trəʊp/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A recurring figure of speech or conventional device; broadly, a familiar, often expected way of representing something in a genre or period.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] stock / gothic trope" · "subvert a trope" · "[the] dominant trope"
+    </div>
+    <p class="example">
+      "In Jane Eyre — Brontë deploys the gothic trope of the madwoman in the attic, then subverts it by giving Bertha a colonial history and a voice."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "device" / "cliché". Trope means a <em>conventional pattern of representation</em> (cf. Day 15's metaphor/personification — those are tropes; cf. Day 1's subvert — the signature move on a trope). Distinct from <em>motif</em> (trope = a figure/pattern of representation; motif = a recurring element) and from <em>emblem</em> (trope = a representational habit; emblem = a fixed sign). Pair with Day 24's postcolonial/feminist — subverting the colonial or gendered trope. Connects to Day 24's ideology — the trope that encodes a belief. Use: "subvert a trope" to show critical agency.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a stock trope · a gothic trope · the dominant trope · subvert a trope · deploy a trope</p>
+  </div>
+
+  <!-- Word 8: conceit -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">conceit</span>
+      <span class="ipa">/kənˈsiːt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">An elaborate, often surprising extended metaphor that organises a poem or passage; more loosely, a fanciful or ingenious notion a text is built around.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] metaphysical conceit" · "the central conceit" · "sustain a conceit"
+    </div>
+    <p class="example">
+      "In John Donne's poetry — the metaphysical conceit of love as alchemy transmutes base longing into gold, the single strange comparison organising the whole poem."
+      <span class="source">— Donne / metaphysical poetry analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "metaphor" / "idea". Conceit means an <em>extended, witty metaphor sustained as structure</em> (cf. Day 15's metaphor — conceit is metaphor elaborated; cf. Day 19's isocolon — conceits love parallel structure). Distinct from <em>symbol</em> (conceit = a comparison; symbol = a standing-for) and from <em>theme</em> (conceit = the figurative frame; theme = the idea it serves). Pair with Day 25's scansion — a conceit has its own rhythmic pulse. Connects to Day 24's the metaphysical — the conceit as intellectual display. Use: "a metaphysical conceit" to name sustained figurative wit.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a metaphysical conceit · the central conceit · sustain a conceit · an elaborate conceit · the governing conceit</p>
+  </div>
+
+  <!-- Word 9: sentiment -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">sentiment</span>
+      <span class="ipa">/ˈsentɪmənt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A settled feeling, opinion, or attitude expressed in a text; often a generalised emotional stance toward a subject, held by a character, narrator, or age.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] prevailing / anti- sentiment" · "the sentiment that […]" · "express a sentiment"
+    </div>
+    <p class="example">
+      "In Hard Times — Dickens satirises the sentiment that facts alone make a human being, the prevailing attitude the novel sets out to dismantle."
+      <span class="source">— Hard Times analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "feeling" / "opinion". Sentiment means the <em>expressed attitude or feeling</em> (cf. Day 18's stance — sentiment is stance charged with feeling; cf. Day 24's ideology — sentiment is ideology felt). Distinct from <em>ethos</em> (sentiment = a felt attitude; ethos = the spirit of a whole culture) and from <em>theme</em> (sentiment = the emotional stance; theme = the idea examined). Pair with Day 22's qualify — qualify a sentiment before asserting it. Connects to Day 24's satirical — the sentiment a satire targets. Use: "a prevailing sentiment" to name a felt attitude.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a prevailing sentiment · an anti- sentiment · the sentiment that · express a sentiment · national sentiment</p>
+  </div>
+
+  <!-- Word 10: refrain -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">refrain</span>
+      <span class="ipa">/rɪˈfreɪn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A repeated line, phrase, or idea that recurs throughout a text, gaining force and meaning through repetition.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] recurring refrain" · "the refrain that […]" · "return to a refrain"
+    </div>
+    <p class="example">
+      "In The Handmaid's Tale — Atwood's refrain 'nothing changes' beats like a drum, the repeated phrase hardening into the novel's bleak thesis."
+      <span class="source">— The Handmaid's Tale analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "repeat" / "line". Refrain means the <em>repeated phrase or idea across a whole text</em> (cf. Day 15's anaphora — refrain is anaphora at the scale of a text; cf. Day 24's the uncanny — a refrain can be uncanny in its return). Distinct from <em>leitmotif</em> (refrain = verbal repetition; leitmotif = an associated element) and from <em>motif</em> (refrain = specifically a repeated phrase; motif = any recurring element). Pair with Day 25's sound — a refrain is heard, not just seen. Connects to Day 24's memory — the refrain that returns. Use: "a recurring refrain" to name the repeated phrase.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a recurring refrain · the central refrain · the refrain that · return to a refrain · echo as a refrain</p>
+  </div>
+
+  <!-- Word 11: preoccupation -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">preoccupation</span>
+      <span class="ipa">/priːˌɒkjuˈpeɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A theme or concern that occupies a writer's work repeatedly; the subject a text or body of work returns to obsessively.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] central / recurrent preoccupation" · "the preoccupation with [death]" · "[his] preoccupation"
+    </div>
+    <p class="example">
+      "In Sylvia Plath's poetry — the preoccupation with the divided self recurs from 'Tulips' to 'Ariel', the single anxiety organising a whole body of work."
+      <span class="source">— Plath poetry analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "concern" / "focus". Preoccupation means the <em>obsessive recurring concern of a writer</em> (cf. Day 24's the uncanny — a preoccupation often uncanny; cf. Day 15's motif — preoccupation is the writer-level motif). Distinct from <em>theme</em> (preoccupation = the writer's recurring anxiety; theme = the idea in a single text) and from <em>sentiment</em> (preoccupation = the subject returned to; sentiment = the attitude expressed). Pair with Day 43's tremble — a preoccupation reaches the body. Connects to Day 24's psychoanalytic — the preoccupation as symptom. Use: "a recurrent preoccupation" to name the writer's obsession.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a central preoccupation · a recurrent preoccupation · the preoccupation with · his preoccupation · a lifelong preoccupation</p>
+  </div>
+
+  <!-- Word 12: argument -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">argument</span>
+      <span class="ipa">/ˈɑːɡjumənt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The reasoned case a text makes; the connected claims by which a writer persuades, interprets, or advances a position.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] central / sustained argument" · "the argument that […]" · "mount an argument"
+    </div>
+    <p class="example">
+      "In A Room of One's Own — Woolf mounts the argument that literary genius requires material independence, the essay's claims building toward one conclusion."
+      <span class="source">— A Room of One's Own analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "point" / "case". Argument means the <em>whole reasoning case a text makes</em> (cf. Day 29's thesis — argument is the case; thesis the single claim; cf. Day 22's contention — argument's leading claim). Distinct from <em>thesis</em> (argument = the unfolding reasoning; thesis = the proposition it rests on) and from <em>theme</em> (argument = the claim made; theme = the subject explored). Pair with Day 29's mitigate/rebut — the moves inside an argument. Connects to Day 24's feminist — the argument a critique makes. Use: "a sustained argument" to name the reasoned case.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the central argument · a sustained argument · the argument that · mount an argument · the underlying argument</p>
+  </div>
+
+  <!-- ARGUMENT vs THESIS distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: argument vs. thesis</h4>
+    <p>Both belong to a text's reasoning, but one is the <em>whole case</em> and the other is the <em>single claim</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>argument</strong> — <em>The whole reasoning case</em>; the connected claims by which a writer persuades.<br>
+      &rarr; "Woolf's argument for independence unfolds across the essay's examples and concessions."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>thesis</strong> — <em>The single proposition</em> the argument rests on (Day 29).<br>
+      &rarr; "Her thesis is that genius requires material freedom — the one sentence the whole argument supports."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you naming the <em>case built</em> (argument) or the <em>claim it proves</em> (thesis)? Every argument has a thesis; not every thesis is argued at length. In your own Paper 2, state the thesis in one sentence, then spend the essay building the argument — and remember Day 22's contention is the argument's leading edge, Day 29's premise its foundation, and today's <em>axiom</em> the belief it never questions.
+    </p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Idea</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 52 noun (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> theme · symbol · ethos · axiom · leitmotif · emblem · trope · conceit · sentiment · refrain · preoccupation · argument
+    </div>
+    <ol>
+      <li>The novel's central ____________ of exile is developed through a single recurring image of the sea.</li>
+      <li>The dove functions as a ____________ of peace, its meaning fixed and unambiguous.</li>
+      <li>The critic mounts a sustained ____________ that the text critiques its own age.</li>
+      <li>The writer's lifelong ____________ with mortality surfaces in every collection.</li>
+      <li>The red door becomes a ____________ of shame, returning whenever the past intrudes.</li>
+      <li>The prevailing ____________ that "a woman's place is the home" is the very attitude the essay dismantles.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing a text's ideas using <strong>at least three</strong> Day 52 nouns, and name the <em>effect</em> on our reading.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The text's [noun] of [idea] is carried by the [noun] of [image], and the [noun] it mounts forces us to read the ending as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right noun for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise noun and say why.</p>
+    <ol>
+      <li>A sign whose meaning is layered and open to debate. → ____________ (resonant, multiple)</li>
+      <li>The bedrock belief a text never questions. → ____________ (unexamined foundation)</li>
+      <li>An extended, witty metaphor organising a whole poem. → ____________ (sustained figure)</li>
+      <li>The whole reasoning case a writer builds. → ____________ (connected claims)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>theme</strong> vs. <strong>motif</strong> — show one is the idea, one is the recurring vehicle.</li>
+      <li><strong>symbol</strong> vs. <strong>emblem</strong> — show one is open, one is fixed.</li>
+      <li><strong>argument</strong> vs. <strong>thesis</strong> — show one is the case, one is the claim.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Naming Ideas in Phase 2</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Theme + motif (Day 15) = the idea and its recurrence.</strong> Theme is the abstract idea a text explores; motif (Day 15) is the recurring concrete element that develops it. Name both — and how the motif enacts the theme — and you have turned plot-summary into analysis. A feminist or Marxist lens (Day 24) then tells you whether that theme is political or personal.
+    </li>
+    <li>
+      <strong>symbol + emblem + symbolism (Day 15) = the sign system.</strong> A symbol resonates openly (analyse its contradictions); an emblem declares a fixed meaning (cite it). Symbolism (Day 15) is the device they belong to. Tracking which a text uses — and when a symbol hardens into an emblem — is a ready-made paragraph on representation.
+    </li>
+    <li>
+      <strong>argument + thesis (Day 29) + contention (Day 22) = the essay's reasoning spine.</strong> The thesis (Day 29) is the single claim; the argument is the whole case built to prove it; contention (Day 22) is its leading edge. Add today's axiom — the belief the argument never questions — and you can map a text's logic from foundation to conclusion.
+    </li>
+    <li>
+      <strong>ethos + sentiment + stance (Day 18) = the text's values, felt.</strong> Ethos is the spirit of an age or speaker; sentiment the attitude expressed; stance (Day 18) the momentary position. Together they let you say not only what a text argues but how it wants to be believed — the tonal underside of its argument.
+    </li>
+    <li>
+      <strong>trope + subvert (Day 1) + the postcolonial/feminist lens (Day 24) = the representation you interrogate.</strong> A trope is a conventional way of representing; subvert (Day 1) is the signature move on it. Pair the trope with a Day 24 lens and you can show a text both using and undermining a gendered or colonial habit — the move examiners reward in comparative essays.
+    </li>
+    <li>
+      <strong>Phase 2 is completing your descriptive palette systematically.</strong> Week 2 gave the adjectives (place, person, mood, tone); Weeks 6–7 gave senses, precision verbs, metaphorical adjectives, and the verbs of the body; Week 8 now gives the nouns of scene &amp; image (Day 50), character &amp; interiority (Day 51), and theme &amp; argument (Day 52). By the end of the phase you will name not only how a thing looks, moves, and feels but the very images, selves, and ideas a writer composes to make a world and the argument it makes about it.</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 53 (Next): Week 8, Day 4 — Descriptive Precision: Nouns of Form &amp; Structure (reasoned default)</strong><br>
+    Days 50–52 gave the nouns of the <em>world</em>, the <em>self</em>, and the <em>idea</em>; Day 53 rounds out the noun spine with the words that name a text's <em>architecture</em> — the conceptual nouns for how a text is built (e.g., structure, texture, economy, cadence, unity — exact set pending confirmation). Together the four noun days give you the full vocabulary to describe both the scene a text builds, the argument it makes, and the form that carries them.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 456 words learned (of ~1,300). Phase 2 — Descriptive Precision — now names not only how things look, move, and feel but the very images, scenes, selves, and ideas a writer composes. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 8, Day 52<br>
+  456 words learned so far (+12 today) · 844 to go · Phase 2 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
