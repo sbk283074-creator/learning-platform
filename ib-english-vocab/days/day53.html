@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 53</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 53 / 112 — Week 8, Day 4 — Descriptive Precision: Nouns of Form &amp; Structure</div>
+  <div class="date">Friday, 30 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 8)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">50</div>
+      <div class="dot done">51</div>
+      <div class="dot done">52</div>
+      <div class="dot today">53</div>
+      <div class="dot">54</div>
+      <div class="dot">55</div>
+      <div class="dot">56</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 50:</strong></td><td><strong>Nouns of Scene &amp; Image (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 51:</strong></td><td><strong>Nouns of Character &amp; Interiority (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 52:</strong></td><td><strong>Nouns of Theme &amp; Argument (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 53:</strong></td><td>Nouns of Form &amp; Structure (today)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Days 54–56:</strong></td><td>Week 8 — Descriptive Precision noun spine completes &amp; consolidates (topics TBC)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 17 spaced review<br>(Structural &amp; Narrative Terms — foreshadowing, frame narrative…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Descriptive Precision</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 8 has built the <em>noun</em> spine of Phase 2 — the concrete names a writer reaches for. Day 50 gave the nouns of <em>scene &amp; image</em> (the world a text builds); Day 51 gave the nouns of <em>character &amp; interiority</em> (the self within it); Day 52 gave the nouns of <em>theme &amp; argument</em> (what it says). Today's twelve nouns name <em>how a text is built</em> — <em>structure, texture, cadence, economy, unity, pacing, focalisation, closure, architecture, proportion, openness, resonance</em>. Where Days 50–52 let you say <em>what</em> a text pictures, <em>who</em> is in it, and <em>what it argues</em>, today lets you say <em>how it is constructed</em> — the architecture that carries all three. This is the vocabulary of <em>formal analysis</em>, the "how it's made" half of every commentary and the formal strand of the Individual Oral.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 17 spaced review — the 12 <em>structural &amp; narrative</em> terms (foreshadowing, frame narrative, unreliable narrator, stream of consciousness…) &rarr; (2) 12 new nouns of form &amp; structure &rarr; (3) three distinction boxes (structure/texture, pacing/cadence, closure/openness) &rarr; (4) practice. The Day 17 review is deliberate: those structural/narrative terms name the <em>mechanisms</em> (frame, non-linear, focaliser) that today's conceptual nouns (structure, focalisation, architecture) describe from above — a <em>frame narrative</em> (Day 17) is a structural choice you can now name as part of a text's <em>architecture</em>; an <em>unreliable narrator</em> (Day 17) is a distortion of <em>focalisation</em> (Day 53). Day 17 was last studied in Week 3 and sits at the ~36-day mark, so the spaced pass re-locks the structural toolkit at its 30-day mastery window right as you begin naming form directly.
+  </div>
+
+  <!-- ============ DAY 17 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 17 Spaced Review — 12 Structural &amp; Narrative Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~36-day spaced pass on the <em>structural &amp; narrative</em> toolkit from Day 17 — the words for how a story is built and told. Read each, <strong>recall its precise shade before looking</strong>, then check. These are the very mechanisms that today's form nouns describe from above: a <em>frame narrative</em> is a choice in a text's <em>architecture</em>; an <em>unreliable narrator</em> distorts its <em>focalisation</em>; a <em>non-linear narrative</em> or <em>flash-forward</em> reshapes its <em>pacing</em>; a <em>cyclic structure</em> seeks a particular <em>unity</em> or <em>closure</em>. After ~36 days these should be firm, but the spaced pass re-locks them at the 30-day mastery window before Week 8's formal work.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">foreshadowing</div>
+      <div class="rdef"><em>Hints planted early</em> about events that will occur later in the narrative.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">flashback</div>
+      <div class="rdef"><em>Return to an earlier time</em> within the forward-moving narrative.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">flash-forward</div>
+      <div class="rdef"><em>Jump ahead</em> to a later event before returning to the present.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">frame narrative</div>
+      <div class="rdef"><em>Tale enclosing a tale</em>; a story that contains another story.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">unreliable narrator</div>
+      <div class="rdef"><em>Distorting account</em>; a narrator who withholds or bends the truth.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stream of consciousness</div>
+      <div class="rdef"><em>Unfiltered thought</em>; a rendering of continuous, inward mind.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">interior monologue</div>
+      <div class="rdef"><em>Private thought voiced</em>; a character's thoughts spoken directly.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">epiphany</div>
+      <div class="rdef"><em>Sudden insight</em>; a moment of revelation or changed understanding.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">denouement</div>
+      <div class="rdef"><em>Unravelling</em>; the resolution of the plot's complications.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">non-linear narrative</div>
+      <div class="rdef"><em>Out of order</em>; a story not told in strict chronology.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">retrospective narration</div>
+      <div class="rdef"><em>Later vantage</em>; events told from a point after they happened.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">cyclic structure</div>
+      <div class="rdef"><em>Return to the start</em>; a form that closes where it opened.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you map each Day 17 structural term onto the Day 53 conceptual noun it instantiates? A <em>frame narrative</em> is the clearest instance of a text's <em>architecture</em>; an <em>unreliable narrator</em> is a distortion of its <em>focalisation</em>; a <em>non-linear narrative</em> or <em>flash-forward</em> reshapes its <em>pacing</em>; a <em>cyclic structure</em> seeks a particular <em>unity</em> or withholds <em>closure</em>; a <em>retrospective narration</em> is a <em>focalisation</em> from a later self. If 2–3 terms feel fuzzy, write one clause pairing each with a Day 53 noun before moving on — "the novel's frame narrative (Day 17) is the clearest instance of its architecture (Day 53)" is already a top-band formal clause. Note the kinship with Day 22's coherence and Day 52's argument: a structural device (Day 17) + a form noun (Day 53) + an argument noun (Day 52) = a fully specified formal reading.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Nouns of Form &amp; Structure</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DESCRIPTIVE PRECISION: NOUNS OF FORM &amp; STRUCTURE"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">From describing a text to naming how it is made.</strong> Analysis earns its top band when you can say not only the <em>scene</em> (Day 50), the <em>character</em> (Day 51), or the <em>idea</em> (Day 52) but the <em>form</em> that carries them: the <em>structure</em> that orders a text, the <em>texture</em> of its language, the <em>cadence</em> of its sentences, the <em>economy</em> of its means, the <em>unity</em> of its effect, the <em>pacing</em> of its telling, the <em>focalisation</em> that filters its vision, the <em>closure</em> (or <em>openness</em>) of its ending, the <em>architecture</em> of its whole, the <em>proportion</em> of its parts, and the <em>resonance</em> of its meanings. Each is a precision upgrade on "form" or "style" — and each plugs straight into Day 17's structural terms (a frame narrative is a structure; an unreliable narrator a focalisation) and Day 16's rhetoric (a tricolon is cadence made deliberate). A text is not merely "well written"; it has an <em>architecture</em> built for a <em>unity</em> of effect through a deliberate <em>economy</em> of language — and naming which is the work of formal criticism.
+  </p>
+
+  <!-- Word 1: structure -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">structure</span>
+      <span class="ipa">/ˈstrʌktʃə(r)/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The arrangement and organisation of a text's constituent parts — how plot, sections, stanzas, or arguments are ordered to produce meaning and effect.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] overall / circular structure" · "the structure of [the argument]" · "[a] fragmented structure"
+    </div>
+    <p class="example">
+      "In Frankenstein — Shelley's nested, frame-within-frame structure (Walton's letters enclosing Victor's tale enclosing the creature's) makes every narrator's truth provisional, the form itself a question about who is believed."
+      <span class="source">— Frankenstein analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "form" / "layout". Structure means the <em>organisation of a text's parts</em> (cf. Day 17's frame narrative / cyclic structure — those are structural choices; cf. Day 24's discourse — structure is how discourse is arranged). Distinct from <em>texture</em> (structure = underlying order; texture = surface density) and from <em>architecture</em> (structure = the realised ordering; architecture = the conceived design). Pair with Day 16's tricolon — a structure at the sentence level. Connects to Day 17's non-linear narrative. Use: "a fragmented structure" to name how a text is built.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the overall structure · a circular structure · the structure of · narrative structure · underlying structure</p>
+  </div>
+
+  <!-- Word 2: texture -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">texture</span>
+      <span class="ipa">/ˈtekstʃə(r)/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The surface density and quality of a text's language — the accumulation of sounds, rhythms, diction, and images that gives writing its felt grain.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] dense / verbal texture" · "the texture of [the prose]" · "[a] tactile texture"
+    </div>
+    <p class="example">
+      "In Beloved — Morrison's texture is insistently physical: the repetition of 'rain', 'red', 'choke' builds a verbal surface you can almost touch, so the history of slavery is felt before it is understood."
+      <span class="source">— Beloved analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "style" / "detail". Texture means the <em>felt surface of language</em> (cf. Day 12's texture adjectives — luminous, palpable, jarring — those describe texture; cf. Day 16's alliteration — a sound contributor to texture). Distinct from <em>structure</em> (texture = surface grain; structure = underlying order) and from <em>imagery</em> (texture = the woven density; imagery = individual sense-pictures). Pair with Day 50's canvas — texture is what fills the canvas. Connects to Day 16's imagery. Use: "a dense texture" to name the language's grain.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> verbal texture · rich texture · the texture of · dense texture · surface texture</p>
+  </div>
+
+  <!-- STRUCTURE vs TEXTURE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: structure vs. texture</h4>
+    <p>Both name how a text is made, but one is the <em>scaffold</em> and the other is the <em>surface</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>structure</strong> — <em>The underlying organisation</em>; how the parts are ordered (plot, sections, frame).<br>
+      &rarr; "The novel's circular structure returns us to the opening scene with new knowledge."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>texture</strong> — <em>The surface density of language</em>; the felt grain of sound, diction, and image.<br>
+      &rarr; "The dense texture of the prose — its repeated sibilants and concrete nouns — makes the grief tangible."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you naming the <em>arrangement</em> (structure) or the <em>surface</em> (texture)? A text can have a simple structure and a rich texture, or a complex structure and a spare texture — the two vary independently. In an essay, name both and you have described a text at two scales at once: the骨架 (structure) and the skin (texture). Confusing them flattens your formal analysis into vague "it's well written" — the move examiners penalise.
+    </p>
+  </div>
+
+  <!-- Word 3: cadence -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">cadence</span>
+      <span class="ipa">/ˈkeɪdns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The rhythmic flow or beat of language — the rising and falling pattern of stress and pause in prose or verse that shapes how a line is heard.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] natural / falling cadence" · "the cadence of [the sentence]" · "[a] stately cadence"
+    </div>
+    <p class="example">
+      "In Lincoln's Second Inaugural — the cadence of the sentences slows at 'with malice toward none', each measured clause lending the prose a gravity that argument alone could not carry."
+      <span class="source">— Lincoln analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "rhythm". Cadence means the <em>heard beat of speech or prose</em> (cf. Day 25's scansion — cadence is scansion heard, not marked; cf. Day 16's tricolon / epistrophe — devices that control cadence). Distinct from <em>pacing</em> (cadence = sonic rhythm; pacing = narrative speed) and from <em>structure</em> (cadence = the aural pulse; structure = the arrangement). Pair with Day 23's intonation — cadence is prose's intonation. Connects to Day 16's epistrophe. Use: "a falling cadence" to name how a line sounds.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a natural cadence · the cadence of · a stately cadence · falling cadence · rhythmic cadence</p>
+  </div>
+
+  <!-- Word 4: economy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">economy</span>
+      <span class="ipa">/ɪˈkɒnəmi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Restraint in language — the art of saying much with few words; the absence of superfluous detail so that every element carries weight.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[an] economy of language" · "[a] spare / stark economy" · "the economy of [the image]"
+    </div>
+    <p class="example">
+      "In 'Hills Like White Elephants' — Hemingway's economy of the dialogue (no name for the 'operation', no stated feeling) forces the unspoken decision to carry the whole story's dread."
+      <span class="source">— Hemingway analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "brief" / "concise". Economy means <em>weight per word</em> (cf. Day 22's qualify — economy is the opposite of over-qualifying; cf. Day 9's precision adjectives — economy is precision without excess). Distinct from <em>openness</em> (economy = compression; openness = deliberate non-resolution) and from <em>closure</em> (economy = restraint of means; closure = resolution of plot). Pair with Day 5's terse. Connects to Day 22's thesis — a one-sentence thesis is economy. Use: "an economy of language" to praise restraint.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> economy of language · spare economy · an economy of · stark economy · verbal economy</p>
+  </div>
+
+  <!-- Word 5: unity -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">unity</span>
+      <span class="ipa">/ˈjuːnəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The coherence and oneness of a text — the sense that its parts belong together and work toward a single effect or purpose.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] thematic / dramatic unity" · "the unity of [effect]" · "achieve unity"
+    </div>
+    <p class="example">
+      "In 'The Yellow Wallpaper' — Gilman sustains a tightening unity between the narrator's creeping obsession and the wallpaper's pattern, so that setting, psyche, and symbol converge on one suffocating effect."
+      <span class="source">— 'The Yellow Wallpaper' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "togetherness" / "coherence". Unity means the <em>oneness of a text's design</em> (cf. Day 17's cyclic structure — a structural route to unity; cf. Day 15's leitmotif — repetition that builds unity). Distinct from <em>symmetry</em> (unity = functional coherence; symmetry = balanced correspondence) and from <em>structure</em> (unity = the achieved oneness; structure = the arrangement that may or may not cohere). Pair with Day 24's ideology — a text's unity can mask an ideology. Connects to Day 52's theme — theme gives unity. Use: "a unity of effect" to name coherence.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a thematic unity · the unity of effect · dramatic unity · achieve unity · formal unity</p>
+  </div>
+
+  <!-- Word 6: pacing -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">pacing</span>
+      <span class="ipa">/ˈpeɪsɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The speed and rhythm at which a narrative unfolds — how quickly or slowly events, scenes, or information are delivered to the reader.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[slow / brisk] pacing" · "the pacing of [the revelation]" · "[a] breakneck pace"
+    </div>
+    <p class="example">
+      "In The Great Gatsby — Fitzgerald's pacing lingers on the party's excess yet rushes the death of Myrtle in a single breathless paragraph, so the novel's values are revealed by what it slows down to savour and what it speeds past."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "speed" / "tempo". Pacing means <em>narrative velocity</em> (cf. Day 17's non-linear narrative — a structural choice that reshapes pacing; cf. Day 23's ellipsis — cutting that accelerates pacing). Distinct from <em>cadence</em> (pacing = story speed; cadence = sentence rhythm) and from <em>closure</em> (pacing = the rate of unfolding; closure = the stopping point). Pair with Day 43's waver — pacing controls suspense. Connects to Day 17's flash-forward. Use: "brisk pacing" to name narrative speed.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> slow pacing · brisk pacing · the pacing of · narrative pacing · breakneck pace</p>
+  </div>
+
+  <!-- PACING vs CADENCE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: pacing vs. cadence</h4>
+    <p>Both concern rhythm, but at different scales — one is the <em>story's speed</em>, the other is the <em>sentence's sound</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>pacing</strong> — <em>Narrative velocity</em>; how fast events and information reach the reader across scenes and chapters.<br>
+      &rarr; "The pacing accelerates through the chase then stalls in the aftermath's stillness."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>cadence</strong> — <em>The heard beat of language</em>; the rise and fall of stress within a single sentence or line.<br>
+      &rarr; "The cadence of the clause falls at 'none', lending the sentence a mournful weight."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you measuring <em>how fast the plot moves</em> (pacing) or <em>how a sentence sounds</em> (cadence)? They interact — a slow cadence can slow pacing, a staccato cadence can hurry it — but they are named at different levels. A critic who says "the rhythm" for both has one tool where a top-band essay needs two. Name pacing for the architecture of the telling, cadence for its music.
+    </p>
+  </div>
+
+  <!-- Word 7: focalisation -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">focalisation</span>
+      <span class="ipa">/ˌfəʊkəlaɪˈzeɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The perspective or perceptual filter through which a story is presented — whose consciousness governs what the reader sees and knows at a given moment.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[internal / external] focalisation" · "a shift in focalisation" · "third-person focalisation"
+    </div>
+    <p class="example">
+      "In Jane Eyre — Brontë's tight internal focalisation through Jane means the reader meets Rochester only as she perceives him — proud, then kind, then wounded — so our knowledge is always her knowledge, and the mystery is structural."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "point of view" / "perspective". Focalisation means the <em>filter of perception</em> (cf. Day 17's unreliable narrator — a focaliser who distorts; cf. Day 17's stream of consciousness — focalisation at the level of thought). Distinct from <em>structure</em> (focalisation = the viewpoint; structure = the arrangement) and from <em>persona</em> (Day 51 — focalisation = who sees; persona = the adopted self). Pair with Day 18's subtext — focalisation controls what subtext the reader reaches. Connects to Day 24's the gaze. Use: "a shift in focalisation" to name a perspective change.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> internal focalisation · external focalisation · a shift in focalisation · third-person focalisation · limited focalisation</p>
+  </div>
+
+  <!-- Word 8: closure -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">closure</span>
+      <span class="ipa">/ˈkləʊʒə(r)/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The sense of resolution or conclusiveness a text provides at its ending — the degree to which loose threads are tied and meaning settled.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] sense of closure" · "withhold / deny closure" · "[an] ambiguous closure"
+    </div>
+    <p class="example">
+      "In The Handmaid's Tale — Atwood withholds full closure: the 'Historical Notes' epilogue reframes Offred's tape as evidence in a future seminar, so the personal terror is left formally unresolved and the reader must supply the verdict."
+      <span class="source">— The Handmaid's Tale analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "ending" / "resolution". Closure means the <em>ending's conclusiveness</em> (cf. Day 17's denouement — the plot moment closure often rides on; cf. Day 24's the uncanny — denied closure can be uncanny). Distinct from <em>openness</em> (closure = resolution; openness = deliberate non-resolution) and from <em>unity</em> (closure = the stop; unity = the oneness). Pair with Day 52's refrain — a refrain can seal or withhold closure. Connects to Day 17's retrospective narration. Use: "withhold closure" to name an open ending.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a sense of closure · deny closure · ambiguous closure · provide closure · emotional closure</p>
+  </div>
+
+  <!-- Word 9: architecture -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">architecture</span>
+      <span class="ipa">/ˈɑːkɪtektʃə(r)/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The overall designed shape of a text — the large-scale plan by which its parts (movements, books, acts, sections) are composed into a deliberate whole.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[the] symmetrical / tripartite architecture" · "the architecture of [the novel]" · "[a] careful architecture"
+    </div>
+    <p class="example">
+      "In Middlemarch — Eliot's architecture is tripartite, two love plots and a political plot braided across a provincial world, the design itself arguing that private feeling and public history are one fabric."
+      <span class="source">— Middlemarch analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "design" / "shape". Architecture means the <em>designed whole</em> (cf. Day 17's frame narrative — a structural device within the architecture; cf. Day 50's composition — architecture is composition at scale). Distinct from <em>structure</em> (architecture = the conceived design; structure = the realised ordering) and from <em>unity</em> (architecture = the plan; unity = the achieved coherence). Pair with Day 16's antithesis — architecture can be built on opposing halves. Connects to Day 52's argument. Use: "the architecture of the novel" to name the large plan.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the architecture of · a symmetrical architecture · tripartite architecture · the novel's architecture · careful architecture</p>
+  </div>
+
+  <!-- Word 10: proportion -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">proportion</span>
+      <span class="ipa">/prəˈpɔːʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The relative weight, scale, and emphasis given to elements of a text — how much space or significance each part is allotted.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[a] sense of proportion" · "the proportion of [the scene to the whole]" · "out of proportion"
+    </div>
+    <p class="example">
+      "In Crime and Punishment — Dostoevsky gives the murder a few fevered pages but the guilt-ridden aftermath hundreds, the proportion itself preaching that the act is nothing next to its echo in the soul."
+      <span class="source">— Crime and Punishment analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "balance" / "emphasis". Proportion means the <em>relative weight of parts</em> (cf. Day 17's denouement — proportion decides how much ending gets; cf. Day 9's emphasis adjectives — proportion is emphasis made structural). Distinct from <em>symmetry</em> (proportion = relative weight; symmetry = mirrored balance) and from <em>pacing</em> (proportion = space allotted; pacing = speed of delivery). Pair with Day 22's foreground — proportion foregrounds. Connects to Day 51's persona. Use: "the proportion of" to name emphasis.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a sense of proportion · the proportion of · out of proportion · careful proportion · visual proportion</p>
+  </div>
+
+  <!-- Word 11: openness -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">openness</span>
+      <span class="ipa">/ˈəʊpənnəs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The quality of a text that resists final resolution — leaving meaning, form, or ending deliberately unfinished or multiple so the reader must complete it.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[deliberate] openness" · "[an] open / ambiguous text" · "the openness of [the ending]"
+    </div>
+    <p class="example">
+      "In The Catcher in the Rye — Salinger's openness lets Holden's final 'if you want to know the truth' withhold a verdict on his healing, the form insisting the reader decide whether the carousel means repair or repetition."
+      <span class="source">— The Catcher in the Rye analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "ambiguity" / "open-ended". Openness means <em>deliberate non-resolution</em> (cf. Day 17's retrospective narration — an open frame; cf. Day 15's ambiguity — openness is ambiguity at the level of form). Distinct from <em>closure</em> (openness = unresolved; closure = resolved) and from <em>ambiguity</em> (openness = a structural stance; ambiguity = a local uncertainty). Pair with Day 52's preoccupation — openness lets a preoccupation stay open. Connects to Day 24's the uncanny. Use: "deliberate openness" to name an unfinished form.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> deliberate openness · an open text · the openness of · formal openness · radical openness</p>
+  </div>
+
+  <!-- Word 12: resonance -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">resonance</span>
+      <span class="ipa">/ˈrezənəns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The quality by which a text's meanings, images, or sounds echo beyond their immediate context — reverberating in the reader's memory or across other works.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[emotional / symbolic] resonance" · "[a] deep resonance" · "gain / acquire resonance"
+    </div>
+    <p class="example">
+      "In Wuthering Heights — the repeated image of the moor acquires resonance until 'Heathcliff' is no longer a name but a weather-system of longing that outlasts every plot event and colours the whole book."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "echo" / "significance". Resonance means <em>meaning that echoes</em> (cf. Day 15's motif — resonance is what a motif accumulates; cf. Day 52's leitmotif — the engine of resonance). Distinct from <em>unity</em> (resonance = echoing significance; unity = functional coherence) and from <em>theme</em> (resonance = the felt reverberation; theme = the idea named). Pair with Day 30's comparative — resonance travels across texts. Connects to Day 52's refrain. Use: "deep resonance" to name echoing meaning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> emotional resonance · symbolic resonance · deep resonance · gain resonance · lasting resonance</p>
+  </div>
+
+  <!-- CLOSURE vs OPENNESS distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: closure vs. openness</h4>
+    <p>Both name the ending's stance, but one <em>settles</em> and the other <em>withholds</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>closure</strong> — <em>Resolution</em>; the ending ties threads and settles meaning, giving the reader a verdict.<br>
+      &rarr; "The denouement provides closure: the murderer is named and the town restored."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>openness</strong> — <em>Deliberate non-resolution</em>; the ending stays unfinished or multiple, demanding the reader decide.<br>
+      &rarr; "The novel's openness leaves Offred's fate to a future seminar, refusing to close the terror."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the form <em>settle</em> the meaning (closure) or <em>hand it to the reader</em> (openness)? Neither is "better" — closure can feel satisfying or evasive; openness can feel rich or evasive. What earns the mark is naming which the text chooses and <em>why</em>: an openness that implicates the reader is a political move; a closure that restores order is an ideological one (cf. Day 24's ideology). Name the ending's stance and you have named the text's final gesture.
+    </p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Form</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 53 noun (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> structure · texture · cadence · economy · unity · pacing · focalisation · closure · architecture · proportion · openness · resonance
+    </div>
+    <ol>
+      <li>The novel's tripartite ____________ braids two love plots and a political plot into one designed whole.</li>
+      <li>The ____________ of the prose — its repeated sibilants and concrete nouns — makes the grief almost tangible.</li>
+      <li>The critic praises the ____________ of the dialogue, in which a single unstated word carries the whole story's dread.</li>
+      <li>The tight internal ____________ means the reader meets the stranger only as the narrator perceives him.</li>
+      <li>Fitzgerald's ____________ lingers on the party yet rushes the death, revealing the novel's values by what it slows and speeds.</li>
+      <li>Atwood withholds ____________, leaving Offred's fate to a future seminar and the reader's verdict.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence describing a text's form using <strong>at least three</strong> Day 53 nouns, and name the <em>effect</em> on our reading.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The text's [noun] of [feature] is carried by a [noun] of [surface], and its [noun] forces us to read the ending as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right noun for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise noun and say why.</p>
+    <ol>
+      <li>The underlying order of a text's parts, distinct from its surface language. → ____________ (organisation vs grain)</li>
+      <li>The relative weight given to the murder vs. its aftermath. → ____________ (emphasis made structural)</li>
+      <li>An ending that refuses to settle meaning and demands the reader decide. → ____________ (deliberate non-resolution)</li>
+      <li>The heard beat of a clause falling at its final word. → ____________ (sentence rhythm)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>structure</strong> vs. <strong>texture</strong> — show one is the scaffold, one is the surface.</li>
+      <li><strong>pacing</strong> vs. <strong>cadence</strong> — show one is story speed, one is sentence sound.</li>
+      <li><strong>closure</strong> vs. <strong>openness</strong> — show one settles, one withholds.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Naming Form in Phase 2</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>structure + architecture + texture (Day 53) = the text at two scales.</strong> Structure is the underlying order; architecture is the conceived design (the whole plan); texture is the surface grain of the language. Name all three and you have described a text from its scaffold to its skin — the move that turns "well written" into formal analysis. A frame narrative (Day 17) is a structural choice within the architecture; alliteration (Day 16) is a contributor to texture.
+    </li>
+    <li>
+      <strong>pacing + cadence + focalisation (Day 53) = how the telling moves and is seen.</strong> Pacing is narrative velocity; cadence is the sentence's heard beat; focalisation is the perceptual filter (who sees). Pair pacing with Day 17's non-linear narrative and flash-forward (they reshape it), cadence with Day 16's tricolon and epistrophe (they control it), and focalisation with Day 17's unreliable narrator (a distorted focaliser) and Day 18's subtext (what the filter reaches).
+    </li>
+    <li>
+      <strong>unity + proportion + resonance (Day 53) = coherence, weight, and echo.</strong> Unity is the oneness of effect (built by Day 15's leitmotif and Day 52's theme); proportion is the relative weight of parts (Day 17's denouement gets what proportion allows); resonance is meaning that echoes beyond context (Day 15's motif and Day 52's leitmotif are its engines). Together they let you say not only what a text means but how evenly and how loudly it means it.
+    </li>
+    <li>
+      <strong>economy + closure + openness (Day 53) = restraint and the ending's stance.</strong> Economy is weight per word (the opposite of Day 22's over-qualifying; kin to Day 5's terse); closure settles meaning (riding on Day 17's denouement); openness withholds it (an open frame, Day 17). Name which the text chooses and why — a withheld closure (Day 24's ideology) can be a political gesture, not a failure.
+    </li>
+    <li>
+      <strong>Day 53's form nouns complete the Phase 2 noun spine.</strong> Day 50 gave scene &amp; image (the world); Day 51 gave character &amp; interiority (the self); Day 52 gave theme &amp; argument (the idea); Day 53 gives form &amp; structure (the making). With the adjectives (Weeks 2/6) and verbs (Week 7) already in hand, you can now describe a text at every level — what it pictures, who is in it, what it argues, and how it is built. This is the full descriptive palette of literary criticism.
+    </li>
+    <li>
+      <strong>Formal analysis is half of every top-band commentary.</strong> The "how it's made" questions — structure, focalisation, pacing, closure — are exactly what the IOC's formal strand and Paper 2's "methods" criterion reward. When you next write on a set text, force yourself to name at least three Day 53 form nouns precisely and trace one (e.g. focalisation or pacing) across a passage. By Paper 2, the right form term should arrive without thinking — that is formal precision.
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 54 (Next): Week 8, Day 5 — Descriptive Precision: Nouns Consolidation &amp; Review (reasoned default, 0 new words)</strong><br>
+    After four noun days (scene &amp; image, character &amp; interiority, theme &amp; argument, form &amp; structure), Day 54 regroups all 48 Week 8 nouns into functional recall grids with distinction pairs — the consolidation pattern of Day 41 / Day 48 — so the whole noun spine is locked before Week 8's assessment.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 468 words learned (of ~1,300). Phase 2 — Descriptive Precision — now names not only how things look, move, feel, and mean, but the very form and architecture a writer builds to carry them. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 8, Day 53<br>
+  468 words learned so far (+12 today) · 832 to go · Phase 2 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
