@@ -2036,6 +2036,58 @@ similarity score, and no BM item ships containing HL-only content.
     `verification.method`, which `validate.py` fails on and the generator does not check at all. The
     recurring lesson is now recorded in the authoring skill: run `validate.py` on the batch, not only
     the generator's own `_check`, before declaring a wave done.
+- **Batch 48 — DONE (4 items, 510 → 514; one subject, Business Management SL).** The wave was cut from
+  the *component* table, which is the level Batch 47 never reached: BM Paper 1 Section A held 6 items
+  and **not one of them carried a figure**, so a 30-mark paper was modelled entirely in prose — while
+  its own Section B and Paper 2 Section B both carried them. Paper 1 Section A also had no item on Unit
+  3, Unit 4 or Unit 5 at all (all six sat on Units 1, 2 and 6), and Unit 4 had no Paper 1 item of any
+  kind. Four briefs, four distinct levers, four figures.
+  - **BM-3.4-956** (14, `non_governing_variable`): two garden centres with identical revenue
+    (£2.40m) and identical cash operating costs (£1.86m), both generating £540,000 from operations.
+    One reports £300,000 of operating profit and the other £420,000, because the group writes the same
+    £1,200,000 glasshouse down over five years at one site and ten at the other. The board proposes
+    expanding the site that reports the higher profit — the site whose equipment still has five years
+    of life left. Margins 12.5% against 17.5%; the gap is entirely the depreciation policy.
+  - **BM-3.2-956** (15, `binding_constraint`): a closing funding requirement rising from £42,000 in
+    month 1 to a peak of £246,000 in month 7 and back to £40,000, against an overdraft capped at
+    £180,000. The finance director compares 5.4% with 7.8% and recommends the cheaper facility, which
+    cannot fund the plan: £66,000 of it has no lender at the moment it is needed. The whole-year price
+    difference is £372 — less than one month's interest on the gap.
+  - **BM-4.2-956** (15, `aggregate_recovery`): contribution per customer of £1,150 / £3,200 / £6,900
+    across offices (120 customers), hotels (34) and clinics (9). Each segment needs its own account
+    manager at £46,000 a year, and the ranking **reverses exactly** once the manager is charged:
+    offices return £92,000, hotels £62,800, clinics £16,100. The plan proposes withdrawing from the
+    segment that pays for two thirds of the company's profit.
+  - **BM-5.4-956** (14, `quant_vs_judgement`): Edgefield is cheaper on every quantitative test —
+    £15.85 a unit against £16.50, £380,400 a year against £396,000 — but is 46 miles from the customer
+    hub against Marsh Lane's 4, and the contract needs delivery within two hours. Choosing the cheaper
+    site forfeits £108,000 of contribution to save £15,600: the qualitative factor converts into a
+    number seven times the saving.
+  - **Numbers after the wave, measured from the data.** 514 items — Maths 195 / 2728 marks,
+    Physics 169 / 2205, CS 107 / 1615, BM SL **43 / 621**; **7169** marks. `difficulty_audit.py`
+    bank-wide: difficulty 5 = 44% of all items (224/514) and 52% of the 429 evidenced ones, BM at
+    23%; `difficulty 5 with no evidence` **0**, labels the evidence does not permit **0**, all 13
+    levers in use. Assertions **6302 + 58 = 6360**. Figures **270 / 514 = 52.5%** (Maths 42%,
+    Physics 61%, CS 68%, BM **28%**, up from 21%). Paper 1 Section A figures: **0 of 6 → 4 of 10**.
+    `validate.py` 514 questions / 0 failures / 262 warnings, `difficulty_audit --check` exit 0,
+    `figure_answer_scan` clear for all four (the only remaining candidate in BM is the pre-existing
+    BM-5.5-301), `ship.py` all stages green, `similarity_check.py --write` **0 above threshold
+    (external 0.35 / internal 0.25) — highest external 0.132, highest internal 0.126, highest
+    approach 0.414**, all three unchanged from batch 47, so the wave introduced no new near-miss.
+    All four new items re-stamped: ext ≤ 0.003, int ≤ 0.014, approach ≤ 0.200.
+  - **Two defects the gates caught in this wave, both in the generator rather than the item.**
+    (1) `figure_answer_scan.py` flagged BM-3.2-956 for a number the figure shows and the question does
+    not: the token `000`, from the `£000` axis-unit label matching the thousands in the answer. It is
+    not a leak — it is a *unit mismatch*, because the stem quotes the facilities in full pounds
+    (£180,000, £300,000) while the chart is in £000. Fixed by stating the unit in the stimulus, which
+    is the correct reading of a chart in thousands anyway. (2) The figure-4 docstring asserted "the
+    totals are printed", and no total is printed — by design, because printing them would hand over
+    the first mark of part (b) and the addition is what the part tests. The docstring was the stale
+    claim and the disk was the fact; the docstring now records the reason.
+  - **Also measured, and deliberately not fixed here:** BM Paper 2 Section A holds **13 items and zero
+    of them carry a figure**, against Paper 2 Section B's 8 of 15. That is now the largest figure gap
+    in the subject and the obvious next wave. (A stale sentence in the batch-48 generator claimed the
+    opposite; the corrected reading is recorded there.)
 - **Priority-3 ("stretch") tail:** optional deeper items beyond the must/should nodes — open when there is
   appetite; the four subjects are otherwise complete for priority-1 and priority-2 coverage.
 - **Printables — DONE.** `site/papers/` holds a printable question paper and a matching answer booklet
