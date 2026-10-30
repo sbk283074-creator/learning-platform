@@ -1,13 +1,13 @@
-# dp-study-site — the whole structure
+# study-site — the whole structure
 
 **Verified 2026-09-16 against the live site and both repos. Not recalled — checked.**
-Read this before changing anything in `~/Downloads/dp learning final`.
+Read this before changing anything in `~/Downloads/dp-learning-final`.
 
 ---
 
 ## 0. The one-paragraph version
 
-`https://sbk283074-creator.github.io/dp-study-site/` is **one GitHub Pages site** built from **repo A**
+`https://sbk283074-creator.github.io/study-site/` is **one GitHub Pages site** built from **repo A**
 (`~/Downloads/dp-learning-final`). Inside it sit **ten "study spaces"** plus seven subject pages.
 Only **one** of the ten owns a backend (the Question Bank). Three separate backends exist in total,
 and they are **not interchangeable** — two of them serve the *same API*, but one of those is 17 days stale.
@@ -18,9 +18,9 @@ and they are **not interchangeable** — two of them serve the *same API*, but o
 
 | Repo | Path | Remote | Deploys to |
 |---|---|---|---|
-| **A — dp-study-site** | `~/Downloads/dp learning final` | `sbk283074-creator/dp-study-site` | GitHub Pages → `.../dp-study-site/` |
+| **A — study-site** | `~/Downloads/dp-learning-final` | `sbk283074-creator/study-site` | GitHub Pages → `.../study-site/` |
 | **B — ib-dp-platform** | `~/Downloads/dp learning/ib-dp-platform` | `sbk283074-creator/ib-dp-platform` | GitHub Pages **and** Netlify **and** Cloudflare |
-| (nested, ignored) | `~/Downloads/dp learning final/dp learning/ib-dp-platform` | — | a gitignored ~13 GB copy. **Do not edit.** |
+| (nested, ignored) | `~/Downloads/dp-learning-final/dp learning/ib-dp-platform` | — | a gitignored ~13 GB copy. **Do not edit.** |
 
 Repo A's `.gitignore` line 3 is `dp learning/` — that is why the nested copy is invisible to git.
 Also ignored: `PYTHON/verify-venv/`, `qbank/figures/`, `_figures_export/`, `_litfill/`, `tools/_*`.
@@ -35,16 +35,16 @@ The hub's nav-card row ("Choose where you want to study") numbers them **01–10
 
 | # | Name | Path in repo A | Live URL | Kind | Backend |
 |---|---|---|---|---|---|
-| 01 | DP Learning hub | `index.html` | `/dp-study-site/` | static HTML + shared widgets | none |
-| 02 | Question Bank | `qbank/` | `/dp-study-site/qbank/` | **React SPA** (pre-built) | **Cloudflare API** + Netlify figures |
-| 03 | Code Mastery | `code/` (hub) + one `code/<lang>/index.html` per track | `/dp-study-site/code/` | platform hub + one self-contained book per track | none |
-| 04 | The World's Wife Lab | `Eng learning/index.html` | `/dp-study-site/Eng%20learning/` | single-file app, 504 KB | none |
-| 05 | Challenge Bank | `challenge-bank/site/` | `/dp-study-site/challenge-bank/site/` | **generated static** | Cloudflare (**AI only**) |
-| 06 | BPhO Round 0 | `bpho/` | `/dp-study-site/bpho/` | static SPA, hash-routed | Cloudflare (**AI only**) |
-| 07 | Vocabulary | `vocab/` | `/dp-study-site/vocab/` | single static page | none |
-| 08 | English Essays | `essays/` | `/dp-study-site/essays/` | static HTML, 7 pages | none |
-| 09 | Scientific Report Writing | `reports/` | `/dp-study-site/reports/` | static HTML, 7 pages | none |
-| 10 | Unit Practice Papers | `units/` | `/dp-study-site/units/` | **generated static** | Cloudflare (**AI only**) |
+| 01 | DP Learning hub | `index.html` | `/study-site/` | static HTML + shared widgets | none |
+| 02 | Question Bank | `qbank/` | `/study-site/qbank/` | **React SPA** (pre-built) | **Cloudflare API** + Netlify figures |
+| 03 | Code Mastery | `code/` (hub) + one `code/<lang>/index.html` per track | `/study-site/code/` | platform hub + one self-contained book per track | none |
+| 04 | The World's Wife Lab | `Eng learning/index.html` | `/study-site/Eng%20learning/` | single-file app, 504 KB | none |
+| 05 | Challenge Bank | `challenge-bank/site/` | `/study-site/challenge-bank/site/` | **generated static** | Cloudflare (**AI only**) |
+| 06 | BPhO Round 0 | `bpho/` | `/study-site/bpho/` | static SPA, hash-routed | Cloudflare (**AI only**) |
+| 07 | Vocabulary | `vocab/` | `/study-site/vocab/` | single static page | none |
+| 08 | English Essays | `essays/` | `/study-site/essays/` | static HTML, 7 pages | none |
+| 09 | Scientific Report Writing | `reports/` | `/study-site/reports/` | static HTML, 7 pages | none |
+| 10 | Unit Practice Papers | `units/` | `/study-site/units/` | **generated static** | Cloudflare (**AI only**) |
 
 **The count is the hub's, not this file's.** It was six for a long time while cards 07–10 were
 added, and this heading was the last thing to notice. Read the cards out of `index.html`
@@ -69,7 +69,7 @@ a different, much smaller thing than either of those.
 | `assets/js/app.js` | 24 KB | nav, the hub's inline search box, page behaviour | — |
 | `assets/js/search-index.js` | **853 KB** | pre-built search index (`tools/build_search_index.py`), read by *both* search UIs | — |
 
-Referenced by **absolute URL** (`https://sbk283074-creator.github.io/dp-study-site/assets/…`),
+Referenced by **absolute URL** (`https://sbk283074-creator.github.io/study-site/assets/…`),
 so editing the one file updates every page at once. **429 pages load `ai-widget.js`**, which
 is what makes it the mount point for every other widget: add a `load<Thing>()` IIFE beside
 `loadTools()` and the whole site gets it, with no HTML edits. A widget change still needs
@@ -341,7 +341,7 @@ Caveats worth remembering:
   its nav in JavaScript, so **grepping the static HTML will not find these** — when `PYTHON/` moved
   to `code/`, all three were missed while the HTML looked clean. Check it whenever a space moves.
   Every page also loads it from the **absolute production URL** with a cache-busting query
-  (`…/dp-study-site/assets/ai-widget.js?v=13`), so a local edit cannot be tested locally — the
+  (`…/study-site/assets/ai-widget.js?v=14`), so a local edit cannot be tested locally — the
   browser fetches the *deployed* copy. **Deploying a widget change therefore needs the `?v=` number
   bumped in every page that loads it**, or browsers keep serving the cached build.
 - `PYTHON/index.html` is now a 1.5 KB **redirect** to `../code/python/index.html`; the old 2.2 MB
@@ -810,7 +810,7 @@ throwing at load and killing every click handler. Run it with
 
 - Repo A pushes auto-deploy Pages (`.nojekyll` present).
 - Pages' CDN caches hard: after a push, poll with `?cb=$(date +%s)`, or read
-  `raw.githubusercontent.com/sbk283074-creator/dp-study-site/main/…` to bypass it.
+  `raw.githubusercontent.com/sbk283074-creator/study-site/main/…` to bypass it.
 - **The `netlify` CLI cannot run in the agent environment** — invoking it kills the shell even for
   `--version`, sandboxed or not. Any Netlify **redeploy** must be run by the user in Terminal.
 - **But the `@netlify/blobs` SDK works fine from the agent.** `getStore({name:'figures', siteID, token})`
@@ -837,5 +837,5 @@ throwing at load and killing every click handler. Run it with
 12. **`/api/*` 403s a bare `urllib` request.** Send `User-Agent: Mozilla/5.0`.
 13. **A second agent session may push to repo A mid-task.** Re-run `git ls-remote origin main` before pushing, and audit which paths the intervening commits touched before assuming your build is intact.
 14. **The live API cannot be deployed from this repo.** `ib-dp-platform-api.pages.dev` does **not** auto-deploy. A backend change was pushed (`daa0fc0`, adding `exclude_category`) and the live API ignored it across 12 checks over ~5 minutes — `exclude_category=book` kept returning 17,273 instead of 9,969. There is no `wrangler` config in the repo, and `netlify deploy` cannot run in the agent environment. **Treat any `backend/` change as local-only** until the user deploys it, and never make the frontend depend on a new API param.
-15. **The qbank has no SPA fallback.** A hard load of `/dp-study-site/qbank/books` returns a **404** page — GitHub Pages has no rewrite for `qbank/` sub-paths — even though in-app navigation to Books works. Test routes by clicking the nav, not by typing the URL.
-16. **THREE lookalike paths exist on disk, and only one is authoritative.** The real checkout is **`~/Downloads/dp-learning-final`** (hyphens; HEAD in step with `origin/main`, has `STRUCTURE.md`, `challenge-bank/`, `backend/`). `~/Downloads/FOOTBALL STADIUM/dp learning final` is a **stale clone frozen at `56b7bd4`** — Sept-9 state, no `STRUCTURE.md`, no `challenge-bank/`, carrying its own unrelated uncommitted edits to `core/ cs/ english/ math/ physics/`. **`~/Downloads/dp learning final` is no longer a checkout at all** — it was renamed to `dp-learning-final` on 2026-09-26 and now holds only an unrelated `3D City/` folder, so `cd`-ing into it fails outright or lands in a stranger's directory. The agent *workspace* (`.workbuddy-ai/memory/`) still sits under the stale one, so `cd`-ing by habit lands in the wrong tree and it will happily accept a commit. Before editing: `git rev-parse HEAD` **and** confirm `STRUCTURE.md` exists. Do not delete the stale clone; it is not yours.
+15. **The qbank has no SPA fallback.** A hard load of `/study-site/qbank/books` returns a **404** page — GitHub Pages has no rewrite for `qbank/` sub-paths — even though in-app navigation to Books works. Test routes by clicking the nav, not by typing the URL.
+16. **THREE lookalike paths exist on disk, and only one is authoritative.** The real checkout is **`~/Downloads/dp-learning-final`** (hyphens; HEAD in step with `origin/main`, has `STRUCTURE.md`, `challenge-bank/`, `backend/`). `~/Downloads/FOOTBALL STADIUM/dp learning final` is a **stale clone frozen at `56b7bd4`** — Sept-9 state, no `STRUCTURE.md`, no `challenge-bank/`, carrying its own unrelated uncommitted edits to `core/ cs/ english/ math/ physics/`. **`~/Downloads/dp-learning-final` is no longer a checkout at all** — it was renamed to `dp-learning-final` on 2026-09-26 and now holds only an unrelated `3D City/` folder, so `cd`-ing into it fails outright or lands in a stranger's directory. The agent *workspace* (`.workbuddy-ai/memory/`) still sits under the stale one, so `cd`-ing by habit lands in the wrong tree and it will happily accept a commit. Before editing: `git rev-parse HEAD` **and** confirm `STRUCTURE.md` exists. Do not delete the stale clone; it is not yours.

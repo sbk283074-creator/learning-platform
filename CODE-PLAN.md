@@ -24,7 +24,7 @@
    **C++ 45 章（ch00–44）/ Java 37 章（ch00–36）**，工作树是 **C++ 70 / Java 64** ——
    即 **25 章 C++（ch45–69）与 27 章 Java（ch37–63）从未进入部署分支**。所以"写完"不等于"上线"，
    合并前不要假设。（Python 两分支都是 63 章。）
-2. **线上 404 与 `/code/` 路径无关。** `curl` 三条 URL（含站点根 `/dp-study-site/`）都返回
+2. **线上 404 与 `/code/` 路径无关。** `curl` 三条 URL（含站点根 `/study-site/`）都返回
    GitHub Pages 的 **9115 字节 "Site not found"**，即整站没有被服务 —— 需要在仓库
    **Settings → Pages** 打开，而不是重新推送。`d524957` 已经是 `main` 的祖先，旧的
    "P0/P1 尚未推送" 说法已不成立。
@@ -140,7 +140,7 @@ JDK 21 自带 `jar` / `jwebserver` / `jlink` / `jpackage` / `jdk.httpserver` 模
 
 | 路径 | 体积 | 作用 | 是否入库 |
 |---|---|---|---|
-| `PYTHON/index.html` | 2.21 MB | **实际部署的单文件站点**（`/dp-study-site/PYTHON/`） | 已入库 |
+| `PYTHON/index.html` | 2.21 MB | **实际部署的单文件站点**（`/study-site/PYTHON/`） | 已入库 |
 | `PYTHON/python-mastery/` | 1.3 MB（chapters 独占） | 源码：40 章 markdown + 构建器 + 资源 | 55 个文件已入库 |
 | `PYTHON/verify/` | — | **真实可运行的参考实现**（TaskForge 完整 / StudyHub 部分） | 32 个文件已入库 |
 | `PYTHON/verify-venv/` | 234 MB | 验证用虚拟环境（pygame/mypy/ruff） | 未入库（已 ignore） |
@@ -226,7 +226,7 @@ hash 路由 `#/slug`、全文搜索（`/` 聚焦）、进度条、明暗主题�
 ## 二、目标架构
 
 ```
-code/                        ← 新平台根目录（部署于 /dp-study-site/code/）
+code/                        ← 新平台根目录（部署于 /study-site/code/）
 ├── index.html               ← 平台首页：语言选择器 + 总进度 + 入口
 ├── _build/                  ← 共用构建系统（由 python-mastery/build.py 泛化而来）
 │   ├── build.py             ← `python3 build.py` 构建全部；`python3 build.py python` 只构建一个

@@ -6,7 +6,7 @@
    Default base is the local static server on 127.0.0.1:8901, which is rooted at the whole
    DP site -- so the study space is /bpho/index.html, not /index.html. Pass the Pages URL
    to check the deployed copy instead:
-     node tools/bank/verify_site.js https://sbk283074-creator.github.io/dp-study-site/bpho/index.html
+     node tools/bank/verify_site.js https://sbk283074-creator.github.io/study-site/bpho/index.html
 
    The sections to check are DISCOVERED from the page, not listed here.  The first version
    hardcoded `TAG = 'BANK-S01'`, which meant that publishing section 2 would have been

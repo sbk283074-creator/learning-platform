@@ -353,8 +353,14 @@ let INDEX = [];
 function loadIndex() {
   if (window.DP_SEARCH_INDEX) { INDEX = window.DP_SEARCH_INDEX; return; }
   const s = document.createElement('script');
-  // Absolute URL so it works from any depth, and versioned to match the palette.
-  s.src = 'https://sbk283074-creator.github.io/dp-study-site/assets/js/search-index.js?v=13';
+  // The base is read off this script's own tag, because document.currentScript is
+  // already null by the time a callback runs. An absolute constant here is what
+  // broke every page when the repository was renamed; deriving it makes the inline
+  // hub box work from any depth and from file:// as well as from Pages.
+  const tag = document.querySelector('script[src*="app.js"]');
+  const base = tag ? tag.getAttribute('src').replace(/assets\/js\/app\.js(\?[^#]*)?(#.*)?$/, '')
+                   : 'https://sbk283074-creator.github.io/study-site/';
+  s.src = base + 'assets/js/search-index.js?v=14';
   // Without onload, a query typed before the index arrives is answered with
   // "No results" and stays wrong until the student happens to type another
   // character. Re-render once the index lands.

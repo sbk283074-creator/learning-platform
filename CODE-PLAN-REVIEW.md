@@ -296,7 +296,7 @@ production hub and `/code/` therefore cannot match on `127.0.0.1`).
 The widget is loaded from the **absolute production URL** with a cache-buster:
 
 ```html
-<script src="https://sbk283074-creator.github.io/dp-study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
 ```
 
 **Measured, not assumed.** Because the file's *content* changed, a fresh browser requesting the

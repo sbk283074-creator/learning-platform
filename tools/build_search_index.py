@@ -33,7 +33,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets', 'js', 'search-index.js')
-HUB = 'https://sbk283074-creator.github.io/dp-study-site/'
+HUB = 'https://sbk283074-creator.github.io/study-site/'
 
 SKIP_FILES = {
     'tools/example-page.html',

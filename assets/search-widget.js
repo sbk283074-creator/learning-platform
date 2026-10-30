@@ -20,8 +20,12 @@
   if (window.__dpSearchLoaded) return;
   window.__dpSearchLoaded = true;
 
-  var HUB = "https://sbk283074-creator.github.io/dp-study-site/";
-  var INDEX_URL = HUB + "assets/js/search-index.js?v=13";
+  // Derived from this script's own URL so the palette works wherever the site is
+  // served from, including locally over file://. See the same change in ai-widget.js.
+  var SELF = (document.currentScript && document.currentScript.src) || "";
+  var HUB = SELF ? SELF.replace(/assets\/search-widget\.js(\?[^#]*)?(#.*)?$/, "")
+                 : "https://sbk283074-creator.github.io/study-site/";
+  var INDEX_URL = HUB + "assets/js/search-index.js?v=14";
 
   var IDX = null;
   var LOADING = false;

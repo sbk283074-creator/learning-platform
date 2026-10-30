@@ -43,7 +43,16 @@
 
   var API = "https://ib-dp-platform-api.pages.dev/api/ask";
   var STATUS = "https://ib-dp-platform-api.pages.dev/api/ask/status";
-  var HUB = "https://sbk283074-creator.github.io/dp-study-site/";
+  // The site root is derived from this script's own URL rather than hard-coded.
+  // The absolute constant survived one repo rename and died on the next: when the
+  // repository was renamed, every page's widget, search palette and tools cluster
+  // silently 404'd together, because all three hung off one borrowed hostname.
+  // Deriving it makes the widget work from any host, any path depth, and from
+  // file:// -- and it also fixes the "you are here" marker, which compared
+  // location.pathname against a constant that no longer matched the page it was on.
+  var SELF = (document.currentScript && document.currentScript.src) || "";
+  var HUB = SELF ? SELF.replace(/assets\/ai-widget\.js(\?[^#]*)?(#.*)?$/, "")
+                 : "https://sbk283074-creator.github.io/study-site/";
   var LS_CHAT = "dp_ai_chat_v1";
   var LS_SET = "dp_ai_settings_v1";
 
