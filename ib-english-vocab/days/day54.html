@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 54</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Recall Cards (review grid) */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.15s;
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--gold-soft);
+    min-width: 90px;
+    text-align: center;
+    color: transparent;
+    user-select: none;
+  }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.teal {
+    background: linear-gradient(135deg, #2c7a7b 0%, #4fd1c5 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 54 / 112 — Week 8, Day 5 — Descriptive Precision: Nouns Consolidation &amp; Review</div>
+  <div class="date">Saturday, 31 October 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 8)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">50</div>
+      <div class="dot done">51</div>
+      <div class="dot done">52</div>
+      <div class="dot done">53</div>
+      <div class="dot today">54</div>
+      <div class="dot">55</div>
+      <div class="dot">56</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 50:</strong></td><td><strong>Nouns of Scene &amp; Image (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 51:</strong></td><td><strong>Nouns of Character &amp; Interiority (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 52:</strong></td><td><strong>Nouns of Theme &amp; Argument (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 53:</strong></td><td><strong>Nouns of Form &amp; Structure (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 54 →</strong></td><td><strong>Nouns Consolidation &amp; Review</strong> — all 48 Week 8 nouns regrouped by function + distinction grid</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 55:</strong></td><td>Week 8 Review &amp; Assessment — apply the full noun toolkit to a live passage</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 56:</strong></td><td>Week 9 begins — Phase 3 (Technical Terminology) opens (topics TBC)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">All Week 8 nouns<br>(Days 50–53)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Consolidation day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">est. 40–55 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 8 is the <em>noun</em> week of Phase 2 — it gives you the concrete names a writer reaches for. Four days, four faces of the same descriptive act: <em>scene &amp; image</em> (Day 50), <em>character &amp; interiority</em> (Day 51), <em>theme &amp; argument</em> (Day 52), and <em>form &amp; structure</em> (Day 53). Forty-eight nouns in four sittings is a lot to hold — so today we do <strong>not</strong> learn anything new. We <strong>regroup</strong> all forty-eight by <em>function</em> (what each noun lets you NAME in a text), so the words stop living in four separate lists and start living as one interconnected descriptive toolkit. The spaced-repetition pass <em>is</em> the week itself: this consolidation rehearses all forty-eight at the moment just before they would begin to fade.
+    <br><br>
+    <strong>Today's flow:</strong> (1) four functional recall grids (48 nouns, by job not by day) &rarr; (2) twelve distinction pairs — your Week 8 exam armour &rarr; (3) mixed practice &rarr; (4) Day 55 preview. Notice the bridges worth making now: the <em>scene &amp; image</em> nouns (Day 50) are the <em>canvas</em> (Day 50) on which the <em>character</em> nouns (Day 51) act; the <em>theme</em> nouns (Day 52) are what those characters and scenes come to <em>mean</em>; the <em>form</em> nouns (Day 53) are the <em>architecture</em> (Day 53) that carries all three. A top-band commentary names a word from each grid in a single paragraph — and the four grids are exactly the four questions every IB analysis must answer: <em>what is pictured, who is in it, what it argues, and how it is built</em>.
+  </div>
+
+  <!-- ============ FUNCTIONAL REGROUPING ============ -->
+  <h2><span class="icon">🔁</span> Week 8 Recall — 48 Nouns by Function</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    Read each noun and <strong>recall its precise shade before looking</strong>. They are ordered by <em>job</em>, not by day — this interleaving is what turns four lists into one toolkit.
+  </p>
+
+  <h3>① Nouns of Scene &amp; Image (Day 50 · 12 nouns)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for the world a text builds — the picture, the place, and the composed surface of a scene.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">tableau</div>
+      <div class="rdef"><em>A frozen, composed picture of a scene</em>; a grouping arranged like a painting, held in stillness.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">vignette</div>
+      <div class="rdef"><em>A brief, evocative episode or snapshot</em>; a small living picture that often reveals character.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">backdrop</div>
+      <div class="rdef"><em>The setting or context behind events</em>; the passive world against which action occurs.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">setting</div>
+      <div class="rdef"><em>The time and place a narrative unfolds</em>; the where-and-when of a scene.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">vista</div>
+      <div class="rdef"><em>A distant, wide view</em>; often prospects or future possibility seen from afar.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">panorama</div>
+      <div class="rdef"><em>An unbroken, all-encompassing view</em> of a wide sweep of scene or history.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">landscape</div>
+      <div class="rdef"><em>The physical scenery of a place</em>; also the mental or social terrain of a text.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">canvas</div>
+      <div class="rdef"><em>The surface or space on which a scene is composed</em>; the page as a painter's ground.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">milieu</div>
+      <div class="rdef"><em>The social environment or surroundings</em> that shape characters and events.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">still</div>
+      <div class="rdef"><em>A single frozen frame</em> from a moving sequence; a held, arrested image.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">locale</div>
+      <div class="rdef"><em>The specific place or locality</em> of a scene; where, precisely, it is set.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">composition</div>
+      <div class="rdef"><em>The arrangement of elements within a scene</em>; how the parts are placed and balanced.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">② Nouns of Character &amp; Interiority (Day 51 · 12 nouns)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for the self within the world — the performed face, the inner constitution, and the felt life.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">persona</div>
+      <div class="rdef"><em>The adopted role or public face</em> a speaker/writer assumes; the performed self.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">facade</div>
+      <div class="rdef"><em>A deceptive outer front</em> hiding true feeling or nature; a false surface.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">veneer</div>
+      <div class="rdef"><em>A thin, superficial layer</em> masking what lies beneath; surface polish over depth.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">psyche</div>
+      <div class="rdef"><em>The mind or soul</em>; the whole mental and emotional constitution of a character.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">disposition</div>
+      <div class="rdef"><em>An acquired, habitual bent</em> of character; the usual, cultivated mood.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">temperament</div>
+      <div class="rdef"><em>An inborn, constitutional nature</em>; the native cast of character.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">resolve</div>
+      <div class="rdef"><em>Fixed determination</em>; firmness of purpose to act or to endure.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dichotomy</div>
+      <div class="rdef"><em>A clean split into two opposing parts</em>; a two-term division of self or text.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">tension</div>
+      <div class="rdef"><em>The strain of opposed forces</em> within a character or text; productive unease.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">angst</div>
+      <div class="rdef"><em>A deep, existential anxiety or dread</em>; anguish about meaning or self.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">yearning</div>
+      <div class="rdef"><em>A wistful, intense longing</em>; reaching toward what is absent.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">introspection</div>
+      <div class="rdef"><em>Inward examination</em> of one's own thoughts and feelings; the turned-in gaze.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">③ Nouns of Theme &amp; Argument (Day 52 · 12 nouns)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for what a text says — the ideas it explores, the symbols it works through, the case it makes.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">theme</div>
+      <div class="rdef"><em>The central idea or underlying concern</em> a text explores (abstract, not stated).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">symbol</div>
+      <div class="rdef"><em>An object or image carrying open, resonant meaning</em> beyond itself.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ethos</div>
+      <div class="rdef"><em>The character or credibility a speaker projects</em>; the ethical appeal.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">axiom</div>
+      <div class="rdef"><em>A self-evident principle or assumed truth</em> a text builds upon.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">leitmotif</div>
+      <div class="rdef"><em>A recurring image or phrase</em> carrying accumulated significance (engine of resonance).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">emblem</div>
+      <div class="rdef"><em>A fixed, explicit sign</em> standing for an idea; a clear, stated symbolic token.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">trope</div>
+      <div class="rdef"><em>A figurative turn of meaning</em>; a recurring figure or conceptual pattern.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">conceit</div>
+      <div class="rdef"><em>An elaborate, extended metaphor</em> yoking two dissimilar things at length.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sentiment</div>
+      <div class="rdef"><em>A feeling or attitude expressed</em>; the emotional stance of a passage.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">refrain</div>
+      <div class="rdef"><em>A repeated phrase or idea</em> that seals or withholds closure; a verbal echo.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">preoccupation</div>
+      <div class="rdef"><em>A persistent concern or fixation</em> a text keeps returning to.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">argument</div>
+      <div class="rdef"><em>The whole case a text makes</em>; the chain of claims toward a conclusion.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">④ Nouns of Form &amp; Structure (Day 53 · 12 nouns)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for how a text is made — the architecture, rhythm, and stance that carry the world, the self, and the idea.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">structure</div>
+      <div class="rdef"><em>The arrangement of a text's parts</em>; the underlying order that organises meaning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">texture</div>
+      <div class="rdef"><em>The surface density of language</em>; the felt grain of sound, diction, and image.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">cadence</div>
+      <div class="rdef"><em>The heard rhythm of sentences</em>; the rise and fall of stress and pause in prose.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">economy</div>
+      <div class="rdef"><em>Restraint in language</em>; saying much with few words, every element weighted.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">unity</div>
+      <div class="rdef"><em>The coherence and oneness</em> of a text's design and effect.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pacing</div>
+      <div class="rdef"><em>Narrative velocity</em>; how fast events and information reach the reader.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">focalisation</div>
+      <div class="rdef"><em>The perceptual filter</em> through which a story is presented (who sees).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">closure</div>
+      <div class="rdef"><em>Resolution</em>; the ending's conclusiveness in settling meaning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">architecture</div>
+      <div class="rdef"><em>The overall designed shape</em>; the large-scale plan of the whole.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">proportion</div>
+      <div class="rdef"><em>The relative weight given to each part</em>; the emphasis a text allots.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">openness</div>
+      <div class="rdef"><em>Deliberate non-resolution</em>; an ending or text that stays multiple.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">resonance</div>
+      <div class="rdef"><em>Meaning that echoes beyond context</em>; reverberating significance.</div>
+    </div>
+  </div>
+
+  <div class="review-prompt">
+    <strong>Self-assessment:</strong> The four grids answer four different descriptive questions. <em>① Scene &amp; Image</em> = "what is pictured?" <em>② Character &amp; Interiority</em> = "who is in it?" <em>③ Theme &amp; Argument</em> = "what does it argue?" <em>④ Form &amp; Structure</em> = "how is it built?" A strong IOC commentary or Paper 2 paragraph reaches for at least one noun from each grid when describing a passage. Today's job is to make all forty-eight retrievable — not as four lists, but as one web. Notice the bridges: a <em>persona</em> (②) is performed on the <em>canvas</em> (①) of a scene; a <em>theme</em> (③) gains its <em>resonance</em> (④) through a <em>leitmotif</em> (③); a <em>frame narrative</em> (Day 17) is a <em>structure</em> (④); an <em>unreliable narrator</em> (Day 17) is a distortion of <em>focalisation</em> (④).
+  </div>
+
+  <!-- ============ DISTINCTION GRID ============ -->
+  <h2><span class="icon">⚖️</span> The 12 Distinction Pairs (Your Week 8 Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    IB markers reward precise discrimination. These are the pairs most often confused across the four Week 8 grids — know the exact seam between each (three per grid).
+  </p>
+
+  <div class="distinction-box">
+    <h4>① tableau vs. vignette</h4>
+    <p><strong>tableau</strong> — <em>a frozen, composed picture</em>; a grouping held in stillness, like a painting arrested mid-scene.<br>
+    <strong>vignette</strong> — <em>a brief, living episode</em>; a small snapshot that moves and often reveals character.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are pictorial (①), but tableau is <em>static and composed</em> (a held frame) while vignette is <em>brief and animate</em> (a moment that passes). A writer stages a tableau to be looked at; a vignette is a scene that lives for a paragraph then dissolves. Name which you mean — the stillness or the movement is the first reading of the image.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>② backdrop vs. setting</h4>
+    <p><strong>backdrop</strong> — <em>the passive context behind events</em>; the world as a painted wall against which action plays.<br>
+    <strong>setting</strong> — <em>the active where-and-when</em>; the time and place that shape the action itself.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both situate a scene (①), but backdrop is <em>background, inert</em> (it could be swapped) while setting is <em>constitutive</em> (the action depends on it). A war is a backdrop to a love story; it is the setting of a war novel. The difference is whether the place merely surrounds the action or generates it.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>③ still vs. tableau</h4>
+    <p><strong>still</strong> — <em>a single frozen frame</em> extracted from a moving sequence; a held instant.<br>
+    <strong>tableau</strong> — <em>a deliberately composed grouping</em>; figures arranged like a painting.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are frozen images (①), but still is <em>captured from motion</em> (the pause in a film) while tableau is <em>arranged to be seen</em> (the pose struck for the viewer). A still is an accident of stopping; a tableau is an intention of staging. One discovers the image, the other designs it.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>④ persona vs. facade</h4>
+    <p><strong>persona</strong> — <em>an adopted role or public face</em>; the self a speaker/writer consciously performs (not necessarily deceptive).<br>
+    <strong>facade</strong> — <em>a deceptive outer front</em>; a false surface hiding the true self.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are surfaces of self (②), but persona is <em>adopted and neutral</em> (a mask you choose for the occasion) while facade is <em>deceptive and defensive</em> (a wall against the truth). A poet's persona is a crafted voice; a politician's facade is a lie. Naming which tells the examiner whether the surface is art or armour.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑤ disposition vs. temperament</h4>
+    <p><strong>disposition</strong> — <em>an acquired, habitual bent</em>; the mood cultivated by experience.<br>
+    <strong>temperament</strong> — <em>an inborn, constitutional nature</em>; the native cast of character.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both describe character (②), but disposition is <em>learned and malleable</em> (shaped by life) while temperament is <em>given and fixed</em> (the wiring you are born with). A harsh childhood forms a suspicious disposition; a sanguine temperament is there from the start. The seam is nature versus nurture of the self.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑥ dichotomy vs. tension</h4>
+    <p><strong>dichotomy</strong> — <em>a clean split into two parts</em>; a neat, structural two-term division.<br>
+    <strong>tension</strong> — <em>the strain of opposed forces</em>; a living, productive unease, not a tidy cut.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both name opposition (②), but dichotomy is <em>geometric</em> (two boxes, clearly divided) while tension is <em>dynamic</em> (forces pulling, unresolved). A text may posit a mind/body dichotomy; it creates sexual tension between two characters. One is a map; the other is a current.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑦ theme vs. argument</h4>
+    <p><strong>theme</strong> — <em>the central idea explored</em>; the abstract concern a text circles (not asserted).<br>
+    <strong>argument</strong> — <em>the whole case a text makes</em>; the chain of claims it advances toward a conclusion.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are about meaning (③), but theme is <em>explored, open</em> (a question the text lives inside) while argument is <em>advanced, asserted</em> (a position the text defends). A novel's theme may be isolation; its argument may be that isolation is self-chosen. Theme is the topic; argument is the thesis — name both and you have the text's thought at two levels.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑧ symbol vs. emblem</h4>
+    <p><strong>symbol</strong> — <em>an open, resonant image</em>; meaning that radiates and accumulates, never fully fixed.<br>
+    <strong>emblem</strong> — <em>a fixed, explicit sign</em>; a clear token standing for one stated idea.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both carry meaning beyond themselves (③), but symbol is <em>rich and ambiguous</em> (the white whale) while emblem is <em>single and declared</em> (the scales of justice). A symbol invites interpretation; an emblem states it. Precision here separates the literary from the allegorical.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑨ trope vs. conceit</h4>
+    <p><strong>trope</strong> — <em>a recurring figurative turn</em>; a pattern of meaning reused across a text or tradition.<br>
+    <strong>conceit</strong> — <em>an extended, elaborate metaphor</em>; one sustained yoking of dissimilar things.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are figurative (③), but trope is <em>repeatable and structural</em> (the journey-as-life trope) while conceit is <em>single and sustained</em> (Donne's compass). A trope is a habit of a text; a conceit is an event in it. Name which to place the figure on the scale of scope.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑩ structure vs. texture</h4>
+    <p><strong>structure</strong> — <em>the underlying order of a text's parts</em>; how it is organised (scaffold).<br>
+    <strong>texture</strong> — <em>the surface density of language</em>; the felt grain of sound and diction (skin).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both name how a text is made (④), but structure is <em>architecture</em> while texture is <em>surface</em>. A text can have a simple structure and a rich texture, or vice versa — they vary independently. Name both and you describe a text at two scales at once: the骨架 (structure) and the skin (texture). Confusing them flattens formal analysis into vague "it's well written".</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑪ pacing vs. cadence</h4>
+    <p><strong>pacing</strong> — <em>narrative velocity</em>; how fast events and information reach the reader across scenes.<br>
+    <strong>cadence</strong> — <em>the heard beat of language</em>; the rise and fall of stress within a single sentence.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both concern rhythm (④) but at different scales: pacing is <em>story speed</em>, cadence is <em>sentence sound</em>. They interact — a slow cadence can slow pacing — but they are named at different levels. A critic who says "the rhythm" for both has one tool where a top-band essay needs two.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑫ closure vs. openness</h4>
+    <p><strong>closure</strong> — <em>resolution</em>; the ending settles meaning and gives the reader a verdict.<br>
+    <strong>openness</strong> — <em>deliberate non-resolution</em>; the ending stays unfinished or multiple, demanding the reader decide.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both name the ending's stance (④), but one <em>settles</em> and the other <em>withholds</em>. Neither is "better" — what earns the mark is naming which the text chooses and <em>why</em>: a withheld closure (cf. Day 24's ideology) can be a political gesture, not a failure. Name the ending's stance and you have named the text's final gesture.</span></p>
+  </div>
+
+  <!-- ============ PRACTICE EXERCISES ============ -->
+  <h2><span class="icon">✏️</span> Practice Exercises</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Name the Noun</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Identify the single best Week 8 noun for each extract. Use the functional grids above.</p>
+    <div class="word-bank">
+      <strong>Pool:</strong> tableau · vignette · backdrop · setting · vista · panorama · landscape · canvas · milieu · still · locale · composition · persona · facade · veneer · psyche · disposition · temperament · resolve · dichotomy · tension · angst · yearning · introspection · theme · symbol · ethos · axiom · leitmotif · emblem · trope · conceit · sentiment · refrain · preoccupation · argument · structure · texture · cadence · economy · unity · pacing · focalisation · closure · architecture · proportion · openness · resonance
+    </div>
+    <ol>
+      <li>"The novel's tripartite ____________ braids two love plots and a political plot into one designed whole." &rarr; <span class="blank">________</span></li>
+      <li>"The ____________ of the prose — its repeated sibilants and concrete nouns — makes the grief almost tangible." &rarr; <span class="blank">________</span></li>
+      <li>"His cheerful ____________ at the party hid a private grief no one in the room was permitted to see." &rarr; <span class="blank">________</span></li>
+      <li>"The ____________ of the novel is isolation, explored but never resolved across its three sections." &rarr; <span class="blank">________</span></li>
+      <li>"Fitzgerald's ____________ lingers on the party yet rushes the death, revealing the book's values by what it slows and speeds." &rarr; <span class="blank">________</span></li>
+      <li>"The white whale is less a plot device than a ____________ onto which the crew project their own dread." &rarr; <span class="blank">________</span></li>
+      <li>"Atwood withholds ____________, leaving the narrator's fate to a future seminar and the reader's verdict." &rarr; <span class="blank">________</span></li>
+      <li>"The repeated image of the moor acquires ____________ until 'Heathcliff' is no longer a name but a weather of longing." &rarr; <span class="blank">________</span></li>
+      <li>"The novel's ____________ through Jane means the reader meets Rochester only as she perceives him." &rarr; <span class="blank">________</span></li>
+      <li>"A ____________ of the drawn curtains and the untouched breakfast staged the marriage's silence better than any line of dialogue." &rarr; <span class="blank">________</span></li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 2: Mini Descriptive Paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE analytical paragraph (6–8 sentences) describing a passage using <strong>at least three</strong> Week 8 nouns drawn from <strong>at least two</strong> different grids, and name the <em>effect</em> on our reading.</p>
+    <div class="usage-box" style="margin-bottom:14px;">
+      <span class="label">Starter</span>
+      "The text's [noun: scene] of [feature] is carried by a [noun: form] of [surface], while the [noun: character] of the speaker is revealed through [trait] — and the [noun: theme] this builds forces us to read the ending as ____________ [effect]…"
+    </div>
+    <ol>
+      <li><strong>Your analysis:</strong> (deploy ≥3 nouns across ≥2 grids — e.g. setting + focalisation + theme; or tableau + persona + closure)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 3: Right Noun for the Scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise noun and say why.</p>
+    <ol>
+      <li>The underlying order of a text's parts, distinct from its surface language. → ____________ (organisation vs grain)</li>
+      <li>The relative weight given to the murder scene vs. its aftermath. → ____________ (emphasis made structural)</li>
+      <li>An ending that refuses to settle meaning and demands the reader decide. → ____________ (deliberate non-resolution)</li>
+      <li>A recurring image that accumulates significance each time it returns. → ____________ (engine of resonance)</li>
+      <li>An inborn, constitutional nature, versus a habit learned from experience. → ____________ vs. ____________</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 4: Distinguish &amp; Defend</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">In 1–2 sentences each, explain the seam between the pair and give a literary / essay example.</p>
+    <ol>
+      <li><strong>persona</strong> vs. <strong>facade</strong> — adopted role or deceptive front?</li>
+      <li><strong>theme</strong> vs. <strong>argument</strong> — explored idea or advanced case?</li>
+      <li><strong>structure</strong> vs. <strong>texture</strong> — scaffold or skin?</li>
+    </ol>
+  </div>
+
+  <!-- ============ BUILDING YOUR TOOLKIT ============ -->
+  <h2><span class="icon">🎯</span> Building Your Week 8 Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Week 8 completes the noun spine of Phase 2.</strong> Days 50–53 gave you the four noun categories — scene &amp; image, character &amp; interiority, theme &amp; argument, form &amp; structure. Together with the adjectives (Weeks 2/6) and verbs (Week 7), you can now describe a text at every level: what it pictures, who is in it, what it argues, and how it is built. This is the full descriptive palette of literary criticism.
+    </li>
+    <li>
+      <strong>Scene &amp; Image (Day 50) + Character &amp; Interiority (Day 51) = the world and the self within it.</strong> A <em>tableau</em> or <em>setting</em> (①) is the stage; a <em>persona</em>, <em>facade</em>, or <em>psyche</em> (②) is who stands on it. Pair a scene noun with a character noun and you have located a figure in a world — the base move of any commentary. Note the bridge: a <em>persona</em> is performed on the <em>canvas</em> (①) of a scene.
+    </li>
+    <li>
+      <strong>Theme &amp; Argument (Day 52) = what the text says.</strong> A <em>theme</em> is the idea explored; an <em>argument</em> is the case advanced; a <em>symbol</em> or <em>leitmotif</em> is how meaning echoes; an <em>ethos</em> or <em>axiom</em> is the ground it stands on. Pair these with Day 24's critical theory (hegemony, ideology) to name not only what a text argues but the politics of its argument.
+    </li>
+    <li>
+      <strong>Form &amp; Structure (Day 53) = how the text is made.</strong> Structure, architecture, and texture describe the text at two scales; pacing, cadence, and focalisation describe how the telling moves and is seen; unity, proportion, and resonance describe coherence, weight, and echo; economy, closure, and openness describe restraint and the ending's stance. This is the "how it's made" half of every top-band commentary and the formal strand of the IOC.
+    </li>
+    <li>
+      <strong>The twelve distinction pairs are where marks are won or lost.</strong> Saying "the ending is open" caps you low; saying "the text withholds <em>closure</em>, forcing the reader to supply the verdict — a political gesture, not a failure (cf. Day 24's ideology)" earns the top band by naming the precise seam. Precision of discrimination is the IB differentiator — keep the pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>This is the "lock it in" day — then assess, then advance.</strong> Week 8's building blocks are now complete: scene, character, idea, form. Day 55 is the week's <em>assessment day</em> (0 new nouns): a flash-recall of all 48 Week 8 nouns + a guided mini-analysis of a live passage using the whole descriptive toolkit, with a self-marking rubric. After that, Week 9 opens <em>Phase 3 — Technical Terminology</em> (literary devices, structure/narrative, tone/attitude, rhetorical schemes), where these nouns become the language you use to name the mechanics of a text. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 55 (Next): Week 8 Review &amp; Assessment</strong><br>
+    With Day 54 you complete the Week 8 consolidation. Day 55 is the week's <em>assessment day</em> (0 new words): a flash-recall of all 48 Week 8 nouns (self-test grids, no peeking) + a guided mini-analysis of a live literary passage using the whole descriptive toolkit, with a four-criterion self-marking rubric (Identify / Distinguish / Four-grid balance / Integrate, 1–3 / 4–6 / 7–9) and a distinction quick-ref. Week 8 then closes — and the programme's noun power phase is complete, ready to carry into Phase 3.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 468 words learned (of ~1,300). Phase 2 — Descriptive Precision — now names not only how things look, move, feel, and mean, but the very scene, self, idea, and form a writer builds to carry them. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 8, Day 54<br>
+  468 words learned so far (+0 today) · 832 to go · Nouns consolidation 🔀
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
