@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 56</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 56 / 112 — Week 9, Day 1 — Technical Terminology: Advanced Rhetorical Schemes &amp; Sound Devices</div>
+  <div class="date">Monday, 2 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 9)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot today">56</div>
+      <div class="dot">57</div>
+      <div class="dot">58</div>
+      <div class="dot">59</div>
+      <div class="dot">60</div>
+      <div class="dot">61</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 56:</strong></td><td><strong>Technical Terminology — Advanced Rhetorical Schemes &amp; Sound Devices (today, Phase 3 opener)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Days 57–59:</strong></td><td>Week 9 — Phase 3 Technical Terminology continues (genre &amp; mode terminology; next device tiers — topics TBC)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 60:</strong></td><td>Week 9 consolidation &amp; review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 61:</strong></td><td>Week 9 review &amp; assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 25 spaced review<br>(Sound &amp; Metre — alliteration, assonance, metre…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Technical Terminology</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 8 <em>closed</em> Phase 2 (Descriptive Precision) — the full noun spine (scene &amp; image, character &amp; interiority, theme &amp; argument, form &amp; structure) was built, consolidated (Day 54) and assessed (Day 55). Phase 3 now opens: <em>Technical Terminology</em> — the precise metalanguage of literary analysis. The foundational figures were already taught in Phase 1 (Days 15–19: anaphora, epistrophe, chiasmus, antithesis, parallelism, asyndeton, polysyndeton, isocolon, anadiplosis, litotes, antimetabole, climax, parataxis, hypotaxis, apostrophe) and the foundational sound devices in Day 25 (alliteration, assonance, consonance, onomatopoeia, sibilance, rhyme, metre, iamb, trochee, caesura, enjambment, euphony). So Day 56 does <em>not</em> repeat those — it pushes to the <strong>next tier</strong>: advanced schemes of repetition, arrangement, syntax &amp; thought, plus the phonetic devices (consonant classes, near-rhyme) that sit one level beneath Day 25's sound toolkit.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 25 spaced review — the 12 sound &amp; metre terms (alliteration, sibilance, metre, caesura…) &rarr; (2) 12 new advanced schemes &amp; sound devices &rarr; (3) three distinction boxes (epizeuxis/diacope, anacoluthon/aposiopesis, cacophony/euphony) &rarr; (4) practice. The Day 25 review is deliberate: today's phonetic devices (cacophony, plosive, fricative, homoioteleuton) <em>build directly</em> on Day 25's sound toolkit — a poet chooses a plosive burst where Day 25 taught the pattern of alliteration; cacophony is the dark twin of Day 25's euphony. At the ~31-day gap, Day 25 is right at the 30-day mastery window, so the spaced pass re-locks the sound metalanguage before Phase 3 extends it.
+  </div>
+
+  <!-- ============ DAY 25 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 25 Spaced Review — 12 Sound &amp; Metre Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~31-day spaced pass on the <em>sound &amp; metre</em> toolkit from Day 25 — the formal phonetics of verse and prose rhythm. Read each, <strong>recall its precise shade before looking</strong>, then check. These are the groundwork for today's phonetic devices: cacophony is the harsh counterpart of Day 25's euphony; plosive and fricative are the consonant mechanisms behind Day 25's alliteration and sibilance; homoioteleuton is the phrase-level cousin of Day 25's rhyme. After ~31 days these should be firm, but the spaced pass re-locks them before Phase 3 pushes the sound analysis further.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">alliteration</div>
+      <div class="rdef"><em>Initial consonant repetition</em>; "Peter Piper picked" — sound binds a phrase.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">assonance</div>
+      <div class="rdef"><em>Vowel-sound repetition</em> within nearby words; internal echo, not end-rhyme.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">consonance</div>
+      <div class="rdef"><em>Consonant-sound repetition</em> (often final); "stroke/luck" — a harder echo.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">onomatopoeia</div>
+      <div class="rdef"><em>Sound echoes sense</em>; "hiss", "crash" — the word sounds like its meaning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sibilance</div>
+      <div class="rdef"><em>Hissing s/sh sounds</em>; menace, secrecy, or intimacy by friction.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">rhyme</div>
+      <div class="rdef"><em>Final-sound correspondence</em>; binds line-ends into pattern and closure.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">metre</div>
+      <div class="rdef"><em>Rhythmic pattern</em> of stressed/unstressed syllables; the beat of verse.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">iamb</div>
+      <div class="rdef"><em>unstressed–stressed foot</em> (da-DUM); the engine of English blank verse.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">trochee</div>
+      <div class="rdef"><em>stressed–unstressed foot</em> (DUM-da); a falling, chant-like beat.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">caesura</div>
+      <div class="rdef"><em>A pause within a line</em>; breath, hesitation, or emphasis mid-verse.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">enjambment</div>
+      <div class="rdef"><em>Line runs on</em> past its end without punctuation; momentum, suspense.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">euphony</div>
+      <div class="rdef"><em>Pleasing, harmonious sound</em>; smooth phonemes, easy on the ear.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Can you hear the difference each term names? <em>alliteration</em> repeats the first consonant; <em>sibilance</em> is the hiss within; <em>euphony</em> is the whole phrase made sweet — and today's <em>cacophony</em> is its mirror. <em>metre</em> is the beat, <em>caesura</em> the pause inside it, <em>enjambment</em> the run past it. If 2–3 terms feel fuzzy, write one line pairing each with a today device before moving on — "the plosive alliteration of 'blood-bucket' tips euphony into cacophony" is already a top-band sound clause. Note the kinship with Day 15's tropes and Day 53's <em>cadence</em> (sentence rhythm): sound is where form becomes audible. These phonetics are the backbone of your close listening (Paper 1 / IO commentary on poetry).
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Advanced Rhetorical Schemes &amp; Sound Devices</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "TECHNICAL TERMINOLOGY: ADVANCED RHETORICAL SCHEMES &amp; SOUND DEVICES"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">Beyond the foundational figures.</strong> Phase 1 gave you the core schemes (anaphora, epistrophe, chiasmus, antithesis, parallelism — Days 15–19) and Day 25 gave you the core sound devices (alliteration, sibilance, metre, euphony). Today's twelve push one level deeper: four <em>schemes of repetition &amp; arrangement</em> (epizeuxis, diacope, polyptoton, symploce), four <em>schemes of syntax &amp; thought</em> (anacoluthon, hypophora, aposiopesis, bathos), and four <em>phonetic &amp; sound devices</em> (cacophony, plosive, fricative, homoioteleuton). Each is a precision upgrade on a concept you already half-know — and each lets you name <em>exactly</em> what a writer is doing at the level of the syllable or the sentence break. A top-band commentary doesn't just say "he repeats the word"; it says <em>epizeuxis</em> for the breathless immediate repeat, <em>diacope</em> for the repeat across a gap, <em>polyptoton</em> for the root spun through cases — three different readings of repetition.
+  </p>
+
+  <!-- Word 1: epizeuxis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">epizeuxis</span>
+      <span class="ipa">/ˌɛpɪˈzjuːksɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The immediate, emphatic repetition of a word or phrase with nothing in between, for urgency, grief, or intensity ("Never, never, never").</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[Word], [word], [word]!" · "the [word], the [word]" · "word — word — word"
+    </div>
+    <p class="example">
+      "In King Lear — Lear's cry 'Never, never, never, never, never!' compresses a lifetime of loss into five struck syllables, the epizeuxis enacting the mind breaking rather than arguing a point."
+      <span class="source">— King Lear analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "repeats for emphasis". Epizeuxis means <em>immediate, adjacent</em> repetition — the word hits twice or more with no gap (cf. Day 16's anaphora — that repeats at the <em>start of lines/clauses</em> with words between; epizeuxis has nothing between; cf. Day 25's euphony — a grieving epizeuxis often disrupts the smooth sound). Distinct from <em>diacope</em> (epizeuxis = no words between; diacope = words interrupt the repeat) and from <em>anaphora</em> (epizeuxis = tight cluster; anaphora = across line-beginnings). Pair with Day 47's <em>thaw</em> / Day 46's <em>gasp</em> — a character who gasps a word twice is performing epizeuxis. Connects to Day 24's psychoanalytic — the repeated word as symptom. Use: "the epizeuxis 'gone, gone, gone'" to name breathless immediacy.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an epizeuxis of · the epizeuxis "·" · mark the epizeuxis · a stricken epizeuxis · epizeuxis for grief</p>
+  </div>
+
+  <!-- Word 2: diacope -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">diacope</span>
+      <span class="ipa">/daɪˈækəpi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Repetition of a word or phrase with one or more words between, creating a frame or a broken echo ("my blood, my own blood").</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[word], [words], [word]" · "the [word] — the [word]" · "[word]… [word]"
+    </div>
+    <p class="example">
+      "In Toni Morrison's Beloved — 'my blood, my own blood' the diacope frames the horror of infanticide, the repeated 'blood' hollowed out by the words between."
+      <span class="source">— Beloved analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "repeats with a gap". Diacope means repetition <em>interrupted</em> by other words — the echo returns altered (cf. Day 16's epistrophe — that repeats at the <em>end</em> of clauses; diacope repeats anywhere with words between; cf. Day 50's <em>composition</em> — diacope is a composition of sound across a gap). Distinct from <em>epizeuxis</em> (diacope = words between the repeats; epizeuxis = nothing between) and from <em>polyptoton</em> (diacope = same word; polyptoton = same root, different form). Pair with Day 51's <em>yearning</em> — a diacope often carries longing across the gap. Connects to Day 24's postcolonial — the repeated word as the wound that won't close. Use: "the diacope 'home, lost home'" to show echo-through-interruption.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a diacope of · the diacope "·" · frame with diacope · the diacope between · diacope for grief</p>
+  </div>
+
+  <!-- EPIZEUXIS vs DIACOPE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: epizeuxis vs. diacope</h4>
+    <p>Both name repetition for emphasis, but one is <em>tight</em> and the other is <em>broken</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>epizeuxis</strong> — <em>Immediate, adjacent repetition</em>; the word strikes twice with nothing in between.<br>
+      &rarr; "Never, never, never." (a clenched, breathless knot)
+    </p>
+    <p style="margin-top:8px;">
+      <strong>diacope</strong> — <em>Repetition with words between</em>; the echo returns across a gap, altered by what interrupts it.<br>
+      &rarr; "my blood, my own blood" (a frame, hollowed by the words inside)
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the repeat <em>touching itself</em> (epizeuxis — panic, grief, incantation) or <em>stretched across a silence</em> (diacope — reflection, framing, the unsaid between)? Naming which you mean — and why the author chose the gap or the knot — is exactly the kind of repetition-analysis distinction examiners reward, and it sits one level finer than the Phase 1 anaphora/epistrophe.
+    </p>
+  </div>
+
+  <!-- Word 3: polyptoton -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">polyptoton</span>
+      <span class="ipa">/ˌpɒlɪpˈtəʊtɒn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Repetition of a word in different grammatical forms or cases from the same root, so the idea is spun through its own family ("the running man runs").</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[noun] of [verb]" · "to [verb] is to [verb]" · "[adj] [noun], [adv]"
+    </div>
+    <p class="example">
+      "In Ulysses — Joyce's 'a man of genius makes others feel that they, too, can be men of genius' turns on polyptoton, the root 'genius/man' repeated in shifting cases to argue about creation itself."
+      <span class="source">— Ulysses analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "repeats the same root". Polyptoton means the <em>same root, different form</em> — noun/verb/adjective spun from one stem (cf. Day 16's isocolon — polyptoton often fills equal clauses; cf. Day 30's parallelism — polyptoton is parallelism through a shared root). Distinct from <em>diacope</em> (polyptoton = same root, changed form; diacope = the identical word) and from <em>anadiplosis</em> (Day 19 — that repeats the end word at the next start; polyptoton varies the form). Pair with Day 52's <em>argument</em> — polyptoton can build an argument by refraction. Connects to Day 24's dialectic — the same concept returning in thesis and antithesis. Use: "the polyptoton 'love, lover, loving'" to show a single idea modulated.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a polyptoton of · the polyptoton "·" · spin via polyptoton · polyptoton of root · polyptoton for argument</p>
+  </div>
+
+  <!-- Word 4: symploce -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">symploce</span>
+      <span class="ipa">/ˈsɪmpləsi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The combination of anaphora and epistrophe — repetition at both the beginning and the end of successive clauses, binding a passage at both ends.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[A] …, … [B]; [A] …, … [B]" · "when [X], we [Y]; when [X], we [Y]"
+    </div>
+    <p class="example">
+      "In Martin Luther King's 'I have a dream' — '… we will not be satisfied until…; … we will not be satisfied until…' the symploce (anaphora of 'we will not be satisfied' + epistrophe of 'until') locks the sentence into a single unstoppable shape."
+      <span class="source">— 'I Have a Dream' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "repeats at both ends". Symploce = <em>anaphora + epistrophe together</em> (cf. Day 15's anaphora and Day 16's epistrophe — symploce is literally the two combined; cf. Day 19's isocolon — symploce often produces equal-length clauses). Distinct from <em>anaphora alone</em> (symploce adds the end-repeat; anaphora has only the beginning) and from <em>antithesis</em> (Day 16 — that contrasts opposites; symploce repeats identical frames). Pair with Day 52's <em>argument</em> / <em>thesis</em> — symploce is the orator's way of hammering a claim. Connects to Day 24's rhetoric of hegemony — the repeated frame naturalises the message. Use: "the symploce binds beginning and end" to name double-ended repetition.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a symploce of · the symploce "·" · symploce (anaphora + epistrophe) · bind with symploce · symploce for insistence</p>
+  </div>
+
+  <!-- Word 5: anacoluthon -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">anacoluthon</span>
+      <span class="ipa">/ˌænəkəˈluːθɒn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A sudden, deliberate break or shift in grammatical structure mid-sentence — the syntax abandons its expected completion and veers off.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[clause] — [new clause]" · "he was the kind of man who — but you know" · "[subject]… [unexpected predicate]"
+    </div>
+    <p class="example">
+      "In Mrs Dalloway — Woolf's 'She had a perpetual sense of being out, out, of something; she always had the feeling…' swerves through anacoluthon, the sentence abandoning its track as the mind does."
+      <span class="source">— Mrs Dalloway analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "sentence breaks off / changes track". Anacoluthon means a <em>structural break in syntax</em> — the grammar reroutes (cf. Day 19's parataxis — anacoluthon is the break within a clause, parataxis the coordination of whole clauses; cf. Day 53's <em>cadence</em> — anacoluthon disrupts the sentence's heard rhythm). Distinct from <em>aposiopesis</em> (anacoluthon = the syntax veers to a new structure; aposiopesis = it trails into silence and stops) and from <em>asyndeton</em> (Day 19 — that omits conjunctions; anacoluthon abandons structure). Pair with Day 46's <em>falter</em> / Day 43's <em>waver</em> — a faltering mind produces anacoluthon. Connects to Day 24's stream-of-consciousness — the broken syntax as psychic realism. Use: "the anacoluthon enacts a mind that cannot finish" to link form to psychology.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an anacoluthon mid-sentence · the anacoluthon "·" · break into anacoluthon · anacoluthon of thought · anacoluthon for dislocation</p>
+  </div>
+
+  <!-- Word 6: hypophora -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">hypophora</span>
+      <span class="ipa">/haɪˈpɒfərə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A figure in which a speaker raises a question and then immediately answers it, controlling the reader's curiosity and the argument's direction.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "What is [X]? It is [Y]." · "Why [verb]? Because [reason]." · "[Question] — [Answer]"
+    </div>
+    <p class="example">
+      "In A Modest Proposal — Swift's 'I can think of no one objection… but…' works by hypophora, posing the reader's doubt only to crush it with his own answer."
+      <span class="source">— A Modest Proposal analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "asks then answers". Hypophora means <em>raise-and-answer-your-own-question</em> — a staged dialogue with oneself (cf. Day 22's <em>thesis</em> / Day 52's <em>argument</em> — hypophora is a device for advancing a claim; cf. Day 30's parallelism — hypophora's question and answer often run in parallel). Distinct from a genuine <em>rhetorical question</em> (erotesis — that asks without answering to assert; hypophora answers) and from <em>aposiopesis</em> (hypophora completes; aposiopesis withholds). Pair with Day 52's <em>leitmotif</em> — a recurring hypophora can become a text's question. Connects to Day 24's ideology — the posed-then-answered question naturalises a conclusion. Use: "the hypophora stages the reader's doubt" to name managed persuasion.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a hypophora of · the hypophora "·" · pose a hypophora · answer the hypophora · hypophora for control</p>
+  </div>
+
+  <!-- ANACOLUTHON vs APOSIOPESIS distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: anacoluthon vs. aposiopesis</h4>
+    <p>Both involve a sentence that does not run as expected, but one <em>reroutes</em> and the other <em>stops</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>anacoluthon</strong> — <em>The syntax breaks and veers to a new structure</em>; the thought is completed, but along a different grammatical track.<br>
+      &rarr; "He was the kind of man who — you remember the type — would never…"
+    </p>
+    <p style="margin-top:8px;">
+      <strong>aposiopesis</strong> — <em>The syntax breaks and trails into silence</em>; the thought is deliberately left unfinished.<br>
+      &rarr; "If you ever touch her again, I'll —"
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the sentence <em>land somewhere else</em> (anacoluthon — dislocation, a wandering mind) or <em>simply stop</em> (aposiopesis — threat, grief, restraint)? Both are formal signs of a disturbed or withholding speaker; naming which tells the examiner whether the author wants you to feel the swerve or to fill the silence. Both refine Day 19's parataxis / asyndeton at the level of the single broken clause.
+    </p>
+  </div>
+
+  <!-- Word 7: aposiopesis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">aposiopesis</span>
+      <span class="ipa">/ˌæpəsaɪəˈpiːsɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A break-off or trailing into silence, where a thought is deliberately left unfinished for rhetorical effect — threat, grief, awe, or restraint.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "If you do that, I will —" · "the horror, the horror —" · "[sentence]…"
+    </div>
+    <p class="example">
+      "In Heart of Darkness — Kurtz's 'The horror! The horror!' followed by his silence is aposiopesis, the unsayable breaking off where language fails."
+      <span class="source">— Heart of Darkness analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "trails off / leaves it unsaid". Aposiopesis means the <em>deliberate unfinished</em> — meaning by what is withheld (cf. Day 53's <em>openness</em> — aposiopesis is openness at the level of the clause; cf. Day 19's anacoluthon — that reroutes, aposiopesis stops). Distinct from <em>anacoluthon</em> (aposiopesis = silence; anacoluthon = new track) and from a mere <em>ellipsis</em> (aposiopesis is rhetorical withholding, not grammatical omission). Pair with Day 46's <em>choke</em> / Day 45's <em>silence</em> — a character who chokes mid-sentence performs aposiopesis. Connects to Day 24's the unspeakable / trauma — the withheld as content. Use: "the aposiopesis leaves the threat hanging" to name power-through-silence.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an aposiopesis of · the aposiopesis "—" · trail into aposiopesis · aposiopesis for threat · aposiopesis of grief</p>
+  </div>
+
+  <!-- Word 8: bathos -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">bathos</span>
+      <span class="ipa">/ˈbeɪθɒs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A sudden, often deflating drop from the elevated or sublime to the trivial or ludicrous; can be accidental (failed grandeur) or deliberate (comic or satiric undercutting).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[lofty claim]… [petty detail]" · "heaven, hell, and a leaking tap" · "[tragic]… [mundane]"
+    </div>
+    <p class="example">
+      "In Donne — the abrupt fall from metaphysical soaring to a banal domestic image is bathos, the descent itself a deliberate joke at the expense of grand rhetoric."
+      <span class="source">— John Donne analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "comes crashing down". Bathos means a <em>sudden descent in register/tone</em> — the sublime to the silly (cf. Day 18's <em>register</em> / Day 10's <em>elegiac</em> — bathos is the violation of an elevated register; cf. Day 52's <em>sentiment</em> — bathos is sentiment that tips into absurdity). Distinct from <em>anticlimax</em> (closely related; bathos carries the pejorative "failed" sense, anticlimax the structural descent) and from genuine <em>irony</em> (Day 15 — irony is gap between said and meant; bathos is a tonal collapse). Pair with Day 51's <em>facade</em> — bathos can shatter a facade. Connects to Day 24's satire / the carnivalesque — the high brought low as critique. Use: "the bathos undercuts the solemnity" to name a deliberate fall.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a bathos of · the bathos "·" · descend into bathos · deliberate bathos · bathos of tone</p>
+  </div>
+
+  <!-- Word 9: cacophony -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">cacophony</span>
+      <span class="ipa">/kəˈkɒfəni/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Harsh, discordant, unpleasant sound — and the deliberate literary use of jarring, clashing phonemes to unsettle the reader.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a cacophony of [sounds]" · "[harsh consonants] clash" · "the cacophony of [war / industry]"
+    </div>
+    <p class="example">
+      "In The Waste Land — Eliot's pile of guttural, clashing syllables — 'dry sterile thunder without rain' — is cacophony, the sound itself enacting a world drained of music."
+      <span class="source">— The Waste Land analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "harsh sound". Cacophony is the <em>deliberately ugly</em> soundscape — the mirror of Day 25's <em>euphony</em> (cf. Day 25's sibilance / alliteration — cacophony is what those become when pushed to clash; cf. Day 53's <em>texture</em> — cacophony is a rough textual texture). Distinct from <em>euphony</em> (cacophony = harsh; euphony = smooth) and from mere <em>noise</em> (cacophony is composed dissonance with an effect). Pair with Day 47's <em>erode</em> / Day 46's <em>bristle</em> — a cacophonous line makes the body bristle. Connects to Day 24's modernist fragmentation — the broken sound as broken world. Use: "the cacophony enacts disintegration" to tie sound to meaning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a cacophony of · the cacophony "·" · descend into cacophony · cacophony of war · cacophony for unease</p>
+  </div>
+
+  <!-- CACOPHONY vs EUPHONY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: cacophony vs. euphony</h4>
+    <p>The two poles of literary sound — one repels the ear, one pleases it (and today's cacophony reaches straight back to Day 25's euphony):</p>
+    <p style="margin-top:8px;">
+      <strong>cacophony</strong> — <em>Harsh, clashing, discordant sound</em>; gutturals and jagged consonants that unsettle (today's new term).<br>
+      &rarr; "the cracked crash of the black-backed bat" — sound as abrasion.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>euphony</strong> — <em>Smooth, harmonious, pleasing sound</em>; liquid and open vowels that soothe (Day 25's sound term).<br>
+      &rarr; "the light-lipped, lulling line" — sound as balm.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the phoneme-pattern <em>soothe or scour</em>? A poet's choice between them is never neutral — cacophony can encode anxiety, violence, or a broken world; euphony can lull, seduce, or (deadly) mask horror. Naming which, and why the author wanted that ear-feeling, is the sound half of your formal analysis — and it is the direct extension of Day 25's sound &amp; metre toolkit. (Watch the middle: Day 25's <em>sibilance</em> can tip either way — a hiss can be intimate or menacing.)
+    </p>
+  </div>
+
+  <!-- Word 10: plosive -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">plosive</span>
+      <span class="ipa">/ˈpləʊsɪv/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A consonant made by complete closure of the vocal tract then sudden release (p, b, t, d, k, g) — the "stop" that bursts; poets use it for violence, finality, or punch.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a plosive [p/b/t/d/k/g]" · "[plosive] bursts" · "the plosive beat of [phrase]"
+    </div>
+    <p class="example">
+      "In Wilfred Owen's ' Dulce et Decorum Est' — the repeated plosives of 'guttering, choking, drowning' erupt in the mouth like the gas itself, the consonants performing the suffocation."
+      <span class="source">— 'Dulce et Decorum Est' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "hard hitting consonants". Plosive names the <em>burst consonant</em> — the phonetic mechanism behind Day 25's <em>alliteration</em> when it turns aggressive (cf. Day 25's alliteration / sibilance — a plosive alliteration is a punch, a sibilant one a hiss; cf. Day 53's <em>cadence</em> — plosives punctuate the sentence's beat). Distinct from <em>fricative</em> (plosive = full stop + release; fricative = continuous friction) and from <em>cacophony</em> (plosive is one consonant class; cacophony is the overall harsh effect they can build). Pair with Day 46's <em>choke</em> — a plosive line chokes the breath. Connects to Day 24's body / the carnivalesque — sound as physical force. Use: "the plosive 'b' and 't' beat out the violence" to name the mechanism.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a plosive [consonant] · the plosive beat · plosive alliteration · burst of plosives · plosive for violence</p>
+  </div>
+
+  <!-- Word 11: fricative -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">fricative</span>
+      <span class="ipa">/ˈfrɪkətɪv/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A consonant made by forcing air through a narrow channel, producing friction (s, f, th, v, z) — the hiss and whisper; poets use it for secrecy, menace, or intimacy.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a fricative [s/f/th/v]" · "[fricative] hiss" · "the fricative hush of [phrase]"
+    </div>
+    <p class="example">
+      "In Sylvia Plath's poetry — the dense fricatives of 's' and 'th' in a line about whispering bones produce a fricative hush, the sound of secrets being kept."
+      <span class="source">— Sylvia Plath analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "hissing / whispering consonants". Fricative names the <em>friction consonant</em> — the mechanism behind Day 25's <em>sibilance</em> (s/th are fricatives; cf. Day 25's sibilance / assonance — fricatives are how sibilance is made; cf. Day 53's <em>texture</em> — fricatives give a fine, grainy texture). Distinct from <em>plosive</em> (fricative = continuing hiss; plosive = sharp burst) and from <em>cacophony</em> (fricative is one class; a wall of fricatives can build unease but need not clash). Pair with Day 51's <em>introspection</em> — a fricative hush suits inward thought. Connects to Day 24's the uncanny — the hiss as quiet dread. Use: "the fricative 's' weaves menace" to name the whisper-mechanism.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a fricative [consonant] · the fricative hiss · fricative sibilance · fricative hush · fricative for menace</p>
+  </div>
+
+  <!-- Word 12: homoioteleuton -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">homoioteleuton</span>
+      <span class="ipa">/ˌhɒmɔɪəʊtɪˈljuːtɒn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The repetition of similar endings in successive words or clauses — a phrase-level echo of sound (near-rhyme across a sentence) that lends rhythm, memora­bility, or incantation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[word]-ion … [word]-ion" · "[word]-ly … [word]-ly" · "ending in -[sound]"
+    </div>
+    <p class="example">
+      "In the King James Bible — 'live by the sword, die by the sword' the homoioteleuton (-ord) binds the two halves into a fatal symmetry the ear cannot miss."
+      <span class="source">— Biblical / rhetorical analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "words rhyme at the end of a phrase". Homoioteleuton is <em>sound-rhyme between words in a sentence</em> — the clause-level cousin of Day 25's <em>rhyme</em> (cf. Day 25's rhyme / consonance — homoioteleuton is rhyme that lives inside prose or across clauses, not at line-ends; cf. Day 16's isocolon — homoioteleuton often ornaments equal clauses). Distinct from <em>rhyme</em> (homoioteleuton = internal/phrasal echo; rhyme = terminal line-pattern) and from <em>symploce</em> (homoioteleuton repeats sound; symploce repeats whole words at both ends). Pair with Day 52's <em>refrain</em> — both make language stick in the ear. Connects to Day 24's oratory / liturgy — the repeated ending as ritual. Use: "the homoioteleuton '-ion' chants the clauses shut" to name phrasal sound-binding.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a homoioteleuton of · the homoioteleuton "·" · bind with homoioteleuton · homoioteleuton in -[sound] · homoioteleuton for chant</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Scheme &amp; the Sound</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 56 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> epizeuxis · diacope · polyptoton · symploce · anacoluthon · hypophora · aposiopesis · bathos · cacophony · plosive · fricative · homoioteleuton
+    </div>
+    <ol>
+      <li>"Never, never, never!" is an example of ____________ (immediate adjacent repetition).</li>
+      <li>"my blood, my own blood" shows ____________ (repetition with words between).</li>
+      <li>"to love is to be loved" turns on ____________ (same root, different form).</li>
+      <li>"When they came, we stood; when they fell, we rose" is ____________ (anaphora + epistrophe).</li>
+      <li>The sentence veers to a new track mid-clause — that is ____________.</li>
+      <li>The speaker asks "What is freedom? It is…" then answers — that is ____________.</li>
+      <li>He trails off "If you touch her, I'll —" — that is ____________.</li>
+      <li>The grand speech collapses into a joke about a leaking tap — that is ____________.</li>
+      <li>The gutturals "cracked, crashed, black-backed" create ____________ (harsh sound).</li>
+      <li>The bursting 'b' and 't' consonants are ____________ (stop consonants).</li>
+      <li>The hissing 's' and 'th' are ____________ (friction consonants).</li>
+      <li>"live by the sword, die by the sword" shows ____________ (similar endings across a phrase).</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence analysing a short line using <strong>at least three</strong> Day 56 terms, and name the <em>effect</em> on the reader.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The line's [term] '…' and its [term] of '…' build a [term] that makes us hear the speaker's ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the device to the effect and say why.</p>
+    <ol>
+      <li>A poet wants a line to feel like a physical punch. → ____________ (plosive / fricative — which, and why?)</li>
+      <li>A speaker's grief is shown by repeating a word with nothing between. → ____________ (epizeuxis / diacope — which, and why?)</li>
+      <li>An argument is hammered by repeating the same words at the start and end of each clause. → ____________ (symploce / polyptoton — which, and why?)</li>
+      <li>A sentence abandons its grammar and trails into silence. → ____________ (anacoluthon / aposiopesis — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>epizeuxis</strong> vs. <strong>diacope</strong> — show one has nothing between the repeats, one has words between.</li>
+      <li><strong>anacoluthon</strong> vs. <strong>aposiopesis</strong> — show one reroutes, one stops.</li>
+      <li><strong>cacophony</strong> vs. <strong>euphony</strong> — show one is harsh, one is smooth (link to Day 25).</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Technical Terminology Phase</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>The three repetitions are a ladder, not a pile.</strong> anaphora/epistrophe (Day 15/16, line-ends) → diacope (gap between) → epizeuxis (no gap) → polyptoton (root spun through forms) → symploce (both ends at once). Each names a <em>different</em> relationship between the repeated word and the words around it. In analysis, climb to the finest term you can justify — "he repeats the word" earns little; "the epizeuxis enacts breathless grief" earns the top band.
+    </li>
+    <li>
+      <strong>Sound is form made audible — and Day 25 is its foundation.</strong> cacophony, plosive, fricative, homoioteleuton are not new islands; they are the <em>mechanisms</em> beneath Day 25's alliteration, sibilance, rhyme, metre, euphony. When you hear a harsh line, name the plosive burst or the fricative hiss, then say what it enacts (violence, secrecy, disintegration). Sound-analysis that names the consonant class is one level above sound-analysis that only says "harsh".
+    </li>
+    <li>
+      <strong>The broken-syntax pair is psychological.</strong> anacoluthon (reroutes) and aposiopesis (stops) are how a disturbed, withholding, or overwhelmed speaker writes. Pair them with Day 43–47's verbs of the body (falter, choke, waver) and with Day 24's stream-of-consciousness / trauma — the broken clause is never merely "bad grammar"; it is a sign of a mind. Name the break, then name what produced it.
+    </li>
+    <li>
+      <strong>hypophora and bathos are argument devices.</strong> hypophora stages and controls the reader's doubt (a claim-advancing move that links to Day 22's thesis and Day 52's argument); bathos undercuts solemnity (a satiric or comic move that links to Day 24's carnivalesque). Both belong to the rhetoric of persuasion — useful not only in poetry but in your own Paper 2 and HL Essay voice.
+    </li>
+    <li>
+      <strong>homoioteleuton is rhyme that escaped the line-end.</strong> It is the phrasal, clause-level cousin of Day 25's rhyme and consonance — sound-binding inside prose or across clauses. Spotting it lets you analyse a passage of apparently "free" prose as actually highly patterned, which is exactly the kind of hidden-form observation examiners reward.
+    </li>
+    <li>
+      <strong>Phase 3 builds on everything beneath it.</strong> Today's advanced schemes sit on top of Phase 1's foundational figures (Days 15–19) and Day 25's sound toolkit; they plug into Phase 2's noun/verb/adj palette (Weeks 2/6/7/8). By the end of Week 9 you will name not only a text's tropes and moods but the <em>exact</em> rhetorical and phonetic moves that produce them — the full technical vocabulary an IB commentary demands. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 57 (Next): Week 9, Day 2 — Technical Terminology: Genre &amp; Mode Terminology (reasoned default)</strong><br>
+    Day 56 opened Phase 3 with the advanced rhetorical schemes &amp; sound devices. Day 57 continues the technical spine with the vocabulary that names a text's <em>kind and stance</em> — genre and mode terms (e.g., tragedy, comedy, satire, elegy, pastoral, gothic, dramatic monologue, ballad; mode terms such as lyric, narrative, reflective — exact set pending confirmation). These let you classify and compare texts the way the IOC and Paper 2 require. <em>(Note: the exact Day 57 topic is a reasoned default continuing the Phase 3 spine; the Day 55 "Coming Up" examples — anaphora, alliteration, caesura etc. — were already taught in Phase 1 / Day 25, so Day 56 deliberately advanced to the next tier rather than repeating them. Correct the sequence if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 480 words learned (of ~1,300). Week 9 begins — Phase 3 (Technical Terminology) opens with the formal metalanguage of rhetoric and sound. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 9, Day 56<br>
+  480 words learned so far (+12 today) · 820 to go · Phase 3 opens 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
