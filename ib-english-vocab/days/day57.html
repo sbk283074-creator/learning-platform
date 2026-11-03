@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 57</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 57 / 112 — Week 9, Day 2 — Technical Terminology: Genre &amp; Mode Terminology</div>
+  <div class="date">Tuesday, 3 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 9)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">56</div>
+      <div class="dot today">57</div>
+      <div class="dot">58</div>
+      <div class="dot">59</div>
+      <div class="dot">60</div>
+      <div class="dot">61</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 56:</strong></td><td><strong>Technical Terminology — Advanced Rhetorical Schemes &amp; Sound Devices (done, Phase 3 opener)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 57:</strong></td><td><strong>Week 9, Day 2 — Genre &amp; Mode Terminology (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Days 58–59:</strong></td><td>Week 9 — Phase 3 Technical Terminology continues (next device tiers — topics TBC)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 60:</strong></td><td>Week 9 consolidation &amp; review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 61:</strong></td><td>Week 9 review &amp; assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 16 spaced review<br>(Technical &amp; Rhetorical Terms — allegory, satire, paradox…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Genre &amp; Mode Terminology</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 9 <em>continues</em> Phase 3 — <em>Technical Terminology</em>, the precise metalanguage of literary analysis. Day 56 opened the phase with the advanced rhetorical schemes &amp; sound devices (epizeuxis, diacope, polyptoton, symploce, anacoluthon, hypophora, aposiopesis, bathos, cacophony, plosive, fricative, homoioteleuton). Today we turn from <em>how a text is built at the level of sound and sentence</em> to <em>what kind of text it is</em>: genre and mode — the vocabulary that names a work's category (tragedy, comedy, pastoral, gothic, bildungsroman, elegy, ode, ballad, dramatic monologue, epic) and its stance of address (lyric, confessional).
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 16 spaced review — the 12 technical &amp; rhetorical terms (paradox, synecdoche, imagery, allegory, antithesis, epistrophe, apostrophe, alliteration, euphemism, pun, satire, tricolon) &rarr; (2) 12 new genre &amp; mode terms &rarr; (3) three distinction boxes (genre vs. mode; elegy vs. ode; dramatic monologue vs. soliloquy vs. lyric 'I') &rarr; (4) practice. The Day 16 review is deliberate: among its twelve are <em>two true genre-terms</em> — <strong>allegory</strong> and <strong>satire</strong> — the exact bridge into today's genre grid, plus the rhetorical schemes (antithesis, epistrophe, apostrophe, tricolon, paradox, pun) you now deploy <em>inside any genre</em>. At the ~16-day gap (its second spaced pass; first was Day 41 at the 15-day window), Day 16 is re-locked just as Phase 3 extends the taxonomy.
+  </div>
+
+  <!-- ============ DAY 16 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 16 Spaced Review — 12 Technical &amp; Rhetorical Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~16-day spaced pass on the <em>technical &amp; rhetorical</em> toolkit from Day 16 — devices that name contradiction, representation, and patterned sound. Read each, <strong>recall its precise shade before looking</strong>, then check. Two of these — allegory and satire — are genre-terms proper and form the literal on-ramp to today's Genre &amp; Mode grid; the rest (antithesis, epistrophe, apostrophe, tricolon, paradox, pun) are the rhetorical engine you now apply across genres. After ~16 days these should be firm, but the spaced pass re-locks them before Phase 3 pushes the classification further.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">paradox</div>
+      <div class="rdef"><em>Self-contradictory yet revealing</em>; a proposition that seems impossible but exposes a deeper truth.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">synecdoche</div>
+      <div class="rdef"><em>Part for whole / whole for part</em>; "all hands on deck" = sailors; "fifty sails" = ships.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">imagery</div>
+      <div class="rdef"><em>Sensory, figurative language</em>; the pattern of images appealing to the five senses.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">allegory</div>
+      <div class="rdef"><em>Narrative on two levels</em> — characters/events stand for abstract ideas; literal + symbolic.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">antithesis</div>
+      <div class="rdef"><em>Contrasting ideas in parallel</em> structure; "speech is silver, silence is golden."</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">epistrophe</div>
+      <div class="rdef"><em>Repetition at the END</em> of successive clauses; the mirror of anaphora.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">apostrophe</div>
+      <div class="rdef"><em>Address to absent/dead/abstract</em> as if present and able to reply.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">alliteration</div>
+      <div class="rdef"><em>Initial-consonant repetition</em>; rhythm, mood, or emphasis by sound.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">euphemism</div>
+      <div class="rdef"><em>Mild word for harsh one</em>; indirect substitution to soften a blunt truth.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pun</div>
+      <div class="rdef"><em>Play on sound/meaning</em>; two words alike in sound, unlike in sense.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">satire</div>
+      <div class="rdef"><em>Genre/mode of critique</em>; humour, irony, ridicule exposing folly or vice.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">tricolon</div>
+      <div class="rdef"><em>Series of three</em> parallel units; the "rule of three" for balance and force.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which of these is a <em>genre</em> and which a <em>device</em>? <em>allegory</em> and <em>satire</em> are genre/mode terms — the kind of text; <em>paradox, synecdoche, imagery, antithesis, epistrophe, apostrophe, alliteration, euphemism, pun, tricolon</em> are rhetorical/language devices operating within any genre. Today you add ten more genre/mode terms and two mode terms (lyric, confessional); together with Day 16's allegory and satire you will be able to <em>classify</em> any set text for the IOC and Paper 2. Note the kinship with Day 15's tropes and Day 53's <em>architecture</em> (the overall shape a genre gives a work): genre is where form becomes a category. If 2–3 terms feel fuzzy, write one line pairing each with today's genre grid before moving on — "the gothic is an allegory of the repressed" is already a top-band classification clause.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Genre &amp; Mode Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "TECHNICAL TERMINOLOGY: GENRE &amp; MODE"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">Naming the kind and the voice.</strong> A top-band IB commentary does not merely describe a text — it <em>classifies</em> it. These twelve terms let you name a work's <em>genre</em> (its category, defined by form, subject, and structure) and its <em>mode</em> (its stance of address — the posture of the speaking voice). Ten are genres spanning the ancient and the modern (tragedy, comedy, pastoral, gothic, bildungsroman, elegy, ode, ballad, dramatic monologue, epic); two are modes of the personal voice (lyric, confessional). Knowing the difference between a <em>genre</em> and a <em>mode</em> — and between look-alikes like elegy and ode — is exactly what lets you compare texts cleanly in the IOC and Paper 2, where the question is often "compare how two texts treat X" and the first move is to name what each text <em>is</em>.
+  </p>
+
+  <!-- Word 1: tragedy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">tragedy</span>
+      <span class="ipa">/ˈtrædʒədi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A genre (rooted in Aristotle) in which a protagonist of elevated stature suffers a catastrophic reversal (peripeteia) and recognition (anagnorisis), often through a fatal flaw (hamartia), evoking pity and fear purged through catharsis.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[text] as a tragedy" · "the tragedy of [character]" · "a tragedy of ambition / pride"
+    </div>
+    <p class="example">
+      "In Macbeth — the play is a tragedy whose peripeteia arrives when the kingship becomes a coffin; Macbeth's hamartia (ambition) turns warrior into butcher, and the audience's pity is squeezed from recognition, not from sympathy."
+      <span class="source">— Macbeth analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "sad story". Tragedy is a <em>structured genre</em> with peripeteia, anagnorisis, hamartia and catharsis — not merely misfortune (cf. Day 16's <em>irony</em> — tragic irony is knowing the end yet watching the hero walk toward it; cf. Day 24's Marxist reading — the tragedy of a social order as much as a person). Distinguish <em>tragedy</em> (genre/structure) from <em>the traumatic</em> (a feeling) and from <em>comedy</em> (its opposite movement). Pair with Day 46's <em>plunge</em> / Day 47's <em>shatter</em> — the tragic fall is enacted in the verbs. Connects to Day 52's <em>argument</em> — a tragedy often argues a moral via its hero's ruin. Use: "read X as a tragedy" to name the generic frame before analysing anything else.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a Greek tragedy · the tragedy of · Shakespearean tragedy · tragedy and catharsis · a tragedy of ambition</p>
+  </div>
+
+  <!-- Word 2: comedy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">comedy</span>
+      <span class="ipa">/ˈkɒmədi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A genre whose action moves from confusion, obstruction, or social rigidity toward harmony, reconciliation, or marriage; historically opposed to tragedy, often driven by mistaken identity, inversion, and the restoration of community.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a comedy of manners" · "romantic comedy" · "the comedy turns on [mistaken identity]"
+    </div>
+    <p class="example">
+      "In A Midsummer Night's Dream — the comedy resolves its tangled love-square through enchantment and misrecognition, the genre's engine being restoration rather than ruin."
+      <span class="source">— A Midsummer Night's Dream analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "funny". Comedy is a <em>structure of movement toward harmony</em> — not just humour (cf. Day 16's <em>satire</em> — satire uses comic form for critique; cf. Day 24's carnivalesque — comedy as the world turned upside down). Distinguish <em>comedy</em> (genre/arc toward reconciliation) from <em>humour</em> (an effect) and from <em>tragedy</em> (movement toward ruin). Pair with Day 44's <em>reconcile</em> verbs. Connects to Day 52's <em>argument</em> — a comedy often argues that community can be healed. Use: "the comedy of manners" to name a sub-genre built on social wit.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a comedy of manners · romantic comedy · the comedy turns on · Shakespearean comedy · comedy and reconciliation</p>
+  </div>
+
+  <!-- TRAGEDY vs COMEDY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: genre vs. mode (the master divide)</h4>
+    <p>Before the look-alike pairs, fix the bigger fork — every term today is either a <em>genre</em> or a <em>mode</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>genre</strong> — <em>The KIND of text</em>, defined by its form, subject-matter, and typical structure. Today's genres: tragedy, comedy, pastoral, gothic, bildungsroman, elegy, ode, ballad, dramatic monologue, epic. They answer "what sort of text is this?"
+    </p>
+    <p style="margin-top:8px;">
+      <strong>mode</strong> — <em>The STANCE of address</em>, the posture of the speaking voice, independent of subject. Today's modes: lyric (personal/emotive 'I'), confessional (exposed, autobiographical 'I'). They answer "how is the speaker positioned toward us?"
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the term name the <em>category of the work</em> (genre) or the <em>posture of the voice</em> (mode)? A single poem can be <em>ode</em> (genre) in <em>lyric</em> (mode); a novel can be <em>bildungsroman</em> (genre) told in <em>confessional</em> (mode). Naming both — "an elegy in lyric mode", "a bildungsroman with confessional strain" — is the classification move examiners reward, and it sits one level above merely saying "it's a poem" or "it's sad".
+    </p>
+  </div>
+
+  <!-- Word 3: pastoral -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">pastoral</span>
+      <span class="ipa">/ˈpɑːstərəl/</span>
+      <span class="pos">noun / adj.</span>
+    </div>
+    <p class="definition">A genre (or mode) that idealises rural life, shepherd existence, and the natural world, often as a retreat from court or city corruption; can be a simple idyll or a self-aware anti-pastoral that exposes rural hardship.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a pastoral idyll" · "the pastoral tradition" · "the pastoral retreat / the anti-pastoral"
+    </div>
+    <p class="example">
+      "In As You Like It — the Forest of Arden is a pastoral space where the court's poison is diluted; yet Touchstone's cynicism marks the anti-pastoral, the genre turning on itself."
+      <span class="source">— As You Like It analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "nature poem". Pastoral = <em>idealised nature vs. corrupted society</em> (cf. Day 8's <em>verdant / bucolic</em> — the adjective toolkit of pastoral; cf. Day 53's <em>milieu</em> — pastoral names a whole world). Distinguish <em>pastoral</em> (idealised retreat) from <em>georgic</em> (focus on labour) and from mere <em>descriptive landscape</em> (Day 8 adjectives without the generic claim). Pair with Day 51's <em>yearning</em> — pastoral often expresses longing for lost innocence. Connects to Day 24's postcolonial — the pastoral as imperial fantasy of the land. Use: "the pastoral frame" to name nature-as-refuge.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a pastoral idyll · the pastoral tradition · the anti-pastoral · pastoral retreat · pastoral and innocence</p>
+  </div>
+
+  <!-- Word 4: gothic -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">gothic</span>
+      <span class="ipa">/ˈɡɒθɪk/</span>
+      <span class="pos">adj. / noun</span>
+    </div>
+    <p class="definition">A genre (from the late 18th c.) characterised by decaying castles, the supernatural, transgression, psychological terror, and a haunted, claustrophobic atmosphere; it interrogates boundaries — self/other, living/dead, sane/mad.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a gothic novel" · "gothic atmosphere" · "the gothic haunting / the gothic double"
+    </div>
+    <p class="example">
+      "In Frankenstein — the gothic manifests in sublime Alpine terror and the creature's uncanny doublings; the genre's haunted castle becomes the haunted mind."
+      <span class="source">— Frankenstein analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "scary story". Gothic = <em>atmosphere + transgression + the supernatural</em> (cf. Day 10's <em>spectral / haunting / foreboding</em> — the mood adjectives of gothic; cf. Day 8's <em>claustrophobic</em>). Distinguish <em>gothic</em> (terror/atmosphere/uncanny) from <em>horror</em> (graphic shock) and from <em>tragedy</em> (moral ruin, not atmospheric dread). Pair with Day 24's <em>psychoanalytic</em> — the gothic double is the repressed self. Connects to Day 53's <em>architecture</em> — the gothic mansion is the genre made spatial. Use: "the gothic uncanny" to name the genre's signature.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a gothic novel · gothic atmosphere · the gothic double · gothic and the supernatural · gothic transgression</p>
+  </div>
+
+  <!-- Word 5: bildungsroman -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">bildungsroman</span>
+      <span class="ipa">/ˈbɪldʊŋzrəʊmɑːn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A genre (German for "formation novel") tracing a young protagonist's psychological and moral development from youth toward self-knowledge and social integration — the coming-of-age narrative.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[text] as a bildungsroman" · "the protagonist's Bildung" · "a Künstlerroman (artist's development)"
+    </div>
+    <p class="example">
+      "In Jane Eyre — the novel is a bildungsroman in which Jane's schooling, poverty, and love are stages of one inward journey toward autonomy; its endpoint is self-possession, not marriage."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "coming-of-age". Bildungsroman = <em>a developmental arc toward self-knowledge</em> (cf. Day 51's <em>disposition / temperament / resolve</em> — the interiority the genre charts; cf. Day 52's <em>argument</em> — the novel's thematic claim about growth). Distinguish <em>bildungsroman</em> (development toward integration) from <em>picaresque</em> (wandering with no inner change) and from <em>epic</em> (external heroism, not inner growth). Pair with Day 46's <em>evolve / thaw</em> — the genre is movement made narrative. Connects to Day 24's feminist — the bildungsroman often withholds its heroine's full formation. Use: "read X as a bildungsroman" to frame the character-arc.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a bildungsroman · the protagonist's Bildung · a Künstlerroman · coming-of-age narrative · the formation novel</p>
+  </div>
+
+  <!-- Word 6: elegy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">elegy</span>
+      <span class="ipa">/ˈɛlədʒi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A genre (originally a metre, later a mode) of lament for the dead, often meditative and consolatory, moving from grief toward acceptance; not every sad poem is an elegy.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an elegy for [the dead]" · "elegiac tone" · "a pastoral elegy"
+    </div>
+    <p class="example">
+      "In Tennyson's 'In Memoriam' — the elegy sustains grief across its stanzas; its work is not to resolve death but to metabolise it, the movement from despair toward faith being the elegy's grammar."
+      <span class="source">— 'In Memoriam' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "sad poem". Elegy = <em>lament that moves toward consolation</em> (cf. Day 10's <em>elegiac / melancholic</em> — the mood adjective; cf. Day 53's <em>cadence</em> — elegiac metre). Distinguish <em>elegy</em> (for the dead, consolatory) from <em>ode</em> (celebratory — see box below) and from mere <em>lament</em> (grief without the generic form). Pair with Day 45's grief verbs. Connects to Day 24's psychoanalytic — the elegy as work of mourning. Use: "the elegy mourns yet consoles" to name the generic move.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an elegy for · elegiac tone · a pastoral elegy · the elegy mourns · elegy and consolation</p>
+  </div>
+
+  <!-- ELEGY vs ODE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: elegy vs. ode</h4>
+    <p>Both are <em>formal lyric genres</em> with strong prosodic signatures — but they move in opposite emotional directions:</p>
+    <p style="margin-top:8px;">
+      <strong>elegy</strong> — <em>Lament for the dead, moving toward consolation</em>; grief that is worked through.<br>
+      &rarr; Tennyson's 'In Memoriam' — sorrow slowly transmuted into acceptance.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>ode</strong> — <em>Celebration and elevation</em> of a person, object, or idea, in elevated, often highly structured stanzas.<br>
+      &rarr; Keats's 'Ode to a Nightingale' — praise that curdles into meditation on mortality.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the poem <em>grieving toward peace</em> (elegy) or <em>praising / elevating</em> (ode)? Both may be "lyric" in mode (see Word 11) and both may turn bittersweet — an ode can sour into an elegy, as Keats shows — but the generic <em>intention</em> differs. Naming which you mean, and catching the moment one slides into the other, is exactly the kind of fine generic discrimination the IOC rewards when you compare two poems.
+    </p>
+  </div>
+
+  <!-- Word 7: ode -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">ode</span>
+      <span class="ipa">/əʊd/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A genre of celebratory, often formal lyric poem addressed to a person, object, or abstraction, marked by elevated tone and structured stanzas (Pindaric, Horatian, or irregular).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an ode to [subject]" · "irregular ode" · "ode on [theme]"
+    </div>
+    <p class="example">
+      "In Keats's 'Ode to a Nightingale' — the ode elevates a fleeting perception into meditation on mortality; its celebration curdles into elegy, showing how ode and elegy interpenetrate."
+      <span class="source">— 'Ode to a Nightingale' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "praise poem". Ode = <em>elevated celebration in fixed stanzas</em> (cf. Day 11's <em>lyrical / ornate</em> — the register of ode; cf. Day 25's <em>metre / caesura</em> — ode's formal prosody). Distinguish <em>ode</em> (praise/elevation) from <em>elegy</em> (lament — see box above) and from <em>ballad</em> (narrative, not ceremonial). Pair with Day 50's <em>vista / panorama</em> — the ode's expansive gaze. Connects to Day 52's <em>ethos</em> — the ode constructs a worthy subject. Use: "the ode to X" to name address + praise.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an ode to · irregular ode · ode on [theme] · a celebratory ode · the ode elevates</p>
+  </div>
+
+  <!-- Word 8: ballad -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">ballad</span>
+      <span class="ipa">/ˈbæləd/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A genre (oral in origin) that narrates a story in short stanzas with a refrain, often in common metre (ballad stanza ABCB) and a driving, song-like rhythm; historically of love, death, or the supernatural.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a folk ballad" · "ballad stanza (ABCB)" · "broadside ballad"
+    </div>
+    <p class="example">
+      "In Coleridge's 'The Rime of the Ancient Mariner' — the ballad's incremental repetition and ABCB rhyme carry a moral tale; its oral rhythm makes the supernatural feel sung rather than argued."
+      <span class="source">— 'The Rime of the Ancient Mariner' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "song-like poem". Ballad = <em>stanzaic narrative + refrain</em> (cf. Day 25's <em>rhyme / enjambment / caesura</em> — ballad prosody; cf. Day 53's <em>cadence</em>). Distinguish <em>ballad</em> (narrative + musical) from <em>lyric</em> (interior, not story) and from <em>ode</em> (ceremonial, not narrative). Pair with Day 47's chant verbs. Connects to Day 52's <em>refrain</em> — the ballad's repeating stanza-device. Use: "the ballad's refrain" to name the repeating structural unit.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a folk ballad · ballad stanza · broadside ballad · the ballad's refrain · ballad and oral tradition</p>
+  </div>
+
+  <!-- Word 9: dramatic monologue -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">dramatic monologue</span>
+      <span class="ipa">/drəˈmætɪk ˈmɒnəlɒɡ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A genre (19th-c. lyric-dramatic form) in which a single speaker addresses a silent listener in a specific situation, revealing character through what is said and what is unwittingly betrayed; the reader infers more than the speaker knows.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a dramatic monologue" · "Browning's monologues" · "the speaker's self-betrayal"
+    </div>
+    <p class="example">
+      "In Browning's 'My Last Duchess' — the dramatic monologue lets the Duke reveal his murderous possessiveness while believing he is merely describing a portrait; the form's power is dramatic irony generated by the silent listener."
+      <span class="source">— 'My Last Duchess' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "a poem where one person talks". Dramatic monologue = <em>one speaker + silent auditor + unintended self-revelation</em> (cf. Day 16's <em>irony</em> — the form's engine; cf. Day 17's <em>unreliable narrator</em> — the monologist is often unreliable). Distinguish <em>dramatic monologue</em> from <em>soliloquy</em> (alone, no listener — see box below) and from <em>apostrophe</em> (Day 16 — addresses absent, not a present silent auditor). Pair with Day 51's <em>facade / veneer</em> — the speaker performs a self. Connects to Day 24's psychoanalytic — the slip that reveals the unconscious. Use: "the dramatic monologue exposes via irony" to name the form.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a dramatic monologue · the silent listener · the speaker's self-betrayal · Browning's monologues · dramatic irony</p>
+  </div>
+
+  <!-- DRAMATIC MONOLOGUE vs SOLILOQUY vs LYRIC I distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: dramatic monologue vs. soliloquy vs. lyric 'I'</h4>
+    <p>Three ways a single voice speaks — distinguished by <em>who hears it</em> and <em>whether the speaker knows what they reveal</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>dramatic monologue</strong> — <em>One speaker, a SILENT present listener</em>, self-betrayal the reader catches but the speaker doesn't.<br>
+      &rarr; Browning's 'My Last Duchess' — the Duke incriminates himself to a quiet envoy.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>soliloquy</strong> — <em>Alone, NO listener at all</em>; the character thinks aloud (not a genre term taught today, but the key contrast).<br>
+      &rarr; Hamlet's "To be or not to be" — no one is meant to hear.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>lyric 'I'</strong> — <em>A personal voice, not a character in a plot</em>; it registers feeling, it doesn't enact a situation with an addressee.<br>
+      &rarr; Plath's 'Tulips' — a consciousness, not a performer.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is there a <em>silent witness</em> the speaker is performing for (dramatic monologue), is the speaker <em>truly alone</em> (soliloquy), or is this a <em>lyric consciousness</em> without a dramatic situation (lyric 'I', Word 11)? Confusing them flattens a top-band close reading — the dramatic monologue's whole point is the gap between what the speaker says and what we infer.
+    </p>
+  </div>
+
+  <!-- Word 10: epic -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">epic</span>
+      <span class="ipa">/ˈɛpɪk/</span>
+      <span class="pos">noun / adj.</span>
+    </div>
+    <p class="definition">A genre of long, serious narrative poem (or prose) centred on a heroic figure and a nation-founding or world-shaping action, employing elevated style, invocation of the muse, extended simile, and vast scope (cf. mock-epic, which parodies it).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an epic of [journey / founding]" · "epic simile" · "a national epic"
+    </div>
+    <p class="example">
+      "In Homer's Odyssey — the epic follows a hero's return across a mythological geography; its epic similes slow the action to magnify the ordinary, the genre's signature being scale made intimate."
+      <span class="source">— The Odyssey analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "long story". Epic = <em>vast heroic narrative + elevated style</em> (cf. Day 50's <em>panorama / landscape</em> — epic scope; cf. Day 25's <em>metre</em> — epic is conventionally versified). Distinguish <em>epic</em> (serious/heroic, world-shaping) from <em>mock-epic</em> (parodic — Day 16's <em>satire</em>-adjacent) and from <em>bildungsroman</em> (inner growth, not external heroism). Pair with Day 46's journey verbs. Connects to Day 52's <em>argument</em> — the epic encodes a culture's values. Use: "the epic's scope" to name scale + heroism.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an epic of · epic simile · a national epic · the epic hero · epic and the muse</p>
+  </div>
+
+  <!-- Word 11: lyric -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">lyric</span>
+      <span class="ipa">/ˈlɪrɪk/</span>
+      <span class="pos">noun / adj. (MODE)</span>
+    </div>
+    <p class="definition">The mode of poetry (or passage) organised around the speaker's personal emotion, perception, or voice rather than narrative or dramatic action — song-like, immediate, often first-person.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a lyric poem" · "the lyric 'I'" · "lyric intensity"
+    </div>
+    <p class="example">
+      "In Plath's 'Tulips' — the lyric mode turns inward on the hospitalised speaker's sensory alienation; the lyric 'I' is not a character in a plot but a consciousness registering experience."
+      <span class="source">— 'Tulips' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "expressive poem". Lyric names a <em>mode of the personal voice</em>, not a story (cf. Day 11's <em>lyrical</em> — the register adjective; beware confusion: 'lyrical' describes tone, 'lyric' names the mode; cf. Day 51's <em>introspection</em> — the lyric content). Distinguish <em>lyric</em> (personal/emotive) from <em>narrative</em> and <em>dramatic</em> modes (the three classic modes) and from <em>confessional</em> (Word 12 — lyric need not be autobiographical). Pair with Day 45's interior verbs. Connects to Day 53's <em>cadence</em> — the lyric's heard rhythm. Use: "the lyric mode" to name the personal-voice stance.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a lyric poem · the lyric 'I' · lyric intensity · lyric and emotion · the lyric mode</p>
+  </div>
+
+  <!-- Word 12: confessional -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">confessional</span>
+      <span class="ipa">/ˌkɒnfɛˈʃɛnl/</span>
+      <span class="pos">adj. / noun (MODE / GENRE)</span>
+    </div>
+    <p class="definition">A mode (mid-20th-c.) in which the poet writes as the intimate, often wounded first-person self, treating private trauma, mental illness, and domestic life as public subject matter (Plath, Lowell, Sexton); the boundary between speaker and poet collapses.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "confessional poetry" · "the confessional 'I'" · "the confessional mode"
+    </div>
+    <p class="example">
+      "In Plath's 'Daddy' — the confessional mode weaponises the personal, the speaker's father and husband becoming myth; the mode's scandal is its refusal to separate the poet's life from the poem."
+      <span class="source">— 'Daddy' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "personal poem". Confessional = <em>mode of the exposed self</em> (cf. Day 51's <em>angst / yearning / introspection</em> — the confessional content; cf. Day 24's <em>psychoanalytic</em> — confessional as the speaking unconscious). Distinguish <em>confessional</em> (the real, wounded 'I') from <em>dramatic monologue</em> (a performed Other) and from <em>lyric</em> (personal but not necessarily autobiographical). Pair with Day 46's fracture verbs. Connects to Day 17's <em>stream of consciousness</em> — the self laid bare. Use: "the confessional mode" to name the autobiographical stake.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> confessional poetry · the confessional 'I' · the confessional mode · confessional and trauma · the exposed self</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Genre &amp; the Mode</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 57 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> tragedy · comedy · pastoral · gothic · bildungsroman · elegy · ode · ballad · dramatic monologue · epic · lyric · confessional
+    </div>
+    <ol>
+      <li>"Macbeth's fall from hero to butcher makes the play a ____________ (peripeteia + hamartia).</li>
+      <li>"A Midsummer Night's Dream ends in marriage and restored community — a ____________.</li>
+      <li>"The Forest of Arden offers a retreat from the corrupt court — the ____________ frame.</li>
+      <li>"Frankenstein's haunted castle and sublime terror mark it as ____________.</li>
+      <li>"Jane Eyre's inward journey to autonomy is a ____________ (coming-of-age).</li>
+      <li>"Tennyson's 'In Memoriam' laments the dead and moves toward acceptance — an ____________.</li>
+      <li>"Keats addresses a nightingale in elevated stanzas — an ____________.</li>
+      <li>"'The Rime of the Ancient Mariner' tells its tale in ABCB stanzas with a refrain — a ____________.</li>
+      <li>"Browning's Duke reveals himself to a silent envoy — a ____________.</li>
+      <li>"The Odyssey follows a hero's world-shaping return — an ____________.</li>
+      <li>"Plath's 'Tulips' is a consciousness registering feeling, not a plot — the ____________ mode.</li>
+      <li>"Plath's 'Daddy' collapses the gap between poet and speaker — the ____________ mode.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence classifying a text using <strong>at least three</strong> Day 57 terms, and name the <em>effect</em> of naming its genre/mode.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Read as a [genre] in [mode] mode, the text's [feature] lets us see it as ____________ [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the classification to the text and say why.</p>
+    <ol>
+      <li>A novel traces a boy's moral growth from orphan to self-possessed adult. → ____________ (bildungsroman / epic — which, and why?)</li>
+      <li>A poem mourns a friend and slowly finds peace. → ____________ (elegy / ode — which, and why?)</li>
+      <li>A single speaker addresses a silent listener and incriminates himself. → ____________ (dramatic monologue / lyric — which, and why?)</li>
+      <li>A poet writes raw, autobiographical verse about mental illness. → ____________ (confessional / pastoral — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>genre</strong> vs. <strong>mode</strong> — show one names the kind of text, one the posture of the voice.</li>
+      <li><strong>elegy</strong> vs. <strong>ode</strong> — show one laments toward consolation, one celebrates.</li>
+      <li><strong>dramatic monologue</strong> vs. <strong>lyric 'I'</strong> — show one has a silent listener and self-betrayal, one is a bare consciousness.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Genre &amp; Mode Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Genre names the frame, mode names the voice — always state both.</strong> When you compare texts in the IOC or Paper 2, the first analytical move is classification: "an elegy in lyric mode" or "a bildungsroman with a confessional strain" tells the examiner immediately what kind of text and what posture of address you are handling. This is the hinge between Day 16's allegory/satire and today's full grid.
+    </li>
+    <li>
+      <strong>The four "world" genres model society, nature, and psyche.</strong> tragedy and comedy are about <em>social order</em> (ruin vs. restoration); pastoral is about <em>nature vs. court</em>; gothic is about <em>the haunted psyche and its boundaries</em>. Naming which world a text builds lets you analyse its values, not just its plot — and links straight to Day 8/10's mood adjectives and Day 24's critical lenses.
+    </li>
+    <li>
+      <strong>bildungsroman and epic are arc-genres — they track movement.</strong> bildungsroman charts inner development (pair with Day 51's interiority nouns and Day 46's evolve/thaw verbs); epic charts external, world-shaping heroism (pair with Day 50's panorama and Day 46's journey verbs). Both contrast with the static or lyric forms — useful when a question asks how a text "develops" its subject.
+    </li>
+    <li>
+      <strong>elegy, ode, and ballad carry prosodic signatures — link them to Day 25.</strong> These are not just labels but <em>sound-shapes</em>: the elegy's measured metre, the ode's fixed stanzas, the ballad's ABCB rhyme and refrain. Tie them to Day 25's metre/rhyme/caesura and Day 53's cadence so your formal analysis names both the category and its audible form.
+    </li>
+    <li>
+      <strong>dramatic monologue is the irony-machine.</strong> Its power is Day 16's dramatic irony generated by the silent listener — the speaker reveals more than they know. Distinguish it from soliloquy (alone, no listener) and from the lyric 'I' (a consciousness, not a performer). This single distinction upgrades any close reading of Browning, Duffy, or a first-person set text.
+    </li>
+    <li>
+      <strong>lyric vs. confessional is the 'I' problem — handle with care.</strong> The lyric 'I' is a personal voice that need not be the poet; the confessional 'I' is the poet's exposed, autobiographical life (Plath, Lowell). Collapsing the two is the most common IB error on modern poetry. Phase 3 now gives you the full taxonomy — genre × mode — to classify any set text with precision. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 58 (Next): Week 9, Day 3 — Technical Terminology: Narrative &amp; Focalisation Terminology (reasoned default)</strong><br>
+    Day 57 named a text's <em>kind and voice</em> (genre &amp; mode). Day 58 continues the Phase 3 spine with the metalanguage of <em>story and perspective</em> — narratological terms (e.g., diegesis, extradiegetic / homodiegetic, focaliser, defamiliarisation, verisimilitude, anachrony — exact set pending confirmation). These let you name <em>how</em> a text is told and <em>through whose eyes</em>, the natural companion to Day 17's structure/narrative terms and Day 24's critical lenses. <em>(Note: the exact Day 58 topic is a reasoned default continuing the Phase 3 spine; correct the sequence if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 492 words learned (of ~1,300). Week 9 continues — Phase 3 (Technical Terminology) now names not only a text's tropes, moods, and sounds but its genre and mode. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 9, Day 57<br>
+  492 words learned so far (+12 today) · 808 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
