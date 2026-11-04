@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 58</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 58 / 112 — Week 9, Day 3 — Technical Terminology: Narrative &amp; Focalisation Terminology</div>
+  <div class="date">Wednesday, 4 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 9)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">56</div>
+      <div class="dot done">57</div>
+      <div class="dot today">58</div>
+      <div class="dot">59</div>
+      <div class="dot">60</div>
+      <div class="dot">61</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 56:</strong></td><td><strong>Technical Terminology — Advanced Rhetorical Schemes &amp; Sound Devices (done, Phase 3 opener)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 57:</strong></td><td><strong>Genre &amp; Mode Terminology (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 58:</strong></td><td><strong>Week 9, Day 3 — Narrative &amp; Focalisation Terminology (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 59:</strong></td><td>Week 9 — Phase 3 Technical Terminology continues (next device tier — topics TBC)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 60:</strong></td><td>Week 9 consolidation &amp; review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 61:</strong></td><td>Week 9 review &amp; assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 32 spaced review<br>(Discourse &amp; Register — hedge, modality, stance, formality…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Narrative &amp; Focalisation Terminology</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 9 <em>continues</em> Phase 3 — <em>Technical Terminology</em>, the precise metalanguage of literary analysis. Day 56 opened the phase with the advanced rhetorical schemes &amp; sound devices; Day 57 named a text's <em>kind and voice</em> (genre &amp; mode). Today we turn to <em>how a text is told and through whose eyes</em>: narratological terminology — the vocabulary that names story-world (diegesis / mimesis), narrator position (extradiegetic / intradiegetic / homodiegetic / heterodiegetic), time-shape (analepsis / prolepsis / anachrony), and the special blended voice (free indirect discourse). This is the natural companion to Day 17's structure/narrative terms and the conceptual anchor for Day 53's <em>focalisation</em>.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 32 spaced review — the 12 discourse &amp; register terms (hedge, modality, stance, objectivity, impersonality, discursive, exposition, tentative, assertive, attribution, evidential, formality) &rarr; (2) 12 new narrative &amp; focalisation terms &rarr; (3) three distinction boxes (diegesis vs. mimesis; extradiegetic vs. intradiegetic; homodiegetic vs. heterodiegetic) &rarr; (4) practice. The Day 32 review is deliberate: those twelve name the <em>narrator's stance and register</em> — the very thing a focaliser realises and a homodiegetic 'I' performs. At the ~36-day gap (past the 30-day mastery window; it has not surfaced since its own early-cycle passes), Day 32 is re-locked just as Phase 3 extends the narratological taxonomy.
+  </div>
+
+  <!-- ============ DAY 32 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 32 Spaced Review — 12 Discourse &amp; Register Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~36-day spaced pass on the <em>discourse &amp; register</em> toolkit from Day 32 — the metalanguage of how a voice positions itself. Read each, <strong>recall its precise shade before looking</strong>, then check. These terms name the <em>stance, commitment, and social distance</em> of a narrator — exactly what today's focaliser and homodiegetic 'I' perform from the inside. After ~36 days (well past the 30-day window) these should be firm, but the spaced pass re-locks them before Phase 3 pushes the narratological grid further.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">hedge</div>
+      <div class="rdef"><em>Softens a claim's force</em>; a word/phrase ("perhaps", "seems") that lowers the speaker's commitment.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">modality</div>
+      <div class="rdef"><em>Grammar of possibility/necessity</em> (may, must, should); signals the speaker's degree of certainty.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stance</div>
+      <div class="rdef"><em>Attitudinal position</em> toward content &amp; audience — "where I stand" as a voice.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">objectivity</div>
+      <div class="rdef"><em>Claimed neutrality</em> of a text/voice; the pose of impartial, distanced report.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">impersonality</div>
+      <div class="rdef"><em>Suppression of the personal 'I'</em> to project a universal or neutral authority.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">discursive</div>
+      <div class="rdef"><em>Extended, argument-bearing language</em>; discourse as idea-carrying (vs. purely expressive).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">exposition</div>
+      <div class="rdef"><em>Explains / sets out background</em> rather than enacts; the informative portion of a text.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">tentative</div>
+      <div class="rdef"><em>Cautious, low-commitment register</em> (hedges, modals) signalling uncertainty.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">assertive</div>
+      <div class="rdef"><em>Firm, high-commitment register</em> stating claims as settled fact.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">attribution</div>
+      <div class="rdef"><em>Marks the source of a claim</em> ("according to X"); distributes responsibility for a view.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">evidential</div>
+      <div class="rdef"><em>Marks the evidence/basis for a claim</em> (sensory, reported, inferred); grounds knowledge.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">formality</div>
+      <div class="rdef"><em>Degree of social distance</em> marked by vocabulary, grammar, and tone (register).</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which of these describe a <em>commitment level</em> and which a <em>social distance</em>? <em>hedge, modality, tentative, assertive, evidential, attribution</em> govern how firmly and on what grounds a voice commits (the backbone of Day 58's narratorial stance); <em>formality, impersonality, objectivity, stance, discursive, exposition</em> govern the voice's posture and distance. Today you add the narratological apparatus that makes these stances <em>visible in structure</em>: a homodiegetic 'I' is <em>stance</em> made personal; an extradiegetic narrator borrows <em>objectivity</em>; free indirect discourse lets a heterodiegetic voice slip into a character's <em>tentative/assertive</em> register. Note the kinship with Day 18's tone/attitude terms and Day 53's <em>focalisation</em> (the technical name for the stance-point you are now equipping). If 2–3 terms feel fuzzy, write one line pairing each with today's narratological grid before moving on — "the homodiegetic 'I' is stance in first person" is already a top-band classification clause.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Narrative &amp; Focalisation Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "TECHNICAL TERMINOLOGY: NARRATIVE &amp; FOCALISATION"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">Naming how the story is told and through whose eyes.</strong> A top-band IB commentary does not merely summarise plot — it <em>names the narration</em>. These twelve terms let you specify the <em>level of the story-world</em> (diegesis, mimesis), the <em>position of the narrator</em> relative to it (extradiegetic, intradiegetic), whether the narrator is a <em>character</em> (homodiegetic) or an <em>outside voice</em> (heterodiegetic), the <em>shape of time</em> (analepsis, prolepsis, anachrony), the <em>plausibility</em> of the world (verisimilitude), the <em>renewal of perception</em> (defamiliarisation), and the <em>blended voice</em> (free indirect discourse). Together with Day 17's structural/narrative terms and Day 53's <em>focalisation</em>, this is the full narratological toolkit for the IOC and Paper 2 — the answer to "through whose consciousness do we read this?"
+  </p>
+
+  <!-- Word 1: diegesis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">diegesis</span>
+      <span class="ipa">/daɪˈɛdʒɪsɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The total narrated world of a text — the characters, events, spaces, and duration invoked by the telling. The level at which the story is <em>told</em> (as opposed to mimesis, where it is shown).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the diegesis of [text]" · "extradiegetic / intradiegetic" · "the story-world"
+    </div>
+    <p class="example">
+      "In Wuthering Heights — the diegesis is doubled: Lockwood's frame and Nelly's embedded telling create two story-worlds, the outer one reporting the inner, so the reader never occupies a single, stable 'now'."
+      <span class="source">— Wuthering Heights analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the story". Diegesis = <em>the whole constructed story-world</em> (cf. Day 17's <em>frame narrative</em> — the frame contains a diegesis; cf. Day 53's <em>architecture</em> — the diegesis's overall shape). Distinguish <em>diegesis</em> (the told world) from <em>mimesis</em> (Word 2, the shown world) and from mere <em>plot</em> (the diegesis selected and ordered). Pair with Day 52's <em>argument</em> — the diegesis embodies the text's claims. Use: "the diegesis" to name the story-world as a deliberate construct.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the diegesis · diegetic / extradiegetic · the story-world · diegesis and mimesis</p>
+  </div>
+
+  <!-- Word 2: mimesis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">mimesis</span>
+      <span class="ipa">/mɪˈmiːsɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Imitative representation — the showing of action directly (as in drama) rather than its telling (diegesis). From Aristotle, the principle that art "imitates" life.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "mimesis vs. diegesis" · "dramatic mimesis" · "the mimetic"
+    </div>
+    <p class="example">
+      "In a play, mimesis dominates — we watch events enacted before us; in a novel, diegesis (telling) and mimesis (the shown scene) alternate, and the ratio between them is itself a choice."
+      <span class="source">— Generic analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "showing". Mimesis = <em>enacted / imitative representation</em> (cf. Day 17's <em>stream of consciousness</em> — a mimetic plunge into mind; cf. Day 32's <em>exposition</em> — the diegetic counterweight). Distinguish <em>mimesis</em> (shown) from <em>diegesis</em> (Word 1, told) and from mere <em>description</em> (which can be diegetic). Pair with Day 46's verbs of action — mimesis shows verbs happening. Connects to Day 24's Marxist — mimesis as ideological reflection of the real. Use: "the balance of mimesis and diegesis" to name showing vs. telling.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> mimesis and diegesis · dramatic mimesis · the mimetic · art as mimesis</p>
+  </div>
+
+  <!-- DIEGESIS vs MIMESIS distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: diegesis vs. mimesis (the master narratological fork)</h4>
+    <p>Before the finer positional terms, fix the biggest fork — every narrative manages a ratio between these two:</p>
+    <p style="margin-top:8px;">
+      <strong>diegesis</strong> — <em>The TOLD world</em>; the narrator reports events, characters, and spaces in his/her own words. The level of narration itself.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>mimesis</strong> — <em>The SHOWN world</em>; action is enacted or rendered as if directly perceived, with the narrator's reporting voice withdrawn.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the reader being <em>told</em> what happened (diegesis) or <em>shown</em> it as if present (mimesis)? A novel slides between them; a play is mostly mimesis; a lyric is mostly diegesis of feeling. Naming the ratio — "the text opens in diegesis then shifts to mimesis for the confrontation" — is exactly the kind of narratological precision the IOC rewards, and it sits one level above merely summarising "what happens".
+    </p>
+  </div>
+
+  <!-- Word 3: extradiegetic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">extradiegetic</span>
+      <span class="ipa">/ˌɛkstrədaɪəˈdʒɛtɪk/</span>
+      <span class="pos">adj.</span>
+    </div>
+    <p class="definition">Pertaining to a narrator or level situated <em>outside</em> the story-world they narrate — the "frame" or "authorial" narrator who stands above the action (e.g., a letters-frame or a third-person omniscient).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an extradiegetic narrator" · "the extradiegetic frame" · "the extradiegetic level"
+    </div>
+    <p class="example">
+      "In Frankenstein — Walton's letters form an extradiegetic frame: he is outside the story he reports, positioned above the diegesis of Victor and the creature, whose tales he merely receives and transmits."
+      <span class="source">— Frankenstein analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "outer narrator". Extradiegetic = <em>narrator above the world</em> (cf. Day 17's <em>frame narrative</em> — the frame is extradiegetic; cf. Day 53's <em>structure</em> — the extradiegetic level is structural). Distinguish <em>extradiegetic</em> (outside the world) from <em>intradiegetic</em> (Word 4, inside it). Pair with Day 32's <em>stance</em> / <em>objectivity</em> — the extradiegetic narrator's claimed authority. Connects to Day 52's <em>argument</em> — extradiegetic framing shapes how the whole is interpreted. Use: "the extradiegetic narrator" to name the outside teller.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> extradiegetic narrator · the extradiegetic frame · extradiegetic level</p>
+  </div>
+
+  <!-- Word 4: intradiegetic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">intradiegetic</span>
+      <span class="ipa">/ˌɪntrədaɪəˈdʒɛtɪk/</span>
+      <span class="pos">adj.</span>
+    </div>
+    <p class="definition">Pertaining to a narrator or character situated <em>inside</em> the story-world — a character who tells part of the tale from within it (an embedded or "story-within-a-story" narrator).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an intradiegetic narrator" · "intradiegetic embedding" · "within the diegesis"
+    </div>
+    <p class="example">
+      "In Heart of Darkness — Marlow is intradiegetic: he is a character within the diegesis, telling his voyage to listeners aboard the Nellie, so his report is already one level embedded inside another's frame."
+      <span class="source">— Heart of Darkness analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "character-narrator". Intradiegetic = <em>narrator inside the world</em> (cf. Day 17's <em>unreliable narrator</em> — frequently intradiegetic; cf. Day 51's <em>persona</em> — the intradiegetic voice performs a self). Distinguish <em>intradiegetic</em> (inside) from <em>extradiegetic</em> (Word 3, outside). Pair with Day 32's <em>stance</em> — the intradiegetic narrator's limited, situated perspective. Connects to Day 24's — intradiegetic embedding reveals the ideology of position. Use: "the intradiegetic narrator" to name the inside teller.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> intradiegetic narrator · intradiegetic embedding · within the diegesis</p>
+  </div>
+
+  <!-- EXTRADIEGETIC vs INTRADIEGETIC distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: extradiegetic vs. intradiegetic (where the narrator sits)</h4>
+    <p>Both name a narrator's <em>location relative to the story-world</em> — the key to untangling embedded tales:</p>
+    <p style="margin-top:8px;">
+      <strong>extradiegetic</strong> — <em>OUTSIDE the diegesis</em>; the frame or authorial voice above the action (Walton in Frankenstein; the third-person omniscient).<br>
+      &rarr; Tells the world but does not inhabit it.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>intradiegetic</strong> — <em>INSIDE the diegesis</em>; a character who narrates from within it (Marlow in Heart of Darkness; the embedded tale-teller).<br>
+      &rarr; Inhabits the world and reports from inside it.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the narrator <em>above</em> the story or <em>in</em> it? A text can nest these — an extradiegetic frame holding an intradiegetic tale — and naming the nesting is exactly how you analyse frames (Day 17) with precision. Confusing the two flattens a top-band close reading of any embedded narrative.
+    </p>
+  </div>
+
+  <!-- Word 5: homodiegetic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">homodiegetic</span>
+      <span class="ipa">/ˌhɒməʊdaɪəˈdʒɛtɪk/</span>
+      <span class="pos">adj.</span>
+    </div>
+    <p class="definition">A narrator who is <em>also a character</em> in the story they tell — the first-person participant ("I was there"). Contrasts with heterodiegetic (an outside voice).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a homodiegetic narrator" · "the homodiegetic 'I'" · "narrator-as-character"
+    </div>
+    <p class="example">
+      "In The Great Gatsby — Nick Carraway is homodiegetic: he narrates and is a character within the tragedy he reports, though never its centre, so his partiality is built into the form."
+      <span class="source">— The Great Gatsby analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "first-person narrator". Homodiegetic = <em>narrator = character</em> (cf. Day 17's <em>unreliable narrator</em> — frequently homodiegetic; cf. Day 51's <em>persona</em> — the homodiegetic 'I' is a performed self). Distinguish <em>homodiegetic</em> (narrator is in the story) from <em>heterodiegetic</em> (Word 6, narrator outside). Pair with Day 32's <em>stance</em> — the homodiegetic 'I' carries a situated, partial stance. Connects to Day 24's psychoanalytic — the homodiegetic 'I' as site of the unconscious. Use: "the homodiegetic narrator" to name the participant 'I'.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> homodiegetic narrator · the homodiegetic 'I' · narrator-as-character</p>
+  </div>
+
+  <!-- Word 6: heterodiegetic -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">heterodiegetic</span>
+      <span class="ipa">/ˌhɛtərəʊdaɪəˈdʒɛtɪk/</span>
+      <span class="pos">adj.</span>
+    </div>
+    <p class="definition">A narrator who is <em>not a character</em> in the story — the classic third-person, external voice that surveys the diegesis without joining it. Contrasts with homodiegetic.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a heterodiegetic narrator" · "third-person heterodiegetic" · "the external voice"
+    </div>
+    <p class="example">
+      "In Middlemarch — the heterodiegetic narrator stands outside the diegesis, an omniscient voice surveying many lives the narrator never joins, able to enter any mind but belonging to none."
+      <span class="source">— Middlemarch analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "third-person narrator". Heterodiegetic = <em>narrator outside the story</em> (cf. Day 17's <em>frame narrative</em> — the outer frame is heterodiegetic; cf. Day 32's <em>impersonality</em> — the heterodiegetic voice's claimed neutrality). Distinguish <em>heterodiegetic</em> (outside) from <em>homodiegetic</em> (Word 5, inside). Pair with Day 32's <em>objectivity</em> — the heterodiegetic narrator's pose of impartiality. Connects to Day 52's <em>argument</em> — heterodiegetic omniscience can itself argue a worldview. Use: "the heterodiegetic narrator" to name the external voice.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> heterodiegetic narrator · third-person heterodiegetic · the external voice</p>
+  </div>
+
+  <!-- HOMODIEGETIC vs HETERODIEGETIC distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: homodiegetic vs. heterodiegetic (is the narrator a character?)</h4>
+    <p>These two pin down the single most examined IB question — <em>who is speaking, and are they in the story?</em></p>
+    <p style="margin-top:8px;">
+      <strong>homodiegetic</strong> — <em>Narrator IS a character</em> in the told world; the participant 'I' (Nick in Gatsby; the speaker in a first-person novel).<br>
+      &rarr; Knowledge is partial; stance is personal (Day 32).
+    </p>
+    <p style="margin-top:8px;">
+      <strong>heterodiegetic</strong> — <em>Narrator is NOT a character</em>; the external third-person voice (the omniscient of Middlemarch; the frame-teller).<br>
+      &rarr; Knowledge may be total; pose is impartial (Day 32).
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the narrator <em>belong to the world they tell</em> (homo-) or <em>stand apart from it</em> (hetero-)? Crucially, a heterodiegetic voice can still borrow a character's idiom via <em>free indirect discourse</em> (Word 12) — so the two oppositions (homo/hetero vs. the blended voice) are the hinge of all narration analysis. Confusing them is the most common slip on a first-person set text.
+    </p>
+  </div>
+
+  <!-- Word 7: analepsis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">analepsis</span>
+      <span class="ipa">/əˈnælɪpsɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A retrospective narrative move — a leap to an <em>earlier</em> story-time within the telling. The formal, precise term for Day 17's "flashback".</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an analepsis" · "opening with analepsis" · "analepsis and prolepsis"
+    </div>
+    <p class="example">
+      "In Absalom, Absalom! — Faulkner's analepses fold the Civil War past into the present telling, the retrograde movement becoming the novel's very method of meaning-making."
+      <span class="source">— Absalom, Absalom! analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "flashback". Analepsis = <em>the formal term for a backward time-shift</em> (cf. Day 17's <em>flashback</em> — the same device, named precisely; cf. Day 53's <em>non-linear</em> — analepsis is how non-linearity is achieved). Distinguish <em>analepsis</em> (backward) from <em>prolepsis</em> (Word 8, forward) and <em>anachrony</em> (Word 9, the umbrella). Pair with Day 47's verbs of change — analepsis reorders time. Connects to Day 52's <em>argument</em> — analepsis can expose causal chains. Use: "the analepsis" to name the backward leap.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an analepsis · retrospective analepsis · analepsis and prolepsis</p>
+  </div>
+
+  <!-- Word 8: prolepsis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">prolepsis</span>
+      <span class="ipa">/prəˈlɛpsɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">An anticipatory narrative move — a leap to a <em>later</em> story-time before returning to the present. The formal, precise term for Day 17's "flash-forward".</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a prolepsis" · "opening with prolepsis" · "prolepsis and analepsis"
+    </div>
+    <p class="example">
+      "In Middlemarch — the proleptic glimpse of Dorothea's old age frames the whole novel, the forward leap casting every present event in the shadow of its end."
+      <span class="source">— Middlemarch analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "flashforward". Prolepsis = <em>the formal term for an anticipatory shift</em> (cf. Day 17's <em>flash-forward</em> — same device, named precisely; cf. Day 53's <em>closure</em> — prolepsis pre-figures closure). Distinguish <em>prolepsis</em> (forward) from <em>analepsis</em> (Word 7, backward) and <em>anachrony</em> (Word 9, the umbrella). Pair with Day 50's <em>vista</em> — prolepsis offers a forward vista. Connects to Day 52's <em>argument</em> — prolepsis can foreshadow a thesis. Use: "the prolepsis" to name the forward leap.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a prolepsis · anticipatory prolepsis · prolepsis and analepsis</p>
+  </div>
+
+  <!-- Word 9: anachrony -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">anachrony</span>
+      <span class="ipa">/əˈnækrəni/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The disturbance of chronological order in narration — the general term for any displacement of story-time relative to discourse-time. Analepsis and prolepsis are its two species.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "narrative anachrony" · "anachrony and order" · "the anachronic"
+    </div>
+    <p class="example">
+      "In Slaughterhouse-Five — anachrony is total: Billy is 'unstuck in time,' the discourse-time scrambling story-time into a non-sequence that enacts trauma's refusal to stay linear."
+      <span class="source">— Slaughterhouse-Five analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "out of order". Anachrony = <em>the umbrella term for time-displacement</em> (cf. Day 17's <em>non-linear narrative</em> — anachrony is its mechanism; cf. Day 53's <em>pacing</em> — anachrony reshapes pace). Distinguish <em>anachrony</em> (the general disorder) from <em>analepsis</em> / <em>prolepsis</em> (Words 7–8, its two directions). Pair with Day 46's flux verbs. Connects to Day 52's <em>argument</em> — anachrony can argue that time itself is the subject. Use: "the anachrony" to name the temporal scrambling.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> narrative anachrony · anachrony and order · the anachronic</p>
+  </div>
+
+  <!-- Word 10: verisimilitude -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">verisimilitude</span>
+      <span class="ipa">/ˌvɛrɪsɪˈmɪlɪtjuːd/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The quality of lifelikeness or plausibility in a represented world — the reader's willingness to accept the diegesis as "true to life" (even within fantasy or fable).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the verisimilitude of [world]" · "suspend disbelief for the verisimilitude" · "narrative verisimilitude"
+    </div>
+    <p class="example">
+      "In Atonement — the verisimilitude of the country-house world is so exact that its later dismantling (the novel's famous revelation) lands all the harder, the lifelikeness having lulled us into trust."
+      <span class="source">— Atonement analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "realistic". Verisimilitude = <em>the appearance of truth, not truth itself</em> (cf. Day 8's descriptive precision — verisimilitude is what close description builds; cf. Day 32's <em>objectivity</em> — verisimilitude borrows the look of the objective). Distinguish <em>verisimilitude</em> (plausibility) from <em>realism</em> (a historical movement) and from <em>truth</em>. Pair with Day 50's <em>setting</em> — verisimilitude lives in the scene. Connects to Day 24's — verisimilitude as the ideological construction of "the real". Use: "the verisimilitude" to name lifelikeness as an achieved effect.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the verisimilitude of · narrative verisimilitude · verisimilitude and realism</p>
+  </div>
+
+  <!-- Word 11: defamiliarisation -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">defamiliarisation</span>
+      <span class="ipa">/diːfəˈmɪljəraɪzeɪʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The Formalist device (Russian <em>ostranenie</em>) of presenting the familiar in an unfamiliar way so that perception is renewed — the "making strange" of the everyday.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "defamiliarisation of [the ordinary]" · "the device of defamiliarisation" · "ostranenie"
+    </div>
+    <p class="example">
+      "In Tolstoy's 'The Death of Ivan Ilyich' — defamiliarisation makes death strange again: the banal is rendered newly visible through a dying man's altered, unaccustomed perception."
+      <span class="source">— 'The Death of Ivan Ilyich' analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "making it weird". Defamiliarisation = <em>renewed perception via strangeness</em> (cf. Day 11's descriptive precision — defamiliarisation is what fresh imagery achieves; cf. Day 24's — a Marxist/feminist lens often names the defamiliarised as the suppressed). Distinguish <em>defamiliarisation</em> (perceptual renewal) from mere obscurity and from Day 16's <em>irony</em> (which distances, not estranges). Pair with Day 45's perception verbs. Connects to Day 53's <em>texture</em> — defamiliarisation lives in textual surface. Use: "the defamiliarisation" to name the renewal of the seen.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> defamiliarisation of · the device of · ostranenie / defamiliarisation</p>
+  </div>
+
+  <!-- Word 12: free indirect discourse -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">free indirect discourse</span>
+      <span class="ipa">/friː ˈɪndɪrɛkt ˈdɪskɔːs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A narration mode blending third-person report with a character's idiom, tense, and tone (also "free indirect style") — the voice hovers between the heterodiegetic narrator and the character's own consciousness.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "free indirect discourse" · "the slip into FID" · "free indirect style"
+    </div>
+    <p class="example">
+      "In Jane Eyre — free indirect discourse lets us hear Jane's indignation in the heterodiegetic third person: the narrator's 'she scorned me' becomes suffused with her own inflection, so we read her mind without a quotation mark."
+      <span class="source">— Jane Eyre analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "mixed voice". Free indirect discourse = <em>narrator's third person fused with a character's consciousness</em> (cf. Day 17's <em>stream of consciousness</em> — FID's intimate cousin; cf. Day 32's <em>stance</em> — FID is where the heterodiegetic narrator borrows the character's stance). Distinguish <em>free indirect discourse</em> from <em>direct speech</em> (quoted) and from pure <em>heterodiegetic</em> report (neutral). Pair with Day 51's <em>interiority</em> — FID is interiority rendered in third person. Connects to Day 24's — FID can quietly embed an ideology inside "neutral" narration. Use: "free indirect discourse" to name the blended voice.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> free indirect discourse · the slip into FID · free indirect style</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Narration</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 58 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> diegesis · mimesis · extradiegetic · intradiegetic · homodiegetic · heterodiegetic · analepsis · prolepsis · anachrony · verisimilitude · defamiliarisation · free indirect discourse
+    </div>
+    <ol>
+      <li>"Walton's letters form an ____________ frame: he reports a world he never enters.</li>
+      <li>"Marlow tells his voyage from inside the action — an ____________ narrator.</li>
+      <li>"Nick Carraway is a ____________ narrator: he is a character in the tragedy he relates.</li>
+      <li>"The omniscient voice of Middlemarch is ____________: it belongs to no one in the story.</li>
+      <li>"Faulkner folds the Civil War past into the present — a sustained ____________.</li>
+      <li>"The glimpse of Dorothea's old age before the main action is a ____________.</li>
+      <li>"Slaughterhouse-Five scrambles story-time entirely — total ____________.</li>
+      <li>"The novel's country-house world is so exact we trust it — its ____________.</li>
+      <li>"Tolstoy makes death strange again through ____________ of the banal.</li>
+      <li>"Jane's indignation surfaces in the third person — ____________.</li>
+      <li>"The play enacts events before us rather than reporting them — pure ____________.</li>
+      <li>"The narrator's report of the story-world is the level of ____________.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence naming a text's narration using <strong>at least three</strong> Day 58 terms, and state the <em>effect</em> of that narration.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Told by a [homo/heterodiegetic] narrator from an [extra/intra]diegetic position, the text's [device] makes us read through [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the narratological description to the term and say why.</p>
+    <ol>
+      <li>A narrator stands above the story and never appears in it. → ____________ (extradiegetic / intradiegetic — which, and why?)</li>
+      <li>The telling leaps backward to childhood, then returns. → ____________ (analepsis / prolepsis — which, and why?)</li>
+      <li>Third-person prose suddenly carries a character's own tone without quotes. → ____________ (free indirect discourse / homodiegetic — which, and why?)</li>
+      <li>A text shows a scene as if directly witnessed, narrator withdrawn. → ____________ (mimesis / diegesis — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>diegesis</strong> vs. <strong>mimesis</strong> — show one is told, one shown.</li>
+      <li><strong>extradiegetic</strong> vs. <strong>intradiegetic</strong> — show one is outside, one inside the world.</li>
+      <li><strong>homodiegetic</strong> vs. <strong>heterodiegetic</strong> — show one is a character, one is not.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Narrative &amp; Focalisation Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Name the ratio of diegesis to mimesis first.</strong> Before any plot summary, state whether the text tells or shows — "the novel opens in diegesis then shifts to mimesis for the confrontation." This single move, paired with Day 17's structural terms and Day 53's <em>focalisation</em>, tells the examiner you control narratology, not just paraphrase.
+    </li>
+    <li>
+      <strong>Pin the narrator with the diegetic pair.</strong> Ask: is the narrator <em>extradiegetic</em> (above the world) or <em>intradiegetic</em> (inside it)? A nested frame (Day 17) is simply an extradiegetic level holding an intradiegetic one. Naming the nesting is the precision upgrade on "there's a story within a story."
+    </li>
+    <li>
+      <strong>Settle homo- vs. heterodiegetic before anything else.</strong> Is the narrator a <em>character</em> (homodiegetic 'I') or an <em>outside voice</em> (heterodiegetic third person)? This determines reliability, knowledge, and stance (Day 32). It is the most-examined IB narration question and the most common slip on a first-person set text.
+    </li>
+    <li>
+      <strong>Analepsis / prolepsis / anachrony are your time-tools.</strong> Use <em>analepsis</em> for any backward leap, <em>prolepsis</em> for any forward one, and <em>anachrony</em> as the umbrella when time is scrambled throughout (Slaughterhouse-Five). These are the formal names for Day 17's flashback / flash-forward / non-linear — name them precisely and you elevate the analysis.
+    </li>
+    <li>
+      <strong>verisimilitude and defamiliarisation name effects, not just devices.</strong> verisimilitude = achieved lifelikeness (the look of truth, link to Day 8's precision and Day 32's objectivity); defamiliarisation = renewed perception through strangeness (link to Day 11's imagery and Day 53's texture). Both let you discuss how a text makes its world <em>felt</em> rather than merely stated.
+    </li>
+    <li>
+      <strong>free indirect discourse is where voice and character meet.</strong> It is the hinge between heterodiegetic report and a character's consciousness (Day 51's interiority) — the narrator borrowing the character's stance (Day 32). Catching FID in a set text is a top-band move because it shows the ideology of "neutral" narration (Day 24) made audible. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 59 (Next): Week 9, Day 4 — Technical Terminology: Stylistic &amp; Linguistic Analysis Terms (reasoned default)</strong><br>
+    Day 58 named <em>how a text is told</em> (narrative &amp; focalisation). Day 59 continues the Phase 3 spine with the metalanguage of <em>language close-reading</em> — stylistic &amp; linguistic analysis terms (e.g., cohesion, lexical field, graphology, deixis, register-shift, prosody — exact set pending confirmation). These let you name <em>how the words themselves</em> do the work, the natural companion to Day 22 (Stylistic &amp; Linguistic Analysis), Day 26 (Lexical &amp; Semantic Analysis), and Day 32 (Discourse &amp; Register), and the bridge from Phase 3's technical terminology toward Phase 4's application. <em>(Note: the exact Day 59 topic is a reasoned default continuing the Phase 3 spine; correct the sequence if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 504 words learned (of ~1,300). Week 9 continues — Phase 3 (Technical Terminology) now names not only a text's tropes, moods, sounds, and genre but its narration and perspective. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 9, Day 58<br>
+  504 words learned so far (+12 today) · 796 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
