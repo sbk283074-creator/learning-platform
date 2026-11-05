@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 59</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 59 / 112 — Week 9, Day 4 — Technical Terminology: Stylistic &amp; Linguistic Analysis Terms</div>
+  <div class="date">Thursday, 5 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 9)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">56</div>
+      <div class="dot done">57</div>
+      <div class="dot done">58</div>
+      <div class="dot today">59</div>
+      <div class="dot">60</div>
+      <div class="dot">61</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 56:</strong></td><td><strong>Technical Terminology — Advanced Rhetorical Schemes &amp; Sound Devices (done, Phase 3 opener)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 57:</strong></td><td><strong>Genre &amp; Mode Terminology (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 58:</strong></td><td><strong>Narrative &amp; Focalisation Terminology (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 59:</strong></td><td><strong>Week 9, Day 4 — Stylistic &amp; Linguistic Analysis Terms (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 60:</strong></td><td>Week 9 consolidation &amp; review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 61:</strong></td><td>Week 9 review &amp; assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 26 spaced review<br>(Lexical &amp; Semantic Analysis — denotation, connotation, register…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Stylistic &amp; Linguistic Analysis Terms</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 9 <em>continues</em> Phase 3 — <em>Technical Terminology</em>, the precise metalanguage of literary analysis. Day 56 named the <em>tropes and sounds</em>; Day 57 named a text's <em>kind and voice</em> (genre &amp; mode); Day 58 named <em>how a story is told</em> (narrative &amp; focalisation). Today we drop to the <em>word itself</em> — the stylistic &amp; linguistic analysis toolkit that names <em>how the words do the work</em>: the page (graphology), the ear (prosody), the hidden given (presupposition), the unspoken (implicature), the lexical relations (hyponymy / meronymy / synonymy), the running thread (isotopy), the attitudinal colouring (semantic prosody), the meaning-level binding (lexical cohesion), and the living alternation of codes (code-switching). This is the natural companion to Day 22 (Stylistic &amp; Linguistic Analysis) and Day 26 (Lexical &amp; Semantic Analysis), and the bridge from Phase 3's terminology toward Phase 4's application.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 26 spaced review — the 12 lexical &amp; semantic terms (denotation, connotation, semantic field, lexical set, collocation, register, dialect, jargon, euphemism, idiom, ambiguity, polysemy) &rarr; (2) 12 new stylistic &amp; linguistic analysis terms &rarr; (3) three distinction boxes (hyponymy vs. meronymy; presupposition vs. implicature; graphology vs. prosody) &rarr; (4) practice. The Day 26 review is deliberate: those twelve name the <em>meaning-level</em> toolkit (what words mean and how they cluster), exactly the foundation today's lexical-relation and pragmatic terms build upon — at the ~48-day gap (well past the 30-day mastery window), Day 26 is re-locked just as Phase 3 extends the stylistic grid.
+  </div>
+
+  <!-- ============ DAY 26 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 26 Spaced Review — 12 Lexical &amp; Semantic Analysis Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~48-day spaced pass on the <em>lexical &amp; semantic</em> toolkit from Day 26 — the metalanguage of what words mean and how they mean it. Read each, <strong>recall its precise shade before looking</strong>, then check. These terms name the <em>content</em> that today's stylistic apparatus <em>describes</em>: a <em>semantic field</em> (Day 26) is built from words that share <em>lexical cohesion</em> (today); a shifted <em>register</em> (Day 26) is <em>code-switching</em> made social; a <em>polysemous</em> word (Day 26) is the ancestor of today's <em>semantic prosody</em>. After ~48 days these should be firm, but the spaced pass re-locks them before Phase 3 pushes the stylistic grid further.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">denotation</div>
+      <div class="rdef"><em>The literal, dictionary meaning of a word</em> — its objective referent, independent of the feelings, associations, or ideology it carries.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">connotation</div>
+      <div class="rdef"><em>The secondary, associative meaning</em> a word carries beyond its literal denotation — the cultural, emotional, or ideological charge that rides on top.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">semantic field</div>
+      <div class="rdef"><em>A cluster of words sharing a related concept</em> that recurs through a text, accumulating into a network that signals its preoccupations.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">lexical set</div>
+      <div class="rdef"><em>A tighter group of related words</em> a speaker or text favours — a specific inventory within a semantic field.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">collocation</div>
+      <div class="rdef"><em>The habitual pairing of words</em> that co-occur in a language ("heavy rain") — revealing a text's register and naturalness.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">register</div>
+      <div class="rdef"><em>The level of formality &amp; contextual appropriateness</em> of language — shaped by field, tenor, and mode.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dialect</div>
+      <div class="rdef"><em>A regional or social variety with its own vocabulary, grammar, pronunciation</em> — a marker of identity, place, and community.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">jargon</div>
+      <div class="rdef"><em>The specialized vocabulary of a profession or group</em> — a register marker that includes insiders and excludes outsiders.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">euphemism</div>
+      <div class="rdef"><em>A mild or indirect word for a harsh/taboo one</em> — a polite veil that can soften, obscure, or conceal the truth it names.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">idiom</div>
+      <div class="rdef"><em>A fixed expression whose meaning cannot be deduced from its parts</em> — a community's shared figurative shorthand.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ambiguity</div>
+      <div class="rdef"><em>Two or more possible meanings</em> in a word, phrase, or text — a productive uncertainty the writer may exploit deliberately.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">polysemy</div>
+      <div class="rdef"><em>A single word carrying multiple, related senses</em> branching from one root — meaning that branches rather than fragments.</div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which of these describe a word's <em>meaning-core</em> and which its <em>social shape</em>? <em>denotation, connotation, semantic field, lexical set, collocation, ambiguity, polysemy</em> govern what words mean and how they cluster (the bedrock of Day 59's lexical relations); <em>register, dialect, jargon, euphemism, idiom</em> govern the social and community shape of language. Today you add the apparatus that makes these visible at a finer grain: <em>hyponymy / meronymy / synonymy</em> are the precise relations among Day 26's field and set; <em>semantic prosody</em> is the attitudinal colouring of Day 26's collocation; <em>code-switching</em> is Day 26's register and dialect in motion. Note the kinship with Day 22's <em>cohesion / foregrounding</em> and Day 24's lenses — and if 2–3 terms feel fuzzy, write one line pairing each with today's grid before moving on: "a semantic field is realised through hyponyms" is already a top-band classification clause.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Stylistic &amp; Linguistic Analysis Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "STYLISTIC &amp; LINGUISTIC ANALYSIS TERMS"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of how the words themselves do the work.</strong> A top-band IB commentary does not merely quote — it <em>names the linguistic mechanism</em>. These twelve terms let you specify the <em>visual surface</em> (graphology), the <em>aural contour</em> (prosody), the <em>hidden given</em> (presupposition), the <em>unspoken</em> (implicature), the <em>lexical relations</em> (hyponymy — kind-of; meronymy — part-of; synonymy — near-equivalent), the <em>running semantic thread</em> (isotopy), the <em>attitudinal colouring</em> (semantic prosody), the <em>meaning-level binding</em> (lexical cohesion), and the <em>living alternation of codes</em> (code-switching). Together with Day 22's metalanguage and Day 26's lexical &amp; semantic set, this is the full stylistic toolkit for Paper 1, the IOC, and the non-literary/multimodal strands — the answer to "exactly how does this wording produce this effect?"
+  </p>
+
+  <!-- Word 1: graphology -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">graphology</span>
+      <span class="ipa">/ɡrəˈfɒlədʒi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The study of how a text's visual and typographic features — layout, spacing, punctuation, font, lineation, and the material page itself — carry meaning, not just the words they bear.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the graphology of [the page]" · "a graphological choice" · "visual graphology encodes"
+    </div>
+    <p class="example">
+      "In e.e. cummings' poetry, graphology is meaning: a word broken across the line or a parenthesis sunk into the margin enacts the fragility of the speaking self, so the eye reads the shape before the sense."
+      <span class="source">— e.e. cummings, poetry</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the layout". Graphology = <em>meaning at the level of the PAGE</em> (cf. Day 25's metre / caesura — the sound-rhythm; graphology is their visual twin; cf. Day 53's <em>texture</em> — the visible surface). Distinguish <em>graphology</em> (visual) from <em>prosody</em> (Word 2, aural). Pair with Day 26's <em>register</em> — the visual register of a text. Connects to Day 24's — graphology can be ideological (whose page is centred, whose marginalised). Essential for the non-literary / multimodal strand: never treat layout as decoration. Use: "the graphology" to name how the page itself argues.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the graphology of · graphological choice · visual graphology · graphology and layout · page graphology</p>
+  </div>
+
+  <!-- Word 2: prosody -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">prosody</span>
+      <span class="ipa">/ˈprɒsədi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The patterns of stress, rhythm, intonation, and pitch across a spoken or verse line — how the music of language (beyond individual sounds) shapes emphasis, pace, and feeling.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the prosody of [the line]" · "a shifting prosody" · "prosodic contour"
+    </div>
+    <p class="example">
+      "In a dramatic monologue, a sudden prosodic shift — a dropped pitch or a held stress — can betray the speaker's true feeling against the literal words, the ear catching what the sentence denies."
+      <span class="source">— Dramatic monologue analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the rhythm". Prosody = <em>the whole audible contour</em> (cf. Day 25's <em>metre</em> — the fixed scansion grid; the two differ: metre is counted, prosody is performed; cf. Day 22's <em>intonation</em> — one component of prosody, the word-level pitch). Distinguish <em>prosody</em> (utterance-level music) from <em>graphology</em> (Word 1, page-level shape). Pair with Day 58's <em>free indirect discourse</em> — prosody is how a character's voice is "heard" in third person. Connects to Day 26's <em>register</em> — prosody marks stance in speech. Use: "the prosody" to name the music of the line.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the prosody of · prosodic shift · verse prosody · prosody and metre · spoken prosody</p>
+  </div>
+
+  <!-- GRAPHOLOGY vs PROSODY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: graphology vs. prosody (the two non-verbal surfaces)</h4>
+    <p>Before the finer terms, fix the biggest fork in text analysis — every text has a body you either <em>see</em> or <em>hear</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>graphology</strong> — <em>The VISIBLE page</em>; layout, spacing, lineation, font, punctuation as meaning-bearing.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>prosody</strong> — <em>The AUDIBLE contour</em>; stress, rhythm, pitch, intonation as meaning-bearing.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you reading the <em>shape on the page</em> (graphology) or hearing the <em>music in the voice</em> (prosody)? A poem works both at once; a poster is mostly graphology; a speech is mostly prosody. Naming which surface a writer deploys — "the graphology enacts rupture; the prosody enacts hesitation" — is exactly the kind of dual-modality precision Paper 1 and the multimodal strand reward, and it sits one level above merely describing "the layout" or "the rhythm".
+    </p>
+  </div>
+
+  <!-- Word 3: presupposition -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">presupposition</span>
+      <span class="ipa">/ˌpriːsʌpəˈzɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">What a text or utterance treats as already given or assumed true — the background meaning that must hold for a sentence to make sense (e.g. "he stopped smoking" presupposes he once smoked).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[X] presupposes [Y]" · "a pragmatic presupposition" · "the presupposed world"
+    </div>
+    <p class="example">
+      "In a political speech, 'we must restore order' presupposes that order has been lost — the claim smuggles in its own premise, and the analyst exposes the presupposition the audience was invited to accept unexamined."
+      <span class="source">— Political speech analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "what it assumes". Presupposition = <em>meaning a text ASSUMES as given</em> (cf. Day 22's <em>premise</em> — the stated 'given' a writer argues from; presupposition is the unstated cousin; cf. Day 26's <em>connotation</em> — what a word summons). Distinguish <em>presupposition</em> (assumed) from <em>implicature</em> (Word 4, inferred). Pair with Day 24's <em>ideology</em> — presuppositions encode the world a text naturalises. Connects to Day 32's <em>attribution</em> — who owns the assumed given. Use: "the presupposition" to name the taken-for-granted.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> pragmatic presupposition · X presupposes Y · the presupposed · surface the presupposition · ideological presupposition</p>
+  </div>
+
+  <!-- Word 4: implicature -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">implicature</span>
+      <span class="ipa">/ˈɪmplɪkətʃə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Meaning that is conveyed indirectly — inferred by the reader from context, tone, or the cooperative principles of talk, rather than stated outright by the words themselves (Gricean pragmatics).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a conversational implicature" · "[X] implies [Y] without saying it" · "the implicature of restraint"
+    </div>
+    <p class="example">
+      "In a restrained breakup letter, 'I hope you are well' carries the implicature of finality — what is left unsaid (the end) weighs more than what is written, and the gap is the meaning."
+      <span class="source">— Epistolary / restrained prose analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "what it hints". Implicature = <em>meaning INFERRED, not stated</em> (cf. Day 26's <em>connotation</em> — word-level charge; implicature is utterance-level; cf. Day 23's <em>ellipsis</em> — the structural cousin of what is left out). Distinguish <em>implicature</em> (inferred) from <em>presupposition</em> (Word 3, assumed). Pair with Day 32's <em>stance</em> — implicature often carries the speaker's true attitude. Connects to Day 24's — what is implied can be ideological. Use: "the implicature" to name the unspoken.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> conversational implicature · the implicature of · infer the implicature · implicature and tone · pragmatic implicature</p>
+  </div>
+
+  <!-- PRESUPPOSITION vs IMPLICATURE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: presupposition vs. implicature (the two pragmatic moves)</h4>
+    <p>Both live in meaning beyond the literal words — the key is <em>assumed vs. inferred</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>presupposition</strong> — <em>What is ASSUMED as given</em>; the background that must already be true for the sentence to make sense ("he regrets it" presupposes "it happened").<br>
+      &rarr; The text takes it for granted; you expose it.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>implicature</strong> — <em>What is INFERRED from context</em>; the meaning the reader deduces beyond the words ("some of the work was done" implies "not all").<br>
+      &rarr; The text hints it; you deduce it.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the text <em>treat the meaning as already true</em> (presupposition) or <em>invite you to work it out</em> (implicature)? Confusing them flattens a top-band pragmatic reading — the difference between "the writer smuggles in a premise" and "the writer trusts the reader to read between the lines". Both are the pragmatic companions to Day 26's denotation / connotation and Day 23's ellipsis.
+    </p>
+  </div>
+
+  <!-- Word 5: syntactic parallelism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">syntactic parallelism</span>
+      <span class="ipa">/sɪŋˈtæktɪk ˈpærəlelɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The repetition of grammatical structure across phrases or clauses — "X, Y, and Z" built on the same pattern — used to create rhythm, balance, and rhetorical force.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a parallel clause structure" · "anaphoric parallelism" · "syntactic balance"
+    </div>
+    <p class="example">
+      "In 'I have a dream', syntactic parallelism — a repeated 'I have a dream that…' — builds cumulative, songlike power, each clause a rung in an ascending argument."
+      <span class="source">— MLK, "I Have a Dream"</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the repeated structure". Syntactic parallelism = <em>grammar repeated for effect</em> (cf. Day 15's <em>anaphora</em> — word repeated at clause-start; parallelism is structural, anaphora lexical; cf. Day 19's schemes — asyndeton / polysyndeton are its cousins). Distinguish <em>syntactic parallelism</em> (whole structure mirrored) from mere <em>repetition</em>. Pair with Day 53's <em>cadence / unity</em> — parallelism is how sentences sound as a unit. Connects to Day 22's <em>cohesion</em> — parallel structure is cohesion made visible. Use: "syntactic parallelism" to name repeated grammar.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> syntactic parallelism · parallel structure · rhetorical parallelism · anaphoric parallelism · parallelism and balance</p>
+  </div>
+
+  <!-- Word 6: hyponymy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">hyponymy</span>
+      <span class="ipa">/haɪˈpɒnɪmi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The lexical relation of specificity in which one word is a kind of another — the "rose" is a hyponym of "flower", which is its superordinate.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a hyponym of [X]" · "the superordinate / hyponym relation" · "a hyponymous set"
+    </div>
+    <p class="example">
+      "In a naturalist poem, a catalogue of 'lark, wren, thrush' as hyponyms of 'bird' builds a precise, observed world; the choice of specific hyponyms over the abstract superordinate is the poet's act of attention."
+      <span class="source">— Naturalist poetry analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the specific word". Hyponymy = <em>SPECIFIC is a kind of GENERAL</em> (cf. Day 26's <em>semantic field</em> — hyponyms populate a field; cf. Day 26's <em>lexical set</em> — hyponyms often form a set). Distinguish <em>hyponymy</em> (kind-of) from <em>meronymy</em> (Word 7, part-of). Pair with Day 22's <em>foregrounding</em> — a specific hyponym foregrounds precision over vagueness. Connects to Day 24's — naming the level of abstraction is ideological. Use: "hyponymy" to name the specific/general relation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a hyponym of · hyponymous relation · superordinate and hyponym · hyponymy and field · lexical hyponymy</p>
+  </div>
+
+  <!-- Word 7: meronymy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">meronymy</span>
+      <span class="ipa">/məˈrɒnɪmi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The lexical relation of part to whole — one word names a part of another ("wheel" is a meronym of "car", "verse" of "poem").</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a meronym of [X]" · "part-whole meronymy" · "the meronymic structure"
+    </div>
+    <p class="example">
+      "In a poem that names only the 'hinge' and the 'lintel' of a house, meronymy lets the part stand for the whole — the door's fragments evoke the home that is never directly named."
+      <span class="source">— Fragmentary / synecdochic poetry analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the part". Meronymy = <em>PART of WHOLE</em> (cf. Day 15's <em>metonymy / synecdoche</em> — the figure-level cousins; meronymy is the systematic, dictionary relation beneath them; cf. Day 26's <em>semantic field</em> — meronyms cluster in a field). Distinguish <em>meronymy</em> (part-of) from <em>hyponymy</em> (Word 6, kind-of). Pair with Day 22's <em>foregrounding</em> — naming a part foregrounds a fragment. Connects to Day 53's <em>structure</em> — meronymy is how a whole is built from parts. Use: "meronymy" to name the part/whole relation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a meronym of · part-whole meronymy · meronymic structure · meronymy and synecdoche · lexical meronymy</p>
+  </div>
+
+  <!-- HYPONYMY vs MERONYMY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: hyponymy vs. meronymy (the two lexical relations)</h4>
+    <p>Both name how words relate — the key is <em>kind-of vs. part-of</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>hyponymy</strong> — <em>SPECIFIC is a KIND of GENERAL</em>; "rose" → "flower" → "plant". The relation is one of classification.<br>
+      &rarr; Ask: is X a type of Y?
+    </p>
+    <p style="margin-top:8px;">
+      <strong>meronymy</strong> — <em>PART is a PART of WHOLE</em>; "wheel" → "car", "verse" → "poem". The relation is one of composition.<br>
+      &rarr; Ask: is X a piece of Y?
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: does the word name a <em>sub-type</em> (hyponymy) or a <em>component</em> (meronymy)? Both are the lexical-semantic companions to Day 26's semantic field and lexical set, and both let you analyse a writer's level of precision — a poet who works by hyponyms (specific birds) is doing different work from one who works by meronymy (parts for wholes, i.e. synecdoche). Confusing them is a common slip in a lexical-analysis paragraph.
+    </p>
+  </div>
+
+  <!-- Word 8: isotopy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">isotopy</span>
+      <span class="ipa">/aɪˈsɒtəpi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A continuous thread of related meaning that recurs through a text — a repeated semantic feature (Greimas) that holds a discourse together and reveals its underlying preoccupation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a semantic isotopy of [X]" · "the isotopy runs through" · "a disrupted isotopy"
+    </div>
+    <p class="example">
+      "In a grief poem, an isotopy of water — 'tide', 'rain', 'drowned', 'shore' — runs beneath otherwise separate stanzas, the single semantic thread that binds the text's emotion into coherence."
+      <span class="source">— Elegy / grief poetry analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the running thread". Isotopy = <em>the recurring SEMANTIC THREAD across the whole text</em> (cf. Day 26's <em>semantic field</em> — the cluster at one scale; isotopy is the diachronic thread; cf. Day 26's <em>lexical set</em> — an isotopy is often realised by a set). Distinguish <em>isotopy</em> (the running thread) from a static <em>field</em> (the territory). Pair with Day 15's <em>motif</em> — isotopy is the systematic, lexical cousin of the figure-level motif. Connects to Day 52's <em>theme</em> — an isotopy is how a theme is lexically embodied. Use: "the isotopy" to name the running thread.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> semantic isotopy · an isotopy of · the isotopy runs · disrupted isotopy · isotopy and coherence</p>
+  </div>
+
+  <!-- Word 9: semantic prosody -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">semantic prosody</span>
+      <span class="ipa">/sɪˈmæntɪk ˈprɒsədi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The consistent attitudinal or evaluative colouring a word carries through its habitual collocates — a word's company reveals whether it is used positively, negatively, or neutrally (Sinclair / Louw).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a negative semantic prosody" · "[X] carries a prosody of [Y]" · "collocation-driven prosody"
+    </div>
+    <p class="example">
+      "The verb 'incur' carries a negative semantic prosody — it collocates with 'cost', 'loss', 'wrath' — so when a writer says a character 'incurs sympathy', the odd collocation briefly jars, and the reader notices the manipulation."
+      <span class="source">— Corpus / collocation analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the word's colouring". Semantic prosody = <em>the evaluative charge riding on a word's company</em> (cf. Day 26's <em>collocation</em> — the bare habit of co-occurrence; prosody is the attitude on it; cf. Day 26's <em>connotation</em> — prosody is connotation made corpus-measurable). Distinguish <em>semantic prosody</em> (attitudinal colouring via collocates) from <em>prosody</em> (Word 2, the aural contour — same word, different sense). Pair with Day 32's <em>stance / attribution</em> — prosody exposes subtle bias. Connects to Day 24's — a negative prosody can be ideological. Use: "semantic prosody" to name the evaluative colouring.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> negative semantic prosody · semantic prosody of · a word's prosody · collocation-driven prosody · prosody and bias</p>
+  </div>
+
+  <!-- Word 10: lexical cohesion -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">lexical cohesion</span>
+      <span class="ipa">/ˈleksɪkl kəʊˈhiːʒn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The binding of a text through its vocabulary — repetition, synonymy, antonymy, and collocation that link sentences at the level of meaning (Halliday), distinct from grammatical connectors.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "lexical cohesion via repetition" · "cohesion by synonymy" · "the lexical tie"
+    </div>
+    <p class="example">
+      "In a tightly argued paragraph, lexical cohesion — the same noun reappearing, its synonyms circling it, its antonym defined against it — holds the argument together without a single connective, the meaning doing the linking."
+      <span class="source">— Argumentative prose analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "what holds it together". Lexical cohesion = <em>cohesion achieved through WORDS</em> (cf. Day 22's <em>cohesion</em> — the broad grammatical+lexical stick-together; lexical cohesion is the specifically lexical half; cf. Day 26's <em>semantic field</em> — the field is the source of the ties). Distinguish <em>lexical cohesion</em> (meaning-level links) from grammatical cohesion (connectives). Pair with Day 23's <em>coordination / subordination</em> — the grammar-level alternative. Connects to Day 22's <em>foregrounding</em> — repeated lexis is foregrounding. Use: "lexical cohesion" to name meaning-level binding.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> lexical cohesion · cohesion by repetition · cohesion via synonymy · lexical and grammatical cohesion · lexical tie</p>
+  </div>
+
+  <!-- Word 11: synonymy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">synonymy</span>
+      <span class="ipa">/sɪˈnɒnɪmi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The relation of near-equivalence in meaning between words — and the subtle, never-perfect overlap that lets a writer shift register or precision by choosing one near-match over another.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a near-synonym distinction" · "register-marked synonymy" · "the synonymy of [X and Y]"
+    </div>
+    <p class="example">
+      "In a poem, the slide from 'house' to 'home' to 'dwelling' exploits synonymy — each near-equivalent carries a different charge of warmth or abstraction, and the poet's precision lives in the micro-differences the dictionary calls 'the same'."
+      <span class="source">— Poetic diction analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "why this word". Synonymy = <em>NEAR-equivalence with a difference</em> (cf. Day 26's <em>connotation</em> — the charge that separates near-synonyms; cf. Word 6 <em>hyponymy</em> — a different relation entirely). The pragmatic proof that "no two words mean exactly the same." In IB, the band-7 move is to name why a writer picked THIS near-synonym, not its twin. Pair with Day 26's <em>lexical set</em> — synonyms cluster in a set. Connects to Day 32's <em>formality</em> — synonymy is how register shifts. Use: "synonymy" to name the near-equivalence.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> near-synonym · register-marked synonymy · the synonymy of · synonymy and precision · exploit synonymy</p>
+  </div>
+
+  <!-- Word 12: code-switching -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">code-switching</span>
+      <span class="ipa">/ˈkəʊd swɪtʃɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The alternation between two or more languages or language varieties within a text or utterance — a resource that marks identity, relationship, and contested belonging.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a code-switch between [X and Y]" · "code-switching as resistance" · "bilingual code-switching"
+    </div>
+    <p class="example">
+      "In a postcolonial novel, a character's code-switching between English and their heritage tongue is never 'error' — each switch marks a different self, a different claim to belong, and the friction between codes is the novel's true subject."
+      <span class="source">— Postcolonial / bilingual fiction analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "mixing languages". Code-switching = <em>variety-as-IDENTITY in motion</em> (cf. Day 26's <em>dialect</em> — the variety itself; <em>register</em> — appropriateness; code-switching is the alternation between them; cf. Day 26's <em>jargon</em> — code-switching can be power, not just identity). Distinguish <em>code-switching</em> (alternation) from a static <em>dialect</em>. Pair with Day 32's <em>formality</em> — every switch is a register move. Connects to Day 24's <em>othering / subaltern</em> — whose code is 'standard'? Use: "code-switching" to name the alternation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> code-switch between · bilingual code-switching · code-switching as resistance · code-switching and identity · marked code-switch</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Mechanism</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 59 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> graphology · prosody · presupposition · implicature · syntactic parallelism · hyponymy · meronymy · isotopy · semantic prosody · lexical cohesion · synonymy · code-switching
+    </div>
+    <ol>
+      <li>"The poem's broken line and margin-sunk parenthesis work through ____________ — the page itself carries meaning.</li>
+      <li>"The repeated 'I have a dream that…' is ____________ — grammar mirrored for cumulative force.</li>
+      <li>"'He regrets it' ____________ that 'it' happened — the text takes the past for granted.</li>
+      <li>"A restrained 'I hope you are well' carries the ____________ of finality; what is unsaid outweighs what is written.</li>
+      <li>"'Rose' is a ____________ of 'flower' — a specific kind of the general.</li>
+      <li>"'Wheel' is a ____________ of 'car' — a part named for the whole.</li>
+      <li>"A running thread of water-words — 'tide', 'rain', 'shore' — forms a grieving ____________.</li>
+      <li>"'Incur' carries a negative ____________, collocating with 'loss' and 'cost'.</li>
+      <li>"The paragraph holds together through repeated nouns and their synonyms — pure ____________.</li>
+      <li>"The slide from 'house' to 'home' exploits ____________: near-equivalents with different charge.</li>
+      <li>"A dropped pitch in the monologue is a ____________ shift that betrays the speaker.</li>
+      <li>"The character alternates English and her heritage tongue — ____________ as identity in motion.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence naming a text's language using <strong>at least three</strong> Day 59 terms, and state the <em>effect</em>.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Through [graphology / prosody], a recurring [isotopy / semantic prosody] of X, and [lexical cohesion / code-switching] that [effect], the text…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>A poet breaks words across the line so the shape enacts rupture. → ____________ (graphology / prosody — which, and why?)</li>
+      <li>"He stopped smoking" assumes he once smoked. → ____________ (presupposition / implicature — which, and why?)</li>
+      <li>"Some came" hints "not all" without saying it. → ____________ (presupposition / implicature — which, and why?)</li>
+      <li>A bilingual narrator shifts between two tongues to mark belonging. → ____________ (code-switching / dialect — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>hyponymy</strong> vs. <strong>meronymy</strong> — show one is kind-of, one part-of.</li>
+      <li><strong>presupposition</strong> vs. <strong>implicature</strong> — show one is assumed, one inferred.</li>
+      <li><strong>graphology</strong> vs. <strong>prosody</strong> — show one is the visible page, one the audible contour.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Stylistic &amp; Linguistic Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Treat graphology and prosody as the two non-verbal surfaces.</strong> Before quoting, state whether the text works on the <em>visible page</em> (graphology — lineation, font, layout) or the <em>audible contour</em> (prosody — stress, pitch, rhythm). Naming which surface a writer deploys — paired with Day 25's metre and Day 53's texture — tells the examiner you read a text as a made object, not just a sequence of sentences.
+    </li>
+    <li>
+      <strong>Presupposition and implicature are the two pragmatic moves.</strong> Ask: is the text taking a meaning <em>for granted</em> (presupposition) or <em>hinting</em> it for you to deduce (implicature)? Surface both to expose hidden meaning — this single habit, paired with Day 26's denotation / connotation and Day 23's ellipsis, lifts a paraphrase into a real pragmatic reading.
+    </li>
+    <li>
+      <strong>Hyponymy, meronymy, and synonymy are your lexical-relation toolkit.</strong> Name the <em>specific relation</em>, never just "related words": is X a kind-of Y (hyponymy), a part-of Y (meronymy), or a near-equivalent of Y (synonymy)? This precision, linked to Day 26's semantic field and lexical set, is what separates a band-5 "they use similar words" from a band-7 "the field is realised through a set of bird-hyponyms."
+    </li>
+    <li>
+      <strong>Isotopy and semantic prosody trace meaning across the whole text.</strong> Isotopy is the <em>running thread</em> (cf. Day 15's motif, Day 52's theme); semantic prosody is the <em>attitudinal colouring</em> a word carries via its company (cf. Day 26's collocation, Day 32's stance). Both are macro moves — they show you follow meaning beyond a single line, the skill Paper 1 and the IOC reward most.
+    </li>
+    <li>
+      <strong>Lexical cohesion shows how a text holds without conjunctions.</strong> When meaning — repetition, synonymy, collocation — does the linking instead of "and / but / therefore", name it as lexical cohesion (cf. Day 22's cohesion, Day 23's coordination). This is a reliable differentiator: most candidates see only grammar-level ties; you see the lexical ones too.
+    </li>
+    <li>
+      <strong>Code-switching is identity and power in motion.</strong> Never call it "error" or "mistake" — each switch marks a self, a relationship, or a claim to belong (cf. Day 26's dialect and register, Day 24's othering / subaltern). In postcolonial and bilingual texts especially, code-switching is the novel's true subject, and naming it is a top-band move. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 60 (Next): Week 9, Day 5 — Technical Terminology: Consolidation &amp; Review (0 new words, reasoned default)</strong><br>
+    Day 59 extended the Phase 3 stylistic &amp; linguistic spine (graphology, prosody, presupposition, implicature, hyponymy, meronymy, synonymy, isotopy, semantic prosody, lexical cohesion, code-switching). Day 60 is a <em>consolidation day</em> (0 new words): it regroups all 48 Week 9 technical terms — advanced schemes &amp; sound (Day 56), genre &amp; mode (Day 57), narrative &amp; focalisation (Day 58), and today's stylistic &amp; linguistic set — by <em>function</em>, and gives you the full exam-armour distinction grid across the whole phase. Day 61 then closes the week with the Week 9 review &amp; assessment: a guided mini-analysis of a live passage using the entire toolkit. <em>(Note: the exact Day 60/61 structure is a reasoned default following the established Week 4 / Week 8 consolidation-and-assessment pattern; correct the sequence if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 516 words learned (of ~1,300). Week 9 continues — Phase 3 (Technical Terminology) now names not only a text's tropes, sounds, genres, and narration but the very mechanisms by which its words produce meaning. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 9, Day 59<br>
+  516 words learned so far (+12 today) · 784 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
