@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 60</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Recall Cards (review grid) */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.15s;
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--gold-soft);
+    min-width: 90px;
+    text-align: center;
+    color: transparent;
+    user-select: none;
+  }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.teal {
+    background: linear-gradient(135deg, #2c7a7b 0%, #4fd1c5 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 60 / 112 — Week 9, Day 5 — Technical Terminology: Consolidation &amp; Review</div>
+  <div class="date">Friday, 6 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 9)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">56</div>
+      <div class="dot done">57</div>
+      <div class="dot done">58</div>
+      <div class="dot done">59</div>
+      <div class="dot today">60</div>
+      <div class="dot">61</div>
+      <div class="dot">62</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 56:</strong></td><td><strong>Advanced Rhetorical Schemes &amp; Sound Devices (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 57:</strong></td><td><strong>Genre &amp; Mode Terminology (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 58:</strong></td><td><strong>Narrative &amp; Focalisation Terminology (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 59:</strong></td><td><strong>Stylistic &amp; Linguistic Analysis Terms (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 60 →</strong></td><td><strong>Technical Terminology Consolidation &amp; Review</strong> — all 48 Week 9 technical terms regrouped by function + distinction grid</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 61:</strong></td><td>Week 9 Review &amp; Assessment — apply the full technical toolkit to a live passage</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 62:</strong></td><td>Week 10 begins — Phase 3 continues (next technical strand, TBC)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">All Week 9 terms<br>(Days 56–59)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Consolidation day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">est. 40–55 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 9 is the <em>technical terminology</em> week of Phase 3 — it gives you the precise names for the <em>mechanisms</em> a text uses. Four days, four faces of the same analytical act: <em>rhetorical schemes &amp; sound devices</em> (Day 56), <em>genre &amp; mode</em> (Day 57), <em>narrative &amp; focalisation</em> (Day 58), and <em>stylistic &amp; linguistic analysis</em> (Day 59). Forty-eight technical terms in four sittings is a lot to hold — so today we do <strong>not</strong> learn anything new. We <strong>regroup</strong> all forty-eight by <em>function</em> (what each term lets you NAME in a text), so the words stop living in four separate lists and start living as one interconnected technical toolkit. The spaced-repetition pass <em>is</em> the week itself: this consolidation rehearses all forty-eight at the moment just before they would begin to fade.
+    <br><br>
+    <strong>Today's flow:</strong> (1) four functional recall grids (48 terms, by job not by day) &rarr; (2) twelve distinction pairs — your Week 9 exam armour &rarr; (3) mixed practice &rarr; (4) Day 61 preview. Notice the bridges worth making now: the <em>schemes &amp; sound</em> devices (Day 56) are the <em>musical surface</em> that the <em>stylistic &amp; linguistic</em> terms (Day 59) name in prose; the <em>genre &amp; mode</em> grid (Day 57) tells you <em>what kind</em> of text you are reading; the <em>narrative &amp; focalisation</em> grid (Day 58) tells you <em>who speaks and how time moves</em>. A top-band commentary names a term from each grid in a single paragraph — and the four grids are exactly the four questions every technical analysis must answer: <em>what is the figure, what is the form, who tells it, and how is it built</em>.
+  </div>
+
+  <!-- ============ FUNCTIONAL REGROUPING ============ -->
+  <h2><span class="icon">🔁</span> Week 9 Recall — 48 Terms by Function</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    Read each term and <strong>recall its precise shade before looking</strong>. They are ordered by <em>job</em>, not by day — this interleaving is what turns four lists into one toolkit.
+  </p>
+
+  <h3>① Rhetorical Schemes &amp; Sound Devices (Day 56 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for the shaped surface of language — repetition patterns, syntactic turns, and the phonetic texture a writer builds.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">epizeuxis</div>
+      <div class="rdef"><em>Immediate, adjacent repetition</em> of a word or phrase for sheer emphasis ("words, words, words").</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">diacope</div>
+      <div class="rdef"><em>Repetition of a word with one or more words between</em> ("words… words").</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">polyptoton</div>
+      <div class="rdef"><em>Repetition of a word in different grammatical forms</em> ("teach the teachers").</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">symploce</div>
+      <div class="rdef"><em>Simultaneous repetition at the start AND end</em> of successive clauses.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">anacoluthon</div>
+      <div class="rdef"><em>A sentence that breaks its own grammatical track</em> and reroutes mid-flow.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hypophora</div>
+      <div class="rdef"><em>A question posed and then immediately answered</em> by the speaker.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">aposiopesis</div>
+      <div class="rdef"><em>A sudden breaking-off of speech</em>, trailing into silence for effect.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bathos</div>
+      <div class="rdef"><em>A plunge from the lofty to the trivial</em>; the comic or failed descent.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">cacophony</div>
+      <div class="rdef"><em>Harsh, clashing sound</em> (dissonant consonants) producing unease.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">plosive</div>
+      <div class="rdef"><em>A stop consonant (p, t, k, b, d, g) that bursts</em> — speed, force, violence.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">fricative</div>
+      <div class="rdef"><em>A continuous consonant made by friction</em> (f, s, v, th) — hiss, whisper, restraint.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">homoioteleuton</div>
+      <div class="rdef"><em>Similarity of endings</em> across words or lines — a sonic echo at the close.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">② Genre &amp; Mode Terminology (Day 57 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for what <em>kind</em> of text you are reading — the form, its conventions, and the stance of the speaker.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">tragedy</div>
+      <div class="rdef"><em>A serious form ending in catastrophe</em>, often the hero's fall.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">comedy</div>
+      <div class="rdef"><em>A form organised around social renewal</em>, mistakenness, and resolution.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pastoral</div>
+      <div class="rdef"><em>A mode idealising rural life</em> and the simple shepherd world.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">gothic</div>
+      <div class="rdef"><em>A mode of horror, decay, the sublime</em>, and the uncanny.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bildungsroman</div>
+      <div class="rdef"><em>A novel tracing a protagonist's formation</em> / education.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">elegy</div>
+      <div class="rdef"><em>A poem of mourning</em> for the dead (or a lost state).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ode</div>
+      <div class="rdef"><em>A formal, elevated poem of praise</em> addressed to a subject.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ballad</div>
+      <div class="rdef"><em>A narrative song-poem</em>, often in quatrains with a refrain.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dramatic monologue</div>
+      <div class="rdef"><em>A poem spoken by a single character</em> to a silent listener.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">epic</div>
+      <div class="rdef"><em>A long, heroic narrative</em> on a grand national or mythic scale.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">lyric</div>
+      <div class="rdef"><em>A mode of personal, musical, immediate expression</em> ('I').</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">confessional</div>
+      <div class="rdef"><em>A mode of first-person poetry</em> revealing intimate, often taboo, self.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">③ Narrative &amp; Focalisation Terminology (Day 58 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for who tells the story, from where, and how time moves — the narratological spine beneath every text.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">diegesis</div>
+      <div class="rdef"><em>The narrated world / the story told</em> — the 'what happened'.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">mimesis</div>
+      <div class="rdef"><em>Showing by enactment</em> rather than telling (plotted action).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">extradiegetic</div>
+      <div class="rdef"><em>A narrator outside the story world</em> (a frame-level teller).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">intradiegetic</div>
+      <div class="rdef"><em>A narrator inside the story world</em> (a character who tells).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">homodiegetic</div>
+      <div class="rdef"><em>A narrator who is also a character</em> (telling-self = acting-self).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">heterodiegetic</div>
+      <div class="rdef"><em>A narrator outside the action</em>, not a character (often omniscient).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">analepsis</div>
+      <div class="rdef"><em>A flashback</em>; a backward movement in narrative time.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">prolepsis</div>
+      <div class="rdef"><em>A flash-forward</em>; an anticipatory leap ahead in time.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">anachrony</div>
+      <div class="rdef"><em>Any disruption of chronological order</em> (analepsis / prolepsis broadly).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">verisimilitude</div>
+      <div class="rdef"><em>The appearance of truth / lifelikeness</em> a text cultivates.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">defamiliarisation</div>
+      <div class="rdef"><em>Making the familiar strange</em> to renew perception (ostranenie).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">free indirect discourse</div>
+      <div class="rdef"><em>Blending third-person narration</em> with a character's voice / tone.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">④ Stylistic &amp; Linguistic Analysis (Day 59 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for how a text's words produce meaning — the visible page, the audible contour, and the relations between words.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">graphology</div>
+      <div class="rdef"><em>The visual layout of the page / text</em> (spacing, typography, form).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">prosody</div>
+      <div class="rdef"><em>The audible contour of verse</em> — stress, rhythm, intonation.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">presupposition</div>
+      <div class="rdef"><em>What a text assumes as already given</em> / taken for true.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">implicature</div>
+      <div class="rdef"><em>What a text implies without stating</em> (inferred, not assumed).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">syntactic parallelism</div>
+      <div class="rdef"><em>Repeated sentence structure</em> to bind or balance clauses.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hyponymy</div>
+      <div class="rdef"><em>A 'kind-of' relation</em> (rose is a hyponym of flower).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">meronymy</div>
+      <div class="rdef"><em>A 'part-of' relation</em> (petal is a meronym of flower).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">isotopy</div>
+      <div class="rdef"><em>A repeated semantic thread</em> running through a text.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">semantic prosody</div>
+      <div class="rdef"><em>The habitual positive / negative aura</em> a word carries.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">lexical cohesion</div>
+      <div class="rdef"><em>Meaning links between words</em> that bind a text (repetition, collocation).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">synonymy</div>
+      <div class="rdef"><em>Sameness or near-sameness of meaning</em> across words.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">code-switching</div>
+      <div class="rdef"><em>Alternating between languages / varieties</em> within a text.</div>
+    </div>
+  </div>
+
+  <div class="review-prompt">
+    <strong>Self-assessment:</strong> The four grids answer four different technical questions. <em>① Schemes &amp; Sound</em> = "what is the figure / texture?" <em>② Genre &amp; Mode</em> = "what kind of text is this?" <em>③ Narrative &amp; Focalisation</em> = "who tells it, and how does time move?" <em>④ Stylistic &amp; Linguistic</em> = "how do the words themselves produce meaning?" A strong IOC commentary or Paper 2 paragraph reaches for at least one term from each grid when describing a passage. Today's job is to make all forty-eight retrievable — not as four lists, but as one web. Notice the bridges: <em>plosive</em> / <em>fricative</em> (①) are the phonetic substance that <em>prosody</em> (④) organises; a <em>dramatic monologue</em> (②) is performed by a <em>homodiegetic</em> voice (③); <em>code-switching</em> (④) performs the identity a <em>lyric</em> 'I' (②) struggles to hold.
+  </div>
+
+  <!-- ============ DISTINCTION GRID ============ -->
+  <h2><span class="icon">⚖️</span> The 12 Distinction Pairs (Your Week 9 Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    IB markers reward precise discrimination. These are the pairs most often confused across the four Week 9 grids — know the exact seam between each (three per grid).
+  </p>
+
+  <div class="distinction-box">
+    <h4>① epizeuxis vs. diacope</h4>
+    <p><strong>epizeuxis</strong> — <em>immediate, adjacent repetition</em>; the word repeats with nothing between ("words, words, words").<br>
+    <strong>diacope</strong> — <em>repetition with words between</em>; the echo is spaced ("words… words").<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both repeat for emphasis (①), but epizeuxis is <em>unbroken and breathless</em> while diacope is <em>broken and rhythmically suspended</em>. The seam is adjacency: epizeuxis collapses the gap, diacope exploits it. Name which you mean — the breath is the first reading of the figure.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>② anacoluthon vs. aposiopesis</h4>
+    <p><strong>anacoluthon</strong> — <em>the sentence reroutes mid-flow</em>; it breaks its own grammar but keeps going on a new track.<br>
+    <strong>aposiopesis</strong> — <em>the speech stops dead</em>; it breaks off into silence.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are syntactic breaks (①), but anacoluthon <em>reroutes</em> (the thought swerves) while aposiopesis <em>aborts</em> (the thought is withheld). A character who trails off mid-sentence (aposiopesis) is hiding something; one who changes grammatical direction (anacoluthon) is thinking aloud. The seam is whether the clause resumes or dies.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>③ cacophony vs. euphony</h4>
+    <p><strong>cacophony</strong> — <em>harsh, clashing sound</em>; dissonant consonants that jar the ear (cf. Day 25's smooth sound toolkit).<br>
+    <strong>euphony</strong> — <em>pleasing, harmonious sound</em>; liquid and open vowels that soothe (Day 25).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both name sonic effect (① / Day 25), but cacophony is <em>rupture</em> while euphony is <em>comfort or lure</em>. They are the two poles of sound design — and the examiner rewards naming which a text deploys and why (violence vs. seduction of the ear). Day 56 introduced cacophony as the harsh twin to Day 25's smooth euphony.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>④ genre vs. mode</h4>
+    <p><strong>genre</strong> — <em>a category defined by form and convention</em> (tragedy, epic, ballad — what the text IS).<br>
+    <strong>mode</strong> — <em>a register or stance a text adopts</em> (pastoral, lyric, confessional — how it speaks).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both classify a text (②), but genre is <em>structural and classificatory</em> (a taxonomy of forms) while mode is <em>attitudinal and adoptable</em> (a voice a text can slip into). A poem can be a lyric (mode) within the genre of elegy; the gothic is both a genre and a mode. Naming which tells the examiner whether you are sorting the shelf or describing the voice.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑤ elegy vs. ode</h4>
+    <p><strong>elegy</strong> — <em>a poem of mourning</em>; its emotional gravity is loss and consolation.<br>
+    <strong>ode</strong> — <em>a poem of praise</em>; its emotional gravity is elevation and address.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are lyric-ish poetic forms (②), but elegy moves <em>toward grief</em> while ode moves <em>toward celebration</em>. A text can blur them (an ode to the dead is elegiac), but the dominant affect is the seam: loss vs. praise. Naming it places the poem on the emotional axis the examiner is tracking.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑥ dramatic monologue vs. lyric</h4>
+    <p><strong>dramatic monologue</strong> — <em>a character speaks to a silent listener</em>; the 'I' is a performed persona, not the poet.<br>
+    <strong>lyric</strong> — <em>a personal, musical 'I' of expression</em>; the voice reads as the poet's own.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both centre a speaking 'I' (②), but the dramatic monologue's 'I' is <em>dramatised and addressed outward</em> (Browning's speakers) while the lyric 'I' is <em>expressive and turned inward</em> (the romantic lyric). The seam is whether the 'I' is a character in a scene or the poet's feeling voice — a crucial distinction for irony and reliability.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑦ diegesis vs. mimesis</h4>
+    <p><strong>diegesis</strong> — <em>the story told</em>; narrative that reports events (the 'what happened').<br>
+    <strong>mimesis</strong> — <em>showing by enactment</em>; events staged as if present (the 'what is happening').<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both name how a story is presented (③), but diegesis is <em>told</em> (summary, narration) while mimesis is <em>shown</em> (scene, dialogue, action). Plato's old divide: the epic narrates (diegesis); drama enacts (mimesis). A novel shifts between them — name which a passage uses and you name its distance from the event.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑧ extradiegetic vs. intradiegetic</h4>
+    <p><strong>extradiegetic</strong> — <em>a narrator outside the story world</em>; a frame-level teller above the events.<br>
+    <strong>intradiegetic</strong> — <em>a narrator inside the story world</em>; a character who recounts.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both place the narrator (③), but extradiegetic is <em>above the diegesis</em> (the frame narrator of a frame tale) while intradiegetic is <em>within it</em> (a character recalling). The seam is ontological level: is the teller in the world or above it? This decides how much the narrator can know.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑨ homodiegetic vs. heterodiegetic</h4>
+    <p><strong>homodiegetic</strong> — <em>the narrator is also a character</em>; the telling-self is the acting-self (first-person 'I').<br>
+    <strong>heterodiegetic</strong> — <em>the narrator is outside the action</em>; not a character (third-person, often omniscient).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both distinguish narrator from story (③), but homodiegetic <em>fuses teller and actor</em> (limited, biased, possibly unreliable) while heterodiegetic <em>separates them</em> (potentially full knowledge). The seam is participation: is the voice inside the events or watching them? This is the backbone of any focalisation argument.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑩ hyponymy vs. meronymy</h4>
+    <p><strong>hyponymy</strong> — <em>a 'kind-of' relation</em>; the specific is a type of the general (rose → flower).<br>
+    <strong>meronymy</strong> — <em>a 'part-of' relation</em>; the piece is a component of the whole (petal → flower).<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are lexical relations (④), but hyponymy is <em>type</em> (taxonomy, is-a) while meronymy is <em>part</em> (composition, has-a). A rose is a hyponym of flower; a petal is a meronym of flower. Confusing them misreads a text's conceptual structure — is it sorting kinds or assembling parts?</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑪ presupposition vs. implicature</h4>
+    <p><strong>presupposition</strong> — <em>what a text assumes as already given</em>; it stays true even if the sentence is negated.<br>
+    <strong>implicature</strong> — <em>what a text implies without stating</em>; inferred from context and cancellable.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are meaning beyond the literal (④), but presupposition is <em>assumed and backgrounded</em> (the floor a sentence stands on) while implicature is <em>conveyed and inferred</em> (the meaning carried between words). "He stopped smoking" presupposes he smoked; "Some of the students passed" implicates not all did. The seam is assumed-truth vs. inferred-meaning — core to pragmatic reading.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑫ graphology vs. prosody</h4>
+    <p><strong>graphology</strong> — <em>the visible layout of the page</em>; spacing, typography, line-breaks, visual form.<br>
+    <strong>prosody</strong> — <em>the audible contour of verse</em>; stress, rhythm, intonation, the heard beat.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both describe the material text (④), but graphology is <em>seen</em> (the eye's page) while prosody is <em>heard</em> (the ear's line). A concrete poem works through graphology; a metrical poem through prosody. Name both and you describe a text at its two material scales — the page and the voice.</span></p>
+  </div>
+
+  <!-- ============ PRACTICE EXERCISES ============ -->
+  <h2><span class="icon">✏️</span> Practice Exercises</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Name the Term</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Identify the single best Week 9 term for each extract. Use the functional grids above.</p>
+    <div class="word-bank">
+      <strong>Pool:</strong> epizeuxis · diacope · polyptoton · symploce · anacoluthon · hypophora · aposiopesis · bathos · cacophony · plosive · fricative · homoioteleuton · tragedy · comedy · pastoral · gothic · bildungsroman · elegy · ode · ballad · dramatic monologue · epic · lyric · confessional · diegesis · mimesis · extradiegetic · intradiegetic · homodiegetic · heterodiegetic · analepsis · prolepsis · anachrony · verisimilitude · defamiliarisation · free indirect discourse · graphology · prosody · presupposition · implicature · syntactic parallelism · hyponymy · meronymy · isotopy · semantic prosody · lexical cohesion · synonymy · code-switching
+    </div>
+    <ol>
+      <li>"The ____________ of the verse — its iambic regularity and falling intonation — makes the lament almost sung." &rarr; <span class="blank">________</span></li>
+      <li>"His 'Never — never — never' is ____________, the word hammering itself into certainty." &rarr; <span class="blank">________</span></li>
+      <li>"The novel is a ____________, charting the protagonist's education from provincial boy to disillusioned man." &rarr; <span class="blank">________</span></li>
+      <li>"The ____________ narrator stands above the action, knowing the fates of all before the first page turns." &rarr; <span class="blank">________</span></li>
+      <li>"The repeated 'p' and 't' ____________ consonants give the battle scene its staccato violence." &rarr; <span class="blank">________</span></li>
+      <li>"By saying 'Some guests had arrived', she conveyed the ____________ that not all had — without stating it." &rarr; <span class="blank">________</span></li>
+      <li>"A ____________ of the war — a frame narrator tells of a soldier who tells of the trench — doubles the distance from the event." &rarr; <span class="blank">________</span></li>
+      <li>"The ____________ layout — words scattered, broken lines, silence as white space — IS the poem's meaning." &rarr; <span class="blank">________</span></li>
+      <li>"A sudden ____________ withholds the name, the sentence dying as the threat lands." &rarr; <span class="blank">________</span></li>
+      <li>"'Rose' is a ____________ of 'flower', whereas 'petal' is a ____________ of it." &rarr; <span class="blank">________</span> vs. <span class="blank">________</span></li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 2: Mini Technical-Analysis Paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE analytical paragraph (6–8 sentences) describing a passage using <strong>at least three</strong> Week 9 terms drawn from <strong>at least two</strong> different grids, and name the <em>effect</em> on our reading.</p>
+    <div class="usage-box" style="margin-bottom:14px;">
+      <span class="label">Starter</span>
+      "The text's [term: scheme/sound] of [device] on the line is carried by a [term: stylistic] of [feature], while the [term: narrative] of the speaker is revealed through [focalisation term] — and the [term: genre] this builds forces us to read the passage as ____________ [effect]…"
+    </div>
+    <ol>
+      <li><strong>Your analysis:</strong> (deploy ≥3 terms across ≥2 grids — e.g. cacophony + prosody + homodiegetic; or elegy + aposiopesis + implicature)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 3: Right Term for the Scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise term and say why.</p>
+    <ol>
+      <li>A poem of mourning for a dead friend, measured and solemn. → ____________ (affective form)</li>
+      <li>A narrator who is also a character in the story, limited and possibly biased. → ____________ (teller = actor)</li>
+      <li>Repeated sentence structure binding a political slogan's clauses. → ____________ (syntactic repetition)</li>
+      <li>A text that shows events as if present rather than reporting them. → ____________ (shown vs. told)</li>
+      <li>What a sentence assumes as already true, surviving even its negation. → ____________ (backgrounded assumption)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 4: Distinguish &amp; Defend</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">In 1–2 sentences each, explain the seam between the pair and give a literary / essay example.</p>
+    <ol>
+      <li><strong>diegesis</strong> vs. <strong>mimesis</strong> — told or shown?</li>
+      <li><strong>hyponymy</strong> vs. <strong>meronymy</strong> — kind-of or part-of?</li>
+      <li><strong>presupposition</strong> vs. <strong>implicature</strong> — assumed-truth or inferred-meaning?</li>
+    </ol>
+  </div>
+
+  <!-- ============ BUILDING YOUR TOOLKIT ============ -->
+  <h2><span class="icon">🎯</span> Building Your Week 9 Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Week 9 completes the technical-terminology spine of Phase 3.</strong> Days 56–59 gave you four families — rhetorical schemes &amp; sound, genre &amp; mode, narrative &amp; focalisation, and stylistic &amp; linguistic analysis. Together with the metalanguage of Week 4 (Days 22–26) and the critical lenses of Day 24, you can now name not just what a text does but the <em>mechanism</em> by which it does it. This is the full technical palette of IB analysis.
+    </li>
+    <li>
+      <strong>Schemes &amp; Sound (Day 56) + Stylistic &amp; Linguistic (Day 59) = the surface and its analysis.</strong> A <em>cacophony</em> or <em>plosive</em> (①) is the material the <em>prosody</em> and <em>graphology</em> (④) describe; a <em>polyptoton</em> (①) is a <em>syntactic parallelism</em> (④) with a twist. Pair a sound device with its analytic term and you move from "I like the rhythm" to "the trochaic opening performs the forge's hammer-stroke" (cf. Day 25).
+    </li>
+    <li>
+      <strong>Genre &amp; Mode (Day 57) = what kind of text it is.</strong> A <em>tragedy</em> or <em>elegy</em> sets the affective contract; a <em>dramatic monologue</em> or <em>lyric</em> sets the stance of the 'I'. Name the genre before you analyse the passage — the form predicts the moves the text will make, and the examiner rewards a candidate who reads with the form in view.
+    </li>
+    <li>
+      <strong>Narrative &amp; Focalisation (Day 58) = who tells it and how time moves.</strong> <em>Homodiegetic</em> vs. <em>heterodiegetic</em> decides what the voice can know; <em>analepsis</em> / <em>prolepsis</em> / <em>anachrony</em> decide where the story sits in time; <em>free indirect discourse</em> is the hinge between narration and voice. This is the narratological spine beneath every text — and the ground for any reliability or perspective argument (cf. Day 17).
+    </li>
+    <li>
+      <strong>The twelve distinction pairs are where marks are won or lost.</strong> Saying "it's a kind of flower" caps you low; saying "rose is a <em>hyponym</em> of flower, whereas petal is a <em>meronym</em> — the text sorts kinds, not assembles parts" earns the top band by naming the precise seam. Precision of discrimination is the IB differentiator — keep the pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>This is the "lock it in" day — then assess, then advance.</strong> Week 9's building blocks are now complete: scheme, genre, narration, analysis. Day 61 is the week's <em>assessment day</em> (0 new terms): a flash-recall of all 48 Week 9 terms + a guided mini-analysis of a live passage using the whole technical toolkit, with a self-marking rubric. After that, Week 10 opens the next Phase 3 strand, where these terms become the language you use to dissect unseen texts. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 61 (Next): Week 9, Day 6 — Technical Terminology: Review &amp; Assessment (0 new words)</strong><br>
+    With Day 60 you complete the Week 9 consolidation. Day 61 is the week's <em>assessment day</em> (0 new terms): a flash-recall of all 48 Week 9 technical terms (self-test grids, no peeking) + a guided mini-analysis of a live literary passage using the whole toolkit, with a four-criterion self-marking rubric (Identify / Distinguish / Four-grid balance / Integrate, 1–3 / 4–6 / 7–9) and a distinction quick-ref. Week 9 then closes — and the programme's technical-terminology power phase is complete, ready to carry into the next Phase 3 strand.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 516 words learned (of ~1,300). Phase 3 — Technical Terminology — now names not only a text's tropes, sounds, genres, and narration but the very mechanisms by which its words produce meaning. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 9, Day 60<br>
+  516 words learned so far (+0 today) · 784 to go · Technical Terminology consolidation 🔀
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
