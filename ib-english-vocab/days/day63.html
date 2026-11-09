@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 63</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 63 / 112 — Week 10, Day 2 — Technical Terminology: Reception, Influence &amp; the Literary Canon</div>
+  <div class="date">Monday, 9 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 10)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">62</div>
+      <div class="dot today">63</div>
+      <div class="dot">64</div>
+      <div class="dot">65</div>
+      <div class="dot">66</div>
+      <div class="dot">67</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 62:</strong></td><td>Week 10, Day 1 — Technical Terminology: Intertextuality, Allusion &amp; Appropriation (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 63:</strong></td><td><strong>Week 10, Day 2 — Technical Terminology: Reception, Influence &amp; the Literary Canon (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 64:</strong></td><td>Week 10, Day 3 — Technical Terminology: Critical Schools &amp; Theoretical Frameworks (reasoned default, TBC)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 65:</strong></td><td>Week 10, Day 4 — Technical Terminology (reasoned default, TBC)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 66:</strong></td><td>Week 10, Day 5 — Technical Terminology: Consolidation &amp; Review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 67:</strong></td><td>Week 10, Day 6 — Technical Terminology: Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 30 spaced review<br>(Comparative &amp; Multi-text — parallelism, antithesis, concession…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Reception, Influence &amp; the Literary Canon</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 10 <em>continues</em> Phase 3 — <em>Technical Terminology</em>. Day 56–59 named the schemes/sound, genre/mode, narrative/focalisation, and the stylistic-linguistic apparatus; Day 60–61 consolidated and assessed them; Day 62 opened Week 10 with the relational vocabulary of <em>how texts talk to texts</em> (intertextuality, allusion, appropriation, and the rest). Today we turn to the <em>critical</em> vocabulary of reading a text's place in tradition — <em>Reception, Influence &amp; the Literary Canon</em> — the language for how meaning is negotiated between a work, its precursors, its readers, and the passing of time. This sits directly beside Day 62's intertextual grid and Day 30's comparative toolkit, and it is the bridge toward Phase 4's argumentative essays.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 30 spaced review — the 12 comparative &amp; multi-text terms (parallelism, antithesis, concession, synthesis, counterpoint, intertextuality, correspondence, equivalence, symmetry, divergence, convergence, foil) &rarr; (2) 12 new reception/canon terms &rarr; (3) three distinction boxes (reception vs. influence; canon vs. canonisation; implied reader vs. interpretive community) &rarr; (4) practice. The Day 30 review is deliberate: those twelve name <em>how two texts relate</em> — the exact foundation for today's question of how a text relates to its whole tradition and its readers across time — and at the ~33-day gap it sits just past the 30-day mastery window, so a pass re-locks it before Phase 3 extends the grid.
+  </div>
+
+  <!-- ============ DAY 30 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 30 Spaced Review — 12 Comparative &amp; Multi-text Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~33-day spaced pass on the <em>comparative &amp; multi-text vocabulary</em> from Day 30 (Week 5, Day 2). Read each, <strong>recall its precise shade before looking</strong>, then check. These terms are how you hold two texts in one reading — and today's reception/canon vocabulary is the same relational logic extended from <em>text-to-text</em> to <em>text-to-tradition-and-reader</em>. After a month these should be firm, but the spaced pass re-locks them before Phase 3 pushes the grid further.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">parallelism</div>
+      <div class="rdef"><em>The repetition of similar syntactic structure across clauses, setting comparable items side by side so the reader reads them as one system of meaning.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">antithesis</div>
+      <div class="rdef"><em>The juxtaposition of sharply contrasting ideas in balanced, often parallel, structure — opposition made visible and measurable.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">concession</div>
+      <div class="rdef"><em>The grammatical structure ("although / while / even though") that yields a point before resuming one's own — the sentence-level form of the move "concede".</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">synthesis</div>
+      <div class="rdef"><em>The fused reading that emerges from holding two texts together — a single argument neither text alone supports.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">counterpoint</div>
+      <div class="rdef"><em>A contrasting element set against another so that each is clarified by their opposition — comparison achieved through deliberate contrast.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">intertextuality</div>
+      <div class="rdef"><em>The network of relations a text has to other texts; meaning made across texts rather than within one.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">correspondence</div>
+      <div class="rdef"><em>A recognisable match between features of two texts that licenses a comparative claim.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">equivalence</div>
+      <div class="rdef"><em>The structural or semantic equality that lets two items be compared on the same footing.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">symmetry</div>
+      <div class="rdef"><em>Balanced correspondence between elements across two texts or within one, so that parts mirror or answer one another.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">divergence</div>
+      <div class="rdef"><em>The point at which two texts or strands move apart; difference made productive rather than merely noted.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">convergence</div>
+      <div class="rdef"><em>The point at which two texts or strands meet; agreement made productive.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">foil</div>
+      <div class="rdef"><em>A character, detail, or text that, by contrast, throws another into relief — the comparative device at the level of figures.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which two are the <em>balanced structures</em> (parallelism aligns, antithesis opposes) and which two are the <em>comparative directions</em> (divergence parts, convergence meets)? <em>synthesis</em> fuses, <em>counterpoint</em> contrasts, <em>foil</em> throws into relief, <em>equivalence</em> makes the comparison fair, <em>correspondence</em> is the observable match, <em>intertextuality</em> is the whole relation, <em>concession</em> yields before resuming. Today you add the <em>tradition-level</em> relations: a text's <em>reception</em> by readers over time, its <em>influence</em> on later writers, and its place in the <em>canon</em> — the same comparative logic Day 30 taught, now aimed at the whole literary field. If 2–3 feel fuzzy, write one line pairing each with today's grid before moving on: "divergence between two texts is the micro-version of a contested canon" is already a top-band move.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Reception, Influence &amp; Literary Canon Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "RECEPTION, INFLUENCE &amp; THE LITERARY CANON"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of a text's life in the world.</strong> A top-band IB commentary does not only describe what a text <em>does</em> on the page — it locates the text in time: how it was received, what it influenced, and whether it entered the <em>canon</em>. These twelve terms let you specify a <em>reception</em> (the audience's shifting response), an <em>influence</em> (one writer shaping another), a <em>legacy</em> (the enduring afterlife), a <em>reader-response</em> approach, the <em>implied reader</em> a text constructs, the <em>interpretive community</em> that reads it, the <em>hermeneutics</em> of interpretation, the <em>zeitgeist</em> it captures, the <em>cultural capital</em> it confers, and the <em>horizon of expectations</em> that shaped its welcome. Together with Day 30's comparative toolkit and Day 62's intertextual grid, this is the full apparatus for reading a work against its tradition — the answer to "exactly how does this text live, and who decides it matters?"
+  </p>
+
+  <!-- Word 1: reception -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">reception</span>
+      <span class="ipa">/rɪˈsɛpʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The way a text is received, interpreted, and valued by readers, critics, and culture over time — the field studied by Reception Theory (Jauss, Iser), which holds that meaning is completed in the act of reading, not fixed in the author's intent.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the poem's initial reception was hostile" · "a reception study of [X]" · "shifting reception across centuries"
+    </div>
+    <p class="example">
+      "When Carol Ann Duffy's The World's Wife first appeared, its feminist reception was immediate — reviewers read the rewriting of myth as a deliberate correction of the male canon, a meaning the poems only acquired in dialogue with their audience."
+      <span class="source">— Carol Ann Duffy, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "how people took it". Reception = the <em>historical / audience response over time</em> (cf. Word 6 <em>reader-response</em> — the theory centring the reader; reception is the field/event, reader-response the approach). Distinguish <em>reception</em> (audience-side, over time) from <em>influence</em> (Word 4 — writer-side, one author shaping another). Pair with Day 62's <em>intertextuality</em> — reception is meaning made between text and reader across time. Connects to Day 24's lenses — feminist/Marxist readings are themselves a kind of reception. Use "reception" to name how a text's meaning shifts with its readers.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the poem's reception · initial reception · critical reception · shifting reception · a reception study</p>
+  </div>
+
+  <!-- Word 2: canon -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">canon</span>
+      <span class="ipa">/ˈkænən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The accepted body of works judged central, authoritative, and worth studying within a literature or tradition — a culturally negotiated list that changes as values change.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the Western canon" · "canon of English literature" · "marginalised from the canon"
+    </div>
+    <p class="example">
+      "The World's Wife talks back to the canon — Duffy rewrites the mythical women (Mrs Midas, Eurydice, Medusa) whom the canonical tradition had spoken for but never let speak."
+      <span class="source">— Carol Ann Duffy, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the important books". Canon = the <em>authorised list</em> (cf. Word 3 <em>canonisation</em> — the process of entering it; Word 11 <em>cultural capital</em> — the canon as status-bearing). Distinguish <em>canon</em> (the body) from <em>canonisation</em> (the process). Pair with Day 62's <em>appropriation</em> — a marginalised text appropriating a canonical one is a canon-debate in action. Connects to Day 24's feminist/postcolonial lenses — they ask who the canon excludes. Use "the canon" to name the tradition a text joins or resists.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the Western canon · the literary canon · within the canon · the canon of · challenge the canon</p>
+  </div>
+
+  <!-- CANON vs CANONISATION distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: canon vs. canonisation (the body vs. the process)</h4>
+    <p>Both name the tradition's authority — the key is <em>result vs. becoming</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>canon</strong> — <em>THE BODY ITSELF</em>; the settled list of works judged essential and taught.<br>
+      &rarr; "Shakespeare sits in the canon" — a state, held.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>canonisation</strong> — <em>THE PROCESS of admission</em>; how a work gets there, and who confers the status.<br>
+      &rarr; "Duffy's canonisation is still contested" — an event, unfolding.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you naming the <em>list</em> (canon) or the <em>act of entering it</em> (canonisation)? Confusing them flattens a top-band canon-debate — a text can be <em>outside</em> the canon yet the subject of fierce <em>canonisation</em> struggles (exactly Duffy's situation). Both sit beside Day 24's lenses and Day 62's appropriation; name which, and your reading of literary authority sharpens immediately.
+    </p>
+  </div>
+
+  <!-- Word 3: canonisation -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">canonisation</span>
+      <span class="ipa">/kənɒnaɪˈzeɪʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The process by which a work or author is admitted to the canon — granted enduring status as essential, taught, and authoritative (also spelled <em>canonization</em>).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[X]'s canonisation" · "the canonisation of [author]" · "a site of canonisation"
+    </div>
+    <p class="example">
+      "Shakespeare's canonisation turned a working playwright into the measure against which every later English writer (including Duffy) is read — canonisation is what makes 'influence' possible."
+      <span class="source">— Shakespeare reception history</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it became a classic". Canonisation = the <em>admission-process</em> (cf. Word 2 <em>canon</em> — the body it enters). Distinguish <em>canonisation</em> (process) from <em>canon</em> (result). Pair with Word 10 <em>zeitgeist</em> — a work is canonised when it captures its era's values, or later eras re-read it as doing so. Connects to Word 11 <em>cultural capital</em> — canonisation converts a text into cultural capital. Use "canonisation" to name how status is conferred, not merely held.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the canonisation of · gradual canonisation · a process of canonisation · secure canonisation · contest canonisation</p>
+  </div>
+
+  <!-- Word 4: influence -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">influence</span>
+      <span class="ipa">/ˈɪnfluəns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The effect one writer, text, or movement exerts on another's later work — a line of literary descent traced through style, theme, or form.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[X] influenced [Y]" · "under the influence of [Z]" · "a lasting influence"
+    </div>
+    <p class="example">
+      "Duffy writes under the influence of both the Greek myth-tellers and the 20th-century confessional poets; influence is the quiet inheritance a new voice answers, resists, or extends."
+      <span class="source">— intertextual reading</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it was inspired by". Influence = the <em>writer-to-writer effect</em> (cf. Word 1 <em>reception</em> — audience-side; Word 5 <em>legacy</em> — the enduring afterlife). Distinguish <em>influence</em> (a living writer shaped by a precursor) from <em>reception</em> (how audiences received a text). Pair with Day 62's <em>intertextuality / allusion</em> — influence is the causal story behind an intertextual echo. Connects to Word 9 <em>hermeneutics</em> — influence is one thread in interpreting a text's sources. Use "influence" to name literary descent.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> under the influence of · a lasting influence · exert an influence · literary influence · the influence of</p>
+  </div>
+
+  <!-- RECEPTION vs INFLUENCE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: reception vs. influence (audience over time vs. writer-to-writer)</h4>
+    <p>Both describe a text's relations beyond itself — the key is <em>direction and agent</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>reception</strong> — <em>AUDIENCE-SIDE, OVER TIME</em>; how readers/critics received and valued the text as it aged.<br>
+      &rarr; "Its reception in 1990 was hostile; now it is praised."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>influence</strong> — <em>WRITER-TO-WRITER</em>; how one author's work shaped a later author's writing.<br>
+      &rarr; "Duffy writes under the influence of Ovid."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the relation pointing <em>from readers to the text across time</em> (reception) or <em>from an earlier writer to a later one</em> (influence)? Confusing them misreads the agent of change — a text's cold reception is not the same as its weak influence, and a much-influential text may have had a hostile reception (cf. the Brontës). Both sit beside Day 62's intertextuality and Day 30's divergence; name which, and your reading of a tradition gains precision.
+    </p>
+  </div>
+
+  <!-- Word 5: legacy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">legacy</span>
+      <span class="ipa">/ˈlɛɡəsi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The enduring impact and afterlife a writer or text leaves for later literature and culture — what survives and keeps working after the original moment.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "[X]'s legacy" · "a contested legacy" · "the legacy of [movement]"
+    </div>
+    <p class="example">
+      "The legacy of the confessional poets is visible wherever a later writer turns private pain into public form — legacy is influence that has become a method."
+      <span class="source">— poetic inheritance</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "what they left behind". Legacy = the <em>long afterlife</em> (cf. Word 4 <em>influence</em> — the immediate shaping; legacy is what persists). Distinguish <em>legacy</em> (enduring impact) from <em>influence</em> (the act of shaping). Pair with Day 62's <em>palimpsest</em> — a legacy is the layer later texts are written over. Connects to Word 2 <em>canon</em> — only some legacies get canonised. Use "legacy" to name what outlasts the author.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a lasting legacy · the legacy of · contested legacy · cultural legacy · inherit the legacy</p>
+  </div>
+
+  <!-- Word 6: reader-response -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">reader-response</span>
+      <span class="ipa">/ˈriːdə rɪˈspɒns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The critical approach that centres the reader's role in producing meaning — holding that a text is completed only in the act of reading, not fixed by authorial intent.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a reader-response reading" · "reader-response theory" · "from a reader-response view"
+    </div>
+    <p class="example">
+      "A reader-response account of 'Mrs Midas' asks not 'what did Duffy mean?' but 'what does this wife's voice do to the reader who already knows the myth?' — meaning is co-made."
+      <span class="source">— Carol Ann Duffy, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "how the reader feels". Reader-response = the <em>theory centring the reader</em> (cf. Word 1 <em>reception</em> — the historical field; reader-response is the approach that studies it; cf. Word 7 <em>implied reader</em> — the construct the theory posits). Distinguish <em>reader-response</em> (a critical school) from a close/authorial reading (which centres the text or author). Pair with Day 24's lenses — reader-response is one lens among them. Connects to Word 8 <em>interpretive community</em> — readers read within communities. Use "reader-response" to name a meaning-making approach.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> reader-response theory · a reader-response reading · reader-response criticism · from a reader-response · reader-response approach</p>
+  </div>
+
+  <!-- Word 7: implied reader -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">implied reader</span>
+      <span class="ipa">/ɪmˈplaɪd ˈriːdə/</span>
+      <span class="pos">noun (phrase)</span>
+    </div>
+    <p class="definition">The idealised audience a text constructs and addresses — the competencies, beliefs, and positioned viewpoint the work assumes in the reader it writes for.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the implied reader of [X]" · "addresses its implied reader" · "the implied reader is positioned to…"
+    </div>
+    <p class="example">
+      "Duffy's 'Mrs Midas' constructs an implied reader who already knows Ovid — the poem only works if you are that reader, complicit in the myth it overturns."
+      <span class="source">— Carol Ann Duffy, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the audience it expects". Implied reader = the <em>textual construct</em> (cf. Word 8 <em>interpretive community</em> — the real social group; Word 6 <em>reader-response</em> — the theory that makes the construct matter). Distinguish <em>implied reader</em> (built into the text) from <em>interpretive community</em> (actual readers' shared strategies). Pair with Day 26's <em>register</em> — the implied reader is summoned by register and tone. Connects to Day 58's <em>focalisation</em> — both position a perceiver. Use "implied reader" to name the audience the text builds.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the implied reader · addresses its implied reader · construct an implied reader · position the implied reader · the implied reader of</p>
+  </div>
+
+  <!-- IMPLIED READER vs INTERPRETIVE COMMUNITY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: implied reader vs. interpretive community (built-in vs. real)</h4>
+    <p>Both name "the reader" — the key is <em>where they live</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>implied reader</strong> — <em>INSIDE THE TEXT</em>; the ideal audience the work constructs and assumes (a feature of the text itself).<br>
+      &rarr; "The poem builds an implied reader who knows Ovid."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>interpretive community</strong> — <em>OUTSIDE, IN THE WORLD</em>; the actual social group of readers who share interpretive strategies (Fish).<br>
+      &rarr; "Feminist reviewers form one interpretive community."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: is the reader a <em>construct the text makes</em> (implied reader) or a <em>real group of people who read alike</em> (interpretive community)? Confusing them collapses the text/world boundary that reader-response theory depends on — the implied reader is what the author offers; the interpretive community is who actually shows up. Both sit beside Word 6 <em>reader-response</em> and Day 24's lenses; name which, and your account of meaning-making is exact.
+    </p>
+  </div>
+
+  <!-- Word 8: interpretive community -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">interpretive community</span>
+      <span class="ipa">/ɪnˈtɜːprətɪv kəˈmjuːnəti/</span>
+      <span class="pos">noun (phrase)</span>
+    </div>
+    <p class="definition">The social group of readers who share interpretive strategies and assumptions, and therefore tend to produce similar readings — meaning is negotiated within such communities (Fish).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an interpretive community" · "within [X]'s interpretive community" · "competing interpretive communities"
+    </div>
+    <p class="example">
+      "The first reviewers of The World's Wife formed one interpretive community (feminist, amused, knowing); a classroom of new readers forms another — and their readings of the same poem diverge because their strategies differ."
+      <span class="source">— reader-response theory (Fish)</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "people who read it that way". Interpretive community = the <em>real reader-group</em> (cf. Word 7 <em>implied reader</em> — the text's built-in audience; Word 6 <em>reader-response</em> — the theory). Distinguish <em>interpretive community</em> (actual readers) from <em>implied reader</em> (the textual construct). Pair with Word 1 <em>reception</em> — a community's reception is what fixes a text's reputation. Connects to Day 24's lenses — feminist/Marxist readings are interpretive communities. Use "interpretive community" to name who is doing the reading.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an interpretive community · competing interpretive communities · within an interpretive community · interpretive communities of · form an interpretive community</p>
+  </div>
+
+  <!-- Word 9: hermeneutics -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">hermeneutics</span>
+      <span class="ipa">/ˌhɜːməˈnjuːtɪks/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The theory and principles of interpretation — the discipline of how we arrive at meaning from texts, especially difficult or layered ones.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "literary hermeneutics" · "a hermeneutic of [X]" · "the hermeneutics of suspicion"
+    </div>
+    <p class="example">
+      "A hermeneutics of suspicion reads 'Mrs Midas' not for its surface wit but for what it withholds — the wife's unspoken rage — treating the text as something to be decoded, not merely enjoyed."
+      <span class="source">— literary theory</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "how we interpret". Hermeneutics = the <em>theory of interpretation</em> (cf. Word 6 <em>reader-response</em> — one school within it; Word 1 <em>reception</em> — the event hermeneutics studies). Distinguish <em>hermeneutics</em> (the general discipline) from a specific method like reader-response. Pair with Day 59's <em>presupposition / implicature</em> — hermeneutics is what decides which implied meanings count. Connects to Day 24's lenses — each lens is a hermeneutic. Use "hermeneutics" to name the interpretive act itself.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> literary hermeneutics · a hermeneutic of · the hermeneutics of · hermeneutics of suspicion · principles of hermeneutics</p>
+  </div>
+
+  <!-- Word 10: zeitgeist -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">zeitgeist</span>
+      <span class="ipa">/ˈtsaɪtɡaɪst/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The defining spirit, intellectual climate, or collective mindset of an era — the cultural air a text breathes and that shapes both its making and its reception.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "captures the zeitgeist" · "a product of its zeitgeist" · "the zeitgeist of [era]"
+    </div>
+    <p class="example">
+      "The World's Wife captures the 1990s feminist zeitgeist — a moment ready to hear myth retold from the silenced woman's side — which is why its reception was so immediate."
+      <span class="source">— Carol Ann Duffy, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the mood of the time". Zeitgeist = the <em>era's spirit</em> (cf. Word 3 <em>canonisation</em> — a work is canonised when it captures the zeitgeist; Word 1 <em>reception</em> — the zeitgeist shapes reception). Distinguish <em>zeitgeist</em> (the climate) from a text's theme (its explicit subject). Pair with Day 57's <em>mode</em> — a zeitgeist often expresses itself as a literary mode. Connects to Word 11 <em>cultural capital</em> — the zeitgeist decides what counts as capital. Use "zeitgeist" to name the era a text belongs to.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> captures the zeitgeist · a product of its zeitgeist · the zeitgeist of · reflect the zeitgeist · embody the zeitgeist</p>
+  </div>
+
+  <!-- Word 11: cultural capital -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">cultural capital</span>
+      <span class="ipa">/ˈkʌltʃərəl ˈkæpɪtl/</span>
+      <span class="pos">noun (phrase)</span>
+    </div>
+    <p class="definition">The cultural knowledge, tastes, and credentials that confer status and advantage in a society (Bourdieu) — the canon is a store of it, and reading the right texts signals belonging.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "cultural capital" · "[X] confers cultural capital" · "the cultural capital of the canon"
+    </div>
+    <p class="example">
+      "Knowing the Ovid behind Duffy's poems is cultural capital — the implied reader is someone who holds it, and part of the poem's power is that it redistributes that capital to the wife's perspective."
+      <span class="source">— Bourdieu / reception theory</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "being well-read". Cultural capital = <em>status-bearing knowledge</em> (cf. Word 2 <em>canon</em> — the canon is its storehouse; Word 3 <em>canonisation</em> — the process that converts a text into capital). Distinguish <em>cultural capital</em> (social status via knowledge) from mere knowledge. Pair with Day 24's <em>Marxist lens</em> — cultural capital is a Marxist concept applied to literature. Connects to Word 8 <em>interpretive community</em> — communities guard their capital. Use "cultural capital" to name the status a text or reading confers.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> cultural capital · confers cultural capital · the cultural capital of · accumulate cultural capital · cultural capital and the canon</p>
+  </div>
+
+  <!-- Word 12: horizon of expectations -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">horizon of expectations</span>
+      <span class="ipa">/həˈraɪzn əv ɪkspɛkˈteɪʃənz/</span>
+      <span class="pos">noun (phrase)</span>
+    </div>
+    <p class="definition">Jauss's concept: the set of literary, cultural, and social norms a reader brings to a text, which shapes how it is received and judged — a work's novelty is measured against this horizon.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the horizon of expectations" · "against the horizon of [era]" · "widens the horizon of expectations"
+    </div>
+    <p class="example">
+      "A 1990s reader's horizon of expectations already included feminist retelling, so Duffy's 'Mrs Midas' landed as witty correction rather than shock — the horizon is what makes a reception 'immediate'."
+      <span class="source">— Reception Theory (Jauss)</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "what readers expected". Horizon of expectations = the <em>reader's pre-existing norms</em> (cf. Word 1 <em>reception</em> — the field this concept explains; Word 7 <em>implied reader</em> — the horizon is partly what the text assumes). Distinguish <em>horizon of expectations</em> (the reader's norm-set) from the text itself. Pair with Word 10 <em>zeitgeist</em> — the zeitgeist populates the horizon. Connects to Day 26's <em>register</em> — a text that shifts register also shifts the reader's horizon. Use "horizon of expectations" to explain why a text was received as it was.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the horizon of expectations · against the horizon of · widens the horizon of · a reader's horizon of expectations · shift the horizon of</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Reception &amp; Canon Move</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 63 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> reception · canon · canonisation · influence · legacy · reader-response · implied reader · interpretive community · hermeneutics · zeitgeist · cultural capital · horizon of expectations
+    </div>
+    <ol>
+      <li>"The work was admitted to the list of essential texts — its ____________ secured its place in the tradition.</li>
+      <li>"The body of works judged central to English literature is the ____________.</li>
+      <li>"How audiences received the poem in 1990 differs from how we read it now — a question of ____________.</li>
+      <li>"Shakespeare's effect on every later English writer is a matter of literary ____________.</li>
+      <li>"What the confessional poets left for Duffy is their enduring ____________.</li>
+      <li>"A ____________ reading asks what the text does to the reader, not what the author meant.</li>
+      <li>"The poem constructs an ____________ who already knows the myth it overturns.</li>
+      <li>"Feminist reviewers and a new classroom form two different ____________, so they read the poem differently.</li>
+      <li>"The theory of how we arrive at meaning from difficult texts is literary ____________.</li>
+      <li>"The collection captures the 1990s feminist ____________ — the era's spirit made verse.</li>
+      <li>"Knowing the Ovid behind the poems is ____________ — it signals who belongs to the conversation.</li>
+      <li>"A 1990s reader's ____________ already included feminist retelling, so the poem landed as correction.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence naming a text's life-in-tradition using <strong>at least three</strong> Day 63 terms, and state the <em>effect</em>.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Through its immediate [reception] as [zeitgeist], its [canonisation / influence] on later writers, and the [implied reader / interpretive community] it addresses, the text…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>A text is admitted to the essential list. → ____________ (canonisation / canon — which, and why?)</li>
+      <li>The audience's response over time vs. a later writer shaped by the precursor. → ____________ (reception / influence — which, and why?)</li>
+      <li>The text's built-in ideal audience vs. the real group of readers sharing strategies. → ____________ (implied reader / interpretive community — which, and why?)</li>
+      <li>The era's spirit vs. the reader's pre-existing norms. → ____________ (zeitgeist / horizon of expectations — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>canon</strong> vs. <strong>canonisation</strong> — show one is the body, one the process.</li>
+      <li><strong>reception</strong> vs. <strong>influence</strong> — show one is audience-over-time, one is writer-to-writer.</li>
+      <li><strong>implied reader</strong> vs. <strong>interpretive community</strong> — show one is built into the text, one is a real group.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Reception &amp; Canon Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Reception is over time, not just a first impression.</strong> Trace how a text's meaning shifts as its readers change — the 1990s reception of The World's Wife differs from a 2026 classroom's. Specify the reception (hostile, immediate, feminist, belated) rather than the vague "people liked it"; this is exactly what Day 30's divergence and Day 62's intertextuality demand at the level of history.
+    </li>
+    <li>
+      <strong>The canon is negotiated, not fixed.</strong> Always ask who is included, who is excluded, and by whose values — Duffy's whole project talks back to a male canon. Name the canon as a <em>contested storehouse</em> (cf. Word 11 cultural capital), not a given list, and your reading becomes evaluation, not description.
+    </li>
+    <li>
+      <strong>Keep three directions of literary relation distinct.</strong> Influence = writer → writer (one author shapes another); reception = text ↔ audience across time (how it was met); legacy = text → afterlife (what endures). Confusing them misreads the agent of change — a much-influential text may have had a hostile reception (the Brontës). This trio sits beside Day 30's comparative directions (divergence/convergence) at the scale of a whole tradition.
+    </li>
+    <li>
+      <strong>Reader-response and the implied reader make meaning co-made.</strong> A text is completed in the act of reading; locate the implied reader the work constructs (and the interpretive community that actually reads it). Pair with Day 26's register and Day 58's focalisation — all three position a perceiver. Use reader-response to shift the question from "what did the author mean?" to "what does the text do to its reader?"
+    </li>
+    <li>
+      <strong>Hermeneutics and interpretive community discipline interpretation.</strong> Interpretation is not arbitrary — it is governed by theory (hermeneutics) and by the community of readers who share strategies (Fish). Connect to Day 24's lenses: each lens is a hermeneutic and an interpretive community. Name the community, and your reading's assumptions become visible and arguable.
+    </li>
+    <li>
+      <strong>Zeitgeist and cultural capital explain why a text matters.</strong> A work is canonised when it captures the zeitgeist, and the canon it enters is a store of cultural capital that the implied reader is expected to hold. Together these terms let you analyse not only what a text says but how it gained (or was denied) authority — the macro-question that lifts a close reading into a top-band comparative/critical essay. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 64 (Next): Week 10, Day 3 — Technical Terminology: Critical Schools &amp; Theoretical Frameworks (reasoned default)</strong><br>
+    Day 63 gave you the vocabulary of a text's life in the world — reception, influence, legacy, the canon, reader-response, the implied reader, interpretive community, hermeneutics, zeitgeist, cultural capital, and the horizon of expectations. Day 64 extends Phase 3 by <em>naming the schools of interpretation</em> themselves: a likely candidate is <em>Critical Schools &amp; Theoretical Frameworks</em> — terms such as formalism, structuralism, poststructuralism / deconstruction, New Historicism, ecocriticism, and queer theory — which let you anchor a lens explicitly rather than merely implying one (building directly on Day 24's four lenses and today's reader-response / interpretive community / hermeneutics). These build the critical backbone for Phase 4's argumentative essays. <em>(Note: the exact Day 64 topic is a reasoned default continuing the Phase 3 spine; correct the sequence if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 540 words learned (of ~1,300). Week 10 continues — your Phase 3 technical toolkit now names not only a text's tropes, sounds, genres, narration, stylistic apparatus, and intertextual relations, but the very reception, influence, and canon by which it lives in tradition. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 10, Day 63<br>
+  540 words learned so far (+12 today) · 760 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
