@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 64</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 64 / 112 — Week 10, Day 3 — Technical Terminology: Critical Schools &amp; Theoretical Frameworks</div>
+  <div class="date">Tuesday, 10 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 10)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">62</div>
+      <div class="dot done">63</div>
+      <div class="dot today">64</div>
+      <div class="dot">65</div>
+      <div class="dot">66</div>
+      <div class="dot">67</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 62:</strong></td><td>Week 10, Day 1 — Technical Terminology: Intertextuality, Allusion &amp; Appropriation (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 63:</strong></td><td>Week 10, Day 2 — Technical Terminology: Reception, Influence &amp; the Literary Canon (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 64:</strong></td><td><strong>Week 10, Day 3 — Technical Terminology: Critical Schools &amp; Theoretical Frameworks (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 65:</strong></td><td>Week 10, Day 4 — Technical Terminology (reasoned default, TBC)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 66:</strong></td><td>Week 10, Day 5 — Technical Terminology: Consolidation &amp; Review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 67:</strong></td><td>Week 10, Day 6 — Technical Terminology: Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 24 spaced review<br>(Critical Theory Vocabulary — patriarchy, ideology, othering…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Critical Schools &amp; Theoretical Frameworks</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 10 <em>continues</em> Phase 3 — <em>Technical Terminology</em>. Day 56–59 named the schemes/sound, genre/mode, narrative/focalisation, and stylistic-linguistic apparatus; Day 60–61 consolidated and assessed them; Day 62 opened Week 10 with intertextuality, Day 63 with reception/influence/canon. Today we name the <em>critical schools</em> themselves — the named frameworks (formalism, structuralism, poststructuralism, New Historicism, feminism, Marxism, psychoanalysis, postcolonialism, ecocriticism, queer theory) that systematise <em>how we read</em>. This is the direct terminological home for Day 24's critical-theory concepts and for Day 63's reader-response / interpretive community / hermeneutics, and it is the conceptual backbone for Phase 4's argumentative essays.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 24 spaced review — the 12 critical-theory concepts (patriarchy, intersectionality, the male gaze, ideology, hegemony, alienation, othering, the subaltern, hybridity, the unconscious, repression, the uncanny) &rarr; (2) 12 new critical-school terms &rarr; (3) three distinction boxes (structuralism vs. post-structuralism; New Criticism vs. reader-response; Marxism vs. feminism vs. postcolonialism) &rarr; (4) practice. The Day 24 review is deliberate: those twelve are the <em>concepts</em> the schools organise — at the ~40-day gap it sits well past the 30-day mastery window, so a pass re-locks it before Phase 3 pushes the grid toward Phase 4.
+  </div>
+
+  <!-- ============ DAY 24 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 24 Spaced Review — 12 Critical Theory Concepts</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~40-day spaced pass on the <em>critical-theory vocabulary</em> from Day 24 (Week 4, Day 4). Read each, <strong>recall its precise shade before looking</strong>, then check. These are the <em>concepts</em> today's schools organise and argue over — feminism theorises <em>patriarchy</em> and the <em>male gaze</em>; Marxism reads through <em>ideology</em>, <em>hegemony</em>, and <em>alienation</em>; postcolonialism names <em>othering</em>, <em>hybridity</em>, and the <em>subaltern</em>; psychoanalysis follows <em>the unconscious</em>, <em>repression</em>, and <em>the uncanny</em>. After a month these should be firm, but the spaced pass re-locks them so Day 64's schools have a stable foundation.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">patriarchy</div>
+      <div class="rdef"><em>A social system in which men hold primary power; feminist criticism examines how texts reproduce, naturalise, or resist it.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">intersectionality</div>
+      <div class="rdef"><em>The way multiple axes of identity (gender, race, class) overlap to shape experience — a lens for compounded, not additive, oppression.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">the male gaze</div>
+      <div class="rdef"><em>Mulvey's concept: visual/representational framing that positions the (female) object as seen by a masculine observer — a structure of looking.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ideology</div>
+      <div class="rdef"><em>A system of beliefs that naturalises one group's interests as common sense; Marxist reading treats texts as shaped by and shaping it.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hegemony</div>
+      <div class="rdef"><em>Gramsci's term: the dominance of one class's worldview achieved by consent rather than force — power that feels like normality.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">alienation</div>
+      <div class="rdef"><em>Marxist concept: the worker's separation from the product, the process, and the self under capitalism; also a literary mood of estrangement.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">othering</div>
+      <div class="rdef"><em>The process of defining a group as fundamentally different / inferior, justifying domination (Said) — the mechanism postcolonialism unmasks.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">the subaltern</div>
+      <div class="rdef"><em>Spivak's term for the colonised, subordinate subject denied voice within hegemonic discourse — "can the subaltern speak?"</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hybridity</div>
+      <div class="rdef"><em>Bhabha's concept: the in-between cultural identity produced by the colonial encounter — neither fully coloniser nor colonised.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">the unconscious</div>
+      <div class="rdef"><em>Freud's reservoir of repressed desires and drives; psychoanalysis reads texts — and their slips — as its symptoms.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">repression</div>
+      <div class="rdef"><em>The psychic mechanism that pushes unacceptable impulses from consciousness; produces the "return of the repressed" in dreams and texts.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">the uncanny</div>
+      <div class="rdef"><em>Freud's <em>das Unheimliche</em>: the strangely familiar — the unsettling that arises when the homely becomes unhomely.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which four belong to <em>feminism</em> (patriarchy, intersectionality, the male gaze, and — by alliance — the subaltern's silence)? Which three are <em>Marxist</em> (ideology, hegemony, alienation)? Which three are <em>postcolonial</em> (othering, hybridity, the subaltern)? Which three are <em>psychoanalytic</em> (the unconscious, repression, the uncanny)? Today you name the <em>schools</em> that organise these concepts — and you can pair each concept with its school precisely, which is exactly the move a top-band comparative/critical essay rewards. If 2–3 feel fuzzy, write one line pairing each with its school before moving on: "patriarchy is what feminism analyses" is already a top-band sentence.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Critical Schools &amp; Theoretical Frameworks</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "CRITICAL SCHOOLS &amp; THEORETICAL FRAMEWORKS"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of how we read.</strong> A top-band IB commentary does not only describe what a text <em>does</em> — it names the <em>lens</em> it reads through. These twelve terms let you anchor an approach explicitly rather than merely implying one: <em>formalism</em> and <em>New Criticism</em> prize the text's form; <em>structuralism</em> and <em>post-structuralism</em> ask whether meaning is fixed or made; <em>deconstruction</em> undoes a text's oppositions; <em>New Historicism</em> ties text to power and moment; <em>feminism</em>, <em>Marxism</em>, <em>psychoanalysis</em>, and <em>postcolonialism</em> are the four classic lenses (extending Day 24's concepts); <em>ecocriticism</em> and <em>queer theory</em> are the modern expansions. Together with Day 63's reader-response / interpretive community / hermeneutics, this is the full apparatus for declaring <em>how</em> you read — the answer to "exactly what framework makes this reading legitimate?"
+  </p>
+
+  <!-- Word 1: formalism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">formalism</span>
+      <span class="ipa">/ˈfɔːməlɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The critical approach that values a text's formal features — structure, language, technique, and "literariness" — over its historical, biographical, or social context (e.g. Russian Formalism, Shklovsky's <em>defamiliarisation</em>).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a formalist reading" · "formalist criticism" · "the formalism of the early twentieth century"
+    </div>
+    <p class="example">
+      "A formalist account of Duffy's 'Mrs Midas' attends to its tight stanza shape and its witty enjambments — the form, not the poet's biography, is where meaning lives."
+      <span class="source">— Russian Formalism / New Critical practice</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's about the writing". Formalism = the <em>broad family that centres form</em> (cf. Word 2 <em>New Criticism</em> — the specific Anglo-American school; cf. Day 24's <em>defamiliarisation</em> lineage). Distinguish <em>formalism</em> (a family of approaches) from a mere comment on style. Pair with Day 53's <em>structure / texture</em> and Day 59's <em>graphology</em> — all name the made object. Connects to Word 5 <em>deconstruction</em>: formalism's "autonomous text" is exactly what post-structuralism later questions. Use "formalism" to name a method that reads the words, not the world.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a formalist reading · formalist criticism · Russian formalism · literary formalism · the formalist approach</p>
+  </div>
+
+  <!-- Word 2: new criticism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">new criticism</span>
+      <span class="ipa">/njuː ˈkrɪtɪsɪzəm/</span>
+      <span class="pos">noun (phrase)</span>
+    </div>
+    <p class="definition">The mid-20th-century Anglo-American school of <em>close reading</em> that treats the poem as an autonomous, self-contained object; meaning resides in the text itself (Richards, Empson, Brooks; Wimsatt &amp; Beardsley's "intentional fallacy").</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a New Critical reading" · "the New Critics" · "close reading in the New Critical mode"
+    </div>
+    <p class="example">
+      "A New Critical reading of 'Mrs Midas' refuses to ask what Duffy 'meant' and instead shows how irony and paradox hold the poem's tensions in balance — the text is sufficient."
+      <span class="source">— New Criticism (Wimsatt &amp; Beardsley)</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "read it closely". New Criticism = the <em>specific school of autonomous close reading</em> (cf. Word 1 <em>formalism</em> — the wider family it belongs to; cf. Day 63 <em>reader-response</em> — its opposite, which centres the reader). Distinguish <em>New Criticism</em> (text-autonomous, mid-20th C) from a generic "close reading". Pair with Day 58's <em>free indirect discourse</em> and Day 59's <em>lexical cohesion</em> — all are read off the text itself. Connects to Word 5 <em>deconstruction</em>: Derrida later turns the New Critics' close attention against their faith in settled meaning. Use "New Criticism" to name a self-contained-text approach.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a New Critical reading · the New Critics · New Critical close reading · the New Critical method · New Criticism and the text</p>
+  </div>
+
+  <!-- STRUCTURALISM vs POST-STRUCTURALISM distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: structuralism vs. post-structuralism (system with fixed relations vs. the system undone)</h4>
+    <p>Both read texts as systems of signs — the key is <em>whether meaning is stable</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>structuralism</strong> — <em>MEANING FROM THE SYSTEM</em>; texts are structures of signs whose sense comes from fixed relations within a system (Saussure, Lévi-Strauss, early Barthes).<br>
+      &rarr; "The poem's meaning is the set of oppositions it deploys." — a discernible structure.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>post-structuralism</strong> — <em>NO FIXED STRUCTURE</em>; those underlying systems are themselves unstable, and meaning is provisional, plural, produced in reading (Foucault, late Barthes's "death of the author").<br>
+      &rarr; "The structure always leaks; meaning is made, not found." — the system questioned.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you describing a <em>system that generates meaning</em> (structuralism) or <em>showing that the system cannot hold</em> (post-structuralism)? Confusing them collapses the single most important methodological shift of 20th-century theory — and misattributes Barthes or Foucault. Both sit beside Word 5 <em>deconstruction</em> (post-structuralism's sharpest tool) and Day 59's <em>syntactic parallelism / hyponymy</em> (the structural relations post-structuralism troubles). Name which, and your methodological claim is exact.
+    </p>
+  </div>
+
+  <!-- Word 3: structuralism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">structuralism</span>
+      <span class="ipa">/ˈstrʌktʃərəlɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The approach (Saussure, Lévi-Strauss, Barthes) that reads texts as systems of signs governed by underlying structures; meaning arises from relations within a system, not from individual intent or reference.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a structuralist analysis" · "structuralism in literature" · "the structure of the sign-system"
+    </div>
+    <p class="example">
+      "A structuralist reading of The World's Wife maps the myth / revision opposition that organises the whole collection — meaning is the relation, not the anecdote."
+      <span class="source">— Saussurean structuralism</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's built on contrasts". Structuralism = the <em>system-of-signs approach</em> (cf. Word 4 <em>post-structuralism</em> — the movement that questions its stability; cf. Day 59's <em>hyponymy / meronymy</em> — the structural relations it loves). Distinguish <em>structuralism</em> (meaning from the system) from a vague "it has structure". Pair with Day 16's <em>antithesis / parallelism</em> — structuralism formalises those oppositions. Connects to Word 5 <em>deconstruction</em>, which begins inside structuralism and turns it. Use "structuralism" to name a relational, system-based reading.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a structuralist analysis · structuralism in literature · literary structuralism · the structuralist approach · structuralism and the sign</p>
+  </div>
+
+  <!-- Word 4: post-structuralism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">post-structuralism</span>
+      <span class="ipa">/pəʊstˈstrʌktʃərəlɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The movement (after structuralism) that questions the stability of underlying structures and the possibility of fixed meaning; meaning is provisional, plural, and produced in the act of reading (Foucault, Barthes's "death of the author", Lacan).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a post-structuralist reading" · "post-structuralism and meaning" · "the post-structuralist critique of the author"
+    </div>
+    <p class="example">
+      "A post-structuralist account of Duffy refuses the idea of one correct meaning: each myth she rewrites opens onto further readings, none settled — the author's 'death' is the reader's licence."
+      <span class="source">— Barthes, "The Death of the Author"</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "meaning is unstable". Post-structuralism = the <em>anti-foundational move after structuralism</em> (cf. Word 3 <em>structuralism</em> — what it revises; cf. Word 5 <em>deconstruction</em> — its sharpest method; cf. Day 63 <em>reader-response</em> — both hand meaning to the reader). Distinguish <em>post-structuralism</em> (a broad methodological stance) from simple ambiguity. Pair with Day 59's <em>isotopy / semantic prosody</em> — what post-structuralism shows never fully coheres. Connects to Word 12 <em>queer theory</em>, which shares its suspicion of fixed categories. Use "post-structuralism" to name a reading that distrusts settled meaning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a post-structuralist reading · post-structuralism and meaning · the post-structuralist critique · post-structuralist theory · after structuralism</p>
+  </div>
+
+  <!-- Word 5: deconstruction -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">deconstruction</span>
+      <span class="ipa">/ˌdiːkənˈstrʌkʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Derrida's method that exposes the hierarchical oppositions (speech/writing, presence/absence, self/other) on which a text relies, showing that meaning is never fully present or settled — the text "undoes" itself.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a deconstructive reading" · "deconstruction of the text" · "the deconstruction of the speech/writing opposition"
+    </div>
+    <p class="example">
+      "A deconstructive reading of 'Eurydice' overturns the speech/silence hierarchy: the silenced wife is not absent but the condition of the poet's voice — the opposition collapses, and meaning shifts."
+      <span class="source">— Derrida, "Signature Event Context"</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it subverts itself". Deconstruction = the <em>method that inverts a text's hierarchies</em> (cf. Word 4 <em>post-structuralism</em> — the stance it enacts; DIFFERENT from Day 2's verb <em>deconstruct</em>, which is the general "break down / analyse" — deconstruction is the specific Derridean school). Distinguish <em>deconstruction</em> (a named theory) from casual "deconstruct the argument". Pair with Day 16's <em>antithesis</em> and Day 62's <em>subversion</em> — deconstruction is antithesis made methodological. Connects to Word 12 <em>queer theory</em>, which deconstructs fixed identity. Use "deconstruction" to name the undoing of a binary.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a deconstructive reading · the deconstruction of · deconstruction and the text · Derridean deconstruction · deconstruct the opposition</p>
+  </div>
+
+  <!-- Word 6: new historicism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">new historicism</span>
+      <span class="ipa">/njuː ˈhɪstərɪsɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The 1980s school (Greenblatt) that reads literature as inseparable from its historical and cultural moment and the circulation of power; texts and contexts are mutually constitutive, not background and foreground.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a New Historicist reading" · "New Historicism and power" · "text and context as mutually constitutive"
+    </div>
+    <p class="example">
+      "A New Historicist reading of The World's Wife places Duffy's myth-revisions inside 1990s debates about gender and the canon — the poem and its moment shape each other."
+      <span class="source">— Greenblatt, New Historicism</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it reflects its time". New Historicism = the <em>text-and-power-in-history school</em> (cf. Word 3/4 <em>structuralism/post-structuralism</em> — which downplay history; cf. Day 63 <em>zeitgeist / horizon of expectations</em> — the contextual concepts it operationalises). Distinguish <em>New Historicism</em> (literary theory, 1980s) from old "historical background" paragraphs. Pair with Day 24's <em>hegemony / ideology</em> — New Historicism reads them in the text. Connects to Word 8 <em>Marxism</em>, which is its materialist cousin. Use "New Historicism" to name a reading that makes text and moment co-produce meaning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a New Historicist reading · New Historicism and power · the New Historicist method · text and context · New Historicism in practice</p>
+  </div>
+
+  <!-- NEW CRITICISM vs READER-RESPONSE distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: New Criticism vs. reader-response (text-autonomous vs. meaning co-made)</h4>
+    <p>Both are schools of reading — the key is <em>where meaning lives</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>New Criticism</strong> — <em>MEANING IN THE TEXT</em>; the poem is a self-contained object, sufficient and autonomous — intent and audience are irrelevant (the "intentional fallacy").<br>
+      &rarr; "The words on the page are enough; what the reader feels is beside the point."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>reader-response</strong> — <em>MEANING IN THE READING</em>; the text is completed only in the act of reading, so the reader (and the interpretive community) is constitutive (Day 63).<br>
+      &rarr; "The poem is finished by the reader who already knows the myth."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you locating meaning <em>inside the verbal object</em> (New Criticism) or <em>in the event of reading</em> (reader-response)? Confusing them misstates your methodology — a New Critical close reading and a reader-response account of 'Mrs Midas' will cite entirely different evidence. Both sit beside Word 1 <em>formalism</em> (New Criticism's family) and Day 63's <em>implied reader / interpretive community</em> (reader-response's constructs). Name which, and your essay's method is explicit and defensible.
+    </p>
+  </div>
+
+  <!-- Word 7: feminism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">feminism</span>
+      <span class="ipa">/ˈfɛmɪnɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The critical lens that analyses representations of gender and the operation of patriarchy in texts and canons; it asks who speaks, who is silenced, and how literature reproduces or resists gendered power.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a feminist reading" · "feminist criticism" · "the feminist recuperation of [X]"
+    </div>
+    <p class="example">
+      "A feminist reading of The World's Wife is almost unavoidable: Duffy gives voice to the women ('Mrs Midas', 'Eurydice', 'Medusa') the canonical myths silenced — feminism names exactly what the collection does."
+      <span class="source">— feminist literary theory</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's about women's perspective". Feminism = the <em>gender-and-power lens</em> (cf. Day 24's <em>patriarchy / the male gaze / intersectionality</em> — the concepts it analyses; cf. Word 8 <em>Marxism</em> / Word 10 <em>postcolonialism</em> — sibling lenses on other axes of power). Distinguish <em>feminism</em> (a critical school) from a mere comment that "the poem has a female speaker". Pair with Day 63's <em>canon</em> — feminism is the lens that questions who the canon excludes. Connects to Word 12 <em>queer theory</em>, which extends the critique of fixed identity. Use "feminism" to name a gendered-power reading.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a feminist reading · feminist criticism · the feminist lens · feminist recuperation · feminism and the canon</p>
+  </div>
+
+  <!-- Word 8: marxism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">marxism</span>
+      <span class="ipa">/ˈmɑːksɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The materialist critical approach that reads texts in terms of class, ideology, and economic structures; literature is shaped by, and helps reproduce, the relations of production.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a Marxist reading" · "Marxist criticism" · "the Marxist critique of ideology"
+    </div>
+    <p class="example">
+      "A Marxist reading asks who owns the myth in The World's Wife — Duffy's wives are labouring under a symbolic economy that pays the husband the credit, and the poems expose that surplus."
+      <span class="source">— Marxist literary theory</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's about class / power". Marxism = the <em>class-and-ideology lens</em> (cf. Day 24's <em>ideology / hegemony / alienation</em> — the concepts it deploys; cf. Word 7 <em>feminism</em> / Word 10 <em>postcolonialism</em> — sibling lenses). Distinguish <em>Marxism</em> (a critical school centred on material relations) from a vague "power reading". Pair with Word 6 <em>New Historicism</em> — Marxism is its materialist cousin. Connects to Day 63's <em>cultural capital</em> (Bourdieu extends the Marxist frame). Use "Marxism" to name a class/ideology reading.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a Marxist reading · Marxist criticism · the Marxist critique · Marxism and ideology · a Marxist analysis</p>
+  </div>
+
+  <!-- MARXISM vs FEMINISM vs POSTCOLONIALISM distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: Marxism vs. Feminism vs. Postcolonialism (three axes of power — class / gender / empire)</h4>
+    <p>All three are "political" lenses — the key is <em>which axis of power each centres</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>Marxism</strong> — <em>CLASS &amp; ECONOMIC STRUCTURE</em>; reads texts through ideology, hegemony, and the relations of production.<br>
+      &rarr; "Who owns the means — and who is alienated from the product?"
+    </p>
+    <p style="margin-top:8px;">
+      <strong>feminism</strong> — <em>GENDER &amp; PATRIARCHY</em>; reads texts through whose voice counts and how gendered power is reproduced.<br>
+      &rarr; "Who speaks, and who is silenced by the male gaze?"
+    </p>
+    <p style="margin-top:8px;">
+      <strong>postcolonialism</strong> — <em>EMPIRE &amp; THE OTHER</em>; reads texts through colonialism, othering, hybridity, and the subaltern.<br>
+      &rarr; "Who is othered, and can the subaltern speak?"
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you analysing <em>class</em> (Marxism), <em>gender</em> (feminism), or <em>empire/race</em> (postcolonialism)? They are distinct axes and are often combined (cf. Day 24's <em>intersectionality</em> — which insists they overlap). Confusing them flattens a top-band political reading: a Marxist account of Duffy's "Mrs Lazarus" and a feminist one will cite different evidence. All three sit beside Day 24's concepts, which they systematise. Name the axis, and your lens is explicit.
+    </p>
+  </div>
+
+  <!-- Word 9: psychoanalysis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">psychoanalysis</span>
+      <span class="ipa">/ˌsaɪkəʊəˈnalɪsɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The Freudian / Lacanian framework that reads texts through the unconscious, desire, repression, and dream-logic; the text is treated as a symptom or a site of wish and defence.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a psychoanalytic reading" · "psychoanalysis and literature" · "the psychoanalytic reading of desire"
+    </div>
+    <p class="example">
+      "A psychoanalytic reading of 'Mrs Midas' hears the wife's rage as the repressed return of feeling the golden wish tried to bury — the poem is the dream, and the husband's greed its symptom."
+      <span class="source">— Freud / Lacan</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's about the mind / desire". Psychoanalysis = the <em>unconscious-and-desire lens</em> (cf. Day 24's <em>the unconscious / repression / the uncanny</em> — the concepts it deploys; cf. Word 5 <em>deconstruction</em> — which it sometimes blends with in "psychonalysis"). Distinguish <em>psychoanalysis</em> (a clinical-theory school) from a vague "psychological reading". Pair with Day 26's <em>connotation</em> — the unconscious is what connotation carries. Connects to Word 12 <em>queer theory</em>, which reworks desire. Use "psychoanalysis" to name a desire/unconscious reading.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a psychoanalytic reading · psychoanalysis and literature · the psychoanalytic lens · Freudian psychoanalysis · a Lacanian reading</p>
+  </div>
+
+  <!-- Word 10: postcolonialism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">postcolonialism</span>
+      <span class="ipa">/pəʊstkəˈləʊniəlɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The critical field analysing the legacies of colonialism, empire, and the representation of the "other"; it deploys othering, hybridity, and the subaltern to ask who is spoken for and who speaks.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a postcolonial reading" · "postcolonial theory" · "the postcolonial critique of empire"
+    </div>
+    <p class="example">
+      "A postcolonial reading reads Duffy's myths against the empire that exported them: the silenced women are kin to the colonised 'other', and the poems' hybrid voicing is a minor act of reclamation."
+      <span class="source">— Said / Spivak / Bhabha</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's about empire / otherness". Postcolonialism = the <em>empire-and-othering lens</em> (cf. Day 24's <em>othering / hybridity / the subaltern</em> — the concepts it deploys; cf. Word 7 <em>feminism</em> / Word 8 <em>Marxism</em> — sibling political lenses). Distinguish <em>postcolonialism</em> (a theory of empire's afterlife) from a vague "cultural difference" comment. Pair with Day 62's <em>appropriation / palimpsest</em> — postcolonialism often reads the colonised text as appropriated and layered. Connects to Word 4 <em>post-structuralism</em>, which shares its suspicion of master-narratives. Use "postcolonialism" to name an empire/other reading.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a postcolonial reading · postcolonial theory · the postcolonial critique · postcolonialism and empire · a postcolonial analysis</p>
+  </div>
+
+  <!-- Word 11: ecocriticism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">ecocriticism</span>
+      <span class="ipa">/ˈiːkəʊkrɪtɪsɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The environmentalist critical approach that reads texts in relation to nature, the non-human world, and anthropocentrism; literature is treated as an ecological act with material consequences.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an ecocritical reading" · "ecocriticism and nature" · "the ecocritical critique of anthropocentrism"
+    </div>
+    <p class="example">
+      "An ecocritical reading of 'Mrs Midas' notes that the golden curse is an ecological catastrophe — the Midas myth is rewritten as a fable about human greed against a living, suffering world."
+      <span class="source">— ecocritical theory</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's about nature / the environment". Ecocriticism = the <em>human-and-non-human lens</em> (cf. Word 7/8/10 <em>feminism/Marxism/postcolonialism</em> — it is the younger, 'green' sibling among the political lenses). Distinguish <em>ecocriticism</em> (a theory of nature-culture relations) from a vague "the poem mentions trees" comment. Pair with Day 50's <em>landscape / milieu</em> and Day 57's <em>pastoral</em> — ecocriticism politicises those settings. Connects to Word 12 <em>queer theory</em>, which similarly expands the lens beyond the classic four. Use "ecocriticism" to name a nature/anthropocentrism reading.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an ecocritical reading · ecocriticism and nature · the ecocritical lens · ecocriticism and the non-human · a green reading</p>
+  </div>
+
+  <!-- Word 12: queer theory -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">queer theory</span>
+      <span class="ipa">/kwɪə ˈθɪəri/</span>
+      <span class="pos">noun (phrase)</span>
+    </div>
+    <p class="definition">The framework (after Butler and Sedgwick) analysing sexuality, normativity, and the performativity of identity; it reads texts against fixed categories of desire and gender, treating identity as enacted, not given.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a queer-theoretical reading" · "queer theory and performativity" · "the queer critique of normativity"
+    </div>
+    <p class="example">
+      "A queer-theoretical reading of Duffy's personae asks what desire and gender are being performed in each myth-revision — identity is staged, not essential, and the poems' ventriloquism is the proof."
+      <span class="source">— Butler / Sedgwick</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's about sexuality / identity as performance". Queer theory = the <em>anti-essentialist lens on desire and norm</em> (cf. Word 7 <em>feminism</em> — its close ally on gender; cf. Word 4 <em>post-structuralism</em> — it shares the suspicion of fixed categories; cf. Word 9 <em>psychoanalysis</em> — which it reworks around desire). Distinguish <em>queer theory</em> (a theory of performative identity) from a simple "LGBT theme" comment. Pair with Day 24's <em>intersectionality</em> — queer theory often reads identity as crossed, not single. Connects to Day 63's <em>interpretive community</em> — queer readings form their own. Use "queer theory" to name a performativity/normativity reading.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a queer-theoretical reading · queer theory and performativity · the queer critique · queer theory and identity · a queer reading</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Critical School</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 64 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> formalism · new criticism · structuralism · post-structuralism · deconstruction · new historicism · feminism · marxism · psychoanalysis · postcolonialism · ecocriticism · queer theory
+    </div>
+    <ol>
+      <li>"A ____________ reading prizes the poem's stanza-shape and irony over the poet's life.</li>
+      <li>"The mid-century school that treats the text as self-sufficient is ____________.</li>
+      <li>"Saussure's followers read texts as sign-systems — that is ____________.</li>
+      <li>"The movement that doubts any fixed structure and hands meaning to the reader is ____________.</li>
+      <li>"Derrida's method that inverts a text's speech/writing hierarchy is ____________.</li>
+      <li>"Greenblatt's school, reading text and power-in-history together, is ____________.</li>
+      <li>"The lens asking who speaks and who is silenced by the male gaze is ____________.</li>
+      <li>"The class-and-ideology lens, reading cultural capital and alienation, is ____________.</li>
+      <li>"The framework reading texts through the unconscious and repression is ____________.</li>
+      <li>"The empire-and-othering lens, deploying hybridity and the subaltern, is ____________.</li>
+      <li>"The 'green' lens reading nature against anthropocentrism is ____________.</li>
+      <li>"The framework treating desire and gender as performed, not given, is ____________.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence naming the lens you would apply to a text and the <em>effect</em> of that lens, using <strong>at least three</strong> Day 64 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "A [feminist / Marxist / postcolonial] reading of the text, supported by [psychoanalysis / queer theory], exposes how [patriarchy / ideology / othering] operates, while a [New Critical / formalist] account would instead locate meaning in the [structure / texture]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>A reader analyses a poem purely from its verbal oppositions, denying the author's intent. → ____________ (New Criticism / reader-response — which, and why?)</li>
+      <li>A critic shows a text's meaning comes from a system of signs, then another shows that system always leaks. → ____________ and ____________ (which pair, and why?)</li>
+      <li>One reading centres class, another centres gender, a third centres empire. → ____________, ____________, ____________ (which three lenses, and why?)</li>
+      <li>A reading treats the poem as a dream-symptom of repressed desire. → ____________ (psychoanalysis / ecocriticism — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair/trio, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>structuralism</strong> vs. <strong>post-structuralism</strong> — show one finds meaning in the system, one doubts the system holds.</li>
+      <li><strong>New Criticism</strong> vs. <strong>reader-response</strong> — show one locates meaning in the text, one in the act of reading.</li>
+      <li><strong>Marxism</strong> vs. <strong>feminism</strong> vs. <strong>postcolonialism</strong> — show the three distinct axes of power each centres.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Critical-Schools Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Name your lens; don't just imply it.</strong> A top-band IB commentary states the framework (a feminist, Marxist, or New Historicist reading) before analysing. Pair today's schools with Day 24's concepts — feminism theorises patriarchy, Marxism reads ideology — so your lens is explicit and your evidence targeted, not accidental.
+    </li>
+    <li>
+      <strong>Hold the formalism ↔ reader-response axis.</strong> New Criticism and formalism centre the made object; reader-response and post-structuralism hand meaning to the reader (Day 63). Decide which you are arguing and cite the matching evidence — a close-verbal reading and a reader-centred reading are different essays, not the same one phrased loosely.
+    </li>
+    <li>
+      <strong>Structure vs. its undoing is the century's key shift.</strong> Learn structuralism (meaning from the sign-system) and post-structuralism (no fixed system) as a pair, with deconstruction as the method that performs the turn. This single distinction lets you place Barthes, Foucault, and Derrida precisely — and it connects to Day 59's syntactic relations they trouble.
+    </li>
+    <li>
+      <strong>Keep the three political axes distinct.</strong> Marxism = class/ideology, feminism = gender/patriarchy, postcolonialism = empire/other (Day 24's intersectionality says they overlap). Confusing them misreads your evidence; naming the axis makes a political reading exact. Ecocriticism and queer theory are the modern expansions — treat them as additional lenses, not synonyms.
+    </li>
+    <li>
+      <strong>New Historicism makes text and moment co-produce.</strong> Unlike the formalists who bracket history, New Historicism reads power circulating between poem and period (cf. Day 63's zeitgeist / horizon of expectations). Use it when a text's meaning depends on its historical moment — exactly Duffy's 1990s reception.
+    </li>
+    <li>
+      <strong>Schools are tools, not badges.</strong> The best IB writing blends lenses deliberately — a Marxist-feminist-postcolonial reading of The World's Wife is legitimate because the poem is about class, gender, and empire at once. Anchor each move in a named school (today's vocabulary) and you turn description into argument — the bridge straight into Phase 4's essay writing. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 65 (Next): Week 10, Day 4 — Technical Terminology (reasoned default, TBC)</strong><br>
+    Day 64 named the <em>critical schools</em> that organise Day 24's concepts and Day 63's reader-centred vocabulary — formalism, New Criticism, structuralism, post-structuralism, deconstruction, New Historicism, feminism, Marxism, psychoanalysis, postcolonialism, ecocriticism, and queer theory. Day 65 likely continues Phase 3 by turning these lenses onto <em>textual application</em> — a probable candidate is <em>Technical Terminology: Tone, Attitude &amp; Register Terminology</em> (precise adjectives for speaker stance, building on Day 26's register and Day 32's stance/modality) or a <em>Cognitive &amp; Philosophical Terminology</em> set (epistemology, ontology, dialectic, phenomenology) that bridges toward Phase 4's argumentative essays. These keep extending the technical spine before Week 10's consolidation (Day 66) and assessment (Day 67). <em>(Note: the exact Day 65 topic is a reasoned default continuing the Phase 3 spine; correct the sequence if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 552 words learned (of ~1,300). Week 10 continues — your Phase 3 technical toolkit now names not only a text's tropes, sounds, genres, narration, stylistic apparatus, intertextual relations, and reception, but the very <em>schools of interpretation</em> by which you read it. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 10, Day 64<br>
+  552 words learned so far (+12 today) · 748 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
