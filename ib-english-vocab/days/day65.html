@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 65</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 65 / 112 — Week 10, Day 4 — Technical Terminology: Cognitive &amp; Philosophical Terminology</div>
+  <div class="date">Wednesday, 11 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 10)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">62</div>
+      <div class="dot done">63</div>
+      <div class="dot done">64</div>
+      <div class="dot today">65</div>
+      <div class="dot">66</div>
+      <div class="dot">67</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 62:</strong></td><td>Week 10, Day 1 — Technical Terminology: Intertextuality, Allusion &amp; Appropriation (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 63:</strong></td><td>Week 10, Day 2 — Technical Terminology: Reception, Influence &amp; the Literary Canon (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 64:</strong></td><td>Week 10, Day 3 — Technical Terminology: Critical Schools &amp; Theoretical Frameworks (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 65:</strong></td><td><strong>Week 10, Day 4 — Technical Terminology: Cognitive &amp; Philosophical Terminology (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 66:</strong></td><td>Week 10, Day 5 — Technical Terminology: Consolidation &amp; Review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 67:</strong></td><td>Week 10, Day 6 — Technical Terminology: Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 50 spaced review<br>(Nouns of Scene &amp; Image — tableau, vista, milieu…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Cognitive &amp; Philosophical Terminology</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 10 <em>continues</em> Phase 3 — <em>Technical Terminology</em>. Day 56–59 named the schemes/sound, genre/mode, narrative/focalisation, and stylistic-linguistic apparatus; Day 60–61 consolidated and assessed them; Day 62 opened Week 10 with intertextuality, Day 63 with reception/influence/canon, Day 64 with the <em>critical schools</em> that organise how we read. Today we name the <em>cognitive and philosophical vocabulary</em> that lets you discuss <em>how knowledge, being, consciousness, and meaning are constituted</em> in a text — the meta-language that turns a commentary into an argument about <em>epistemology</em>, <em>ontology</em>, and <em>perception</em>. This is the direct terminological bridge into Phase 4's argumentative essays.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 50 spaced review — the 12 nouns of scene &amp; image (tableau, vignette, backdrop, setting, vista, panorama, landscape, canvas, milieu, still, locale, composition) &rarr; (2) 12 new cognitive/philosophical terms &rarr; (3) three distinction boxes (epistemology vs. ontology; subjectivity vs. intersubjectivity; essentialism vs. constructivism) &rarr; (4) practice. The Day 50 review is deliberate: those nouns are the <em>concrete vehicles</em> of the perceived world a text presents, and today's <em>phenomenology</em> and <em>subjectivity</em> name <em>how</em> that world is experienced and known — at the ~15-day gap it re-locks the imagery toolkit right as Phase 3 turns toward abstract argument.
+  </div>
+
+  <!-- ============ DAY 50 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 50 Spaced Review — 12 Nouns of Scene &amp; Image</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~15-day spaced pass on the <em>scene &amp; image nouns</em> from Day 50 (Week 8, Day 1). Read each, <strong>recall its precise shade before looking</strong>, then check. These name the <em>presented world</em> of a text — and today's <em>phenomenology</em> and <em>subjectivity</em> concern exactly <em>how that world is experienced and known</em>. After two weeks these should be firm, but the spaced pass re-locks them before Week 10's consolidation (Day 66).
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">tableau</div>
+      <div class="rdef"><em>A static, composed picture or scene presented as if framed — a "living picture" held for contemplation.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">vignette</div>
+      <div class="rdef"><em>A brief, evocative episode or sketch — a small self-contained scene that implies a larger whole.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">backdrop</div>
+      <div class="rdef"><em>The setting or context behind the action; the background against which events unfold.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">setting</div>
+      <div class="rdef"><em>The time and place (and social milieu) in which a narrative occurs — the where-and-when.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">vista</div>
+      <div class="rdef"><em>A distant view or prospect, often suggesting an expansion of perspective or horizon.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">panorama</div>
+      <div class="rdef"><em>A wide, comprehensive view of a scene or subject — the whole sweep rather than a detail.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">landscape</div>
+      <div class="rdef"><em>The natural scenery of a place, frequently carrying symbolic or emotional weight.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">canvas</div>
+      <div class="rdef"><em>The surface or space on which a scene is composed — the text treated as a painting.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">milieu</div>
+      <div class="rdef"><em>The social environment or surroundings that shape characters, action, and meaning.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">still</div>
+      <div class="rdef"><em>A single static frame, especially one isolated from a moving sequence.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">locale</div>
+      <div class="rdef"><em>The specific place where events occur — the precise where of a scene.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">composition</div>
+      <div class="rdef"><em>The arrangement of elements within a scene or text — how the parts are placed to mean.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which three name a <em>framed or static picture</em> (tableau, still, canvas)? Which three name the <em>where</em> of a scene (setting, locale, milieu)? Which two name a <em>wide view</em> (vista, panorama)? Today you name the <em>perceiver</em> behind these images: a <em>tableau</em> is what a situated <em>subjectivity</em> frames, and <em>phenomenology</em> describes the lived experience of that framing. If 2–3 feel fuzzy, write one line pairing each noun with the sense it evokes before moving on: "a <em>vista</em> is a distant view that expands perspective" is already a top-band sentence.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Cognitive &amp; Philosophical Terminology</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "COGNITIVE &amp; PHILOSOPHICAL TERMINOLOGY"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of how we know and are.</strong> A top-band IB commentary does not only describe what a text <em>shows</em> — it can name the <em>conditions of knowing and being</em> the text stages. These twelve terms let you discuss <em>epistemology</em> (how knowledge is produced), <em>ontology</em> (what is real in a text's world), <em>phenomenology</em> (lived experience as presented), <em>subjectivity</em> and <em>intersubjectivity</em> (the situated and the shared standpoint), <em>intentionality</em> (consciousness directed at meaning), <em>aporia</em> (irresolvable doubt), <em>the sublime</em> and <em>liminality</em> (excess and the threshold), and the structural pair <em>binary opposition</em> — then the great debate <em>essentialism</em> vs. <em>constructivism</em>. Together with Day 64's critical schools, this is the apparatus for the argumentative, thesis-driven writing of Phase 4.
+  </p>
+
+  <!-- Word 1: epistemology -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">epistemology</span>
+      <span class="ipa">/ɪˌpɪstɪˈmɒlədʒi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The theory of knowledge — how we know what we know, and what counts as knowable. In literary analysis it names how a text produces, questions, or withholds certainty (e.g. an unreliable narrator destabilises the text's epistemology).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the poem's epistemology" · "an epistemological unease" · "the text questions its own epistemology"
+    </div>
+    <p class="example">
+      "Duffy's 'Mrs Lazarus' stages an epistemological crisis: the speaker cannot trust what she sees or remembers, and the poem's meaning stays uncertain because its grounds of knowledge are never secure."
+      <span class="source">— IB Lang &amp; Lit commentary practice</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "we don't know what's true". Epistemology = the <em>theory of how knowledge is produced and doubted</em> (cf. Word 2 <em>ontology</em> — which asks what exists, not how we know it; cf. Day 63's <em>hermeneutics</em> — the practice of interpretation that epistemology grounds). Distinguish <em>epistemology</em> (conditions of knowing) from a vague "it's ambiguous". Pair with Day 24's <em>the unconscious</em> — what cannot be known consciously is an epistemological limit. Connects to Word 7 <em>aporia</em>: the moment knowing breaks down. Use "epistemology" to name a text's politics of knowledge.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the text's epistemology · an epistemological crisis · epistemological uncertainty · question its epistemology · an epistemological reading</p>
+  </div>
+
+  <!-- Word 2: ontology -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">ontology</span>
+      <span class="ipa">/ɒnˈtɒlədʒi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The study of being — what exists, and what kind of reality a text's world assumes. It asks not "how do we know?" but "what is real here?" (e.g. magic realism forces an ontology in which the impossible is ordinary).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the ontology of the text" · "a contested ontology" · "the text's ontological assumptions"
+    </div>
+    <p class="example">
+      "The World's Wife presumes an ontology in which the silenced woman can speak back: Duffy's revisions are not realistic but they are ontologically assertive — they insist a different reality is possible."
+      <span class="source">— feminist / revisionist reading</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "what's real in the story". Ontology = the <em>study of what exists in a text's world</em> (cf. Word 1 <em>epistemology</em> — the how-we-know twin question; cf. Day 64's <em>constructivism</em> — which says even 'what exists' is made, not given). Distinguish <em>ontology</em> (being/reality) from mere "theme". Pair with Day 50's <em>milieu / landscape</em> — the ontology a setting implies. Connects to Word 11 <em>essentialism</em>: an essentialist ontology treats kinds as fixed. Use "ontology" to name a text's assumed reality.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the text's ontology · an ontology of · ontological assumptions · a contested ontology · ontological status</p>
+  </div>
+
+  <!-- EPISTEMOLOGY vs ONTOLOGY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: epistemology vs. ontology (how we know vs. what exists)</h4>
+    <p>Both are foundational philosophical questions — the key is <em>which question you are asking</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>epistemology</strong> — <em>HOW WE KNOW</em>; it concerns the grounds, limits, and production of knowledge (certainty, doubt, interpretation).<br>
+      &rarr; "Can the narrator be trusted? What counts as knowing here?" — a question of grounds.
+    </p>
+    <p style="margin-top:8px;">
+      <strong>ontology</strong> — <em>WHAT EXISTS</em>; it concerns being and the reality a text assumes (what kinds of thing are real).<br>
+      &rarr; "What is real in this world — and is the impossible ordinary here?" — a question of being.
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you probing <em>the conditions of knowledge</em> (epistemology) or <em>the nature of reality</em> (ontology)? Confusing them misstates your claim — an analysis of an unreliable narrator is epistemological, while an analysis of a magical-realist world is ontological. Both sit beside Word 7 <em>aporia</em> (epistemology's breakdown) and Word 11 <em>essentialism</em> (ontology's fixed-kinds view). Name which, and your philosophical framing is exact.
+    </p>
+  </div>
+
+  <!-- Word 3: phenomenology -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">phenomenology</span>
+      <span class="ipa">/fəˌnɒmɪˈnɒlədʒi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The study of lived, immediate experience as it is consciously presented — how the world shows up to a perceiving subject before it is conceptualised. In literature it names the texture of felt, embodied perception.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a phenomenological reading" · "the phenomenology of grief" · "phenomenological attention to the body"
+    </div>
+    <p class="example">
+      "A phenomenological account of 'Mrs Midas' stays with the wife's sensory shock — the gold's cold weight, the light's wrongness — before any moral is drawn; meaning emerges from felt experience."
+      <span class="source">— phenomenological criticism</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "how it feels to be there". Phenomenology = the <em>study of lived conscious experience as presented</em> (cf. Word 4 <em>subjectivity</em> — the standpoint that does the experiencing; cf. Day 50's <em>tableau / vista</em> — the images phenomenology describes from within). Distinguish <em>phenomenology</em> (experience-before-concepts) from a plain "description of feeling". Pair with Day 51's <em>introspection / yearning</em> — phenomenology formalises those interiors. Connects to Word 9 <em>liminality</em>: threshold states are phenomenologically charged. Use "phenomenology" to name experience-before-interpretation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a phenomenological reading · the phenomenology of · phenomenological attention · phenomenological experience · phenomenological criticism</p>
+  </div>
+
+  <!-- Word 4: subjectivity -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">subjectivity</span>
+      <span class="ipa">/ˌsʌbdʒɛkˈtɪvɪti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The situated, personal standpoint of a perceiving mind — the fact that experience is always framed by a particular consciousness, body, and position. It is contrasted with the claim to neutral, objective observation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the speaker's subjectivity" · "a politics of subjectivity" · "embedded in female subjectivity"
+    </div>
+    <p class="example">
+      "The World's Wife is a poem of female subjectivity: each myth is refracted through a particular woman's consciousness, never a disinterested overview."
+      <span class="source">— feminist reading</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's from her point of view". Subjectivity = the <em>situated, personal standpoint of a perceiver</em> (cf. Word 5 <em>intersubjectivity</em> — the shared version; cf. Day 32's <em>stance / modality</em> — the linguistic marks of subjectivity). Distinguish <em>subjectivity</em> (a positioned consciousness) from mere "opinion". Pair with Word 3 <em>phenomenology</em> — subjectivity is what undergoes phenomenological experience. Connects to Word 11 <em>essentialism</em>: essentialism denies that identity is only subjective. Use "subjectivity" to name a positioned, non-neutral viewpoint.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the speaker's subjectivity · a politics of subjectivity · female subjectivity · embedded subjectivity · claim objectivity vs. subjectivity</p>
+  </div>
+
+  <!-- Word 5: intersubjectivity -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">intersubjectivity</span>
+      <span class="ipa">/ˌɪntəsʌbdʒɛkˈtɪvɪti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Meaning or experience that is co-constructed between subjects — shared and negotiated rather than privately held. In literature it names the space where reader, text, and context make sense together.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an intersubjective reading" · "meaning as intersubjective" · "the intersubjectivity of interpretation"
+    </div>
+    <p class="example">
+      "Meaning in The World's Wife is intersubjective: Duffy supplies the myth, the reader supplies the irony, and the poem's bite lives in the gap the two parties co-produce."
+      <span class="source">— reader-response / reception theory</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "we make sense of it together". Intersubjectivity = the <em>shared, co-constructed meaning between subjects</em> (cf. Word 4 <em>subjectivity</em> — the single standpoint it generalizes; cf. Day 63's <em>interpretive community</em> — the social form of intersubjectivity). Distinguish <em>intersubjectivity</em> (meaning-made-between) from a vague "it depends on the reader". Pair with Day 64's <em>reader-response</em> — intersubjectivity is its philosophical ground. Connects to Word 12 <em>constructivism</em>: both insist meaning is built, not found. Use "intersubjectivity" to name shared meaning-making.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an intersubjective reading · meaning as intersubjective · the intersubjectivity of · intersubjective negotiation · intersubjective space</p>
+  </div>
+
+  <!-- SUBJECTIVITY vs INTERSUBJECTIVITY distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: subjectivity vs. intersubjectivity (the single standpoint vs. the shared one)</h4>
+    <p>Both name standpoint — the key is <em>whether meaning stays private or becomes shared</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>subjectivity</strong> — <em>ONE POSITIONED CONSCIOUSNESS</em>; experience is framed by a particular perceiver (a speaker's, a narrator's, a body's).<br>
+      &rarr; "This is how <em>she</em> experiences it — from inside her standpoint."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>intersubjectivity</strong> — <em>MEANING MADE BETWEEN SUBJECTS</em>; sense is negotiated and co-produced rather than privately held.<br>
+      &rarr; "The poem's irony exists only between Duffy's myth and the reader's recognition."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you describing <em>a single situated viewpoint</em> (subjectivity) or <em>the shared space where meaning is built</em> (intersubjectivity)? Confusing them collapses the difference between a first-person poem and a reader-text exchange. Both sit beside Word 3 <em>phenomenology</em> (the experience they concern) and Day 63's <em>interpretive community</em> (intersubjectivity's social form). Name which, and your account of standpoint is exact.
+    </p>
+  </div>
+
+  <!-- Word 6: intentionality -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">intentionality</span>
+      <span class="ipa">/ɪnˌtɛnʃəˈnælɪti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The "aboutness" of consciousness — the fact that mental states are always directed at objects, meanings, or absent things. In literary theory it also frames the long debate over authorial intent vs. textual meaning.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the intentionality of the gaze" · "language's intentionality" · "intentionality and the text"
+    </div>
+    <p class="example">
+      "The speaker's intentionality fixes on the absent husband: every image of gold is directed outward at the man who is not there, and the poem's structure follows that aim."
+      <span class="source">— phenomenological / narratological reading</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's all directed at X". Intentionality = the <em>directedness of consciousness toward an object or meaning</em> (cf. Word 4 <em>subjectivity</em> — the conscious standpoint that intends; cf. Day 64's <em>New Criticism</em> — which rejects authorial intentionality as irrelevant). Distinguish <em>intentionality</em> (consciousness-aimed-at) from the everyday "intention/purpose" — technically related but the philosophical term is about directedness, not planning. Pair with Day 58's <em>free indirect discourse</em> — the technique that shows a character's intentionality from inside. Connects to Word 3 <em>phenomenology</em>: intentionality is how experience is "of" something. Use "intentionality" to name directed consciousness.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the intentionality of · language's intentionality · directed intentionality · intentionality and meaning · the structure of intentionality</p>
+  </div>
+
+  <!-- Word 7: aporia -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">aporia</span>
+      <span class="ipa">/əˈpɔːriə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">An irreducible doubt, contradiction, or impasse within an argument or text — a point where reasoning can no longer proceed without undoing itself. Post-structuralist reading often locates aporia as the text's truth.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an aporia at the poem's centre" · "the aporia of the argument" · "the text's aporia"
+    </div>
+    <p class="example">
+      "The final stanza of 'Mrs Lazarus' reaches an aporia: resurrection is both longed for and refused, and the poem cannot resolve the contradiction it has built — that irresolution is the point."
+      <span class="source">— deconstructive reading</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it contradicts itself". Aporia = the <em>irresolvable internal contradiction a text cannot close</em> (cf. Word 1 <em>epistemology</em> — aporia is where knowing breaks; cf. Day 64's <em>deconstruction</em> — the method that seeks aporia in a text's oppositions). Distinguish <em>aporia</em> (a structural impasse) from a mere "plot hole" or "confusing bit". Pair with Day 16's <em>paradox</em> — aporia is paradox raised to a philosophical crisis. Connects to Word 12 <em>constructivism</em>: if meaning is constructed, aporia shows the construction failing. Use "aporia" to name a text's productive contradiction.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an aporia at · the aporia of · the text's aporia · reach an aporia · locate the aporia</p>
+  </div>
+
+  <!-- Word 8: sublime -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">sublime</span>
+      <span class="ipa">/səˈblaɪm/</span>
+      <span class="pos">noun (the sublime)</span>
+    </div>
+    <p class="definition">An aesthetic category for vastness, power, or terror that overwhelms reason and comprehension — the experience of being simultaneously attracted and frightened by what exceeds grasp (Longinus; Burke; Kant).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the sublime" · "a sublime terror" · "the sublime and the beautiful"
+    </div>
+    <p class="example">
+      "The golden curse in 'Mrs Midas' tips into the sublime: wealth becomes a magnitude that dwarfs the human, and the poem's awe is indistinguishable from its horror."
+      <span class="source">— aesthetic / Romantic theory</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's awesome and terrifying". The sublime = the <em>aesthetic of overwhelming, reason-defeating magnitude</em> (cf. Word 7 <em>aporia</em> — both exceed what mind can contain; cf. Day 57's <em>ode / elegy</em> — forms that often court the sublime). Distinguish <em>the sublime</em> (a technical aesthetic term) from the casual adjective "sublime" meaning "excellent". Pair with Day 50's <em>panorama / vista</em> — vast views are classic sublime triggers. Connects to Word 9 <em>liminality</em>: the threshold where the human meets the overwhelming. Use "the sublime" to name awe-that-terrifies.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the sublime · a sublime terror · the sublime and the beautiful · experience the sublime · the sublime magnitude</p>
+  </div>
+
+  <!-- Word 9: liminality -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">liminality</span>
+      <span class="ipa">/ˌlɪmɪˈnælɪti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A threshold or in-between state — neither one thing nor another — where normal structures, identities, and norms are suspended. Borrowed from anthropology (van Gennep, Turner); powerful for reading transitions, thresholds, and hybrid figures.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a state of liminality" · "liminal spaces" · "the liminal figure"
+    </div>
+    <p class="example">
+      "Duffy's revising women occupy a liminality between myth and modernity: neither the silent original nor a fully free agent, they speak from the threshold where one identity is ending and another has not begun."
+      <span class="source">— revisionist / postcolonial reading</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "in-between, not settled". Liminality = the <em>threshold state where norms and identities are suspended</em> (cf. Word 8 <em>the sublime</em> — the overwhelming edge it borders; cf. Day 24's <em>hybridity</em> — the postcolonial kin of liminal identity). Distinguish <em>liminality</em> (a structured in-between) from vague "uncertainty". Pair with Day 51's <em>persona / facade</em> — the liminal self performed between roles. Connects to Word 12 <em>constructivism</em>: the threshold is where constructed identities are remade. Use "liminality" to name the in-between.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a state of liminality · liminal spaces · the liminal figure · occupy liminality · a liminal moment</p>
+  </div>
+
+  <!-- Word 10: binary opposition -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">binary opposition</span>
+      <span class="ipa">/ˈbaɪnəri ˌɒpəˈzɪʃən/</span>
+      <span class="pos">noun (phrase)</span>
+    </div>
+    <p class="definition">A paired set of contrary concepts (self/other, nature/culture, speech/writing, male/female) that structure a text's or a culture's meaning. Structuralism holds meaning arises from such oppositions; post-structuralism questions their stability.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the self/other binary opposition" · "a coniminary opposition" · "disrupt the binary opposition"
+    </div>
+    <p class="example">
+      "The World's Wife repeatedly unmasks the husband/wife binary opposition: Duffy shows the 'silent wife' as the condition of the husband's voice, then inverts the pair so the opposition can no longer hold."
+      <span class="source">— structuralist / post-structuralist reading</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's set up as opposites". Binary opposition = the <em>paired contraries that organise meaning</em> (cf. Day 64's <em>structuralism</em> — which reads by the opposition; cf. <em>deconstruction</em> — which inverts it). Distinguish <em>binary opposition</em> (a structure of two linked contraries) from any old contrast — it must be a <em>systematic</em> pair. Pair with Day 16's <em>antithesis</em> — the rhetorical shape of an opposition. Connects to Word 12 <em>constructivism</em>: the pair is constructed, not natural. Use "binary opposition" to name a structuring pair.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the X/Y binary opposition · a binary opposition · disrupt the binary · the self/other opposition · deconstruct the binary</p>
+  </div>
+
+  <!-- Word 11: essentialism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">essentialism</span>
+      <span class="ipa">/ɪˈsɛnʃəlɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The view that entities (kinds, identities, genders) have fixed, inherent natures — an "essence" that precedes and determines them. In literary and cultural theory it is usually the position critics argue against.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "biological essentialism" · "resist essentialism" · "the essentialist view of gender"
+    </div>
+    <p class="example">
+      "A feminist reading of The World's Wife rejects essentialism: the poems refuse the idea that 'wife' or 'woman' names a fixed nature, showing instead that the role is imposed and revisable."
+      <span class="source">— feminist / queer theory</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's just their nature". Essentialism = the <em>belief in fixed, inherent kinds</em> (cf. Word 12 <em>constructivism</em> — its direct opposite; cf. Day 64's <em>queer theory</em> — which attacks essentialist identity). Distinguish <em>essentialism</em> (ontological fixedness) from simple "generalisation". Pair with Word 2 <em>ontology</em> — an essentialist ontology treats kinds as given. Connects to Word 10 <em>binary opposition</em>: essentialism is what makes the pair feel natural. Use "essentialism" to name fixed-nature thinking.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> biological essentialism · resist essentialism · the essentialist view · essentialism and identity · reject essentialism</p>
+  </div>
+
+  <!-- ESSENTIALISM vs CONSTRUCTIVISM distinction -->
+  <div class="distinction-box">
+    <h4>⚠️ Crucial Distinction: essentialism vs. constructivism (fixed nature vs. made meaning)</h4>
+    <p>Both are theories of what identities and meanings are — the key is <em>whether they are given or made</em>:</p>
+    <p style="margin-top:8px;">
+      <strong>essentialism</strong> — <em>FIXED, INHERENT NATURE</em>; kinds and identities have an essence that precedes and determines them (e.g. "women are naturally X").<br>
+      &rarr; "The role is who she essentially is — unchangeable."
+    </p>
+    <p style="margin-top:8px;">
+      <strong>constructivism</strong> — <em>MADE, NOT GIVEN</em>; identities and meanings are socially and linguistically constructed through practice, not found ready-made.<br>
+      &rarr; "The role is imposed and rehearsed — a construct, open to revision."
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:var(--ink-soft);">
+      The test: are you treating a category as <em>natural and fixed</em> (essentialism) or as <em>produced and contestable</em> (constructivism)? This single opposition underwrites most modern literary-political argument — feminism, queer theory, and postcolonialism are largely constructivist (cf. Day 64's schools). Both sit beside Word 2 <em>ontology</em> (essentialism's fixed reality) and Word 10 <em>binary opposition</em> (the pair essentialism makes feel natural). Name which, and your theoretical stance is explicit.
+    </p>
+  </div>
+
+  <!-- Word 12: constructivism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">constructivism</span>
+      <span class="ipa">/kənˈstrʌktɪvɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The view that identities, meanings, and even realities are socially, linguistically, and historically constructed rather than given — produced in practice and therefore open to change (e.g. gender as performative, not essential).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a constructivist reading" · "social constructivism" · "meaning as constructed"
+    </div>
+    <p class="example">
+      "A constructivist reading of Duffy's personae treats each 'wife' as a constructed position the poem tries on and discards — identity is staged, not essential, and the revisions are the proof."
+      <span class="source">— social-constructionist criticism</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "it's a social product, not natural". Constructivism = the <em>view that meaning/identity are made, not found</em> (cf. Word 11 <em>essentialism</em> — its opposite; cf. Day 64's <em>queer theory / post-structuralism</em> — its theoretical allies). Distinguish <em>constructivism</em> (a theory of made-meaning) from the education-method sense of the word — in lit theory it means "socially constructed". Pair with Word 5 <em>intersubjectivity</em> — construction happens between subjects. Connects to Word 10 <em>binary opposition</em>: constructivism shows the pair is built, not natural. Use "constructivism" to name made-meaning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a constructivist reading · social constructivism · meaning as constructed · the social construction of · constructivist criticism</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Cognitive / Philosophical Term</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; the model notes follow each.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 65 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> epistemology · ontology · phenomenology · subjectivity · intersubjectivity · intentionality · aporia · sublime · liminality · binary opposition · essentialism · constructivism
+    </div>
+    <ol>
+      <li>"A commentary on how the text produces and withholds certainty is analysing its ____________.</li>
+      <li>"A reading of what is real in the poem's world — magic treated as ordinary — is an ____________ reading.</li>
+      <li>"Staying with the speaker's felt, embodied shock before drawing a moral is a ____________ approach.</li>
+      <li>"Naming the poem as one woman's positioned consciousness is invoking ____________.</li>
+      <li>"When meaning is co-made between Duffy's myth and the reader, that is ____________.</li>
+      <li>"The speaker's every image is directed at the absent husband — that directedness is ____________.</li>
+      <li>"The stanza reaches a contradiction it cannot close: an ____________.</li>
+      <li>"Wealth becomes a magnitude that dwarfs the human and terrifies — the ____________.</li>
+      <li>"The revising woman speaks from the threshold between myth and modernity: a state of ____________.</li>
+      <li>"The self/other pair that organises the collection is a ____________.</li>
+      <li>"The view that 'wife' names a fixed nature is ____________.</li>
+      <li>"The view that the role is imposed and revisable, not given, is ____________.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence naming a cognitive/philosophical lens you would apply to a text and the <em>effect</em> of that lens, using <strong>at least three</strong> Day 65 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "A [phenomenological / constructivist] reading of the text foregrounds the speaker's [subjectivity / liminality], exposing how its [epistemology / binary opposition] is [constructed / unsettled], so that meaning becomes [intersubjective / aporetic] rather than fixed…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>An essay asks whether the narrator can be trusted and what counts as knowing. → ____________ (epistemology / ontology — which, and why?)</li>
+      <li>A reading treats the speaking 'wife' as a positioned consciousness, not a neutral overview. → ____________ (subjectivity / intersubjectivity — which, and why?)</li>
+      <li>One critic says gender is fixed by nature; another says it is socially made. → ____________ and ____________ (which pair, and why?)</li>
+      <li>A poem's vast, terrifying scale overwhelms reason. → ____________ (the sublime / liminality — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair/trio, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>epistemology</strong> vs. <strong>ontology</strong> — show one asks how we know, one what exists.</li>
+      <li><strong>subjectivity</strong> vs. <strong>intersubjectivity</strong> — show one is a single standpoint, one shared meaning.</li>
+      <li><strong>essentialism</strong> vs. <strong>constructivism</strong> — show one treats kinds as fixed, one as made.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Cognitive &amp; Philosophical Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Hold the epistemology ↔ ontology pair.</strong> "How do we know?" and "What is real?" are the two foundational questions; a top-band commentary can name which it is asking. Pair epistemology with Word 7 <em>aporia</em> (where knowing breaks) and ontology with Word 11 <em>essentialism</em> (fixed reality) — the links make both exact.
+    </li>
+    <li>
+      <strong>Use phenomenology and subjectivity to discuss felt experience.</strong> Instead of "it feels sad", name the <em>phenomenology</em> of a moment (embodied, pre-conceptual perception) and the <em>subjectivity</em> that undergoes it. This upgrades descriptive commentary into precise analytical language — exactly what HL Paper 1 rewards.
+    </li>
+    <li>
+      <strong>Think standpoint on a scale: subjective → intersubjective.</strong> One poem is <em>subjectivity</em> (a single consciousness); a reader-text exchange is <em>intersubjectivity</em> (meaning co-made). Place your reading on that scale and you can justify why you cite the speaker's voice versus the reader's recognition — and connect both to Day 63's <em>interpretive community</em>.
+    </li>
+    <li>
+      <strong>Deploy aporia and the sublime for moments that exceed sense.</strong> When a text cannot resolve its own contradiction, that is <em>aporia</em>; when scale or terror overwhelms reason, that is <em>the sublime</em>. Both name experiences that outrun comprehension — powerful for endings, epiphanies, and ironic climaxes (cf. Day 58's <em>epiphany</em>/<em>defamiliarisation</em>).
+    </li>
+    <li>
+      <strong>Make liminality and binary opposition do structural work.</strong> Threshold figures occupy <em>liminality</em>; a text's organising contraries are <em>binary oppositions</em>. Naming both lets you show how a text sets up and then troubles its own structures — the move Day 64's <em>deconstruction</em> performs.
+    </li>
+    <li>
+      <strong>Anchor identity arguments in essentialism vs. constructivism.</strong> Almost every political reading (feminism, queer theory, postcolonialism) is constructivist at heart and argues against <em>essentialism</em>. State the stance explicitly and you turn description into argument — the direct bridge into Phase 4's thesis-driven essays. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 66 (Next): Week 10, Day 5 — Technical Terminology: Consolidation &amp; Review (0 new words)</strong><br>
+    Day 65 named the <em>cognitive and philosophical vocabulary</em> — epistemology, ontology, phenomenology, subjectivity, intersubjectivity, intentionality, aporia, the sublime, liminality, binary opposition, essentialism, and constructivism — that lets you discuss how a text produces knowledge, being, and meaning. Day 66 will regroup the whole of Week 10's technical toolkit (Days 62–65: intertextuality, reception/canon, critical schools, cognitive/philosophical) into functional recall grids with distinction pairs, and Day 67 will assess it via a guided mini-analysis — closing Phase 3's Week 10 before Weeks 11–12 extend the technical spine toward Phase 4 (Mastery &amp; Application). <em>(Note: the exact Day 66 topic follows the established Week 10 consolidation pattern; correct the sequence if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 564 words learned (of ~1,300). Week 10 continues — your Phase 3 technical toolkit now names not only a text's tropes, sounds, genres, narration, stylistic apparatus, intertextual relations, reception, and schools of reading, but the very <em>conditions of knowing and being</em> it stages. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 10, Day 65<br>
+  564 words learned so far (+12 today) · 736 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
