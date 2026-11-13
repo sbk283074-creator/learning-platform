@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 66</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Recall Cards (review grid) */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.15s;
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--gold-soft);
+    min-width: 90px;
+    text-align: center;
+    color: transparent;
+    user-select: none;
+  }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.teal {
+    background: linear-gradient(135deg, #2c7a7b 0%, #4fd1c5 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 66 / 112 — Week 10, Day 5 — Technical Terminology: Consolidation &amp; Review</div>
+  <div class="date">Friday, 13 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 10)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">62</div>
+      <div class="dot done">63</div>
+      <div class="dot done">64</div>
+      <div class="dot done">65</div>
+      <div class="dot today">66</div>
+      <div class="dot">67</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 62:</strong></td><td><strong>Intertextuality, Allusion &amp; Appropriation (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 63:</strong></td><td><strong>Reception, Influence &amp; the Literary Canon (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 64:</strong></td><td><strong>Critical Schools &amp; Theoretical Frameworks (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 65:</strong></td><td><strong>Cognitive &amp; Philosophical Terminology (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 66 →</strong></td><td><strong>Technical Terminology Consolidation &amp; Review</strong> — all 48 Week 10 terms regrouped by function + distinction grid</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 67:</strong></td><td>Week 10 Review &amp; Assessment — apply the full toolkit to a live passage</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">All Week 10 terms<br>(Days 62–65)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Consolidation day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">est. 40–55 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 10 is the <em>relational and critical</em> close of Phase 3 — it gives you the words for how texts <em>talk to other texts</em>, how they <em>live in tradition</em>, how <em>schools of reading</em> organise interpretation, and the <em>cognitive and philosophical metalanguage</em> that turns description into argument. Four days, four faces of the same critical act: <em>intertextuality &amp; appropriation</em> (Day 62), <em>reception &amp; the canon</em> (Day 63), <em>critical schools</em> (Day 64), and <em>cognitive &amp; philosophical terminology</em> (Day 65). Forty-eight technical terms in four sittings is a lot to hold — so today we do <strong>not</strong> learn anything new. We <strong>regroup</strong> all forty-eight by <em>function</em> (what each term lets you NAME in a text), so the words stop living in four separate lists and start living as one interconnected critical toolkit. The spaced-repetition pass <em>is</em> the week itself: this consolidation rehearses all forty-eight at the moment just before they would begin to fade.
+    <br><br>
+    <strong>Today's flow:</strong> (1) four functional recall grids (48 terms, by job not by day) &rarr; (2) twelve distinction pairs — your Week 10 exam armour &rarr; (3) mixed practice &rarr; (4) Day 67 preview. Notice the bridges worth making now: the <em>intertextual</em> terms (Day 62) supply the texts a <em>reception</em> history (Day 63) receives; the <em>critical schools</em> (Day 64) are the lenses that perform the <em>cognitive/philosophical</em> moves (Day 65) — a feminist reading (Day 64) is, in Day 65's terms, a <em>constructivist</em> and <em>intersubjective</em> practice. A top-band Paper 2 essay names a term from each grid in a single paragraph — and the four grids are exactly the four questions every critical analysis must answer: <em>what does it echo, how is it received, through which lens, and on what theory of knowledge does it rest</em>.
+  </div>
+
+  <!-- ============ FUNCTIONAL REGROUPING ============ -->
+  <h2><span class="icon">🔁</span> Week 10 Recall — 48 Terms by Function</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    Read each term and <strong>recall its precise shade before looking</strong>. They are ordered by <em>job</em>, not by day — this interleaving is what turns four lists into one toolkit.
+  </p>
+
+  <h3>① Intertextuality &amp; Appropriation (Day 62 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for how a text relates to other texts — reference, echo, reworking, and the breaking of the story frame.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">intertextuality</div>
+      <div class="rdef"><em>The web of relations a text has with other texts</em>; meaning produced through dialogue with prior writing.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">allusion</div>
+      <div class="rdef"><em>A brief, indirect reference</em> to another work, person, or event, assumed known.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">quotation</div>
+      <div class="rdef"><em>The direct, attributed citing</em> of another text's words within a new work.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">echo</div>
+      <div class="rdef"><em>A faint or partial repetition</em> of another text's phrase, rhythm, or image.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">appropriation</div>
+      <div class="rdef"><em>Taking a pre-existing text or figure</em> and reworking it for a new context or purpose.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pastiche</div>
+      <div class="rdef"><em>Imitation of another's style</em> or period, often as play or homage.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">parody</div>
+      <div class="rdef"><em>Comic or critical imitation</em> that exaggerates a style to mock or comment.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">homage</div>
+      <div class="rdef"><em>A respectful nod to a precursor</em> text or author, recognising influence.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">adaptation</div>
+      <div class="rdef"><em>Recasting a source work</em> into a new medium or form (novel → film).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">metafiction</div>
+      <div class="rdef"><em>Fiction that signals its own fictionality</em>, breaking the illusion.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">metalepsis</div>
+      <div class="rdef"><em>A breach of narrative levels</em> — a voice crosses the story-world boundary.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">palimpsest</div>
+      <div class="rdef"><em>A text on which earlier texts</em> remain traceable beneath the new one.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">② Reception &amp; the Canon (Day 63 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for a text's life in time and tradition — how it is read, valued, and admitted to the authorised shelf.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">reception</div>
+      <div class="rdef"><em>How a text is read and re-valued</em> by audiences across time.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">canon</div>
+      <div class="rdef"><em>The body of works deemed</em> authoritative or essential in a tradition.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">canonisation</div>
+      <div class="rdef"><em>The process by which a work</em> is admitted into the canon.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">influence</div>
+      <div class="rdef"><em>The effect one writer or text</em> exerts on later writers.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">legacy</div>
+      <div class="rdef"><em>The enduring impact and afterlife</em> of a work or author.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">reader-response</div>
+      <div class="rdef"><em>A critical approach placing meaning</em> in the reader's activity, not the text alone.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">implied reader</div>
+      <div class="rdef"><em>The ideal audience a text</em> implicitly addresses and constructs.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">interpretive community</div>
+      <div class="rdef"><em>A group sharing conventions</em> for how texts should be read.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hermeneutics</div>
+      <div class="rdef"><em>The theory and practice</em> of interpreting texts.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">zeitgeist</div>
+      <div class="rdef"><em>The spirit or intellectual climate</em> of an era, shaping writing and value.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">cultural capital</div>
+      <div class="rdef"><em>Cultural knowledge and taste</em> that confers status in a society.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">horizon of expectations</div>
+      <div class="rdef"><em>The reader's pre-existing norms</em> a new work meets or disrupts.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">③ Critical Schools (Day 64 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The named methodologies that organise how we read — the lenses you declare before you analyse.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">formalism</div>
+      <div class="rdef"><em>Reading focused on the text's</em> internal form, apart from context.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">new criticism</div>
+      <div class="rdef"><em>Close reading treating the poem</em> as a self-contained verbal object.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">structuralism</div>
+      <div class="rdef"><em>Analysis of underlying systems</em> and binary oppositions organising meaning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">post-structuralism</div>
+      <div class="rdef"><em>The critique of structuralism's</em> stable systems; meaning as unsettled.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">deconstruction</div>
+      <div class="rdef"><em>A method exposing the internal</em> contradictions and hierarchies of a text.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">new historicism</div>
+      <div class="rdef"><em>Reading texts within their</em> historical and political contexts, mutually shaping.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">feminism</div>
+      <div class="rdef"><em>Critique of patriarchy and</em> gendered power in texts and production.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">marxism</div>
+      <div class="rdef"><em>Analysis of class, labour, and</em> ideology in literary meaning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">psychoanalysis</div>
+      <div class="rdef"><em>Reading through desire, the</em> unconscious, and repression.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">postcolonialism</div>
+      <div class="rdef"><em>Critique of colonial power,</em> othering, and the aftermath of empire.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ecocriticism</div>
+      <div class="rdef"><em>Reading texts in relation</em> to environment, nature, the non-human.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">queer theory</div>
+      <div class="rdef"><em>Critique of fixed sexual and</em> gender identities as constructs.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">④ Cognitive &amp; Philosophical Terminology (Day 65 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The metalanguage of how we know and are — the conditions of knowledge, being, and meaning a text stages.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">epistemology</div>
+      <div class="rdef"><em>The theory of knowledge</em> — how we know, and what counts as knowable.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ontology</div>
+      <div class="rdef"><em>The study of being</em> — what exists, what reality a text's world assumes.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">phenomenology</div>
+      <div class="rdef"><em>The study of lived, immediate</em> experience as presented, before concept.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">subjectivity</div>
+      <div class="rdef"><em>The situated, personal</em> standpoint of a perceiving mind.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">intersubjectivity</div>
+      <div class="rdef"><em>Meaning co-constructed</em> between subjects, shared rather than private.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">intentionality</div>
+      <div class="rdef"><em>The directedness of consciousness</em> toward an object or meaning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">aporia</div>
+      <div class="rdef"><em>An irreducible contradiction</em> or impasse a text cannot close.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sublime</div>
+      <div class="rdef"><em>The aesthetic of vastness/terror</em> that overwhelms reason.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">liminality</div>
+      <div class="rdef"><em>A threshold, in-between state</em> where norms and identities are suspended.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">binary opposition</div>
+      <div class="rdef"><em>A paired set of contraries</em> (self/other) structuring meaning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">essentialism</div>
+      <div class="rdef"><em>The view that kinds/identities</em> have fixed, inherent natures.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">constructivism</div>
+      <div class="rdef"><em>The view that identities/meanings</em> are made, not given.</div>
+    </div>
+  </div>
+
+  <div class="review-prompt">
+    <strong>Self-assessment:</strong> The four grids answer four different critical questions. <em>① Intertextuality</em> = "what does it echo or rework?" <em>② Reception &amp; Canon</em> = "how is it read and valued in time?" <em>③ Critical Schools</em> = "through which lens do I read?" <em>④ Cognitive &amp; Philosophical</em> = "on what theory of knowing/being does it rest?" A strong Paper 2 or HL essay reaches for at least one term from each grid when framing an argument. Today's job is to make all forty-eight retrievable — not as four lists, but as one web. Notice the bridges: an <em>allusion</em> (①) is exactly what a <em>reception</em> history (②) tracks; a <em>feminist</em> reading (③) is, in Day 65's terms, a <em>constructivist</em> and <em>intersubjective</em> practice (④); <em>deconstruction</em> (③) is the method that seeks the <em>aporia</em> (④) inside a text's oppositions.
+  </div>
+
+  <!-- ============ DISTINCTION GRID ============ -->
+  <h2><span class="icon">⚖️</span> The 12 Distinction Pairs (Your Week 10 Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    IB markers reward precise discrimination. These are the pairs most often confused across the four Week 10 grids — know the exact seam between each (three per grid).
+  </p>
+
+  <div class="distinction-box">
+    <h4>① allusion vs. quotation</h4>
+    <p><strong>allusion</strong> — <em>brief and indirect</em>; it points without citing, trusting the reader to catch the echo.<br>
+    <strong>quotation</strong> — <em>direct and attributed</em>; the source's words are set out and credited.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both invoke another text (①), but allusion is <em>glancing and unmarked</em> while quotation is <em>explicit and owned</em>. "He was a real Scrooge" is an allusion; "as Dickens wrote, 'Bah! Humbug'" is a quotation. The seam is attribution: does the text name its source or merely hint at it? Name which you mean.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>② parody vs. pastiche</h4>
+    <p><strong>parody</strong> — <em>critical or comic exaggeration</em>; it mocks by amplifying a style's tics.<br>
+    <strong>pastiche</strong> — <em>affectionate imitation</em>; it honours or plays within a style without mocking it.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both imitate another's manner (①), but parody aims a <em>barb</em> while pastiche offers a <em>bow</em>. A parody of Duffy would exaggerate her monologues to ridicule; a pastiche would write convincingly "in the manner of Duffy." The seam is intent: is the imitation laughing at or loving the original?</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>③ appropriation vs. homage</h4>
+    <p><strong>appropriation</strong> — <em>taking and repurposing</em> a figure or text for a new, often contesting, agenda.<br>
+    <strong>homage</strong> — <em>a respectful nod</em> that acknowledges debt without claiming the source.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both reuse a precursor (①), but appropriation is <em>assertive and revisionist</em> (Duffy's The World's Wife takes the myth and talks back) while homage is <em>reverent</em>. The seam is power: is the new text challenging the old or saluting it? Duffy's revisionism is appropriation, not homage.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>④ canon vs. canonisation</h4>
+    <p><strong>canon</strong> — <em>the settled body of authorised works</em>; the shelf itself.<br>
+    <strong>canonisation</strong> — <em>the process of being admitted</em> to that shelf.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both concern the authorised tradition (②), but canon is the <em>noun-state</em> (the list) while canonisation is the <em>verb-process</em> (how a text gets on the list). "Shakespeare is in the canon" vs. "the novel's canonisation took a century." The seam is static vs. dynamic — naming which lets you discuss who decides and why.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑤ reception vs. influence</h4>
+    <p><strong>reception</strong> — <em>audience-over-time</em>; how readers and critics receive a text.<br>
+    <strong>influence</strong> — <em>writer-to-writer</em>; how one author shapes the next.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both describe a text's reach (②), but reception looks <em>downstream to readers</em> while influence looks <em>downstream to authors</em>. A text's reception includes its reviews and classroom life; its influence includes the writers it spawned. The seam is direction: toward the public or toward the next maker?</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑥ implied reader vs. interpretive community</h4>
+    <p><strong>implied reader</strong> — <em>the ideal addressee built into one text</em>; a single work's built-in audience.<br>
+    <strong>interpretive community</strong> — <em>a group sharing reading conventions</em> across many texts.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are reader-centred (②), but the implied reader is <em>text-specific and singular</em> while the interpretive community is <em>social and cross-textual</em>. A poem constructs its own implied reader; the New Critics formed an interpretive community. The seam is scale: one work's address vs. a society of readers.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑦ structuralism vs. post-structuralism</h4>
+    <p><strong>structuralism</strong> — <em>meaning arises from stable systems</em> and binary oppositions beneath the text.<br>
+    <strong>post-structuralism</strong> — <em>those systems are unstable</em>; meaning slips and is deferred.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both read by structure (③), but structuralism seeks the <em>fixed code</em> while post-structuralism shows the code <em>always leaks</em>. A structuralist maps the self/other opposition; a post-structuralist shows it cannot hold. The seam is confidence: is the system secure or perpetually undoing itself?</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑧ New Criticism vs. reader-response</h4>
+    <p><strong>New Criticism</strong> — <em>the text is autonomous</em>; meaning lives in the verbal object, independent of reader.<br>
+    <strong>reader-response</strong> — <em>meaning is co-made</em>; the reader's activity completes the text.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are twentieth-century methods (③), but New Criticism is <em>text-centred and closed</em> while reader-response is <em>reader-centred and open</em>. The seam is where meaning resides: in the poem or in the meeting of poem and reader? This is the great divide Day 65's <em>intersubjectivity</em> resolves toward the reader.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑨ Marxism / Feminism / Postcolonialism (three axes of power)</h4>
+    <p><strong>marxism</strong> — <em>class and capital</em>; how economic structures and ideology produce meaning.<br>
+    <strong>feminism</strong> — <em>gender and patriarchy</em>; how power is gendered in text and production.<br>
+    <strong>postcolonialism</strong> — <em>empire and othering</em>; how colonial histories and race shape the text.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">All three are political-material schools (③), but each names a <em>different axis of power</em>: economic (Marxism), gendered (feminism), imperial (postcolonialism). They are not competitors but overlapping lenses — a single text can be read through all three. The seam is which structure of domination you are tracing; often you deploy more than one at once.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑩ epistemology vs. ontology</h4>
+    <p><strong>epistemology</strong> — <em>HOW WE KNOW</em>; the grounds, limits, and production of knowledge.<br>
+    <strong>ontology</strong> — <em>WHAT EXISTS</em>; the being and reality a text's world assumes.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are foundational questions (④), but epistemology asks <em>how knowledge is produced and doubted</em> while ontology asks <em>what is real</em>. An unreliable narrator is an epistemological problem; a magical-realist world is an ontological one. The seam is the question: are you probing the conditions of knowing or the nature of being?</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑪ subjectivity vs. intersubjectivity</h4>
+    <p><strong>subjectivity</strong> — <em>ONE positioned consciousness</em>; experience framed by a single perceiver.<br>
+    <strong>intersubjectivity</strong> — <em>MEANING MADE BETWEEN SUBJECTS</em>; sense co-constructed and shared.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both name standpoint (④), but subjectivity is <em>private and singular</em> while intersubjectivity is <em>social and shared</em>. A first-person poem is subjectivity; a reader-text exchange is intersubjectivity. The seam is whether meaning stays in one head or is built between heads.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑫ essentialism vs. constructivism</h4>
+    <p><strong>essentialism</strong> — <em>FIXED, INHERENT NATURE</em>; kinds and identities have an essence.<br>
+    <strong>constructivism</strong> — <em>MADE, NOT GIVEN</em>; identities and meanings are produced in practice.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both theorise what identities are (④), but essentialism treats categories as <em>natural and fixed</em> while constructivism treats them as <em>contestable and made</em>. This single opposition underwrites most modern literary-political argument — feminism, queer theory, and postcolonialism are largely constructivist. The seam is given vs. made.</span></p>
+  </div>
+
+  <!-- ============ PRACTICE EXERCISES ============ -->
+  <h2><span class="icon">✏️</span> Practice Exercises</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Name the Term</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Identify the single best Week 10 term for each extract. Use the functional grids above.</p>
+    <div class="word-bank">
+      <strong>Pool:</strong> intertextuality · allusion · quotation · echo · appropriation · pastiche · parody · homage · adaptation · metafiction · metalepsis · palimpsest · reception · canon · canonisation · influence · legacy · reader-response · implied reader · interpretive community · hermeneutics · zeitgeist · cultural capital · horizon of expectations · formalism · new criticism · structuralism · post-structuralism · deconstruction · new historicism · feminism · marxism · psychoanalysis · postcolonialism · ecocriticism · queer theory · epistemology · ontology · phenomenology · subjectivity · intersubjectivity · intentionality · aporia · sublime · liminality · binary opposition · essentialism · constructivism
+    </div>
+    <ol>
+      <li>"The novel's characters step out of the page to argue with the author — a brazen ____________ that shatters the story frame." &rarr; <span class="blank">________</span></li>
+      <li>"A Marxist reading exposes how the text's ____________ naturalises the wealth of its ruling class." &rarr; <span class="blank">________</span></li>
+      <li>"Duffy's 'Mrs Midas' is an ____________ of the Midas myth — she takes the figure and makes it speak from the wife's side." &rarr; <span class="blank">________</span></li>
+      <li>"The poem assumes you know your Genesis; the unmarked ____________ flashes by in a single line." &rarr; <span class="blank">________</span></li>
+      <li>"A New Historicist reading places the sonnet inside the ____________ of Elizabethan marriage law, which the poem both reflects and resists." &rarr; <span class="blank">________</span></li>
+      <li>"The final stanza reaches a contradiction it cannot close — an ____________ that the deconstructive reading turns into the poem's truth." &rarr; <span class="blank">________</span></li>
+      <li>"The text stages an ____________ crisis: we can no longer trust what the narrator claims to know." &rarr; <span class="blank">________</span></li>
+      <li>"A feminist critique refuses the ____________ that treats 'woman' as a fixed nature, arguing the role is imposed." &rarr; <span class="blank">________</span></li>
+      <li>"The speaking wife is one woman's positioned consciousness — an invocation of ____________, not a neutral overview." &rarr; <span class="blank">________</span></li>
+      <li>"Two centuries of classroom praise secured the novel's place on the syllabus — its ____________ was complete." &rarr; <span class="blank">________</span></li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 2: Mini Critical-Analysis Paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE analytical paragraph (6–8 sentences) framing an argument using <strong>at least three</strong> Week 10 terms drawn from <strong>at least two</strong> different grids, and name the <em>effect</em> on our reading.</p>
+    <div class="usage-box" style="margin-bottom:14px;">
+      <span class="label">Starter</span>
+      "Read through a [school: feminism / postcolonialism] lens, the text's [intertextual term] of [source] becomes an act of [appropriation / subversion], exposing how its [philosophical term] is [constructed / unstable] — so that meaning becomes [intersubjective / aporetic] rather than given…"
+    </div>
+    <ol>
+      <li><strong>Your analysis:</strong> (deploy ≥3 terms across ≥2 grids — e.g. feminism + appropriation + constructivism; or reception + canonisation + intersubjectivity)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 3: Right Term for the Scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise term and say why.</p>
+    <ol>
+      <li>A comic poem exaggerates Larkin's gloom to mock it. → ____________ (imitation with a barb)</li>
+      <li>A reading insists meaning is made in the meeting of poem and reader, not in the poem alone. → ____________ (meaning co-made)</li>
+      <li>The critic shows the self/other opposition in the text cannot hold. → ____________ (structuralism's undoing)</li>
+      <li>A vast, terrifying landscape in the novel overwhelms the protagonist's reason. → ____________ (awe-that-terror)</li>
+      <li>The view that gender is socially made, not natural. → ____________ (made, not given)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 4: Distinguish &amp; Defend</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">In 1–2 sentences each, explain the seam between the pair and give a literary / essay example.</p>
+    <ol>
+      <li><strong>epistemology</strong> vs. <strong>ontology</strong> — how we know or what exists?</li>
+      <li><strong>implied reader</strong> vs. <strong>interpretive community</strong> — one work's address or a society of readers?</li>
+      <li><strong>essentialism</strong> vs. <strong>constructivism</strong> — fixed nature or made meaning?</li>
+    </ol>
+  </div>
+
+  <!-- ============ BUILDING YOUR TOOLKIT ============ -->
+  <h2><span class="icon">🎯</span> Building Your Week 10 Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Week 10 completes the relational and critical phase of Phase 3.</strong> Days 62–65 gave you four families — intertextuality &amp; appropriation, reception &amp; the canon, critical schools, and cognitive/philosophical terminology. Together with the metalanguage of Weeks 4 and 9, you can now name not just what a text does but the <em>tradition it joins, the lens you read it through, and the theory of knowing it rests on</em>. This is the full critical palette of IB analysis.
+    </li>
+    <li>
+      <strong>Intertextuality (Day 62) + Reception (Day 63) = a text's life in relation.</strong> An <em>allusion</em> or <em>appropriation</em> (①) is exactly what a <em>reception</em> history (②) tracks — Duffy's revision of myth is both an appropriation and an intervention in how that myth has been received. Pair the two grids and you move from "it references X" to "it repositions X within a contested tradition" (cf. Day 30's comparative terms).
+    </li>
+    <li>
+      <strong>Critical Schools (Day 64) = declare your lens before you analyse.</strong> A top-band essay names its method: a <em>feminist</em>, <em>Marxist</em>, or <em>postcolonial</em> reading is not a decoration but the framework that organises every claim. Know the difference between <em>structuralism</em> (stable systems) and <em>post-structuralism</em> / <em>deconstruction</em> (systems that leak) — and anchor each school in Day 24's concepts (patriarchy, ideology, othering, the unconscious).
+    </li>
+    <li>
+      <strong>Cognitive &amp; Philosophical (Day 65) = turn description into argument.</strong> Instead of "it's ambiguous," name an <em>aporia</em>; instead of "it's from her point of view," name <em>subjectivity</em> or <em>intersubjectivity</em>; instead of "it's just their nature," name the <em>essentialism</em> vs. <em>constructivism</em> debate. These terms are the direct bridge into Phase 4's thesis-driven essays — they let you state a theoretical stance explicitly.
+    </li>
+    <li>
+      <strong>The twelve distinction pairs are where marks are won or lost.</strong> Saying "it's like another poem" caps you low; saying "this is an <em>appropriation</em>, not mere <em>homage</em> — the new text contests the old" earns the top band by naming the precise seam. Precision of discrimination is the IB differentiator — keep the pairs alive into Phase 4.
+    </li>
+    <li>
+      <strong>This is the "lock it in" day — then assess, then advance.</strong> Week 10's building blocks are now complete: intertext, reception, schools, philosophy. Day 67 is the week's <em>assessment day</em> (0 new terms): a flash-recall of all 48 Week 10 terms + a guided mini-analysis of a live passage using the whole critical toolkit, with a self-marking rubric. After that, Week 11 opens the next Phase 3 strand, extending the technical spine toward Phase 4 (Mastery &amp; Application). 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 67 (Next): Week 10, Day 6 — Technical Terminology: Review &amp; Assessment (0 new words)</strong><br>
+    With Day 66 you complete the Week 10 consolidation. Day 67 is the week's <em>assessment day</em> (0 new terms): a flash-recall of all 48 Week 10 technical terms (self-test grids, no peeking) + a guided mini-analysis of a live literary passage using the whole critical toolkit, with a four-criterion self-marking rubric (Identify / Distinguish / Four-grid balance / Integrate, 1–3 / 4–6 / 7–9) and a distinction quick-ref. Week 10 then closes — and the programme's relational-critical power phase is complete, ready to carry into Week 11's next Phase 3 strand.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 564 words learned (of ~1,300). Phase 3 — Technical Terminology — now names not only a text's tropes, sounds, genres, narration, and stylistic apparatus, but how it relates to other texts, lives in tradition, is read through schools of thought, and stages the very conditions of knowing and being. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 10, Day 66<br>
+  564 words learned so far (+0 today) · 736 to go · Technical Terminology consolidation 🔀
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
