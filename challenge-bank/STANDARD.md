@@ -707,6 +707,7 @@ still repetitive.
 | CS P1 (case study, Section B) | binding-constraint architecture split; ADT selection against every operation; imbalanced-data metrics and governance; concurrency and deadlock; protocol design with a threat model; legacy-migration phasing; algorithmic fairness | distributed-system consistency; ML pipeline governance; a second security incident with a different failure class |
 | CS P2 (extended response, Theme B) | **single-machine scheduling where the trained rule is the decoy**; **heap vs sorted array where the workload reverses the ranking**; **amortised doubling where the average is right and cannot answer the question**; **a cache that faults more when given more room** | graph traversal with a tie-break that changes the answer; string matching with overlapping occurrences; a compression scheme whose worst case is not its average case |
 | BM P1 (case study) | ratio analysis → growth model choice; landed cost → working-capital and obsolescence effects | HR restructure with a motivation theory; market-entry with Ansoff plus STEEPLE |
+| BM P2 §A (structured quantitative) | liquidity ratios against new credit terms; launch-price choice; break-even with a fixed-cost step; ROCE and liquidity after a cash payment; break-even against capacity; price-elastic price cut; labour-turnover costing; mutually exclusive investment appraisal; capacity bottleneck balancing; market share rising while sales fall; funding-gap realism; unit-cost effect of a process change; weighted contribution per unit — **and, after Batch 50, five figure-bearing items: peak deficit derived from a chained seasonal forecast; portfolio funding decided against quadrant labels; decision tree valued for its abandonment option; contributions restated per unit of time with cannibalisation; crossover output checked against a capacity ceiling** | profit reconciled to cash (depreciation, accruals, a growing receivable); a make-or-buy with absorbed overhead as the decoy; a location choice scored on qualitative factors with the crossover as the check |
 
 Three rules keep the ledger honest. First, a new item in a row must differ from the entries already there
 in *what the student has to decide*, not in the context it is dressed in. Second, the Physics P1B row
@@ -918,6 +919,10 @@ and was true throughout the CS Paper 2 error described in §2.4: every CS node h
 80-mark Paper 2 component had none of its legal question type. When a coverage claim is quoted, say which
 kind it is. The per-paper distribution is worth reading beside it — after Batch 29 it is Maths P1 64 /
 P2 37 / P3 29, Physics P1A 19 clusters (95 questions) / P1B 17 / P2 59, CS P1 49 / P2 12, BM P1 10 / P2 29.
+Batch 50 is the second example of a brief that could not come from node coverage: BM P2 §A held
+13 items and **0 figures**, the largest figure gap in the bank, so the wave was aimed at the figure,
+with each of the five items carrying a hand-authored SVG the question turns on — 13 items with no
+figure became 18 items with 5.
 Batch 28 was aimed by exactly this paragraph: with node coverage at 100%, `coverage.py --next 12` reported
 **0 gaps**, so the brief had to come from the paper structure instead. The guide gives CS HL Paper 1
 Section A **56 of its 80 marks**, while the bank held 12 of its 44 CS P1 items there and five Theme A nodes
