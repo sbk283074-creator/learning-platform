@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYS-E.3-956 — Physics HL — IB Challenge Bank</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.MathJax={tex:{inlineMath:[],displayMath:[['\\(','\\)'],['$','$'],['$$','$$'],['\\[','\\]']],
+processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','svg']},
+startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(fixInlineMath)}};
+function fixInlineMath(){
+  document.querySelectorAll('mjx-container[display="true"]').forEach(function(c){
+    var parent=c.parentElement, hasText=false, i, n, ch=parent.childNodes;
+    for(i=0;i<ch.length;i++){ n=ch[i]; if(n.nodeType===3 && n.textContent.trim().length>0){hasText=true;break;} }
+    if(hasText){ c.style.setProperty('display','inline-block','important'); c.style.verticalAlign='middle'; c.style.margin='0 0.12em'; }
+    else{ c.style.display='block'; c.style.margin='0.6em auto'; c.style.textAlign='center'; }
+  });
+}
+function mjFallback(){var s=document.createElement('script');
+s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.head.appendChild(s);}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">IB Challenge Bank</a>
+  <nav><a href="../math-aa-hl/index.html">Maths AA HL</a><a href="../physics-hl/index.html">Physics HL</a><a href="../computer-science-hl/index.html">CS HL</a><a href="../papers/builder.html">Paper builder</a><a href="../index.html">About</a><a class="ext" href="../../../index.html">Study system &#8599;</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>The half-life that does not set the clock</h1>
+<p class="lede"><a href="../physics-hl/index.html">Physics HL</a> · PHYS-E.3-956</p>
+<button type="button" class="q-done-page" data-qid="PHYS-E.3-956" aria-pressed="false">Mark done</button>
+<button type="button" class="q-pick-page" data-qid="PHYS-E.3-956">Add to paper</button>
+<button type="button" class="q-pdf" data-print-q>Save as PDF</button>
+<div class="meta"><span class="chip chip-topic">Theme E: Nuclear and quantum physics</span><span class="chip chip-key">E.3 Radioactive decay: decay constant, half-life, activity and the equilibrium of a decay chain</span><span class="chip">P2</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">State</span><span class="chip">Show that</span><span class="chip">Determine</span><span class="chip">Explain</span></div>
+<div class="box"><h4>Stimulus</h4><p>A laboratory prepares a strontium-90 source by chemically separating strontium from a solution that also contains its daughter nuclide yttrium-90. The separation removes every trace of yttrium-90 from the sample, so at $t=0$ the source is pure $\mathrm{Sr}$-90 with activity $5.00\times10^{8}\ \mathrm{Bq}$. The source is then left undisturbed and its activity is monitored.</p>
+<p>The relevant decay data are:</p>
+<p>| Nuclide | Half-life |<br>|---|---|<br>| $\mathrm{Sr}$-90 (parent) | $28.79\ \mathrm{years}$ |<br>| $\mathrm{Y}$-90 (daughter) | $64.10\ \mathrm{hours}$ |</p>
+<p>Both nuclides decay by a single beta emission to a stable nuclide, so no further daughters accumulate. One year is taken as $365.25$ days.</p></div>
+<figure><svg viewBox="0 0 470 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A graph with a logarithmic vertical scale showing two curves against time in days. The strontium-90 curve is almost flat at the top. The yttrium-90 curve starts at zero, rises steeply and then levels off until it lies alongside the strontium-90 curve, where the two merge."><g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><line x1="74.0" y1="44.0" x2="74.0" y2="282.0" stroke="#334155" stroke-width="1.4"/><line x1="74.0" y1="282.0" x2="438.0" y2="282.0" stroke="#334155" stroke-width="1.4"/><line x1="70.0" y1="282.0" x2="74.0" y2="282.0" stroke="#334155" stroke-width="1.1"/><text x="66.0" y="286.0" font-size="10" text-anchor="end" fill="#1e293b">10⁷</text><line x1="70.0" y1="163.0" x2="74.0" y2="163.0" stroke="#334155" stroke-width="1.1"/><text x="66.0" y="167.0" font-size="10" text-anchor="end" fill="#1e293b">10⁸</text><line x1="70.0" y1="44.0" x2="74.0" y2="44.0" stroke="#334155" stroke-width="1.1"/><text x="66.0" y="48.0" font-size="10" text-anchor="end" fill="#1e293b">10⁹</text><line x1="74.0" y1="282.0" x2="74.0" y2="286.0" stroke="#334155" stroke-width="1.1"/><text x="74.0" y="300.0" font-size="10" text-anchor="middle" fill="#1e293b">0</text><line x1="134.66666666666666" y1="282.0" x2="134.66666666666666" y2="286.0" stroke="#334155" stroke-width="1.1"/><text x="134.66666666666666" y="300.0" font-size="10" text-anchor="middle" fill="#1e293b">10</text><line x1="195.33333333333331" y1="282.0" x2="195.33333333333331" y2="286.0" stroke="#334155" stroke-width="1.1"/><text x="195.33333333333331" y="300.0" font-size="10" text-anchor="middle" fill="#1e293b">20</text><line x1="256.0" y1="282.0" x2="256.0" y2="286.0" stroke="#334155" stroke-width="1.1"/><text x="256.0" y="300.0" font-size="10" text-anchor="middle" fill="#1e293b">30</text><line x1="316.66666666666663" y1="282.0" x2="316.66666666666663" y2="286.0" stroke="#334155" stroke-width="1.1"/><text x="316.66666666666663" y="300.0" font-size="10" text-anchor="middle" fill="#1e293b">40</text><line x1="377.33333333333337" y1="282.0" x2="377.33333333333337" y2="286.0" stroke="#334155" stroke-width="1.1"/><text x="377.33333333333337" y="300.0" font-size="10" text-anchor="middle" fill="#1e293b">50</text><line x1="438.0" y1="282.0" x2="438.0" y2="286.0" stroke="#334155" stroke-width="1.1"/><text x="438.0" y="300.0" font-size="10" text-anchor="middle" fill="#1e293b">60</text><polyline points="74.00,79.82 80.07,79.83 86.13,79.83 92.20,79.83 98.27,79.84 104.33,79.84 110.40,79.84 116.47,79.85 122.53,79.85 128.60,79.85 134.67,79.86 140.73,79.86 146.80,79.86 152.87,79.87 158.93,79.87 165.00,79.87 171.07,79.88 177.13,79.88 183.20,79.88 189.27,79.89 195.33,79.89 201.40,79.89 207.47,79.90 213.53,79.90 219.60,79.90 225.67,79.91 231.73,79.91 237.80,79.91 243.87,79.92 249.93,79.92 256.00,79.92 262.07,79.93 268.13,79.93 274.20,79.93 280.27,79.94 286.33,79.94 292.40,79.95 298.47,79.95 304.53,79.95 310.60,79.96 316.67,79.96 322.73,79.96 328.80,79.97 334.87,79.97 340.93,79.97 347.00,79.98 353.07,79.98 359.13,79.98 365.20,79.99 371.27,79.99 377.33,79.99 383.40,80.00 389.47,80.00 395.53,80.00 401.60,80.01 407.67,80.01 413.73,80.01 419.80,80.02 425.87,80.02 431.93,80.02 438.00,80.03" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/><polyline points="77.03,188.68 80.07,156.10 83.10,138.32 86.13,126.55 89.17,118.05 92.20,111.58 95.23,106.51 98.27,102.42 101.30,99.09 104.33,96.32 107.37,94.01 110.40,92.07 113.43,90.41 116.47,89.01 119.50,87.80 122.53,86.77 125.57,85.87 128.60,85.10 131.63,84.43 134.67,83.85 137.70,83.35 140.73,82.91 143.77,82.53 146.80,82.20 149.83,81.91 152.87,81.66 155.90,81.44 158.93,81.24 161.97,81.07 165.00,80.93 168.03,80.80 171.07,80.68 174.10,80.59 177.13,80.50 180.17,80.42 183.20,80.36 186.23,80.30 189.27,80.25 192.30,80.21 195.33,80.17 198.37,80.13 201.40,80.10 204.43,80.08 207.47,80.06 210.50,80.04 213.53,80.02 216.57,80.01 219.60,79.99 222.63,79.98 225.67,79.97 228.70,79.97 231.73,79.96 234.77,79.95 237.80,79.95 240.83,79.94 243.87,79.94 246.90,79.94 249.93,79.94 252.97,79.93 256.00,79.93 259.03,79.93 262.07,79.93 265.10,79.93 268.13,79.93 271.17,79.93 274.20,79.93 277.23,79.93 280.27,79.93 283.30,79.93 286.33,79.93 289.37,79.94 292.40,79.94 295.43,79.94 298.47,79.94 301.50,79.94 304.53,79.94 307.57,79.94 310.60,79.94 313.63,79.95 316.67,79.95 319.70,79.95 322.73,79.95 325.77,79.95 328.80,79.95 331.83,79.96 334.87,79.96 337.90,79.96 340.93,79.96 343.97,79.96 347.00,79.96 350.03,79.96 353.07,79.97 356.10,79.97 359.13,79.97 362.17,79.97 365.20,79.97 368.23,79.97 371.27,79.98 374.30,79.98 377.33,79.98 380.37,79.98 383.40,79.98 386.43,79.98 389.47,79.99 392.50,79.99 395.53,79.99 398.57,79.99 401.60,79.99 404.63,80.00 407.67,80.00 410.70,80.00 413.73,80.00 416.77,80.00 419.80,80.00 422.83,80.01 425.87,80.01 428.90,80.01 431.93,80.01 434.97,80.01 438.00,80.01" fill="none" stroke="#b91c1c" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/><text x="300" y="108" font-size="10" text-anchor="middle" fill="#0f172a">strontium-90</text><text x="200" y="120" font-size="10" text-anchor="middle" fill="#b91c1c">yttrium-90</text><text x="390" y="60" font-size="10" text-anchor="middle" fill="#1e293b">the two curves merge</text><text x="30" y="214" font-size="11" text-anchor="middle" fill="#1e293b">activity / Bq</text><text x="256" y="312" font-size="11" text-anchor="middle" fill="#1e293b">t / days</text></g></svg><figcaption>Activity of the two nuclides over the first sixty days, plotted on a logarithmic vertical scale. The strontium-90 curve is almost flat on this scale; the yttrium-90 curve climbs to meet it and the two merge.</figcaption></figure>
+<section id="q-print">
+<h2>Question</h2>
+<p>The figure shows the activity of each nuclide over the first sixty days on a logarithmic vertical scale.</p>
+<ol class="parts"><li><span class="marks">[3 marks]</span><strong>(a)</strong> <p>State what is meant by the activity of a radioactive source and give its SI unit, and state the activity of the daughter nuclide in the source at $t=0$ with a reason.</p> <em>(State)</em></li><li><span class="marks">[4 marks]</span><strong>(b)</strong> <p>Show that the daughter activity rises according to</p>
+<p>$$A_{\mathrm{Y}}(t)=\frac{\lambda_{\mathrm{Y}}}{\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}}\,A_{\mathrm{Sr}}(0)\left(e^{-\lambda_{\mathrm{Sr}}t}-e^{-\lambda_{\mathrm{Y}}t}\right)$$</p>
+<p>and hence explain why the two curves in the figure eventually merge.</p> <em>(Show that)</em></li><li><span class="marks">[4 marks]</span><strong>(c)</strong> <p>Determine the time at which the daughter activity first reaches 99 per cent of the value it ultimately approaches, and state that ultimate value as a multiple of the parent activity at the same instant.</p> <em>(Determine)</em></li><li><span class="marks">[3 marks]</span><strong>(d)</strong> <p>Explain why the parent half-life of $28.79$ years plays almost no part in setting the time on which the daughter activity approaches the parent activity.</p> <em>(Explain)</em></li></ol>
+<p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
+</section>
+<div class="qai" data-ai data-ai-subject="Physics HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="PHYS-E.3-956">
+<div class="qai-head">
+  <span class="qai-title">Ask AI</span>
+  <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
+</div>
+<div class="qai-modes">
+  <button type="button" class="qai-btn" data-ai-mode="solution">Full worked solution</button>
+  <button type="button" class="qai-btn" data-ai-mode="hint">Hint only</button>
+  <button type="button" class="qai-btn" data-ai-mode="steps">Guided steps</button>
+  <button type="button" class="qai-btn" data-ai-mode="mark">Mark my attempt</button>
+</div>
+<div class="qai-src" hidden>The figure shows the activity of each nuclide over the first sixty days on a logarithmic vertical scale.
+
+(a) State what is meant by the activity of a radioactive source and give its SI unit, and state the activity of the daughter nuclide in the source at $t=0$ with a reason. [3 marks] (State)
+(b) Show that the daughter activity rises according to
+
+$$A_{\mathrm{Y}}(t)=\frac{\lambda_{\mathrm{Y}}}{\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}}\,A_{\mathrm{Sr}}(0)\left(e^{-\lambda_{\mathrm{Sr}}t}-e^{-\lambda_{\mathrm{Y}}t}\right)$$
+
+and hence explain why the two curves in the figure eventually merge. [4 marks] (Show that)
+(c) Determine the time at which the daughter activity first reaches 99 per cent of the value it ultimately approaches, and state that ultimate value as a multiple of the parent activity at the same instant. [4 marks] (Determine)
+(d) Explain why the parent half-life of $28.79$ years plays almost no part in setting the time on which the daughter activity approaches the parent activity. [3 marks] (Explain)</div>
+</div>
+<details><summary>Reveal the answer</summary><div class="body"><p><strong>(a)</strong> Activity is the expected number of decays per unit time, $A=\lambda N$ where $\lambda$ is the decay constant and $N$ the number of undecayed nuclei present; its SI unit is the becquerel (Bq), one decay per second. <strong>(A1)</strong> At $t=0$ the daughter activity is zero, because the chemical separation removed every yttrium-90 nucleus, so $N_{\mathrm{Y}}(0)=0$ and therefore $A_{\mathrm{Y}}(0)=0$. <strong>(A1)</strong> The source is pure strontium at that instant, which is exactly what the figure shows: the daughter curve is drawn only from shortly after $t=0$, where it has already climbed far enough to be visible on the logarithmic scale. <strong>(A1)</strong></p>
+<p><strong>(b)</strong> The parent decays independently of the daughter:</p>
+<p>$$N_{\mathrm{Sr}}(t)=N_{\mathrm{Sr}}(0)e^{-\lambda_{\mathrm{Sr}}t}$$ <strong>(M1)</strong></p>
+<p>The daughter gains a nucleus every time the parent decays and loses one every time it decays itself:</p>
+<p>$$\frac{\mathrm{d}N_{\mathrm{Y}}}{\mathrm{d}t}=\lambda_{\mathrm{Sr}}N_{\mathrm{Sr}}-\lambda_{\mathrm{Y}}N_{\mathrm{Y}}$$ <strong>(M1)</strong></p>
+<p>Substituting the parent solution and solving this first-order equation with $N_{\mathrm{Y}}(0)=0$ gives</p>
+<p>$$N_{\mathrm{Y}}(t)=\frac{\lambda_{\mathrm{Sr}}}{\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}}N_{\mathrm{Sr}}(0)\left(e^{-\lambda_{\mathrm{Sr}}t}-e^{-\lambda_{\mathrm{Y}}t}\right)$$ <strong>(A1)</strong></p>
+<p>and multiplying through by $\lambda_{\mathrm{Y}}$ gives the daughter activity in the stated form. At times long compared with the daughter half-life, $e^{-\lambda_{\mathrm{Y}}t}$ is negligible, so</p>
+<p>$$A_{\mathrm{Y}}\to\frac{\lambda_{\mathrm{Y}}}{\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}}A_{\mathrm{Sr}},$$ a constant multiple of the parent activity. Both nuclides then decay with the parent's rate, so the two curves on the logarithmic plot run parallel and eventually become indistinguishable, which is the merger the figure shows. <strong>(A1)</strong></p>
+<p><strong>(c)</strong> The approach to the plateau is governed by the factor $e^{-\lambda_{\mathrm{Y}}t}$, because the parent decay over sixty days is a fraction of a per cent. Taking the daughter activity to be 99 per cent of its plateau therefore requires</p>
+<p>$$1-e^{-\lambda_{\mathrm{Y}}t}=0.99$$ <strong>(M1)</strong></p>
+<p>$$t=\frac{\ln 100}{\lambda_{\mathrm{Y}}}=\frac{\ln 100\times64.10}{\ln 2}\,\mathrm{h}=\frac{4.605\times64.10}{0.6931}\,\mathrm{h}=426\ \mathrm{h}$$ <strong>(A1)</strong></p>
+<p>which is $17.7$ days. The ultimate ratio is</p>
+<p>$$\frac{A_{\mathrm{Y}}}{A_{\mathrm{Sr}}}=\frac{\lambda_{\mathrm{Y}}}{\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}}$$ <strong>(M1)</strong></p>
+<p>The parent decay constant in per-hour units is</p>
+<p>$$\lambda_{\mathrm{Sr}}=\frac{0.6931}{28.79\times365.25\times24}=2.75\times10^{-6}\ \mathrm{h^{-1}},$$</p>
+<p>while $\lambda_{\mathrm{Y}}=0.6931/64.10=0.01081\ \mathrm{h^{-1}}$, so</p>
+<p>$$\frac{A_{\mathrm{Y}}}{A_{\mathrm{Sr}}}=\frac{1}{1-2.75\times10^{-6}/0.01081}=1.00025$$ <strong>(A1)</strong></p>
+<p>The daughter activity ultimately exceeds the parent activity by about one part in four thousand.</p>
+<p><strong>(d)</strong> The rate at which the daughter population approaches its plateau is the *difference* of the two decay constants, $\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}$, and the daughter constant is larger by a factor of about $3.9\times10^{3}$. The parent term therefore changes the approach rate by less than one part in four thousand, and the equilibration time is</p>
+<p>$$\frac{1}{\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}}\approx\frac{1}{\lambda_{\mathrm{Y}}}=92.5\ \mathrm{h}$$ <strong>(M1)</strong></p>
+<p>which is set by the daughter alone. The parent half-life governs how long the *plateau* survives, not how quickly it is reached: the secular equilibrium lasts for several parent half-lives, while the daughter catches up within a few of its own. <strong>(A1)</strong> Equivalently, over the $426\ \mathrm{h}$ it takes to reach 99 per cent, only $0.12$ per cent of the parent nuclei have decayed, so the parent population is effectively a constant source throughout. <strong>(A1)</strong></p></div></details>
+<details><summary>Markscheme notes</summary><div class="body"><p>(a) Award one mark for activity as decays per unit time or $\lambda N$; accept 'expected number' or 'rate of decay'. One mark for the becquerel as $\mathrm{s^{-1}}$, not the curie. One mark for zero daughter activity with the reason that the separation removed the yttrium; a candidate who answers zero with no reason gets only the first two marks.</p>
+<p>(b) The first (M1) is for the independent parent solution. The second is for the daughter differential equation with a gain term and a loss term; a candidate who writes only the loss term has missed the point of the item and cannot earn the remaining marks here. The (A1) is for the integrated daughter form, carried from the differential equation to the stated activity expression, so the multiplication by $\lambda_{\mathrm{Y}}$ is part of the mark rather than a separate one. The final (A1) is for the merger explanation, and needs both the constant multiple and the shared decay rate; 'the curves get closer' earns nothing.</p>
+<p>(c) The first (M1) is for setting up $1-e^{-\lambda t}=0.99$. The second (A1) is for $426\ \mathrm{h}$, accepting $420$ to $430$ hours, or $17.5$ to $18.0$ days. The third (M1) is for the ratio formula. The fourth (A1) is for the numerical ratio, accepting $1.0002$ to $1.0003$. Watch for the candidate who evaluates the ratio by cancelling $\lambda_{\mathrm{Y}}$ against $\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}$ and reports exactly $1$; that is the intended trap and should be marked wrong unless the candidate notes the correction.</p>
+<p>(d) The (M1) is for identifying the difference of the decay constants as the rate that governs the approach, or equivalently for replacing $\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}$ by $\lambda_{\mathrm{Y}}$. One (A1) is for the numerical demonstration that the parent term is negligible over the relevant time. The other is for the distinction between the timescale of the approach and the timescale of the plateau's duration; a candidate who says only 'the daughter half-life is much shorter' has the right instinct but has not separated the two roles and loses that mark.</p></div></details>
+<details><summary>Why this question is hard</summary><div class="body"><p>The Bateman equation for a two-member decay chain is one of the few places in the syllabus where a quantity that is explicitly present in the answer is also explicitly irrelevant to the question being asked. The parent decay constant appears in both the prefactor and the first exponential, and it cancels out of the timescale of the approach, because that timescale is set by the difference $\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}}$ and the parent contributes less than one part in four thousand of it. Students who have learned the formula by substitution will compute a number that is right anyway; students who try to reason about which half-life matters usually name the wrong one, because the parent is the one the question opens with.</p>
+<p>The item forces the distinction in a specific way. The 99 per cent time is $\ln 100/\lambda_{\mathrm{Y}}$, which is $6.6$ daughter half-lives, or $426$ hours, or about $17.7$ days. Written in parent half-lives it is $0.0017$ of one, which is why the figure shows the merger inside the first sixty days while the parent curve has barely begun to fall on the logarithmic scale. The final ratio, $1.00025$, is the other half of the lesson: the daughter activity converges to a constant *multiple* of the parent activity, not to the parent activity itself, and the multiple is $\lambda_{\mathrm{Y}}/(\lambda_{\mathrm{Y}}-\lambda_{\mathrm{Sr}})$.</p>
+<p>The choice of $\mathrm{Sr}$-90 is deliberate. Its daughter $\mathrm{Y}$-90 has a half-life short enough that the equilibrium is reached inside a fortnight, long enough that the equilibrium is useful in practice, and the pair is the standard case in which secular equilibrium is actually approximate rather than exact. The ratio $1.00025$ is small enough to be missed and large enough to be real, which is exactly the register in which the mistake is made.</p>
+<p>Classic wrong turns: taking the equilibrium time to be a few parent half-lives; assuming the two activities become exactly equal, which is the limit reached only when the parent half-life is infinite; adding the two decay constants rather than subtracting them in the daughter's rate of change; and treating the daughter's own decay as irrelevant once it is in equilibrium, when in fact it is the daughter's decay that sets the whole timescale. A numerical cross-check catches the first and second errors immediately, because the figure shows the merger long before sixty days are up.</p></div></details>
+<h2>Metadata</h2>
+<dl class="kv">
+  <div><dt>Topic</dt><dd>Theme E: Nuclear and quantum physics — A parent-daughter decay chain driven towards secular equilibrium, where the activity ratio and the equilibration time are set by different members of the chain</dd></div>
+  <div><dt>Challenge lever</dt><dd>The parent half-life is 28.79 years and the daughter half-life is 64.1 hours, a factor of about four thousand, and every quantity the candidate is asked for -- the time to reach equilibrium, the shape of the rising curve, the 99 per cent time -- is governed by the daughter alone. The parent&#x27;s half-life appears in the Bateman solution but cancels out of the timescale, so the item separates a number that is present from a number that governs.</dd></div>
+  <div><dt>Syllabus reference</dt><dd>E.3 Radioactive decay: decay constant, half-life, activity and the equilibrium of a decay chain</dd></div>
+  <div><dt>Inspiration</dt><dd>original</dd></div>
+  <div><dt>Adaptation</dt><dd>Built from the Theme E.3 bullets on decay constant, half-life and exponential decay, with the two-member chain carried through to secular equilibrium. The values are the real ones for Sr-90 and Y-90, chosen so that the half-life ratio is about four thousand and the equilibrium ratio is $1.00025$ rather than exactly one. The lever is the parent half-life as a non-governing variable: it is quoted in the data, it appears in the Bateman solution, and it settles nothing the candidate is asked for. The bank already holds a two-isotope decay item where the difficulty lies in the mixed-decay arithmetic; this one is a different problem, because here the arithmetic is simple and the error is one of attribution.</dd></div>
+  <div><dt>Verification</dt><dd>Decay constants from the two quoted half-lives; the daughter activity integrated in closed form and its plateau ratio evaluated as lam_Y/(lam_Y - lam_Sr); the 99 per cent time evaluated as ln(100)/lam_Y and cross-checked as 6.64 daughter half-lives; the parent&#x27;s fractional decay over that time evaluated to confirm it is negligible.</dd></div>
+  <div><dt>Nearest bank match</dt><dd>PH_HL_Topic_7_HL-paper3_q08 (similarity 0.007)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-E.3-001 (similarity 0.005)</dd></div>
+  <div><dt>Status</dt><dd>published · authored by ai · 2026-11-05</dd></div>
+</dl>
+<div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  Original questions written for the class of 2028 (May 2028 session). Nothing here is copied from an IB
+  past paper, textbook or question bank; figures are authored, not scanned. Part of the
+  <a href="../../../index.html">DP study system</a>.
+</div></footer>
+<div id="cb-pickbar" class="cb-pickbar" hidden>
+  <span><b data-n>0</b> question<span data-plural>s</span> selected</span>
+  <a class="btn cb-pickbar-build" href="#">Build paper</a>
+  <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
+</div>
+<script src="../assets/site.js"></script>
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+</body>
+</html>
