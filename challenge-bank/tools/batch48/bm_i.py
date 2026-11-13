@@ -91,7 +91,7 @@ def fig_sites_profit():
             out.append(rect(x, base - h, 30, h, fill=bars[i][1],
                             stroke=bars[i][1], sw=0))
             lab = "£%.2fm" % (val / 1e6)
-            out.append(text(x + 15, base - h - 5, lab, size=8.5, colour=INK))
+            out.append(text(x + 15, base - h - 5, lab, size=9, colour=INK))
         out.append(text(x0 + 59, base + 16, name, size=10, colour=INK))
     out.append(line(70, base, 452, base, colour=INK, w=1.3))
     out.append(close())
@@ -119,11 +119,12 @@ def fig_funding_curve():
         return base - v / cap * (base - top)
 
     out = [svg_open(W, H, "Line chart of the company's closing funding "
-                          "requirement in each of twelve months, rising from "
-                          "42 thousand pounds in month 1 to a peak of 246 "
-                          "thousand pounds in month 7 and falling to 40 "
-                          "thousand pounds in month 12, with a horizontal line "
-                          "marking the overdraft limit of 180 thousand pounds."),
+                          "requirement at the end of each of twelve months, in "
+                          "thousands of pounds, plotted against the month "
+                          "number. The line rises through the first half of the "
+                          "year and falls back through the second. A dashed "
+                          "horizontal line is labelled with the overdraft "
+                          "limit, 180."),
            SVG_FONT]
     out.append(line(left, base, left, top, colour=INK, w=1.3))
     for v in (0, 60, 120, 180, 240):
@@ -204,12 +205,13 @@ def fig_site_costs():
     rows = [("Edgefield", [4.00, 4.10, 6.80, 0.95], 46),
             ("Marsh Lane", [5.75, 2.30, 7.40, 1.05], 4)]
     out = [svg_open(W, H, "Stacked horizontal bars of the four cost components "
-                          "per unit for the two sites: Edgefield has rent 4.00, "
-                          "transport 4.10, labour 6.80 and energy 0.95 pounds "
-                          "per unit, totalling 15.85; Marsh Lane has rent 5.75, "
-                          "transport 2.30, labour 7.40 and energy 1.05, "
-                          "totalling 16.50. Edgefield is 46 miles from the "
-                          "customer hub, Marsh Lane 4 miles."), SVG_FONT]
+                          "per unit for the two sites, drawn to a common scale "
+                          "so that the totals can be compared by eye: Edgefield "
+                          "has rent 4.00, transport 4.10, labour 6.80 and "
+                          "energy 0.95 pounds per unit; Marsh Lane has rent "
+                          "5.75, transport 2.30, labour 7.40 and energy 1.05. "
+                          "Edgefield is 46 miles from the customer hub, Marsh "
+                          "Lane 4 miles."), SVG_FONT]
     for i, (lab, col) in enumerate(comps):
         x = 96 + i * 96
         out.append(rect(x, 18, 9, 9, fill=col, stroke=MUTED, sw=0.8))
@@ -223,9 +225,9 @@ def fig_site_costs():
             cx += w
         out.append(text(x0 - 8, y + 17, name, size=10, colour=INK, anchor="end"))
         detail = "  ".join("%s %.2f" % (lab, v) for (lab, _c), v in zip(comps, vals))
-        out.append(text(x0, y - 8, detail, size=8.5, colour=MUTED, anchor="start"))
+        out.append(text(x0, y - 8, detail, size=9, colour=MUTED, anchor="start"))
         out.append(text(x0, y + 42, "%d miles from the customer hub" % miles,
-                        size=8.5, colour=MUTED, anchor="start"))
+                        size=9, colour=MUTED, anchor="start"))
     out.append(close())
     return figures("costs", "".join(out),
                    "Cost per unit by component for each site, £, with the "

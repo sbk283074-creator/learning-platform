@@ -6,16 +6,26 @@ Refuses to write unless every check passes:
   * no id collides with an id already in the bank (its own output file excluded)
   * no duplicate id inside the batch
   * every figure's viewBox bounds hold, no script, no entity, no fixed root size
-  * no figure prints a derived value (ANSWER_TELLS, below)
+  * every figure label is at or above the 9px readability floor
+  * no figure prints a derived value (ANSWER_TELLS, below) -- neither in its
+    visible labels nor in its aria-label accessible description
   * the batch's own totals reconcile
 
 Why this wave exists, measured on the 510-item bank rather than recalled:
 
-  Paper 1 of Business Management SL holds 10 items and carries no figure at all.
-  Paper 2 Section A carries 5 and Paper 2 Section B carries 3, so the omission is
-  specific to Paper 1 rather than to the subject. Paper 1 Section A's six items
-  sit on Units 1, 2 and 6 only; Units 3, 4 and 5 have no Section A item, and Unit
-  4 has no Paper 1 item of any kind.
+  Paper 1 of Business Management SL held 10 items and carried no figure at all,
+  while Paper 2 Section B carried 8 figures against 15 items. Paper 1 Section
+  A's six items sat on Units 1, 2 and 6 only; Units 3, 4 and 5 had no Section A
+  item, and Unit 4 had no Paper 1 item of any kind. This batch put the first
+  four figures on Paper 1 Section A, one each on Units 3, 3, 4 and 5.
+
+  Measured again after this wave, on the 514-item bank (2026-10-25): Paper 1
+  Section A now carries 10 items and 4 figures; Paper 2 Section A carries 13
+  items and NONE of them carries a figure, against Paper 2 Section B's 8 of 15.
+  That is now the largest figure gap in the subject, and it is the next wave.
+  (An earlier version of this docstring carried the stale claim that Paper 2
+  Section A held 5 items and Paper 2 Section B 3; the corrected reading is the
+  one recorded here and in PLAN.md's batch-48 note.)
 
 Ids use the -956 series: the bank's highest suffix is -955, which Batch 47 used.
 """
@@ -91,9 +101,23 @@ def figure_bounds(q):
     if re.search(r"&(amp|lt|gt|#\d+|quot|apos);", svg):
         bad.append("%s: figure contains an HTML entity" % q["id"])
     visible = " ".join(re.findall(r">([^<]+)<", svg))
+    # The accessible description lives in an aria-label attribute, so the
+    # between-tags text above cannot see it -- and it printed this batch's
+    # answer twice (BM-3.2-956's peak, BM-5.4-956's two totals) before the
+    # check was widened.  Scan it too.  Attributes stay out of scope on
+    # purpose: a derived value such as 246 would otherwise collide with a
+    # coordinate and fire on every chart.
+    aria = " ".join(re.findall(r'aria-label="([^"]*)"', svg))
     for tell in ANSWER_TELLS.get(q["id"], []):
         if tell in visible:
             bad.append("%s: figure prints a derived value %r" % (q["id"], tell))
+        elif tell in aria:
+            bad.append("%s: figure's accessible description prints a derived "
+                       "value %r" % (q["id"], tell))
+    for name, value in LEN.findall(svg):
+        if name == "font-size" and 0 < float(value) < 9.0:
+            bad.append("%s: font-size %s below the readability floor"
+                       % (q["id"], value))
     return bad
 
 
