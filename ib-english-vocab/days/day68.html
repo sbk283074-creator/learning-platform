@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 68</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 68 / 112 — Week 11, Day 1 — Technical Terminology: Rhetorical Tropes &amp; Figurative Language</div>
+  <div class="date">Monday, 16 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 11)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot today">68</div>
+      <div class="dot">69</div>
+      <div class="dot">70</div>
+      <div class="dot">71</div>
+      <div class="dot">72</div>
+      <div class="dot">73</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 68:</strong></td><td><strong>Week 11, Day 1 — Technical Terminology: Rhetorical Tropes &amp; Figurative Language (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 69:</strong></td><td>Week 11, Day 2 — Technical Terminology: Rhetorical Appeals &amp; the Language of Persuasion (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 70:</strong></td><td>Week 11, Day 3 — Technical Terminology (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 71:</strong></td><td>Week 11, Day 4 — Technical Terminology (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 72:</strong></td><td>Week 11, Day 5 — Consolidation &amp; Review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 73:</strong></td><td>Week 11, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 38 spaced review<br>(Tone &amp; Register Adjectives — candid, wry, trenchant…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Rhetorical Tropes &amp; Figurative Language</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 11 <em>opens</em> the third week of Phase 3 — <em>Technical Terminology</em>. Day 15–16 named the foundational tropes (metaphor, simile, irony, personification); Day 19 and Day 56 added the schemes and sound devices; Day 62–65 opened the relational-critical spine (intertextuality, reception, schools, the cognitive/philosophical); Day 66–67 consolidated and assessed it. Today turns to the <em>deep structure of figurative language</em> — how a metaphor is actually built (<em>tenor</em> / <em>vehicle</em>), how senses cross (<em>synaesthesia</em>), how a comparison strains (<em>catachresis</em>), how nature is invested with feeling (<em>pathetic fallacy</em>) and human form (<em>anthropomorphism</em>), how irony unevenly distributes knowledge (<em>dramatic irony</em>), how diction degrades (<em>dysphemism</em>) or exaggerates (<em>caricature</em>), how a text "paints" (<em>ekphrasis</em>), and how myth recurs and is remade (<em>archetype</em>, <em>mythopoeia</em>). This is the vocabulary that turns "the writer uses a metaphor" into a precise account of <em>how that metaphor produces meaning</em>.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 38 spaced review — the 12 tone &amp; register adjectives (candid, guarded, effusive, wry, earnest, flippant, trenchant, acrimonious, conciliatory, portentous, unctuous, forthright) &rarr; (2) 12 new tropes/figurative-language terms &rarr; (3) three distinction boxes (tenor vs. vehicle; pathetic fallacy vs. anthropomorphism; dysphemism vs. euphemism) &rarr; (4) practice. The Day 38 review is deliberate: tone is the <em>downstream effect</em> of the tropes named today — <em>dysphemism</em> produces a trenchant or acrimonious tone, <em>dramatic irony</em> a wry one — and at the ~30-day mastery window this is the final re-lock of the vocabulary of tone before Phase 4 asks you to argue about it.
+  </div>
+
+  <!-- ============ DAY 38 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 38 Spaced Review — 12 Tone &amp; Register Adjectives</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A ~30-day spaced pass on the <em>tone &amp; register adjectives</em> from Day 38 (Week 6, Day 3). Read each, <strong>recall its precise shade before looking</strong>, then check. These name the <em>attitude a text takes up</em> — and today's tropes are exactly the devices that <em>produce</em> those tones. At the mastery window these should be near-automatic; the spaced pass confirms they are before you begin arguing about tone in Phase 4.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">candid</div>
+      <div class="rdef"><em>Frank and direct, especially about something difficult or uncomfortable — truthful without evasion.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">guarded</div>
+      <div class="rdef"><em>Cautious and restrained in expression; deliberately revealing little of what is felt.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">effusive</div>
+      <div class="rdef"><em>Expressing feeling or enthusiasm without restraint; warm to the point of gushing.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">wry</div>
+      <div class="rdef"><em>Dryly and quietly humorous, usually with an edge of irony or grim amusement.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">earnest</div>
+      <div class="rdef"><em>Serious and sincere in intention or feeling — deeply meant, not performed.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">flippant</div>
+      <div class="rdef"><em>Showing a lack of proper seriousness; glib or dismissive where gravity is due.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">trenchant</div>
+      <div class="rdef"><em>Incisive and forceful, especially in criticism — cutting cleanly to the point.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">acrimonious</div>
+      <div class="rdef"><em>Bitter and angry in tone or argument — marked by harsh feeling.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">conciliatory</div>
+      <div class="rdef"><em>Intended to reconcile or soothe; appeasing rather than confrontational.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">portentous</div>
+      <div class="rdef"><em>Ominous and foreboding; or self-importantly solemn, heavy with significance.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">unctuous</div>
+      <div class="rdef"><em>Ingratiatingly or excessively flattering; smarmy, warmth that feels false.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">forthright</div>
+      <div class="rdef"><em>Direct and outspoken; stating a position plainly and without hedging.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which three name a <em>bitter or cutting</em> tone (trenchant, acrimonious, wry)? Which two name <em>open, plainspoken</em> expression (candid, forthright)? Which two name <em>insincere or overdone</em> warmth (effusive, unctuous)? Today you name the <em>figurative choices that cause these tones</em>: a writer reaches for <em>dysphemism</em> when the tone turns acrimonious, <em>dramatic irony</em> when it turns wry, <em>pathetic fallacy</em> when it turns portentous. If any adjective feels fuzzy, write one line pairing it with a trope that would produce it — "a <em>trenchant</em> tone is built by <em>dysphemistic</em> diction" is already a top-band sentence.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Rhetorical Tropes &amp; Figurative Language</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "RHETORICAL TROPES &amp; FIGURATIVE LANGUAGE"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of how a comparison is built — and what it does.</strong> Day 15–16 gave you the names of the common tropes; today you go <em>inside</em> them. These twelve terms let you name the architecture of a metaphor (<em>tenor</em>, <em>vehicle</em>), the crossing of the senses (<em>synaesthesia</em>), the deliberately strained image (<em>catachresis</em>), the investment of nature with feeling (<em>pathetic fallacy</em>) or human form (<em>anthropomorphism</em>), the uneven sharing of knowledge (<em>dramatic irony</em>), the degradation of a term (<em>dysphemism</em>), the exaggerated portrait (<em>caricature</em>), the painted artwork (<em>ekphrasis</em>), and the recurring or remade myth (<em>archetype</em>, <em>mythopoeia</em>). Naming the mechanism — not just "there is a metaphor" — is the difference between a solid commentary and a top-band one.
+  </p>
+
+  <!-- Word 1: tenor -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">tenor</span>
+      <span class="ipa">/ˈtenə(r)/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In I. A. Richards' interaction theory of metaphor, the <strong>tenor</strong> is the subject being described — the underlying idea or thing a metaphor is about. It is set against the <em>vehicle</em>, the image through which that subject is expressed. In "Juliet is the sun", Juliet is the tenor.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the tenor of the metaphor" · "tenor and vehicle interact" · "the implied tenor"
+    </div>
+    <p class="example">
+      "In 'Mrs Lazarus', Duffy makes the resurrected wife the <em>tenor</em> of a chain of images — grave, scaffold, spotlight — so that each vehicle accumulates the absurd publicity of her 'second coming'."
+      <span class="source">— I. A. Richards' metaphor theory applied to The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision upgrade on "the thing being compared". Tenor names the <em>subject</em> inside a single metaphor (cf. Word 2 <em>vehicle</em> — the image that carries it; cf. Day 15's <em>metaphor</em> — the whole trope, of which tenor and vehicle are the two halves). Use the pair to show <em>how</em> a comparison works, not merely that one exists. Pair with Day 65's <em>ground</em>-less proximity to <em>ontology</em>: choosing what a thing is compared <em>as</em> is a claim about what it is.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the tenor of the metaphor · tenor and vehicle · the implied tenor · metaphorical tenor · the tenor is carried by</p>
+  </div>
+
+  <!-- Word 2: vehicle -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">vehicle</span>
+      <span class="ipa">/ˈviːɪkl/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The image, word, or object through which a metaphor's <em>tenor</em> is expressed — the figurative "carrier" that conveys the comparison. In "Juliet is the sun", the sun is the vehicle. A <strong>controlling vehicle</strong> sustains a comparison across a whole passage.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the vehicle of the metaphor" · "a controlling vehicle" · "vehicle and tenor"
+    </div>
+    <p class="example">
+      "Duffy's 'Mrs Sisyphus' builds its entire argument on one controlling <em>vehicle</em> — the endless uphill boulder — which carries the tenor of a wife's futile domestic labour without ever naming it directly."
+      <span class="source">— metaphor-structure analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Where tenor is <em>what</em> is described, vehicle is <em>what it is described through</em>. Cf. Word 1 <em>tenor</em>; distinguish from Day 52's <em>conceit</em> — a conceit is a <em>sustained</em> comparison, while a vehicle is the carrier inside any single metaphor (a conceit often has one controlling vehicle). Today's Day 38 review nouns — tableau, vista, canvas — frequently serve as vehicles: a concrete image carrying an abstract tenor.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the vehicle of the metaphor · a controlling vehicle · vehicle and tenor · figurative vehicle · the vehicle carries</p>
+  </div>
+
+  <!-- Word 3: synaesthesia -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">synaesthesia</span>
+      <span class="ipa">/ˌsɪnɪsˈθiːziə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A figure of speech that blends or crosses the senses — describing one kind of sensation in the vocabulary of another, as in "loud colours", "a sour note", or "a velvet voice". (Adjective: <em>synaesthetic</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "synaesthetic imagery" · "a synaesthetic metaphor" · "blending the senses"
+    </div>
+    <p class="example">
+      "In Duffy's 'Little Red-Cap' the senses blur — the wolf's 'sweet voice' is heard and almost tasted, and the colour red seems tangible — a <em>synaesthesia</em> that makes the predator's charm physically, disturbingly seductive."
+      <span class="source">— sensory analysis, IB Lang &amp; Lit commentary practice</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Advanced HL vocabulary for cross-sensory writing. Cf. Day 25's sound devices (alliteration, sibilance) — those <em>repeat</em> a sound; synaesthesia <em>crosses</em> sense-domains (sound described as taste, colour as touch). Name it when an image appeals to two senses at once, and link the effect: a synaesthetic image makes the abstract felt <em>in the body</em>, a favourite HL Paper 1 point.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> synaesthetic imagery · a synaesthetic metaphor · cross-sensory imagery · a synaesthetic effect · blend the senses</p>
+  </div>
+
+  <!-- Word 4: catachresis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">catachresis</span>
+      <span class="ipa">/ˌkætəˈkriːsɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The strained, mixed, or deliberately "incorrect" use of a metaphor — a comparison that forces two unlike things together in a way normal language would not permit (as in "to tree a ship", or Duffy's domestic imagery applied to the cosmos). (Adjective: <em>catachrestic</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a catachrestic image" · "deliberate catachresis" · "a strained metaphor"
+    </div>
+    <p class="example">
+      "Duffy's personae reach for <em>catachresis</em>: a wife 'irons the sky' or 'threads the wind' — impossible images that yoke domestic labour to the cosmic, jolting the reader into seeing the absurd scale of a task that is never done."
+      <span class="source">— figurative-strain analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Use catachresis for a comparison that is <em>deliberately forced</em>, not merely "odd imagery". Distinguish from Day 15's <em>oxymoron</em> (a contradiction in terms within one phrase) and from Word 5 <em>pathetic fallacy</em> (emotion onto nature): catachresis is about the <em>impossible yoking of a vehicle to its tenor</em>. Naming it signals you can read a violation of sense as intentional design.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a catachrestic image · deliberate catachresis · a strained metaphor · a mixed metaphor · catachrestic force</p>
+  </div>
+
+  <!-- Word 5: pathetic fallacy -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">pathetic fallacy</span>
+      <span class="ipa">/pəˈθetɪk ˈfæləsi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The attribution of <strong>human emotions or feelings</strong> to inanimate nature or objects — a term coined by John Ruskin. When the weather is "sullen" or the wind "weeps", the landscape is made to feel as the speaker feels, so that setting externalises mood.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "pathetic fallacy" · "the pathetic fallacy of the storm" · "nature reflects mood"
+    </div>
+    <p class="example">
+      "When the weather turns sullen and the wind howls around the house, Duffy uses <em>pathetic fallacy</em> to make the Gothic setting externalise the speaker's grief — the landscape behaves as she feels, so the reader meets her emotion before she names it."
+      <span class="source">— setting-and-mood analysis, IB set-text study</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The key restriction is <em>emotion onto nature</em>. Cf. Word 6 <em>anthropomorphism</em> — any human trait, including shape and action; cf. Day 15's <em>personification</em> — the broader trope of which pathetic fallacy is a subtype. Use it when weather, landscape, or objects "feel", and always connect the effect: it fuses setting and state of mind, so the reader experiences the mood as if it were objective.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> pathetic fallacy · the pathetic fallacy of · nature as a mirror · externalise mood through · a pathetic fallacy in the weather</p>
+  </div>
+
+  <!-- Word 6: anthropomorphism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">anthropomorphism</span>
+      <span class="ipa">/ˌænθrəpəˈmɔːfɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The attribution of human <strong>form, qualities, or behaviour</strong> to a non-human entity — an animal, object, or abstraction. Broader than pathetic fallacy: it covers given shape, voice, and action, not only feeling. (Adjective: <em>anthropomorphic</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "anthropomorphic imagery" · "an anthropomorphic figure" · "endowed with human traits"
+    </div>
+    <p class="example">
+      "In 'The Devil's Wife' the Devil is thoroughly <em>anthropomorphised</em> — he sulks, ages, and forgets — so a supernatural figure becomes a domestic, all-too-human husband, and the myth is brought down to the scale of a marriage."
+      <span class="source">— character analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The clean test: pathetic fallacy gives nature <em>feelings</em>; anthropomorphism gives anything non-human <em>human traits of any kind</em> (a shape, a voice, a grudge). Cf. Day 15's <em>personification</em> — often a single figure of speech; anthropomorphism can be a sustained worldview (a whole animal fable, a god made domestic). Pair with Word 5 to control the difference precisely in an exam.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> anthropomorphic imagery · an anthropomorphic figure · endow with human traits · anthropomorphic treatment · humanise the</p>
+  </div>
+
+  <!-- Word 7: dramatic irony -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">dramatic irony</span>
+      <span class="ipa">/drəˈmætɪk ˈaɪrəni/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A situation in which the audience or reader knows something a character does not, so that the character's words or actions carry a meaning they themselves miss. The force comes from the <strong>gap in knowledge</strong> between reader and character.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "dramatic irony" · "an ironic gap" · "the audience's superior knowledge"
+    </div>
+    <p class="example">
+      "In 'Mrs Quasimodo' the speaker praises her husband's 'kindness' while the reader sees his manipulation — the <em>dramatic irony</em> of what she says against what we know makes the poem quietly devastating rather than merely sad."
+      <span class="source">— irony analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Cf. Day 15's <em>irony</em> — the general term; dramatic irony is the specific structure where knowledge is <em>unevenly shared</em>. Distinguish from <em>verbal irony</em> (saying the opposite of what is meant) and <em>situational irony</em> (the outcome reverses expectation). Pair with Day 58's <em>unreliable narrator</em> and Day 38 review's <em>wry</em>: dramatic irony is often the engine of a wry tone.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> dramatic irony · an ironic gap · the audience knows · superior knowledge · the ironies of</p>
+  </div>
+
+  <!-- Word 8: dysphemism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">dysphemism</span>
+      <span class="ipa">/ˈdɪsfəmɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A derogatory or unpleasant expression used in place of a neutral one — the deliberate <strong>opposite of euphemism</strong>. Where euphemism softens, dysphemism degrades: "that old fraud" for "my husband", "die" for "pass away". (Adjective: <em>dysphemistic</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "dysphemistic language" · "a deliberate dysphemism" · "degrading terminology"
+    </div>
+    <p class="example">
+      "Duffy's speakers <em>dysphemise</em> the men who betray them — a lover becomes 'a little tin god', a husband 'that old fraud' — and the downgrading diction punctures romantic myth, enforcing a bitter, comic tone."
+      <span class="source">— diction-and-attitude analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Always define it against Day 16/26's <em>euphemism</em>: the pair lets you discuss a writer's <em>attitude through diction</em> with exactness. A dysphemistic word choice is a claim about the person named — it is never neutral. Link to today's Day 38 review: dysphemism builds a <em>trenchant</em> or <em>acrimonious</em> tone, while euphemism may produce a <em>conciliatory</em> or <em>unctuous</em> one.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> dysphemistic language · a deliberate dysphemism · degrading terminology · dysphemistic reference · downgrade with</p>
+  </div>
+
+  <!-- Word 9: caricature -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">caricature</span>
+      <span class="ipa">/ˌkærɪkəˈtʃʊə(r)/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A representation that deliberately exaggerates or distorts distinctive features for comic or satirical effect — a grotesquely simplified portrait that reduces a subject to one or two exaggerated traits. (Verb: <em>caricature</em>; adjective: <em>caricatured</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a caricature of" · "a caricatured portrait" · "bordering on caricature"
+    </div>
+    <p class="example">
+      "Duffy's 'Mrs Midas' flirts with <em>caricature</em> — the king's golden touch reduced to a domestic nuisance (he cannot hold a cup of tea) — and the exaggeration turns a mythic curse into sharp domestic comedy."
+      <span class="source">— satirical-portrait analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Cf. Day 62's <em>parody</em> — parody imitates a <em>style or text</em>; caricature exaggerates a <em>subject's traits</em>. Distinguish from Day 16's <em>satire</em> — the broader mode that caricature can serve. Use "caricature" when a figure is deliberately flattened into one trait, and ask what the exaggeration exposes — it is rarely simple mockery.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a caricature of · a caricatured portrait · satirical caricature · border on caricature · a grotesque caricature</p>
+  </div>
+
+  <!-- Word 10: ekphrasis -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">ekphrasis</span>
+      <span class="ipa">/ˈekfrəsɪs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A vivid literary description of a visual work of art — or, by extension, of a visual scene — that pauses the narrative to contemplate an image. (Adjective: <em>ekphrastic</em>; plural: <em>ekphraseis</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an ekphrasis of" · "an ekphrastic poem" · "ekphrastic description"
+    </div>
+    <p class="example">
+      "In poems that let the women step out of painted vases and frames, Duffy uses <em>ekphrasis</em> to make a still artwork speak — the museum gaze is reversed, and a silent image is given a woman's own voice."
+      <span class="source">— visual-to-verbal analysis, IB literature study</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> An advanced HL term for how a text "paints". Cf. Day 15's <em>imagery</em> — the general category; ekphrasis specifically engages a <em>visual artwork or frozen scene</em>. It bridges to Words 1–2: the described artwork often becomes a metaphor's <em>vehicle</em>. Name the effect — a still image made to speak gives voice to what was silent or objectified. 🏆
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an ekphrasis of · an ekphrastic poem · ekphrastic description · visual ekphrasis · the ekphrastic moment</p>
+  </div>
+
+  <!-- Word 11: archetype -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">archetype</span>
+      <span class="ipa">/ˈɑːkɪtaɪp/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A primordial, universally recurring model or image — the hero, the mother, the trickster, the femme fatale — that appears across literatures and cultures. In Jungian criticism an archetype embodies a pattern of the collective unconscious. (Adjective: <em>archetypal</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the archetype of" · "an archetypal figure" · "an archetypal pattern"
+    </div>
+    <p class="example">
+      "Duffy rewrites the <em>archetype</em> of the faithful wife throughout The World's Wife: each mythic woman — Penelope, Circe, Mrs Lazarus — is an archetypal figure given a bitter, revisionary voice that exposes the pattern she was made to fill."
+      <span class="source">— archetypal criticism, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Cf. Day 57's genre terms (epic, tragedy) — an archetype is a recurring <em>figure or pattern</em>, not a genre. Pair with Day 64's schools and Day 65's <em>constructivism</em>: archetypal criticism (Jung, Frye) reads universal patterns, and a revisionary writer like Duffy exploits the audience's recognition of the archetype in order to overturn it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the archetype of · an archetypal figure · an archetypal pattern · the collective archetype · archetypal criticism</p>
+  </div>
+
+  <!-- Word 12: mythopoeia -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">mythopoeia</span>
+      <span class="ipa">/ˌmɪθəˈpiːə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The making or inventing of myth — the creation of a mythology, or the myth-making faculty, especially in a work that reworks inherited myth or builds new mythic structures. (Adjective: <em>mythopoeic</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an act of mythopoeia" · "mythopoeic imagination" · "the myth-making impulse"
+    </div>
+    <p class="example">
+      "The World's Wife is an act of <em>mythopoeia</em>: Duffy does not merely retell Greek myth but rebuilds it from the wives' viewpoints, generating a new set of origin-stories for female identity out of the old ones."
+      <span class="source">— myth-making analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Cf. Word 11 <em>archetype</em> — the recurring figure; mythopoeia is the <em>process of making myth</em>, the imagining that produces such figures. Links to Day 62's <em>intertextuality</em> and <em>metafiction</em>: to rewrite a myth is already to remake it. Use it for texts that <em>build a world of myth</em>, not merely allude to one — a strong close for a comparative essay. 🏆
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an act of mythopoeia · mythopoeic imagination · the myth-making impulse · a mythopoeic vision · engage in mythopoeia</p>
+  </div>
+
+  <!-- ============ DISTINCTION BOXES ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. tenor ↔ vehicle — the two halves of one metaphor</h4>
+    <p><strong>Tenor</strong> is the <em>subject being described</em> (the underlying thing); <strong>vehicle</strong> is the <em>image it is described through</em> (the carrier). In "Juliet is the sun", Juliet = tenor, sun = vehicle. They are not rival terms but paired roles: the metaphor is the interaction between them. Confusing them reverses your analysis — always ask "what is being described?" (tenor) and "through what image?" (vehicle). A <em>controlling vehicle</em> runs through a whole passage; a <em>conceit</em> (Day 52) is a sustained comparison that often relies on one.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. pathetic fallacy ↔ anthropomorphism — what is given to whom</h4>
+    <p>Both give the non-human something human, but the <em>scope differs</em>. <strong>Pathetic fallacy</strong> gives <em>emotions/feelings</em> specifically to <em>nature</em> — a sullen sky, a weeping wind — so that landscape mirrors mood. <strong>Anthropomorphism</strong> gives <em>any human trait</em> — shape, voice, action, attitude — to <em>anything</em> non-human, including animals, objects, and gods (a sulking Devil, a speaking wolf). Pathetic fallacy is the narrower, nature-and-feeling case; anthropomorphism is the broader category. Both sit under Day 15's <em>personification</em>.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. dysphemism ↔ euphemism — diction in opposite directions</h4>
+    <p><strong>Euphemism</strong> (Day 16/26) <em>softens</em> a harsh reality ("pass away" for "die") — it minimises or dignifies. <strong>Dysphemism</strong> <em>degrades</em> a neutral subject ("that old fraud" for "my husband") — it belittles. Both are substitutions that reveal attitude, which is why they belong together: the direction of the substitution <em>is</em> the writer's stance. Dysphemism builds a <em>trenchant</em>/<em>acrimonious</em> tone; euphemism can build a <em>conciliatory</em> or evasive one. Name the pair and you turn a comment on "word choice" into a precise claim about tone.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Trope / Figurative-Language Term</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 68 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> tenor · vehicle · synaesthesia · catachresis · pathetic fallacy · anthropomorphism · dramatic irony · dysphemism · caricature · ekphrasis · archetype · mythopoeia
+    </div>
+    <ol>
+      <li>"In 'Juliet is the sun', Juliet is the ____________ and the sun the image that carries her.</li>
+      <li>"The boulder that stands for a wife's endless labour functions as the metaphor's controlling ____________.</li>
+      <li>"Describing a wolf's voice as 'sweet' and the colour red as tangible is ____________ — the senses cross.</li>
+      <li>"A wife who 'irons the sky' uses a strained, impossible image — a deliberate ____________.</li>
+      <li>"When the storm is made to 'rage' in sympathy with a speaker's grief, that is ____________.</li>
+      <li>"A Devil who sulks and ages like an ordinary husband is an instance of ____________.</li>
+      <li>"The reader knows the husband is manipulating her while she praises him: ____________.</li>
+      <li>"Calling a lover 'a little tin god' instead of 'my husband' is ____________.</li>
+      <li>"Reducing a mythic king to a man who cannot hold a cup of tea borders on ____________.</li>
+      <li>"A poem that makes a painted vase itself speak is an example of ____________.</li>
+      <li>"Penelope rewritten as a bitter wife draws on the ____________ of the faithful spouse.</li>
+      <li>"A collection that rebuilds Greek myth from the wives' viewpoints is an act of ____________.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence naming the mechanism of a comparison in a text and its <em>effect</em>, using <strong>at least three</strong> Day 68 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Duffy makes [X] the <em>tenor</em> of a controlling <em>vehicle</em> — the [image] — and by [a <em>catachrestic</em> / <em>synaesthetic</em> turn] she [unsettles / exposes] the <em>archetype</em> of [Y], so that the reader feels [effect]…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>A poem describes "a loud colour" and "a sour note". → ____________ (synaesthesia / catachresis — which, and why?)</li>
+      <li>The wind is made to "weep" at the speaker's loss. → ____________ (pathetic fallacy / anthropomorphism — which, and why?)</li>
+      <li>We know a character is deceived while she speaks trustingly. → ____________ (dramatic irony / verbal irony — which, and why?)</li>
+      <li>A critic discusses a text that remakes myth from a new viewpoint. → ____________ (archetype / mythopoeia — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>tenor</strong> vs. <strong>vehicle</strong> — show one is the subject, one the image that carries it.</li>
+      <li><strong>pathetic fallacy</strong> vs. <strong>anthropomorphism</strong> — show one is feeling onto nature, one any human trait onto anything.</li>
+      <li><strong>dysphemism</strong> vs. <strong>euphemism</strong> — show one degrades, one softens, and the tone each produces.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — The Figurative-Language Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Stop saying "the writer uses a metaphor" — name its parts.</strong> Ask what is being described (<em>tenor</em>) and through what image (<em>vehicle</em>). That one move converts a label into an account of meaning-making, and it is the single most reliable upgrade to a commentary paragraph.
+    </li>
+    <li>
+      <strong>Use synaesthesia and catachresis for the non-obvious.</strong> When senses cross or an image is deliberately strained, do not settle for "vivid imagery". <em>Synaesthesia</em> makes the abstract felt in the body; <em>catachresis</em> makes a comparison jolt. Both signal that the oddness is designed, not accidental — a high-value HL observation.
+    </li>
+    <li>
+      <strong>Hold the three-level personification ladder.</strong> <em>Personification</em> (Day 15) → <em>pathetic fallacy</em> (feeling onto nature) → <em>anthropomorphism</em> (any human trait onto anything). Place a given image on that ladder and you can say precisely what is being humanised and to what end.
+    </li>
+    <li>
+      <strong>Read tone through the trope that makes it.</strong> A <em>wry</em> tone often rides on <em>dramatic irony</em>; a <em>trenchant</em> one on <em>dysphemistic</em> diction; a <em>portentous</em> one on <em>pathetic fallacy</em>. Linking tone adjective to device — exactly the Day 38 review — is how you explain <em>how</em> an effect is achieved rather than merely naming it.
+    </li>
+    <li>
+      <strong>Treat caricature and ekphrasis as opposite moves.</strong> <em>Caricature</em> flattens a subject into an exaggerated trait; <em>ekphrasis</em> pauses to contemplate an image in full. One reduces to expose, the other dwells to reveal — naming which a writer is doing shows control of both technique and purpose.
+    </li>
+    <li>
+      <strong>Close comparative essays on archetype and mythopoeia.</strong> A revisionary text leans on the audience's recognition of an <em>archetype</em> in order to overturn it — that rewriting is <em>mythopoeia</em>. Connect it to Day 62's <em>intertextuality</em> and Day 65's <em>constructivism</em>, and you have a thesis about how a text remakes the stories it inherits. 🏆</li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 69 (Next): Week 11, Day 2 — Technical Terminology: Rhetorical Appeals &amp; the Language of Persuasion (reasoned default)</strong><br>
+    Day 68 opened Week 11 with the machinery of figurative language — tenor/vehicle, synaesthesia, catachresis, pathetic fallacy, anthropomorphism, dramatic irony, dysphemism, caricature, ekphrasis, archetype, and mythopoeia — the vocabulary for <em>how a comparison is built and what it does</em>. Day 69 will turn from the <em>figurative</em> to the <em>persuasive</em>: the appeals and rhetorical strategies (reasoned default — logos/pathos/ethos, appeals to authority or emotion, the rhetorical question, and the vocabulary of argument) by which a text positions its audience, extending the technical spine toward Phase 4's argumentative essays. <em>(Note: the exact Day 69 topic follows the reasoned default from Day 67's preview; adjust if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 576 words learned (of ~1,300). Week 11 begins — your Phase 3 toolkit now names not only what a text's tropes <em>are</em>, but <em>how each comparison is constructed</em> and <em>what work it performs</em> on the reader. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 11, Day 68<br>
+  576 words learned so far (+12 today) · 724 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
