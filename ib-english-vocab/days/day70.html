@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 70</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 70 / 112 — Week 11, Day 3 — Technical Terminology: Rhetorical Situation, Audience &amp; Voice</div>
+  <div class="date">Wednesday, 18 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 11)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">68</div>
+      <div class="dot done">69</div>
+      <div class="dot today">70</div>
+      <div class="dot">71</div>
+      <div class="dot">72</div>
+      <div class="dot">73</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 68:</strong></td><td>Week 11, Day 1 — Technical Terminology: Rhetorical Tropes &amp; Figurative Language</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 69:</strong></td><td>Week 11, Day 2 — Technical Terminology: Rhetorical Appeals &amp; the Language of Persuasion</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 70:</strong></td><td><strong>Week 11, Day 3 — Technical Terminology: Rhetorical Situation, Audience &amp; Voice (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 71:</strong></td><td>Week 11, Day 4 — Technical Terminology (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 72:</strong></td><td>Week 11, Day 5 — Consolidation &amp; Review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 73:</strong></td><td>Week 11, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 51 spaced review<br>(Nouns of Character &amp; Interiority — persona, facade, psyche…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Rhetorical Situation, Audience &amp; Voice</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 11 continues Phase 3 — <em>Technical Terminology</em>. Day 68 opened the week with the <em>machinery of figurative language</em> (how a comparison is built); Day 69 turned to <em>how an argument wins assent</em> (pathos, logos, kairos, enthymeme, topos, and the fallacies). Today steps back to ask the prior question: <em>who is speaking, to whom, why here and now, and to what end?</em> — the <em>rhetorical situation</em>. You will learn the frame (rhetorical situation, <em>exigence</em>, <em>constraints</em>, <em>telos</em>, <em>decorum</em>) and then the vocabulary of <em>voice and audience</em>: how a speaker builds common ground (<em>identification</em>), the three "yous" a text constructs (<em>addressee</em>, <em>implied audience</em>, <em>narratee</em>), and the Bakhtinian insight that every utterance is shaped by its respondent (<em>addressivity</em>, <em>dialogism</em>) before it positions the reader (<em>alignment</em>). This is the meta-language of the <em>rhetorical situation</em> — the framework a writer and reader inhabit — and it completes Week 11's persuasive sequence before consolidation.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 51 spaced review — the 12 nouns of character &amp; interiority (persona, facade, veneer, psyche, disposition, temperament, resolve, dichotomy, tension, angst, yearning, introspection) &rarr; (2) 12 new rhetorical-situation terms &rarr; (3) three distinction boxes (exigence vs. telos; the three "yous"; identification vs. alignment) &rarr; (4) practice. The Day 51 review is deliberate: <em>persona</em> is the constructed speaker — the "who speaks" that today's rhetorical situation formalises — while <em>disposition</em> and <em>temperament</em> are the voice a persona projects. At the ~19-day mark this is the first re-lock of that character toolkit, never before used as a review target.
+  </div>
+
+  <!-- ============ DAY 51 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 51 Spaced Review — 12 Nouns of Character &amp; Interiority</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>nouns of character &amp; interiority</em> from Day 51 (Week 8, Day 2). Read each, <strong>recall its precise shade before looking</strong>, then check. These name <em>who a speaker is</em> and <em>what inner life a voice projects</em> — exactly the foundation today's rhetorical-situation vocabulary builds upon. Notice in particular <em>persona</em>, <em>disposition</em> and <em>temperament</em>: a rhetorical situation always begins with a constructed speaker addressing an audience.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">persona</div>
+      <div class="rdef"><em>The constructed public self a speaker or writer presents — the "mask" adopted for a particular audience, distinct from the private individual behind it.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">facade</div>
+      <div class="rdef"><em>A superficial appearance that conceals a different, often less admirable reality — a front maintained for others.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">veneer</div>
+      <div class="rdef"><em>A thin, deceptive outer layer of something attractive or civilised covering a coarser substance beneath.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">psyche</div>
+      <div class="rdef"><em>The mind or soul as the seat of thought, feeling and desire — the inner psychological life of a person or character.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">disposition</div>
+      <div class="rdef"><em>A person's prevailing tendency of mind or temperament — their characteristic way of thinking, feeling, and acting.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">temperament</div>
+      <div class="rdef"><em>The combination of traits that determines a person's characteristic emotional responses — their nature or "temper".</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">resolve</div>
+      <div class="rdef"><em>Firm determination to do something — steadfastness of purpose, especially in the face of difficulty.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dichotomy</div>
+      <div class="rdef"><em>A division into two contrasting or mutually exclusive parts — a sharp either/or split between opposing ideas or qualities.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">tension</div>
+      <div class="rdef"><em>A strained state of opposition or suspense — the productive friction between conflicting forces, desires, or ideas in a text.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">angst</div>
+      <div class="rdef"><em>A deep, often vague anxiety or existential dread — a brooding sense of unease about existence or one's condition.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">yearning</div>
+      <div class="rdef"><em>A strong, often wistful longing for something distant or unattainable — an ache of desire.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">introspection</div>
+      <div class="rdef"><em>The examining of one's own thoughts and feelings — inward reflection on the self.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which noun names the <em>constructed public self</em> that answers to an audience (<em>persona</em>)? Which two name the <em>underlying nature a voice reveals</em> (<em>disposition</em>, <em>temperament</em>)? Which three name <em>what is hidden beneath a surface</em> (<em>facade</em>, <em>veneer</em> — and the <em>psyche</em> beneath them all)? Today you formalise this: a <em>persona</em> is the "who" of a rhetorical situation, and its <em>disposition</em> is the voice that addresses the "you". If any noun feels fuzzy, write one line linking it to a speaker — "the persona's <em>veneer</em> of civility cracks under <em>tension</em>" is already a top-band sentence.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Rhetorical Situation, Audience &amp; Voice Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "RHETORICAL SITUATION, AUDIENCE &amp; VOICE"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of who speaks, to whom, and why.</strong> If Day 69 named the <em>appeals</em> by which a text wins assent, today names the <em>situation</em> that makes those appeals possible. The first five terms build the frame: the <em>rhetorical situation</em> itself, the <em>exigence</em> that triggers it, the <em>constraints</em> that shape it, the <em>telos</em> it aims at, and the <em>decorum</em> that governs its tone. The next seven name the human positions inside it — how a speaker seeks <em>identification</em>, the three audiences a text constructs (<em>addressee</em>, <em>implied audience</em>, <em>narratee</em>), and Bakhtin's great insight that utterances are <em>addressive</em> and <em>dialogic</em>, before the text finally <em>aligns</em> its reader. Naming the situation — not just the device — is the mark of an HL essay that understands <em>why</em> a text is the way it is.
+  </p>
+
+  <!-- Word 1: rhetorical situation -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">rhetorical situation</span>
+      <span class="ipa">/rɪˈtɒrɪkl ˌsɪtʃuˈeɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The total context in which an act of communication occurs — classically analysed (after Lloyd Bitzer) into an <strong>exigence</strong> that prompts it, an <strong>audience</strong> it seeks to influence, and <strong>constraints</strong> that shape the response. The "who / to whom / why now / where" a text answers to.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the rhetorical situation" · "read the rhetorical situation" · "situated rhetoric"
+    </div>
+    <p class="example">
+      "The <em>rhetorical situation</em> of Duffy's dramatic monologues is a wife alone with her myth: an exigence (the husband's betrayal) drives her speech, a silent addressee receives it, and the pressure of the form constrains what can be said."
+      <span class="source">— framework analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> An umbrella HL frame — before naming devices, name the situation. Ask: what <em>exigence</em> calls this utterance forth, who is the audience, what <em>constraints</em> shape it? It turns "the poem is about…" into "the poem is an act performed in a specific situation for a specific end". Links Words 2–5 to Day 51's <em>persona</em> (the speaking "who") and Day 52's <em>ethos</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the rhetorical situation · read the rhetorical situation · the rhetorical context · a situated reading · the situation of the utterance</p>
+  </div>
+
+  <!-- Word 2: exigence -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">exigence</span>
+      <span class="ipa">/ˈeksɪdʒəns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The urgent need, problem, or compelling circumstance that calls a piece of discourse into being — the "why now" that demands a response. The triggering pressure at the heart of Bitzer's rhetorical situation. (Adjective: <em>exigent</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the exigence that prompts" · "a rhetorical exigence" · "respond to an exigence"
+    </div>
+    <p class="example">
+      "The <em>exigence</em> of Duffy's 'Pygmalion' is the sculptor's boast that he has made a living woman — a crisis that compels Galatea to speak, and to speak <em>now</em>, in the very moment of his triumph."
+      <span class="source">— situational analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Exigence is the <em>trigger</em> (why this was said, and why now), distinct from <em>telos</em> (Word 5), the aim. Naming it moves analysis from topic to cause: "the poem answers a crisis" is a causal claim about why the text exists. Pair with Day 69's <em>kairos</em> — exigence is the pressure; kairos is the seizing of the right moment to answer it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the exigence that prompts · a rhetorical exigence · respond to an exigence · an exigent circumstance · the urgencies of the moment</p>
+  </div>
+
+  <!-- Word 3: constraints -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">constraints</span>
+      <span class="ipa">/kənˈstreɪnts/</span>
+      <span class="pos">noun (pl.)</span>
+    </div>
+    <p class="definition">The persons, interests, conventions, and material circumstances that limit and shape what a rhetor can say and how — the boundaries within which a response must work. In Bitzer's model, one of the three constituents of the rhetorical situation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "rhetorical constraints" · "under the constraints of" · "formal constraints"
+    </div>
+    <p class="example">
+      "Duffy's speakers work under severe <em>constraints</em> — the fixed myth that defines them, the patriarchal audience that will judge them, and a verse form that contains their fury — and the friction between voice and limit is the poem."
+      <span class="source">— formal-situation analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Constraints are not merely obstacles — they <em>generate meaning</em>. A monologue's restraint under formal constraint is itself expressive (link Day 69's <em>paralipsis</em>, the feigned restraint that says by not saying). Connect to Day 53's <em>structure</em> and <em>closure</em>: what a form forbids is as analysable as what it permits.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> rhetorical constraints · under the constraints of · formal constraints · the constraints of genre · working within constraints</p>
+  </div>
+
+  <!-- Word 4: telos -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">telos</span>
+      <span class="ipa">/ˈtelɒs/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">(Greek) The end, purpose, or governing aim toward which an action or a text is directed — that for the sake of which it is made. A teleological reading asks what a work is <em>for</em>, not only what it says. (Plural: <em>telē</em>; adjective: <em>teleological</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the telos of" · "a teleological reading" · "the end or purpose"
+    </div>
+    <p class="example">
+      "The <em>telos</em> of 'Mrs Midas' is not to retell a myth but to expose the bargain's hollowness — every image drives toward the wife's devastating domestic verdict, so the poem's end governs its every part."
+      <span class="source">— purpose-and-form analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Telos = the "what for" (aim); exigence = the "why now" (trigger). Ask what the text is <em>for</em> — to persuade, to expose, to vindicate, to unsettle — and name the effect on the reader. This upgrades the vague "the writer's purpose is to show…" into a precise claim about the text's governing end.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the telos of · a teleological reading · the end or purpose · the governing aim · directed toward an end</p>
+  </div>
+
+  <!-- Word 5: decorum -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">decorum</span>
+      <span class="ipa">/dɪˈkɔːrəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Fitness or appropriateness of style, tone, and content to the subject, audience, and occasion — the classical principle that language should suit its context. Adjective: <em>decorous</em>; its opposite, <em>indecorous</em>.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "generic decorum" · "decorum of tone" · "a breach of decorum"
+    </div>
+    <p class="example">
+      "Duffy deliberately violates <em>decorum</em>: a wife's coarse, bitter aside inside a courtly monologue shocks precisely because it breaks the decorum the sonnet form led us to expect."
+      <span class="source">— register-and-effect analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Decorum links speaker, audience and occasion — it is the hinge between the rhetorical situation and <em>register</em> (Days 26/32/38). When a text breaches decorum, that breach is a choice with effect: name the norm expected and show how its violation positions the reader. 🏆
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> generic decorum · decorum of tone · a breach of decorum · observe decorum · violate decorum</p>
+  </div>
+
+  <!-- Word 6: identification -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">identification</span>
+      <span class="ipa">/aɪˌdentɪfɪˈkeɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Kenneth Burke's term for the way a rhetor creates common ground with an audience — aligning themselves with the audience's values, interests, or identity so persuasion becomes a shared "we" rather than an "I versus you".</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "identification with" · "rhetorical identification" · "consolidate an audience"
+    </div>
+    <p class="example">
+      "Duffy's persona seeks <em>identification</em> with her sisters-in-myth — 'we who were never quite human' — persuading not by arguing at the reader but by making her share the speaker's standpoint."
+      <span class="source">— speaker-audience analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Identification is the <em>speaker's</em> move to build a shared "we" — cross-link <em>ethos</em> (Day 52) and <em>persona</em> (Day 51, reviewed today). Distinguish it from <em>alignment</em> (Word 12): identification is what the speaker <em>does to</em> the audience; alignment is how the text <em>positions</em> the reader. Direction is everything.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> identification with · rhetorical identification · consolidate an audience · create common ground · identify with a speaker</p>
+  </div>
+
+  <!-- Word 7: addressee -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">addressee</span>
+      <span class="ipa">/ˌædresˈsiː/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The person or group to whom an utterance is actually directed — the "you" addressed <em>within</em> the text, which may differ from both the real reader and the audience the text constructs.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the addressee of" · "implied addressee" · "address the addressee"
+    </div>
+    <p class="example">
+      "In 'Pygmalion' the <em>addressee</em> is the smug sculptor — Galatea's speech is aimed squarely at him — even as Duffy's poem addresses a modern reader over his shoulder."
+      <span class="source">— address-and-audience analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Always ask <em>who is being addressed</em>. The addressee (inside the text), the implied audience (Word 8), and the actual reader are three different positions — collapsing them loses marks. Link to Day 17's <em>dramatic monologue</em>: the genre stages a speaker addressing a silent "you" whom we overhear.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the addressee of · an implied addressee · address the addressee · the silent addressee · speaker and addressee</p>
+  </div>
+
+  <!-- Word 8: implied audience -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">implied audience</span>
+      <span class="ipa">/ɪmˈplaɪd ˈɔːdiəns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The audience a text constructs or presupposes — the ideal reader whose knowledge, values, and beliefs the text assumes and addresses. Close to Day 63's <em>implied reader</em>, but foregrounding the collective "you" a work summons.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the implied audience" · "construct an implied audience" · "the text's audience"
+    </div>
+    <p class="example">
+      "The collection constructs an <em>implied audience</em> fluent in classical myth and feminist critique — it assumes we will recognise the inverted <em>topos</em> of the faithful wife (Day 69) and smile at the audacity."
+      <span class="source">— reader-positioning analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The implied audience is a <em>construction of the text</em>, not a demographic. Bridge to Day 63's <em>implied reader</em> and <em>interpretive community</em>: ask what competence the text expects of us, and what that assumption reveals about its own values. A text flatters its implied audience even as it challenges it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the implied audience · construct an implied audience · the text's implied audience · address an audience · presupposed audience</p>
+  </div>
+
+  <!-- Word 9: narratee -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">narratee</span>
+      <span class="ipa">/ˌnærəˈtiː/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The implied listener or reader <em>to whom a narrative is told</em> — the recipient constructed by the very act of narration, the structural counterpart of the narrator. (Contrast: <em>narrator</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the narratee" · "implied narratee" · "narrator and narratee"
+    </div>
+    <p class="example">
+      "The <em>narratee</em> of a Duffy monologue is a silent confidant — the 'you' who never replies — and that one-sided address exposes the speaker's need to be heard rather than genuinely answered."
+      <span class="source">— narratological analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Narratee ↔ narrator is a <em>structural pair</em> (link Day 17's <em>unreliable narrator</em> and Day 58's narratology). Where the narrator is the telling "I", the narratee is the listening "you" the text invents. Naming the narratee lets you analyse the unequal power of who speaks and who is silent.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the narratee · an implied narratee · narrator and narratee · the silent narratee · narratee figure</p>
+  </div>
+
+  <!-- Word 10: addressivity -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">addressivity</span>
+      <span class="ipa">/əˌdresˈsɪvəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Mikhail Bakhtin's term for the essential orientation of every utterance <em>toward someone</em> — its being addressed to a respondent and shaped in anticipation of that person's reply. (Adjective: <em>addressive</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "addressivity" · "the addressivity of" · "an addressive utterance"
+    </div>
+    <p class="example">
+      "Even Duffy's most solitary speaker writes with <em>addressivity</em>: the monologue anticipates an interlocutor's objection and answers it in advance, so the 'I' is always already responding to a 'you'."
+      <span class="source">— dialogic analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A high-value HL concept. Addressivity says meaning is <em>relational from the start</em>: an utterance is shaped by the response it expects. Pair with <em>dialogism</em> (Word 11) and link to Day 62's <em>intertextuality</em> — no text speaks in a vacuum. Ask whose anticipated reply has shaped this voice. 🏆
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> addressivity · the addressivity of an utterance · an addressive utterance · orient toward a respondent · anticipate a reply</p>
+  </div>
+
+  <!-- Word 11: dialogism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">dialogism</span>
+      <span class="ipa">/ˌdaɪəˈlɒdʒɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Bakhtin's principle that meaning is made <em>through dialogue</em> — utterances take their sense from their relation to other utterances, voices and discourses, which interanimate one another rather than standing alone. (Adjective: <em>dialogic</em>; opposite: <em>monologism</em>.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "dialogism" · "a dialogic text" · "dialogic interplay"
+    </div>
+    <p class="example">
+      "Duffy's monologues are deeply <em>dialogic</em>: the wife's voice answers the myth's voice, and the poem's meaning emerges from their contest — not from either voice in isolation."
+      <span class="source">— dialogic analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Dialogism is the deeper principle behind <em>addressivity</em> (Word 10): addressivity is the orientation to a respondent; dialogism is the whole web of voices that makes meaning. Contrast <em>monologism</em> (a single authoritative voice brooking no reply). Link to Day 62's <em>allusion</em> and <em>intertextuality</em> — a poem's meaning is made in conversation with what came before.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> dialogism · a dialogic text · dialogic interplay · the dialogic imagination · monologism vs. dialogism</p>
+  </div>
+
+  <!-- Word 12: alignment -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">alignment</span>
+      <span class="ipa">/əˈlaɪnmənt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The positioning of the reader's sympathies, values, or point of view by a text — the "side" the reader is invited to take, and the stance toward a speaker or character the work encourages (or, at moments, disturbs).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "reader alignment" · "align the reader with" · "a shift in alignment"
+    </div>
+    <p class="example">
+      "Duffy <em>aligns</em> us with the wronged wife, then unsettles that alignment by exposing her bitterness — the poem's ethical work happens in the shift between sympathy and judgement."
+      <span class="source">— reader-positioning analysis, The World's Wife</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Alignment is <em>reader-side</em>; identification (Word 6) is <em>speaker-side</em>. Ask: whose side are we on at each turn, and does the text sustain or disturb it? Pair with Day 17's <em>unreliable narrator</em> and Day 24's critical lenses for a sophisticated account of how a text positions — and ethically tests — its audience. 🏆
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> reader alignment · align the reader with · a shift in alignment · alignment and distance · sympathetic alignment</p>
+  </div>
+
+  <!-- ============ DISTINCTION BOXES ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. exigence ↔ telos — the trigger vs. the aim</h4>
+    <p><strong>Exigence</strong> is what calls a text into being — the urgent problem or "why now" that demands a response. <strong>Telos</strong> is what the text is <em>for</em> — the end or aim it drives toward. They sit at opposite ends of the utterance: exigence is the cause behind it, telos the purpose ahead of it. For a famine-relief speech, the famine is the exigence and the appeal for donations is the telos. In an essay, say both: "written in response to [exigence], the poem aims to [telos]" — that single move converts topic into a fully situated claim.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. addressee ↔ implied audience ↔ narratee — the three "yous"</h4>
+    <p>All three name a "you", but at different levels. The <strong>addressee</strong> is the person actually spoken to <em>inside</em> the text (the sculptor in 'Pygmalion'). The <strong>implied audience</strong> is the ideal reader the <em>text as a whole</em> constructs and presupposes (fluent in myth and feminist critique). The <strong>narratee</strong> is the invented listener of the <em>act of narration</em> — the silent confidant who receives a story. Confusing them collapses levels: the addressee may be a character, the narratee a structural position, the implied audience a real reader the work imagines. Which "you" is your sentence about?</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. identification ↔ alignment — two directions of positioning</h4>
+    <p>Both describe a shared stance, but they run in <em>opposite directions</em>. <strong>Identification</strong> (Burke) is what the <em>speaker</em> does: creating common ground so the audience says "we". <strong>Alignment</strong> is what happens to the <em>reader</em>: the text positions our sympathies with one figure rather than another. One is a rhetorical strategy deployed by a voice; the other is an effect produced in the audience. A speaker may seek identification with us while the text aligns us <em>against</em> them — that gap is where irony and unreliability live. Name the direction and you control the analysis.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Read the Rhetorical Situation</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 70 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> rhetorical situation · exigence · constraints · telos · decorum · identification · addressee · implied audience · narratee · addressivity · dialogism · alignment
+    </div>
+    <ol>
+      <li>"To analyse a text fully, first map its ____________ — speaker, audience, and occasion.</li>
+      <li>"The crisis that compels the speaker to write is the poem's ____________.</li>
+      <li>"The fixed myth and the sonnet form are the ____________ within which she must speak.</li>
+      <li>"Every image drives toward the wife's verdict — that is the poem's ____________.</li>
+      <li>"The coarse aside shocks because it breaches the ____________ of the courtly form.</li>
+      <li>"'We who were never quite human' builds ____________ between speaker and reader.</li>
+      <li>"In the monologue the sculptor is the silent ____________ of Galatea's speech.</li>
+      <li>"The work presumes a reader fluent in myth — its constructed ____________.</li>
+      <li>"The 'you' who listens to the telling, but never replies, is the ____________.</li>
+      <li>"The utterance is shaped in anticipation of a reply — its ____________.</li>
+      <li>"Meaning emerges from the contest of voices — the poem's ____________.</li>
+      <li>"The poem leads us to side with the wife, then disturbs that ____________.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence that maps the situation and the audience-positioning of a text, using <strong>at least three</strong> Day 70 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Answering the <em>[exigence]</em> of [crisis], the poem works within the <em>constraints</em> of [form] toward a <em>telos</em> of [aim]; by seeking <em>identification</em> with its <em>implied audience</em>, it <em>aligns</em> the reader with [X] and…"</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>A poem is written in direct response to a public scandal. → ____________ (exigence / telos — which, and why?)</li>
+      <li>"We who were never quite human" invites the reader to share the speaker's lot. → ____________ (identification / alignment — which, and why?)</li>
+      <li>The myth a poem rewrites is a voice the speaker's voice answers. → ____________ (dialogism / addressee — which, and why?)</li>
+      <li>A coarse aside violates the decorum of a courtly sonnet. → ____________ (decorum / constraint — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>exigence</strong> vs. <strong>telos</strong> — show one is the trigger and one the aim of a text.</li>
+      <li><strong>addressee</strong> vs. <strong>implied audience</strong> — show one is inside the text, one constructed by it.</li>
+      <li><strong>identification</strong> vs. <strong>alignment</strong> — show one is the speaker's move, one the reader's positioning.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Reading the Situation</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Map the situation before the device.</strong> Ask four questions first: who speaks (<em>persona</em>, Day 51), to whom (<em>addressee</em> / <em>implied audience</em>), why now (<em>exigence</em>), and to what end (<em>telos</em>)? Only then name the rhetorical devices. This ordering is what makes an HL essay feel situated rather than merely descriptive.
+    </li>
+    <li>
+      <strong>Treat constraints as meaning, not obstacle.</strong> What a form, genre, or audience <em>forbids</em> is as analysable as what it permits. A controlled sonnet containing fury, or a <em>paralipsis</em> (Day 69) that says by not saying, turns limitation into expression — and breaches of <em>decorum</em> are choices with effect.
+    </li>
+    <li>
+      <strong>Keep the three "yous" apart.</strong> Addressee (inside the text), narratee (the told listener), implied audience (the reader the work imagines) — name which one your sentence is about. Precision here signals exactly the control examiners reward in Paper 2.
+    </li>
+    <li>
+      <strong>Listen for the anticipated reply.</strong> <em>Addressivity</em> and <em>dialogism</em> remind us that no utterance is solitary: a voice is shaped by the objection it expects and the voices it answers. Link to Day 62's <em>intertextuality</em> — meaning is made in conversation, not in isolation.
+    </li>
+    <li>
+      <strong>Track whose side you are on — and when it shifts.</strong> <em>Alignment</em> is rarely stable. A poem may win our sympathy, then unsettle it by exposing the speaker's bitterness. Naming that shift, and pairing it with Day 17's <em>unreliable narrator</em>, is a sophisticated ethical reading.
+    </li>
+    <li>
+      <strong>Name the direction of positioning.</strong> <em>Identification</em> runs speaker → audience (a shared "we"); <em>alignment</em> runs text → reader (our sympathies placed). A speaker can court identification while the text aligns us against them — that gap is irony. Control the direction and you control the argument. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 71 (Next): Week 11, Day 4 — Technical Terminology (reasoned default)</strong><br>
+    Day 70 stepped back from the appeals to the situation that makes them possible — the rhetorical situation, its exigence and constraints, its telos and decorum — then named the human positions inside it (identification, the three "yous", addressivity, dialogism, alignment). Day 71 will continue the Phase 3 technical spine with the final new-word set of Week 11 (reasoned default), extending the rhetoric-and-audience toolkit before Day 72 (consolidation) and Day 73 (assessment) close the week. <em>(Note: the exact Day 71 topic follows the reasoned default; adjust if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 600 words learned (of ~1,300). Week 11 now names not only <em>how a comparison is built</em> (Day 68), <em>how an argument wins assent</em> (Day 69), but <em>who speaks, to whom, and to what end</em> (Day 70) — the complete rhetorical frame bridging into Phase 4's argumentative essays. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 11, Day 70<br>
+  600 words learned so far (+12 today) · 700 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
