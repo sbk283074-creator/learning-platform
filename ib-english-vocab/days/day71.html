@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 71</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 71 / 112 — Week 11, Day 4 — Technical Terminology: Logical Fallacies &amp; the Language of Argument</div>
+  <div class="date">Thursday, 19 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 11)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">68</div>
+      <div class="dot done">69</div>
+      <div class="dot done">70</div>
+      <div class="dot today">71</div>
+      <div class="dot">72</div>
+      <div class="dot">73</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 68:</strong></td><td>Week 11, Day 1 — Technical Terminology: Rhetorical Tropes &amp; Figurative Language</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 69:</strong></td><td>Week 11, Day 2 — Technical Terminology: Rhetorical Appeals &amp; the Language of Persuasion</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 70:</strong></td><td>Week 11, Day 3 — Technical Terminology: Rhetorical Situation, Audience &amp; Voice</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 71:</strong></td><td><strong>Week 11, Day 4 — Technical Terminology: Logical Fallacies &amp; the Language of Argument (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 72:</strong></td><td>Week 11, Day 5 — Consolidation &amp; Review (0 new words, reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 73:</strong></td><td>Week 11, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 56 spaced review<br>(Advanced Rhetorical Schemes &amp; Sound Devices — epizeuxis, diacope, bathos…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Logical Fallacies &amp; the Language of Argument</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 11 closes its rhetorical sequence with the vocabulary of <em>bad reasoning</em>. Day 68 built the figurative machine, Day 69 named the appeals and the first three fallacies (<em>ad hominem</em>, <em>straw man</em>, <em>appeal to authority</em>), and Day 70 mapped the situation in which a voice speaks. Today you add the precise names for the <em>invalid moves</em> an argument can make: forcing a binary (<em>false dilemma</em>), projecting a chain of consequences (<em>slippery slope</em>), mistaking sequence for cause (<em>post hoc</em>), assuming the conclusion (<em>begging the question</em>), leaping from a few cases (<em>hasty generalization</em>), distracting (<em>red herring</em>), deflecting by hypocrisy (<em>tu quoque</em>), trading on ignorance or popularity (<em>appeal to ignorance</em>, <em>bandwagon</em>), and the umbrella term for a broken inference (<em>non sequitur</em>), plus two traps hidden in the question itself (<em>loaded question</em>, <em>special pleading</em>). Naming a fallacy is not name-calling — it is diagnosing <em>why</em> a proposition fails to follow, the exact habit Phase 4's argumentative essays reward.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 56 spaced review — the 12 advanced schemes and sound devices (epizeuxis, diacope, polyptoton, symploce, anacoluthon, hypophora, aposiopesis, bathos, cacophony, plosive, fricative, homoioteleuton) &rarr; (2) 12 new fallacy terms &rarr; (3) three distinction boxes (post hoc vs. non sequitur; false dilemma vs. slippery slope; red herring vs. straw man) &rarr; (4) practice. The Day 56 review is deliberate: those devices are the <em>sound and structure</em> of persuasion, and today's fallacies are its <em>logic</em> — two halves of the rhetor's toolkit. At exactly the 15-day re-lock interval, this is the first time Day 56 has been recalled as a whole set.
+  </div>
+
+  <!-- ============ DAY 56 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 56 Spaced Review — 12 Advanced Rhetorical Schemes &amp; Sound Devices</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>advanced rhetorical schemes and sound devices</em> from Day 56 (Week 9, Day 1). Read each, <strong>recall its precise effect before looking</strong>, then check. These name <em>how a voice makes meaning audible and structural</em> — the companion to today's vocabulary of how an argument can fail. Notice especially <em>bathos</em>: it is both a sound/structure device and a reasoning fall, so it belongs to both sets.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">epizeuxis</div>
+      <div class="rdef"><em>Immediate, emphatic repetition of a word with nothing between — for urgency, grief, or intensity ("never, never, never").</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">diacope</div>
+      <div class="rdef"><em>Repetition with one or more words between, making a frame or broken echo ("my blood, my own blood").</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">polyptoton</div>
+      <div class="rdef"><em>Repetition of a root in different grammatical forms, spinning an idea through its own family ("the running man runs").</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">symploce</div>
+      <div class="rdef"><em>Anaphora plus epistrophe — repetition at both the start and end of successive clauses, binding a passage at both ends.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">anacoluthon</div>
+      <div class="rdef"><em>A deliberate break in grammatical structure mid-sentence — syntax abandons its expected completion and veers off.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hypophora</div>
+      <div class="rdef"><em>A speaker raises a question and immediately answers it, controlling curiosity and the direction of the argument.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">aposiopesis</div>
+      <div class="rdef"><em>Breaking off into deliberate silence — a thought left unfinished for threat, grief, awe, or restraint.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bathos</div>
+      <div class="rdef"><em>A sudden drop from the elevated to the trivial — accidental failed grandeur, or deliberate comic/satiric undercutting.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">cacophony</div>
+      <div class="rdef"><em>Harsh, discordant sound — and its deliberate literary use of clashing phonemes to unsettle the reader.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">plosive</div>
+      <div class="rdef"><em>A stop consonant made by closure then sudden release (p, b, t, d, k, g) — used for violence, finality, or punch.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">fricative</div>
+      <div class="rdef"><em>A consonant made by forcing air through a narrow channel (s, f, th, v, z) — the hiss and whisper of secrecy or menace.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">homoioteleuton</div>
+      <div class="rdef"><em>Repetition of similar endings across successive words or clauses — phrase-level near-rhyme that lends rhythm and memorability.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which three devices work by <em>repetition with variation</em> (<em>epizeuxis</em>, <em>diacope</em>, <em>polyptoton</em>)? Which two control a passage by <em>framing its ends</em> (<em>symploce</em>) or <em>breaking its grammar</em> (<em>anacoluthon</em>)? Which pair turns sound into meaning (<em>plosive</em> for impact, <em>fricative</em> for secrecy)? Today's fallacies are the other side of the same coin: where these devices shape <em>how</em> a claim sounds, a fallacy shows <em>why</em> the claim fails to follow. Keep <em>bathos</em> in both columns — a drop in tone can also be a drop in logic.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Logical Fallacies &amp; Argument Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "LOGICAL FALLACIES &amp; THE LANGUAGE OF ARGUMENT"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of reasoning that fails.</strong> Day 69 introduced three fallacies of attack (<em>ad hominem</em>, <em>straw man</em>, <em>appeal to authority</em>). Today completes the diagnostic toolkit with twelve more named moves: four that misuse <em>cause and proof</em> (false dilemma, slippery slope, post hoc, begging the question), two that misuse <em>evidence</em> (hasty generalization, red herring), two that attack the <em>speaker or the crowd</em> (tu quoque, appeal to ignorance, bandwagon), and the general name for a broken inference (<em>non sequitur</em>), plus two traps buried in the framing (<em>loaded question</em>, <em>special pleading</em>). In an IB commentary, naming a fallacy is a <em>structural</em> claim about how an argument is built — not a moral verdict on the speaker.
+  </p>
+
+  <!-- Word 1: false dilemma -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">false dilemma</span>
+      <span class="ipa">/fɔːls dɪˈlemə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The fallacy of presenting only two alternatives when more exist — an artificially narrowed "either/or" that forces the reader to choose between positions the writer has pre-shaped. Also called a <em>false dichotomy</em> or <em>false binary</em>.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a false dilemma between" · "reduce X to a false either/or" · "the binary the text constructs"
+    </div>
+    <p class="example">
+      "To frame Galatea's choice as either silent obedience or public humiliation is a <em>false dilemma</em>: the poem's whole point is that a third position — speaking on her own terms — exists but has been written out of the myth."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Listen for "either", "only", "no choice", "must". Then ask: <em>what middle ground has been suppressed?</em> Naming the missing option turns a complaint into a precise structural claim. Links to Day 51's <em>dichotomy</em> — the term for the genuine split that this fallacy counterfeits.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a false dilemma between · a false either/or · a false dichotomy · construct a binary · narrow the alternatives</p>
+  </div>
+
+  <!-- Word 2: slippery slope -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">slippery slope</span>
+      <span class="ipa">/ˈslɪpəri sləʊp/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The fallacy of asserting that a small, acceptable first step must inevitably lead to an extreme and undesirable consequence, without showing the causal link that carries it there.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a slippery-slope argument" · "slide down a slippery slope" · "the feared chain of consequences"
+    </div>
+    <p class="example">
+      "The sculptor's defence is a <em>slippery slope</em>: give a statue a voice, he implies, and soon all order collapses. The poem refuses the chain, insisting that one act of speech need not become chaos."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The weakness is the <em>unstated middle links</em>. Ask: "why must A lead to D?" Where the argument only <em>imagines</em> the descent, you have named the fallacy. Distinguish from <em>post hoc</em> (Word 3): slope projects forward; post hoc reads backward.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a slippery-slope argument · invoke the slippery slope · a chain of consequences · the thin end of the wedge · an inevitable descent</p>
+  </div>
+
+  <!-- Word 3: post hoc -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">post hoc</span>
+      <span class="ipa">/ˌpəʊst ˈhɒk/</span>
+      <span class="pos">noun / adj.</span>
+    </div>
+    <p class="definition">Short for <em>post hoc ergo propter hoc</em> ("after this, therefore because of this"): treating mere temporal sequence as proof of causation. Just because B followed A does not mean A caused B.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a post hoc assumption" · "mistake sequence for cause" · "post hoc reasoning"
+    </div>
+    <p class="example">
+      "Galatea's grief began after the sculptor's boast — but to say the boast <em>caused</em> her anguish would be <em>post hoc</em>; the poem locates the cause in a lifetime of being made, not in one moment of speech."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Sequence is the weakest evidence of cause. In a literary argument ask: <em>what mechanism connects the two events?</em> If the writer supplies only "and then", the causal claim is unearned. Pair with Day 69's <em>kairos</em> — timing is not the same as cause.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a post hoc fallacy · post hoc reasoning · after this therefore because of this · mistake correlation for cause · temporal sequence</p>
+  </div>
+
+  <!-- Word 4: begging the question -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">begging the question</span>
+      <span class="ipa">/ˈbeɡɪŋ ðə ˈkwestʃən/</span>
+      <span class="pos">noun phrase</span>
+    </div>
+    <p class="definition">Assuming in the premises the very conclusion the argument is meant to prove — circular reasoning that goes nowhere because the point at issue has already been smuggled in as a given.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "beg the question of" · "a circular argument" · "assume what must be proved"
+    </div>
+    <p class="example">
+      "To argue that the wife is vengeful because she is a woman scorned is to <em>beg the question</em>: it presumes the very judgement the poem is contesting, then offers that presumption as evidence."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The diagnostic question is: <em>"what would I have to accept before this premise makes sense?"</em> If the answer is "the conclusion itself", you have found the circle. Note that in modern usage "begs the question" is often misused to mean "raises the question" — keep the strict sense.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> beg the question of · a circular argument · assume the conclusion · take the point for granted · question-begging</p>
+  </div>
+
+  <!-- Word 5: hasty generalization -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">hasty generalization</span>
+      <span class="ipa">/ˌheɪsti ˌdʒenərəlaɪˈzeɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Drawing a broad conclusion from too few, or from unrepresentative, instances — the leap from "this speaker once felt X" to "everyone of this kind always feels X".</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a hasty generalization from" · "over-generalise from one case" · "the leap from instance to rule"
+    </div>
+    <p class="example">
+      "Reading one Duffy monologue and concluding that the poet always writes bitter women is a <em>hasty generalization</em>: the collection's range of voices is precisely what resists the label."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Watch for universal quantifiers — <em>always, never, all, every</em>. Ask: <em>how many instances actually support this?</em> In Paper 2, a claim about "the poet's view" must be earned across the text, not inferred from one line.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a hasty generalization from · overgeneralise from one example · an unrepresentative sample · a sweeping claim · from instance to rule</p>
+  </div>
+
+  <!-- Word 6: red herring -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">red herring</span>
+      <span class="ipa">/ˌred ˈherɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">An irrelevant point introduced to divert attention from the issue actually at stake — a distraction that seems relevant precisely because it is lively, vivid, or emotionally charged.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a red herring" · "introduce a red herring" · "divert from the central question"
+    </div>
+    <p class="example">
+      "To dwell on the myth's exotic setting is a <em>red herring</em> in a discussion of voice: it is the most colourful element of the poem, but it displaces the ethical question of who is allowed to speak."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The test is relevance, not truth: a red herring may be perfectly accurate and still be beside the point. Ask: <em>if I removed this detail, would the argument change?</em> If not, it is decoration — or diversion. Contrast with <em>straw man</em> (Day 69), which distorts the opposing claim rather than distracting from it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a red herring · throw in a red herring · a deliberate distraction · divert attention from · beside the point</p>
+  </div>
+
+  <!-- Word 7: tu quoque -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">tu quoque</span>
+      <span class="ipa">/tjuː ˈkwəʊkwiː/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Literally "you too": dismissing an argument by accusing the speaker of hypocrisy or inconsistency, rather than engaging with the claim itself. A personalised variant of <em>ad hominem</em>.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a tu quoque defence" · "deflect by tu quoque" · "answer the charge with hypocrisy"
+    </div>
+    <p class="example">
+      "Dismissing Galatea's complaint because she once desired the gaze is a <em>tu quoque</em>: her past complicity may complicate her <em>ethos</em>, but it does not answer the charge against the sculptor."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Hypocrisy can be relevant to a speaker's credibility (<em>ethos</em>, Day 52) without refuting their logic. Keep the two separate: <em>"this weakens the speaker's standing, but the claim still needs an answer"</em> is a sophisticated distinction. Links to Day 70's <em>alignment</em> — we may be positioned against a hypocritical speaker while their argument stands.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a tu quoque argument · a tu quoque defence · the hypocrisy objection · answer a charge with a charge · attack the messenger</p>
+  </div>
+
+  <!-- Word 8: appeal to ignorance -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">appeal to ignorance</span>
+      <span class="ipa">/əˈpiːl tə ˈɪɡnərəns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Arguing that a claim is true because it has never been disproved, or false because it has never been proved — treating absence of evidence as evidence, and shifting the burden of proof onto the sceptic.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an appeal to ignorance" · "argue from absence of evidence" · "shift the burden of proof"
+    </div>
+    <p class="example">
+      "'No one has shown the statue never felt, therefore she did' is an <em>appeal to ignorance</em>. The poem wins the point differently: it gives Galatea a voice, and lets the reading follow from what is shown."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Ask: <em>who bears the burden of proof?</em> The claimant, not the doubter. This fallacy is especially common in arguments about a text's "real" intention — absence of a stated intention is not proof of its opposite.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an appeal to ignorance · argue from silence · absence of evidence · shift the burden of proof · unproven therefore true</p>
+  </div>
+
+  <!-- Word 9: bandwagon -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">bandwagon</span>
+      <span class="ipa">/ˈbændwæɡən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The fallacy of treating widespread belief as proof of truth — "many people think it, so it must be right". Also called <em>appeal to popularity</em> or <em>ad populum</em>.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a bandwagon appeal" · "appeal to popularity" · "the authority of the many"
+    </div>
+    <p class="example">
+      "The myth has been retold for centuries, so its verdict must be just — that is a <em>bandwagon</em> argument. Duffy's strategy is to break the consensus, not to inherit it."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Popularity is excellent evidence of <em>reception</em> (Day 63) and poor evidence of <em>truth</em>. Keep the domains apart: "widely read" tells you about a text's afterlife, not about the validity of its claim. This is the fallacy most often hidden in "critics agree that…".
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a bandwagon appeal · appeal to popularity · ad populum · climb on the bandwagon · the weight of consensus</p>
+  </div>
+
+  <!-- Word 10: non sequitur -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">non sequitur</span>
+      <span class="ipa">/ˌnɒn ˈsekwɪtə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Latin for "it does not follow": any conclusion that is not warranted by its premises. The general category under which more specific fallacies — including <em>post hoc</em> and <em>false dilemma</em> — can be subsumed.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a non sequitur" · "the inference does not follow" · "a leap in the reasoning"
+    </div>
+    <p class="example">
+      "'She speaks eloquently, therefore she must be sincere' is a <em>non sequitur</em>: eloquence is a property of style, sincerity a property of intent, and nothing in the premise bridges them."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Use <em>non sequitur</em> when you cannot name a more specific fallacy — but prefer the precise term when you can. In an essay, "this is a non sequitur" should be followed by <em>"the premise establishes X, not Y"</em>; the diagnosis without the explanation earns no marks.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a non sequitur · a logical leap · the conclusion does not follow · an unwarranted inference · broken reasoning</p>
+  </div>
+
+  <!-- Word 11: loaded question -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">loaded question</span>
+      <span class="ipa">/ˈləʊdɪd ˈkwestʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A question that embeds an unproven assumption, so that any direct answer appears to concede it. Also called a <em>complex question</em>; the classic form is "have you stopped doing X?"</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a loaded question" · "a question that assumes its answer" · "refuse the terms of the question"
+    </div>
+    <p class="example">
+      "'Why did the wife betray her husband?' is a <em>loaded question</em>: it assumes betrayal, when the poem's argument is that the charge was never hers to answer. Galatea's first move is to refuse the frame."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The correct response is not to answer but to <em>expose the premise</em>: "the question presupposes X, which the text refuses". This is a high-level move in Paper 2 — it shows you are analysing the terms of the debate, not just participating in it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a loaded question · a complex question · a question that begs the answer · an embedded assumption · refuse the premise</p>
+  </div>
+
+  <!-- Word 12: special pleading -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">special pleading</span>
+      <span class="ipa">/ˌspeʃl ˈpliːdɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Applying a favourable exception to oneself or one's own side while holding others to a stricter rule — an asymmetry of standards disguised as a principle.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "special pleading for" · "an exception made for" · "apply the standard asymmetrically"
+    </div>
+    <p class="example">
+      "Calling the sculptor's hubris artistic genius while naming the wife's anger vanity is <em>special pleading</em>: the same intensity is judged by two different scales depending on who displays it."
+      <span class="source">— argument analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The test is <em>symmetry</em>: would the writer apply the same standard to the other party? This is the vocabulary for naming double standards in a text — and for checking your own essay, where the same principle should govern both paragraphs of a comparison.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> special pleading for · make an exception for · a double standard · apply the rule selectively · an asymmetric standard</p>
+  </div>
+
+  <!-- ============ DISTINCTION BOXES ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. post hoc ↔ non sequitur — a named error vs. the umbrella</h4>
+    <p><strong>Post hoc</strong> is a <em>specific</em> fallacy: it mistakes temporal order for causation ("B followed A, so A caused B"). <strong>Non sequitur</strong> is the <em>general</em> label for any conclusion that fails to follow from its premises — post hoc is one species of it. In an essay, prefer the specific name when you can prove the sequence/cause confusion; fall back on non sequitur when the gap is real but harder to classify. Saying only "non sequitur" diagnoses the symptom; saying "post hoc" names the mechanism.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. false dilemma ↔ slippery slope — a forced now vs. a feared later</h4>
+    <p>Both narrow the reader's options by fear, but in <em>different time frames</em>. A <strong>false dilemma</strong> compresses the present into two choices, hiding any third position ("obey or be destroyed"). A <strong>slippery slope</strong> projects into the future, claiming one small step must trigger a chain of extremes ("one speech and all order collapses"). One asks you to pick a side <em>now</em>; the other warns you not to start. The defence is different too: name the missing alternative for the first, demand the causal links for the second.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. red herring ↔ straw man — distraction vs. distortion</h4>
+    <p>Day 69 introduced the <strong>straw man</strong>: misrepresenting an opponent's position so it is easier to attack. Today's <strong>red herring</strong> introduces an <em>irrelevant but attractive</em> point to pull attention away from the issue. The straw man still fights the argument — but a <em>fake</em> version of it. The red herring abandons the fight and points somewhere else entirely. Ask: "is the writer attacking a distorted claim, or simply changing the subject?" That question separates them cleanly.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Diagnose the Argument</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 71 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> false dilemma · slippery slope · post hoc · begging the question · hasty generalization · red herring · tu quoque · appeal to ignorance · bandwagon · non sequitur · loaded question · special pleading
+    </div>
+    <ol>
+      <li>"Framing the choice as obedience or ruin is a ____________ — the poem insists a third position exists.</li>
+      <li>"Give her a voice and the world ends, he warns: a classic ____________ with no links in the chain.</li>
+      <li>"Her grief came after his boast, so his boast caused it — ____________ reasoning at its crudest.</li>
+      <li>"Calling her vengeful because she is a scorned woman is ____________: the verdict is in the premise.</li>
+      <li>"From one bitter speaker to 'all women are bitter' is a ____________.</li>
+      <li>"The exotic setting dazzles while the ethics of voice go unasked — a ____________.</li>
+      <li>"Answering her charge by citing her own past desire is a ____________ defence.</li>
+      <li>"'No one proved she felt nothing, therefore she felt' is an ____________.</li>
+      <li>"Centuries of retelling are offered as proof the verdict is just — a ____________ appeal.</li>
+      <li>"She is eloquent, therefore sincere: the inference is a bare ____________.</li>
+      <li>"'Why did she betray him?' embeds its verdict — a ____________.</li>
+      <li>"Genius for him, vanity for her: the same act judged by two scales is ____________.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence diagnosing the reasoning of a text, using <strong>at least three</strong> Day 71 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The speaker's <em>[false dilemma]</em> narrows the choice to two, while the <em>[slippery slope]</em> of [consequence] supplies the fear; when she answers with <em>[tu quoque]</em>, the <em>[non sequitur]</em> is exposed — the premise about [X] never warranted the verdict about [Y]."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>A speech says the statue can either stay silent or destroy the household. → ____________ (false dilemma / slippery slope — which, and why?)</li>
+      <li>"No critic has disproved my reading, so it must be right." → ____________ (appeal to ignorance / bandwagon — which, and why?)</li>
+      <li>"Why did the poet abandon her theme?" → ____________ (loaded question / straw man — which, and why?)</li>
+      <li>Evidence about the setting crowds out the question of voice. → ____________ (red herring / hasty generalization — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>post hoc</strong> vs. <strong>non sequitur</strong> — show one names a specific cause-error, one the general broken inference.</li>
+      <li><strong>false dilemma</strong> vs. <strong>slippery slope</strong> — show one narrows the present, one projects a future chain.</li>
+      <li><strong>red herring</strong> vs. <strong>straw man</strong> — show one changes the subject, one distorts the opponent.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Naming the Broken Inference</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Diagnose, don't accuse.</strong> A fallacy name is a <em>structural</em> claim: "the premise about X does not warrant the conclusion about Y". Add that second half every time. A bare label tells the examiner you spotted something; the explanation tells them you can analyse it.
+    </li>
+    <li>
+      <strong>Prefer the specific term.</strong> <em>Non sequitur</em> is always true when reasoning breaks, but it is the least informative option. Reach for <em>post hoc</em>, <em>false dilemma</em>, or <em>hasty generalization</em> when the mechanism is visible — precision is the marker of a top-band response.
+    </li>
+    <li>
+      <strong>Keep ethos separate from logic.</strong> <em>Tu quoque</em> and <em>ad hominem</em> (Day 69) may weaken a speaker's credibility without disproving the claim. Say both things explicitly: "the speaker's hypocrisy damages <em>ethos</em>, yet the argument itself still requires an answer." That split is sophisticated ethical reading.
+    </li>
+    <li>
+      <strong>Test the quantifiers.</strong> <em>Always, never, all, every, only</em> are the tell-tale words for <em>hasty generalization</em> and <em>false dilemma</em>. Underline them in the passage, then ask how much evidence actually supports them. Day 56's <em>polyptoton</em> and <em>symploce</em> can make a sweeping claim sound inevitable — don't let the sound certify the logic.
+    </li>
+    <li>
+      <strong>Refuse the frame when the question is loaded.</strong> "Why did X betray Y?" accepts betrayal before you answer. The strongest literary move is to expose the presupposition: <em>"the question assumes what the text is arguing against"</em>. This is analysis of the debate itself, not just participation in it.
+    </li>
+    <li>
+      <strong>Check your own symmetry.</strong> <em>Special pleading</em> is as much a hazard for the essayist as for the character. If you call one figure's anger "righteous" and another's "bitter", apply the same standard to both — or explain the relevant difference. A double standard in your own argument is the one fallacy you cannot afford. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 72 (Next): Week 11, Day 5 — Consolidation &amp; Review (0 new words)</strong><br>
+    Day 71 completes Week 11's rhetorical arc: how a comparison is built (Day 68), how an argument wins assent (Day 69), who speaks and to whom (Day 70), and now how reasoning fails (Day 71). Day 72 will regroup all 48 Week 11 terms by FUNCTION into recall grids — figurative machinery, appeals &amp; fallacies, rhetorical situation &amp; audience, and the logic of argument — and drill the distinction pairs. Day 73 then closes the week with a guided mini-analysis. <em>(Note: the exact Day 72 grouping follows the reasoned default; adjust if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 612 words learned (of ~1,300). Week 11 now gives you a complete rhetorical vocabulary — device, appeal, situation, and fallacy — the analytical spine that Phase 4's argumentative essays will put to work. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 11, Day 71<br>
+  612 words learned so far (+12 today) · 688 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
