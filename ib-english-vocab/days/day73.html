@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 73</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Flash-recall master sheet */
+  .crib-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+  .crib-table th {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .crib-table td {
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+    vertical-align: top;
+  }
+  .crib-table td.term {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    color: var(--ink);
+    width: 24%;
+  }
+  .crib-table td.pillar {
+    color: var(--gold);
+    font-weight: 600;
+    width: 16%;
+  }
+  .crib-table td.def { color: var(--ink-soft); }
+  .crib-table tr:nth-child(even) td { background: #fff; }
+  .crib-table tr:nth-child(odd) td { background: #fcfaf5; }
+
+  /* Model paragraph */
+  .model {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--purple);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.85;
+  }
+  .model .hl { background: #fff3d6; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+
+  /* Rubric */
+  .rubric { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+  .rubric th, .rubric td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  .rubric th { background: var(--paper-warm); color: var(--ink); }
+  .rubric td.crit { font-weight:700; color: var(--ink); width:16%; }
+  .rubric td .band { font-weight:700; }
+  .rubric td .b1 { color: var(--coral); }
+  .rubric td .b2 { color: var(--gold); }
+  .rubric td .b3 { color: var(--teal); }
+
+  /* Distinction / Practice shared boxes */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 13.5px;
+  }
+  .usage-box .label {
+    font-weight: 700; color: var(--gold);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    display: block; margin-bottom: 4px;
+  }
+
+  /* Tips */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .crib-table { font-size: 11px; }
+    .crib-table td.term { width: 30%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 73 / 112 — Week 11, Day 6 — Technical Terminology: Review &amp; Assessment</div>
+  <div class="date">Monday, 30 November 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 11)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">68</div>
+      <div class="dot done">69</div>
+      <div class="dot done">70</div>
+      <div class="dot done">71</div>
+      <div class="dot done">72</div>
+      <div class="dot today">73</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 68:</strong></td><td>Figurative Machinery &amp; Comparison (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 69:</strong></td><td>Appeals &amp; the Language of Persuasion (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 70:</strong></td><td>Rhetorical Situation, Audience &amp; Voice (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 71:</strong></td><td>Logical Fallacies &amp; the Language of Argument (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 72 →</strong></td><td>Week 11 Consolidation &amp; Review — all 48 Week 11 terms regrouped by function + distinction grid</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 73:</strong></td><td><strong>Week 11 Review &amp; Assessment</strong> — flash-recall of all 48 + guided mini-analysis</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 74:</strong></td><td>Week 12 begins — Phase 3 (Technical Terminology) continues</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">All Week 11 rhetorical terms<br>(Days 68–71)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Assessment day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">est. 45–60 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Week 11 capstone — no new words, pure retrieval + application.</strong> Day 72 regrouped the forty-eight Week 11 terms by <em>function</em> (four grids: figurative machinery, appeals &amp; persuasion, rhetorical situation/audience/voice, fallacies). Today you <em>prove</em> they're yours: first a cover-and-recall master sheet (all 48, by grid), then a guided mini-analysis that deploys the full rhetorical toolkit exactly as a Paper 1 commentary on a speech or an advertorial — or a Paper 2 rhetoric-focused paragraph — must under timed conditions. The difference between Day 72 and Day 73 is the difference between <em>recognising</em> a device and <em>owning</em> it.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Flash-Recall Master Sheet &rarr; (2) Guided Mini-Analysis (model + rubric) &rarr; (3) Your Task — analyse a passage &rarr; (4) Distinction Quick-Ref &rarr; (5) Assessment Tips &rarr; (6) Day 74 preview.
+    <br><br>
+    <strong>Spaced review note:</strong> this is an assessment day, so the spaced-repetition pass <em>is</em> the whole-week regroup — all 48 rhetorical terms (Days 68–71) rehearsed at the moment just before they would begin to fade. No separate earlier-day pull is scheduled (consistent with the Day 61 / Day 67 assessment pattern, and with Day 72's consolidation).
+  </div>
+
+  <!-- ============ FLASH-RECALL MASTER SHEET ============ -->
+  <h2><span class="icon">🔁</span> Flash-Recall Master Sheet — All 48 Rhetorical Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    This is your capstone crib. <strong>Cover the Definition column</strong> with a piece of paper and write each term's meaning from memory; then check. A term is "known" only when you can reproduce its definition <em>and</em> name a near-neighbour it must be distinguished from (see Quick-Ref below).
+  </p>
+
+  <h3>① Figurative Machinery &amp; Comparison (Day 68 · 12 terms)</h3>
+  <table class="crib-table">
+    <tr><th>Term</th><th>Grid</th><th>Definition (cover &amp; recall)</th></tr>
+    <tr><td class="term">tenor</td><td class="pillar">figure</td><td class="def">The subject a metaphor describes; the underlying idea being carried ("Juliet" in "Juliet is the sun").</td></tr>
+    <tr><td class="term">vehicle</td><td class="pillar">figure</td><td class="def">The image that carries the comparison; the figurative lens through which the tenor is expressed.</td></tr>
+    <tr><td class="term">synaesthesia</td><td class="pillar">figure</td><td class="def">A blending or crossing of the senses — one sensation described in another's vocabulary ("loud colours").</td></tr>
+    <tr><td class="term">catachresis</td><td class="pillar">figure</td><td class="def">A strained, deliberately "incorrect" metaphor forcing unlike things together beyond normal usage.</td></tr>
+    <tr><td class="term">pathetic fallacy</td><td class="pillar">figure</td><td class="def">Human feeling given to inanimate nature (Ruskin) — "sullen" weather; setting externalises mood.</td></tr>
+    <tr><td class="term">anthropomorphism</td><td class="pillar">figure</td><td class="def">Human form, qualities, or behaviour given to a non-human — broader than pathetic fallacy.</td></tr>
+    <tr><td class="term">dramatic irony</td><td class="pillar">figure</td><td class="def">The reader knows what a character does not, so the character's words carry a meaning they miss.</td></tr>
+    <tr><td class="term">dysphemism</td><td class="pillar">figure</td><td class="def">A derogatory term replacing a neutral one — the opposite of euphemism ("old fraud" for "husband").</td></tr>
+    <tr><td class="term">caricature</td><td class="pillar">figure</td><td class="def">Deliberate exaggeration of distinctive features for comic or satirical effect; a reduced portrait.</td></tr>
+    <tr><td class="term">ekphrasis</td><td class="pillar">figure</td><td class="def">A vivid literary description of a visual artwork (or scene) that pauses the narrative.</td></tr>
+    <tr><td class="term">archetype</td><td class="pillar">figure</td><td class="def">A primordial, universally recurring model — the hero, the mother, the trickster — across literatures.</td></tr>
+    <tr><td class="term">mythopoeia</td><td class="pillar">figure</td><td class="def">The making or reworking of myth; building new mythic structures in a work.</td></tr>
+  </table>
+
+  <h3 style="margin-top:28px;">② Appeals &amp; the Language of Persuasion (Day 69 · 12 terms)</h3>
+  <table class="crib-table">
+    <tr><th>Term</th><th>Grid</th><th>Definition (cover &amp; recall)</th></tr>
+    <tr><td class="term">pathos</td><td class="pillar">appeal</td><td class="def">Aristotle's appeal to emotion — rousing pity, fear, or anger to win assent (with ethos and logos).</td></tr>
+    <tr><td class="term">logos</td><td class="pillar">appeal</td><td class="def">The appeal to reason — persuasion through logic, evidence, and internal coherence.</td></tr>
+    <tr><td class="term">kairos</td><td class="pillar">appeal</td><td class="def">The appeal to the opportune moment — the right time and circumstances, not mere clock-time (chronos).</td></tr>
+    <tr><td class="term">enthymeme</td><td class="pillar">appeal</td><td class="def">A rhetorical syllogism with a premise unstated, because the audience is assumed to share it.</td></tr>
+    <tr><td class="term">topos</td><td class="pillar">appeal</td><td class="def">A "commonplace" or stock line of argument — a reusable starting point (appeal to nature, precedent).</td></tr>
+    <tr><td class="term">rhetorical question</td><td class="pillar">appeal</td><td class="def">A question posed to make a point or steer reasoning, not to elicit an answer.</td></tr>
+    <tr><td class="term">appeal to authority</td><td class="pillar">appeal</td><td class="def">Persuasion leaning on an expert's credibility or quoted words rather than evidence alone.</td></tr>
+    <tr><td class="term">ad hominem</td><td class="pillar">appeal</td><td class="def">An attack on an opponent's character or motive in place of engaging their argument.</td></tr>
+    <tr><td class="term">straw man</td><td class="pillar">appeal</td><td class="def">A distorted or invented version of an opponent's argument, set up to be easily knocked down.</td></tr>
+    <tr><td class="term">invective</td><td class="pillar">appeal</td><td class="def">Violent, abusive, bitterly satirical denunciation whose intensity is itself a strategy.</td></tr>
+    <tr><td class="term">paralipsis</td><td class="pillar">appeal</td><td class="def">Emphasising something by declaring it will not be mentioned ("I need hardly mention…").</td></tr>
+    <tr><td class="term">aphorism</td><td class="pillar">appeal</td><td class="def">A concise, memorable statement of a general truth — a maxim condensing an argument.</td></tr>
+  </table>
+
+  <h3 style="margin-top:28px;">③ Rhetorical Situation, Audience &amp; Voice (Day 70 · 12 terms)</h3>
+  <table class="crib-table">
+    <tr><th>Term</th><th>Grid</th><th>Definition (cover &amp; recall)</th></tr>
+    <tr><td class="term">rhetorical situation</td><td class="pillar">situation</td><td class="def">The total context of an act of communication — Bitzer's exigence, audience, and constraints.</td></tr>
+    <tr><td class="term">exigence</td><td class="pillar">situation</td><td class="def">The urgent need or problem that calls a discourse into being — the "why now."</td></tr>
+    <tr><td class="term">constraints</td><td class="pillar">situation</td><td class="def">The persons, interests, conventions, and circumstances that limit and shape what can be said.</td></tr>
+    <tr><td class="term">telos</td><td class="pillar">situation</td><td class="def">The end, purpose, or governing aim toward which a text is directed — what it is <em>for</em>.</td></tr>
+    <tr><td class="term">decorum</td><td class="pillar">situation</td><td class="def">Fitness of style, tone, and content to subject, audience, and occasion — language suiting context.</td></tr>
+    <tr><td class="term">identification</td><td class="pillar">situation</td><td class="def">Burke's term for creating common ground with an audience — persuasion as a shared "we."</td></tr>
+    <tr><td class="term">addressee</td><td class="pillar">situation</td><td class="def">The person or group an utterance is actually directed to — the "you" inside the text.</td></tr>
+    <tr><td class="term">implied audience</td><td class="pillar">situation</td><td class="def">The audience a text constructs or presupposes — the ideal reader it assumes.</td></tr>
+    <tr><td class="term">narratee</td><td class="pillar">situation</td><td class="def">The implied listener to whom a narrative is told — the counterpart of the narrator.</td></tr>
+    <tr><td class="term">addressivity</td><td class="pillar">situation</td><td class="def">Bakhtin's term for an utterance's orientation toward someone and anticipation of a reply.</td></tr>
+    <tr><td class="term">dialogism</td><td class="pillar">situation</td><td class="def">Bakhtin's principle that meaning is made through dialogue among voices and discourses.</td></tr>
+    <tr><td class="term">alignment</td><td class="pillar">situation</td><td class="def">The positioning of the reader's sympathies or point of view — the "side" a text invites.</td></tr>
+  </table>
+
+  <h3 style="margin-top:28px;">④ The Logic of Argument — Fallacies (Day 71 · 12 terms)</h3>
+  <table class="crib-table">
+    <tr><th>Term</th><th>Grid</th><th>Definition (cover &amp; recall)</th></tr>
+    <tr><td class="term">false dilemma</td><td class="pillar">fallacy</td><td class="def">Presenting only two alternatives when more exist — an artificial "either/or."</td></tr>
+    <tr><td class="term">slippery slope</td><td class="pillar">fallacy</td><td class="def">A small first step said to force an extreme consequence, without showing the causal link.</td></tr>
+    <tr><td class="term">post hoc</td><td class="pillar">fallacy</td><td class="def">Treating mere temporal sequence as proof of causation — "after this, therefore because of this."</td></tr>
+    <tr><td class="term">begging the question</td><td class="pillar">fallacy</td><td class="def">Assuming in the premises the very conclusion to be proved — circular reasoning.</td></tr>
+    <tr><td class="term">hasty generalization</td><td class="pillar">fallacy</td><td class="def">A broad conclusion from too few or unrepresentative instances — leaping from one case to all.</td></tr>
+    <tr><td class="term">red herring</td><td class="pillar">fallacy</td><td class="def">An irrelevant point introduced to divert attention from the issue actually at stake.</td></tr>
+    <tr><td class="term">tu quoque</td><td class="pillar">fallacy</td><td class="def">Dismissing an argument by accusing the speaker of hypocrisy — personalised ad hominem ("you too").</td></tr>
+    <tr><td class="term">appeal to ignorance</td><td class="pillar">fallacy</td><td class="def">Claiming a proposition is true because it has not been proved false (or vice versa).</td></tr>
+    <tr><td class="term">bandwagon</td><td class="pillar">fallacy</td><td class="def">Urging acceptance because "everyone" already agrees — popularity substituted for proof.</td></tr>
+    <tr><td class="term">non sequitur</td><td class="pillar">fallacy</td><td class="def">A conclusion that does not follow from its premises — the umbrella term for broken inference.</td></tr>
+    <tr><td class="term">loaded question</td><td class="pillar">fallacy</td><td class="def">A question smuggling in an unproven presupposition, so any answer concedes it ("Have you stopped…?").</td></tr>
+    <tr><td class="term">special pleading</td><td class="pillar">fallacy</td><td class="def">Applying standards to others while exempting one's own case without justification.</td></tr>
+  </table>
+
+  <div class="note-box">
+    <strong>Self-score:</strong> If you can reproduce ≥43/48 definitions unprompted, Week 11 is locked in. If 4–9 are fuzzy, mark them and give them a 1-day intense pass before Day 74. If more than 9 fail, redo the Day 72 grids first — don't advance on shaky ground.
+  </div>
+
+  <!-- ============ GUIDED MINI-ANALYSIS ============ -->
+  <h2><span class="icon">✍️</span> Guided Mini-Analysis — Model &amp; Rubric</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    The capstone skill is <em>deploying</em> these terms on a real passage. Below: a model paragraph that names terms from <strong>all four grids</strong>. Highlighted = Week 11 vocabulary.
+  </p>
+
+  <div class="usage-box" style="margin-bottom:14px;">
+    <span class="label">Text</span>
+    "In her address to a fractious nation, the senator names the deficit 'a time bomb ticking under every household', asks 'how many more warnings do we need?', paints her opponents as 'drunk on borrowed money', and declares that 'either we act now, or our children inherit the ruins'. Critics note the speech lands two weeks before an election, and that her own government tripled the borrowing she now condemns."
+  </div>
+
+  <div class="model">
+    The speech is built for its <span class="hl">rhetorical situation</span> (③): its <span class="hl">exigence</span> (③) is a fractious electorate and an approaching poll — the <span class="hl">kairos</span> (②) critics find cynical is precisely the moment the speech is engineered for. Its central image hands the deficit a <span class="hl">vehicle</span> (①) — a ticking bomb — whose urgency is less argued than felt; the <span class="hl">pathos</span> (②) of imperilled children supplies what the reasoning omits. The <span class="hl">rhetorical question</span> (②) and the "act now or inherit ruins" construction are a <span class="hl">false dilemma</span> (④) that forecloses every middle path, while "drunk on borrowed money" is <span class="hl">caricature</span> (①) shading into <span class="hl">invective</span> (②) — a <span class="hl">ad hominem</span> (②) substitute for a case about fiscal policy. The closing gesture manufactures <span class="hl">identification</span> (③) — a shared "we" set against "they" — <span class="hl">aligning</span> (③) the implied audience with the speaker's <span class="hl">telos</span> (③) before any evidence appears; the unstated premise that only her party can disarm the bomb is the <span class="hl">enthymeme</span> (②) the crowd is trusted to complete. The critics' rebuttal — that her government tripled the borrowing — is a <span class="hl">tu quoque</span> (④) from the podium's point of view, yet it exposes the speech's <span class="hl">special pleading</span> (④). Fourteen terms across all four grids: the full rhetorical toolkit on one page.
+  </div>
+  <p style="font-size:13px; color:var(--ink-soft); margin-top:8px;">
+    That paragraph names <strong>14 distinct Week 11 terms across all four grids</strong> — figure (vehicle, caricature), appeal (kairos, pathos, rhetorical question, invective, ad hominem, enthymeme), situation (rhetorical situation, exigence, identification, alignment, telos), fallacy (false dilemma, tu quoque, special pleading). It moves macro &rarr; micro and ties each term to an <em>effect</em>, not just a label: the terms are the evidence for a claim about how the speech wins assent and where its reasoning breaks.
+  </p>
+
+  <h3 style="margin-top:20px;">Self-Marking Rubric (use after Your Task below)</h3>
+  <table class="rubric">
+    <tr><th>Criterion</th><th>1–3 (Developing)</th><th>4–6 (Proficient)</th><th>7–9 (Excellent)</th></tr>
+    <tr><td class="crit">Identify</td><td class="b1"><span class="band b1">1–3</span> Names few / wrong terms</td><td class="b2"><span class="band b2">4–6</span> Names most terms correctly</td><td class="b3"><span class="band b3">7–9</span> Names every term, precisely</td></tr>
+    <tr><td class="crit">Distinguish</td><td class="b1"><span class="band b1">1–3</span> No near-neighbour awareness</td><td class="b2"><span class="band b2">4–6</span> Occasional correct pair choice</td><td class="b3"><span class="band b3">7–9</span> Right term from a pair every time</td></tr>
+    <tr><td class="crit">Four-grid balance</td><td class="b1"><span class="band b1">1–3</span> One grid only</td><td class="b2"><span class="band b2">4–6</span> 2–3 grids represented</td><td class="b3"><span class="band b3">7–9</span> All 4 grids deployed deliberately</td></tr>
+    <tr><td class="crit">Integrate</td><td class="b1"><span class="band b1">1–3</span> Labels listed, not analysed</td><td class="b2"><span class="band b2">4–6</span> Terms attached to effects</td><td class="b3"><span class="band b3">7–9</span> Terms drive the argument about meaning</td></tr>
+  </table>
+
+  <!-- ============ YOUR TASK ============ -->
+  <h2><span class="icon">✏️</span> Your Task — Analyse the Passage</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Write ONE analytical paragraph (9–12 sentences) on the extract below. Then self-mark with the rubric.</p>
+    <div class="usage-box" style="margin:12px 0;">
+      <span class="label">Text</span>
+      "From a charity's fund-raising email: 'Every night, a child in our city goes to sleep hungry. You have the power to change that. Don't let the bureaucrats say it can't be done — they've never missed a meal in their lives. One small gift today, and next year this headline disappears. Everyone who cares has already given; will you stand with them, or look away?'"
+    </div>
+    <p style="font-size:13.5px; color:var(--ink); margin-bottom:8px;"><strong>Requirements:</strong></p>
+    <ol>
+      <li>Name <strong>at least eight</strong> Week 11 terms, with <strong>all four grids represented</strong> (figurative machinery + appeals &amp; persuasion + rhetorical situation/audience/voice + fallacies).</li>
+      <li>Use <strong>at least one correct distinction pair</strong> (e.g. tenor vs. vehicle; pathetic fallacy vs. anthropomorphism; dysphemism vs. euphemism; pathos vs. logos; ad hominem vs. straw man; enthymeme vs. topos; exigence vs. telos; identification vs. alignment; post hoc vs. non sequitur; false dilemma vs. slippery slope; red herring vs. straw man; tu quoque vs. special pleading).</li>
+      <li>For each term, state its <strong>effect</strong> — what it makes the reader feel, assume, or do — not just its name.</li>
+      <li>Move from macro (how the email as a whole engineers its rhetorical situation) to micro (a specific phrase or clause) at least once.</li>
+    </ol>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      <strong>Starter:</strong> "The email's <span class="hl">[situation term]</span> is a hungry child and a closing deadline; its <span class="hl">[appeal term]</span> does the persuasive heavy lifting while its central image supplies a <span class="hl">[figurative term]</span> that makes absence vivid. The attack on 'bureaucrats' functions as <span class="hl">[fallacy term]</span> rather than <span class="hl">[near-neighbour]</span>, because it <span class="hl">[states the seam]</span>; the final either/or is a <span class="hl">[fallacy term]</span> that <span class="hl">[states the effect]</span>. The 'everyone who cares' move is <span class="hl">[fallacy term]</span> working with <span class="hl">[situation term]</span> to make giving feel like belonging…"
+    </p>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:8px;">
+      <strong>Then self-mark:</strong> target 7–9 on every rubric row. If Four-grid balance or Identify drops below 4, your Week 11 toolkit still has gaps — revisit the Master Sheet above.
+    </p>
+  </div>
+
+  <!-- ============ DISTINCTION QUICK-REF ============ -->
+  <h2><span class="icon">⚖️</span> Distinction Quick-Ref (Your Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    The twelve pairs most often confused across the four Week 11 grids. In an essay, naming the <em>right</em> term from a pair is what separates 5 from 7.
+  </p>
+  <div class="distinction-box">
+    <h4>① tenor vs. vehicle</h4>
+    <p><strong>tenor</strong> — <em>the subject being described</em>; the underlying idea a metaphor is about.<br>
+    <strong>vehicle</strong> — <em>the image doing the describing</em>; the lens the comparison looks through.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are halves of one metaphor (①), but tenor is <em>what</em> is described and vehicle is <em>what it is described as</em>. In "Juliet is the sun," Juliet is the tenor and the sun the vehicle. The seam is direction: name which half you mean — confusing them is the classic error in Richards' model.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>② pathetic fallacy vs. anthropomorphism</h4>
+    <p><strong>pathetic fallacy</strong> — <em>feeling lent to nature</em>; weather or landscape mirrors human mood (Ruskin's term, and his complaint).<br>
+    <strong>anthropomorphism</strong> — <em>human form or behaviour given to anything non-human</em> — animals, objects, gods.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both project the human outward (①), but pathetic fallacy is <em>nature reflecting mood</em> while anthropomorphism is <em>anything acting human</em>. "The storm grieved" is pathetic fallacy; a talking fox is anthropomorphism. The seam is scope: one is a mood-device, the other a whole mode of representation.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>③ dysphemism vs. euphemism</h4>
+    <p><strong>dysphemism</strong> — <em>a harsher, derogatory substitute</em> for the neutral term ("old fraud" for "husband").<br>
+    <strong>euphemism</strong> — <em>a softer, gentler substitute</em> ("passed away" for "died").<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both replace a neutral term (①), but dysphemism <em>intensifies negatively</em> while euphemism <em>cushions</em>. The seam is direction of spin: which emotional temperature is the text engineering? A polemic leans on dysphemism; an official report leans on euphemism — both are worth naming.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>④ pathos vs. logos</h4>
+    <p><strong>pathos</strong> — <em>the appeal to emotion</em>; rousing pity, fear, or anger to move assent.<br>
+    <strong>logos</strong> — <em>the appeal to reason</em>; logic, evidence, and internal coherence doing the persuading.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are Aristotelian appeals (②, with ethos from Day 52), but pathos works <em>on feeling</em> and logos <em>on inference</em>. The seam is the engine: is the audience moved or convinced? Top-band answers name which appeal a passage privileges — and what that choice reveals about its telos.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑤ ad hominem vs. straw man</h4>
+    <p><strong>ad hominem</strong> — <em>attacking the arguer</em>; character or motive substituted for engagement with the claim.<br>
+    <strong>straw man</strong> — <em>distorting the argument</em>; a weakened fake version set up to be knocked down.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both evade real engagement (②/④), but ad hominem targets <em>the person</em> while straw man targets <em>the position</em> — by rebuilding it worse. The seam is the object of the distortion: the speaker or the claim? Name which; the two often travel together in invective.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑥ enthymeme vs. topos</h4>
+    <p><strong>enthymeme</strong> — <em>a compressed syllogism with a premise unstated</em>; the audience supplies the missing link.<br>
+    <strong>topos</strong> — <em>a stock commonplace</em>; a reusable line of argument a culture keeps in circulation.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are shortcuts of persuasion (②), but the enthymeme is <em>one argument's hidden premise</em> while the topos is <em>a society's reusable template</em>. "She must love her children — she is a mother" is an enthymeme; "the children are our future" is a topos. The seam is scale: the gap inside one inference vs. the shared slot arguments get poured into.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑦ exigence vs. telos</h4>
+    <p><strong>exigence</strong> — <em>the problem that calls the text into being</em>; the "why now" behind the discourse.<br>
+    <strong>telos</strong> — <em>the purpose the text aims at</em>; the end it is engineered to reach.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both anchor the rhetorical situation (③), but exigence looks <em>backward to the trigger</em> while telos looks <em>forward to the goal</em>. The seam is time-direction: what demanded the text, and what is the text <em>for</em>? A crisis fundraiser has an exigence (the disaster) and a telos (donations by Friday) — name both.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑧ addressee vs. implied audience vs. narratee</h4>
+    <p><strong>addressee</strong> — <em>the "you" the utterance is actually aimed at</em>; the live target inside the text.<br>
+    <strong>implied audience</strong> — <em>the ideal reader the text presupposes</em>; the audience it constructs.<br>
+    <strong>narratee</strong> — <em>the implied listener a story is told to</em>; the narrator's counterpart.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">All three are audience-level terms (③), but they sit at different layers: the addressee is <em>directly invoked</em>, the implied audience is <em>assumed by the whole text</em>, and the narratee is <em>a story-internal role</em>. A direct-mail email addresses "you" (addressee), assumes a generous reader (implied audience), and a first-person tale confides in its narratee. The seam is the layer: invoked, assumed, or told-to.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑨ identification vs. alignment</h4>
+    <p><strong>identification</strong> — <em>Burke's common ground</em>; the speaker builds a shared "we" with the audience.<br>
+    <strong>alignment</strong> — <em>the reader's positioned sympathies</em>; the "side" the text invites you to occupy.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both position the audience (③), but identification is <em>a relation the rhetor creates</em> ("we want the same thing") while alignment is <em>a stance the text engineers toward its characters and causes</em>. The seam is the axis: speaker-audience solidarity vs. reader-side positioning. One makes you feel like "us"; the other makes you root for someone.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑩ post hoc vs. non sequitur</h4>
+    <p><strong>post hoc</strong> — <em>a specific cause-error</em>; sequence mistaken for causation ("after this, therefore because of this").<br>
+    <strong>non sequitur</strong> — <em>the umbrella failure of inference</em>; any conclusion that does not follow from its premises.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both are fallacies of bad inference (④), but post hoc is a <em>particular species</em> (time mistaken for cause) while non sequitur is the <em>genus</em> covering every broken "therefore". The seam is specificity: name post hoc when sequence is doing the false causal work; use non sequitur when the jump is of any other kind.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑪ false dilemma vs. slippery slope</h4>
+    <p><strong>false dilemma</strong> — <em>a forced present binary</em>; two options offered when more exist ("act now or inherit ruins").<br>
+    <strong>slippery slope</strong> — <em>a projected future chain</em>; one small step said to end in catastrophe.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both manufacture inevitability (④), but the dilemma <em>collapses the present</em> into either/or while the slope <em>stretches the future</em> into an unproven chain reaction. The seam is shape: a squeezed present vs. a runaway future. Both share one tell — missing middle steps that were never argued.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑫ red herring vs. straw man</h4>
+    <p><strong>red herring</strong> — <em>changing the subject</em>; an irrelevant point introduced to divert attention.<br>
+    <strong>straw man</strong> — <em>distorting the opponent</em>; a fake version of their argument, not a new topic.<br>
+    <span style="font-size:12px; color:var(--ink-soft);">Both derail the argument (④, straw man bridging Day 69), but the herring <em>leaves the opponent alone</em> and simply wanders off-topic while the straw man <em>rewrites the opponent's case</em> before attacking it. The seam is the move: sidestep or caricature? Ask: did the reply change the subject, or change the claim?</span></p>
+  </div>
+
+  <!-- ============ ASSESSMENT TIPS ============ -->
+  <h2><span class="icon">🎯</span> Assessment Tips</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Recognition is not ownership.</strong> You "know" a Week 11 term only when you can spell it, define it, and deploy it on an unseen passage in under a minute. The Master Sheet tests the first two; Your Task tests the third. All three must pass.
+    </li>
+    <li>
+      <strong>Reach for one term from each grid, every time.</strong> A commentary that names twelve figurative devices but no appeal, situation, or fallacy term is unbalanced and caps below the top band. The Four-grid balance row is the single biggest lever on your mark — figure, appeal, situation, fallacy in one breath.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> "The ad plays on emotions" caps low; "the email's <em>pathos</em> rides an <em>enthymeme</em> — the unstated premise that only donation prevents harm — and its final either/or is a <em>false dilemma</em>, not a <em>slippery slope</em>, because it collapses the present rather than projecting a chain (cf. Day 71)" earns the top band by naming the precise seam. The twelve distinctions are your edge — keep them alive into Phase 4.
+    </li>
+    <li>
+      <strong>The four grids answer the four questions every rhetorical analysis must answer.</strong> ① Figurative machinery = "how is the image built?" ② Appeals = "how does it win assent?" ③ Situation/audience = "who speaks, to whom, why now, to what end?" ④ Fallacies = "where does the reasoning break?" A top-band Paper 1 on a speech or advertorial — and any Paper 2 paragraph on rhetoric — reaches for at least one term from each grid.
+    </li>
+    <li>
+      <strong>Fallacy-spotting is not gotcha-hunting.</strong> Naming a fallacy earns nothing on its own; the mark comes from showing its <em>rhetorical work</em> — a false dilemma is also a pressure device, special pleading also an ethos strategy. Diagnose <em>and</em> explain why the tactic persuades anyway: that double move is what separates a 5 from a 7.
+    </li>
+    <li>
+      <strong>Week 11 completes the rhetorical arc of Phase 3.</strong> With figurative machinery, the classical appeals, the rhetorical situation, and the fallacy toolkit now in hand, you can read any speech, advert, or editorial as a designed act: how its images are built, which appeals carry it, whom it addresses and for what end, and where its logic leaks. Lock these forty-eight in now; the programme's rhetorical range carries straight into Week 12 and on to Phase 4 (Mastery &amp; Application). 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 74 (Next): Week 12, Day 1 — Technical Terminology (Phase 3 continues, reasoned default)</strong><br>
+    Week 11 closed the rhetorical sweep of Phase 3's technical spine. Day 74 opens <strong>Week 12</strong> — continuing <strong>Phase 3: Technical Terminology</strong> — with a likely candidate being <em>Text Types &amp; Non-Literary Bodies of Work</em> (terms such as speech, advertorial, news report, editorial, infographic, memoir, blog, open letter), the IB Lang &amp; Lit furniture for reading non-literary texts as designed acts — a natural next tier after Week 11's rhetoric. Alternatively the week may turn to <em>Register, Idiolect &amp; Language Variation</em>. <em>(Note: the exact Day 74 topic is a reasoned default continuing the Phase 3 spine; correct the sequence if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 612 words learned (of ~1,300). Week 11 complete — your full rhetorical toolkit (figurative machinery, appeals &amp; persuasion, rhetorical situation/audience/voice, fallacies) is now in your hands, ready to carry into Week 12. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 11, Day 73<br>
+  612 words learned so far (+0 today) · 688 to go · Week 11 Review &amp; Assessment 🏆
+</footer>
+
+<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=13" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
