@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 74</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 74 / 112 — Week 12, Day 1 — Technical Terminology: Text Types &amp; Non-Literary Bodies of Work</div>
+  <div class="date">Tuesday, 1 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 12)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot today">74</div>
+      <div class="dot">75</div>
+      <div class="dot">76</div>
+      <div class="dot">77</div>
+      <div class="dot">78</div>
+      <div class="dot">79</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 74:</strong></td><td><strong>Week 12, Day 1 — Technical Terminology: Text Types &amp; Non-Literary Bodies of Work (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 75:</strong></td><td>Week 12, Day 2 — Register, Idiolect &amp; Social Variation (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 76:</strong></td><td>Week 12, Day 3 — Technical Terminology (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 77:</strong></td><td>Week 12, Day 4 — Technical Terminology (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 78:</strong></td><td>Week 12, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 79:</strong></td><td>Week 12, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 59 spaced review<br>(Stylistic &amp; Linguistic Analysis Terms — presupposition, implicature, code-switching…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Text Types &amp; Non-Literary Bodies of Work</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 12 opens the <em>last week of Phase 3</em>. For three weeks you have built the vocabulary of literary technique — figurative machinery, narrative structure, critical schools and rhetoric. Today you turn to the language IB uses for <em>non-literary bodies of work</em>: how texts are classified by purpose and structure (<em>recount</em>, <em>procedural</em>, <em>argumentation</em>, <em>transactional</em>, <em>interactional</em>, <em>referential</em>), how context shapes them (<em>field</em>, <em>mode</em>), and how meaning is designed and framed (<em>multimodality</em>, <em>affordance</em>, <em>paratext</em>, <em>epistolary</em>). This is the bridge from close reading of poems to the comparative, real-world texts of Paper 1 — the same analytical habits, now applied to a speech, a campaign or a newspaper.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 59 spaced review — the 12 stylistic and linguistic analysis terms (graphology, prosody, presupposition, implicature, syntactic parallelism, hyponymy, meronymy, isotopy, semantic prosody, lexical cohesion, synonymy, code-switching) &rarr; (2) 12 new text-type terms &rarr; (3) three distinction boxes (transactional vs. interactional; field vs. mode; recount vs. procedural vs. argumentation) &rarr; (4) practice. The Day 59 review is deliberate: <em>presupposition</em> and <em>implicature</em> are exactly how non-literary texts smuggle in assumptions, and <em>code-switching</em> previews tomorrow's social-variation set. At exactly the 15-day re-lock interval, this is the first time Day 59 has been recalled as a whole set.
+  </div>
+
+  <!-- ============ DAY 59 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 59 Spaced Review — 12 Stylistic &amp; Linguistic Analysis Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>stylistic and linguistic analysis terms</em> from Day 59 (Week 9, Day 4). Read each, <strong>recall its precise effect before looking</strong>, then check. These are the micro-level tools for describing <em>how a text means</em> — today's text types are the macro-level shapes those tools build. Notice especially <em>presupposition</em> and <em>implicature</em>: they are the machinery behind the "hidden assumptions" you will be asked to expose in any non-literary analysis.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">graphology</div>
+      <div class="rdef"><em>The visual shape of written language — handwriting, typeface, spacing and layout — as a carrier of meaning, mood or identity.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">prosody</div>
+      <div class="rdef"><em>The rhythm, stress and intonation of speech (or their imitation on the page) — the "music" that shapes emphasis and feeling.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">presupposition</div>
+      <div class="rdef"><em>What a statement takes for granted as already true — the hidden assumption a writer smuggles in without asserting it.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">implicature</div>
+      <div class="rdef"><em>Meaning implied rather than stated — what a speaker means beyond the literal words, inferred from context.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">syntactic parallelism</div>
+      <div class="rdef"><em>Repetition of grammatical structure across clauses, creating rhythm, equivalence and a sense of ordered force.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hyponymy</div>
+      <div class="rdef"><em>The "type-of" sense relation: a specific term (rose) sits under a general one (flower), letting a writer choose precision or breadth.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">meronymy</div>
+      <div class="rdef"><em>The "part-of" sense relation: a component (wheel) stands in relation to a whole (car), enabling synecdoche and vivid detail.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">isotopy</div>
+      <div class="rdef"><em>A recurring thread of meaning that runs through a text, making it cohere — the consistent semantic "channel" a reader follows.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">semantic prosody</div>
+      <div class="rdef"><em>The aura a word gains from its habitual company — e.g. "cause" tends to collocate with negative events, colouring every use.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">lexical cohesion</div>
+      <div class="rdef"><em>The texture created by vocabulary links across a text — repetition, synonyms, collocation and chains of related words.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">synonymy</div>
+      <div class="rdef"><em>The relation of sameness of meaning between words — near-synonyms differ in register, connotation or collocation, which is where style lives.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">code-switching</div>
+      <div class="rdef"><em>Alternating between two languages or varieties within a text or conversation — a resource for marking identity, audience or power.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which three terms let you expose what a text <em>doesn't</em> say outright (<em>presupposition</em>, <em>implicature</em>, <em>semantic prosody</em>)? Which two describe how a text holds together as a web of vocabulary (<em>lexical cohesion</em>, <em>isotopy</em>)? Which two are sense relations a writer exploits for precision (<em>hyponymy</em>, <em>meronymy</em>)? Today's text types are the large shapes; these are the stitches. Keep <em>code-switching</em> in view — tomorrow you will meet its close relatives (idiolect, sociolect, code-mixing) as tools for analysing voice in a body of work.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Text-Type &amp; Non-Literary Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "TEXT TYPES &amp; NON-LITERARY BODIES OF WORK"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of how real-world texts are shaped.</strong> IB English B and Lang &amp; Lit both ask you to analyse texts that are not poems or novels — a speech, a newspaper front page, a charity leaflet, a letter. This set gives you the terms to say precisely <em>what kind of text this is</em>, <em>what it is for</em>, and <em>how its context and design produce meaning</em>. Three lenses organise the twelve: <em>purpose/structure</em> (recount, procedural, argumentation, transactional, interactional, referential), <em>context</em> (field, mode), and <em>design &amp; framing</em> (multimodality, affordance, paratext, epistolary). Naming a text type is not labelling — it is a claim about the choices a writer was constrained to make.
+  </p>
+
+  <!-- Word 1: recount -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">recount</span>
+      <span class="ipa">/ˈriːkaʊnt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A text type that retells past events in chronological sequence, ordering experience as a story with a beginning, middle and end. (As a verb, /rɪˈkaʊnt/ = to narrate.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a recount of" · "structured as a recount" · "chronological recount"
+    </div>
+    <p class="example">
+      "The article is framed as a <em>recount</em> of the protest — incidents marshalled in order — but the closing paragraph rearranges the sequence, and that break is where the writer's judgement lives."
+      <span class="source">— non-literary text analysis, media article</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A recount looks neutral ("just what happened"), so the examinable move is to notice <em>selection and ordering</em>: what is included, what is omitted, where the sequence pauses. Say how the chronology positions the reader, not just that it exists.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a chronological recount · a personal recount · recount the events · structure a text as a recount · factual recount</p>
+  </div>
+
+  <!-- Word 2: procedural -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">procedural</span>
+      <span class="ipa">/prəˈsiːdʒərəl/</span>
+      <span class="pos">adj. / noun</span>
+    </div>
+    <p class="definition">Describing a text type whose purpose is to instruct: it sets out how something is done in ordered steps. As a noun, a piece of writing of this kind (a manual, a recipe, a set of rules).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "procedural language" · "a procedural text" · "procedural steps"
+    </div>
+    <p class="example">
+      "The leaflet adopts a <em>procedural</em> structure — numbered steps, imperative verbs, no hedging — so that applying for the grant feels mechanical and therefore fair, even though the criteria are narrow."
+      <span class="source">— non-literary text analysis, information leaflet</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Procedural texts favour the imperative, sequence markers ("first", "then") and precise verbs. When a writer borrows this register for something it does not suit (e.g. love, grief), the mismatch is the point — name the effect.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> procedural text · procedural steps · procedural language · a procedural structure · follow a procedure</p>
+  </div>
+
+  <!-- Word 3: argumentation -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">argumentation</span>
+      <span class="ipa">/ˌɑːɡjʊmenˈteɪʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A text type and mode of discourse whose governing purpose is to persuade by advancing claims supported with reasons and evidence. Also the craft of constructing such a case.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a mode of argumentation" · "the argumentation of the piece" · "structured by argumentation"
+    </div>
+    <p class="example">
+      "The editorial's <em>argumentation</em> runs claim → evidence → counterclaim → rebuttal; once you see that skeleton, the emotional language in the final paragraph reads as reinforcement, not the argument itself."
+      <span class="source">— non-literary text analysis, newspaper editorial</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Analyse argumentation by mapping the <em>claim, grounds and warrant</em>. This is the positive counterpart to Day 71's fallacies: there you named broken inferences; here you show a sound case being built. Precision here is a top-band marker.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a mode of argumentation · persuasive argumentation · the structure of argumentation · a line of argumentation · argumentation and evidence</p>
+  </div>
+
+  <!-- Word 4: transactional -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">transactional</span>
+      <span class="ipa">/trænˈzækʃənəl/</span>
+      <span class="pos">adj.</span>
+    </div>
+    <p class="definition">Describing language used primarily to get something done or convey information — to exchange goods, services or facts — rather than to build social bonds.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "transactional language" · "a transactional function" · "transactional exchange"
+    </div>
+    <p class="example">
+      "On the surface the email is purely <em>transactional</em> — it requests a date and confirms a fee — yet the delayed reply and formal salutation quietly negotiate status."
+      <span class="source">— non-literary text analysis, workplace email</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Almost every real text mixes functions. Your job is to say <em>which dominates</em> and <em>to what effect</em>. A transaction that pretends to be friendly (or a friendliness that hides a transaction) is a rich thing to analyse.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> transactional language · transactional function · a transactional exchange · transactional and interactional · primarily transactional</p>
+  </div>
+
+  <!-- Word 5: interactional -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">interactional</span>
+      <span class="ipa">/ˌɪntərˈækʃənəl/</span>
+      <span class="pos">adj.</span>
+    </div>
+    <p class="definition">Describing language used primarily to create and maintain social relationships — greetings, politeness, humour, shared feeling — rather than to transmit information.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "interactional language" · "an interactional function" · "the interactional dimension"
+    </div>
+    <p class="example">
+      "The speech wastes no time on <em>interactional</em> warmth — no jokes, no "we are friends" — and that coldness is itself the message: this is a leader addressing a crisis, not a neighbour."
+      <span class="source">— non-literary text analysis, political speech</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Pair it with <em>transactional</em> every time. A text heavy on interactional language builds solidarity; one stripped of it signals distance, authority or urgency. Naming the balance is often the whole point of a tone comment.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> interactional language · interactional function · the interactional dimension · interpersonal and interactional · interactional exchange</p>
+  </div>
+
+  <!-- Word 6: referential -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">referential</span>
+      <span class="ipa">/ˌrefəˈrenʃəl/</span>
+      <span class="pos">adj.</span>
+    </div>
+    <p class="definition">Describing language whose primary function is to refer to reality — to describe, name and report states of affairs — often treated as the "neutral" or informational use of language.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "referential function" · "referential meaning" · "the referential use of language"
+    </div>
+    <p class="example">
+      "The report presents itself as <em>referential</em> — figures, dates, named sources — but the choice of which facts to include already argues a position; the 'neutral' voice is a crafted effect."
+      <span class="source">— non-literary text analysis, official report</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Be sceptical of "referential = objective". A top-band response shows that even factual reporting <em>selects and frames</em>. Use Day 59's <em>presupposition</em> to expose what the factual surface assumes.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> referential function · referential meaning · referential language · the referential use · denotative and referential</p>
+  </div>
+
+  <!-- Word 7: field -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">field</span>
+      <span class="ipa">/fiːld/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In register analysis, the <em>field</em> is what a text is about and the social activity it is engaged in — the topic and the domain of experience its vocabulary draws on.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the field of" · "a specialised field" · "field of discourse"
+    </div>
+    <p class="example">
+      "The campaign leaflet operates in the <em>field</em> of public health, and that field licences its technical vocabulary and its authority: words like 'risk' and 'compliance' carry institutional weight here."
+      <span class="source">— register analysis, campaign leaflet</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Field is one of the three register variables (with <em>mode</em> and <em>tenor</em>). Name the field to explain <em>why</em> certain vocabulary is appropriate — technical terms, jargon, euphemism. It turns "the writer uses scientific words" into a contextual claim.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the field of discourse · a specialised field · field of activity · field-specific vocabulary · field, mode and tenor</p>
+  </div>
+
+  <!-- Word 8: mode -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">mode</span>
+      <span class="ipa">/məʊd/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In register analysis, the channel or medium through which a text is transmitted — speech, writing, print, screen — and the role that channel plays in shaping the message.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "spoken mode" · "written mode" · "the mode of delivery"
+    </div>
+    <p class="example">
+      "The message is in <em>spoken mode</em> but scripted for a camera: the short sentences and direct address are shaped by the medium, not by spontaneity — the speech is written to sound spontaneous."
+      <span class="source">— register analysis, broadcast speech</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Ask what the medium <em>allows and constrains</em>: a tweet compresses, a speech repeats for the ear, a web page invites scrolling. This is exactly where <em>affordance</em> (Word 9) joins the argument — mode is the "where", affordance the "what it lets you do".
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> spoken mode · written mode · mode of delivery · mode of address · field, mode and tenor</p>
+  </div>
+
+  <!-- Word 9: multimodality -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">multimodality</span>
+      <span class="ipa">/ˌmʌltiməʊˈdælɪti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The combination of two or more modes of meaning-making — words, image, sound, colour, layout — in a single text, so that meaning arises from their interaction rather than from language alone.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "multimodality" · "a multimodal text" · "multimodal analysis"
+    </div>
+    <p class="example">
+      "The front page is a <em>multimodal</em> text: the photograph centres a single face while the headline's size and the red banner direct outrage toward one actor — the verbal and visual modes reinforce each other."
+      <span class="source">— visual analysis, newspaper front page</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Do not describe image and words separately and stop. Argue how they <em>interact</em> — reinforce, contradict, ironise, or add what language cannot. That relationship is the analysis; a list of features is only observation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a multimodal text · multimodal analysis · modes of representation · multimodal meaning-making · visual and verbal modes</p>
+  </div>
+
+  <!-- Word 10: affordance -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">affordance</span>
+      <span class="ipa">/əˈfɔːdəns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The set of possibilities for action and meaning that a medium or object offers its user — what a form or channel "affords" (a hyperlink affords instant navigation; a photograph affords scrutiny).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the affordances of" · "what the medium affords" · "an affordance of the form"
+    </div>
+    <p class="example">
+      "A scrolling web page affords endless accumulation, so the campaign's list of grievances never reaches a natural end; the <em>affordance</em> of the medium becomes part of the argument about scale."
+      <span class="source">— media analysis, online campaign page</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Affordance upgrades "the writer chose X" into "the medium made X available and the writer exploited it". It is the sharpest term for linking <em>form to effect</em> in multimodal and digital texts — use it in Paper 1 comparison.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the affordances of · what the medium affords · an affordance of the form · technological affordances · exploit the affordances</p>
+  </div>
+
+  <!-- Word 11: paratext -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">paratext</span>
+      <span class="ipa">/ˈpærətekst/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The surrounding materials that frame a text and shape how it is read — title, subtitle, preface, epigraph, footnotes, cover design, headings and layout (adjective: <em>paratextual</em>).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the paratext" · "paratextual framing" · "the title as paratext"
+    </div>
+    <p class="example">
+      "The title "The World's Wife" is <em>paratext</em> that assigns every speaker a role before a line is read — we are primed to hear these women as wives first, and each poem then argues against that frame."
+      <span class="source">— paratextual analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Paratext is a high-value move: it lets you analyse meaning the writer placed <em>outside</em> the main body. Always ask what the title, epigraph or layout primes you to expect — then show the text fulfilling or thwarting that expectation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> paratextual framing · the title and epigraph · peritext and epitext · the paratextual apparatus · frame the reading</p>
+  </div>
+
+  <!-- Word 12: epistolary -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">epistolary</span>
+      <span class="ipa">/ɪˈpɪstələri/</span>
+      <span class="pos">adj.</span>
+    </div>
+    <p class="definition">Relating to, or written in the form of, letters — an <em>epistolary</em> text presents itself as correspondence, with the conventions (salutation, date, sign-off, implied recipient) that the form carries.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "epistolary form" · "an epistolary novel" · "epistolary conventions"
+    </div>
+    <p class="example">
+      "Casting the monologue in <em>epistolary</em> form — dated, addressed to the absent husband — makes the speaker's grievance a private document the reader is illicitly reading, and that intimacy is the poem's power."
+      <span class="source">— form analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The epistolary form always implies <em>two presences</em>: writer and addressee. Ask who the letter is really for, and what the conventions (formal closing, postscript) let the speaker say that direct speech could not.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> epistolary form · an epistolary novel · epistolary conventions · epistolary fiction · in the form of a letter</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. transactional ↔ interactional — doing vs. relating</h4>
+    <p>Both are <strong>language functions</strong>, and real texts almost always blend them. <strong>Transactional</strong> language is oriented to an <em>outcome</em>: information, a request, a decision ("Please find attached…"). <strong>Interactional</strong> language is oriented to the <em>relationship</em>: politeness, warmth, shared feeling ("So glad we finally caught up…"). Ask: "if you removed this sentence, would the task fail, or would the rapport fail?" That separates them cleanly. A text that performs a transaction <em>through</em> friendliness is where the best analysis lives.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. field ↔ mode — what vs. where</h4>
+    <p>These are two of the three <strong>register variables</strong> (the third is <em>tenor</em>, the relationship between participants — and note that Day 68's <em>tenor</em> was a different thing, the subject of a metaphor; a homonym, not the same concept). <strong>Field</strong> is <em>what</em> the text is about and the activity it enacts — it explains specialised vocabulary. <strong>Mode</strong> is <em>how</em> the message travels — speech, writing, screen — and it explains features shaped by the channel (repetition for the ear, compression for a tweet). One concerns subject matter, the other medium. Confusing them produces vague comments; separating them gives you two precise causes to cite.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. recount ↔ procedural ↔ argumentation — three text types by purpose</h4>
+    <p>All three organise a text, but toward different ends. A <strong>recount</strong> orders past events (<em>what happened</em>, in sequence). A <strong>procedural</strong> orders future actions (<em>what to do</em>, in steps). An <strong>argumentation</strong> orders claims and reasons (<em>what to believe</em>, through evidence). The clue is the dominant verb mood and structure: past-tense narration for recount, imperatives for procedural, claim–evidence–rebuttal for argumentation. When a text mixes them — an editorial that recounts an event to argue a case — name the dominant type and then describe how the others are pressed into its service.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Text, Explain the Choice</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 74 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> recount · procedural · argumentation · transactional · interactional · referential · field · mode · multimodality · affordance · paratext · epistolary
+    </div>
+    <ol>
+      <li>"The leaflet lists numbered steps and imperative verbs — a purely ____________ design.</li>
+      <li>"The email confirms the fee and the date; its purpose is ____________, not social.</li>
+      <li>"The editorial moves claim → evidence → rebuttal: a clear case of ____________.</li>
+      <li>"The photo and headline work together — you cannot read this front page without ____________.</li>
+      <li>"The scrollable page never ends, an ____________ of the digital medium the writer exploits.</li>
+      <li>"The title primes us to hear the speakers as wives first — the ____________ frames the reading.</li>
+      <li>"The speech is scripted for camera but feels spontaneous — the ____________ shapes the syntax.</li>
+      <li>"Public health, with its technical vocabulary, is the ____________ the leaflet operates in.</li>
+      <li>"The report looks neutral and factual, presenting itself as ____________.</li>
+      <li>"No jokes, no warmth — the speech strips out the ____________ dimension entirely.</li>
+      <li>"Dated and addressed to an absent husband, the poem takes ____________ form.</li>
+      <li>"The article retells the protest in order — a chronological ____________ of events.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence analysing a non-literary text, using <strong>at least three</strong> Day 74 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The leaflet is primarily <em>[transactional]</em>, but its <em>[paratext]</em> — the urgent red heading — borrows the <em>[affordance]</em> of the page to pressure the reader before a single step is read; the <em>[field]</em> of public health licences that authority."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"A numbered guide to applying for a visa." → ____________ (procedural / recount — which, and why?)</li>
+      <li>"A speech with no warmth, all crisis instructions." → ____________ (transactional / interactional — which, and why?)</li>
+      <li>"A front page where image and headline push one reading." → ____________ (multimodality / referential — which, and why?)</li>
+      <li>"A dated letter to an absent addressee." → ____________ (epistolary / paratext — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair/set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>transactional</strong> vs. <strong>interactional</strong> — show one seeks an outcome, one builds rapport.</li>
+      <li><strong>field</strong> vs. <strong>mode</strong> — show one is subject matter, one the channel of delivery.</li>
+      <li><strong>recount</strong> / <strong>procedural</strong> / <strong>argumentation</strong> — show what happened / what to do / what to believe.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — Labelling Is Not Analysing</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Name the type, then earn it.</strong> "This is a recount" is a label; "the writer closes the recount with a reversed sequence, so the factual surface conceals a judgement" is analysis. Every term today must be followed by <em>so what?</em>
+    </li>
+    <li>
+      <strong>Blends are the interesting cases.</strong> Real texts mix transactional and interactional, recount and argument. Say which function <em>dominates</em> and how the other is used — the tension is your thesis, not a problem to tidy away.
+    </li>
+    <li>
+      <strong>Register variables come in threes.</strong> Field, mode and tenor together explain why a text sounds the way it does. Cite at least two and you move from "the tone is formal" to a grounded claim about context. Watch the <em>tenor</em> homonym from Day 68.
+    </li>
+    <li>
+      <strong>Interrogate the "neutral" text.</strong> Referential language claims to just report reality. Use Day 59's <em>presupposition</em> and <em>semantic prosody</em> to show what a factual surface assumes and colours. Objectivity is an effect to be examined.
+    </li>
+    <li>
+      <strong>Read the frame, not just the body.</strong> Titles, headings, captions and layout are <em>paratext</em>, and they tell the reader how to enter a text. In a comparison question, one sharp point about paratext can outrank three points about vocabulary.
+    </li>
+    <li>
+      <strong>Link medium to meaning with "affordance".</strong> Instead of "the writer uses a photograph", write "the photograph's <em>affordance</em> — its claim to capture the real — lends the argument an evidence-like force words alone could not carry." That sentence is the shape of a top-band response. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 75 (Next): Week 12, Day 2 — Register, Idiolect &amp; Social Variation (reasoned default)</strong><br>
+    Today you mapped the shapes of non-literary texts; tomorrow you zoom into the <em>voices</em> that inhabit them. We take the social-variation thread that today's <em>code-switching</em> review opened — idiolect, sociolect, code-mixing and the speech community — and connect it to the register variables (field, mode, tenor) you met today. The aim is to explain how a text signals who is speaking, to whom, and with what social identity. <em>(Note: the exact Day 75 topic follows the reasoned default; adjust if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 624 words learned (of ~1,300). Week 12 begins the final week of Phase 3 — the last block of technical terminology before Phase 4 turns everything you have learned into essays. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 12, Day 74<br>
+  624 words learned so far (+12 today) · 676 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=15" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
