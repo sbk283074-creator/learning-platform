@@ -1,14 +1,14 @@
 # IB Challenge Bank — Generation Plan
 
 **Cohort: class of 2028 (final examination session May 2028).**
-**Status: live. 341 questions across the four subjects, every priority-1 and priority-2 syllabus node
+**Status: live. 525 questions across the four subjects, every priority-1 and priority-2 syllabus node
 covered (166/166 nodes, 100%). The difficulty label is now a measured property rather than a declared
-one: from 2026-09-13 every item must carry `difficulty_evidence`, and 256 of 341 do. The difficulty-5
+one: from 2026-09-13 every item must carry `difficulty_evidence`, and 440 of 525 do. The difficulty-5
 backlog is **cleared** — no item claims difficulty 5 without evidence — and the 85 items that remain
 unbacked are all difficulty-4 claims, a published, ratcheting backlog described in
 `STANDARD.md` §2.2–§2.5 and measured by `tools/difficulty_audit.py`. All 13
 lever types are in use, the largest share is 15%, and every subject is inside the 50% difficulty-5 cap
-(Maths 48%, Physics 44%, CS 46%, BM 23%). Both calibration debts are cleared: R1 (no new Physics d5 while
+(Maths 45%, Physics 46%, CS 45%, BM 23%). Both calibration debts are cleared: R1 (no new Physics d5 while
 the share was above the cap) and R2 (no item claimed difficulty 3 — the 3-5 scale had collapsed to two
 points) were paid by Batches 21–23, and the backlog pass added a fifth difficulty-3 item. The audit prints
 `calibration OK` and `--check --strict` exits 0.
@@ -22,11 +22,12 @@ to 89 of 315 = 28.3%; Batch 28 to 94 of 320 = 29.4%; Batch 29 to 98 of 325 = 30.
 cannot quietly spend the coverage. Batch 32 took it to 112 of 339 = 33.0%; Batch 33 to
 **114 of 341 = 33.4%**; and the waves after those carried it to **188 of 427 = 44.0%** while the floor sat
 unmoved at 0.32. That was the wrong call, and Batch 42 corrected it: **the floor is reset to 0.44**, the
-measured share at 192 of 435 = 44.1%. A floor that a wave of plain-text items clears by eleven points is
+measured share at 192 of 435 = 44.1%. Batches 43–50 carried the share to **281 of 525 = 53.5%**, so the
+floor is raised to match at **0.53**. A floor that a wave of plain-text items clears by eleven points is
 not a ratchet; "the floor may rise and may never fall" only means something when the floor is near the
 share. At 0.44 an eight-item wave with no figures at all fails (192/443 = 43.34%), while a wave that
-carries figures in the bank's own proportion passes. No subject prints a gap: CS 57%, Physics 54%,
-Maths 35%, BM 21%, against a 15% target. Every figure is drawn by hand as a plain-Python SVG
+carries figures in the bank's own proportion passes. No subject prints a gap: CS 68%, Physics 62%,
+Maths 42%, BM 35%, against a 15% target. Every figure is drawn by hand as a plain-Python SVG
 string builder,
 most of them inline in the batch generator that wrote the item and the named set in
 `tools/make_figures.py`: no charting library, no plotting package, no
@@ -2088,6 +2089,80 @@ similarity score, and no BM item ships containing HL-only content.
     of them carry a figure**, against Paper 2 Section B's 8 of 15. That is now the largest figure gap
     in the subject and the obvious next wave. (A stale sentence in the batch-48 generator claimed the
     opposite; the corrected reading is recorded there.)
+- **Batch 49 — DONE (6 items, 514 → 520; one subject, Physics HL).** The brief came from the node table
+  read one level down: the six syllabus nodes whose figures the bank lacked. All six items are
+  figure-bearing, and each turns on its figure rather than decorating it.
+  - **PHYS-B.1-956** (15, d4): a heating transient whose temperature–time curve stops at 98 per cent of
+    the rise, so the plateau is a limit the candidate has to extrapolate; the initial slope and the
+    steady value are the only pair of readings that fixes the time constant.
+  - **PHYS-E.3-956** (14, d5): Sr-90/Y-90 secular equilibrium, where the parent's 28.79-year half-life
+    is present in the Bateman solution and cancels out of the timescale the item asks for — a number
+    that is there versus a number that governs.
+  - **PHYS-D.1-956** (14, d4): the printed part of the g–r graph stops at $4R$, so integrating only
+    what is drawn gives 86.6 per cent of the escape speed; the missing tail is a quarter of the total
+    and is not drawn, so the limit has to be derived.
+  - **PHYS-A.4-956** (16, d5): a slipping cylinder whose contact point moves backwards against the
+    floor, so friction acts forwards — a candidate who assumes friction must slow the body, or who
+    conserves energy and imposes rolling at the end, reports $5.74$ instead of $5.00\ \mathrm{m\ s^{-1}}$.
+  - **PHYS-B.4-956** (14, d5): two cascading engines where the second absorbs what the first rejects,
+    so multiplying the two efficiencies gives $8/45$ — $3.75$ times too small — against a correct
+    $2/3$ that is independent of the intermediate temperature.
+  - **PHYS-D.4-956** (14, d4): rails with a growing resistance, where the rod's own $0.100\ \Omega$ is
+    a quarter of the total at $x=0$; omitting it shifts the half-current position from $5.00\ \mathrm{m}$
+    to $3.75\ \mathrm{m}$ while the current still starts at a round $2.00\ \mathrm{A}$.
+  - **Numbers after the wave, measured from the data.** 520 items — Maths 195 / 2728, Physics
+    **175 / 2292**, CS 107 / 1615, BM SL 43 / 621; **7256** marks. Assertions 6360 + 113 = **6473**.
+    Figures 276 / 520 = 53.1% (Maths 42%, Physics 62%, CS 68%, BM 28%). `validate.py` 520 questions /
+    0 failures, `difficulty_audit --check` exit 0, the figure scans clear for all six, and `build.py`
+    wrote the six pages.
+- **Batch 50 — DONE (5 items, 520 → 525; one subject, Business Management SL).** Aimed at the
+  *figure*, not the node: with node coverage at 100% the brief came from the paper structure, and BM
+  Paper 2 Section A held 13 items with **no figure at all** — the largest figure gap in the bank,
+  against Section B's 8 of 15. The wave takes it to 18 items and 5.
+  - **BM-3.7-951** (12, d4, `derived_limit`): a six-month cash-flow forecast where four negative months
+    run together into a 172-thousand-pound trough in May, so a facility sized from April — the month
+    with the largest single net outflow — is exhausted before the trough arrives; the last part sets
+    the term loan's whole-180-thousand interest against the overdraft's pay-for-what-you-draw charge.
+  - **BM-6.4-951** (12, d4, `quant_vs_judgement`): a BCG matrix whose quadrant labels look like
+    recommendations and are not — the labelled dog generates 300 thousand pounds a year that nothing
+    else replaces at the price the cash cow already pays, so the portfolio's recurring cash position
+    flips sign between selling it and keeping it.
+  - **BM-6.6-951** (12, d5, `implicit_dependence`): a decision tree where pricing the pilot branch at
+    its own 25-thousand-pound cost while leaving its probabilities untouched values the pilot at 158
+    against a correct rollback of 178, so the arithmetic supports the opposite recommendation; the
+    abandonment branch is drawn, worth zero, and is the reason the pilot has any value.
+  - **BM-6.2-951** (12, d3, `variable_swap`): an Ansoff matrix honest about the strategies and silent
+    about the units — option A's contribution is per month and option D's per year, so the largest
+    printed figure belongs to the option that pays back second-slowest, and comparing the four
+    printed contributions directly is wrong by a factor of twelve.
+  - **BM-5.4-951** (12, d4, `wrong_design_cost`): two depots where today's run-rate makes Southgate
+    cheaper by 84 thousand a year, but a depot is a cost structure — the advantage reverses at a
+    crossover output the contracted volumes pass in year two, and the cheaper route's ceiling then
+    blocks year three's volume entirely.
+  - **Numbers after the wave, measured from the data.** 525 items — Maths 195 / 2728, Physics
+    175 / 2292, CS 107 / 1615, BM SL **48 / 681**; **7316** marks. Assertions 6473 + 69 = **6542**.
+    Difficulty 3 = 6, 4 = 291, 5 = 228 (43.4%), `difficulty 5 with no evidence` **0**. Figures
+    **281 / 525 = 53.5%** (Maths 42%, Physics 62%, CS 68%, BM **35%**, up from 28%). BM Paper 2
+    Section A figures: **0 of 13 → 5 of 18**. `validate.py` 525 questions / 0 failures / 268
+    warnings, `difficulty_audit --check` exit 0, `figure_answer_scan` reports only the documented
+    axis-tick and data-value candidates, every fault kind is clear for all five figures, and
+    `similarity_check.py --write` is **0 above threshold** — highest external 0.132, internal 0.126,
+    approach 0.414, all three unchanged from Batch 48.
+  - **Two defects the reconstructed gate caught by reading the figures, not the numbers.**
+    (1) BM-6.2-951 printed the four Ansoff classifications beside its options and BM-6.4-951's
+    accessible description named the quadrant each product sits in — both are marks their own
+    markschemes award, and the first was visible to every candidate rather than only to screen-reader
+    users. The gates that caught the class (an aria-label number screen, a word-level tell screen
+    with per-phrase allowances) are in `gen_b50.py` and were regression-tested against each repair.
+    (2) A renderer-measured geometry pass found four of the five figures carrying a stroke through a
+    label — gridlines, the dashed quadrant boundary and the decision tree's own connectors. Labels
+    move where there is room and carry the bank's halo (`paint-order="stroke"`, the CS-P1A-401
+    remedy) where they must sit among the connectors; both repair scripts are committed in
+    `tools/batch50/`, so the fixes are reproducible rather than remembered.
+  - **Also measured, and deliberately not fixed in this wave:** four bank figures outside this batch
+    overhang their viewBox (CS-A4.2-901, CS-A2.3-901, PHYS-B.3-901, PHYS-E.1-951; MATH-1.15-701 needs
+    a hand fix rather than a refit). All pre-date Batch 48 and are orthogonal to these two waves, so
+    they are left for a wave that can re-stamp what it touches.
 - **Priority-3 ("stretch") tail:** optional deeper items beyond the must/should nodes — open when there is
   appetite; the four subjects are otherwise complete for priority-1 and priority-2 coverage.
 - **Printables — DONE.** `site/papers/` holds a printable question paper and a matching answer booklet
