@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 75</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 75 / 112 — Week 12, Day 2 — Technical Terminology: Register, Idiolect &amp; Social Variation</div>
+  <div class="date">Wednesday, 2 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 12)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">74</div>
+      <div class="dot today">75</div>
+      <div class="dot">76</div>
+      <div class="dot">77</div>
+      <div class="dot">78</div>
+      <div class="dot">79</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 74:</strong></td><td>Week 12, Day 1 — Technical Terminology: Text Types &amp; Non-Literary Bodies of Work</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 75:</strong></td><td><strong>Week 12, Day 2 — Register, Idiolect &amp; Social Variation (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 76:</strong></td><td>Week 12, Day 3 — Technical Terminology (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 77:</strong></td><td>Week 12, Day 4 — Technical Terminology (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 78:</strong></td><td>Week 12, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 79:</strong></td><td>Week 12, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 45 spaced review<br>(Verbs of Looking &amp; Perception — gaze, peer, scrutinise, survey, witness…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Register, Idiolect &amp; Social Variation</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Yesterday you mapped the <em>shapes</em> of non-literary texts (recount, field, mode, paratext). Today you zoom into the <em>voices</em> that inhabit them. Register analysis asks who is speaking, to whom, in what social world — and social variation gives you the precise nouns for the identities a text performs. You will name the language of one person (<em>idiolect</em>), of a social group (<em>sociolect</em>) and of an ethnic community (<em>ethnolect</em>); the ways speakers move between codes (<em>code-mixing</em>, <em>style-shifting</em>, <em>accommodation</em>); the structural arrangements and value systems that rank those codes (<em>diglossia</em>, <em>prestige</em>, <em>standardisation</em>); and the communities and shared languages that make any of this legible (<em>speech community</em>, <em>bilingualism</em>, <em>lingua franca</em>). This is the missing bridge between "the tone is formal" and a grounded claim about power and identity.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 45 spaced review — the 12 looking and perception verbs (gaze, stare, glare, peer, scrutinise, squint, glance, glimpse, scan, survey, observe, witness) &rarr; (2) 12 new register &amp; social-variation terms &rarr; (3) three distinction boxes (idiolect vs. sociolect vs. ethnolect; code-mixing vs. style-shifting; diglossia vs. prestige) &rarr; (4) practice. The Day 45 review is deliberate: these are the verbs by which a narrator <em>sees</em>, and how a character looks is part of the register and power-relation a text encodes — it lands on the exact 30-day mastery re-lock and had never been reviewed as a set.
+  </div>
+
+  <!-- ============ DAY 45 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 45 Spaced Review — 12 Verbs of Looking &amp; Perception</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>looking and perception verbs</em> from Day 45 (Week 7, Day 3). Read each, <strong>recall its precise shade before looking</strong>, then check. These are not interchangeable: they sort by <em>how</em> the eye acts — a sustained gaze, a straining peer, a brief glance, a broad survey. Notice as you review that the choice of looking verb is itself a register marker: who is allowed to stare, who must merely glance, is a social fact a text can encode.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">gaze</div>
+      <div class="rdef"><em>To look steadily and intently, often with feeling or wonder — a sustained, charged look.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">stare</div>
+      <div class="rdef"><em>To look fixed and wide-eyed for a long time — blunt, unblinking, sometimes rude.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">glare</div>
+      <div class="rdef"><em>To stare with an angry or hostile intensity — the look itself carries menace.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">peer</div>
+      <div class="rdef"><em>To look closely and strain to see — peering through darkness, distance or obscurity.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scrutinise</div>
+      <div class="rdef"><em>To examine in minute detail — an analytical, almost judicial inspection.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">squint</div>
+      <div class="rdef"><em>To narrow the eyes against light or to focus — a partial, strained look.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">glance</div>
+      <div class="rdef"><em>A brief, quick look — fleeting, casual, deliberately not lingering.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">glimpse</div>
+      <div class="rdef"><em>A partial, momentary sight — seen in passing, never fully held.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scan</div>
+      <div class="rdef"><em>To look over broadly and rapidly — sweeping a scene for detail or threat.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">survey</div>
+      <div class="rdef"><em>To view comprehensively, often from above — an assessing, panoramic look.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">observe</div>
+      <div class="rdef"><em>To watch attentively and note — the look of the careful witness or scientist.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">witness</div>
+      <div class="rdef"><em>To see an event firsthand — the look that carries authority because it was present.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which three mark a <em>sustained</em> look (gaze, stare, glare)? Which three strain to see closely (peer, scrutinise, squint)? Which two are brief and partial (glance, glimpse)? Which three take in the broad scene (scan, survey, observe)? Keep one in view for today: <em>observe</em> and <em>witness</em> are the verbs of the credible speaker — and "who gets to witness" is a question of register and power. As you meet today's <em>idiolect</em> and <em>stance</em>, ask how a narrator's way of looking reveals their social position.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Register &amp; Social-Variation Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "REGISTER, IDIOLECT &amp; SOCIAL VARIATION"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of who speaks — and what their speaking reveals.</strong> IB rewards students who can move beyond "the tone is informal" to say <em>why</em> a voice sounds the way it does and <em>what social work</em> that sound performs. Twelve terms in four clusters: <em>the individual and the group</em> (idiolect, sociolect, ethnolect), <em>movement between codes</em> (code-mixing, style-shifting, accommodation), <em>structure and value</em> (diglossia, prestige, standardisation), and <em>communities and shared languages</em> (speech community, bilingualism, lingua franca). Naming a variety is never neutral — it is a claim about identity, belonging and power.
+  </p>
+
+  <!-- Word 1: idiolect -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">idiolect</span>
+      <span class="ipa">/ˈɪdiəlekt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The language variety unique to a single individual — the personal fingerprint of word choice, syntax and rhythm that no one else shares exactly.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the speaker's idiolect" · "a distinctive idiolect" · "idiolect and register"
+    </div>
+    <p class="example">
+      "Each speaker in the collection has an <em>idiolect</em> — Mrs Tiresias's clipped authority, Queen Herod's breathless inventory — and that private signature does the work of character before the plot begins."
+      <span class="source">— voice analysis, The World's Wife</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Idiolect is your term for voice as an <em>individual</em> fingerprint. When a text shifts idiolect between speakers or across a monologue, that shift is a structural choice — name it and gloss what changes (tempo, pronouns, sentence length).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a distinctive idiolect · the speaker's idiolect · idiolect and register · an idiosyncratic idiolect · idiolect shifts</p>
+  </div>
+
+  <!-- Word 2: sociolect -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">sociolect</span>
+      <span class="ipa">/ˈsəʊsiəlekt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The language variety shared by a social group or class — the vocabulary, grammar and norms that signal membership and locate a speaker within a social hierarchy.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a working-class sociolect" · "the sociolect of" · "sociolect and register"
+    </div>
+    <p class="example">
+      "The servant's <em>sociolect</em> — deferential, formulaic, careful — is not background colour; it is the language of a class relation the poem is quietly interrogating from inside."
+      <span class="source">— voice analysis, class and power in a monologue</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Sociolect lets you name class and power <em>linguistically</em> rather than sociologically. The examinable move is to say what the variety reveals about the world of the text — never "the character is working-class", but "the text constructs class through..."
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a working-class sociolect · the sociolect of · sociolect and register · class-based sociolect · mark a sociolect</p>
+  </div>
+
+  <!-- Word 3: ethnolect -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">ethnolect</span>
+      <span class="ipa">/ˈeθnəlekt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A language variety associated with an ethnic group, marking identity through distinctive vocabulary, grammar or pronunciation — often maintained as a sign of belonging or resistance.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an ethnolect of English" · "ethnolect features" · "ethnolect and identity"
+    </div>
+    <p class="example">
+      "The speaker's careful <em>ethnolect</em> asserts a diasporan identity inside a text that otherwise standardises its voices — the one unassimilated feature is the point, not an ornament."
+      <span class="source">— identity analysis, postcolonial text</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Use ethnolect with precision and respect: it signals identity and often resistance to assimilation. Never frame any variety as "deficient" — analyse what it <em>does</em> for the speaker and the text.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an ethnolect of English · ethnolect features · ethnolect and identity · maintain an ethnolect · a marked ethnolect</p>
+  </div>
+
+  <!-- Word 4: code-mixing -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">code-mixing</span>
+      <span class="ipa">/ˈkəʊd ˌmɪksɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The blending of two languages or varieties within a single utterance or sentence — often unselfconscious, embedding one code inside the grammar of another.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "code-mixing in dialogue" · "intra-sentential code-mixing" · "patterns of code-mixing"
+    </div>
+    <p class="example">
+      "She <em>code-mixes</em> mid-clause — a proverb in her mother tongue dropped into English syntax — so the sentence itself performs a doubled identity that neither language alone could carry."
+      <span class="source">— bilingual voice analysis, contemporary poem</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Distinguish from Day 59's <em>code-switching</em>: switching is more situational (a change of addressee or setting); mixing happens <em>inside</em> the sentence and is usually about identity. Name which is occurring and where.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> bilingual code-mixing · code-mixing in dialogue · intra-sentential code-mixing · patterns of code-mixing · code-mixing and identity</p>
+  </div>
+
+  <!-- Word 5: diglossia -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">diglossia</span>
+      <span class="ipa">/daɪˈɡlɒsiə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A stable situation in which two varieties of a language serve different social functions — a "high" variety for formal and public use, a "low" or vernacular variety for everyday speech.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a diglossic situation" · "high and low varieties" · "diglossia and power"
+    </div>
+    <p class="example">
+      "The community lives in <em>diglossia</em>: the public ceremony in elevated English, the kitchen conversation in dialect. The poem's power comes from letting one variety invade the other at the exact moment of crisis."
+      <span class="source">— register analysis, bilingual community</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Diglossia is powerful for any text where "proper" language and intimate language collide. Ask which variety is assigned which domain, and what happens when a writer breaks that assignment — the breach is where meaning is made.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a diglossic situation · high and low varieties · functional diglossia · diglossia and power · a diglossic community</p>
+  </div>
+
+  <!-- Word 6: bilingualism -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">bilingualism</span>
+      <span class="ipa">/baɪˈlɪŋɡwəlɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The capacity to use two languages, or the social condition of a community where two languages coexist — also the state of a text that operates in both.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "individual bilingualism" · "societal bilingualism" · "bilingual texts"
+    </div>
+    <p class="example">
+      "The collection's <em>bilingualism</em> is not decorative: the untranslated words refuse the reader full access, enacting the partialness of the speaker's own belonging in two worlds."
+      <span class="source">— form analysis, bilingual poetry collection</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Move beyond "the writer is bilingual" to "the text <em>exploits</em> two linguistic systems to double its meaning". Ask what the presence of two languages does to the reader — who is included, who is excluded, which language claims authority.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> individual bilingualism · societal bilingualism · bilingualism and identity · bilingual texts · functional bilingualism</p>
+  </div>
+
+  <!-- Word 7: lingua franca -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">lingua franca</span>
+      <span class="ipa">/ˌlɪŋɡwə ˈfræŋkə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A shared language used for communication between speakers whose first languages differ — a common medium, often simplified, that enables exchange across a linguistic divide.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "English as a lingua franca" · "a lingua franca of" · "use as a lingua franca"
+    </div>
+    <p class="example">
+      "English is the <em>lingua franca</em> of the scene — nobody's mother tongue, everybody's tool — and the poem exploits its flatness to expose how power travels through a language no one owns."
+      <span class="source">— postcolonial voice analysis</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A lingua franca is never neutral: it carries the history of who needed it and who benefits from it. Using it in a text is a political as well as linguistic choice — ask who must adopt it and who need not.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> English as a lingua franca · use as a lingua franca · a lingua franca of · lingua franca and power · a common lingua franca</p>
+  </div>
+
+  <!-- Word 8: style-shifting -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">style-shifting</span>
+      <span class="ipa">/ˈstaɪl ˌʃɪftɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The fine-grained adjustments a speaker makes to their style within a single language, in response to audience, topic or setting — a continuous modulation rather than a switch between codes.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "style-shifting across contexts" · "audience-driven style-shifting" · "patterns of style-shifting"
+    </div>
+    <p class="example">
+      "Across the monologue she <em>style-shifts</em> three times — from brisk public confidence to a private, broken cadence — and the changes map precisely onto what she can bear to say."
+      <span class="source">— voice analysis, dramatic monologue</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Style-shifting is the microsurgery of voice: unlike code-switching it stays within one language, so it rewards close attention to register, tempo and pronoun choice. Track when and why the shifts occur.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> style-shifting across contexts · audience-driven style-shifting · patterns of style-shifting · style-shifting and identity · individual style-shifting</p>
+  </div>
+
+  <!-- Word 9: accommodation -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">accommodation</span>
+      <span class="ipa">/əˌkɒməˈdeɪʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In sociolinguistics, the ways speakers adjust their speech to converge with or diverge from an interlocutor — signalling alignment or distance. (Communication Accommodation Theory.)</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "speech accommodation" · "convergence and divergence" · "accommodative style"
+    </div>
+    <p class="example">
+      "The interviewer converges toward the witness's dialect, but the witness <em>diverges</em> — a linguistic refusal that the transcript renders as a single clipped answer."
+      <span class="source">— dialogue analysis, power in an exchange</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Convergence and divergence are observable and examinable: point to the exact word or syntactic shift and name the social move it performs. It turns "they don't get along" into a precise claim about relationship.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> speech accommodation · convergence and divergence · accommodation theory · an accommodative style · linguistic accommodation</p>
+  </div>
+
+  <!-- Word 10: speech community -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">speech community</span>
+      <span class="ipa">/ˈspiːtʃ kəˈmjuːnɪti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A group who share norms of language use and evaluative rules about what counts as appropriate or effective speech — the social unit whose conventions a variety follows.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a speech community of" · "norms of the speech community" · "the wider speech community"
+    </div>
+    <p class="example">
+      "The poem addresses a <em>speech community</em> that values restraint, and its loud, list-like syntax is a deliberate breach of those norms — the transgression is the argument."
+      <span class="source">— register analysis, audience and norms</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Every voice writes for a community. Naming that community lets you explain why a register is judged "appropriate" or "transgressive" — appropriateness is always social, never a property of the words alone.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a speech community of · norms of the speech community · the wider speech community · speech community and identity · a local speech community</p>
+  </div>
+
+  <!-- Word 11: prestige -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">prestige</span>
+      <span class="ipa">/preˈstiːʒ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The social value attached to a language variety: <em>overt prestige</em> is publicly valued (standard, official), while <em>covert prestige</em> is valued within a group for solidarity and authenticity.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "overt prestige" · "covert prestige" · "a prestige variety"
+    </div>
+    <p class="example">
+      "Standard English holds the <em>overt prestige</em> of the institution, but the vernacular carries <em>covert prestige</em> — and the poem stakes its loyalty on the variety the institution devalues."
+      <span class="source">— power analysis, standard vs. vernacular</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Prestige turns "formal vs. informal" into an argument about power. Always ask who grants the prestige and what a writer gains by aligning with a low-prestige variety.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> overt prestige · covert prestige · linguistic prestige · a prestige variety · the prestige of standard English</p>
+  </div>
+
+  <!-- Word 12: standardisation -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">standardisation</span>
+      <span class="ipa">/ˌstændədaɪˈzeɪʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The process by which one variety is codified, prescribed and promoted as the "correct" or official form — usually through institutions such as schools, publishing and government.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "linguistic standardisation" · "the process of standardisation" · "resist standardisation"
+    </div>
+    <p class="example">
+      "The text refuses <em>standardisation</em>: non-standard spellings and ungoverned syntax keep the speaker's voice unpoliced, and that refusal is the poem's politics rather than its carelessness."
+      <span class="source">— form analysis, resistant voice</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> When a writer breaks a "rule", ask what standard is being resisted and who enforces it. The answer converts a stylistic observation into a cultural and political claim — top-band work.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> linguistic standardisation · the process of standardisation · standardisation and power · resist standardisation · standardised English</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. idiolect ↔ sociolect ↔ ethnolect — three scales of identity</h4>
+    <p>All three name a language variety tied to a speaker, but at different scales. <strong>Idiolect</strong> is <em>one individual</em> — a personal fingerprint no one shares exactly. <strong>Sociolect</strong> is <em>a social group or class</em> — shared norms that locate a speaker in a hierarchy. <strong>Ethnolect</strong> is <em>an ethnic community</em> — features that mark belonging or resistance. Ask: whose variety, and on what scale? A single character can carry all three at once; the examinable move is to say which is foregrounded and why.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. code-mixing ↔ style-shifting — crossing codes vs. modulating one</h4>
+    <p>Both describe a speaker <em>moving</em>, but across different boundaries. <strong>Code-mixing</strong> blends <em>two languages or codes</em> inside one sentence — a proverb in another tongue embedded in English grammar. <strong>Style-shifting</strong> stays <em>within one language</em> and adjusts register, tempo or pronoun for audience and setting. One is horizontal (between codes), the other vertical (within a code). Both perform identity; name the boundary being crossed before you name the effect.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. diglossia ↔ prestige — structure vs. value</h4>
+    <p><strong>Diglossia</strong> is a <em>structural arrangement</em>: two varieties with divided functions, a high variety for public use and a low one for private life. <strong>Prestige</strong> is the <em>value</em> attached to a variety — overt (publicly rewarded) or covert (valued inside a group). Diglossia is <em>sustained by</em> a prestige hierarchy: the high variety stays high because institutions grant it overt prestige. Confusing them loses the argument — one describes the system, the other explains why the system holds.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Voice, Explain the Choice</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 75 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> idiolect · sociolect · ethnolect · code-mixing · diglossia · bilingualism · lingua franca · style-shifting · accommodation · speech community · prestige · standardisation
+    </div>
+    <ol>
+      <li>"Each speaker has a private ____________ — a rhythm and vocabulary uniquely their own.</li>
+      <li>"The servant's ____________ — deferential, formulaic — encodes a class relation.</li>
+      <li>"Keeping one unassimilated feature marks the speaker's ____________ and diasporan identity.</li>
+      <li>"A proverb in another tongue inside an English sentence is an instance of ____________.</li>
+      <li>"Public ceremony in one variety, kitchen talk in another: the text is ____________.</li>
+      <li>"Untranslated words that withhold access exploit the collection's ____________.</li>
+      <li>"English as nobody's mother tongue but everybody's tool: a ____________.</li>
+      <li>"Across the monologue, three changes of cadence show ____________ within one language.</li>
+      <li>"The witness diverges from the interviewer's style — a refusal of ____________.</li>
+      <li>"The poem breaches the norms of its ____________, and that breach is its argument.</li>
+      <li>"The vernacular holds covert while the standard holds overt ____________.</li>
+      <li>"Non-standard spellings refuse the ____________ the syllabus expects.</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence analysing a voice, using <strong>at least three</strong> Day 75 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The speaker's <em>[idiolect]</em> borrows the <em>[sociolect]</em> of the institution, but her <em>[style-shifting]</em> at the final line — a sudden colloquial address — withdraws assent; the <em>[prestige]</em> she refuses is precisely the one the poem asks us to question."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"A proverb in another language dropped into an English sentence." → ____________ (code-mixing / style-shifting — which, and why?)</li>
+      <li>"A character whose sentence rhythm no one else reproduces." → ____________ (idiolect / sociolect — which, and why?)</li>
+      <li>"One variety for public ceremony, another for the kitchen." → ____________ (diglossia / bilingualism — which, and why?)</li>
+      <li>"The witness adopts a clipped reply to signal distance." → ____________ (accommodation / prestige — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair/set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>idiolect</strong> / <strong>sociolect</strong> / <strong>ethnolect</strong> — show individual / class / ethnic scale.</li>
+      <li><strong>code-mixing</strong> vs. <strong>style-shifting</strong> — show crossing codes vs. modulating one language.</li>
+      <li><strong>diglossia</strong> vs. <strong>prestige</strong> — show the arrangement vs. the value that sustains it.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — From "Tone" to Power</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Never say just "informal".</strong> "Informal" is a label; "the speaker's <em>idiolect</em> adopts a working-class <em>sociolect</em> to claim authenticity the institution withholds" is analysis. Every term today must answer <em>whose voice, and to what end?</em>
+    </li>
+    <li>
+      <strong>Location is not identity.</strong> Don't use a variety merely to say where a character is from. Ask what it <em>performs</em> — solidarity, resistance, deference. That is what turns a sociolinguistic term into a literary point.
+    </li>
+    <li>
+      <strong>Track movement, not just state.</strong> Voices shift. Notice <em>when</em> a character code-mixes or style-shifts and what changes at that moment — the transition is often the argument, not the settled register.
+    </li>
+    <li>
+      <strong>Attach prestige to an institution.</strong> Prestige is not in the words; it is granted by schools, publishers and governments. Name the granter and you turn "standard English is valued" into a claim about power.
+    </li>
+    <li>
+      <strong>Treat bilingualism as design.</strong> When a text holds two languages, ask who can read what. Untranslated words distribute knowledge — that distribution is a structural feature, examinable in Paper 1 comparison.
+    </li>
+    <li>
+      <strong>Link voice to looking.</strong> Today's Day 45 review reminds you that <em>how a narrator sees</em> (observe, witness, glare) is part of their register. Combine a perception verb with a variety term for a sharp, grounded sentence about stance. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 76 (Next): Week 12, Day 3 — Technical Terminology: Discourse Structure &amp; Cohesion (reasoned default)</strong><br>
+    Today you named the voices; tomorrow you examine how a text holds itself together around them. We extend Day 59's <em>lexical cohesion</em> and <em>isotopy</em> into the larger architecture of a text — how clauses, paragraphs and whole bodies of work cohere, and how that cohesion shapes the reader's sense of a single speaking mind. This closes the technical-terminology arc before the Week 12 consolidation and assessment. <em>(Note: the exact Day 76 topic follows the reasoned default; adjust if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 636 words learned (of ~1,300). Week 12 advances through the final week of Phase 3 — the last technical block before Phase 4 turns everything into essays. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 12, Day 75<br>
+  636 words learned so far (+12 today) · 664 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=15" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
