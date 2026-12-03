@@ -6,7 +6,7 @@
  *
  * The React bundle (assets/index-*.js) has TWO hosts compiled in, not one:
  *
- *   https://ib-dp-platform-api.pages.dev   every /api/... call   (via fetch)
+ *   https://dp-learning-api.pages.dev      every /api/... call   (via fetch)
  *   https://ib-dp-platform.netlify.app     every /figures/... path (via <img src>)
  *
  * Rebuilding it twice would mean shipping two bundles and choosing between them
@@ -37,7 +37,7 @@
 (function () {
   'use strict';
 
-  var REMOTE = 'https://ib-dp-platform-api.pages.dev';
+  var REMOTE = 'https://dp-learning-api.pages.dev';
   var FIG_REMOTE = 'https://ib-dp-platform.netlify.app';
   var FIG_PREFIX = FIG_REMOTE + '/figures/';
   var DEFAULT_LOCAL = 'http://127.0.0.1:3001';

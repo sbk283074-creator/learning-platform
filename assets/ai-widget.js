@@ -47,7 +47,7 @@
   // network unplugged. Everywhere else it keeps the deployed API, unchanged.
   // ?api=<origin> overrides both, and qbank/api-base.js applies the identical
   // rule to the question-bank bundle.
-  var REMOTE_BASE = "https://ib-dp-platform-api.pages.dev";
+  var REMOTE_BASE = "https://dp-learning-api.pages.dev";
   var API_BASE = (function () {
     try {
       var override = new URLSearchParams(location.search).get("api");
