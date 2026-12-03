@@ -145,7 +145,16 @@
   function localiseImage(img) {
     if (!localAlive) return;
     var src = img.getAttribute('src');
-    if (!src || src.indexOf(FIG_PREFIX) !== 0) return;
+    if (!src) return;
+
+    // Two forms reach us: the absolute CDN URL the bundle emits when it was
+    // built with VITE_IMG_BASE_*, and a bare "/figures/..." path from a build
+    // without it. Both must be localised, or the local page 404s against the
+    // static server (which has no figures directory).
+    var rel = null;
+    if (src.indexOf(FIG_PREFIX) === 0) rel = src.slice(FIG_PREFIX.length);
+    else if (src.indexOf('/figures/') === 0) rel = src.slice('/figures/'.length);
+    if (rel === null) return;
 
     // Remember the remote URL we have already handled for this element. Setting
     // src below fires the MutationObserver again; without this guard the failed
@@ -157,7 +166,7 @@
     img.__figRemote = src;
 
     var remote = src;
-    var localSrc = target + '/figures/' + src.slice(FIG_PREFIX.length);
+    var localSrc = target + '/figures/' + rel;
     img.setAttribute('src', localSrc);
     img.addEventListener('error', function onError() {
       img.removeEventListener('error', onError);
