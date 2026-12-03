@@ -105,7 +105,7 @@ end MERGE
 <p>(b) Credit $O(\log n)$ only if the candidate has reasoned about halving; a bare 'binary search tree is $O(\log n)$' with no justification earns the complexity mark but not the evaluation mark. Candidates who compute the ratio $n/\log_{2}n$ should be credited even if the arithmetic is imperfect.</p>
 <p>(c) Accept structured English of equivalent precision, and accept a recursive solution that compares the two head elements and recurses on the remainder (complexity $O(p+q)$, with $O(p+q)$ recursion depth — note this as a weakness if the candidate does not). Do not penalise 1-based indexing. Candidates who sort the concatenated list instead earn at most (M1) for producing a correct result at higher cost ($O((p+q)\log(p+q))$).</p>
 <p>(d) The consequence must be stated in terms of both shape (height $\approx n$, degenerate / list-like) and performance (search $O(n)$). Credit any balancing strategy; self-balancing trees go beyond the syllabus but should be credited as extension knowledge.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>The question looks like an ADT-recall question and is not one. The marking points that separate candidates are all quantitative or conditional:</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>The question looks like an ADT-recall question and is not one. The marking points that separate candidates are all quantitative or conditional:</p>
 <ul><li>In (b) the phrase 'a binary search tree is faster' is worth nothing on its own; the marks are for turning $\log_{2}(40\,000)\approx15$ into a comparison count and then into a per-day total. Students habitually state complexity classes without evaluating them against a real data volume, which is exactly what the command term asks for here.</li><li>In (c) the trap is to sort. Both inputs are already sorted, so the merge is linear; a candidate who concatenates and sorts gets the right answer for the wrong reason and at much greater cost. The stability detail (<code>&lt;=</code> rather than <code>&lt;</code>) matters in practice because two gantries can legitimately record the same plate within the same second.</li><li>In (d) the intended insight is that an ADT's advertised complexity is conditional on an assumption about the data. Keys arriving in sorted order is the canonical case where a binary search tree silently degrades to $O(n)$ — the structure students are taught as 'the efficient one' becomes the worst possible shape. Recognising that complexity claims carry assumptions is the transferable idea.</li></ul>
 <p>Classic wrong turns: describing a stack rather than a queue in (a); claiming a circular queue 'has no limit'; and answering (d) with 'use a hash table' without explaining why that helps.</p>
 <p>Two further wrong turns recur. In (b) candidates quote the *average* case — 'linear search finds the plate about halfway, so $O(n/2)$' — when the question asks for the worst case; halving $n$ does not change the complexity class, and the two designs stay separated by orders of magnitude. In (c) candidates reach for a sort because 'merging' sounds like 'ordering', when the whole point is that each batch is already ordered: a solution that concatenates and re-sorts has thrown away the only structure the question supplied.</p></div></details>
@@ -118,7 +118,7 @@ end MERGE
   <div><dt>Adaptation</dt><dd>Built from the B4.1 bullets (linked lists, BST properties) and B2.4 algorithm construction. The tolling/gantry scenario, the quantitative 40 000-plates evaluation, the out-of-order merge requirement and the sorted-insertion degeneration part are all original. The merge algorithm is the standard two-finger merge, which is syllabus content rather than borrowed material.</dd></div>
   <div><dt>Verification</dt><dd>merge algorithm traced by hand on equal, interleaved and disjoint timestamps; complexity figures recomputed (log2(40000) = 15.3, worst-case 40000 comparisons per test so 1.6e9 comparisons per day against 6.1e5 for Design 2)</dd></div>
   <div><dt>Nearest bank match</dt><dd>AI-CS-T5-06 (similarity 0.011)</dd></div>
-  <div><dt>Nearest item here</dt><dd>CS-B4.1-101 (similarity 0.002)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B3.1-986 (similarity 0.002)</dd></div>
   <div><dt>Status</dt><dd>published · authored by ai · 2026-09-10</dd></div>
 </dl>
 <div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
@@ -135,6 +135,6 @@ end MERGE
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

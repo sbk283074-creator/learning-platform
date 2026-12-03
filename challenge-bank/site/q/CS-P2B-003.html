@@ -77,7 +77,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <p><strong>(c)</strong> M1 for identifying that the largest copy is at the last doubling. A1 for 512 and for append 513; both are required, since 512 without the append number does not locate the event. M1 for the explanation that an average does not bound an individual value. A1 for the sharper statement that the total is concentrated in ten appends. An answer that says only "the average is not the worst case" earns the M1 but not the A1.</p>
 <p><strong>(d)</strong> M1 for the observation that 1024 is below 4096 so the structure never fills. A1 for the shift's copy total falling to 0. M1 for identifying the start-up cost. A1 is not available for claiming the change is free. Accept a conclusion either way provided the trade between a predictable and an unpredictable large cost is stated.</p>
 <p>Throughout, accept 512 as "half the array" and do not require the phrase "amortised".</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>The item isolates a single idea: an amortised cost and a worst-case cost are different quantities, and a system with a deadline is governed by the second.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>The item isolates a single idea: an amortised cost and a worst-case cost are different quantities, and a system with a deadline is governed by the second.</p>
 <p>The arithmetic is deliberately gentle. The student computes 1023 copies over 1024 appends and gets an average of 0.999, which *confirms* the engineers' claim rather than refuting it. That is the design: the question is not whether the average is right, it is whether the average is the number that matters. A student who stops at part (b) has done everything correctly and still not answered the question the hospital is asking.</p>
 <p>The mechanism is concentration. The 1023 operations are not spread evenly; they sit in ten appends, and the last of those carries 512 of them. The gap between the average and the maximum is a factor of about 512, and no amount of averaging will expose it, because averaging is precisely the operation that destroys that information.</p>
 <p>Part (a) is a scaffolding step and is worth noticing as such: it asks for capacities after the first eight appends, which is where the doubling pattern is visible but the numbers are small enough to list. The trap is to write the capacities as 1, 2, 4, 8, 16, 32, 64, 128, which is the sequence of *doublings* rather than the sequence of *capacities after each append*. Both are natural readings of the question and only one is right.</p>
@@ -108,6 +108,6 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

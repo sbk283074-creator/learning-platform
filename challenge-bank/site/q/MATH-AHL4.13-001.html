@@ -88,7 +88,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <p>(c) The binomial model is the key step: $n=20$ independent components, constant $p=0.031$. Candidates who use $1-0.031^{20}$ (confusing 'all defective' with 'none defective') forfeit the method mark. Accept $0.467$–$0.468$.</p>
 <p>(d) This is the discriminating part. Full marks require recognising that the stopping rule is irrelevant; award (M1) for setting up the conditional probability, (A1) for the correct reduction to $P(M_3\cap D)/P(D)$, (A1) for $0.403$, and (R1) for the independence argument. A candidate who attempts the full computation<br>    $$P(F)=\bigl(P(\text{not }D)\bigr)^{4}P(D)=0.969^{4}(0.031)$$<br>    and $P(M_{3}\cap F)=0.969^{4}\times0.0125$ should be given full credit — it gives the same answer, and the cancellation of the $0.969^{4}$ factor *is* the explanation.</p>
 <p>Additional condonations: in (b) accept $\tfrac{21}{62}$ or the unrounded $0.3387$; in (c) condone $46.7\%$; in (d) accept $0.4032$ unrounded, and credit the conditional-independence argument that $F$ and the machine are independent given that component 5 is defective.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>Parts (a)–(c) are a conventional Bayes-and-binomial exercise. Part (d) is the question.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>Parts (a)–(c) are a conventional Bayes-and-binomial exercise. Part (d) is the question.</p>
 <p>On seeing 'the fifth component tested is the first defective one', most candidates reach for a geometric distribution and start computing $(0.969)^{4}(0.031)$. That calculation is not wrong, but it is unnecessary: the factor $0.969^{4}$ appears in both the numerator and the denominator and cancels. What survives is exactly the answer to (b)-style question for $M_3$.</p>
 <p>The reason is structural, and it is what the question is testing. The components are mixed before packing, so the machine that made any given component is independent of the machine that made any other. Learning that components 1–4 were *not* defective tells you something about the overall defective rate — but that rate is already known ($0.031$) and is the same whichever machine made component 5. So the extra information is genuinely irrelevant to the question asked.</p>
 <p>This is the same reason a gambler's 'the roulette wheel hasn't landed on red for ten spins, so red is due' reasoning fails — and it is worth saying out loud in class after marking this.</p>
@@ -120,6 +120,6 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

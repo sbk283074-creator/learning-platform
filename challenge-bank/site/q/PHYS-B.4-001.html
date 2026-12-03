@@ -89,7 +89,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <p>(b) Award (A1) for each leg's work with the correct sign, (A1) for the net. Credit the 'area of the p–V loop' method fully if the area is correctly identified as $(p_{2}-p_{1})(V_{2}-V_{1})$.</p>
 <p>(c) The key discrimination is *which* legs to include. Candidates who sum $\Delta U$ over the whole cycle get zero (correctly, since it returns to A) and conclude $Q_{\text{in}}=W_{\text{net}}$, which is wrong — heat is also *rejected*. Award (M1) for applying $Q=\Delta U+W$ on a heating leg. Condone 6.4–6.5 kJ given rounding.</p>
 <p>(d) Accept 15%–16%. The Carnot comparison must use the *extreme* temperatures of the cycle (300 K and 1200 K), not the mean. The final (A1) is for an explanation in terms of heat being absorbed/rejected across a temperature range; 'real engines are always less efficient' is not sufficient.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>This question is assembled from three ideas students usually meet separately, and the joins are where the marks are lost.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>This question is assembled from three ideas students usually meet separately, and the joins are where the marks are lost.</p>
 <p>First, the temperatures. No absolute calculation is needed if you notice that each leg holds either $p$ or $V$ fixed, so $T\propto pV$ collapses to a simple ratio. Candidates who insist on computing $T=pV/nR$ for every state do more work and accumulate rounding error (the data are only self-consistent to about 0.3%).</p>
 <p>Second, and this is the real trap: <strong>the net work is not the net heat</strong>. Over a complete cycle $\Delta U=0$, so $W_{\text{net}}=Q_{\text{in}}-Q_{\text{out}}$ — but 'the total heat transferred to the gas' means $Q_{\text{in}}$ only, i.e. the two legs on which the temperature rises. A very common answer to (c) is $1000\ \mathrm{J}$, arrived at by applying $\Delta U=0$ to the whole cycle and forgetting the rejected heat entirely. The efficiency then comes out as 100%, which should be an immediate alarm bell.</p>
 <p>Third, the Carnot comparison. Students often reach for the temperatures of the *isothermal* legs — but there are none here. The correct bound uses the extreme temperatures the working substance actually reaches, 300 K and 1200 K, giving 75%. The gap between 15% and 75% is then the physical point: a cycle that absorbs heat while warming up is inherently wasteful, which is why real engines use regeneration and why the Carnot ideal insists on isothermal heat exchange.</p>
@@ -120,6 +120,6 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

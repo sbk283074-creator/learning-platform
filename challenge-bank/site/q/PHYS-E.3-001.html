@@ -97,7 +97,7 @@ Assume that the decay products are stable and that the two isotopes decay indepe
 <p>(b) Award (M1) for recognising 4 and 0.5 half-lives respectively — a candidate who uses 16/32 = 0.5 correctly but writes $2^{-16/32}$ as $2^{-2}$ has mis-handled the exponent. Follow through on small rounding differences; accept $a$ in the range 845–855 kBq and $b$ in 345–355 kBq. The pair must sum to 1200.</p>
 <p>(c) Follow through on the candidate's values from (b); the verification is the point of this part, so a total that does not come to 300 kBq signals an error in (b) and should not be credited here either.</p>
 <p>(d) The discriminating step is combining the exponents: $2^{-t/4}/2^{-t/32}=2^{-7t/32}$. Candidates who write $2^{-t/4-t/32}$ (adding instead of subtracting) will get a negative time. Award (M1) for equating the two expressions, (A1) for the correct exponent arithmetic, (M1) for taking logs, (A1) for 5.9 h. Allow 5.8–6.0 h.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>Single-isotope decay questions are routine; this one is not, because there are two unknowns and only one decay curve's worth of data — the *total* activity at two times. That forces a simultaneous solution, and the exponential terms cannot be combined, so there is no shortcut.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>Single-isotope decay questions are routine; this one is not, because there are two unknowns and only one decay curve's worth of data — the *total* activity at two times. That forces a simultaneous solution, and the exponential terms cannot be combined, so there is no shortcut.</p>
 <p>The two places where work collapses:</p>
 <p>1. <strong>Part (b) is really a pair of simultaneous equations.</strong> Recognising that 16 h is 4 half-lives for P but only half a half-life for Q is straightforward; the difficulty is then carrying $2^{-0.5}=0.7071$ through the algebra without rounding it to 0.7 (which shifts the answer by about 20 kBq).<br>2. <strong>Part (d) needs the exponent law applied to a difference.</strong> $\dfrac{2^{-t/4}}{2^{-t/32}}=2^{-t/4+t/32}=2^{-7t/32}$ — most candidates either add the exponents or subtract them the wrong way round and obtain a negative time, which they then either report or 'fix' by changing a sign without understanding why.</p>
 <p>Worth noticing afterwards: the fast isotope P starts with the larger activity (851 vs 349 kBq) but by 16 h it contributes almost nothing (53 kBq against 247 kBq). That is what the crossover time of 5.9 h means physically — the mixture's behaviour is dominated by P early on and by Q later, and any measurement of 'the' half-life of the sample would give a value that drifts continuously from near 4 h towards 32 h. That is why mixed sources are awkward in practice, and why a single half-life measurement on an unknown sample is not enough to identify it.</p>
@@ -128,6 +128,6 @@ Assume that the decay products are stable and that the two isotopes decay indepe
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

@@ -116,7 +116,7 @@ $\mathrm{O}(N^{2})$. \tag{3}
 <p>(c) (M1) for attempting the sum; accept a stated value obtained by computation, since summing<br>a thousand terms by hand is not the point. (A1) for $7069$. (M1) for dividing by $N^{2}$.<br>(A1) for $0.00707$. (A1) for the comparison with $N \ln N$ or with the quadratic estimate.<br>Accept the ratio as $0.0071$.</p>
 <p>(d) (M1) for bounding the floor by $\frac{N}{I}$. (A1) for identifying the harmonic sum as<br>$\mathrm{O}(\log N)$. (AG) for the conclusion. A candidate who merely says "the inner loop does<br>not run $N$ times" earns the first (M1) only.</p>
 <p>Note: do not accept an argument that the answer is $\mathrm{O}(N)$ — the harmonic sum is not<br>constant.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>Nested loops are taught with a rule of thumb — multiply the trip counts — and the rule<br>of thumb is right often enough to become a reflex. It fails here because it assumes the inner<br>count is independent of the outer index, and here it is the outer index itself that sets it.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>Nested loops are taught with a rule of thumb — multiply the trip counts — and the rule<br>of thumb is right often enough to become a reflex. It fails here because it assumes the inner<br>count is independent of the outer index, and here it is the outer index itself that sets it.</p>
 <p>Once the count is written as $\sum \lfloor N/I \rfloor$, the growth rate is a known quantity.<br>The floors can only reduce the total, so bounding above by $N\sum \frac{1}{I}$ is legitimate,<br>and the harmonic sum is $\mathrm{O}(\log N)$. That gives $N \log N$ rather than $N^{2}$, and<br>the numerical check in part (c) confirms the bound is not merely an upper limit: $N \ln N$ at<br>$N = 1000$ is $6908$ against an actual count of $7069$, about $2\%$ apart.</p>
 <p>The factor-of-seventy gap between $7069$ and the half-million a quadratic estimate predicts is<br>the practical reason this matters. A programmer who believes the routine is quadratic will<br>refuse to run it at $N = 1000$ and will rewrite it unnecessarily; one who recognises<br>$N \log N$ will not. The difference between the two growth rates only widens with $N$: at<br>$N = 10^{6}$ the true count is about $1.4 \times 10^{7}$ against $10^{12}$ for a genuinely<br>quadratic routine.</p>
 <p>There is also a substantive point hiding in the trace. The routine looks like it might be<br>counting something more exotic than it is, but $\sum \lfloor N/I \rfloor$ counts the number of<br>pairs $(I, J)$ with $I \mid J$ and $J \le N$ — that is, the total number of divisors possessed<br>by all the integers up to $N$. Recognising that gives the result a second, independent meaning,<br>and it is why the count grows the way it does: most integers have few divisors, and only the<br>small values of $I$ contribute many terms.</p>
@@ -147,6 +147,6 @@ $\mathrm{O}(N^{2})$. \tag{3}
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

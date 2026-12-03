@@ -79,7 +79,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <p>(c) The key phrase is 'generalisation gap'. Candidates who say only 'the model is bad' earn at most one mark. Credit 'overfitting' as the diagnosis; the remedy mark accepts any two sensible actions.</p>
 <p>(d) This is a discuss question: two issues must each be *explained*, not just named. 'It is racist' is not creditworthy; 'the model may be discriminating indirectly because postcode correlates with ethnic composition' is. The action must address the problem identified — 'retrain the model' on its own is not an action.</p>
 <p>Additional guidance. In (b) accept mode imputation or a separate 'missing' indicator for income, provided the choice is justified. In (c) credit k-fold cross-validation or a held-out validation set as valid remedies alongside 'get more data'.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>Machine learning is new enough in the syllabus that most questions about it are definitional. This one is built so that definitions earn the first four marks and the remaining twelve require judgement.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>Machine learning is new enough in the syllabus that most questions about it are definitional. This one is built so that definitions earn the first four marks and the remaining twelve require judgement.</p>
 <p>The three data issues in (b) are not arbitrary — each is the classic symptom that has a specific remedy, and the remedy only makes sense once you know what goes wrong without it. Imputation is not about tidiness; it is about not discarding 4 800 examples and not distorting a distribution that has extreme outliers. Scaling is not cosmetic; with income in the millions and age in double digits, an unscaled distance-based or gradient-based model is effectively a model of income alone. Cardinality reduction is not an efficiency trick; 2 800 categories with a handful of examples each guarantees memorisation.</p>
 <p>Part (c) is the standard overfitting diagnosis, but the question is phrased so that the student has to say what the *gap* means rather than compute it. The 98%/71% pair is the signature.</p>
 <p>The point of the whole question, though, is (d), and it is deliberately connected back to (b). The postcode field is exactly the one whose 'technical' problem — high cardinality — pushes students towards grouping or encoding it, and it is simultaneously the field through which proxy discrimination enters. A student who handles postcode purely as a technical nuisance has missed that the preprocessing decision *is* an ethical decision. That is the transfer this question is trying to test, and it is why the bank's context matters: an unfair loan model does not produce a wrong answer, it produces a life-changing one, automatically, at scale.</p>
@@ -110,6 +110,6 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

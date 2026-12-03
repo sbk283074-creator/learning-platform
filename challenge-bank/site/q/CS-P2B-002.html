@@ -80,7 +80,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <p><strong>(c)</strong> M1 for the per-round heap cost of 132 and A1 for 540 672; M1 for the per-round array cost of 2049; A1 for 8 392 704 and the correct direction of the comparison. A candidate who omits the array's average shift and uses the full 4096 loses the second M1.</p>
 <p><strong>(d)</strong> M1 for recognising that the claim addresses only insertion. A1 for tying the array's win in (b) to the absence of insertions. A1 for tying the heap's win in (c) to the presence of them. No credit for repeating the asymptotic descriptions without referring to the computed totals.</p>
 <p>Accept small rounding differences in the two ratios; the direction of each comparison and the existence of the reversal are what carry the marks.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>The item is built so that the standard complexity comparison is not wrong, but is incomplete in a way that changes the answer.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>The item is built so that the standard complexity comparison is not wrong, but is incomplete in a way that changes the answer.</p>
 <p>The textbook statement is that a heap gives logarithmic insertion and constant-time access to the maximum, while a sorted array gives linear insertion. A student who has learned that sentence has learned something true, and it is enough to answer the question the course usually asks, which is about a priority queue that only ever needs the maximum. This item asks for the *fifth* largest, and that single change moves the heap's lookup from constant to linear in the rank, which is the crack the whole question turns on.</p>
 <p>The deeper point is about what each structure orders. A heap enforces a partial order: every parent is at least as large as its own children, and nothing more. That is exactly enough to guarantee the root is the maximum, and it is why the root is cheap and everything else is not. A sorted array enforces a total order, which costs a great deal to maintain under insertion but makes every rank addressable. Students who can say this have understood the structure rather than memorised its cost table.</p>
 <p>The two workloads are the mechanism. Under workload X the array wins by 9.3 times; under workload Y the heap wins by 15.5 times. Neither structure is simply better, and the arithmetic is deliberately close enough that neither answer can be reached by intuition. A student who answers only from the asymptotic descriptions will get part (d) wrong in a specific and diagnosable way, which is the point of asking it.</p>
@@ -94,7 +94,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <div><dt>Adaptation</dt><dd>Built from the B2.2 bullets on priority queues and trees and the operations each supports. The parameters were chosen so that the two structures reverse: 4096 patients makes the heap lookup exactly 120 operations and the array lookup exactly 1, and the two workloads then give 9.3 times in favour of the array and 15.5 times in favour of the heap. The hospital triage setting is original; the comparison itself is the standard heap-versus-sorted-array trade, which is textbook material rather than a borrowed question.</dd></div>
   <div><dt>Verification</dt><dd>All operation counts were computed in Python from the stated cost model rather than estimated. log base 2 of 4096 is 12, so the heap lookup is 5 x 2 x 12 = 120 and the per-round heap cost is 132. Workload X totals 495 616 for the heap against 53 248 for the array, a ratio of 9.3; workload Y totals 540 672 against 8 392 704, a ratio of 15.5 in the other direction. The reversal was checked by comparing the two orderings of the winners across the two workloads.</dd></div>
   <div><dt>Nearest bank match</dt><dd>MAAQB_19N_3_AHL_TZ0_HDM_2 (similarity 0.002)</dd></div>
-  <div><dt>Nearest item here</dt><dd>no shared 5-grams with any other question here (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-B2.2-1022 (similarity 0.002)</dd></div>
   <div><dt>Status</dt><dd>published · authored by ai · </dd></div>
 </dl>
 <div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
@@ -111,6 +111,6 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

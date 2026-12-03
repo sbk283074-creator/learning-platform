@@ -34,7 +34,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <button type="button" class="q-done-page" data-qid="MATH-AHL1.15-102" aria-pressed="false">Mark done</button>
 <button type="button" class="q-pick-page" data-qid="MATH-AHL1.15-102">Add to paper</button>
 <button type="button" class="q-pdf" data-print-q>Save as PDF</button>
-<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.15 (proof by mathematical induction; forming a conjecture for the nth term of a sequence and proving it)</span><span class="chip">P3</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 5</span><span class="chip">technology: permitted</span><span class="chip">State</span><span class="chip">Prove</span><span class="chip">Hence</span><span class="chip">Determine</span></div>
+<div class="meta"><span class="chip chip-topic">Topic 1: Number and algebra</span><span class="chip chip-key">AHL 1.15 (proof by mathematical induction; forming a conjecture for the nth term of a sequence and proving it)</span><span class="chip">P3</span><span class="chip">14 marks</span><span class="chip chip-hard">difficulty 2</span><span class="chip">technology: permitted</span><span class="chip">State</span><span class="chip">Prove</span><span class="chip">Hence</span><span class="chip">Determine</span></div>
 
 
 <section id="q-print">
@@ -49,7 +49,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <ol class="parts"><li><span class="marks">[2 marks]</span><strong>(a)</strong> <p>State the set of values of $n$ in $\{1,2,\ldots,10\}$ for which $P(n)$ is true.</p> <em>(State)</em></li><li><span class="marks">[5 marks]</span><strong>(b)</strong> <p>Prove that $2^k &gt; k^3 \Rightarrow 2^{k+1} &gt; (k+1)^3$ for every integer $k \ge 4$.</p> <em>(Prove)</em></li><li><span class="marks">[3 marks]</span><strong>(c)</strong> <p>Hence prove that $P(n)$ is true for every integer $n \ge 10$.</p> <em>(Hence)</em></li><li><span class="marks">[4 marks]</span><strong>(d)</strong> <p>Determine, with full justification, the set of positive integers $n$ for which $P(n)$ is true.</p> <em>(Determine)</em></li></ol>
 <p class="reveal-note">Total: 14 marks. Try the question before revealing anything below.</p>
 </section>
-<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="5" data-ai-marks="14" data-ai-ref="MATH-AHL1.15-102">
+<div class="qai" data-ai data-ai-subject="Math AA HL" data-ai-diff="2" data-ai-marks="14" data-ai-ref="MATH-AHL1.15-102">
 <div class="qai-head">
   <span class="qai-title">Ask AI</span>
   <span class="qai-sub">Opens the study assistant focused on this question &mdash; the whole item is sent, not just its topic.</span>
@@ -100,7 +100,7 @@ true. \tag{4}
 <p>Condonation: a candidate who works with $2k^3 \ge (k+1)^3$ as a non-strict inequality and<br>then notes that equality never occurs at $k = 4$ earns full marks. Forfeiture: a candidate who<br>asserts the step holds for all $k \ge 1$ without checking loses both the monotonicity (A1) and<br>the (AG).</p>
 <p>(c) (A1) for verifying $P(10)$. (M1) for observing that the implication from (b) is available<br>at every $k \ge 10$. (A1) for the inductive conclusion. Follow-through: a candidate who<br>chooses the base case $n = 4$ in (c) despite having proved in (a) that $P(4)$ is false must<br>not be awarded the final (A1), even if the rest of the structure is sound — the induction is<br>proving a statement that is false.</p>
 <p>(d) (A1) for combining the two ranges, (A1) for the explicit set notation or an unambiguous<br>equivalent such as "$n = 1$ and all $n \ge 10$". (R1) for recognising that the value $n = 1$<br>is isolated and that the set is therefore not an interval. Do not penalise a candidate who<br>writes the answer as $n = 1$ or $n \ge 10$.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>The item looks like a routine induction and is not one, because the induction has two<br>thresholds and the candidate has to find both.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>The item looks like a routine induction and is not one, because the induction has two<br>thresholds and the candidate has to find both.</p>
 <p>The first threshold belongs to the implication. For $2^{k+1} &gt; (k+1)^3$ to follow from<br>$2^k &gt; k^3$, the factor of $2$ gained on the left has to outrun the factor<br>$\left(1 + \frac{1}{k}\right)^3$ gained on the right, and that happens from $k = 4$ onwards.<br>Below $k = 4$ the step is simply false: at $k = 3$, $2 \cdot 8 = 16$ is not greater than<br>$4^3 = 64$.</p>
 <p>The second threshold belongs to the statement, and it is much later. Exponential growth<br>eventually beats any power, but "$n^3$" holds out for a surprisingly long time: $2^n$ is behind<br>$n^3$ at every integer from $2$ to $9$, catches up only at $10$, and the two are within<br>$2.4$ per cent of each other there. So the base case has to be $10$, not $4$, even though the<br>step would have worked from $4$.</p>
 <p>The general principle is that an induction proves statements from a base case *using* a step,<br>so the base case must satisfy two independent conditions: the statement has to be true there,<br>and the step has to be valid from there. The correct starting point is the larger of the two<br>thresholds, and an item is only interesting when the two thresholds disagree — which is<br>exactly what happens here.</p>
@@ -132,6 +132,6 @@ true. \tag{4}
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

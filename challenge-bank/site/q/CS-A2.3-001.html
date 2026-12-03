@@ -81,7 +81,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <p>(c) One mark for what segmentation is, one for why (containment of risk/broadcast), one for the firewall's rule-based enforcement. Naming 'VLAN' without explaining the separation earns nothing.</p>
 <p>(d) Each of the three marks is a separate idea: the shared-key/public-key distinction, the performance consequence (hybrid use), and the certificate's role in binding identity to a public key. Candidates who say 'a certificate encrypts the data' have misunderstood and forfeit the last mark.</p>
 <p>Additional guidance. In (a) accept 'about 100 s' for 104 s, and follow through on the candidate's own bit conversion: both evaluation marks are awarded on their figures provided the 15 s comparison is explicit. In (b) credit 'packets can be routed around a failed link' as a consequence of independent routing.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>The arithmetic in (a) is easy to get wrong in three specific ways, and each gives an answer that looks plausible: forgetting the 8% overhead (giving 96 s), forgetting that bandwidth is in bits while file size is in bytes (giving 13 s), or applying the overhead by adding rather than multiplying. Only the correct treatment yields 104 s, and without it the evaluation is guesswork.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>The arithmetic in (a) is easy to get wrong in three specific ways, and each gives an answer that looks plausible: forgetting the 8% overhead (giving 96 s), forgetting that bandwidth is in bits while file size is in bytes (giving 13 s), or applying the overhead by adding rather than multiplying. Only the correct treatment yields 104 s, and without it the evaluation is guesswork.</p>
 <p>But the evaluation mark is the real target. '1 Gbps is faster, so upgrade' is not an argument. The student has to notice that 10.4 s leaves under 5 s of headroom on a link that is explicitly shared, and therefore that the upgrade is necessary but possibly not sufficient. That is the difference between describing a network and designing one.</p>
 <p>Part (b) is where the two halves of the question connect. The 104 s in (a) is the *unshared* best case. Once packet switching is understood as interleaving rather than queueing, it follows that the real figure will be worse and less predictable — which is exactly why part (a)'s margin matters.</p>
 <p>Parts (c) and (d) are deliberately sequenced: segmentation limits *who* can reach the data, and encryption protects it *in transit*. Students commonly conflate the two, or assume that because data are encrypted, network segmentation is unnecessary — it is not, since encryption does nothing to stop an attacker on the clinical VLAN from reaching a server they should not be able to see.</p>
@@ -112,6 +112,6 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

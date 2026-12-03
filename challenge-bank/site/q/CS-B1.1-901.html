@@ -85,7 +85,7 @@ The figure shows one possible data-flow decomposition of this problem into sub-p
 <p><strong>(c)</strong> (M1) for naming room equipment, or another per-slot resource, as the thing the filter does not model; (A1) for the consequence, that two sections can both pass the filter and then collide; (A1) for the feedback edge. A candidate who says only that the problem is iterative, without naming the resource, earns the first mark at most.</p>
 <p><strong>(d)</strong> (M1) for the triple test on room, day and slot, or on room and equipment and slot; (A1) for the running record of committed assignments; (A1) for explaining why the weaker room-only test fails. Accept a condition expressed as a lookup in a used-rooms table.</p>
 <p>Accept throughout an answer that expresses the sub-problems as a numbered list, as a diagram, or as a set of function signatures, provided the data passing between them is named. Do not require the candidate to use the terms unary and binary constraint, but reward a candidate who notices that the seating test is a property of one room and one section while the equipment test is a property of a room and the rest of the timetable.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>Decomposition is not the same as pipelining. A pipeline is a decomposition in which each stage's output depends only on its own input, so the stages can run once each in a fixed order. A decomposition is any split into sub-problems with named data passing between them, and it permits cycles. The distinction matters here because the specification describes a constraint satisfaction problem, not a transformation, and constraint problems rarely decompose into pipelines.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>Decomposition is not the same as pipelining. A pipeline is a decomposition in which each stage's output depends only on its own input, so the stages can run once each in a fixed order. A decomposition is any split into sub-problems with named data passing between them, and it permits cycles. The distinction matters here because the specification describes a constraint satisfaction problem, not a transformation, and constraint problems rarely decompose into pipelines.</p>
 <p>The seating filter is genuinely a pre-pass: whether a room can hold a section depends only on the room and the section, so it can be computed once and cached. It reduces the search space from $480$ pairs to $355$, a saving of about a quarter, and it costs almost nothing to compute. That is a good decomposition step and the item does not dispute it.</p>
 <p>The equipment constraint is different in kind. It is not a property of a room and a section taken separately; it is a property of a room and *all the other sections already assigned to it*. There is no way to evaluate it in a pre-pass, because the answer changes every time an assignment is made. This is the difference between a unary constraint, which a filter can enforce, and a binary or higher-arity constraint, which cannot. Recognising which constraints are unary is one of the most useful things a decomposition can do, because the unary ones can be hoisted out of the search and the rest cannot.</p>
 <p>The arithmetic in part (a) is there to make the filter's value concrete and to give the candidate something to check. It is worth noticing that the saving is uneven: the 25-seat sections lose nothing, because every room can hold them, while the 100-seat sections lose $8$ of their $12$ candidate rooms. A candidate who applies the filter in the other order, equipment first, will get a different number, and comparing the two is a reasonable way to see that the filters are not independent of the order in which the data arrives.</p></div></details>
@@ -98,7 +98,7 @@ The figure shows one possible data-flow decomposition of this problem into sub-p
   <div><dt>Adaptation</dt><dd>Not adapted from any source. The timetabling specification is written for this item; the decomposition and the feedback edge are the standard treatment of a constraint-satisfaction problem.</dd></div>
   <div><dt>Verification</dt><dd>pair counts computed directly from the stated room and section tallies</dd></div>
   <div><dt>Nearest bank match</dt><dd>CS_HL_P2_2013May_q04 (similarity 0.002)</dd></div>
-  <div><dt>Nearest item here</dt><dd>no shared 5-grams with any other question here (similarity 0.0)</dd></div>
+  <div><dt>Nearest item here</dt><dd>CS-A2.3-984 (similarity 0.002)</dd></div>
   <div><dt>Status</dt><dd>published · authored by ai · 2026-10-06</dd></div>
 </dl>
 <div class="pager"><a href="../computer-science-hl/index.html">← All CS HL questions</a></div>
@@ -115,6 +115,6 @@ The figure shows one possible data-flow decomposition of this problem into sub-p
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>

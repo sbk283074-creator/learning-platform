@@ -79,7 +79,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
 <p>(d) A1 for naming $f = 7.00 \times 10^{14}\ \mathrm{Hz}$ (or the $1.75\ \mathrm{V}$ reading), A1 for justifying it with a residual or with the deviation from the line. Naming the point by eye with no numerical justification earns only the first mark: the part exists to test whether the student can quantify rather than eyeball.</p>
 <p>(e) A1 for a physically sensible cause that would raise the stopping potential, A1 for a statement of what the repeat must show. A candidate who suggests "human error" with no mechanism earns 0.</p>
 <p>Forfeits: fitting all six points, which lowers the gradient to about $0.404$ and gives $h = 6.47 \times 10^{-34}\ \mathrm{J\,s}$, a $2.4\ \%$ error; using $\mathrm{Hz}$ without the $10^{14}$ factor, which changes the gradient by a factor of $10^{14}$ and must be penalised as a unit error. Condonation: a candidate who works in SI frequencies throughout and obtains the same $h$ should be given full credit.</p></div></details>
-<details><summary>Why this question is hard</summary><div class="body"><p>This item tests the whole experimental loop rather than a single formula: choose the linearising variable, fit the reliable data, extract two physical constants, and then account for the point that does not fit. The last of those is the discriminating step, because the natural instinct is to average all six points and report whatever comes out, which is exactly what makes the anomaly dangerous.</p>
+<details><summary>Design note — the easy path and what resists it</summary><div class="body"><p>This item tests the whole experimental loop rather than a single formula: choose the linearising variable, fit the reliable data, extract two physical constants, and then account for the point that does not fit. The last of those is the discriminating step, because the natural instinct is to average all six points and report whatever comes out, which is exactly what makes the anomaly dangerous.</p>
 <p>The anomalous reading at $7.00 \times 10^{14}\ \mathrm{Hz}$ is raised by $0.35\ \mathrm{V}$ above the line defined by the other five. That is large: the stated repeatability is $0.02\ \mathrm{V}$, so the deviation is roughly seventeen times the measurement scatter, and it cannot be argued away as noise. Because it sits near the middle of the frequency range, it has real leverage on the fitted gradient, and including it lowers $h$ from $6.63$ to $6.47 \times 10^{-34}\ \mathrm{J\,s}$, an error of $2.4\ \%$ that is well outside the precision the other points support. The item is therefore arranged so that the careless route produces a visibly wrong constant, which is the strongest possible argument for looking at residuals.</p>
 <p>Part (e) is deliberately open, but it is not free: the mark is for a cause with a mechanism and for a stated criterion for accepting the reading. The physically motivated answers all involve something that would raise the stopping potential for that one source, such as contamination of the cathode or a source that is not monochromatic. The part is there because a data-based question that only asks students to find the outlier teaches them to delete data; asking what would have to be true for the reading to be kept teaches them to test it.</p></div></details>
 <h2>Metadata</h2>
@@ -91,7 +91,7 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <div><dt>Adaptation</dt><dd>Original. The photoelectric stopping-potential experiment is standard; the dataset was generated from the accepted value of h and a work function of 1.50 eV, rounded to the stated voltmeter resolution, with one point raised by 0.35 V to act as a seeded anomaly. The residuals of the remaining points are all within 0.003 V, so the anomaly is unambiguous.</dd></div>
   <div><dt>Verification</dt><dd>The dataset was generated in Python from V_s = (h/e) f - phi with the accepted h and phi = 1.50 eV, then rounded to the stated resolution and one point raised by 0.35 V. The least-squares fit excluding that point, the residuals of all six points, the threshold frequency and the work function were then computed, and the fit including the anomaly was computed to confirm the size of the error it causes.</dd></div>
   <div><dt>Nearest bank match</dt><dd>MA_HL_topic_Topic7_HL-paper3_q103 (similarity 0.011)</dd></div>
-  <div><dt>Nearest item here</dt><dd>PHYS-C.3-101 (similarity 0.013)</dd></div>
+  <div><dt>Nearest item here</dt><dd>PHYS-E.2-1009 (similarity 0.015)</dd></div>
   <div><dt>Status</dt><dd>published · authored by ai · 2026-09-14</dd></div>
 </dl>
 <div class="pager"><a href="../physics-hl/index.html">← All Physics HL questions</a></div>
@@ -108,6 +108,6 @@ s.src='https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js';s.async=true;document.h
   <button type="button" class="cb-pickbar-clear" id="cb-clear">Clear</button>
 </div>
 <script src="../assets/site.js"></script>
-<script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+<script src="../../assets/ai-widget.js?v=16" defer></script>
 </body>
 </html>
