@@ -4,11 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IB DP Study Platform</title>
-    <script type="module" crossorigin src="./assets/index-CmuzFIul.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-3CvBw1Fe.css">
+    <!-- Redirects /api and /figures to a local backend when this page is served
+         from localhost; a no-op on the deployed site. Must stay before the
+         module bundle so fetch is patched first. -->
+    <script src="./api-base.js"></script>
+    <script type="module" crossorigin src="./assets/index-CmaXXCLi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-JsmLrz81.css">
   </head>
   <body>
     <div id="root"></div>
-    <script src="https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14" defer></script>
+    <script src="../assets/ai-widget.js?v=16" defer></script>
   </body>
 </html>
