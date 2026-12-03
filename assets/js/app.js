@@ -359,7 +359,7 @@ function loadIndex() {
   // hub box work from any depth and from file:// as well as from Pages.
   const tag = document.querySelector('script[src*="app.js"]');
   const base = tag ? tag.getAttribute('src').replace(/assets\/js\/app\.js(\?[^#]*)?(#.*)?$/, '')
-                   : 'https://sbk283074-creator.github.io/study-site/';
+                   : 'https://sbk283074-creator.github.io/learning-platform/';
   s.src = base + 'assets/js/search-index.js?v=14';
   // Without onload, a query typed before the index arrives is answered with
   // "No results" and stays wrong until the student happens to type another

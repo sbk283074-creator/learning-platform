@@ -28,7 +28,7 @@ DATA = ROOT / "data"
 CSS = ROOT / "assets" / "units.css"
 JS = ROOT / "assets" / "units.js"
 HUB = "../index.html"
-WIDGET = "https://sbk283074-creator.github.io/study-site/assets/ai-widget.js?v=14"
+WIDGET = "https://sbk283074-creator.github.io/learning-platform/assets/ai-widget.js?v=14"
 WIDGET_SRC = ROOT.parent / "assets" / "ai-widget.js"
 
 MATH = re.compile(r"\$[^$]*\$")

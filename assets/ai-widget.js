@@ -41,8 +41,33 @@
 (function () {
   "use strict";
 
-  var API = "https://ib-dp-platform-api.pages.dev/api/ask";
-  var STATUS = "https://ib-dp-platform-api.pages.dev/api/ask/status";
+  // Where the assistant lives. On a localhost origin the widget talks to the
+  // local backend (node src/index.js on :3001), which answers /api/ask from the
+  // local SQLite file and the same GROQ key -- so the whole site works with the
+  // network unplugged. Everywhere else it keeps the deployed API, unchanged.
+  // ?api=<origin> overrides both, and qbank/api-base.js applies the identical
+  // rule to the question-bank bundle.
+  var REMOTE_BASE = "https://ib-dp-platform-api.pages.dev";
+  var API_BASE = (function () {
+    try {
+      var override = new URLSearchParams(location.search).get("api");
+      if (override) return override.replace(/\/+$/, "");
+      var isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname);
+      return isLocal ? "http://127.0.0.1:3001" : REMOTE_BASE;
+    } catch (e) {
+      return REMOTE_BASE;
+    }
+  })();
+  var API = API_BASE + "/api/ask";
+  var STATUS = API_BASE + "/api/ask/status";
+  // Called when the local backend turns out not to be running: fall back to the
+  // deployed API so a stale localhost bookmark still gets an answer.
+  function useRemoteApi() {
+    if (API_BASE === REMOTE_BASE) return;
+    API_BASE = REMOTE_BASE;
+    API = REMOTE_BASE + "/api/ask";
+    STATUS = REMOTE_BASE + "/api/ask/status";
+  }
   // The site root is derived from this script's own URL rather than hard-coded.
   // The absolute constant survived one repo rename and died on the next: when the
   // repository was renamed, every page's widget, search palette and tools cluster
@@ -52,7 +77,7 @@
   // location.pathname against a constant that no longer matched the page it was on.
   var SELF = (document.currentScript && document.currentScript.src) || "";
   var HUB = SELF ? SELF.replace(/assets\/ai-widget\.js(\?[^#]*)?(#.*)?$/, "")
-                 : "https://sbk283074-creator.github.io/study-site/";
+                 : "https://sbk283074-creator.github.io/learning-platform/";
   var LS_CHAT = "dp_ai_chat_v1";
   var LS_SET = "dp_ai_settings_v1";
 
@@ -87,15 +112,15 @@
       group: "Study spaces",
       items: [
         { t: "DP Learning \u2014 hub", d: "Six subjects, the DP core, the study plan.", u: "index.html" },
-        { t: "Question Bank", d: "9,969 real questions \u2014 practise and review.", u: "qbank/" },
-        { t: "Code Mastery", d: "Python, C/C++, Java, TypeScript, C#, Go and Rust \u2014 each to a website and a game.", u: "code/" },
-        { t: "The World's Wife Lab", d: "Duffy's collection, poem by poem.", u: "Eng%20learning/" },
-        { t: "Challenge Bank", d: "Original hard problems with full markschemes.", u: "challenge-bank/site/" },
-        { t: "Vocabulary", d: "Two systems: a 112-day IB English programme and a 1,452-word review station.", u: "vocab/" },
-        { t: "BPhO Round 0", d: "British Physics Olympiad \u2014 topics, drills, timed mocks.", u: "bpho/" },
-        { t: "Unit Practice Papers", d: "Maths AA HL, one unit at a time \u2014 a full paper per unit, with the source document to download.", u: "units/" },
-        { t: "English Essays", d: "Not built yet \u2014 this feature is under development.", u: "essays/" },
-        { t: "Scientific Report Writing", d: "Not built yet \u2014 this feature is under development.", u: "reports/" }
+        { t: "Question Bank", d: "9,969 real questions \u2014 practise and review.", u: "qbank/index.html" },
+        { t: "Code Mastery", d: "Python, C/C++, Java, TypeScript, C#, Go and Rust \u2014 each to a website and a game.", u: "code/index.html" },
+        { t: "The World's Wife Lab", d: "Duffy's collection, poem by poem.", u: "Eng%20learning/index.html" },
+        { t: "Challenge Bank", d: "Original hard problems with full markschemes.", u: "challenge-bank/site/index.html" },
+        { t: "Vocabulary", d: "Two systems: a 112-day IB English programme and a 1,452-word review station.", u: "vocab/index.html" },
+        { t: "BPhO Round 0", d: "British Physics Olympiad \u2014 topics, drills, timed mocks.", u: "bpho/index.html" },
+        { t: "Unit Practice Papers", d: "Maths AA HL, one unit at a time \u2014 a full paper per unit, with the source document to download.", u: "units/index.html" },
+        { t: "English Essays", d: "Not built yet \u2014 this feature is under development.", u: "essays/index.html" },
+        { t: "Scientific Report Writing", d: "Not built yet \u2014 this feature is under development.", u: "reports/index.html" }
       ]
     },
     {
@@ -1095,12 +1120,22 @@
       else applyModelList(Object.keys(MODEL_LABELS));
       renderUsage();
     }
+    var statusRetried = false;
     function fetchStatus() {
       try {
         fetch(STATUS, { method: "GET", headers: { "content-type": "application/json" } })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) { applyStatus(d); })
-          .catch(function () { applyStatus(null); });
+          .catch(function () {
+            // Local backend not running? Try the deployed API once, then give up.
+            if (!statusRetried && API_BASE !== REMOTE_BASE) {
+              statusRetried = true;
+              useRemoteApi();
+              fetchStatus();
+              return;
+            }
+            applyStatus(null);
+          });
       } catch (e) { applyStatus(null); }
     }
     fetchStatus();
@@ -1219,6 +1254,9 @@
         })
         .catch(function (err) {
           removeTyping();
+          // If the local backend was the target and it is not there, switch to
+          // the deployed API so the retry lands somewhere that answers.
+          useRemoteApi();
           addMsg("err", format("Could not reach the AI service. Check your connection and try again." + (err && err.name === "AbortError" ? " (timed out)" : "")));
           meta.textContent = "";
           meta.title = "";
@@ -1310,15 +1348,12 @@
     (function loadTools() {
       if (window.__dpToolsLoaded) return;
       if (document.querySelector("script[data-dp-tools]")) return;
-      var p = location.pathname.toLowerCase();
-      var cfg = { formula: false, calc: false };
-      if (p.indexOf("/math/") > -1 || p.indexOf("/physics/") > -1 || p.indexOf("/bpho/") > -1 || p.indexOf("/qbank/") > -1 || p.indexOf("/challenge-bank/") > -1 || p.indexOf("/units/") > -1) {
-        cfg.formula = true; cfg.calc = true;                 // math / physics / BPhO / qbank / challenge-bank / units
-      } else if (p.indexOf("/cs/") > -1 || p.indexOf("/business/") > -1) {
-        cfg.formula = false; cfg.calc = true;                // CS / Business: calc only
-      }
+      // Keep the formula booklet and calculator available on every page.  The
+      // hub itself is `/`, so the old path test hid both tools on the very page
+      // a student lands on first.  Both panels are light and can be closed, so
+      // making them global is cheaper than a route-specific exception.
+      var cfg = { formula: true, calc: true };
       window.__dpToolsConfig = cfg;
-      if (!cfg.formula && !cfg.calc) return;                 // no tools on this page
       var s = document.createElement("script");
       s.src = HUB + "assets/tools-widget.js?v=3";
       s.defer = true;
@@ -1335,7 +1370,7 @@
       if (window.__dpSearchLoaded) return;
       if (document.querySelector("script[data-dp-search]")) return;
       var s = document.createElement("script");
-      s.src = HUB + "assets/search-widget.js?v=1";
+      s.src = HUB + "assets/search-widget.js?v=2";
       s.defer = true;
       s.setAttribute("data-dp-search", "1");
       document.head.appendChild(s);

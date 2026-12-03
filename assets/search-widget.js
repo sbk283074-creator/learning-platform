@@ -24,7 +24,7 @@
   // served from, including locally over file://. See the same change in ai-widget.js.
   var SELF = (document.currentScript && document.currentScript.src) || "";
   var HUB = SELF ? SELF.replace(/assets\/search-widget\.js(\?[^#]*)?(#.*)?$/, "")
-                 : "https://sbk283074-creator.github.io/study-site/";
+                 : "https://sbk283074-creator.github.io/learning-platform/";
   var INDEX_URL = HUB + "assets/js/search-index.js?v=14";
 
   var IDX = null;
@@ -207,7 +207,7 @@
     return {
       title: q ? 'Search "' + q + '" in the Question Bank' : 'Search the Question Bank',
       sub: '9,969 real IB questions with markschemes — opens the bank',
-      url: HUB + 'qbank/'
+      url: HUB + 'qbank/index.html'
     };
   }
 
