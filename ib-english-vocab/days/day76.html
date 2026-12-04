@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 76</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 76 / 112 — Week 12, Day 3 — Technical Terminology: Discourse Structure &amp; Cohesion</div>
+  <div class="date">Saturday, 5 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 12)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">74</div>
+      <div class="dot done">75</div>
+      <div class="dot today">76</div>
+      <div class="dot">77</div>
+      <div class="dot">78</div>
+      <div class="dot">79</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 74:</strong></td><td>Week 12, Day 1 — Technical Terminology: Text Types &amp; Non-Literary Bodies of Work</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 75:</strong></td><td>Week 12, Day 2 — Register, Idiolect &amp; Social Variation</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 76:</strong></td><td><strong>Week 12, Day 3 — Discourse Structure &amp; Cohesion (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 77:</strong></td><td>Week 12, Day 4 — Technical Terminology (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 78:</strong></td><td>Week 12, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 79:</strong></td><td>Week 12, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 69 spaced review<br>(Rhetorical Appeals — pathos, logos, kairos, enthymeme, topos…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Discourse Structure &amp; Cohesion</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Two days ago you classified the <em>shapes</em> of texts; yesterday you named the <em>voices</em> that inhabit them. Today you examine the <em>joints</em> — how a text holds itself together so that a reader experiences many clauses, turns and paragraphs as one continuous act of mind. Day 22 introduced <em>cohesion</em> and <em>coherence</em>; Day 59 added <em>lexical cohesion</em> and <em>isotopy</em>. This lesson goes deeper into the machinery: reference that points forward (<em>cataphora</em>) or outward (<em>exophora</em>), the ties that replace or repeat (<em>substitution</em>, <em>pro-form</em>, <em>reference chain</em>, <em>reiteration</em>), the flow of information across clauses (<em>thematic progression</em>, <em>information structure</em>), and the architecture of the whole and of dialogue (<em>textuality</em>, <em>ring composition</em>, <em>adjacency pair</em>, <em>turn-taking</em>). Cohesion is not decoration — it is how a writer makes an argument feel inevitable.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 69 spaced review — the 12 rhetorical-appeal and fallacy terms (pathos, logos, kairos, enthymeme, topos, rhetorical question, appeal to authority, ad hominem, straw man, invective, paralipsis, aphorism) &rarr; (2) 12 new discourse-structure terms &rarr; (3) three distinction boxes (cataphora vs. exophora vs. anaphora; substitution vs. pro-form vs. ellipsis; thematic progression vs. information structure) &rarr; (4) practice. The Day 69 review is deliberate: an enthymeme and a topos are the cohesive joints of an argument, so yesterday's persuasion terms are the perfect bridge into today's text-level binds — and the review lands on the exact 7-day Ebbinghaus interval.
+  </div>
+
+  <!-- ============ DAY 69 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 69 Spaced Review — 12 Appeals &amp; Argument Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>rhetorical-appeals and persuasion vocabulary</em> from Day 69 (Week 11, Day 2). Read each, <strong>recall its precise function before looking</strong>, then check. These are not interchangeable: they sort by <em>how an argument wins assent</em> — through an appeal, a compressed proof, a shared starting-point, or a fallacy. Notice as you review that each of these is also a <em>cohesive device</em>: an enthymeme binds premise to claim, a topos binds speaker to audience, and a fallacy breaks that bind.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">pathos</div>
+      <div class="rdef"><em>An appeal to the audience's emotion — pity, fear, anger — as the ground of assent.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">logos</div>
+      <div class="rdef"><em>An appeal to reason: the internal logic, evidence and structure of the argument itself.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">kairos</div>
+      <div class="rdef"><em>The appeal to timeliness — the argument seizes the right moment and urgent occasion.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">enthymeme</div>
+      <div class="rdef"><em>A compressed syllogism: a rhetorical proof with a premise left for the audience to supply.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">topos</div>
+      <div class="rdef"><em>A shared starting-point or "common place" from which an argument can proceed.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">rhetorical question</div>
+      <div class="rdef"><em>A question that expects no answer — it forces the audience to supply the desired conclusion.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">appeal to authority</div>
+      <div class="rdef"><em>A claim validated by citing a respected source rather than by evidence or reasoning.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ad hominem</div>
+      <div class="rdef"><em>Attacking the person who makes the argument instead of addressing the argument itself.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">straw man</div>
+      <div class="rdef"><em>Distorting an opponent's position into a weaker version, then attacking that distortion.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">invective</div>
+      <div class="rdef"><em>Abusive, denunciatory language aimed to discredit a target through sheer force of insult.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">paralipsis</div>
+      <div class="rdef"><em>Deliberately "passing over" a point in order to assert it — "not to mention…".</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">aphorism</div>
+      <div class="rdef"><em>A compact, generalisable statement of truth — memorable precisely because it is compressed.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which three are the classical appeals (pathos, logos, and — from Day 52 — ethos)? Which two are compressed proofs (enthymeme, aphorism)? Which two are fallacies of attack (ad hominem, straw man)? Keep one in view for today: an <em>enthymeme</em> only works because the audience supplies the missing premise, and a <em>topos</em> only works because speaker and audience share a starting-point — both are acts of cohesion. As you meet today's <em>reference chain</em> and <em>information structure</em>, ask how the text binds the reader into the same act of mind.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Discourse Structure &amp; Cohesion Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DISCOURSE STRUCTURE &amp; COHESION"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of how a text holds together.</strong> IB rewards students who can explain why a passage reads as one continuous mind rather than a string of sentences. Twelve terms in four clusters: <em>reference and its chains</em> (cataphora, exophora, reference chain, reiteration), <em>the ties that replace</em> (substitution, pro-form), <em>the flow of information</em> (thematic progression, information structure), and <em>the architecture of the whole and of dialogue</em> (textuality, ring composition, adjacency pair, turn-taking). Naming a cohesive tie is never merely technical — it is how you show the reader being moved, bound and positioned.
+  </p>
+
+  <!-- Word 1: cataphora -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">cataphora</span>
+      <span class="ipa">/kəˈtæfərə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Reference that points <em>forward</em> — a word or phrase whose meaning is resolved by something stated later in the text (the mirror of anaphora, which points back).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "cataphoric reference" · "a cataphoric pronoun" · "cataphora and anaphora"
+    </div>
+    <p class="example">
+      "The poem opens with a cataphoric 'she' — the referent withheld until the final line — so the reader waits inside the pronoun's unresolved gap."
+      <span class="source">— pronoun analysis, dramatic monologue</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Cataphora is a structural <em>delay</em>. Ask what the withheld referent makes the reader do — the pronoun creates a gap the text controls. Pair it with Day 15's <em>anaphora</em> (backward) and Day 22's <em>deixis</em> (context) to name three directions of reference.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> cataphoric reference · a cataphoric pronoun · cataphora and anaphora · forward reference · delayed reference</p>
+  </div>
+
+  <!-- Word 2: exophora -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">exophora</span>
+      <span class="ipa">/ˌeksəˈfɒrə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Reference that points <em>outside</em> the text to the shared situation or world rather than to another word on the page — the counterpart of endophora (reference within the text).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "exophoric reference" · "exophoric deixis" · "exophora and context"
+    </div>
+    <p class="example">
+      "'You know the place I mean' is exophoric: the poem hands the referent to the reader's world, and that appeal to shared knowledge is the intimacy the speaker claims."
+      <span class="source">— pragmatic analysis, voice and audience</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> When a text says "here", "now" or "you", ask whether the referent is <em>on the page</em> (endophoric) or <em>in the world</em> (exophoric). The difference is a claim about who the text takes as its reader — a powerful Paper 1 point about audience positioning.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> exophoric reference · exophoric deixis · exophora and context · situational reference · an exophoric pronoun</p>
+  </div>
+
+  <!-- Word 3: reference chain -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">reference chain</span>
+      <span class="ipa">/ˈrefrəns tʃeɪn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A sequence of referring expressions across a text that track the same entity — pronouns, synonyms and full noun phrases that bind separate clauses into one continuous subject.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a reference chain" · "chains of reference" · "track a reference chain"
+    </div>
+    <p class="example">
+      "The reference chain runs 'the widow' → 'she' → 'the woman' → 'her' — four mentions of one figure, and the shifting labels quietly chart the speaker's changing attitude toward her."
+      <span class="source">— cohesion analysis, character tracking</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Trace the chain and note <em>when the label changes</em>. A switch from "she" to "that woman" is a stance marker — the form of reference tells you how the text wants you to judge a figure. This is close reading made visible.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a reference chain · chains of reference · cohesive chain · nominal chain · track a reference chain</p>
+  </div>
+
+  <!-- Word 4: reiteration -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">reiteration</span>
+      <span class="ipa">/ˌriːɪtəˈreɪʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A form of lexical cohesion in which a referent is restated — by repetition, synonym, superordinate or general word — keeping an idea present without exact copying.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "lexical reiteration" · "reiteration and collocation" · "patterns of reiteration"
+    </div>
+    <p class="example">
+      "The poem reiterates 'house' as 'home', 'the place', 'it' — each restatement shifts the dwelling from building to belonging, and the cohesion itself carries the argument."
+      <span class="source">— lexical cohesion analysis, extends Day 59</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Day 59 gave you <em>lexical cohesion</em>; reiteration is one of its engines. When a key noun returns in a new form, ask what the change in label adds — the repetition is doing interpretive work, not merely avoiding variety.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> lexical reiteration · reiteration and collocation · patterns of reiteration · a reiterative chain · reiterate a referent</p>
+  </div>
+
+  <!-- Word 5: substitution -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">substitution</span>
+      <span class="ipa">/ˌsʌbstɪˈtjuːʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A cohesive device in which a recoverable item is replaced by a substitute such as "do", "so" or "one" — distinct from ellipsis, which omits the item entirely.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "verbal substitution" · "nominal substitution" · "substitution and ellipsis"
+    </div>
+    <p class="example">
+      "She declares she will not answer, and he does so too — the 'does so' binds the second clause to the first without repeating the threat."
+      <span class="source">— cohesion analysis, dialogue</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Substitution is observable: circle the "do / so / one" and show what it stands for. That turns "the sentences connect" into a precise account of how the text preserves a link while avoiding repetition — exactly the evidence examiners reward.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> verbal substitution · nominal substitution · substitution and ellipsis · a substitutive item · cohesive substitution</p>
+  </div>
+
+  <!-- Word 6: pro-form -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">pro-form</span>
+      <span class="ipa">/ˈprəʊ fɔːm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A small grammatical word that stands in for a longer expression — pronouns, "do", "so", "one", "there" — the compact ties that keep a text from repeating itself.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a pro-form" · "pronominal pro-form" · "pro-form and antecedent"
+    </div>
+    <p class="example">
+      "The single pro-form 'one' carries the whole noun phrase from the previous line — the compression is what makes the couplet turn so sharply."
+      <span class="source">— grammatical cohesion, pronoun tracking</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Pro-forms are the invisible joins of a sentence. When you quote a line, identify the pro-form and its <em>antecedent</em> — you will often find that the antecedent is being quietly redefined by the very word that replaces it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a pro-form · pronominal pro-form · pro-form and antecedent · substitution by pro-form · a pro-form chain</p>
+  </div>
+
+  <!-- Word 7: thematic progression -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">thematic progression</span>
+      <span class="ipa">/θiːˈmætɪk prəˈɡreʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The pattern by which the thematic point of departure of one clause becomes — or leads into — the theme of the next, making a paragraph read as a developing thought rather than a list.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "linear thematic progression" · "constant theme" · "thematic development"
+    </div>
+    <p class="example">
+      "The stanza runs on a constant thematic progression: every clause begins with 'I', and the repeated point of departure makes the speaker's insistence feel inescapable."
+      <span class="source">— clause-level analysis, paragraph flow</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Ask "what does each clause <em>start</em> with?" Repeated starting points (constant theme) create insistence; a chain where each new item becomes the next theme (linear progression) creates momentum. Name the pattern before you describe the effect.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> thematic progression · constant theme · linear progression · thematic development · clause chaining</p>
+  </div>
+
+  <!-- Word 8: information structure -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">information structure</span>
+      <span class="ipa">/ˌɪnfəˈmeɪʃən ˈstrʌktʃə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The way a text packages information as <em>given</em> or <em>new</em> — the ordering that lets a reader attach each fresh item to something already known.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "given and new" · "end-focus" · "information structure and emphasis"
+    </div>
+    <p class="example">
+      "The information structure places the given 'war' first and the new 'silence' last — the sentence ends on what the reader does not yet know, and that end-focus is where the poem lands its weight."
+      <span class="source">— information flow analysis, sentence focus</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Given-to-new ordering is the default that makes prose legible; a writer who violates it is doing something deliberate. Point to <em>end-focus</em> and ask why this item is placed last — the final position is a position of power.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> information structure · given and new · end-focus · information flow · given-new ordering</p>
+  </div>
+
+  <!-- Word 9: textuality -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">textuality</span>
+      <span class="ipa">/tekˈstʃuːəlɪti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The set of properties that make a stretch of language count as a <em>text</em> rather than a random string — cohesion, coherence, intentionality, acceptability, informativity, situationality and intertextuality.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "standards of textuality" · "the textuality of" · "textuality and reception"
+    </div>
+    <p class="example">
+      "The fragment's textuality is deliberately thin: it withholds the connective tissue a reader expects, and that refusal is what makes the voice feel stranded."
+      <span class="source">— text analysis, form and reception</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Use textuality when discussing a text that plays with its own status — a fragment, a found poem, a transcript. Naming which standard is withheld turns "it feels odd" into a formal, examinable observation.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> standards of textuality · the textuality of · textuality and reception · factors of textuality · disrupted textuality</p>
+  </div>
+
+  <!-- Word 10: ring composition -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">ring composition</span>
+      <span class="ipa">/rɪŋ ˌkɒmpəˈzɪʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A structure in which a text returns at its close to the image, wording or situation of its opening, enclosing the middle in a circle — the ending completes the beginning.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "ring composition" · "the ring closes" · "a circular return"
+    </div>
+    <p class="example">
+      "The sonnet ends where it began — the same image of an empty chair — and the ring composition makes the intervening argument feel like a circuit the speaker could not escape."
+      <span class="source">— whole-text structure, closing and return</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Distinguish this from Day 17's broader <em>cyclic structure</em>: ring composition names a precise echo of the opening. Ask what the return <em>changes</em> — the same words in a new place are the poem's argument about time.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> ring composition · the ring closes · a circular return · ring-composed structure · enclose the middle</p>
+  </div>
+
+  <!-- Word 11: adjacency pair -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">adjacency pair</span>
+      <span class="ipa">/əˈdʒeɪsənsi peə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In conversation analysis, two utterances by different speakers that belong together — question/answer, greeting/greeting, accusation/denial — a minimal unit of dialogue structure.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an adjacency pair" · "adjacency pairs in dialogue" · "a broken adjacency pair"
+    </div>
+    <p class="example">
+      "The exchange is built from a broken adjacency pair: she asks, he answers with a question, and the mismatch is the whole drama of the scene."
+      <span class="source">— dialogue analysis, turn and response</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Adjacency pairs let you analyse dialogue rigorously. When a response breaks the expected pair, name the breach — the "wrong" answer is almost always the point, and it is a precise structural fact.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an adjacency pair · adjacency pairs in dialogue · a broken adjacency pair · an insertion sequence · paired utterances</p>
+  </div>
+
+  <!-- Word 12: turn-taking -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">turn-taking</span>
+      <span class="ipa">/ˈtɜːn ˌteɪkɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The organisation of who speaks when in an exchange — the allocation, timing and length of turns, and the signals by which speakers claim, hold or yield the floor.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "turn-taking patterns" · "overlapping turns" · "control of turn-taking"
+    </div>
+    <p class="example">
+      "The monologue distributes turns unevenly: the speaker holds the floor for forty lines and grants the other only a single clipped reply — the imbalance is the power relation."
+      <span class="source">— dialogue and voice analysis, power in exchange</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Count and measure turns — who speaks, for how long, and who interrupts. This converts "the character dominates" into evidence. Link it to Day 74's <em>interactional</em> text type for a complete Paper 1 point.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> turn-taking patterns · overlapping turns · control of turn-taking · a turn-taking system · claim the floor</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. cataphora ↔ exophora ↔ anaphora (Day 15) — three directions of reference</h4>
+    <p>All three name a referring expression by <em>where its referent lives</em>. <strong>Anaphora</strong> (Day 15) points <em>back</em> to something already stated. <strong>Cataphora</strong> points <em>forward</em> to something stated later. <strong>Exophora</strong> points <em>outward</em> to the shared situation, not to any word on the page. Ask: back, forward, or out? Naming the direction turns a vague "the pronoun refers to…" into a claim about how the text distributes knowledge over time.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. substitution ↔ pro-form ↔ ellipsis (Day 23) — three ways to avoid repeating</h4>
+    <p>All three bind a clause to an earlier one while cutting repetition. <strong>Substitution</strong> <em>replaces</em> an item with "do / so / one". <strong>Ellipsis</strong> (Day 23) <em>omits</em> the item entirely — the gap is recoverable from context. <strong>Pro-form</strong> is the grammatical <em>category</em> of compact stand-ins (pronouns, "do", "so", "there") that substitution draws on. In short: pro-form is the class, substitution is the act, ellipsis is the absence. Confusing them loses the precision examiners look for.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. thematic progression ↔ information structure — chaining vs. packaging</h4>
+    <p>Both organise clauses, but at different levels. <strong>Thematic progression</strong> is <em>horizontal</em>: how the starting point of one clause leads into the next, building a paragraph. <strong>Information structure</strong> is <em>vertical</em>: how each clause orders given before new, placing weight at its end. One is the path across clauses; the other is the shape within a clause. A text can run a constant theme <em>and</em> end every clause on fresh information — name both and you have a complete account of its flow.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Join, Explain the Flow</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 76 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> cataphora · exophora · reference chain · reiteration · substitution · pro-form · thematic progression · information structure · textuality · ring composition · adjacency pair · turn-taking
+    </div>
+    <ol>
+      <li>"The opening 'she' is resolved only in the last line — an instance of ____________."</li>
+      <li>"'You know the place I mean' points outside the page: ____________."</li>
+      <li>"'The widow' → 'she' → 'the woman' tracks one figure through a ____________."</li>
+      <li>"'House' returns as 'home', 'the place', 'it' — a pattern of ____________."</li>
+      <li>"'Does so' replaces the verb phrase rather than omitting it: ____________."</li>
+      <li>"The tiny word 'one' standing for a whole noun phrase is a ____________."</li>
+      <li>"Every clause begins with 'I' — a constant ____________."</li>
+      <li>"Given 'war' first, new 'silence' last: the sentence's ____________."</li>
+      <li>"A fragment that withholds connective tissue has deliberately thin ____________."</li>
+      <li>"The final image repeats the first — a ____________ that closes the poem."</li>
+      <li>"She asks, he answers with a question — a broken ____________."</li>
+      <li>"Forty lines for one speaker, one clipped reply for the other: unequal ____________."</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence analysing how a passage holds together, using <strong>at least three</strong> Day 76 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "A steady <em>[reference chain]</em> keeps the widow at the centre, while <em>[reiteration]</em> of 'house' as 'home' shifts the poem's ground; the closing image returns to the opening in <em>[ring composition]</em>, so the argument feels circled rather than resolved."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"A pronoun at the start whose referent appears only in the final line." → ____________ (cataphora / exophora — which, and why?)</li>
+      <li>"'Does so' standing in for a full verb phrase." → ____________ (substitution / ellipsis — which, and why?)</li>
+      <li>"Every clause starts with the same word, building insistence." → ____________ (thematic progression / information structure — which, and why?)</li>
+      <li>"A question met with another question instead of an answer." → ____________ (adjacency pair / turn-taking — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair/set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>cataphora</strong> / <strong>exophora</strong> / <strong>anaphora</strong> — show forward / outward / backward reference.</li>
+      <li><strong>substitution</strong> / <strong>pro-form</strong> / <strong>ellipsis</strong> — show the act / the class / the absence.</li>
+      <li><strong>thematic progression</strong> vs. <strong>information structure</strong> — show the path across clauses vs. the shape within one.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — From "It Flows" to How It Flows</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Trace, don't assert.</strong> "The text flows well" is a reaction; "a reference chain tracks the widow through four labels, each shifting attitude" is analysis. Always show the chain you are claiming.
+    </li>
+    <li>
+      <strong>Name the join.</strong> Circle the "do / so / one / she" in a quoted line and identify what it binds. Cohesion becomes examinable the moment you can point to the exact word doing the work.
+    </li>
+    <li>
+      <strong>Reference is a stance.</strong> A change from "she" to "that woman" is not stylistic variety — it is judgement. Ask what the shift in label tells you about the speaker's position.
+    </li>
+    <li>
+      <strong>Ends are emphatic.</strong> Information placed last carries weight. Read the final words of a sentence as a choice, and ask why that item, there, at that moment.
+    </li>
+    <li>
+      <strong>Dialogue has structure.</strong> Adjacency pairs and turn-taking turn "a tense conversation" into measurable fact: count the turns, spot the broken pair, name the power relation.
+    </li>
+    <li>
+      <strong>Build on what you have.</strong> Today extends Day 22's cohesion/coherence, Day 59's lexical cohesion and Day 69's enthymeme. Link a new term to an old one and your analysis gains both precision and range. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 77 (Next): Week 12, Day 4 — Technical Terminology: final new-word set (reasoned default)</strong><br>
+    Tomorrow closes the new-word sequence for Week 12 — the last technical block before the Week 12 consolidation (Day 78) and assessment (Day 79). With text types, voices and now the joints of discourse named, the stage is set for Phase 4: turning all of this terminology into controlled, evidence-led literary essays. <em>(Note: the exact Day 77 topic follows the reasoned default; adjust if a different ordering was intended.)</em><br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 648 words learned (of ~1,300). Week 12 advances through the final week of Phase 3 — the last technical block before Phase 4 turns everything into essays. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 12, Day 76<br>
+  648 words learned so far (+12 today) · 652 to go · Phase 3 continues 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
