@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 77</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 77 / 112 — Week 12, Day 4 — Technical Terminology: Pragmatics &amp; the Functions of Language</div>
+  <div class="date">Sunday, 6 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 12)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">74</div>
+      <div class="dot done">75</div>
+      <div class="dot done">76</div>
+      <div class="dot today">77</div>
+      <div class="dot">78</div>
+      <div class="dot">79</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 74:</strong></td><td>Week 12, Day 1 — Technical Terminology: Text Types &amp; Non-Literary Bodies of Work</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 75:</strong></td><td>Week 12, Day 2 — Register, Idiolect &amp; Social Variation</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 76:</strong></td><td>Week 12, Day 3 — Discourse Structure &amp; Cohesion</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 77:</strong></td><td><strong>Week 12, Day 4 — Pragmatics &amp; the Functions of Language (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 78:</strong></td><td>Week 12, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 79:</strong></td><td>Week 12, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 70 spaced review<br>(Rhetorical Situation — exigence, constraints, addressee, alignment…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Pragmatics &amp; the Functions of Language</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> This week you have moved from the <em>shape</em> of texts (Day 74), through the <em>voices</em> that inhabit them (Day 75), to the <em>joints</em> that bind them (Day 76). Today asks the final technical question: <em>what does a text do to the people who use it?</em> Pragmatics studies meaning in use — how a speaker and a reader cooperate, what an utterance performs and achieves, and which functions of language are foregrounded. Jakobson's functions name <em>what a message is for</em> (phatic, conative, emotive, metalingual, poetic — alongside the referential function you met as a text type on Day 74); speech-act and politeness theory name <em>what speaking does</em> (perlocutionary acts, felicity conditions, facework, face-threatening acts); and Grice names <em>how we infer more than is said</em> (the cooperative principle and its maxims). This is the last new-word set of Phase 3 — the bridge into Phase 4, where all this terminology becomes controlled essay writing.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 70 spaced review — the 12 rhetorical-situation and audience terms (rhetorical situation, exigence, constraints, telos, decorum, identification, addressee, implied audience, narratee, addressivity, dialogism, alignment) &rarr; (2) 12 new pragmatics terms &rarr; (3) three distinction boxes (phatic vs. conative vs. emotive; illocutionary vs. perlocutionary vs. felicity conditions; cooperative principle vs. Gricean maxim vs. implicature) &rarr; (4) practice. The Day 70 review is deliberate: a rhetorical situation is a pragmatic event — it asks who speaks, to whom, for what end — so yesterday's insights about audience are the natural foundation for today's account of what language does between people. The review lands on the exact 7-day Ebbinghaus interval.
+  </div>
+
+  <!-- ============ DAY 70 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 70 Spaced Review — 12 Rhetorical Situation &amp; Audience Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>rhetorical-situation, audience and voice vocabulary</em> from Day 70 (Week 11, Day 3). Read each, <strong>recall its precise function before looking</strong>, then check. These terms sort by <em>who speaks, to whom, under what pressures, and with what hoped-for effect</em> — the very questions pragmatics asks today. Notice as you review that every one of them is a relation, not a thing: a situation exists only for a rhetor and an audience, and that relational structure is what today's conative function and facework will name more precisely.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">rhetorical situation</div>
+      <div class="rdef"><em>The total context of an act of rhetoric: the rhetor, audience, exigence, constraints and purpose that make the utterance meaningful.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">exigence</div>
+      <div class="rdef"><em>The urgent need or problem that prompts a speaker to write — the "why now" that gives the rhetoric its motive.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">constraints</div>
+      <div class="rdef"><em>The pressures — beliefs, genres, occasions, institutions — that limit and shape what a rhetor can say effectively.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">telos</div>
+      <div class="rdef"><em>The end or purpose toward which an argument aims — the outcome the rhetor wants the audience to reach.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">decorum</div>
+      <div class="rdef"><em>The fit between style and situation: saying the right thing in the right way for a particular audience and occasion.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">identification</div>
+      <div class="rdef"><em>Burke's term for the ways a rhetor creates common ground with an audience — aligning values, interests and identities.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">addressee</div>
+      <div class="rdef"><em>The person or group the utterance grammatically and rhetorically targets — the "you" the text constructs.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">implied audience</div>
+      <div class="rdef"><em>The audience the text presupposes and constructs — not the actual reader, but the reader the rhetoric requires.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">narratee</div>
+      <div class="rdef"><em>The addressee inside the narrative — the one to whom the narrator tells the story, distinct from the external reader.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">addressivity</div>
+      <div class="rdef"><em>The quality of an utterance as always directed toward someone — language is shaped by the anticipated response of its addressee.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dialogism</div>
+      <div class="rdef"><em>Bakhtin's principle that every utterance answers earlier utterances and anticipates later ones — words are always "another's words" re-accented.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">alignment</div>
+      <div class="rdef"><em>The positioning of reader and writer into a shared stance — the "we" a text creates by inviting assent.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which five name the situation itself (rhetorical situation, exigence, constraints, telos, decorum)? Which three name the audience (addressee, implied audience, narratee)? Which four name the bond between speaker and listener (identification, addressivity, dialogism, alignment)? Keep one in view for today: <em>addressivity</em> says an utterance is shaped by the response it anticipates — which is precisely the insight behind the <em>conative function</em> and <em>facework</em>. As you meet today's terms, ask how each one describes a different way language reaches across from speaker to hearer.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Pragmatics &amp; Functions-of-Language Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "PRAGMATICS &amp; THE FUNCTIONS OF LANGUAGE"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of what language does between people.</strong> IB rewards students who can move from "what a line means" to "what a line <em>performs</em>". Twelve terms in three clusters: <em>what a message is for</em> (phatic, conative, emotive, metalingual, poetic function — plus indexicality), <em>what speaking does</em> (perlocutionary act, felicity conditions, facework, face-threatening act), and <em>how we infer beyond the literal</em> (cooperative principle, Gricean maxim). This is the final new-word set of Phase 3 — a capstone that turns everything you have learned about texts into a rigorous account of language in use.
+  </p>
+
+  <!-- Word 1: phatic function -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">phatic function</span>
+      <span class="ipa">/ˈfætɪk ˈfʌŋkʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The use of language to establish or maintain social contact rather than to convey information — the "small talk" function, where the connection matters more than the content.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the phatic function" · "phatic communication" · "phatic expressions"
+    </div>
+    <p class="example">
+      "'How are you?' performs a phatic function: it does not really ask for a health report, but opens a channel between speaker and listener."
+      <span class="source">— pragmatic analysis, openings and closure</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Phatic language establishes a relationship before a text says anything substantive. When a poem opens with a greeting or a throwaway remark, ask what contact it is making — the "empty" phrase is doing social work. It is the theoretical backing for Day 74's <em>interactional</em> text type.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the phatic function · phatic communication · phatic expressions · phatic utterances · maintain social contact</p>
+  </div>
+
+  <!-- Word 2: conative function -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">conative function</span>
+      <span class="ipa">/ˈkəʊnətɪv ˈfʌŋkʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Language oriented towards the addressee, designed to elicit a response or produce an effect — commands, appeals, questions and invitations foreground this function.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the conative function" · "conative language" · "a conative appeal"
+    </div>
+    <p class="example">
+      "The final line turns conative: an imperative addressed directly to 'you', and the poem stops describing in order to enlist the reader."
+      <span class="source">— pragmatic analysis, address and effect</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> When a text switches from description to command or direct address, name the conative shift. It is a precise way to say how a writer tries to make something happen in the reader rather than merely represent it — and it develops Day 70's <em>addressivity</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the conative function · conative language · a conative appeal · conative force · address the reader</p>
+  </div>
+
+  <!-- Word 3: emotive function -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">emotive function</span>
+      <span class="ipa">/ɪˈməʊtɪv ˈfʌŋkʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Language focused on the speaker's own inner state — the function that foregrounds attitude, feeling and evaluation rather than neutral report.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the emotive function" · "emotive language" · "emotive charge"
+    </div>
+    <p class="example">
+      "The diction is emotive rather than referential: 'wretched', 'glorious', 'stolen' — the speaker's evaluation saturates every noun."
+      <span class="source">— pragmatic analysis, voice and evaluation</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Emotive language is not the same as emotional content. A calm poem can be emotive if its word choice exposes the speaker's judgement. Name the function, then point to the exact words carrying it — and link to Day 11's tone adjectives for precision.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the emotive function · emotive language · emotive charge · emotive diction · the expressive function</p>
+  </div>
+
+  <!-- Word 4: metalingual function -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">metalingual function</span>
+      <span class="ipa">/ˌmetəˈlɪŋɡwəl ˈfʌŋkʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Language used to comment on language itself — defining, translating, glossing or questioning the code being used, so that the medium becomes the message.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the metalingual function" · "a metalingual comment" · "metalingual awareness"
+    </div>
+    <p class="example">
+      "The speaker pauses to ask what 'home' can mean — a metalingual turn that makes the poem's own vocabulary the object of inquiry."
+      <span class="source">— pragmatic analysis, self-reflexive language</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> When a text defines, translates or interrogates one of its own words, it is performing the metalingual function. This is a strong Paper 1 point: it shows the text reflecting on its own making. Connect it to Day 62's <em>metafiction</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the metalingual function · a metalingual comment · metalingual awareness · a metalingual turn · comment on the code</p>
+  </div>
+
+  <!-- Word 5: poetic function -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">poetic function</span>
+      <span class="ipa">/pəʊˈetɪk ˈfʌŋkʃən/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Language that foregrounds the message for its own sake — rhyme, rhythm and pattern direct attention to the form of the sign rather than only to its reference.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the poetic function" · "poetic foregrounding" · "a dominant poetic function"
+    </div>
+    <p class="example">
+      "The alliteration and metre project the poetic function: the line calls attention to its own sound before it delivers its information."
+      <span class="source">— pragmatic analysis, form and foregrounding</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The poetic function is the rigorous name for "the writing is doing something with form". Combine it with Day 1's <em>foregrounding</em>: name the function, then show which formal feature makes the code salient. It works for prose as well as verse.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the poetic function · poetic foregrounding · a dominant poetic function · form-focused language · the message for its own sake</p>
+  </div>
+
+  <!-- Word 6: indexicality -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">indexicality</span>
+      <span class="ipa">/ˌɪndeksɪˈkælɪti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The capacity of a sign to point to its context of use — a word or feature that indexes the speaker, setting or social relationship rather than merely describing a thing.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "indexicality" · "social indexicality" · "indexical features"
+    </div>
+    <p class="example">
+      "The clipped syntax indexes a speaker who controls the room — the meaning lies not in what is said but in what the style reveals about power."
+      <span class="source">— pragmatic analysis, style as social evidence</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Indexicality turns "the tone is formal" into evidence about the speaker's social position. Ask what a linguistic choice points to beyond its dictionary meaning; connect to Day 22's <em>deixis</em> (pointing in space and time) and Day 75's <em>style-shifting</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> social indexicality · indexical features · index a stance · indexical meaning · style as index</p>
+  </div>
+
+  <!-- Word 7: perlocutionary act -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">perlocutionary act</span>
+      <span class="ipa">/ˌpɜːləˈkjuːʃənəri ækt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The effect an utterance produces in the listener — persuading, frightening, comforting or offending — as distinct from the act the utterance performs in being spoken.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a perlocutionary act" · "perlocutionary effect" · "illocutionary and perlocutionary acts"
+    </div>
+    <p class="example">
+      "The apparent compliment works as a perlocutionary act of intimidation: the hearer is made to feel small, whatever the sentence literally performs."
+      <span class="source">— speech-act analysis, effect and uptake</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Day 23 gave you the <em>illocutionary act</em> (what an utterance does in being said). The perlocutionary act asks what it achieves in the hearer — the bridge between language and effect, and exactly what an "effect on the reader" paragraph claims.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a perlocutionary act · perlocutionary effect · perlocutionary force · illocutionary and perlocutionary acts · achieve an effect</p>
+  </div>
+
+  <!-- Word 8: felicity conditions -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">felicity conditions</span>
+      <span class="ipa">/fəˈlɪsɪti kənˈdɪʃənz/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The background conventions that must hold for a speech act to succeed — an appropriate speaker, situation and procedure — without which the act is infelicitous or hollow.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "felicity conditions" · "the felicity conditions of" · "an infelicitous speech act"
+    </div>
+    <p class="example">
+      "The promise fails its felicity conditions: no one believes the speaker can deliver what he offers, and the words ring hollow."
+      <span class="source">— speech-act analysis, conditions of success</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Felicity conditions give you a formal way to discuss why a declaration, promise or apology does not work in a text. "The act is infelicitous" is a precise claim about a character's power or credibility — not just a vague sense that the words are empty.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> felicity conditions · the felicity conditions of · an infelicitous act · satisfy the conditions · speech-act theory</p>
+  </div>
+
+  <!-- Word 9: facework -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">facework</span>
+      <span class="ipa">/ˈfeɪswɜːk/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The verbal effort speakers spend managing public self-image — their own "face" and that of others — in order to keep interaction workable.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "facework" · "positive face" · "negative face"
+    </div>
+    <p class="example">
+      "The apology is elaborate facework: it repairs the speaker's positive face while sparing the listener the embarrassment of an open accusation."
+      <span class="source">— politeness theory, interaction and self-image</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Facework makes courtesy analysable. When a character hedges, apologises or softens a blow, name the face being protected — it converts "they are being polite" into a claim about the relationship being negotiated in the dialogue.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> facework · positive face · negative face · face-saving strategies · manage face</p>
+  </div>
+
+  <!-- Word 10: face-threatening act -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">face-threatening act</span>
+      <span class="ipa">/ˈfeɪs ˌθretnɪŋ ækt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">An utterance that damages another's public self-image — a criticism, command, refusal or unwelcome disclosure — and so requires repair or mitigation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a face-threatening act" · "mitigate a face-threatening act" · "face-threatening acts in dialogue"
+    </div>
+    <p class="example">
+      "The refusal is a face-threatening act, softened by a compliment first — the speaker cushions the blow precisely because the relationship matters."
+      <span class="source">— politeness theory, conflict in dialogue</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> When a character criticises or commands another, trace the mitigation around it. The presence or absence of softeners tells you how much the relationship is valued — a structural fact you can quote and analyse.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a face-threatening act · mitigate a face-threatening act · face-threatening acts in dialogue · a direct FTA · repair the face</p>
+  </div>
+
+  <!-- Word 11: cooperative principle -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">cooperative principle</span>
+      <span class="ipa">/kəʊˈɒpərətɪv ˈprɪnsəpəl/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The assumption that participants in a conversation are working together — speaking relevantly, truthfully and clearly — which lets listeners infer more than is literally said.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the cooperative principle" · "flout the cooperative principle" · "conversational cooperation"
+    </div>
+    <p class="example">
+      "The child's reply flouts the cooperative principle — it is pointedly unhelpful — and that breach is what makes the scene comic."
+      <span class="source">— pragmatic analysis, conversation and inference</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The cooperative principle is the background bargain that makes dialogue legible. When a speaker breaks it, ask what the hearer must infer — the gap between the literal line and its meaning is where irony and humour live.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the cooperative principle · the principle of cooperation · flout the cooperative principle · conversational cooperation · assume cooperation</p>
+  </div>
+
+  <!-- Word 12: Gricean maxim -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">Gricean maxim</span>
+      <span class="ipa">/ˈɡriːsiən ˈmæksɪm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">One of the sub-principles of cooperative conversation — quantity, quality, relation and manner — which speakers follow or deliberately flout to generate implied meaning.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "Gricean maxims" · "flout a maxim" · "the maxim of relation"
+    </div>
+    <p class="example">
+      "She answers a question about the weather with a remark about her ex — a flouted maxim of relation that lets the poem say what it will not state."
+      <span class="source">— pragmatic analysis, implicature and flouting</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Day 59 introduced <em>implicature</em>; the Gricean maxims explain how it is produced. Name the maxim being flouted (quantity, quality, relation or manner) and you have a mechanical account of how a text says one thing and means another.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> Gricean maxims · the maxim of relation · flout a maxim · observe the maxims · maxims of conversation</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. phatic ↔ conative ↔ emotive — which pole of the speech act is foregrounded</h4>
+    <p>All three are functions of language named by what they prioritise. <strong>Phatic</strong> foregrounds <em>contact</em> — keeping the channel open ("How are you?"). <strong>Conative</strong> foregrounds the <em>addressee</em> — trying to make the listener respond ("Come here"). <strong>Emotive</strong> foregrounds the <em>speaker</em> — exposing their own state ("Wretched day"). Ask: contact, listener, or speaker? Naming the orientation turns a vague "the language is social / persuasive / emotional" into a precise claim about which pole of the speech situation a text privileges. Jakobson's model also names the referential function (the context — Day 74's "referential" text type), the metalingual function (the code) and the poetic function (the message itself).</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. illocutionary act (Day 23) ↔ perlocutionary act ↔ felicity conditions — the act, the effect, the grounds</h4>
+    <p>An <strong>illocutionary act</strong> (Day 23) is what an utterance performs in being said — promising, ordering, apologising. A <strong>perlocutionary act</strong> is what it achieves in the hearer — persuading, intimidating, comforting. <strong>Felicity conditions</strong> are the conventions that must hold for the illocution to count at all. In short: the act, the uptake, and the grounds on which it works. Confusing the first two collapses a writer's intention into a reader's response — and keeping them apart is exactly what a rigorous "effect on the reader" paragraph requires.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. cooperative principle ↔ Gricean maxim ↔ implicature (Day 59) — the bargain, the rules, the payoff</h4>
+    <p>The <strong>cooperative principle</strong> is the overarching assumption that speakers work together. <strong>Gricean maxims</strong> (quantity, quality, relation, manner) are its specific rules. <strong>Implicature</strong> (Day 59) is the meaning generated when a maxim is flouted. One is the premise, the others the mechanism and the result. Chain them in an essay: "she flouts the maxim of relation, and the implicature is her refusal to discuss the matter" — a complete, examinable account of an unstated meaning.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Function, Trace the Effect</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 77 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> phatic function · conative function · emotive function · metalingual function · poetic function · indexicality · perlocutionary act · felicity conditions · facework · face-threatening act · cooperative principle · Gricean maxim
+    </div>
+    <ol>
+      <li>"A greeting that opens a channel without conveying news performs a ____________."</li>
+      <li>"An imperative addressed to 'you' turns the poem ____________."</li>
+      <li>"'Wretched', 'glorious', 'stolen' — the diction is ____________."</li>
+      <li>"Asking what 'home' can mean is a ____________."</li>
+      <li>"Alliteration and metre foreground the ____________."</li>
+      <li>"Clipped syntax points to a powerful speaker — ____________ at work."</li>
+      <li>"A compliment that intimidates achieves a ____________."</li>
+      <li>"A promise no one believes fails its ____________."</li>
+      <li>"An elaborate apology that protects self-image is ____________."</li>
+      <li>"A refusal softened by a compliment mitigates a ____________."</li>
+      <li>"Assuming a listener is working with you is the ____________."</li>
+      <li>"Answering a weather question with a personal remark flouts a ____________."</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini analysis paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence analysing how a passage uses language on its listener, using <strong>at least three</strong> Day 77 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The opening greeting is purely <em>[phatic]</em>, but the final imperative turns <em>[conative]</em>, enlisting the reader; when the speaker answers the question with a silence, a flouted <em>[Gricean maxim]</em> makes the refusal felt rather than stated."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"'How are you?' used as a social opener." → ____________ (phatic / emotive — which, and why?)</li>
+      <li>"A compliment that leaves the hearer humiliated." → ____________ (illocutionary act / perlocutionary act — which, and why?)</li>
+      <li>"A hedge that softens a criticism so the relationship survives." → ____________ (facework / face-threatening act — which, and why?)</li>
+      <li>"A reply that ignores the question to imply anger." → ____________ (cooperative principle / Gricean maxim — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each pair/set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>phatic</strong> / <strong>conative</strong> / <strong>emotive</strong> — show contact / addressee / speaker.</li>
+      <li><strong>illocutionary</strong> / <strong>perlocutionary</strong> / <strong>felicity conditions</strong> — show the act / the effect / the grounds.</li>
+      <li><strong>cooperative principle</strong> / <strong>Gricean maxim</strong> / <strong>implicature</strong> — show the bargain / the rule / the payoff.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — From "It Means" to "It Does"</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Ask what the line does.</strong> Meaning is only half of reading. "The imperative enlists the reader" says what the utterance performs — and that is an examinable claim about method, not just content.
+    </li>
+    <li>
+      <strong>Separate act from effect.</strong> An illocutionary act and a perlocutionary act are different things. Keep a writer's intention distinct from a reader's response, and your "effect" paragraphs become rigorous.
+    </li>
+    <li>
+      <strong>Name the function.</strong> When language seems to be "just chatting" or "being polite", it is doing a job. Phatic, conative, emotive, metalingual and poetic give you the vocabulary to say precisely which one.
+    </li>
+    <li>
+      <strong>Trace the inference.</strong> A text says one thing and means another because a maxim was flouted. Name the maxim and the implicature — you have shown the machinery, not just guessed the meaning.
+    </li>
+    <li>
+      <strong>Style points to power.</strong> Indexicality and facework turn tone into evidence about relationships. Ask what a linguistic choice reveals about who controls the room and whose face is being protected.
+    </li>
+    <li>
+      <strong>Close the phase.</strong> Today ends Phase 3's new words. From here, every term you have collected becomes material for essays — link a new term to an old one and your analysis gains both precision and range. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 78 (Next): Week 12, Day 5 — Consolidation &amp; Review (0 new words)</strong><br>
+    Tomorrow closes Week 12 by regrouping all 48 Phase 3 final-week terms — text types (Day 74), register and social variation (Day 75), discourse structure and cohesion (Day 76), and today's pragmatics — by function, with distinction pairs to lock the boundaries. No new words: the work is to make the terminology a single, retrievable web. Day 79 then puts it to the test with a guided mini-analysis.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 660 words learned (of ~1,300). Phase 3's technical terminology is complete — next stop is Phase 4, Mastery &amp; Application, where every term becomes controlled, evidence-led essay writing. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 12, Day 77<br>
+  660 words learned so far (+12 today) · 640 to go · Phase 3 closes 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
