@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 78</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Recall Cards (review grid) */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.15s;
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--gold-soft);
+    min-width: 90px;
+    text-align: center;
+    color: transparent;
+    user-select: none;
+  }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.teal {
+    background: linear-gradient(135deg, #2c7a7b 0%, #4fd1c5 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 78 / 112 — Week 12, Day 5 — Technical Terminology: Consolidation &amp; Review</div>
+  <div class="date">Monday, 7 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 12)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">74</div>
+      <div class="dot done">75</div>
+      <div class="dot done">76</div>
+      <div class="dot done">77</div>
+      <div class="dot today">78</div>
+      <div class="dot">79</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 74:</strong></td><td><strong>Text Types &amp; Non-Literary Bodies of Work (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 75:</strong></td><td><strong>Register, Idiolect &amp; Social Variation (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 76:</strong></td><td><strong>Discourse Structure &amp; Cohesion (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 77:</strong></td><td><strong>Pragmatics &amp; the Functions of Language (done)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 78 →</strong></td><td><strong>Technical Terminology Consolidation &amp; Review</strong> — all 48 Week 12 terms regrouped by function + distinction grid</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 79:</strong></td><td>Week 12 Review &amp; Assessment — apply the full technical toolkit to a live passage</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">All Week 12 terms<br>(Days 74–77)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Consolidation day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">est. 40–55 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 12 is the <em>final week of Phase 3</em> — it takes the close-reading vocabulary of earlier weeks and turns it into a rigorous account of how texts are built, how voices vary, how sentences bind, and what language does between people. Four days, four layers of one text: <em>text types and non-literary bodies</em> (Day 74), <em>register, idiolect and social variation</em> (Day 75), <em>discourse structure and cohesion</em> (Day 76), and <em>pragmatics and the functions of language</em> (Day 77). Forty-eight technical terms in four sittings is a lot to hold — so today we do <strong>not</strong> learn anything new. We <strong>regroup</strong> all forty-eight by <em>function</em> (what each term lets you NAME in a text), so the words stop living in four separate lists and start living as one analytical toolkit, ready for Phase 4.
+    <br><br>
+    <strong>Today's flow:</strong> (1) four functional recall grids (48 terms, by job not by day) &rarr; (2) twelve distinction pairs — your Week 12 exam armour &rarr; (3) mixed practice &rarr; (4) Day 79 preview. Notice the bridges worth making now: a <em>text type</em> (Day 74) is the shell a <em>voice</em> (Day 75) inhabits; that voice is threaded into a paragraph by <em>cohesion</em> (Day 76); and the whole exchange is driven by <em>functions and speech acts</em> (Day 77). A top-band Paper 2 essay names a term from each grid in a single paragraph — and the four grids are exactly the four questions every technical analysis must answer: <em>what kind of text, whose voice, what binds it, and what it does</em>.
+  </div>
+
+  <!-- ============ FUNCTIONAL REGROUPING ============ -->
+  <h2><span class="icon">🔁</span> Week 12 Recall — 48 Terms by Function</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    Read each term and <strong>recall its precise shade before looking</strong>. They are ordered by <em>job</em>, not by day — this interleaving is what turns four lists into one toolkit.
+  </p>
+
+  <h3>① Classifying the Text — Types, Purposes &amp; Modes (Day 74 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for what kind of text this is, what it is for, and what channels and surrounding materials shape it.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">recount</div>
+      <div class="rdef"><em>Retells past events in chronological sequence</em>, ordering experience as a story with a beginning, middle and end.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">procedural</div>
+      <div class="rdef"><em>A text whose purpose is to instruct</em> — how something is done in ordered steps (a manual, a recipe, a set of rules).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">argumentation</div>
+      <div class="rdef"><em>Persuasion by advancing claims supported with reasons and evidence</em>; also the craft of constructing such a case.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">transactional</div>
+      <div class="rdef"><em>Language to get something done or convey information</em> — exchange goods, services or facts, not build social bonds.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">interactional</div>
+      <div class="rdef"><em>Language to create and maintain social relationships</em> — greetings, politeness, humour, shared feeling.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">referential</div>
+      <div class="rdef"><em>Language whose primary function is to refer to reality</em> — to describe, name and report, the "neutral" informational use.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">field</div>
+      <div class="rdef"><em>What a text is about and the social activity it engages in</em> — its topic and the domain of experience its vocabulary draws on.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">mode</div>
+      <div class="rdef"><em>The channel or medium of transmission</em> — speech, writing, print, screen — and how that channel shapes the message.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">multimodality</div>
+      <div class="rdef"><em>Two or more modes of meaning-making combined</em> — words, image, sound, colour, layout — so meaning arises from their interaction.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">affordance</div>
+      <div class="rdef"><em>What a medium or object offers its user</em> — the possibilities for action and meaning a form "affords" (a hyperlink, a photograph).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">paratext</div>
+      <div class="rdef"><em>The surrounding materials that frame a text</em> — title, preface, epigraph, footnotes, cover, layout — shaping how it is read.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">epistolary</div>
+      <div class="rdef"><em>Written in the form of letters</em>; a text presenting itself as correspondence, with salutation, date, sign-off, implied recipient.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">② Naming the Voice — Codes, Variation &amp; Community (Day 75 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for who is speaking, which social world they locate themselves in, and how languages and varieties coexist.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">idiolect</div>
+      <div class="rdef"><em>The language variety unique to one individual</em> — the personal fingerprint of word choice, syntax and rhythm.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sociolect</div>
+      <div class="rdef"><em>The variety shared by a social group or class</em> — vocabulary and norms that signal membership and social location.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ethnolect</div>
+      <div class="rdef"><em>A variety associated with an ethnic group</em>, marking identity through distinctive vocabulary, grammar or pronunciation.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">code-mixing</div>
+      <div class="rdef"><em>Blending two languages or varieties within one utterance</em>, embedding one code inside the grammar of another.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">diglossia</div>
+      <div class="rdef"><em>Two varieties serving different social functions</em> — a "high" variety for formal use, a "low" vernacular for everyday speech.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">bilingualism</div>
+      <div class="rdef"><em>The capacity to use two languages</em>, or a community where two coexist — also a text operating in both.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">lingua franca</div>
+      <div class="rdef"><em>A shared language between speakers of different first languages</em> — a common medium enabling exchange across a divide.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">style-shifting</div>
+      <div class="rdef"><em>Fine-grained adjustment of style within one language</em> in response to audience, topic or setting — modulation, not switching.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">accommodation</div>
+      <div class="rdef"><em>Adjusting speech to converge with or diverge from an interlocutor</em> — signalling alignment or distance (Communication Accommodation Theory).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">speech community</div>
+      <div class="rdef"><em>A group sharing norms of language use</em> and evaluative rules about appropriate speech — the social unit a variety follows.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">prestige</div>
+      <div class="rdef"><em>The social value attached to a variety</em> — overt prestige (publicly valued, official) vs. covert prestige (solidarity, authenticity).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">standardisation</div>
+      <div class="rdef"><em>Codifying and promoting one variety as the "correct" official form</em> through schools, publishing and government.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">③ Binding the Text — Reference, Cohesion &amp; Dialogue (Day 76 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for how a text holds together — the ties between words, the shape of information, and the turns of a conversation.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">cataphora</div>
+      <div class="rdef"><em>Reference that points forward</em> — a word resolved by something stated later (the mirror of anaphora, which points back).</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">exophora</div>
+      <div class="rdef"><em>Reference that points outside the text</em> to the shared situation or world, rather than to another word on the page.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">reference chain</div>
+      <div class="rdef"><em>A sequence of referring expressions tracking one entity</em> — pronouns, synonyms, full noun phrases binding clauses into a subject.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">reiteration</div>
+      <div class="rdef"><em>Lexical cohesion by restating a referent</em> — repetition, synonym, superordinate or general word, keeping an idea present.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">substitution</div>
+      <div class="rdef"><em>Replacing a recoverable item with "do", "so" or "one"</em> — distinct from ellipsis, which omits the item entirely.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">pro-form</div>
+      <div class="rdef"><em>A small grammatical word standing in for a longer expression</em> — pronouns, "do", "so", "one", "there".</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">thematic progression</div>
+      <div class="rdef"><em>The point of departure of one clause becomes or leads into the theme of the next</em> — a paragraph reads as a developing thought.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">information structure</div>
+      <div class="rdef"><em>The packaging of information as given or new</em> — the ordering that lets a reader attach each fresh item to something known.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">textuality</div>
+      <div class="rdef"><em>The properties that make language count as a text</em> — cohesion, coherence, intentionality, acceptability, informativity, intertextuality.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ring composition</div>
+      <div class="rdef"><em>The close returns to the image or situation of the opening</em>, enclosing the middle in a circle — the ending completes the beginning.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">adjacency pair</div>
+      <div class="rdef"><em>Two utterances by different speakers that belong together</em> — question/answer, greeting/greeting, accusation/denial.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">turn-taking</div>
+      <div class="rdef"><em>The organisation of who speaks when</em> — allocation, timing and length of turns, and the signals for claiming or yielding the floor.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">④ Language in Use — Functions, Acts &amp; Inference (Day 77 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for what an utterance is for, what it performs, and how we infer beyond the literal — the capstone of Phase 3.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">phatic function</div>
+      <div class="rdef"><em>Language to establish or maintain social contact</em> — "small talk", where the connection matters more than the content.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">conative function</div>
+      <div class="rdef"><em>Language oriented towards the addressee</em>, to elicit a response — commands, appeals, questions and invitations.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">emotive function</div>
+      <div class="rdef"><em>Language focused on the speaker's own inner state</em> — foregrounding attitude, feeling and evaluation over neutral report.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">metalingual function</div>
+      <div class="rdef"><em>Language commenting on language itself</em> — defining, translating, glossing or questioning the code, so the medium becomes the message.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">poetic function</div>
+      <div class="rdef"><em>Language foregrounding the message for its own sake</em> — rhyme, rhythm and pattern direct attention to the form of the sign.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">indexicality</div>
+      <div class="rdef"><em>The capacity of a sign to point to its context of use</em> — indexing speaker, setting or social relationship rather than describing a thing.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">perlocutionary act</div>
+      <div class="rdef"><em>The effect an utterance produces in the listener</em> — persuading, frightening, comforting — distinct from the act performed in speaking.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">felicity conditions</div>
+      <div class="rdef"><em>The background conventions that must hold for a speech act to succeed</em> — appropriate speaker, situation and procedure.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">facework</div>
+      <div class="rdef"><em>The verbal effort spent managing public self-image</em> — one's own "face" and that of others — to keep interaction workable.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">face-threatening act</div>
+      <div class="rdef"><em>An utterance that damages another's public self-image</em> — criticism, command, refusal — requiring repair or mitigation.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">cooperative principle</div>
+      <div class="rdef"><em>The assumption participants are working together</em> — speaking relevantly, truthfully and clearly — letting listeners infer more than is said.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">Gricean maxim</div>
+      <div class="rdef"><em>A sub-principle of cooperative conversation</em> — quantity, quality, relation, manner — followed or flouted to generate implied meaning.</div>
+    </div>
+  </div>
+
+  <div class="review-prompt">
+    <strong>Self-assessment:</strong> The four grids answer four different technical questions. <em>① Classifying the Text</em> = "what kind of text is this, and for what purpose?" <em>② Naming the Voice</em> = "who speaks, in which social world?" <em>③ Binding the Text</em> = "what ties the clauses and turns together?" <em>④ Language in Use</em> = "what does this utterance do, and what is inferred?" A strong HL essay or Paper 2 reaches for at least one term from each grid when framing a technical analysis. Today's job is to make all forty-eight retrievable — not as four lists, but as one web. Notice the bridges: a <em>transactional</em> text (①) is spoken in an <em>idiolect</em> or <em>sociolect</em> (②), bound by a <em>reference chain</em> (③), and driven by a <em>conative function</em> (④) that may perform a <em>face-threatening act</em> — the same machinery seen from four angles.
+  </div>
+
+  <!-- ============ DISTINCTION GRID ============ -->
+  <h2><span class="icon">⚖️</span> The 12 Distinction Pairs (Your Week 12 Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    IB markers reward precise discrimination. These are the pairs most often confused across the four Week 12 grids — know the exact seam between each (three per grid).
+  </p>
+
+  <div class="distinction-box">
+    <h4>① transactional vs. interactional</h4>
+    <p><strong>transactional</strong> — <em>language to get something done</em>; exchange facts, goods or services.<br>
+    <strong>interactional</strong> — <em>language to build relationships</em>; greetings, politeness, shared feeling.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Both are functions of language (①), but transactional aims at an <em>outcome</em> beyond the conversation while interactional aims at the <em>bond itself</em>. An order form is transactional; a chat about the weather is interactional (and <em>phatic</em>, ④). The seam is the goal: the task, or the rapport.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>② field vs. mode</h4>
+    <p><strong>field</strong> — <em>what the text is about</em>; its topic and social domain of experience.<br>
+    <strong>mode</strong> — <em>how it is transmitted</em>; speech, writing, print, screen and the channel's shaping role.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Both are dimensions of register (①), but field is the <em>subject matter</em> while mode is the <em>medium</em>. A legal judgment (field: law) delivered in speech or in print (mode) shifts how it is read. The seam is subject vs. channel — and note a different <em>tenor</em> (Day 68) names the relationship between participants, not this pair.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>③ recount vs. procedural vs. argumentation</h4>
+    <p><strong>recount</strong> — <em>what happened</em>; past events in sequence.<br>
+    <strong>procedural</strong> — <em>what to do</em>; ordered instructions.<br>
+    <strong>argumentation</strong> — <em>what to believe</em>; claims supported by reasons.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three text types (①) sorted by governing purpose: narrate, instruct, persuade. The seam is the only question that matters here — is the text reconstructing the past, directing an action, or building a case? Name the purpose first, and the label follows.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>④ idiolect vs. sociolect vs. ethnolect</h4>
+    <p><strong>idiolect</strong> — <em>one individual's</em> unique linguistic fingerprint.<br>
+    <strong>sociolect</strong> — <em>a social class or group's</em> shared variety.<br>
+    <strong>ethnolect</strong> — <em>an ethnic group's</em> identity-marking variety.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three scales of variation (②): the person, the class, the ethnic community. A novelist gives a character an idiolect (their private rhythm) inside a sociolect (their class's norms), which may carry ethnolectal features (ethnic identity). The seam is the scale of belonging — individual, social, ethnic.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑤ code-mixing vs. style-shifting</h4>
+    <p><strong>code-mixing</strong> — <em>crossing codes</em>; two languages or varieties blended within one utterance.<br>
+    <strong>style-shifting</strong> — <em>modulating one code</em>; fine adjustments of style within a single language.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Both are speaker adjustments (②), but code-mixing moves <em>between systems</em> while style-shifting moves <em>within one</em>. A sentence that embeds a French phrase in English is mixing; the same speaker becoming more formal with a teacher is shifting. The seam is whether the code itself changes. (Compare <em>code-switching</em>, Day 59.)</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑥ diglossia vs. bilingualism — and prestige</h4>
+    <p><strong>diglossia</strong> — <em>two varieties with different social functions</em> (high / low), one language split by domain.<br>
+    <strong>bilingualism</strong> — <em>two languages</em> in use by a speaker or community.<br>
+    <strong>prestige</strong> — <em>the social value</em> attached to a variety, whether overt or covert.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Diglossia and bilingualism (②) both describe "two codes", but diglossia is a <em>functional division of labour</em> while bilingualism is <em>capacity or coexistence</em>; prestige explains <em>why one is valued</em> and, through <em>standardisation</em>, promoted. The seam is structure vs. repertoire vs. value.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑦ cataphora vs. exophora — with anaphora (Day 15)</h4>
+    <p><strong>cataphora</strong> — <em>points forward</em>; resolved by something stated later.<br>
+    <strong>exophora</strong> — <em>points outward</em>; resolved by the shared situation, not the page.<br>
+    <strong>anaphora</strong> — <em>points backward</em>; resolved by something already stated (Day 15).<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three directions of reference (③): forward, outward, backward. "In that moment, she..." (cataphora, she resolved ahead); "Put it there" (exophora, there resolved by the room); "Julia entered. She smiled" (anaphora). The seam is where the referent lives — ahead, outside, or behind the text.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑧ substitution vs. pro-form — with ellipsis (Day 23)</h4>
+    <p><strong>substitution</strong> — <em>replaces</em> a recoverable item with "do", "so" or "one".<br>
+    <strong>pro-form</strong> — <em>the compact word class</em> that does that replacing (pronouns, "do", "so", "one").<br>
+    <strong>ellipsis</strong> — <em>omits</em> the item entirely (Day 23).<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> All three avoid repetition (③), but substitution is the <em>device</em>, pro-form the <em>grammatical item</em> it uses, and ellipsis the <em>absence</em> instead. "I will" after "Who will?" is ellipsis; "I will do" is substitution via the pro-form "do". The seam is replace, word, or omit.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑨ thematic progression vs. information structure</h4>
+    <p><strong>thematic progression</strong> — <em>across clauses</em>; how the theme of one clause leads into the next.<br>
+    <strong>information structure</strong> — <em>within and across clauses</em>; the packaging of given vs. new information.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Both organise a paragraph's flow (③), but thematic progression tracks the <em>chaining of starting points</em> clause to clause, while information structure tracks <em>what is already known and what is fresh</em>. A writer can progress a theme by repeating given information. The seam is the axis: the clause's departure point vs. its given/new packaging.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑩ phatic vs. conative vs. emotive</h4>
+    <p><strong>phatic</strong> — <em>contact</em>; maintains the channel ("How are you?").<br>
+    <strong>conative</strong> — <em>addressee</em>; aims to elicit a response (a command, an appeal).<br>
+    <strong>emotive</strong> — <em>speaker</em>; foregrounds the speaker's feeling and attitude.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three of Jakobson's functions (④), sorted by who or what is foregrounded: the <em>channel</em>, the <em>listener</em>, the <em>speaker</em>. A greeting that opens a poem is phatic; an imperative that enlists the reader is conative; a cry of grief is emotive. The seam is the locus of the function — connection, target, or source.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑪ perlocutionary act vs. felicity conditions — with illocutionary (Day 23)</h4>
+    <p><strong>perlocutionary act</strong> — <em>the effect</em> produced in the listener (persuaded, frightened).<br>
+    <strong>felicity conditions</strong> — <em>the grounds</em> that must hold for the act to succeed.<br>
+    <strong>illocutionary act</strong> — <em>the act performed in speaking</em> (promising, warning — Day 23).<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three points on one speech event (④): what you <em>do</em> in saying it, what must be <em>in place</em> for it to count, and what it <em>does to the hearer</em>. A warning is illocutionary; it succeeds only if conditions are felicitous; it may leave the listener terrified (perlocutionary). The seam is act, validity, or effect.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑫ cooperative principle vs. Gricean maxim — with implicature (Day 59)</h4>
+    <p><strong>cooperative principle</strong> — <em>the bargain</em>; participants assume each other is being relevant, truthful and clear.<br>
+    <strong>Gricean maxim</strong> — <em>the rule</em>; quantity, quality, relation, manner, followed or flouted.<br>
+    <strong>implicature</strong> — <em>the payoff</em>; what is inferred beyond the literal (Day 59).<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> One chain (④): the principle licenses the maxims, and flouting a maxim generates the implicature. When a poet answers a question with an image, they flout the maxim of relation and implicate an attitude. The seam is the level — the overarching assumption, the specific rule, or the inferred meaning it produces.</span></p>
+  </div>
+
+  <!-- ============ PRACTICE EXERCISES ============ -->
+  <h2><span class="icon">✏️</span> Practice Exercises</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Name the Term</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Identify the single best Week 12 term for each extract. Use the functional grids above.</p>
+    <div class="word-bank">
+      <strong>Pool:</strong> recount · procedural · argumentation · transactional · interactional · referential · field · mode · multimodality · affordance · paratext · epistolary · idiolect · sociolect · ethnolect · code-mixing · diglossia · bilingualism · lingua franca · style-shifting · accommodation · speech community · prestige · standardisation · cataphora · exophora · reference chain · reiteration · substitution · pro-form · thematic progression · information structure · textuality · ring composition · adjacency pair · turn-taking · phatic function · conative function · emotive function · metalingual function · poetic function · indexicality · perlocutionary act · felicity conditions · facework · face-threatening act · cooperative principle · Gricean maxim
+    </div>
+    <ol>
+      <li>"A recipe listing the steps in order" — a ____________ text. &rarr; <span class="blank">________</span></li>
+      <li>"The poem ends on the same image it opened with, closing the circle." &rarr; <span class="blank">________</span></li>
+      <li>"His private rhythm and habitual word choice mark him as one unique speaker." &rarr; <span class="blank">________</span></li>
+      <li>"'How are you?' opens the conversation but asks for no real report." &rarr; <span class="blank">________</span></li>
+      <li>"The diglossic community reserves the high variety for formal public use." &rarr; <span class="blank">________</span></li>
+      <li>"'She entered. Her eyes were bright. The room changed.' — each clause picks up the last." &rarr; <span class="blank">________</span></li>
+      <li>"A command calls on the reader to act — language directed at the addressee." &rarr; <span class="blank">________</span></li>
+      <li>"The page combines printed words, photographs and colour to make meaning." &rarr; <span class="blank">________</span></li>
+      <li>"The poet glosses a foreign term inside the line, commenting on the code itself." &rarr; <span class="blank">________</span></li>
+      <li>"'I will' after 'Who will?' drops the repeated verb entirely." &rarr; <span class="blank">________</span></li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 2: Mini Technical-Analysis Paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE analytical paragraph (6–8 sentences) analysing how a text is built and what it does, using <strong>at least three</strong> Week 12 terms drawn from <strong>at least two</strong> different grids, and name the <em>effect</em> on the reader.</p>
+    <div class="usage-box" style="margin-bottom:14px;">
+      <span class="label">Starter</span>
+      "Cast as an [text type: ①] and voiced in a distinct [idiolect/sociolect: ②], the passage binds its images through a [reference chain / thematic progression: ③], while a [conative/emotive function: ④] enlists the reader — so that our response is..."
+    </div>
+    <ol>
+      <li><strong>Your analysis:</strong> (deploy ≥3 terms across ≥2 grids — e.g. epistolary + sociolect + ring composition; or transactional + facework + Gricean maxim)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 3: Right Term for the Scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise term and say why.</p>
+    <ol>
+      <li>A letter-format novel with salutation and sign-off. → ____________ (correspondence as form)</li>
+      <li>A speaker becomes more formal when addressing a teacher. → ____________ (modulation within one code)</li>
+      <li>"Put it there" — resolved by the shared room, not the page. → ____________ (reference outside the text)</li>
+      <li>A poem flouts relevance so the reader infers an attitude. → ____________ (rule broken for implied meaning)</li>
+      <li>A refusal softened to protect the other person's self-image. → ____________ (repairing a threat to face)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 4: Distinguish &amp; Defend</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">In 1–2 sentences each, explain the seam between the pair and give a literary / essay example.</p>
+    <ol>
+      <li><strong>transactional</strong> vs. <strong>interactional</strong> — the outcome, or the rapport?</li>
+      <li><strong>code-mixing</strong> vs. <strong>style-shifting</strong> — crossing codes, or modulating one?</li>
+      <li><strong>cooperative principle</strong> vs. <strong>Gricean maxim</strong> — the bargain, or the rule?</li>
+    </ol>
+  </div>
+
+  <!-- ============ BUILDING YOUR TOOLKIT ============ -->
+  <h2><span class="icon">🎯</span> Building Your Week 12 Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Week 12 completes the technical spine of Phase 3.</strong> Days 74–77 gave you four layers — the kind of text, the voice that inhabits it, the ties that bind it, and what the language does between people. Together with the sound, structure, narration and stylistic vocabulary of earlier Phase 3 weeks, you can now describe a text with genuine technical precision: not just "what it says" but "what form it takes, whose voice it is, how it coheres, and what it performs". This is the analytical vocabulary Phase 4 will put to work.
+    </li>
+    <li>
+      <strong>Classifying the text (Day 74) = declare the frame before you analyse.</strong> Name the <em>text type</em> and its purpose first — <em>recount</em>, <em>procedural</em>, <em>argumentation</em> — then note the <em>field</em> and <em>mode</em>, and whether the page is shaped by <em>multimodality</em>, <em>affordance</em> or <em>paratext</em>. A Paper 1 comparison of two non-literary texts is built from exactly these terms.
+    </li>
+    <li>
+      <strong>Naming the voice (Day 75) = locate the speaker socially.</strong> An <em>idiolect</em> sits inside a <em>sociolect</em>; <em>diglossia</em> and <em>bilingualism</em> describe repertoires; <em>prestige</em> and <em>standardisation</em> explain which variety is valued. When a character's speech carries identity, name the scale — individual, class or ethnic — instead of saying "their style".
+    </li>
+    <li>
+      <strong>Binding the text (Day 76) = show how the sentences hold together.</strong> Instead of "the paragraph flows", name a <em>reference chain</em>, a <em>thematic progression</em>, or a <em>ring composition</em>; in dialogue, point to an <em>adjacency pair</em> or the <em>turn-taking</em>. These terms let you demonstrate cohesion rather than assert it — a habit examiners reward at the top band.
+    </li>
+    <li>
+      <strong>Language in use (Day 77) = turn "the tone is X" into a function.</strong> Say a greeting is <em>phatic</em>, an imperative <em>conative</em>, a lament <em>emotive</em>; say a warning is an <em>illocutionary act</em> whose <em>felicity conditions</em> hold and whose <em>perlocutionary effect</em> is fear. The <em>cooperative principle</em> and <em>Gricean maxims</em> turn "between the lines" into a precise account of <em>implicature</em>.
+    </li>
+    <li>
+      <strong>This is the "lock it in" day — then assess, then advance.</strong> Week 12's building blocks are now complete: text, voice, cohesion, function. Day 79 is the week's <em>assessment day</em> (0 new terms): a flash-recall of all 48 Week 12 terms + a guided mini-analysis of a live passage using the whole technical toolkit, with a self-marking rubric. After that, Phase 4 (Weeks 13–16, Mastery &amp; Application) begins — critical theory, stylistic analysis and argumentative essays. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 79 (Next): Week 12, Day 6 — Technical Terminology: Review &amp; Assessment (0 new words)</strong><br>
+    With Day 78 you complete the Week 12 consolidation. Day 79 is the week's <em>assessment day</em> (0 new terms): a flash-recall of all 48 Week 12 technical terms (self-test grids, no peeking) + a guided mini-analysis of a live passage using the full technical toolkit, with a four-criterion self-marking rubric (Identify / Distinguish / Four-grid balance / Integrate) and a distinction quick-ref. Week 12 then closes — and Phase 3, Technical Terminology, is complete, ready to feed into Phase 4 (Mastery &amp; Application).<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 660 words learned (of ~1,300). Phase 3 — Technical Terminology — now names not only a text's tropes, sounds, genres, narration and stylistic apparatus, but its type and purpose, the voices and codes it carries, the ties that bind it, and what its language performs. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 12, Day 78<br>
+  660 words learned so far (+0 today) · 640 to go · Technical Terminology consolidation 🔀
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
