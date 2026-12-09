@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-subject="start" data-page-node-id="projGallery0001">
+<head data-page-node-id="projGalleryHead">
+<meta charset="utf-8" data-page-node-id="projMeta1">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="projMeta2">
+<title>My Projects — DP Learning</title>
+<link rel="stylesheet" href="assets/css/main.css" data-page-node-id="projCss">
+</head>
+<body data-page-node-id="projBody">
+<div class="proj-hero">
+  <a class="btn" href="index.html" style="font-size:13px">← Back to the dashboard</a>
+  <h1>My Projects</h1>
+  <p>
+    Everything I built that lives outside this study site — the vocabulary station, the AI
+    platform, the 3D worlds, the games, and Kite, the browser. Each card opens the project
+    from the local copy on this Mac, so nothing here is uploaded anywhere.
+  </p>
+  <div class="proj-bar">
+    <input class="proj-search" id="q" type="search" placeholder="Search projects…" autocomplete="off" spellcheck="false">
+    <button class="proj-chip" data-kind="all" aria-pressed="true">All <span id="c-all"></span></button>
+    <button class="proj-chip" data-kind="study" aria-pressed="false">Study</button>
+    <button class="proj-chip" data-kind="ai" aria-pressed="false">AI</button>
+    <button class="proj-chip" data-kind="tool" aria-pressed="false">Tools</button>
+    <button class="proj-chip" data-kind="world" aria-pressed="false">3D &amp; worlds</button>
+    <button class="proj-chip" data-kind="game" aria-pressed="false">Games</button>
+    <button class="proj-chip" data-kind="docs" aria-pressed="false">Docs</button>
+    <button class="proj-chip" data-kind="desktop" aria-pressed="false">Desktop apps</button>
+  </div>
+</div>
+
+<div id="banner" class="proj-banner" hidden>
+  You are on the published site, so the projects themselves are not here — they live on your
+  Mac. Clicking a card copies its <code>file://</code> path; paste it into a new tab. To browse
+  them in place, double-click <strong>Start DP Learning.command</strong> in the project folder
+  and open this page from <code>127.0.0.1:8099</code> instead.
+</div>
+
+<div class="proj-grid" id="grid"></div>
+
+<script>
+const DATA = [{"slug": "china-tourism", "dir": "China Tourism(Personal Project)", "title": "China Tourism — Personal Project", "mb": 43.9, "kind": "study", "entry": "1.0General-information.html", "desc": "The MYP Personal Project site: culture, language, history, food, transport."}, {"slug": "chinese-syllabus", "dir": "chinese-syllabus", "title": "Chinese A SL syllabus", "mb": 7.8, "kind": "study", "entry": "src/index.html", "desc": "Paper structure, text lists and lesson plans. Installable PWA."}, {"slug": "dp-learning-final", "dir": "dp-learning-final", "title": "DP Learning System — source", "mb": 27219.9, "kind": "study", "entry": "", "desc": "This site's own source tree: 807 pages, the question bank, the API."}, {"slug": "eng-learning", "dir": "Eng learning", "title": "English Lit Lab — The World's Wife", "mb": 3.2, "kind": "study", "entry": "", "desc": "Duffy's collection poem by poem: full text, annotated passages, vocabulary and IB-style analysis."}, {"slug": "ib-dp-preparation", "dir": "IB DP Preparation", "title": "IB DP Preparation", "mb": 6376.2, "kind": "study", "entry": "syllabus-coverage-map.html", "desc": "AA HL, Physics and CS resource dumps, with a syllabus coverage map on top."}, {"slug": "vocab-review", "dir": "词汇", "title": "词汇复习站 · Vocabulary Review", "mb": 1.8, "kind": "study", "entry": "", "desc": "Eight word sets, spaced repetition and Anki export."}, {"slug": "ai-platform", "dir": "ai-platform", "title": "AI 平台 · AI Platform", "mb": 1.5, "kind": "ai", "entry": "", "desc": "Local AI workspace: chat, prompt library, model playground."}, {"slug": "art-design", "dir": "art-design", "title": "VecStudio — agent-native vector editor", "mb": 140.6, "kind": "ai", "entry": "", "desc": "Draw on an SVG canvas and drive it from a prompt instead of a toolbar."}, {"slug": "coding-mastery", "dir": "coding-mastery-course", "title": "Coding Mastery — the course", "mb": 53.8, "kind": "docs", "entry": "lesson-plans/decks/index.html", "desc": "54 MB of lesson plans and slides: zero to competition level, eight languages."}, {"slug": "pride-prejudice", "dir": "P&P", "title": "P&P — Pride and Prejudice packs", "mb": 0.6, "kind": "docs", "entry": "", "desc": "Two mini exam packs, Word and PDF, with mark schemes."}, {"slug": "3d-city", "dir": "3D City", "title": "3D City Builder", "mb": 29.9, "kind": "world", "entry": "", "desc": "Browser game — click to play."}, {"slug": "bangkok-3d", "dir": "Bangkok-3D", "title": "BANGKOK 3D — The Whole City, Live", "mb": 1167.7, "kind": "world", "entry": "", "desc": "Browser game — click to play."}, {"slug": "car-racing-2-0", "dir": "car-racing-2.0", "title": "NEON VELOCITY 2.0 — Night City Racer", "mb": 185.7, "kind": "world", "entry": "", "desc": "Browser game — click to play."}, {"slug": "chinese-garden", "dir": "chinese-garden", "title": "古寺莲池 · Temple of the Lotus Pond", "mb": 75.5, "kind": "world", "entry": "", "desc": "An ink-wash 3D garden you can walk through — the Personal Project scene."}, {"slug": "animation", "dir": "animation", "title": "水墨动画集 · Seven Ink Animations", "mb": 133.0, "kind": "world", "entry": "", "desc": "Seven scroll-style ink animations, all CSS and canvas."}, {"slug": "super-hub", "dir": "super-hub", "title": "综合交通枢纽 · 3D 规划模型", "mb": 0.9, "kind": "world", "entry": "", "desc": "Browser game — click to play."}, {"slug": "comsci", "dir": "comsci", "title": "comsci — Flask course app", "mb": 0.0, "kind": "desktop", "entry": "", "desc": "Python/Flask service behind the CS material. Runs on localhost:5000.", "cmd": "cd ~/Downloads/comsci && python3 app.py"}, {"slug": "kite-browser", "dir": "~/Documents/Trae-CN/temp_20261107_04/kite-dist", "title": "Kite — the browser I built", "mb": 290, "kind": "desktop", "entry": "", "desc": "A minimal Electron browser: tabs, reader mode, content blocking, focus mode. Its new-tab page opens this study site.", "cmd": "open -a Kite"}, {"slug": "exam-system", "dir": "exam system", "title": "LearnHub — LMS + exam engine", "mb": 131.5, "kind": "desktop", "entry": "client/index.html", "desc": "Classes, timetables, homework, proctored exams, grading and analytics. Vite client + API.", "cmd": "cd \"/Users/lucas.ma/Downloads/exam system/client\" && npm run dev"}, {"slug": "office-suite", "dir": "build-office-productivity-suite", "title": "Office suite — Next.js + Postgres", "mb": 644.3, "kind": "desktop", "entry": "", "desc": "Docs, sheets and mail in one Next.js app. Needs Postgres and a dev server.", "cmd": "cd ~/Downloads/build-office-productivity-suite && npm run dev"}, {"slug": "preceptor-lite", "dir": "extension", "title": "preceptor-lite — VS Code extension", "mb": 34.0, "kind": "desktop", "entry": "", "desc": "A preceptor extension: reads your editor and answers in the sidebar.", "cmd": "code --install-extension ~/Downloads/extension/preceptor-lite-*.vsix"}, {"slug": "study-system", "dir": "study", "title": "Study — timer + vocabulary", "mb": 36.4, "kind": "desktop", "entry": "", "desc": "Pomodoro timer, vocabulary drill and a holiday study plan, served by its own Node process.", "cmd": "cd ~/Downloads/study && npm start"}, {"slug": "shooting-game", "dir": "shooting game", "title": "5v5 战术团竞 - Tactical Arena", "mb": 0.1, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "glm5-3-agent-team", "dir": "glm5.3-agent-team", "title": "AETHERFALL: Empires of the Shattered Sky", "mb": 96.5, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "0ad-qwen", "dir": "0ad-qwen", "title": "Antiquity — a 0 A.D.-style RTS", "mb": 110.3, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "0ad-game", "dir": "0ad-game", "title": "Antiquity — an open RTS (dev)", "mb": 96.3, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "car-racing-glm5-4", "dir": "car-racing-glm5.4", "title": "APEX DRIFT — 高清赛车", "mb": 70.5, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "glm5-4-slay-the-spire", "dir": "glm5.4-slay-the-spire", "title": "Ashen Spire — A Roguelike Deckbuilder", "mb": 2.9, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "blackreed-manor", "dir": "blackreed-manor", "title": "Blackreed Manor — The Reclusion Engine", "mb": 89.2, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "minecraft", "dir": "minecraft", "title": "Blockcraft — 方块世界", "mb": 14.9, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "an-open-world-shooting-game", "dir": "an open world shooting game", "title": "FRONTLINE ROYALE — Open World Battle Royale", "mb": 18.3, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "openfront-real", "dir": "openfront_real", "title": "FRONTLINE — a territory-conquest RTS", "mb": 46.7, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "moba-ds", "dir": "moba-ds", "title": "JADE THRONE · 九霄争锋", "mb": 678.3, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "build-3d-chess-game", "dir": "build-3d-chess-game", "title": "Kingsgate Arcade — 3D Board Games", "mb": 394.2, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "kuka-t-shooting", "dir": "kuka-t-shooting", "title": "KUKA // NULL SECTOR", "mb": 103.4, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "best-shooting", "dir": "best-shooting", "title": "LASTLINE — Every drop. A new fight.", "mb": 120.7, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "football-stadium", "dir": "FOOTBALL STADIUM", "title": "MEGABOWL", "mb": 5.3, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "car-racing-chatgpt", "dir": "car-racing-chatgpt", "title": "NEON APEX — Night Run", "mb": 0.0, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "car-racing", "dir": "car-racing", "title": "NEON CIRCUIT", "mb": 47.9, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "car-racing-hy", "dir": "car-racing-hy", "title": "NEON CIRCUIT // HYPERDRIVE", "mb": 4.4, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "lobster-kimi", "dir": "lobster-kimi", "title": "RIFTWEAVE — An Astral Deckbuilding Roguelike", "mb": 166.9, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "3d-0ad", "dir": "3d-0ad", "title": "ROMA AETERNA — Ancient Warfare RTS", "mb": 130.2, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "same-prompt-as-claude", "dir": "same-prompt-as-claude", "title": "SECTOR 07 // Field Simulation", "mb": 203.6, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "backrooms", "dir": "backrooms", "title": "THE ANTECHAMBER", "mb": 3749.8, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "slay-the-spire", "dir": "slay-the-spire", "title": "VEILBOUND — Weave your fate", "mb": 38.7, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "civilization-game", "dir": "civilization-game", "title": "ÆON — Chronicles of the Dawn", "mb": 0.4, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "micro-devour-1784961216847", "dir": "micro_devour—1784961216847", "title": "微噬 Micro Devour", "mb": 217.5, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "parkour", "dir": "parkour", "title": "熊大快跑 · 第一视角跑酷", "mb": 1.8, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "world-game", "dir": "World game", "title": "荒野远征 · Wild Odyssey", "mb": 67.0, "kind": "game", "entry": "", "desc": "Browser game — click to play."}, {"slug": "game-card", "dir": "game card", "title": "铁誓 · IRON OATH", "mb": 19.6, "kind": "game", "entry": "", "desc": "Browser game — click to play."}];
+const LABEL = {
+  study:'Study', ai:'AI', tool:'Tool', world:'3D', game:'Game',
+  docs:'Docs', desktop:'Desktop'
+};
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const HOME = '/Users/lucas.ma/Downloads/';
+
+function baseFor(it){
+  if(it.kind === 'desktop') return null;
+  return 'apps/' + it.slug + '/' + (it.entry || '');
+}
+
+function fileFor(it){
+  return 'file://' + encodeURI(HOME + it.dir + '/' + (it.entry || ''));
+}
+
+function open(it){
+  if(it.kind === 'desktop'){
+    const cmd = it.cmd || ('open -a "' + it.title + '"');
+    navigator.clipboard?.writeText(cmd).catch(()=>{});
+    toast('Copied: ' + cmd);
+    return;
+  }
+  // On the deployed site the /apps/ symlinks do not exist, so hand over a
+  // file:// path instead of opening a 404. Same machine, same project.
+  if(!LOCAL){
+    const p = fileFor(it);
+    navigator.clipboard?.writeText(p).catch(()=>{});
+    toast('Copied the local path — paste it into a new tab. ' + p);
+    return;
+  }
+  window.open(baseFor(it), '_blank', 'noopener');
+}
+
+function toast(msg){
+  let t = document.getElementById('proj-toast');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'proj-toast';
+    t.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);'+
+      'background:#151923;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;'+
+      'z-index:99;box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:90vw;text-align:center';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._h);
+  t._h = setTimeout(()=>{ t.style.opacity = '0'; }, 2400);
+}
+
+let active = 'all';
+
+function render(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const items = DATA.filter(it=>{
+    if(active !== 'all' && it.kind !== active) return false;
+    if(!q) return true;
+    return (it.title + ' ' + (it.desc||'') + ' ' + it.dir).toLowerCase().includes(q);
+  }).sort((a,b)=> (a.kind==='game') - (b.kind==='game') || a.title.localeCompare(b.title));
+
+  if(!items.length){
+    grid.innerHTML = '<p class="proj-empty">Nothing matches that.</p>';
+    return;
+  }
+
+  for(const it of items){
+    const card = document.createElement('button');
+    card.className = 'proj-card';
+    card.type = 'button';
+    card.onclick = ()=> open(it);
+
+    const top = document.createElement('div');
+    top.className = 'proj-card__top';
+    const badge = document.createElement('span');
+    badge.className = 'proj-badge proj-badge--' + it.kind;
+    badge.textContent = LABEL[it.kind] || it.kind;
+    top.appendChild(badge);
+
+    const name = document.createElement('div');
+    name.className = 'proj-name';
+    name.textContent = it.title;
+
+    const desc = document.createElement('div');
+    desc.className = 'proj-desc';
+    desc.textContent = it.desc || it.dir;
+
+    const meta = document.createElement('div');
+    meta.className = 'proj-meta';
+    const openLbl = document.createElement('span');
+    openLbl.className = 'proj-open';
+    openLbl.textContent = it.kind === 'desktop' ? 'Copy command →' : (LOCAL ? 'Open →' : 'Copy path →');
+    // A desktop app has no meaningful web size, and a sub-1 MB folder reads as
+    // "0 MB", so both are left out rather than printed wrong.
+    if(it.kind !== 'desktop' && it.mb >= 1){
+      const size = document.createElement('span');
+      size.textContent = it.mb >= 1024 ? (it.mb/1024).toFixed(1) + ' GB' : it.mb + ' MB';
+      meta.append(size);
+    }
+    const kind = document.createElement('span');
+    kind.textContent = it.kind === 'desktop' ? 'runs on this Mac' : (LOCAL ? 'local' : 'on this Mac');
+    meta.append(kind, openLbl);
+
+    card.append(top, name, desc, meta);
+    grid.appendChild(card);
+  }
+}
+
+document.getElementById('q').addEventListener('input', render);
+document.querySelectorAll('.proj-chip').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    active = btn.dataset.kind;
+    document.querySelectorAll('.proj-chip').forEach(b=>
+      b.setAttribute('aria-pressed', String(b === btn)));
+    render();
+  });
+});
+
+document.getElementById('c-all').textContent = DATA.length;
+document.getElementById('banner').hidden = LOCAL || !DATA.some(d=>d.kind !== 'desktop');
+render();
+</script>
+</body>
+</html>

@@ -11,7 +11,8 @@ const NAV = [
     items: [
       { p: 'index.html', t: 'Dashboard', n: '00' },
       { p: 'study-plan.html', t: 'Study plan & exam technique', n: '01' },
-      { p: 'exam-toolkit.html', t: 'Command terms & calculator skills', n: '02' }
+      { p: 'exam-toolkit.html', t: 'Command terms & calculator skills', n: '02' },
+      { p: 'apps.html', t: 'My projects — everything I built', n: '03' }
     ]
   },
   {

@@ -675,3 +675,71 @@ html[data-theme="dark"] .btn--platform-units:hover { background: #232a45; }
   h2 { break-after: avoid; }
   .callout, .viz, .table-wrap { break-inside: avoid; }
 }
+
+/* ---------- 16. My Projects gallery (apps.html) --------------------------- */
+/* A catalogue of the self-built tools that live outside this repo. Cards are
+   launch buttons, not documents, so they carry a status line and a size. */
+.proj-hero { max-width: 980px; margin: 0 auto; padding: 48px 24px 8px; }
+.proj-hero h1 { font-size: 34px; letter-spacing: -.02em; margin: 10px 0 12px; }
+.proj-hero p { color: var(--muted); max-width: 62ch; margin: 0 0 22px; line-height: 1.65; }
+
+.proj-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 22px; }
+.proj-chip {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+  border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.proj-chip:hover { border-color: var(--border-strong); }
+.proj-chip[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+}
+.proj-search {
+  flex: 1 1 220px; min-width: 200px; padding: 8px 12px; font: inherit; font-size: 13.5px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text);
+}
+.proj-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.proj-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 14px; max-width: 1180px; margin: 0 auto; padding: 0 24px 40px;
+}
+.proj-card {
+  display: flex; flex-direction: column; gap: 8px; text-align: left;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 16px 14px; box-shadow: var(--shadow-sm);
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  cursor: pointer; font: inherit; color: inherit; text-decoration: none;
+}
+.proj-card:hover {
+  transform: translateY(-2px); border-color: var(--border-strong);
+  box-shadow: 0 6px 22px rgba(16,24,40,.09); text-decoration: none;
+}
+.proj-card__top { display: flex; align-items: center; gap: 9px; }
+.proj-badge {
+  font-size: 10px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700;
+  padding: 3px 7px; border-radius: 5px; white-space: nowrap;
+}
+.proj-badge--study { background: var(--accent-soft); color: var(--accent); }
+.proj-badge--ai    { background: var(--purple-soft); color: var(--purple); }
+.proj-badge--tool  { background: var(--teal-soft);   color: var(--teal); }
+.proj-badge--world { background: var(--amber-soft);  color: var(--amber); }
+.proj-badge--game  { background: var(--rose-soft);   color: var(--rose); }
+.proj-badge--docs  { background: var(--green-soft);  color: var(--green); }
+.proj-badge--desktop { background: var(--surface-3); color: var(--muted); }
+
+.proj-name { font-size: 15px; font-weight: 650; letter-spacing: -.01em; line-height: 1.35; }
+.proj-desc { font-size: 12.8px; color: var(--muted); line-height: 1.5; flex: 1; }
+.proj-meta {
+  display: flex; gap: 10px; align-items: center; font-size: 11.5px; color: var(--faint);
+  border-top: 1px solid var(--border); padding-top: 9px; margin-top: 2px;
+}
+.proj-meta > span { white-space: nowrap; }
+.proj-open { margin-left: auto; color: var(--accent); font-weight: 600; }
+.proj-empty { text-align: center; color: var(--muted); padding: 60px 20px; grid-column: 1 / -1; }
+
+.proj-banner {
+  max-width: 1180px; margin: 0 auto 18px; padding: 12px 16px; border-radius: 11px;
+  background: var(--amber-soft); border: 1px solid #f0dcb4; color: var(--amber);
+  font-size: 13px; line-height: 1.55;
+}
+.proj-banner a { color: var(--amber); font-weight: 600; }
