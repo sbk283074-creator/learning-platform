@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 80 / 112 — Mastery & Application: Critical Theory — The Politics of Reading</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 80 / 112 — Week 13, Day 1 — Mastery &amp; Application: Critical Theory — The Politics of Reading</div>
+  <div class="date">Thursday, 10 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 13)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot today">80</div>
+      <div class="dot">81</div>
+      <div class="dot">82</div>
+      <div class="dot">83</div>
+      <div class="dot">84</div>
+      <div class="dot">85</div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      <strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> begins today (Weeks 13–16). The vocabulary stops being a catalogue and becomes a critical instrument: you will now deploy the full toolkit in advanced theory, stylistic analysis and argumentative writing. The six-day rhythm stays the same — four teaching days, then consolidation (Day 84) and assessment (Day 85).
+    </p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 80:</strong></td><td><strong>Week 13, Day 1 — Critical Theory: The Politics of Reading (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 81:</strong></td><td>Week 13, Day 2 — Phase 4 continues (reasoned default: advanced stylistic &amp; linguistic analysis)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 82:</strong></td><td>Week 13, Day 3 — Phase 4 continues (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 83:</strong></td><td>Week 13, Day 4 — Phase 4 continues (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 84:</strong></td><td>Week 13, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 85:</strong></td><td>Week 13, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 65 spaced review<br>(Cognitive &amp; Philosophical — epistemology, subjectivity, binary opposition, constructivism…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Critical Theory — The Politics of Reading</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Welcome to Phase 4:</strong> For twelve weeks you have built the toolkit — analysis verbs (Phase 1), descriptive precision (Phase 2) and technical terminology (Phase 3). From today the question changes from <em>what does this term mean?</em> to <em>what can this term do in an argument?</em> Critical theory is the first instrument you will sharpen. It gives you the vocabulary to name the politics of a text: whose voice is centred, who controls the gate, which stories are allowed to count, and how a reader is positioned before the first line is read. Today's twelve terms form a deeper tier above the first critical lexicon you met on Day 24 and the critical schools of Day 64 — built for top-band Paper 2 commentary and for the conceptual confidence that Paper 1 comparison rewards.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 65 spaced review — the twelve cognitive and philosophical terms that are the <em>foundation</em> this theory stands on &rarr; (2) twelve new critical-theory terms in three clusters (canons &amp; power; the positioned reader; identity &amp; representation) &rarr; (3) three distinction boxes &rarr; (4) practice. The Day 65 review is deliberate: you cannot name a <em>metanarrative</em> without <em>epistemology</em>, or <em>performativity</em> without <em>constructivism</em> and <em>essentialism</em>. The review lands on the exact 15-day Ebbinghaus interval.
+  </div>
+
+  <!-- ============ DAY 65 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 65 Spaced Review — 12 Cognitive &amp; Philosophical Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>cognitive and philosophical vocabulary</em> from Day 65 (Week 10, Day 4). Read each, <strong>recall its precise function before looking</strong>, then check. These are the load-bearing concepts underneath today's theory: epistemology asks how we can know a text at all; subjectivity and intersubjectivity describe the positions a reading moves between; binary opposition and essentialism are the structures critical theory dismantles; constructivism and performativity are what it puts in their place. Keep one in view today: <em>constructivism</em> — if identity is made, it can be remade, which is the engine of everything that follows.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">epistemology</div>
+      <div class="rdef"><em>The branch of philosophy concerned with knowledge — how we know, what counts as justified belief, and with what certainty.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">ontology</div>
+      <div class="rdef"><em>The branch of philosophy concerned with being and existence — what kinds of things there are and what it means for them to be.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">phenomenology</div>
+      <div class="rdef"><em>The study of lived experience and consciousness — how things appear to a subject from the first-person point of view.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">subjectivity</div>
+      <div class="rdef"><em>The quality of being a subject rather than an object: the inner, situated perspective from which a person experiences and judges the world.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">intersubjectivity</div>
+      <div class="rdef"><em>The shared, negotiated sphere of meaning between subjects — understanding and reality constituted between people rather than in a single mind.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">intentionality</div>
+      <div class="rdef"><em>The 'aboutness' or directedness of consciousness — the way an act of mind points toward an object, a meaning or an other.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">aporia</div>
+      <div class="rdef"><em>An irreducible contradiction or impasse in a text or argument — a point where meaning folds back on itself and cannot be finally resolved.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">sublime</div>
+      <div class="rdef"><em>An experience of overwhelming magnitude or power that exceeds comprehension, mixing terror with exaltation (Burke, Kant).</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">liminality</div>
+      <div class="rdef"><em>The state of being 'on the threshold' — a transitional, in-between condition in which normal identities and rules are suspended.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">binary opposition</div>
+      <div class="rdef"><em>A pair of opposed terms structured as a hierarchy (e.g. civilised/savage, male/female) — the target of much post-structuralist critique.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">essentialism</div>
+      <div class="rdef"><em>The belief that things have a fixed, innate essence or nature — what a thing 'really is' prior to culture or context.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">constructivism</div>
+      <div class="rdef"><em>The view that identities, meanings and even realities are socially, linguistically and historically constructed rather than given, and so are open to change.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which four name the branches or stances of knowing (epistemology, ontology, phenomenology, constructivism)? Which three name the thinking subject (subjectivity, intersubjectivity, intentionality)? Which five name the concepts theory works on (aporia, sublime, liminality, binary opposition, essentialism)? As you meet today's terms, notice the scaffolding: <em>binary opposition</em> and <em>essentialism</em> are what <em>Orientalism</em> and <em>performativity</em> push against; <em>constructivism</em> is what they build toward.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Critical-Theory Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "CRITICAL THEORY: THE POLITICS OF READING"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of power, position and representation.</strong> Twelve terms in three clusters: <em>canons, power and counter-discourse</em> (marginalisation, gatekeeping, counter-narrative, metanarrative), <em>the positioned reader</em> (positionality, reflexivity, resistant reading, interpellation), and <em>identity and representation</em> (performativity, alterity, Orientalism, mimicry). These deepen the first critical lexicon of Day 24 and the schools of Day 64. This is the opening set of Phase 4 — where every term becomes a controlled critical move in an essay.
+  </p>
+
+  <!-- Word 1 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">marginalisation</span>
+      <span class="ipa">/ˌmɑːdʒɪnəlaɪˈzeɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The process of pushing a person, group, voice or text to the margins of a society, canon or narrative, so that it is treated as peripheral rather than central.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the marginalisation of X" · "social / cultural marginalisation" · "render marginal"
+    </div>
+    <p class="example">
+      "In placing the landlady at the window and the lodger on the stairs, the poem marginalises the poorer figure even as the whole scene depends on that figure's labour."
+      <span class="source">— critical reading, canon & power</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> In Paper 2, ask who the text centres and who it pushes out. Naming marginalisation turns a plot observation into a claim about ideology. Builds on Day 24's <em>othering</em> and Day 63's <em>canon</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> social marginalisation · cultural marginalisation · the marginalised · marginalise a voice · push to the margins</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">gatekeeping</span>
+      <span class="ipa">/ˈɡeɪtkiːpɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The control exercised over who is admitted to a profession, canon, institution or conversation — the practices by which insiders decide whose voice is allowed to count.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "gatekeeping" · "act as a gatekeeper" · "gatekeeping mechanisms"
+    </div>
+    <p class="example">
+      "The magazine's editorial gatekeeping admits polished, canonical voices, while the raw letters from the estate are dismissed as unworthy of print."
+      <span class="source">— canon formation, institutional power</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Link to Day 63's <em>canonisation</em> and Day 26's jargon-as-gatekeeping. Gatekeeping names the mechanism behind marginalisation: a voice is not simply absent — someone controls the gate.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> editorial gatekeeping · cultural gatekeeping · act as gatekeeper · gatekeeping mechanisms · control access</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">counter-narrative</span>
+      <span class="ipa">/ˈkaʊntə ˌnærətɪv/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A story told from a marginalised or oppositional standpoint that contests the dominant version of events and restores agency to those a master narrative silences.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a counter-narrative to X" · "offer / construct a counter-narrative" · "counter-narrative strategies"
+    </div>
+    <p class="example">
+      "Where the official record gives a riot, the ballad offers a counter-narrative: the same evening retold as a community defending its homes."
+      <span class="source">— narrative, resistance & revision</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A top-band Paper 2 move is to show a text constructing a counter-narrative against the dominant account. Pair with <em>metanarrative</em> (word 9): a counter-narrative is the local answer to a grand story.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a counter-narrative to · offer a counter-narrative · dominant narrative · contest the master narrative · restore agency</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">metanarrative</span>
+      <span class="ipa">/ˈmetə ˌnærətɪv/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A grand, totalising story that claims to explain history or knowledge as one progressive whole (e.g. 'civilisation', 'progress', 'the American Dream') — what Lyotard called a master narrative.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the metanarrative of X" · "a grand / master metanarrative" · "scepticism toward metanarratives"
+    </div>
+    <p class="example">
+      "The speaker's confidence in 'manifest destiny' is exposed as a metanarrative: a total story that legitimises conquest by renaming it progress."
+      <span class="source">— postmodernism, master narratives (Lyotard)</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Postmodern and postcolonial texts often unsettle metanarratives. When a poem undercuts a tidy account of history, name the metanarrative it refuses, then pair it with the counter-narrative it offers.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the metanarrative of progress · a grand metanarrative · master narrative · totalising narrative · scepticism toward metanarratives</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">positionality</span>
+      <span class="ipa">/pəˌzɪʃəˈnæləti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The social and historical position a speaker or reader occupies — class, gender, race, culture and era — understood as shaping what that person can see and say.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the positionality of X" · "the reader's positionality" · "situated / positioned"
+    </div>
+    <p class="example">
+      "The poet's positionality as a colonial officer's daughter limits the sympathy of the speaker, even as the lyric struggles to transcend it."
+      <span class="source">— critical reading, situated knowledge</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Use positionality to replace vague 'bias': it is not an error but a structured standpoint. Connect it to Day 65's <em>subjectivity</em> and Day 63's <em>implied reader</em> — every voice speaks from somewhere.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> social positionality · the poet's positionality · reader positionality · situated knowledge · standpoint epistemology</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">reflexivity</span>
+      <span class="ipa">/rɪˌfleksˈɪvəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The quality of a text (or reader) that turns back on itself, examining its own assumptions and the act of representation rather than naively presenting reality.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "reflexivity" · "a reflexive / self-reflexive text" · "reflexive awareness"
+    </div>
+    <p class="example">
+      "The novel is reflexive: it interrupts its own plot to ask whether a story about the slums can ever be told by an outsider at all."
+      <span class="source">— metafiction, self-aware narration</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Reflexivity is the critical lens turned on the act of writing — distinct from Day 62's <em>metafiction</em> (the device) as the broader epistemological stance. Link to Day 65's <em>epistemology</em>: how can we know what a text claims?
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> textual reflexivity · self-reflexive narration · reflexive awareness · the reflexive turn · turn back on itself</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">resistant reading</span>
+      <span class="ipa">/rɪˈzɪstənt ˈriːdɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A mode of reading that deliberately refuses the interpretation a text invites, exposing its contradictions, exclusions or ideological work instead of accepting its preferred meaning.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a resistant reading of X" · "read against the grain" · "resistant / oppositional reader"
+    </div>
+    <p class="example">
+      "A resistant reading of the advert sees not empowerment but a new constraint: the 'choice' it celebrates is the choice to consume."
+      <span class="source">— reader-response, oppositional reading (Hall)</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> You can perform a resistant reading in an essay: accept the text's surface, then show what it must suppress. Builds on Day 63's <em>reader-response</em> and Day 70's <em>implied audience</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a resistant reading of · read against the grain · an oppositional reading · preferred meaning · negotiate meaning</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">interpellation</span>
+      <span class="ipa">/ˌɪntəpəˈleɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Althusser's term for the way ideology 'hails' an individual, recruiting them into a subject position — the text addresses the reader as a particular kind of person, and the reader answers by taking up that role.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "interpellation" · "ideological interpellation" · "interpellate the reader / subject"
+    </div>
+    <p class="example">
+      "The slogan interpellates us as consumers and patriots at once — 'buy British' hails the reader into an identity that the poem then quietly undermines."
+      <span class="source">— ideology, subject formation (Althusser)</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Interpellation is how ideology recruits, not merely persuades. When a text says 'we' or 'you', ask what subject it is hailing into being. Tie to Day 77's <em>conative function</em> and Day 70's <em>addressivity</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> ideological interpellation · interpellate the reader · hail the subject · subject formation · the call of ideology</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">performativity</span>
+      <span class="ipa">/ˌpɜːfəˈtɪvəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The idea (Butler, after Austin) that identity is not a fixed essence but is produced by the repeated performance of acts and signs — gender and selfhood are 'done' rather than simply 'being'.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "performativity" · "gender performativity" · "the performative production of identity"
+    </div>
+    <p class="example">
+      "The duchess's poise is not a nature but a performativity: a script of glances and silences she cites until it seems innate."
+      <span class="source">— gender theory, identity as performance (Butler)</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Distinguish from Day 23's <em>illocutionary act</em> (the utterance performs an act) and Day 64's <em>queer theory</em> (the lens). Performativity is the ongoing making of a subject by repetition. Link to Day 65's <em>constructivism</em> and <em>essentialism</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> gender performativity · the performativity of identity · citational practice · performative production · subversive repetition</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">alterity</span>
+      <span class="ipa">/ɔːlˈterəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The state of being 'other' — the radical difference of the other person or culture from the self, invoked in ethics and postcolonial theory as a claim the dominant culture cannot absorb.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "alterity" · "the alterity of the other" · "an encounter with alterity"
+    </div>
+    <p class="example">
+      "The traveller's account keeps the village at a distance, preserving its alterity as exotic spectacle rather than letting it speak for itself."
+      <span class="source">— ethics, postcolonial theory (Levinas, Said)</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Alterity is the philosophical name for otherness — the irreducible difference that Day 24's <em>othering</em> actively produces. Use it when a text both depends on and refuses the Other.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the alterity of the other · an ethical encounter with alterity · radical alterity · preserve alterity · the wholly other</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">Orientalism</span>
+      <span class="ipa">/ˌɔːriənˈtælɪzəm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Said's term for the Western system of representations that constructs 'the East' as exotic, backward and essentially different — a discourse that justifies domination by inventing the object it claims to describe.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "Orientalism" · "an Orientalist representation" · "Orientalist discourse / stereotypes"
+    </div>
+    <p class="example">
+      "Its harem scenes are pure Orientalism: the East is staged as sensual and despotic, a mirror in which Western superiority can flatter itself."
+      <span class="source">— postcolonial theory (Said), representation</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Orientalism is a <em>discourse</em> (see Day 24), not just a stereotype. In Paper 2, name it when a text exoticises, then show how the framing serves power. Connect to <em>alterity</em> (word 10) and <em>mimicry</em> (word 12).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> Orientalist discourse · an Orientalist representation · Orientalist stereotypes · the Oriental other · imaginative geography</p>
+  </div>
+
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">mimicry</span>
+      <span class="ipa">/ˈmɪmɪkri/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Bhabha's term for the colonised subject's imitation of the coloniser's speech, dress and manners — an ambivalent copy that is 'almost the same, but not quite', unsettling the authority it appears to adopt.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "mimicry" · "colonial mimicry" · "mimicry and ambivalence"
+    </div>
+    <p class="example">
+      "The clerk's flawless borrowed English is mimicry — almost the same as the officer's, but not quite, and that small slippage mocks the authority it copies."
+      <span class="source">— postcolonial theory (Bhabha), ambivalence</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Mimicry is not simple imitation: it is ambivalent and subtly subversive. Link to Day 24's <em>hybridity</em> and <em>performativity</em> (word 9) — the copy reveals that the 'original' was itself a performance.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> colonial mimicry · mimicry and ambivalence · almost the same but not quite · the mimic man · mimicry as resistance</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. marginalisation ↔ gatekeeping ↔ counter-narrative — the condition, the mechanism, the answer</h4>
+    <p><strong>Marginalisation</strong> is the <em>condition</em>: a voice is at the edge. <strong>Gatekeeping</strong> is the <em>mechanism</em>: someone at the centre controls who crosses the threshold. <strong>Counter-narrative</strong> is the <em>answer</em>: the marginalised voice tells the events back differently. Chain them in a paragraph: "the magazine's gatekeeping keeps her marginalised, so the ballad answers with a counter-narrative." A vague "she is excluded" becomes a complete account of power, process and resistance.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. positionality ↔ reflexivity ↔ resistant reading — the standpoint, the self-scrutiny, the oppositional act</h4>
+    <p><strong>Positionality</strong> is <em>where you stand</em> — a structured social location, not a personal failing. <strong>Reflexivity</strong> is <em>looking back at that standing</em> — the text or reader examining its own act of seeing. <strong>Resistant reading</strong> is <em>what you then do</em> — refusing the meaning the text prefers. Add <strong>interpellation</strong> (word 8) as the complementary force: the text hails you into a position, and a resistant reading declines the hail. Standpoint, self-awareness, refusal, and the call that solicits them — keep the four levels apart and your "reader" paragraphs gain real precision.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. Orientalism ↔ alterity ↔ mimicry — the framing, the difference, the ambivalent copy</h4>
+    <p><strong>Orientalism</strong> is the <em>framing discourse</em>: a Western system that invents an exotic, inferior East. <strong>Alterity</strong> is the <em>difference</em> being framed — the otherness the dominant culture cannot absorb (the philosophical root of Day 24's <em>othering</em>). <strong>Mimicry</strong> is the <em>colonised subject's answer</em>: an ambivalent copy that is "almost the same, but not quite", unsettling the authority it borrows. Fold in <strong>performativity</strong> (word 9): mimicry exposes the coloniser's own identity as a performance too. Framework, condition, response — and the insight that the "original" was never pure.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — Name the Politics, Trace the Power</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 80 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> marginalisation · gatekeeping · counter-narrative · metanarrative · positionality · reflexivity · resistant reading · interpellation · performativity · alterity · Orientalism · mimicry
+    </div>
+    <ol>
+      <li>"The editorial board's ____________ admits only conventionally trained poets."</li>
+      <li>"The domestic servant is kept at the edge of the stage — her ____________ is spatial as well as social."</li>
+      <li>"The memoir retells the uprising from the workers' side, a ____________ to the official history."</li>
+      <li>"Its faith in 'progress' is a ____________ that the poem's fragmentary form dismantles."</li>
+      <li>"The critic names her own class and education before judging — an act of ____________."</li>
+      <li>"The novel interrupts itself to question whether it can speak for the slum at all: ____________."</li>
+      <li>"Reading the advert against the grain is a ____________."</li>
+      <li>"The slogan 'join us' ____________ the reader as a loyal citizen."</li>
+      <li>"The duchess's calm is not innate but a repeated ____________ of glances and silences."</li>
+      <li>"The village is kept at a distance, its ____________ preserved as exotic spectacle."</li>
+      <li>"Its harem scenes stage the East as sensual and despotic — pure ____________."</li>
+      <li>"His borrowed English is almost the officer's, but not quite — colonial ____________."</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini critical paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence analysing a text's politics using <strong>at least three</strong> Day 80 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The newspaper's <em>[gatekeeping]</em> keeps the estate workers <em>[marginalised]</em>, but the ballad's <em>[counter-narrative]</em> restores their agency — and a <em>[resistant reading]</em> refuses the editor's preferred account."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"A poet acknowledges her class position before judging her subject." → ____________ (positionality / bias — which, and why?)</li>
+      <li>"A text asks whether it can legitimately represent the poor at all." → ____________ (reflexivity / metafiction — which, and why?)</li>
+      <li>"'Buy British' hails the reader as both consumer and patriot." → ____________ (interpellation / conative function — which, and why?)</li>
+      <li>"A clerk's exaggerated borrowed manners subtly mock the officer." → ____________ (mimicry / imitation — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>marginalisation</strong> / <strong>gatekeeping</strong> / <strong>counter-narrative</strong> — show the condition / the mechanism / the answer.</li>
+      <li><strong>positionality</strong> / <strong>reflexivity</strong> / <strong>resistant reading</strong> — show the standpoint / the self-scrutiny / the oppositional act.</li>
+      <li><strong>Orientalism</strong> / <strong>alterity</strong> / <strong>mimicry</strong> — show the framing / the difference / the ambivalent copy.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — From "It Means" to "It Does Power"</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Ask who benefits.</strong> Critical theory turns a style feature into a question about power. Who is centred, who is at the margin, and whose account is treated as neutral? A claim about "the language" becomes a claim about ideology.
+    </li>
+    <li>
+      <strong>Name the level.</strong> Is the text hailing a subject (interpellation), constructing a standpoint (positionality), or refusing a preferred meaning (resistant reading)? Precision about the <em>level</em> of the operation is what separates a top-band commentary from a paraphrase.
+    </li>
+    <li>
+      <strong>Build on what you already know.</strong> Every term today has roots: marginalisation grows from Day 24's othering, Orientalism from Day 24's discourse, performativity from Day 65's constructivism. Link a new term to an old one and your analysis becomes both precise and deep.
+    </li>
+    <li>
+      <strong>Pair the grand with the local.</strong> A metanarrative is the large story; a counter-narrative is the small, situated refusal. Naming both in one sentence shows you can read a text's relation to history, not just its content.
+    </li>
+    <li>
+      <strong>Treat identity as a process.</strong> With performativity and mimicry, avoid "this is just who she is". Ask what is being repeated, cited, or imperfectly copied — and what that repetition reveals about the "original".
+    </li>
+    <li>
+      <strong>Phase 4 has begun.</strong> From now on, every term you have collected — 672 words and counting — is material for argument, not just recognition. Choose terms for what they let you <em>claim</em>, and attach each claim to an effect and a meaning. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 81 (Next): Week 13, Day 2 — Phase 4 continues (reasoned default)</strong><br>
+    With critical theory now opening the toolkit, the next reasoned-default topic is an advanced tier of <em>stylistic and linguistic analysis</em> — moving from naming devices to explaining how fine-grained linguistic choices produce meaning and effect, building on Day 22's stylistic metalanguage and Day 59's linguistic analysis. The exact Day 81 topic is a reasoned default; correct the sequence if a different ordering was intended.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 672 words learned (of ~1,300). <strong>Phase 4 — Mastery &amp; Application — is now open.</strong> The vocabulary becomes a critical instrument: theory first, then stylistic precision, then the argumentative essay, then final review. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 13, Day 80<br>
+  672 words learned so far (+12 today) · 628 to go · Phase 4 opens 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
