@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 81 / 112 — Mastery & Application: Advanced Stylistic &amp; Linguistic Analysis</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 81 / 112 — Week 13, Day 2 — Mastery &amp; Application: Advanced Stylistic &amp; Linguistic Analysis</div>
+  <div class="date">Friday, 11 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 13)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">80</div>
+      <div class="dot today">81</div>
+      <div class="dot">82</div>
+      <div class="dot">83</div>
+      <div class="dot">84</div>
+      <div class="dot">85</div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      <strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> continues. Yesterday you named the politics of reading; today you sharpen the instrument itself — the grammar and cognition behind fine-grained stylistic choices. The arc of the week: theory (Day 80) &rarr; stylistic &amp; linguistic analysis (Day 81) &rarr; the argumentative essay (Days 82–83) &rarr; consolidation (Day 84) &rarr; assessment (Day 85).
+    </p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 80:</strong></td><td>Week 13, Day 1 — Critical Theory: The Politics of Reading</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 81:</strong></td><td><strong>Advanced Stylistic &amp; Linguistic Analysis (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 82:</strong></td><td>Week 13, Day 3 — Phase 4 continues (reasoned default: argumentative-essay vocabulary)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 83:</strong></td><td>Week 13, Day 4 — Phase 4 continues (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 84:</strong></td><td>Week 13, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 85:</strong></td><td>Week 13, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 51 spaced review<br>(Nouns of Character &amp; Interiority — persona, facade, psyche, disposition, angst…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Advanced Stylistic &amp; Linguistic Analysis</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>From naming to explaining:</strong> in Phase 3 you learned to <em>name</em> the devices — metaphor, deixis, the stylistic and linguistic metalanguage of Days 22 and 59. Today's twelve terms ask a harder, top-band question: <em>why this grammatical choice, and what does it make a reader do?</em> They come in three clusters — <strong>functional grammar</strong> (how a clause distributes meaning), <strong>appraisal</strong> (how a text evaluates and scales), and <strong>cognitive stylistics</strong> (how a reader constructs the scene). This is the vocabulary that turns a lists-of-devices commentary into an account of meaning as it is <em>produced</em>.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 51 spaced review — twelve character/interiority nouns, the <em>objects</em> today's grammar analyses &rarr; (2) twelve new terms in three clusters &rarr; (3) three distinction boxes &rarr; (4) practice. The Day 51 review is deliberate: transitivity and agency are about who acts, and you cannot analyse the agency of a <em>persona</em> or a <em>psyche</em> unless those nouns are fresh. The review lands on the exact 30-day mastery re-lock.
+  </div>
+
+  <!-- ============ DAY 51 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 51 Spaced Review — 12 Nouns of Character &amp; Interiority</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>character and interiority vocabulary</em> from Day 51 (Week 8, Day 2). Read each, <strong>recall its precise function before looking</strong>, then check. These are the nouns that name the inner life a text constructs — and they are exactly what today's grammar of agency and appraisal acts upon. Keep one in view: <em>persona</em> — the constructed speaker whose positionality Day 80 named and whose agency today's transitivity will map.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">persona</div>
+      <div class="rdef"><em>The public face or constructed speaker a writer adopts — a social mask distinct from the private self.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">facade</div>
+      <div class="rdef"><em>A misleading outward appearance that conceals a different, often less comfortable reality behind it.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">veneer</div>
+      <div class="rdef"><em>A thin, superficial layer of something — a surface polish covering what lies beneath.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">psyche</div>
+      <div class="rdef"><em>The mind or soul as the seat of thought and emotion — the inner psychological life of a person.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">disposition</div>
+      <div class="rdef"><em>A person's characteristic tendency of mind or temperament — the usual way they are inclined to feel and act.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">temperament</div>
+      <div class="rdef"><em>The inborn, enduring emotional character of a person — the characteristic quality of their nature.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">resolve</div>
+      <div class="rdef"><em>Firmness of purpose — a fixed determination to act or to hold to a position despite difficulty.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">dichotomy</div>
+      <div class="rdef"><em>A division into two opposed or mutually exclusive parts — a split between two contrasting ideas or impulses.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">tension</div>
+      <div class="rdef"><em>A state of strained opposition or unresolved conflict — the pressure between competing forces or feelings.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">angst</div>
+      <div class="rdef"><em>A deep, diffuse anxiety or dread — an existential unease without a single named object.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">yearning</div>
+      <div class="rdef"><em>A strong, wistful desire for something absent or unattainable — a longing that aches rather than demands.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">introspection</div>
+      <div class="rdef"><em>The act of looking inward — examining one's own thoughts, feelings and motives.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which four name the self presented to others (persona, facade, veneer, disposition)? Which four name the inner life (psyche, temperament, introspection, angst)? Which four name forces and splits (resolve, dichotomy, tension, yearning)? As you meet today's terms, notice the bridge: a <em>persona</em> is maintained by choices of <em>transitivity</em> and <em>appraisal</em>, and a fractured <em>psyche</em> is often built from a <em>conceptual metaphor</em> the reader must reconstruct.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Advanced Stylistic &amp; Linguistic Analysis Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "ADVANCED STYLISTIC &amp; LINGUISTIC ANALYSIS"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of how meaning is made, not merely named.</strong> Twelve terms in three clusters: <em>functional grammar</em> (transitivity, agency, grammatical metaphor, metafunction), <em>appraisal and evaluation</em> (appraisal, engagement, graduation, intensifier), and <em>cognitive stylistics</em> (schema, conceptual metaphor, iconicity, construal). These build directly on Day 23's grammatical toolkit, Day 59's linguistic analysis and Day 63's reader-response vocabulary. This is Phase 4 at its most technical — each term is a controlled explanatory move.
+  </p>
+
+  <!-- Word 1 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">transitivity</span>
+      <span class="ipa">/ˌtrænzɪˈtɪvəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In systemic functional grammar, the system by which a clause represents experience — distributing roles of process, participant and circumstance, and so deciding who does what to whom.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the transitivity of the clause" · "a material / mental / relational process" · "transitivity patterns"
+    </div>
+    <p class="example">
+      "Rendered as 'the council cleared the square', the clause's transitivity makes the council the actor and the residents mere goal — a choice a passive would hide."
+      <span class="source">— functional grammar, the clause as representation</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Transitivity turns "who acts?" into a precise question. In Paper 1, compare how two texts assign the same event to different actors. Builds on Day 23's <em>passive</em> and <em>nominalisation</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> transitivity patterns · a material process · participant roles · assign agency · clause as representation</p>
+  </div>
+
+  <!-- Word 2 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">agency</span>
+      <span class="ipa">/ˈeɪdʒənsi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The capacity to act and to produce an effect, especially as the grammar of a text attributes — or withholds — that capacity from a participant.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "agency" · "the agency of X" · "deny / restore agency" · "an active / passive agent"
+    </div>
+    <p class="example">
+      "The advert grants the consumer agency — 'choose, decide, transform' — while the factory workers appear only as the objects of verbs done to them."
+      <span class="source">— grammar and power, the distribution of acting</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Withdrawing agency (passives, nominalisation) is an ideological choice, not a neutral one. It is the grammatical engine behind Day 80's <em>marginalisation</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> grant agency · deny agency · restore agency · an agentive role · exercise agency · agency and power</p>
+  </div>
+
+  <!-- Word 3 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">grammatical metaphor</span>
+      <span class="ipa">/ɡrəˈmætɪkl ˈmetəfɔː/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The recasting of a meaning in an unexpected grammatical class — typically a process or quality turned into a noun — so that an action becomes a solid, measurable "thing".</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "grammatical metaphor" · "process as noun" · "congruent / incongruent wording" · "nominalise an action"
+    </div>
+    <p class="example">
+      "'The collapse of the market' is a grammatical metaphor: an event is frozen into a noun, and the people who caused it vanish from the sentence."
+      <span class="source">— functional grammar, process recast as thing</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Grammatical metaphor is the umbrella; Day 23's <em>nominalisation</em> is its commonest form. Name it when a text turns doings into abstract things — the move that lets ideology hide agents.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> grammatical metaphor · process as noun · congruent wording · nominalise an action · abstract entity</p>
+  </div>
+
+  <!-- Word 4 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">metafunction</span>
+      <span class="ipa">/ˈmetəˌfʌŋkʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">One of the three simultaneous functions language performs in systemic grammar: ideational (representing experience), interpersonal (enacting relationships) and textual (organising the message).</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the three metafunctions" · "ideational / interpersonal / textual metafunction" · "metafunctional"
+    </div>
+    <p class="example">
+      "The sentence works on all three metafunctions at once: it reports an event, positions the reader as judge, and thematises the victim to open the paragraph."
+      <span class="source">— systemic functional grammar, language at work</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Metafunction is the frame that holds today's other terms: transitivity is ideational, appraisal is interpersonal, information structure (Day 76) is textual. Use it to show a choice works on more than one level.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the three metafunctions · ideational meaning · interpersonal meaning · textual meaning · simultaneous functions</p>
+  </div>
+
+  <!-- Word 5 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">appraisal</span>
+      <span class="ipa">/əˈpreɪzl/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In Martin and White's framework, the interpersonal system by which a text evaluates — the resources of attitude, engagement and graduation through which it aligns a reader to a judgement.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "appraisal" · "appraisal theory / framework" · "appraisal resources" · "evaluative language"
+    </div>
+    <p class="example">
+      "The editorial's appraisal is double-voiced: 'brave' prizes the protest while 'reckless' quietly withdraws the prize."
+      <span class="source">— appraisal theory, evaluation and alignment</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Appraisal is a more precise upgrade of vague "tone" or "stance" (Day 18/32): it asks <em>how</em> a text distributes judgement, not just that it judges.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> appraisal theory · appraisal resources · evaluative language · attitude, engagement, graduation · aligned reader</p>
+  </div>
+
+  <!-- Word 6 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">engagement</span>
+      <span class="ipa">/ɪnˈɡeɪdʒmənt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Within appraisal, the resources a text uses to position itself toward other voices — whether it speaks as a single unchallenged voice or opens dialogic space for alternatives.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "engagement" · "engagement resources" · "monoglossic / heteroglossic" · "dialogic space"
+    </div>
+    <p class="example">
+      "'Critics claim…, yet the evidence suggests…' opens dialogic space: the engagement admits a rival voice, then closes it down."
+      <span class="source">— appraisal theory, positioning other voices</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Engagement is the grammatical counterpart of "who gets quoted". Link it to Day 70's <em>dialogism</em> and Day 77's <em>conative function</em> — every text manages voices.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> engagement resources · dialogic space · monoglossic stance · heteroglossic · position other voices · attribute a claim</p>
+  </div>
+
+  <!-- Word 7 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">graduation</span>
+      <span class="ipa">/ˌɡrædʒuˈeɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Within appraisal, the system that scales evaluation — raising or lowering the force of a feeling, or sharpening and softening the focus of a category.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "graduation" · "force / focus" · "intensify / soften" · "sharpen the focus"
+    </div>
+    <p class="example">
+      "'Deeply, disturbingly familiar' graduates the evaluation upward; the hedge 'almost' later softens it, keeping judgement in play."
+      <span class="source">— appraisal theory, the volume of evaluation</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Graduation is the volume knob of evaluation. Pair it with Day 18's <em>hedge</em> (softening) and today's <em>intensifier</em> (force) to track how a judgement is modulated.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> graduation of force · focus and force · intensify an evaluation · soften a judgement · upscale / downscale</p>
+  </div>
+
+  <!-- Word 8 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">intensifier</span>
+      <span class="ipa">/ɪnˈtensɪfaɪə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A word or phrase — typically an adverb — that increases or decreases the force of another item, grading the strength of an evaluation or claim.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "intensifier" · "an intensifying adverb" · "boost / dampen the force" · "a down-toner"
+    </div>
+    <p class="example">
+      "The single intensifier 'utterly' converts a mild dislike into condemnation; removing it would change the poem's whole ethical temperature."
+      <span class="source">— graduation, force at the word level</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Intensifiers look small but carry heavy evaluative weight — a close-reading staple. Distinguish from Day 18's <em>hedge</em>: a hedge lowers commitment, an intensifier raises force.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an intensifying adverb · boost the force · an amplifying modifier · down-toner · evaluative force</p>
+  </div>
+
+  <!-- Word 9 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">schema</span>
+      <span class="ipa">/ˈskiːmə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A learned, organised framework of prior knowledge and expectation that a reader brings to a text, shaping what is noticed and how it is interpreted.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "schema" · "schemata (plural)" · "activate a schema" · "a generic / cultural schema"
+    </div>
+    <p class="example">
+      "The opening invokes the pastoral schema — 'green and quiet' — so the arriving smoke reads as invasion before a single opinion is stated."
+      <span class="source">— cognitive stylistics, the reader's frame</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Schema explains why the same detail means different things to different readers. Link to Day 63's <em>horizon of expectations</em> and <em>implied reader</em> for the "reader positioned" paragraph.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> activate a schema · a cultural schema · generic expectations · schemata · frame of reference · prior knowledge</p>
+  </div>
+
+  <!-- Word 10 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">conceptual metaphor</span>
+      <span class="ipa">/kənˈsepʃuəl ˈmetəfɔː/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The cognitive mechanism of understanding one domain of experience in terms of another — a systematic mapping (argument is war; life is a journey) realised in many surface expressions.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "conceptual metaphor" · "X is Y" · "a source / target domain" · "a metaphorical mapping"
+    </div>
+    <p class="example">
+      "Beneath the individual images runs one conceptual metaphor — the nation is a body — so the wounds, the fever and the recovery all belong to a single mapping."
+      <span class="source">— cognitive stylistics, mapping across domains</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Distinguish from Day 15's <em>metaphor</em> (the local figure): a conceptual metaphor is the system behind a whole family of images. A top-band move is to name the mapping, then show it governing several details.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a conceptual metaphor · a source domain · a target domain · a metaphorical mapping · X is Y · organise a poem</p>
+  </div>
+
+  <!-- Word 11 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">iconicity</span>
+      <span class="ipa">/ˌaɪkɒˈnɪsəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A relation in which the form of a sign resembles its meaning — the sound or shape of a word mimics the thing it denotes — rather than being arbitrary.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "iconicity" · "iconic / arbitrary sign" · "sound iconicity" · "form mirrors sense"
+    </div>
+    <p class="example">
+      "The harsh plosives in 'crack, crash, crumble' are iconic: the sounds re-enact the breaking they describe."
+      <span class="source">— cognitive stylistics, form mirroring sense</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Iconicity is the principle; Day 25's <em>onomatopoeia</em> is one device that realises it. Use it to argue that sound itself performs meaning — check the <em>fricatives</em> and <em>plosives</em> of Day 56.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> sound iconicity · an iconic sign · form mirrors sense · arbitrary vs iconic · phonetic iconicity · enacts meaning</p>
+  </div>
+
+  <!-- Word 12 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">construal</span>
+      <span class="ipa">/kənˈstruːəl/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The particular way a scene or situation is conceptualised and packaged in language — the vantage point, level of detail and framed perspective a writer chooses.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "construal" · "a construal of events" · "construe X as Y" · "vantage point / perspective"
+    </div>
+    <p class="example">
+      "The same riot is construed as 'unrest' by the paper and as 'resistance' by the pamphlet — two packages of one event, each guiding the reader's sympathy."
+      <span class="source">— cognitive stylistics, the packaging of a scene</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Construal is the bridge between grammar and meaning: combine it with Day 76's <em>information structure</em> and <em>focalisation</em> to show how a writer stages a scene for the reader.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a construal of events · construe X as Y · an alternative construal · vantage point · framing · construal operations</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. transitivity ↔ agency ↔ grammatical metaphor — the clause, the actor, the recasting</h4>
+    <p><strong>Transitivity</strong> is the <em>system</em>: how the clause distributes processes and participants. <strong>Agency</strong> is the <em>role</em> within it: who is made the actor who acts. <strong>Grammatical metaphor</strong> is the <em>recasting</em>: turning a process into a noun so the actor can disappear altogether. Chain them: "the transitivity of 'the clearance' makes an event into a thing, withholding agency from the residents." System, role, transformation — keep the three levels apart and your grammar paragraphs become exact.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. appraisal ↔ engagement ↔ graduation — the evaluation, the voices, the volume</h4>
+    <p><strong>Appraisal</strong> is the <em>umbrella</em>: the whole system of evaluative meaning. <strong>Engagement</strong> is one subsystem: how the text positions itself among other voices (does it admit alternatives?). <strong>Graduation</strong> is another: how it turns the force of a judgement up or down. Add <strong>intensifier</strong> (word 8) as the smallest unit of graduation at the word level. Evaluation, voices, volume — Appraisal is the framework, the other three are what you measure within it.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. schema ↔ conceptual metaphor ↔ construal — the reader's frame, the mapping, the packaging</h4>
+    <p><strong>Schema</strong> lives in the <em>reader</em>: the prior framework brought to the text. <strong>Conceptual metaphor</strong> is a <em>cognitive mapping</em> the text activates — understanding one domain through another (a nation as a body). <strong>Construal</strong> is the <em>packaging choice</em> on the page: the vantage point and detail that stage the scene. Fold in <strong>iconicity</strong> (word 11): when form mirrors sense, sound itself carries the mapping. Reader's expectation, cross-domain structure, writer's staging — three different places where meaning is made.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — From Device to Effect</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 81 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> transitivity · agency · grammatical metaphor · metafunction · appraisal · engagement · graduation · intensifier · schema · conceptual metaphor · iconicity · construal
+    </div>
+    <ol>
+      <li>"Making the council the actor in 'the council cleared the square' is a choice of ____________."</li>
+      <li>"The passive withholds ____________ from the residents, who vanish as actors."</li>
+      <li>"'The collapse' freezes an event into a noun — a ____________ that hides who acted."</li>
+      <li>"Reporting, judging and organising the message are the three ____________ of any clause."</li>
+      <li>"The editorial's ____________ prizes the protest with 'brave' but withdraws it with 'reckless'."</li>
+      <li>"'Critics claim…, yet…' opens dialogic ____________ to a rival voice."</li>
+      <li>"'Deeply, disturbingly familiar' is an upward ____________ of the evaluation."</li>
+      <li>"The single word 'utterly' is an ____________ that converts dislike into condemnation."</li>
+      <li>"The pastoral ____________ makes the arriving smoke read as invasion before any opinion."</li>
+      <li>"'The nation is a body' is a ____________ governing the wounds and the fever."</li>
+      <li>"The harsh plosives of 'crack, crash, crumble' show sound ____________."</li>
+      <li>"The same riot is ____________ as 'unrest' by one paper, 'resistance' by another."</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini stylistic paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence explaining an effect using <strong>at least three</strong> Day 81 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "The clause's <em>[transitivity]</em> makes the officer the actor, withholding <em>[agency]</em> from the crowd; a <em>[grammatical metaphor]</em> then turns the eviction into a thing — 'the clearance' — so that the <em>[appraisal]</em> of 'brave' can land unchallenged."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"'The collapse of the market' turns an event into a noun." → ____________ (grammatical metaphor / conceptual metaphor — which, and why?)</li>
+      <li>"The reader expects a pastoral calm and reads smoke as invasion." → ____________ (schema / construal — which, and why?)</li>
+      <li>"'Critics claim…, yet the evidence suggests…' admits a rival voice." → ____________ (engagement / graduation — which, and why?)</li>
+      <li>"'Crack, crash, crumble' sounds like the breaking it names." → ____________ (iconicity / onomatopoeia — which is the principle, which the device?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>transitivity</strong> / <strong>agency</strong> / <strong>grammatical metaphor</strong> — show the system / the role / the recasting.</li>
+      <li><strong>appraisal</strong> / <strong>engagement</strong> / <strong>graduation</strong> — show the umbrella / the voices / the volume.</li>
+      <li><strong>schema</strong> / <strong>conceptual metaphor</strong> / <strong>construal</strong> — show the reader's frame / the mapping / the packaging.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — From "It Uses Metaphor" to "Here Is How Meaning Is Made"</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Ask a grammatical question.</strong> Instead of "the writer uses imagery", ask "who is the actor in this clause, and what has been turned into a noun?" Grammar is evidence — it lets you point to the exact word that does the work.
+    </li>
+    <li>
+      <strong>Name the level.</strong> Transitivity is the clause system, agency is a role inside it, grammatical metaphor is the recasting. Precision about the <em>level</em> of the operation is the difference between a top-band commentary and a paraphrase.
+    </li>
+    <li>
+      <strong>Use Appraisal as a framework.</strong> When a text judges, don't stop at "tone". Ask: what is appraised (attitude), whose voices are admitted (engagement), and how hard is the judgement pushed (graduation)? Three questions, one system.
+    </li>
+    <li>
+      <strong>Look for the system behind the image.</strong> A single metaphor is a device; a conceptual metaphor is a mapping that organises a whole poem. Find one mapping and show it governing three details — that is an essay-level claim.
+    </li>
+    <li>
+      <strong>Remember the reader.</strong> Schema and construal move the question from the page to the mind. What frame does the text activate, and how does it stage the scene? This is where Paper 1 comparison earns its highest marks.
+    </li>
+    <li>
+      <strong>Chain old and new.</strong> Every term today rests on earlier weeks: transitivity on Day 23's passive, conceptual metaphor on Day 15's metaphor, schema on Day 63's horizon of expectations. A term linked to its roots is a term you can actually deploy. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 82 (Next): Week 13, Day 3 — Phase 4 continues (reasoned default)</strong><br>
+    With the grammar and cognition of meaning now in hand, the next reasoned-default topic is the vocabulary of the <em>argumentative essay</em> — thesis, claim, line of reasoning, concession and rebuttal — turning the whole toolkit into a controlled written argument and building on Day 69's rhetorical appeals and Day 52's theme-and-argument nouns. The exact Day 82 topic is a reasoned default; correct the sequence if a different ordering was intended.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 684 words learned (of ~1,300). <strong>Phase 4 — Mastery &amp; Application — is underway.</strong> The vocabulary is now an instrument: theory (Day 80) &rarr; stylistic &amp; linguistic analysis (Day 81) &rarr; the argumentative essay (Days 82–83), then consolidation and assessment. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 13, Day 81<br>
+  684 words learned so far (+12 today) · 616 to go · Phase 4 underway 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
