@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 82 / 112 — Mastery &amp; Application: The Argumentative Essay — Building a Case</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 82 / 112 — Week 13, Day 3 — Mastery &amp; Application: The Argumentative Essay — Building a Case</div>
+  <div class="date">Tuesday, 15 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 13)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">80</div>
+      <div class="dot done">81</div>
+      <div class="dot today">82</div>
+      <div class="dot">83</div>
+      <div class="dot">84</div>
+      <div class="dot">85</div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      <strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> turns from reading to writing. Day 80 gave you the politics of reading, Day 81 the grammar of meaning; today you build the case itself — the vocabulary of claim, evidence and rebuttal that turns a response into an argument. The arc of the week: theory (Day 80) &rarr; stylistic &amp; linguistic analysis (Day 81) &rarr; the argumentative essay (Days 82–83) &rarr; consolidation (Day 84) &rarr; assessment (Day 85).
+    </p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 80:</strong></td><td>Week 13, Day 1 — Critical Theory: The Politics of Reading</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 81:</strong></td><td>Week 13, Day 2 — Advanced Stylistic &amp; Linguistic Analysis</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 82:</strong></td><td><strong>The Argumentative Essay — Building a Case (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 83:</strong></td><td>Week 13, Day 4 — Phase 4 continues (reasoned default: the comparative &amp; evaluative essay)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 84:</strong></td><td>Week 13, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 85:</strong></td><td>Week 13, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 52 spaced review<br>(Nouns of Theme &amp; Argument — argument, ethos, axiom, trope, conceit…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">The Argumentative Essay — Building a Case</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>From commentary to argument:</strong> for eleven weeks you have learned to read a text closely. Phase 4 asks you to <em>build a position</em> — and that needs its own precision vocabulary. Today's twelve words come in three clusters: <strong>anatomy of a claim</strong> (Toulmin's claim, warrant, backing), <strong>evidence and proof</strong> (substantiate, corroborate, refutation, burden of proof), and <strong>the opposing case</strong> (counterargument, rebuttal, validity, dialectic). They complete the toolkit previewed on Day 81 and turn Day 69's rhetorical appeals and Day 52's nouns of argument into a written case.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 52 spaced review — twelve nouns of theme and argument, the <em>materials</em> an essay argues about &rarr; (2) twelve new terms in three clusters &rarr; (3) three distinction boxes &rarr; (4) practice. The Day 52 review is deliberate: you cannot build an <em>argument</em> unless the noun for the thing you are proving — and the <em>ethos</em> of the voice you are trusting — are fresh. The review lands on the exact 30-day mastery re-lock.
+  </div>
+
+  <!-- ============ DAY 52 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 52 Spaced Review — 12 Nouns of Theme &amp; Argument</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>theme-and-argument vocabulary</em> from Day 52 (Week 8, Day 3). Read each, <strong>recall its precise function before looking</strong>, then check. These are the nouns that name what a text is <em>about</em> and the case it makes — exactly the material today's argumentative essay organises. Keep two in view: <em>argument</em>, the case you will build, and <em>ethos</em>, the credibility your warrant will lean on.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">theme</div>
+      <div class="rdef"><em>The central idea or governing concern a text explores — the abstract subject that recurs beneath its details.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">symbol</div>
+      <div class="rdef"><em>A concrete object, action or image that stands for something beyond itself, carrying a cluster of associated meanings.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">ethos</div>
+      <div class="rdef"><em>The character or credibility a speaker projects — the appeal to trust that makes an audience receptive to a claim.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">axiom</div>
+      <div class="rdef"><em>A self-evident starting principle accepted without proof, from which a chain of reasoning proceeds.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">leitmotif</div>
+      <div class="rdef"><em>A recurring image, phrase or idea that returns across a work, binding its parts and reinforcing a theme.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">emblem</div>
+      <div class="rdef"><em>A symbolic figure or object that represents an idea or identity — a visible badge of an abstract quality.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">trope</div>
+      <div class="rdef"><em>A figurative use of language — any turn of phrase that means something other than its literal sense.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">conceit</div>
+      <div class="rdef"><em>An elaborate, extended comparison that develops an unexpected likeness across several lines or a whole passage.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">sentiment</div>
+      <div class="rdef"><em>A prevailing feeling or attitude expressed in a text — the emotional tendency a passage invites the reader to share.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">refrain</div>
+      <div class="rdef"><em>A repeated line or phrase, especially at intervals, that anchors a poem's structure and returns its central idea.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">preoccupation</div>
+      <div class="rdef"><em>A subject or concern that persistently occupies a writer or a text — a recurring obsession beneath the surface topic.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">argument</div>
+      <div class="rdef"><em>A structured case set out to establish a position — a chain of claims and reasons offered in support of a conclusion.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which four name the <em>organising ideas</em> (theme, preoccupation, sentiment, axiom)? Which four name the <em>devices that carry them</em> (symbol, emblem, trope, conceit)? Which four name the <em>texture and the case</em> (leitmotif, refrain, ethos, argument)? As you meet today's terms, notice the bridge: an <em>argument</em> is built from claims, an <em>axiom</em> is the closest cousin of a warrant, and <em>ethos</em> is what makes a warrant credible to a reader.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Argumentative Essay Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "THE ARGUMENTATIVE ESSAY: BUILDING A CASE"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of a position, not just a response.</strong> Twelve terms in three clusters: the <em>anatomy of a claim</em> (claim, warrant, backing, line of reasoning), <em>evidence and proof</em> (substantiate, corroborate, refutation, burden of proof), and <em>the opposing case</em> (counterargument, rebuttal, validity, dialectic). They build on Day 22's argument verbs, Day 69's rhetorical appeals and Day 80's theory of reading. This is Phase 4 turning everything you know into a controlled written argument.
+  </p>
+
+  <!-- Word 1 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">claim</span>
+      <span class="ipa">/kleɪm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A debatable proposition a writer advances as true and asks the reader to accept — the assertion an argument sets out to establish.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the central claim" · "advance / make a claim" · "a claim that X" · "qualify a claim"
+    </div>
+    <p class="example">
+      "The essay's central claim — that the narrator's silence is complicity, not grief — is one a reader can contest, and that is what makes it an argument."
+      <span class="source">— argument structure, the proposition to be proved</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A claim must be arguable. A fact ("the poem has four stanzas") is not a claim; an interpretation ("the form enacts entrapment") is. Distinguish it from Day 22's <em>thesis</em>: the thesis is the whole essay's claim, a claim is any one asserted step.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> advance a claim · the central claim · a debatable claim · qualify a claim · support a claim · claim and evidence</p>
+  </div>
+
+  <!-- Word 2 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">warrant</span>
+      <span class="ipa">/ˈwɒrənt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In Toulmin's model, the general principle that licenses the move from evidence to claim — the often-unstated assumption that makes the inference hold.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the warrant" · "an implicit / explicit warrant" · "underlying warrant" · "the warrant that connects X to Y"
+    </div>
+    <p class="example">
+      "Moving from 'the letter is never sent' to 'the character is afraid' relies on a warrant: that withholding an act signals fear rather than indifference."
+      <span class="source">— Toulmin model, the licence for an inference</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Naming the warrant is a top-band move: it exposes the assumption your argument rests on. It is the essay-level cousin of Day 52's <em>axiom</em> and the engine behind Day 77's <em>implicature</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an implicit warrant · an underlying warrant · warrant and evidence · the warrant licenses · share a warrant · warrant the inference</p>
+  </div>
+
+  <!-- Word 3 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">backing</span>
+      <span class="ipa">/ˈbækɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">In Toulmin's model, the further support that justifies the warrant itself — the authority, principle or evidence that underwrites the inference from evidence to claim.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "backing" · "the backing for a warrant" · "warrant and backing" · "underwrite a warrant"
+    </div>
+    <p class="example">
+      "The warrant is 'silence signals fear', and its backing is the convention the poem establishes — that this speaker only falls silent when afraid."
+      <span class="source">— Toulmin model, support beneath the warrant</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Exams reward showing the layer beneath your reasoning. If a claim rests on a warrant, ask what <em>backs</em> that warrant — this is where you cite context or a second text.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> backing for a warrant · warrant and backing · underlying support · grounds and backing · underwrite a claim · the warrant's authority</p>
+  </div>
+
+  <!-- Word 4 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">line of reasoning</span>
+      <span class="ipa">/laɪn ɒv ˈriːzənɪŋ/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The connected sequence of claims and supporting moves by which an argument advances from its starting point to its conclusion — the logical path a reader is invited to follow.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a line of reasoning" · "extend a line of reasoning" · "a clear / flawed line of reasoning" · "follow the reasoning"
+    </div>
+    <p class="example">
+      "The argument runs a clean line of reasoning: premise, example, counter-case, refined conclusion — each paragraph earning the next."
+      <span class="source">— argument architecture, the chain from claim to conclusion</span>
+    </div>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Examiners reward a <em>sustained</em> line of reasoning, not a list of points. Use this term to describe how your paragraphs accumulate — and to critique a text whose logic jumps.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a line of reasoning · sustain a line of argument · a chain of claims · logical progression · develop a case · reasoning from premise to conclusion</p>
+  </div>
+
+  <!-- Word 5 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">substantiate</span>
+      <span class="ipa">/səbˈstænʃieɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To support a claim or accusation with evidence or reasons — to make a bare assertion solid enough to stand.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "substantiate a claim" · "substantiate X with Y" · "a substantiated argument" · "fail to substantiate"
+    </div>
+    <p class="example">
+      "The article alleges corruption but substantiates none of it, offering tone where the reader was owed evidence."
+      <span class="source">— evidence and proof, the duty to support a claim</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> This is the verb form of what Day 22's <em>claim</em> demands: a claim without substantiation is only an opinion. Use it to grade how well a text supports what it asserts.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> substantiate a claim · substantiate with evidence · a substantiated allegation · substantiate an argument · fail to substantiate</p>
+  </div>
+
+  <!-- Word 6 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">corroborate</span>
+      <span class="ipa">/kəˈrɒbəreɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To confirm a claim or account by means of independent evidence — to strengthen it with a second, separate source that agrees.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "corroborate a claim" · "corroborating evidence" · "corroborated by X" · "a corroborated account"
+    </div>
+    <p class="example">
+      "The diary's account of the strike is corroborated by the factory ledger, so the two texts together make a case neither could alone."
+      <span class="source">— evidence and proof, independent confirmation</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> In Paper 1 comparison, ask whether a second text <em>corroborates</em> or contradicts the first. The distinction between one source and two that agree is a high-value comparative move.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> corroborating evidence · corroborate an account · independently corroborated · corroborate a witness · be corroborated by</p>
+  </div>
+
+  <!-- Word 7 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">refutation</span>
+      <span class="ipa">/ˌrefjuˈteɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The act or an instance of proving a claim or argument to be false — a reasoned demonstration that an opposing position cannot stand.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a refutation of X" · "offer / mount a refutation" · "a decisive refutation" · "refutation of an objection"
+    </div>
+    <p class="example">
+      "Her closing paragraph is a refutation of the familiar 'grief as weakness' reading: she shows the text rewarding, not punishing, the woman's mourning."
+      <span class="source">— evidence and proof, disproving the counter-case</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A refutation is stronger than a denial: it <em>shows why</em> the other reading fails. Pair it with Day 69's <em>logos</em> and with today's <em>rebuttal</em> to grade an argument's answer to its opponents.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a refutation of · offer a refutation · a decisive refutation · refute an objection · mount a refutation · a reasoned refutation</p>
+  </div>
+
+  <!-- Word 8 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">burden of proof</span>
+      <span class="ipa">/ˌbɜːdn əv ˈpruːf/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The obligation on the party making a claim to supply adequate evidence for it — the responsibility to prove rather than merely assert.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the burden of proof" · "bear / shift the burden of proof" · "on X lies the burden of proof"
+    </div>
+    <p class="example">
+      "The editorial asserts decline but bears no burden of proof; the onus shifts to the reader to supply statistics the writer never gave."
+      <span class="source">— evidence and proof, who must demonstrate</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> This is a sharp analytical question: who owes the evidence? Use it to expose a text that attacks a position without supporting its own — and link to Day 69's <em>appeal to ignorance</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> bear the burden of proof · shift the burden of proof · the onus of proof · meet the burden · the burden lies with · discharge a burden</p>
+  </div>
+
+  <!-- Word 9 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">counterargument</span>
+      <span class="ipa">/ˈkaʊntərˌɑːɡjumənt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">An argument raised against the position being defended — the opposing case a writer anticipates in order to answer it.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a counterargument" · "anticipate / address a counterargument" · "the strongest counterargument" · "raise a counterargument"
+    </div>
+    <p class="example">
+      "She raises the strongest counterargument herself — that the ending is resignation — before showing, through the final verb, that it is resolve."
+      <span class="source">— the opposing case, anticipating objection</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A top-band essay does not ignore the other reading; it <em>stages</em> the strongest counterargument and then answers it. Related to Day 30's <em>concession</em> and Day 22's <em>concede</em> — but here the point is to reply, not just to grant.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> anticipate a counterargument · address a counterargument · raise a counterargument · the strongest counterargument · counterargument and rebuttal · meet an objection</p>
+  </div>
+
+  <!-- Word 10 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">rebuttal</span>
+      <span class="ipa">/rɪˈbʌtl/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The answer made to an opposing argument or objection — the move that seeks to drive the counter-case back.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a rebuttal" · "offer / mount a rebuttal" · "in rebuttal" · "a rebuttal to X"
+    </div>
+    <p class="example">
+      "The speech meets the charge of cowardice with a crisp rebuttal: the same act the paper calls flight, the speaker renames endurance."
+      <span class="source">— the opposing case, answering the objection</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The noun <em>rebuttal</em> builds on Day 22's verb <em>rebut</em>. Sequence them: raise the counterargument (word 9), then the rebuttal, then — if you can prove the opponent wrong — a refutation (word 7).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> offer a rebuttal · mount a rebuttal · in rebuttal · a rebuttal to a claim · counterargument and rebuttal · a pointed rebuttal</p>
+  </div>
+
+  <!-- Word 11 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">validity</span>
+      <span class="ipa">/vəˈlɪdəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The quality of an argument whose reasoning is sound and whose conclusion follows from its premises — logical well-formedness, as distinct from the truth of its claims.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "validity" · "the validity of an argument" · "a valid inference" · "question / undermine the validity"
+    </div>
+    <p class="example">
+      "The inference has validity — the conclusion follows — but one premise is false, so the argument is sound in form and wrong in fact."
+      <span class="source">— the standard of reasoning, form versus truth</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Precision point: an argument can be <em>valid</em> yet rest on a false premise. Separating form from truth lets you criticise a text's logic fairly — link to Day 22's <em>premise</em> and Day 71's fallacies.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the validity of an argument · a valid inference · question the validity · logical validity · valid but unsound · undermine the validity</p>
+  </div>
+
+  <!-- Word 12 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">dialectic</span>
+      <span class="ipa">/ˌdaɪəˈlektɪk/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The disciplined exchange of opposed positions — a reasoning movement in which a thesis meets its antithesis and a refined position emerges from the tension.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "dialectic" · "a dialectic between X and Y" · "dialectical reasoning" · "the dialectic of the essay"
+    </div>
+    <p class="example">
+      "The poem works by dialectic: the speaker's pride meets its contrary in the final line, and the meaning is the tension between them, not either pole."
+      <span class="source">— the opposing case, reasoning through tension</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Dialectic is the whole essay in miniature — and the shape of a good comparative paragraph. Distinguish it from Day 26's <em>dialect</em> (a regional variety of language): same root, entirely different field.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a dialectic between · dialectical reasoning · thesis and antithesis · the dialectic of · work by dialectic · a dialectical movement</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. claim ↔ warrant ↔ backing — what you assert, why it follows, what supports the "why"</h4>
+    <p><strong>Claim</strong> is the <em>proposition</em> you ask the reader to accept. <strong>Warrant</strong> is the <em>principle</em> that lets your evidence reach that claim — the often-unstated licence for the inference. <strong>Backing</strong> is the <em>further support</em> that justifies the warrant itself. Stack them: "the claim is that silence is fear; the warrant is that the speaker falls silent only when afraid; the backing is the convention the poem builds across lines 9–12." Proposition, licence, foundation — keep the three layers apart and your reasoning paragraphs become exact.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. substantiate ↔ corroborate ↔ burden of proof — support, independent support, the duty to support</h4>
+    <p><strong>Substantiate</strong> is to give evidence for a claim — to make an assertion solid. <strong>Corroborate</strong> is narrower and stronger: to confirm it with a <em>second, independent</em> source that agrees. <strong>Burden of proof</strong> is not an act at all but the <em>obligation</em> to do the substantiating in the first place. One text substantiates; two agreeing texts corroborate; the burden of proof decides who must do the work. Add <strong>refutation</strong> (word 7) as the opposite movement — proof that a claim is <em>false</em>, not just unsupported.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. counterargument ↔ rebuttal ↔ refutation — the opposing case, your answer, your proof it fails</h4>
+    <p><strong>Counterargument</strong> is the <em>opposing case</em> you raise — often your own strongest version of it. <strong>Rebuttal</strong> is your <em>answer</em> to that case, the move that argues against it. <strong>Refutation</strong> is the <em>demonstration that it is wrong</em> — the strongest form of answer. Sequence them: raise the counterargument, offer a rebuttal, and — if the evidence allows — complete a refutation. Fold in <strong>validity</strong> (word 11): you can rebut an opponent's conclusion by showing the inference lacks validity. Note the roots: Day 22's <em>rebut</em> and <em>concede</em>, Day 30's <em>concession</em> — today's nouns name the moves those verbs perform.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — From Claim to Case</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 82 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> claim · warrant · backing · line of reasoning · substantiate · corroborate · refutation · burden of proof · counterargument · rebuttal · validity · dialectic
+    </div>
+    <ol>
+      <li>"That the narrator's silence is complicity is an arguable ____________, not a fact."</li>
+      <li>"The inference from 'no letter sent' to 'fear' rests on an implicit ____________."</li>
+      <li>"The convention the poem builds is the ____________ that makes that warrant credible."</li>
+      <li>"Premise, example, counter-case, refined conclusion — a clean ____________."</li>
+      <li>"The article alleges corruption but fails to ____________ a single charge."</li>
+      <li>"The diary is ____________ by the factory ledger; two sources now agree."</li>
+      <li>"Her closing paragraph is a ____________ of the 'grief as weakness' reading."</li>
+      <li>"The editorial attacks a position but bears no ____________ for its own."</li>
+      <li>"She raises the strongest ____________ — that the ending is resignation — then answers it."</li>
+      <li>"The speech meets the charge of cowardice with a crisp ____________, renaming flight endurance."</li>
+      <li>"The conclusion follows, so the inference has ____________, though one premise is false."</li>
+      <li>"Pride meets its contrary in the last line: the poem works by ____________."</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini argumentative paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence advancing a position using <strong>at least three</strong> Day 82 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "My <em>[claim]</em> is that the silence is complicity; the <em>[warrant]</em> is that this speaker withholds speech only when afraid, a <em>[backing]</em> the poem establishes in lines 9–12 — and I answer the obvious <em>[counterargument]</em> of grief with a <em>[rebuttal]</em>."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"The diary's account is confirmed by the independent factory ledger." → ____________ (substantiate / corroborate — which, and why?)</li>
+      <li>"The argument's conclusion follows from its premises, but one premise is false." → ____________ (validity / refutation — which, and why?)</li>
+      <li>"She raises the strongest opposing case herself, then answers it." → ____________ (counterargument / rebuttal — which comes first, and why?)</li>
+      <li>"A principle licenses the move from evidence to claim; a convention licenses the principle." → ____________ (warrant / backing — which is which?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>claim</strong> / <strong>warrant</strong> / <strong>backing</strong> — show the assertion / the licence / the foundation.</li>
+      <li><strong>substantiate</strong> / <strong>corroborate</strong> / <strong>burden of proof</strong> — show the evidence / the second source / the obligation.</li>
+      <li><strong>counterargument</strong> / <strong>rebuttal</strong> / <strong>refutation</strong> — show the opposing case / the answer / the proof it fails.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — From "I Disagree" to "Here Is the Case"</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Make claims arguable.</strong> A fact is not a claim. If no reasonable reader could disagree, you have not yet made an argument — you have reported something. Test every claim by asking "who could contest this?"
+    </li>
+    <li>
+      <strong>Dig for the warrant.</strong> When a text moves from evidence to conclusion, name the assumption that lets it happen. That hidden step is where the real thinking is — and where the strongest critique lives.
+    </li>
+    <li>
+      <strong>Answer the strongest counterargument, not the weakest.</strong> Staging the best objection and defeating it earns more credit than ignoring opposition. Sequence: counterargument &rarr; rebuttal &rarr; refutation.
+    </li>
+    <li>
+      <strong>Bear the burden of proof.</strong> Whoever asserts must substantiate. Use the burden of proof to expose a text that attacks without evidence — a link straight back to Day 69's fallacies.
+    </li>
+    <li>
+      <strong>Keep validity and truth apart.</strong> An argument can be valid in form and false in fact. Naming that gap shows examiners you can assess reasoning, not just agree or disagree with conclusions.
+    </li>
+    <li>
+      <strong>Chain old and new.</strong> Every term today rests on earlier weeks: claim on Day 22's thesis, warrant on Day 52's axiom, rebuttal on Day 22's rebut, dialectic on Day 70's dialogism. A term linked to its roots is a term you can actually deploy. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 83 (Next): Week 13, Day 4 — Phase 4 continues (reasoned default)</strong><br>
+    Having built a single case, the next reasoned-default topic is the <em>comparative and evaluative essay</em> — the vocabulary for weighing two texts, sustaining a line of reasoning across a comparison, and reaching a judged conclusion. It extends today's argument toolkit and builds on Day 69's rhetorical appeals, Day 76's information structure and Day 80's critical lenses. The exact Day 83 topic is a reasoned default; correct the sequence if a different ordering was intended.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 696 words learned (of ~1,300). <strong>Phase 4 — Mastery &amp; Application — is underway.</strong> The vocabulary is now a written instrument: theory (Day 80) &rarr; stylistic &amp; linguistic analysis (Day 81) &rarr; the argumentative essay (Days 82–83), then consolidation and assessment. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 13, Day 82<br>
+  696 words learned so far (+12 today) · 604 to go · Phase 4 underway 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
