@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 83 / 112 — Mastery &amp; Application: The Comparative &amp; Evaluative Essay — Weighing Two Texts</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 83 / 112 — Week 13, Day 4 — Mastery &amp; Application: The Comparative &amp; Evaluative Essay — Weighing Two Texts</div>
+  <div class="date">Wednesday, 16 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 13)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">80</div>
+      <div class="dot done">81</div>
+      <div class="dot done">82</div>
+      <div class="dot today">83</div>
+      <div class="dot">84</div>
+      <div class="dot">85</div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      <strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> moves from one case to two. Yesterday you built an argument; today you weigh two texts against each other and reach a judged conclusion — the vocabulary of comparison, standards of measure and verdict that turns a "compare and contrast" response into an evaluated essay. The arc of the week: theory (Day 80) &rarr; stylistic &amp; linguistic analysis (Day 81) &rarr; the argumentative essay (Day 82) &rarr; the comparative &amp; evaluative essay (Day 83) &rarr; consolidation (Day 84) &rarr; assessment (Day 85).
+    </p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 80:</strong></td><td>Week 13, Day 1 — Critical Theory: The Politics of Reading</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 81:</strong></td><td>Week 13, Day 2 — Advanced Stylistic &amp; Linguistic Analysis</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 82:</strong></td><td>Week 13, Day 3 — The Argumentative Essay — Building a Case</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 83:</strong></td><td><strong>The Comparative &amp; Evaluative Essay — Weighing Two Texts (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 84:</strong></td><td>Week 13, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 85:</strong></td><td>Week 13, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 68 spaced review<br>(Figurative Machinery &amp; Comparison — tenor, vehicle, pathetic fallacy, dramatic irony, archetype…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">The Comparative &amp; Evaluative Essay — Weighing Two Texts</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>From one case to two:</strong> a comparison is not a list of similarities and differences — it is a <em>judgement</em> about how two texts mean, reached through a controlled method. Today's twelve words come in three clusters: <strong>setting the comparison</strong> (differentiate, correlate, relativise, homology), <strong>standards of measure</strong> (yardstick, benchmark, commensurate, disparity), and <strong>reaching the judgement</strong> (weigh, adjudicate, preponderance, verdict). They extend Day 82's argument toolkit into the comparative essay and rest on the rhetorical, structural and critical vocabulary of earlier weeks.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 68 spaced review — twelve devices of figurative comparison, the <em>objects</em> a comparative essay weighs &rarr; (2) twelve new terms in three clusters &rarr; (3) three distinction boxes &rarr; (4) practice. The Day 68 review is deliberate: to compare two texts you must first name the machinery each uses to make meaning. The review lands on the exact 15-day Ebbinghaus re-lock.
+  </div>
+
+  <!-- ============ DAY 68 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 68 Spaced Review — 12 Devices of Figurative Comparison</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>figurative machinery</em> from Day 68 (Week 11, Day 1). Read each, <strong>recall its precise function before looking</strong>, then check. These are the devices a comparative essay weighs: how each text builds an image, positions a reader, and makes its meaning felt. Keep two in view: <em>tenor</em> and <em>vehicle</em> — the terms that let you describe a comparison's structure rather than just its subject.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">tenor</div>
+      <div class="rdef"><em>The underlying subject of a metaphor — the thing being described through another.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">vehicle</div>
+      <div class="rdef"><em>The image or term that carries the metaphor — the lens through which the tenor is seen.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">synaesthesia</div>
+      <div class="rdef"><em>The blending of senses in one image — describing one sense in the vocabulary of another.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">catachresis</div>
+      <div class="rdef"><em>A deliberately strained or mixed metaphor that stretches language beyond its normal limits for effect.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">pathetic fallacy</div>
+      <div class="rdef"><em>Attributing human feelings to nature or the inanimate, so the landscape seems to share the mood.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">anthropomorphism</div>
+      <div class="rdef"><em>Giving human form or qualities to an animal, object or abstraction — wider than the pathetic fallacy.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">dramatic irony</div>
+      <div class="rdef"><em>A situation in which the reader knows more than a character, so their words carry a meaning they miss.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">dysphemism</div>
+      <div class="rdef"><em>A deliberately harsh or insulting term for something — the aggressive opposite of euphemism.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">caricature</div>
+      <div class="rdef"><em>An exaggerated portrait that selects and distorts traits to mock or expose a subject.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">ekphrasis</div>
+      <div class="rdef"><em>A vivid verbal description of a work of art — language that makes a pictured scene present.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">archetype</div>
+      <div class="rdef"><em>A primal pattern or model that recurs across texts — a universal type beneath individual characters.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">mythopoeia</div>
+      <div class="rdef"><em>The making of myth — the creation of a legendary framework that gives a work deeper, archetypal resonance.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which four describe the <em>structure of a comparison</em> (tenor, vehicle, synaesthesia, catachresis)? Which four name <em>projection and perspective</em> (pathetic fallacy, anthropomorphism, dramatic irony, dysphemism)? Which four build a <em>figure or a world</em> (caricature, ekphrasis, archetype, mythopoeia)? As you meet today's terms, notice the bridge: a comparative essay does not just find these devices in two texts — it <em>differentiates</em> their use, measures them against a <em>yardstick</em>, and reaches a <em>verdict</em> on what the difference means.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Comparative &amp; Evaluative Essay Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "THE COMPARATIVE &amp; EVALUATIVE ESSAY: WEIGHING TWO TEXTS"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of a judgement, not just a comparison.</strong> Twelve terms in three clusters: <em>setting the comparison</em> (differentiate, correlate, relativise, homology), <em>standards of measure</em> (yardstick, benchmark, commensurate, disparity), and <em>reaching the judgement</em> (weigh, adjudicate, preponderance, verdict). They build on Day 30's comparative relations, Day 82's argument structure and Day 68's figurative machinery. This is Phase 4 turning comparison into an instrument of evaluation.
+  </p>
+
+  <!-- Word 1 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">differentiate</span>
+      <span class="ipa">/ˌdɪfəˈrenʃieɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To recognise and express the precise difference between two things — to mark what separates them rather than merely noting that they differ.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "differentiate X from Y" · "differentiate between X and Y" · "a differentiated reading" · "differentiate the two treatments"
+    </div>
+    <p class="example">
+      "A strong comparison differentiates the two speakers' silence: one withholds speech from fear, the other from contempt, and the difference changes the meaning of both texts."
+      <span class="source">— setting the comparison, the act of marking difference</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> "They are different" is observation; <em>differentiating</em> them is analysis. Name the precise axis of difference (tone, form, perspective) — this is the move that turns a comparison list into an argument. Builds on Day 30's <em>divergence</em> and <em>convergence</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> differentiate between · differentiate X from Y · a differentiated account · sharply differentiated · differentiate the treatment · differentiate on the basis of</p>
+  </div>
+
+  <!-- Word 2 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">correlate</span>
+      <span class="ipa">/ˈkɒrəleɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To bring two things into relation, or to show that they vary together — to demonstrate a systematic connection between features of two texts.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "correlate X with Y" · "correlated features" · "the two texts correlate in..." · "correlate form with meaning"
+    </div>
+    <p class="example">
+      "The broken syntax correlates with the speaker's loss of control: whenever the line fragments, the voice loses its grip — a pattern the second poem never shows."
+      <span class="source">— setting the comparison, systematic relation</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Keep <em>correlate</em> (a relation or co-variation) distinct from Day 82's <em>corroborate</em> (independent confirmation). Correlation describes a pattern across texts; corroboration makes one account more credible by adding a second source.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> correlate with · closely correlated · correlate form and meaning · a correlated pattern · correlate across texts · positively / negatively correlated</p>
+  </div>
+
+  <!-- Word 3 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">relativise</span>
+      <span class="ipa">/ˈrelətɪvaɪz/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To place a claim, value or judgement in its relative context — to read it as situated rather than absolute, and so avoid over-generalising from one text.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "relativise a claim" · "relativised by context" · "relativise the judgement" · "a relativised reading"
+    </div>
+    <p class="example">
+      "The first poem's confidence is relativised by its final qualifier; read beside the second text, what looked like certainty becomes one position among several."
+      <span class="source">— setting the comparison, context before conclusion</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Comparison should unsettle absolutes. Use <em>relativise</em> when a second text changes the meaning of the first — and link it to Day 22's <em>qualify</em> and Day 32's <em>hedge</em>, the sentence-level versions of the same caution.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> relativise a claim · relativised by context · relativise the verdict · a relativised position · relativise an absolute · historically relativised</p>
+  </div>
+
+  <!-- Word 4 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">homology</span>
+      <span class="ipa">/hɒˈmɒlədʒi/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A structural likeness between two things that perform the same function but are built from different material — correspondence of relation rather than of surface.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "homology between X and Y" · "a structural homology" · "homologous structures" · "read as a homology"
+    </div>
+    <p class="example">
+      "The two endings are homologous rather than identical: in both, a door closes on the speaker, but one text makes it an escape and the other a prison."
+      <span class="source">— setting the comparison, likeness of structure</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Homology lets you say something sharper than "similar": the same structural job, done with different elements. Compare with Day 30's <em>symmetry</em> (surface balance) and Day 29's <em>analogous</em> (reasoning by likeness).
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a structural homology · homology between · homologous structures · read as homologous · a homology of form · deep homology</p>
+  </div>
+
+  <!-- Word 5 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">yardstick</span>
+      <span class="ipa">/ˈjɑːdstɪk/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A standard or principle against which something is judged or measured — the criterion you hold up to both texts so the comparison is fair.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a yardstick for X" · "measure against a yardstick" · "apply the same yardstick" · "by the yardstick of"
+    </div>
+    <p class="example">
+      "If the yardstick is emotional honesty, the first speaker succeeds where the second fails; change the yardstick to rhetorical control and the verdict reverses."
+      <span class="source">— standards of measure, the basis of judgement</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> State your yardstick explicitly. A comparison that never says <em>what</em> it is judging drifts into two separate commentaries; naming the standard makes the judgement visible and defensible. Related to Day 31's <em>criterion</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a yardstick for · apply the same yardstick · measure against · by the yardstick of · a common yardstick · a useful yardstick</p>
+  </div>
+
+  <!-- Word 6 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">benchmark</span>
+      <span class="ipa">/ˈbentʃmɑːk/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A fixed reference point against which later or other things are measured — the established example that sets the level a comparison tests.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a benchmark" · "serve as a benchmark" · "measure against a benchmark" · "set / raise the benchmark"
+    </div>
+    <p class="example">
+      "The sonnet is the benchmark against which the free verse is read: its tight form makes the later poem's looseness register as deliberate rather than careless."
+      <span class="source">— standards of measure, the fixed point of reference</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Distinguish <em>benchmark</em> (a concrete reference text or level) from <em>yardstick</em> (the abstract standard applied). One is the mark on the wall, the other the rule for measuring — a precision examiners notice.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a benchmark for · serve as a benchmark · against a benchmark · set the benchmark · a benchmark text · raise the benchmark</p>
+  </div>
+
+  <!-- Word 7 -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">commensurate</span>
+      <span class="ipa">/kəˈmenʃərət/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Corresponding in degree, size or importance — proportionate to something else, and therefore capable of being compared on the same scale.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "commensurate with X" · "a commensurate scale" · "commensurate attention" · "not commensurate"
+    </div>
+    <p class="example">
+      "The attention the first text gives its setting is not commensurate with the space it gives its speaker — an imbalance the second poem corrects."
+      <span class="source">— standards of measure, proportion on a shared scale</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Use <em>commensurate</em> to ask whether two texts are being weighed on the same scale — a fair-comparison question. It pairs naturally with Day 31's <em>measured</em> and opposes today's <em>disparity</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> commensurate with · commensurate scale · commensurate attention · roughly commensurate · not commensurate · commensurate degree</p>
+  </div>
+
+  <!-- Word 8 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">disparity</span>
+      <span class="ipa">/dɪˈspærəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A marked difference between two things — an inequality or gap that is conspicuous enough to demand explanation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "a disparity between X and Y" · "a marked / stark disparity" · "disparity in treatment" · "explain the disparity"
+    </div>
+    <p class="example">
+      "There is a stark disparity between the two speakers' endings: one is granted a future, the other is left in the present tense — and that gap is the essay's point."
+      <span class="source">— standards of measure, the conspicuous gap</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A disparity is not just a difference: it is a difference that <em>matters</em> and needs accounting for. Naming one commits you to explaining it — which is exactly the analytical work a comparative essay rewards. Contrast with Day 30's <em>equivalence</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> a disparity between · a stark disparity · a marked disparity · disparity in treatment · explain the disparity · a glaring disparity</p>
+  </div>
+
+  <!-- Word 9 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">weigh</span>
+      <span class="ipa">/weɪ/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To consider and compare the relative merits or force of competing claims — to deliberate before judging, as one balances weights.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "weigh X against Y" · "weigh the evidence" · "weigh up" · "weigh the competing readings"
+    </div>
+    <p class="example">
+      "Weighing the two endings against each other, the essay finds the second more convincing: it earns its resolution where the first merely asserts one."
+      <span class="source">— reaching the judgement, the act of balancing</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> <em>Weigh</em> is the verb of evaluation itself — use it to show the reader that your verdict was arrived at, not assumed. It links Day 31's <em>evaluate</em> to today's <em>verdict</em>: consider &rarr; balance &rarr; judge.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> weigh against · weigh the evidence · weigh up · weigh the options · weigh the competing claims · weigh carefully</p>
+  </div>
+
+  <!-- Word 10 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">adjudicate</span>
+      <span class="ipa">/əˈdʒuːdɪkeɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To decide formally between competing claims or readings — to act as the judge who resolves a dispute by reasoned argument.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "adjudicate between X and Y" · "adjudicate a dispute" · "adjudicate the competing readings" · "adjudication"
+    </div>
+    <p class="example">
+      "Rather than choosing a favourite, the essay adjudicates between the two readings by testing each against the closing image — and finds one wanting."
+      <span class="source">— reaching the judgement, deciding between claims</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> <em>Adjudicate</em> is a stronger, more formal cousin of Day 82's <em>rebuttal</em>: it implies you have heard both sides and are now deciding. It also links to Day 33's <em>mediate</em> — but where mediation brings parties together, adjudication rules between them.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> adjudicate between · adjudicate a dispute · adjudicate a claim · formal adjudication · adjudicate the readings · adjudicate finally</p>
+  </div>
+
+  <!-- Word 11 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">preponderance</span>
+      <span class="ipa">/prɪˈpɒndərəns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The greater weight, number or force of something in comparison with its opposite — the predominance that tips a balance of evidence.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the preponderance of evidence" · "a preponderance of X" · "the preponderance lies with" · "tip the preponderance"
+    </div>
+    <p class="example">
+      "The preponderance of the imagery is towards confinement — bars, thresholds, closed rooms — so the reading that calls the ending liberation has the evidence against it."
+      <span class="source">— reaching the judgement, where the weight lies</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Use <em>preponderance</em> to justify a verdict quantitatively: not "this reading is better" but "the weight of the text's details falls here." It is the evidence-side partner of Day 82's <em>burden of proof</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the preponderance of evidence · a preponderance of · the preponderance lies with · tip the preponderance · overwhelming preponderance · preponderance towards</p>
+  </div>
+
+  <!-- Word 12 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">verdict</span>
+      <span class="ipa">/ˈvɜːdɪkt/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The judgement or decision reached after weighing the evidence — the conclusion a comparison arrives at, stated as a position rather than a summary.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "reach a verdict" · "the verdict on X" · "a qualified verdict" · "deliver a verdict"
+    </div>
+    <p class="example">
+      "The verdict is qualified: the second text handles the same theme more honestly, but at the cost of the first text's formal precision — so neither is simply 'better'."
+      <span class="source">— reaching the judgement, the concluded position</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A comparative essay must end in a verdict, not a restatement. Make it <em>qualified</em> when the evidence is mixed — that is the move that separates a top-band conclusion from a simple preference. Link back to Day 22's <em>thesis</em> and Day 82's <em>claim</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> reach a verdict · a qualified verdict · deliver a verdict · the verdict on · a final verdict · reserve one's verdict</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. differentiate ↔ correlate ↔ homology — mark the difference, find the relation, name the shared structure</h4>
+    <p><strong>Differentiate</strong> is the act of marking what separates two things along a precise axis. <strong>Correlate</strong> is the opposite movement: showing that features vary together, that a systematic relation links them. <strong>Homology</strong> is the result when the two texts do the <em>same structural job</em> with different material — likeness of function, not of surface. Add <strong>relativise</strong> (word 3): the caution that stops any one finding becoming an absolute. Sequence them: differentiate the treatment, correlate the patterns, name the homology, then relativise the claim before judging.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. yardstick ↔ benchmark ↔ commensurate ↔ disparity — the standard, the mark, the fit, the gap</h4>
+    <p><strong>Yardstick</strong> is the <em>abstract standard</em> you apply to both texts ("emotional honesty"). <strong>Benchmark</strong> is the <em>fixed reference point</em> — a text or level — against which the other is measured (the sonnet that sets the level). <strong>Commensurate</strong> describes things that are proportionate and so can be weighed on one scale. <strong>Disparity</strong> names the conspicuous gap when they are not. Keep the four apart: choose a yardstick, set a benchmark, ask whether the two are commensurate, and explain the disparity if they are not — that is a fair comparison made visible.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. weigh ↔ adjudicate ↔ preponderance ↔ verdict — the process, the ruling, the evidence, the result</h4>
+    <p><strong>Weigh</strong> is the <em>process</em>: considering and balancing competing readings. <strong>Adjudicate</strong> is the formal <em>ruling</em> between them once both have been heard. <strong>Preponderance</strong> is the <em>evidence</em> that tips the balance — the greater weight of textual detail on one side. <strong>Verdict</strong> is the <em>result</em>: the judged conclusion you state. Weigh &rarr; note where the preponderance lies &rarr; adjudicate between the readings &rarr; deliver a qualified verdict. Fold in Day 82's <em>burden of proof</em>: the reading with the preponderance of evidence has met it.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — From Comparison to Judgement</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 83 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> differentiate · correlate · relativise · homology · yardstick · benchmark · commensurate · disparity · weigh · adjudicate · preponderance · verdict
+    </div>
+    <ol>
+      <li>"A strong comparison ____________ the two silences: fear in one text, contempt in the other."</li>
+      <li>"The broken syntax ____________ with the speaker's loss of control, line by line."</li>
+      <li>"The second text ____________ the first poem's confidence, turning certainty into one position among several."</li>
+      <li>"The endings are homologous: the same structural job, a ____________ of form rather than identity."</li>
+      <li>"If the ____________ is emotional honesty, the first speaker succeeds where the second fails."</li>
+      <li>"The tight sonnet serves as the ____________ against which the free verse is read."</li>
+      <li>"The attention to setting is not ____________ with the attention to speaker — an imbalance worth naming."</li>
+      <li>"There is a stark ____________ between the endings: one gains a future, the other does not."</li>
+      <li>"____________ the two endings against each other, the essay finds the second more convincing."</li>
+      <li>"Rather than choosing a favourite, the essay ____________ between the readings by testing each against the closing image."</li>
+      <li>"The ____________ of the imagery is towards confinement, so the 'liberation' reading has the evidence against it."</li>
+      <li>"The ____________ is qualified: one text is more honest, the other more formally precise."</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini comparative-evaluative paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence comparing two texts using <strong>at least three</strong> Day 83 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "I <em>[differentiate]</em> the two endings along the axis of agency; the <em>[preponderance]</em> of closing images favours the second text, so my <em>[verdict]</em> is qualified rather than absolute — though the first retains a formal precision the second lacks."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"An abstract standard applied to both texts: 'emotional honesty'." → ____________ (yardstick / benchmark — which, and why?)</li>
+      <li>"Features of form and meaning vary together across the two poems." → ____________ (correlate / corroborate — which, and why?)</li>
+      <li>"The same structural job done with different images in each text." → ____________ (homology / symmetry — which, and why?)</li>
+      <li>"The essay hears both readings, then rules between them." → ____________ (adjudicate / mediate — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>differentiate</strong> / <strong>correlate</strong> / <strong>homology</strong> — show the difference / the relation / the shared structure.</li>
+      <li><strong>yardstick</strong> / <strong>benchmark</strong> / <strong>disparity</strong> — show the standard / the reference / the gap.</li>
+      <li><strong>weigh</strong> / <strong>adjudicate</strong> / <strong>verdict</strong> — show the balancing / the ruling / the conclusion.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — From "Compare and Contrast" to a Judged Position</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>State the standard.</strong> A comparison without a named yardstick is two commentaries laid side by side. Say what you are judging by — then the verdict has a basis and a reader can follow it.
+    </li>
+    <li>
+      <strong>Differentiate on an axis, not in general.</strong> "Different" is observation; "different in tone, though alike in structure" is analysis. Name the precise dimension and you have made a comparison do analytical work.
+    </li>
+    <li>
+      <strong>Look for the homology.</strong> The sharpest comparative point is often not "same" or "different" but "the same function, different material" — a structural likeness that reveals what each text values.
+    </li>
+    <li>
+      <strong>Weigh before you verdict.</strong> Show the balancing: acknowledge the evidence on the other side, note where the preponderance lies, then judge. A verdict that appears without weighing reads as a preference.
+    </li>
+    <li>
+      <strong>Qualify the conclusion.</strong> If the texts are not commensurate on every axis, say so. A qualified verdict — "more honest, but less precise" — is stronger than a simple winner, and closer to how IB rewards comparison.
+    </li>
+    <li>
+      <strong>Chain old and new.</strong> Every term today rests on earlier weeks: differentiate on Day 30's divergence, yardstick on Day 31's criterion, adjudicate on Day 33's mediate and Day 82's counterargument, verdict on Day 22's thesis. A term linked to its roots is a term you can actually deploy. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 84 (Next): Week 13, Day 5 — Consolidation &amp; Review (0 new words)</strong><br>
+    Next you regroup the whole of Week 13 by function — the politics of reading (Day 80), the grammar of meaning (Day 81), the case (Day 82) and the comparison (Day 83) — into one recall web, with distinction pairs across all four. No new words: a deliberate consolidation pass before the Week 13 assessment on Day 85. This is where theory, stylistics, argument and comparison become a single instrument you can reach for in an unseen essay.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 708 words learned (of ~1,300). <strong>Phase 4 — Mastery &amp; Application — is underway.</strong> The vocabulary is now a written instrument: theory (Day 80) &rarr; stylistic &amp; linguistic analysis (Day 81) &rarr; the argumentative essay (Day 82) &rarr; the comparative &amp; evaluative essay (Day 83), then consolidation and assessment. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 13, Day 83<br>
+  708 words learned so far (+12 today) · 592 to go · Phase 4 underway 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
