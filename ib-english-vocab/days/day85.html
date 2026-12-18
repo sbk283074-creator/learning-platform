@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB English Vocabulary Plan — Day 85</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Flash-recall master sheet */
+  .crib-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+  .crib-table th {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .crib-table td {
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+    vertical-align: top;
+  }
+  .crib-table td.term {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    color: var(--ink);
+    width: 24%;
+  }
+  .crib-table td.pillar {
+    color: var(--gold);
+    font-weight: 600;
+    width: 16%;
+  }
+  .crib-table td.def { color: var(--ink-soft); }
+  .crib-table tr:nth-child(even) td { background: #fff; }
+  .crib-table tr:nth-child(odd) td { background: #fcfaf5; }
+
+  /* Model paragraph */
+  .model {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--purple);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 14px 0;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.85;
+  }
+  .model .hl { background: #fff3d6; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+
+  /* Rubric */
+  .rubric { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+  .rubric th, .rubric td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  .rubric th { background: var(--paper-warm); color: var(--ink); }
+  .rubric td.crit { font-weight:700; color: var(--ink); width:16%; }
+  .rubric td .band { font-weight:700; }
+  .rubric td .b1 { color: var(--coral); }
+  .rubric td .b2 { color: var(--gold); }
+  .rubric td .b3 { color: var(--teal); }
+
+  /* Distinction / Practice shared boxes */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 13.5px;
+  }
+  .usage-box .label {
+    font-weight: 700; color: var(--gold);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    display: block; margin-bottom: 4px;
+  }
+
+  /* Tips */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .crib-table { font-size: 11px; }
+    .crib-table td.term { width: 30%; }
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 85 / 112 — Week 13, Day 6 — Mastery &amp; Application: Review &amp; Assessment</div>
+  <div class="date">Friday, 18 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 13)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">80</div>
+      <div class="dot done">81</div>
+      <div class="dot done">82</div>
+      <div class="dot done">83</div>
+      <div class="dot done">84</div>
+      <div class="dot today">85</div>
+    </div>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 80:</strong></td><td>Critical Theory: The Politics of Reading (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 81:</strong></td><td>Advanced Stylistic &amp; Linguistic Analysis (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 82:</strong></td><td>The Argumentative Essay: Building a Case (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 83:</strong></td><td>The Comparative &amp; Evaluative Essay: Weighing Two Texts (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 84 →</strong></td><td>Week 13 Consolidation &amp; Review — all 48 terms regrouped by function + 12 distinction pairs (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 85:</strong></td><td><strong>Week 13 Review &amp; Assessment</strong> — flash-recall of all 48 + guided mini-analysis</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 86:</strong></td><td>Week 14, Day 1 — Phase 4 continues</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">All Week 13 terms<br>(Days 80–83)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Assessment day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">est. 45–60 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Week 13 capstone — no new words, pure retrieval + application.</strong> Day 84 regrouped the forty-eight Week 13 terms by <em>function</em> (four grids: the positioned reader, the grammar of meaning, building the case, reaching the verdict). Today you <em>prove</em> they're yours: first a cover-and-recall master sheet (all 48, by grid), then a guided mini-analysis that runs the full Phase 4 chain on an unseen passage exactly as a top-band Paper 2 essay or HL essay must under timed conditions. The difference between Day 84 and Day 85 is the difference between <em>recognising</em> a critical term and <em>owning</em> it — being able to reach for the right one, mid-sentence, to do real analytical work.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Flash-Recall Master Sheet &rarr; (2) Guided Mini-Analysis (model + rubric) &rarr; (3) Your Task — analyse a passage &rarr; (4) Distinction Quick-Ref &rarr; (5) Assessment Tips &rarr; (6) Day 86 preview (Phase 4 continues).
+    <br><br>
+    <strong>Spaced review note:</strong> this is an assessment day, so the spaced-repetition pass <em>is</em> the whole-week regroup — all 48 Phase 4 terms (Days 80–83) rehearsed at the moment just before they would begin to fade. No separate earlier-day pull is scheduled (consistent with the Day 61 / Day 67 / Day 73 / Day 79 assessment pattern, and with Day 84's consolidation).
+  </div>
+
+  <!-- ============ FLASH-RECALL MASTER SHEET ============ -->
+  <h2><span class="icon">🔁</span> Flash-Recall Master Sheet — All 48 Phase 4 Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    This is your capstone crib. <strong>Cover the Definition column</strong> with a piece of paper and write each term's meaning from memory; then check. A term is "known" only when you can reproduce its definition <em>and</em> name a near-neighbour it must be distinguished from (see Quick-Ref below).
+  </p>
+
+  <h3>① The Positioned Reader — Power, Theory &amp; Standpoint (Day 80 · 12 terms)</h3>
+  <table class="crib-table">
+    <tr><th>Term</th><th>Grid</th><th>Definition (cover &amp; recall)</th></tr>
+    <tr><td class="term">marginalisation</td><td class="pillar">power</td><td class="def">The process of pushing a person, group or voice from the centre to the edge — denying them authority or visibility.</td></tr>
+    <tr><td class="term">gatekeeping</td><td class="pillar">power</td><td class="def">Control of access to a canon, institution or publication — deciding which voices are admitted and which are excluded.</td></tr>
+    <tr><td class="term">counter-narrative</td><td class="pillar">power</td><td class="def">A story that opposes the dominant account — telling events from the standpoint the master narrative suppresses.</td></tr>
+    <tr><td class="term">metanarrative</td><td class="pillar">power</td><td class="def">An overarching "grand story" claiming to explain history or knowledge — a totalising framework a text may endorse or undermine.</td></tr>
+    <tr><td class="term">positionality</td><td class="pillar">power</td><td class="def">The social and historical standpoint from which a reader or writer speaks — the situatedness that shapes what they can see.</td></tr>
+    <tr><td class="term">reflexivity</td><td class="pillar">power</td><td class="def">Turning critique back on oneself — acknowledging how one's own position shapes the reading one produces.</td></tr>
+    <tr><td class="term">resistant reading</td><td class="pillar">power</td><td class="def">A reading that deliberately refuses the text's preferred meaning — opposing the position the text invites the reader to take.</td></tr>
+    <tr><td class="term">interpellation</td><td class="pillar">power</td><td class="def">How a text "hails" a reader, recruiting them into a subject position — Althusser's term for ideological address.</td></tr>
+    <tr><td class="term">performativity</td><td class="pillar">power</td><td class="def">Identity produced by the repeated acts that appear to express it — doing creates the being (Judith Butler).</td></tr>
+    <tr><td class="term">alterity</td><td class="pillar">power</td><td class="def">The state of being "other" — radical difference from the self or from the dominant norm.</td></tr>
+    <tr><td class="term">Orientalism</td><td class="pillar">power</td><td class="def">Western representation of "the East" as exotic, backward and inferior — Said's term for a framing that serves power.</td></tr>
+    <tr><td class="term">mimicry</td><td class="pillar">power</td><td class="def">The ambivalent copying of the dominant culture by the colonised — resemblance that both imitates and mocks (Bhabha).</td></tr>
+  </table>
+
+  <h3 style="margin-top:28px;">② The Grammar of Meaning — Stylistics &amp; Cognition (Day 81 · 12 terms)</h3>
+  <table class="crib-table">
+    <tr><th>Term</th><th>Grid</th><th>Definition (cover &amp; recall)</th></tr>
+    <tr><td class="term">transitivity</td><td class="pillar">grammar</td><td class="def">The grammatical system distributing processes, participants and circumstances — who does what to whom (Halliday).</td></tr>
+    <tr><td class="term">agency</td><td class="pillar">grammar</td><td class="def">The actor's role as source of an action — the degree to which a participant is represented as causing events.</td></tr>
+    <tr><td class="term">grammatical metaphor</td><td class="pillar">grammar</td><td class="def">Recasting a process as a thing — packaging an action or quality as a noun so meaning condenses (e.g. "decline" from "declined").</td></tr>
+    <tr><td class="term">metafunction</td><td class="pillar">grammar</td><td class="def">One of the three universal functions of language — ideational, interpersonal and textual — in Hallidayan grammar.</td></tr>
+    <tr><td class="term">appraisal</td><td class="pillar">grammar</td><td class="def">The framework for how a text expresses attitude — the linguistic resources of evaluation (Martin &amp; White).</td></tr>
+    <tr><td class="term">engagement</td><td class="pillar">grammar</td><td class="def">The ways a text positions voices and perspectives — whose views are included, cited or excluded.</td></tr>
+    <tr><td class="term">graduation</td><td class="pillar">grammar</td><td class="def">The scaling of evaluation — resources that raise or lower the force or focus of an attitude.</td></tr>
+    <tr><td class="term">intensifier</td><td class="pillar">grammar</td><td class="def">A word that increases another word's force — "utterly", "completely" — a fine-grained lever of evaluation.</td></tr>
+    <tr><td class="term">schema</td><td class="pillar">grammar</td><td class="def">A mental frame or template built from experience, used to interpret a text.</td></tr>
+    <tr><td class="term">conceptual metaphor</td><td class="pillar">grammar</td><td class="def">Understanding one domain in terms of another — not just a literary device but a cognitive mechanism (Lakoff &amp; Johnson).</td></tr>
+    <tr><td class="term">iconicity</td><td class="pillar">grammar</td><td class="def">Resemblance between form and meaning — the sign mimics what it signifies, as sound echoes sense.</td></tr>
+    <tr><td class="term">construal</td><td class="pillar">grammar</td><td class="def">How a scene is packaged or conceived in language — the perspective and granularity the grammar chooses.</td></tr>
+  </table>
+
+  <h3 style="margin-top:28px;">③ Building the Case — Argument &amp; Proof (Day 82 · 12 terms)</h3>
+  <table class="crib-table">
+    <tr><th>Term</th><th>Grid</th><th>Definition (cover &amp; recall)</th></tr>
+    <tr><td class="term">claim</td><td class="pillar">case</td><td class="def">The assertion an argument puts forward — the statement it asks the reader to accept.</td></tr>
+    <tr><td class="term">warrant</td><td class="pillar">case</td><td class="def">The principle that licenses the move from evidence to claim — the "because" that makes the inference hold (Toulmin).</td></tr>
+    <tr><td class="term">backing</td><td class="pillar">case</td><td class="def">The underlying support for the warrant — the deeper authority that makes the licence credible.</td></tr>
+    <tr><td class="term">line of reasoning</td><td class="pillar">case</td><td class="def">The connected chain of claims and inferences carrying an argument from premise to conclusion.</td></tr>
+    <tr><td class="term">substantiate</td><td class="pillar">case</td><td class="def">To support a claim with evidence — to make it solid by supplying grounds.</td></tr>
+    <tr><td class="term">corroborate</td><td class="pillar">case</td><td class="def">To confirm an account by adding an independent second source — strengthening its credibility.</td></tr>
+    <tr><td class="term">refutation</td><td class="pillar">case</td><td class="def">The demonstration that an opposing claim is false or untenable.</td></tr>
+    <tr><td class="term">burden of proof</td><td class="pillar">case</td><td class="def">The obligation on the party making a claim to supply adequate evidence for it.</td></tr>
+    <tr><td class="term">counterargument</td><td class="pillar">case</td><td class="def">The opposing case — the objection a strong essay raises against its own position before answering it.</td></tr>
+    <tr><td class="term">rebuttal</td><td class="pillar">case</td><td class="def">The answer to a counterargument — the reasoned response that defeats the objection.</td></tr>
+    <tr><td class="term">validity</td><td class="pillar">case</td><td class="def">The property of an argument whose conclusion follows from its premises — soundness of inference.</td></tr>
+    <tr><td class="term">dialectic</td><td class="pillar">case</td><td class="def">Reasoning moved by thesis, antithesis and synthesis — argument as the resolution of opposed positions.</td></tr>
+  </table>
+
+  <h3 style="margin-top:28px;">④ Reaching the Verdict — Comparison &amp; Evaluation (Day 83 · 12 terms)</h3>
+  <table class="crib-table">
+    <tr><th>Term</th><th>Grid</th><th>Definition (cover &amp; recall)</th></tr>
+    <tr><td class="term">differentiate</td><td class="pillar">verdict</td><td class="def">To recognise and express the precise difference between two things — marking what separates them.</td></tr>
+    <tr><td class="term">correlate</td><td class="pillar">verdict</td><td class="def">To bring two things into relation, or to show they vary together — a systematic connection across texts.</td></tr>
+    <tr><td class="term">relativise</td><td class="pillar">verdict</td><td class="def">To place a claim or judgement in context — reading it as situated rather than absolute.</td></tr>
+    <tr><td class="term">homology</td><td class="pillar">verdict</td><td class="def">A structural likeness between things doing the same job with different material — likeness of function, not surface.</td></tr>
+    <tr><td class="term">yardstick</td><td class="pillar">verdict</td><td class="def">A standard against which something is judged — the criterion held up to both texts so the comparison is fair.</td></tr>
+    <tr><td class="term">benchmark</td><td class="pillar">verdict</td><td class="def">A fixed reference point against which other things are measured — the established text or level that sets the mark.</td></tr>
+    <tr><td class="term">commensurate</td><td class="pillar">verdict</td><td class="def">Corresponding in degree or importance — proportionate, and so comparable on a single scale.</td></tr>
+    <tr><td class="term">disparity</td><td class="pillar">verdict</td><td class="def">A marked difference or gap — conspicuous enough to demand explanation.</td></tr>
+    <tr><td class="term">weigh</td><td class="pillar">verdict</td><td class="def">To consider and compare the relative force of competing claims — to deliberate before judging.</td></tr>
+    <tr><td class="term">adjudicate</td><td class="pillar">verdict</td><td class="def">To decide formally between competing claims — to rule as a judge once both sides are heard.</td></tr>
+    <tr><td class="term">preponderance</td><td class="pillar">verdict</td><td class="def">The greater weight of evidence on one side — the predominance that tips a balance.</td></tr>
+    <tr><td class="term">verdict</td><td class="pillar">verdict</td><td class="def">The judgement reached after weighing the evidence — the concluded position, stated rather than summarised.</td></tr>
+  </table>
+
+  <div class="note-box">
+    <strong>Self-score:</strong> If you can reproduce ≥43/48 definitions unprompted, Week 13 is locked in. If 4–9 are fuzzy, mark them and give them a 1-day intense pass before Day 86. If more than 9 fail, redo the Day 84 grids first — don't advance on shaky ground.
+  </div>
+
+  <!-- ============ GUIDED MINI-ANALYSIS ============ -->
+  <h2><span class="icon">✍️</span> Guided Mini-Analysis — Model &amp; Rubric</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    The capstone skill is <em>deploying</em> these terms on a real passage. Below: a model paragraph that names terms from <strong>all four grids</strong>, running the whole essay chain in one breath. Highlighted = Week 13 vocabulary.
+  </p>
+
+  <div class="usage-box" style="margin-bottom:14px;">
+    <span class="label">Text</span>
+    "From a mayoral speech on the redevelopment of a riverside district: 'This council does not choose between the river and its people — we choose both. For too long, warehouses have turned their backs on the water; a few voices have told us the only future here is concrete and profit. We say otherwise. Walk with me down Market Street and you will see children who have never touched the tide. Is that the city we want to hand them? This plan is not a giving-way; it is a taking-back — of a public river, of a shared shore. Some call it costly; I call it a debt we have finally chosen to pay.' The speech was delivered without notes to an audience of residents, and printed the next day beside a photograph of the river."
+  </div>
+
+  <div class="model">
+    The speech is built as a <span class="hl">counter-narrative</span> (①), answering the <span class="hl">metanarrative</span> (①) that "the only future here is concrete and profit" with a competing story of a public river; the children who "have never touched the tide" are the <span class="hl">marginalisation</span> (①) it exists to correct, and the collective "we" is a <span class="hl">positionality</span> (①) that claims to speak for the whole shore. Its <span class="hl">transitivity</span> (②) distributes <span class="hl">agency</span> (②) with care: "warehouses have turned their backs" makes buildings into actors, while "we choose both" restores human agency to the council, and "a few voices have told us" is an <span class="hl">engagement</span> (②) move that excludes those voices even as it cites them. The <span class="hl">appraisal</span> (②) is <span class="hl">graduated</span> (②) by "too long" and "finally", and the closing figure — the plan as "a debt we have finally chosen to pay" — is a <span class="hl">conceptual metaphor</span> (②) that recasts redevelopment as moral reckoning. The <span class="hl">claim</span> (③) "we choose both" rests on the <span class="hl">warrant</span> (③) that a river is a shared public good; the walk down Market Street <span class="hl">substantiates</span> (③) it with evidence, and "Some call it costly; I call it a debt" is a <span class="hl">counterargument</span> (③) answered by a <span class="hl">rebuttal</span> (③). To <span class="hl">differentiate</span> (④) this from a developer's brochure is to apply a <span class="hl">yardstick</span> (④) — who benefits — and reach a <span class="hl">verdict</span> (④): the speech converts a cost into an obligation. Eighteen terms across all four grids — the full Phase 4 chain on one page.
+  </div>
+  <p style="font-size:13px; color:var(--ink-soft); margin-top:8px;">
+    That paragraph names <strong>18 distinct Week 13 terms across all four grids</strong> — power (counter-narrative, metanarrative, marginalisation, positionality), grammar (transitivity, agency, engagement, appraisal, graduation, conceptual metaphor), case (claim, warrant, substantiate, counterargument, rebuttal), verdict (differentiate, yardstick, verdict). It moves macro &rarr; micro and ties each term to an <em>effect</em>, not just a label: standpoint becomes grammar, grammar becomes a claim, the claim meets its objection, and the comparison reaches a judgement — one argument seen through all four stages.
+  </p>
+
+  <h3 style="margin-top:20px;">Self-Marking Rubric (use after Your Task below)</h3>
+  <table class="rubric">
+    <tr><th>Criterion</th><th>1–3 (Developing)</th><th>4–6 (Proficient)</th><th>7–9 (Excellent)</th></tr>
+    <tr><td class="crit">Identify</td><td class="b1"><span class="band b1">1–3</span> Names few / wrong terms</td><td class="b2"><span class="band b2">4–6</span> Names most terms correctly</td><td class="b3"><span class="band b3">7–9</span> Names every term, precisely</td></tr>
+    <tr><td class="crit">Distinguish</td><td class="b1"><span class="band b1">1–3</span> No near-neighbour awareness</td><td class="b2"><span class="band b2">4–6</span> Occasional correct pair choice</td><td class="b3"><span class="band b3">7–9</span> Right term from a pair every time</td></tr>
+    <tr><td class="crit">Four-grid balance</td><td class="b1"><span class="band b1">1–3</span> One grid only</td><td class="b2"><span class="band b2">4–6</span> 2–3 grids represented</td><td class="b3"><span class="band b3">7–9</span> All 4 grids deployed deliberately</td></tr>
+    <tr><td class="crit">Integrate</td><td class="b1"><span class="band b1">1–3</span> Labels listed, not analysed</td><td class="b2"><span class="band b2">4–6</span> Terms attached to effects</td><td class="b3"><span class="band b3">7–9</span> Terms drive the argument about meaning</td></tr>
+  </table>
+
+  <!-- ============ YOUR TASK ============ -->
+  <h2><span class="icon">✏️</span> Your Task — Analyse the Passage</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Write ONE analytical paragraph (9–12 sentences) on the extract below. Then self-mark with the rubric.</p>
+    <div class="usage-box" style="margin:12px 0;">
+      <span class="label">Text</span>
+      "From a newspaper editorial on a school's decision to ban phones: 'This is not a war on technology. It is a wager on attention. The headmistress has called the ban "a return to the room"; parents call it "a convenience removed". Both are right, and both miss the point. A phone in a pocket is a door left open — not because a child will inevitably walk through it, but because the possibility of leaving changes how she stays. We are not asking students to be better people; we are asking them to be present ones. If the measure of a school is what its pupils can do with an uninterrupted hour, then the ban is not a restriction but a form of care.' The editorial carries a cartoon of an empty chair."
+    </div>
+    <p style="font-size:13.5px; color:var(--ink); margin-bottom:8px;"><strong>Requirements:</strong></p>
+    <ol>
+      <li>Name <strong>at least eight</strong> Week 13 terms, with <strong>all four grids represented</strong> (positioned reader + grammar of meaning + building the case + reaching the verdict).</li>
+      <li>Use <strong>at least one correct distinction pair</strong> (e.g. marginalisation vs. gatekeeping vs. counter-narrative; positionality vs. reflexivity; transitivity vs. agency; appraisal vs. engagement vs. graduation; claim vs. warrant vs. backing; substantiate vs. corroborate; counterargument vs. rebuttal; differentiate vs. correlate; yardstick vs. benchmark; weigh vs. adjudicate vs. verdict).</li>
+      <li>For each term, state its <strong>effect</strong> — what it makes the reader feel, assume, or do — not just its name.</li>
+      <li>Move from macro (how the editorial as a whole frames the ban and its readers) to micro (a specific phrase or clause) at least once.</li>
+    </ol>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      <strong>Starter:</strong> "Writing from a <span class="hl">[positionality: ①]</span> that refuses the <span class="hl">[metanarrative: ①]</span> of 'a war on technology', the editorial stages a <span class="hl">[counter-narrative: ①]</span> — a wager on attention; its <span class="hl">[transitivity / agency: ②]</span> makes 'a phone' an actor and 'a door left open' a <span class="hl">[conceptual metaphor: ②]</span>, while <span class="hl">[appraisal / graduation: ②]</span> scales 'convenience removed' into 'a form of care'. The <span class="hl">[claim: ③]</span> rests on the <span class="hl">[warrant: ③]</span> that attention is a held good; 'both are right, and both miss the point' is a <span class="hl">[counterargument: ③]</span> answered by a <span class="hl">[rebuttal: ③]</span>. <span class="hl">[Differentiate: ④]</span> the parent's frame from the headmistress's, apply a <span class="hl">[yardstick: ④]</span> — the uninterrupted hour — and reach a <span class="hl">[verdict: ④]</span>…"
+    </p>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:8px;">
+      <strong>Then self-mark:</strong> target 7–9 on every rubric row. If Four-grid balance or Identify drops below 4, your Week 13 toolkit still has gaps — revisit the Master Sheet above.
+    </p>
+  </div>
+
+  <!-- ============ DISTINCTION QUICK-REF ============ -->
+  <h2><span class="icon">⚖️</span> Distinction Quick-Ref (Your Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    The twelve pairs most often confused across the four Week 13 grids. In an essay, naming the <em>right</em> term from a pair — and stating the seam between them — is what separates 5 from 7.
+  </p>
+  <div class="distinction-box">
+    <h4>① marginalisation vs. gatekeeping vs. counter-narrative</h4>
+    <p><strong>marginalisation</strong> — <em>the condition</em>; a voice is pushed to the edge.<br>
+    <strong>gatekeeping</strong> — <em>the mechanism</em>; someone controls who gets in.<br>
+    <strong>counter-narrative</strong> — <em>the answer</em>; the suppressed voice tells its own story.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three stages of one power problem (Day 80): a group is marginalised by gatekeeping and answers with a counter-narrative — while <em>metanarrative</em> is the dominant "grand story" it pushes against.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>② positionality vs. reflexivity vs. resistant reading</h4>
+    <p><strong>positionality</strong> — <em>the standpoint</em>; where a reader or writer socially stands.<br>
+    <strong>reflexivity</strong> — <em>self-scrutiny</em>; turning critique back on one's own position.<br>
+    <strong>resistant reading</strong> — <em>the oppositional act</em>; refusing the position the text invites.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> All concern the reader's stance (Day 80). Add <em>interpellation</em>: the text's act of hailing you into a position you can then accept, examine or resist. Standpoint, self-awareness, opposition.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>③ Orientalism vs. alterity vs. mimicry</h4>
+    <p><strong>Orientalism</strong> — <em>the framing</em>; the West represents the East as inferior and exotic.<br>
+    <strong>alterity</strong> — <em>the difference</em>; the state of being radically "other".<br>
+    <strong>mimicry</strong> — <em>the ambivalent copy</em>; the colonised imitates the dominant culture, resembling and mocking it.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three ways identity and difference work (Day 80). Add <em>performativity</em>: identity produced by repeated acts, not a fixed essence. Framing imposed, difference produced, copy that unsettles.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>④ transitivity vs. agency vs. grammatical metaphor</h4>
+    <p><strong>transitivity</strong> — <em>the system</em>; how a clause distributes process, actor and circumstance.<br>
+    <strong>agency</strong> — <em>the role</em>; how far a participant is shown as causing the action.<br>
+    <strong>grammatical metaphor</strong> — <em>the recasting</em>; turning a process into a thing ("they decided" &rarr; "the decision").<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three points in functional grammar (Day 81): system, role within it, repackaging — all versions of Day 23's <em>nominalisation</em> and <em>passive</em> seen through Halliday.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑤ appraisal vs. engagement vs. graduation</h4>
+    <p><strong>appraisal</strong> — <em>the umbrella</em>; all the resources a text uses to express attitude.<br>
+    <strong>engagement</strong> — <em>the voices</em>; whose perspectives are included or excluded.<br>
+    <strong>graduation</strong> — <em>the volume</em>; the scaling of attitude up or down.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three layers of evaluation (Day 81). Add <em>intensifier</em>, the word-level lever ("utterly") that raises force. The whole system, the voices it manages, the degree to which it pushes them.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑥ schema vs. conceptual metaphor vs. construal</h4>
+    <p><strong>schema</strong> — <em>the reader's frame</em>; a mental template brought to the text.<br>
+    <strong>conceptual metaphor</strong> — <em>the mapping</em>; understanding one domain through another.<br>
+    <strong>construal</strong> — <em>the packaging</em>; how the grammar chooses to present a scene.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three cognitive moves (Day 81). Add <em>iconicity</em>: form resembling meaning. The frame in the head, the cross-domain mapping that fills it, the grammatical packaging supplied.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑦ claim vs. warrant vs. backing</h4>
+    <p><strong>claim</strong> — <em>the assertion</em>; what the essay asks you to accept.<br>
+    <strong>warrant</strong> — <em>the licence</em>; the principle that lets evidence support the claim.<br>
+    <strong>backing</strong> — <em>the foundation</em>; the deeper authority that makes the warrant credible.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> The Toulmin core (Day 82): claim stands on warrant, warrant on backing. Add <em>line of reasoning</em>, the chain joining them; note a warrant is close to Day 52's <em>axiom</em>.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑧ substantiate vs. corroborate vs. burden of proof</h4>
+    <p><strong>substantiate</strong> — <em>the evidence</em>; supporting a claim with grounds.<br>
+    <strong>corroborate</strong> — <em>the second source</em>; confirming an account independently.<br>
+    <strong>burden of proof</strong> — <em>the obligation</em>; the duty to supply that evidence in the first place.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three roles in proof (Day 82). Add <em>refutation</em>, showing the opposing claim fails — and pair with Day 83's <em>preponderance</em>, the evidence that meets the burden. Keep <em>corroborate</em> apart from <em>correlate</em> (Day 83).</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑨ counterargument vs. rebuttal vs. refutation</h4>
+    <p><strong>counterargument</strong> — <em>the opposing case</em>; the objection raised against your position.<br>
+    <strong>rebuttal</strong> — <em>the answer</em>; your reasoned response to that objection.<br>
+    <strong>refutation</strong> — <em>the disproof</em>; demonstrating the opposing claim is untenable.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three stages of engagement (Day 82). Add <em>validity</em>: whether the reasoning holds. Objection, answer, disproof — a chain a strong essay performs openly rather than hiding.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑩ differentiate vs. correlate vs. homology</h4>
+    <p><strong>differentiate</strong> — <em>the difference</em>; marking what separates two texts.<br>
+    <strong>correlate</strong> — <em>the relation</em>; showing features vary together.<br>
+    <strong>homology</strong> — <em>the shared structure</em>; the same job done with different material.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three comparative moves (Day 83). Add <em>relativise</em>, the caution that stops a finding becoming absolute. What divides, what links, what matches in structure.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑪ yardstick vs. benchmark vs. commensurate vs. disparity</h4>
+    <p><strong>yardstick</strong> — <em>the standard</em>; the abstract criterion applied to both texts.<br>
+    <strong>benchmark</strong> — <em>the reference</em>; the concrete mark or text against which one is measured.<br>
+    <strong>commensurate</strong> — <em>the fit</em>; proportionate, weighable on one scale.<br>
+    <strong>disparity</strong> — <em>the gap</em>; the conspicuous difference that needs explaining.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Four measures of comparison (Day 83): choose a yardstick, set a benchmark, ask whether the texts are commensurate, account for any disparity. Standard, mark, fit, gap.</span></p>
+  </div>
+  <div class="distinction-box">
+    <h4>⑫ weigh vs. adjudicate vs. verdict</h4>
+    <p><strong>weigh</strong> — <em>the process</em>; balancing competing readings.<br>
+    <strong>adjudicate</strong> — <em>the ruling</em>; deciding formally once both sides are heard.<br>
+    <strong>verdict</strong> — <em>the result</em>; the judged conclusion you state.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three stages of judgement (Day 83). Add <em>preponderance</em>, the evidence that tips the balance, and fold in Day 82's <em>burden of proof</em> — the reading with the preponderance has met it. Balancing, ruling, conclusion.</span></p>
+  </div>
+
+  <!-- ============ ASSESSMENT TIPS ============ -->
+  <h2><span class="icon">🎯</span> Assessment Tips</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Recognition is not ownership.</strong> You "know" a Week 13 term only when you can spell it, define it, and deploy it on an unseen passage in under a minute. The Master Sheet tests the first two; Your Task tests the third. All three must pass.
+    </li>
+    <li>
+      <strong>Reach for one term from each grid, every time.</strong> An essay that names twelve argument terms but no gesture toward a reader's position, the grammar of a phrase, or a judged comparison is unbalanced and caps below the top band. The Four-grid balance row is the single biggest lever on your mark — standpoint, meaning, case, verdict in one breath.
+    </li>
+    <li>
+      <strong>The pair is the differentiator.</strong> "The tone is angry" caps low; "the speaker's <em>appraisal</em> is <em>graduated</em> by intensifiers, and the <em>agency</em> is withheld through <em>grammatical metaphor</em> — 'the decision' hides who decided — so the <em>claim</em> rests on a <em>warrant</em> the text never states" earns the top band by naming the precise seam. The twelve distinctions are your edge — keep them alive into Week 14.
+    </li>
+    <li>
+      <strong>The four grids answer the four questions every HL essay and Paper 2 must answer.</strong> ① Positioned reader = "who stands where, and whose voice counts?" ② Grammar of meaning = "how does language produce that meaning?" ③ Building the case = "what is the claim, and what defends it?" ④ Reaching the verdict = "how do texts compare, and what is my judged position?" A top-band essay runs all four in a single paragraph.
+    </li>
+    <li>
+      <strong>Run the chain, don't list the parts.</strong> The power of Phase 4 is that the grids connect: a text's <em>interpellation</em> of its reader (①) is built from <em>engagement</em> and <em>appraisal</em> (②), becomes a <em>claim</em> with a <em>warrant</em> (③), and is finally <em>differentiated</em> and delivered as a <em>verdict</em> (④). An essay that shows this sequence reads as controlled and original — one argument seen from four stages.
+    </li>
+    <li>
+      <strong>Week 13 closes the first week of Phase 4.</strong> With the politics of reading, advanced stylistics, argumentative structure and comparative evaluation now in hand, you can take a position, prove it, weigh alternatives and judge — in speech and in writing. Lock these forty-eight in now: Week 14 continues <strong>Mastery &amp; Application</strong>, and the toolkit only gets sharper from here. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 86 (Next): Week 14, Day 1 — Phase 4 continues (reasoned default)</strong><br>
+    With Day 85 you close Week 13 and complete the first full cycle of <strong>Phase 4: Mastery &amp; Application</strong> — theory &rarr; stylistics &rarr; argument &rarr; comparison, consolidated and assessed. Day 86 opens <strong>Week 14</strong>, still inside Phase 4, where the vocabulary is tested against the two modes IB values most: the <em>Individual Oral</em> and the <em>HL essay</em>. A likely first topic is a reasoned default — <em>deploying the toolkit in speech and extended writing</em>, from naming a standpoint to landing a verdict without notes — but the exact Day 86 topic is a reasoned default; correct the sequence if a different ordering was intended.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 708 words learned (of ~1,300). Week 13 is complete: the politics of reading (Day 80) &rarr; advanced stylistic &amp; linguistic analysis (Day 81) &rarr; the argumentative essay (Day 82) &rarr; the comparative &amp; evaluative essay (Day 83), consolidated (Day 84) and assessed today. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 13, Day 85<br>
+  708 words learned so far (+0 today) · 592 to go · Week 13 Review &amp; Assessment 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
