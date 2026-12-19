@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 83 / 112 — Mastery &amp; Application: The Comparative &amp; Evaluative Essay — Weighing Two Texts</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 86 / 112 — Week 14, Day 1 — Mastery &amp; Application: Deploying the Toolkit — The Individual Oral &amp; the HL Essay</div>
+  <div class="date">Saturday, 19 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 14)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot today">86</div>
+      <div class="dot">87</div>
+      <div class="dot">88</div>
+      <div class="dot">89</div>
+      <div class="dot">90</div>
+      <div class="dot">91</div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      <strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> turns from building the toolkit to <em>performing</em> it. Week 13 gave you the theory, the stylistics, the argument and the comparison; Week 14 asks the harder question: can you deploy all of it live in the <strong>Individual Oral</strong> and sustain it across the <strong>HL essay</strong>? Today's twelve words are the vocabulary of that performance — framing an inquiry, sustaining an analysis, and delivering an argument under pressure. The arc of the week: deploying the toolkit (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89) &rarr; consolidation (Day 90) &rarr; assessment (Day 91).
+    </p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 86:</strong></td><td><strong>Deploying the Toolkit — The Individual Oral &amp; the HL Essay (today)</strong></td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 87:</strong></td><td>Week 14, Day 2 — The Individual Oral: the global issue and text-linking (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 88:</strong></td><td>Week 14, Day 3 — The HL essay: the line of inquiry (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 89:</strong></td><td>Week 14, Day 4 — Exam-condition precision (reasoned default)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 90:</strong></td><td>Week 14, Day 5 — Consolidation &amp; Review (0 new words)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 91:</strong></td><td>Week 14, Day 6 — Review &amp; Assessment (0 new words)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Day 71 spaced review<br>(Logical Fallacies &amp; the Language of Argument — false dilemma, post hoc, red herring, non sequitur…)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">12</div>
+      <div class="sr-note">Deploying the Toolkit — The Individual Oral &amp; the HL Essay</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">24</div>
+      <div class="sr-note">est. 35–45 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>From knowing to doing:</strong> for twelve weeks you have been naming the moves a reader makes. Today begins the conversion of that knowledge into performance — the vocabulary for what you <em>do</em> when you stand up to speak or sit down to write 1,500 words. The twelve words come in three clusters: <strong>framing the inquiry</strong> (provenance, delimitation, parameter, scope), <strong>sustaining the analysis</strong> (explicate, elaborate, delineate, granularity), and <strong>delivering the argument</strong> (extemporaneous, elocution, peroration, aplomb). They draw on the argument vocabulary of Day 71, the structural vocabulary of Week 12, and the critical toolkit of Week 13.
+    <br><br>
+    <strong>Today's flow:</strong> (1) Day 71 spaced review — twelve fallacies of argument, the <em>errors</em> a deployed argument must avoid &rarr; (2) twelve new terms in three clusters &rarr; (3) three distinction boxes &rarr; (4) practice. The Day 71 review is deliberate: before you perform an argument you must be able to recognise when one goes wrong. The review lands on the exact 15-day Ebbinghaus re-lock.
+  </div>
+
+  <!-- ============ DAY 71 SPACED REVIEW ============ -->
+  <h2><span class="icon">🔁</span> Day 71 Spaced Review — 12 Fallacies of Argument</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    A spaced pass on the <em>language of argument</em> from Day 71 (Week 11, Day 4). Read each, <strong>recall its precise fault before looking</strong>, then check. These are the errors a live oral and a written essay must steer clear of: recognizing a fallacy in someone else's reasoning is the first step to not committing one yourself. Keep two in view: <em>post hoc</em> and <em>non sequitur</em> — the fallacies of connection that undermine a chain of reasoning.
+  </p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">false dilemma</div>
+      <div class="rdef"><em>Presenting only two alternatives when more exist — an artificially narrowed "either/or" that forces a choice between pre-shaped positions.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">slippery slope</div>
+      <div class="rdef"><em>Asserting that a small first step must lead to an extreme consequence, without showing the causal link that carries it there.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">post hoc</div>
+      <div class="rdef"><em>Treating mere temporal sequence as proof of causation — "after this, therefore because of this"; B followed A does not mean A caused B.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">begging the question</div>
+      <div class="rdef"><em>Assuming in the premises the very conclusion the argument should prove — circular reasoning that smuggles the point at issue in as a given.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">hasty generalization</div>
+      <div class="rdef"><em>Drawing a broad conclusion from too few or unrepresentative instances — the leap from one case to "always" and "everyone".</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">red herring</div>
+      <div class="rdef"><em>An irrelevant point introduced to divert attention from the issue at stake — a distraction that seems relevant because it is vivid or emotionally charged.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">tu quoque</div>
+      <div class="rdef"><em>Dismissing an argument by accusing the speaker of hypocrisy or inconsistency rather than engaging with the claim itself — a personalised ad hominem.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">appeal to ignorance</div>
+      <div class="rdef"><em>Arguing a claim is true because it was never disproved, or false because it was never proved — treating absence of evidence as evidence.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">bandwagon</div>
+      <div class="rdef"><em>Treating widespread belief as proof of truth — "many people think it, so it must be right"; also appeal to popularity, ad populum.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">non sequitur</div>
+      <div class="rdef"><em>Latin for "it does not follow"; any conclusion not warranted by its premises — the general category under which fallacies of connection fall.</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">loaded question</div>
+      <div class="rdef"><em>A question that embeds an unproven assumption, so any direct answer appears to concede it — "have you stopped doing X?"</em></div>
+    </div>
+
+    <div class="review-card">
+      <div class="rword">special pleading</div>
+      <div class="rdef"><em>Applying a favourable exception to oneself or one's own side while holding others to a stricter rule — asymmetry disguised as principle.</em></div>
+    </div>
+
+  </div>
+  <div class="review-prompt">
+    <strong>Recall check:</strong> Which four are <em>fallacies of connection</em> (false dilemma, post hoc, slippery slope, non sequitur)? Which four are <em>fallacies of relevance or distraction</em> (red herring, tu quoque, appeal to ignorance, bandwagon)? Which four <em>assume or evade the question</em> (begging the question, hasty generalization, loaded question, special pleading)? As you meet today's terms, notice the bridge: a performance that <em>frames</em> its scope and <em>delineates</em> its claims is far less likely to commit these faults than one that improvises without a plan.
+  </div>
+
+  <!-- ============ NEW WORDS ============ -->
+  <h2><span class="icon">📖</span> Today's New Words — 12 Terms for Deploying the Toolkit</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+    <span class="category-badge gold">NEW CATEGORY — "DEPLOYING THE TOOLKIT: THE INDIVIDUAL ORAL &amp; THE HL ESSAY"</span>
+  </p>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;">
+    <strong style="color:var(--ink);">The vocabulary of performance, not just knowledge.</strong> Twelve terms in three clusters: <em>framing the inquiry</em> (provenance, delimitation, parameter, scope), <em>sustaining the analysis</em> (explicate, elaborate, delineate, granularity), and <em>delivering the argument</em> (extemporaneous, elocution, peroration, aplomb). They build on Day 71's fallacies, Week 12's text structure and Week 13's critical and argumentative toolkit. This is Phase 4 turning what you know into what you can do under exam conditions.
+  </p>
+
+  <!-- Word 1 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">provenance</span>
+      <span class="ipa">/ˈprɒvɪnəns/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The place, source or origin from which something comes — in literary study, the documented background of a text, quotation or claim.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the provenance of X" · "establish provenance" · "trace the provenance" · "of uncertain provenance"
+    </div>
+    <p class="example">
+      "Before trusting the statistic in the speech, the essay establishes its provenance — a campaign pamphlet, not an independent study — and the claim weakens."
+      <span class="source">— framing the inquiry, source before trust</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> In the IO and HL essay, evidence needs provenance. Saying where a quotation or source comes from turns a borrowed assertion into a situated, credible one. Links to Day 82's <em>substantiate</em> and <em>burden of proof</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the provenance of · establish provenance · trace the provenance · of uncertain provenance · dubious provenance · provenance of the text</p>
+  </div>
+
+  <!-- Word 2 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">delimitation</span>
+      <span class="ipa">/dɪˌlɪmɪˈteɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The act of fixing the boundaries or limits of something — here, defining precisely what an inquiry will and will not cover.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the delimitation of X" · "a careful delimitation" · "delimit the scope" · "by way of delimitation"
+    </div>
+    <p class="example">
+      "A clear delimitation keeps the essay honest: it studies the two poems' endings, not the whole of each author's career."
+      <span class="source">— framing the inquiry, fixing the ground</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The HL essay rewards a tight line of inquiry. Delimitation is the explicit move that says "this is my ground" — without it, an essay sprawls. Related to Day 82's <em>claim</em> and Day 83's <em>yardstick</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the delimitation of · a careful delimitation · delimit the scope · clear delimitation · by way of delimitation · narrow delimitation</p>
+  </div>
+
+  <!-- Word 3 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">parameter</span>
+      <span class="ipa">/pəˈræmɪtə/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">A limit or condition that defines the framework within which something operates — the constraints that make an analysis possible and keep it controlled.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "within the parameters of X" · "set the parameters" · "the parameters of the argument" · "broaden the parameters"
+    </div>
+    <p class="example">
+      "Working within the parameters of a ten-minute oral, the speaker selects two moments rather than surveying the whole text."
+      <span class="source">— framing the inquiry, the controlling frame</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Every IB response has parameters — word count, time, the set texts. Naming them shows control rather than complaint. Distinguish from Day 70's <em>constraints</em>: parameters are the frame you set for yourself, not forces acting on you.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> within the parameters · set the parameters · the parameters of · broaden the parameters · fixed parameters · define the parameters</p>
+  </div>
+
+  <!-- Word 4 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">scope</span>
+      <span class="ipa">/skəʊp/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The extent or range of subject matter covered by a piece of work — how wide the inquiry reaches.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the scope of X" · "broaden / narrow the scope" · "beyond the scope" · "a limited scope"
+    </div>
+    <p class="example">
+      "The scope of the comparison is deliberately narrow — one speech and one leaflet — so that the analysis can go deep rather than wide."
+      <span class="source">— framing the inquiry, range held in check</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Examiners reward depth over breadth. State the scope early and keep to it; a response that ranges too widely sacrifices the close reading the criteria reward. Links to <em>delimitation</em> (word 2): scope is the range, delimitation the act of fixing it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the scope of · broaden the scope · narrow the scope · beyond the scope · a limited scope · widen the scope</p>
+  </div>
+
+  <!-- Word 5 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">explicate</span>
+      <span class="ipa">/ˈeksplɪkeɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To explain and draw out the meaning of something in detail — to unfold what a text says and how it says it, line by line.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "explicate X" · "explicate a passage" · "a close explication" · "explicate the imagery"
+    </div>
+    <p class="example">
+      "The oral explicates the final couplet word by word, showing how the shift from 'I' to 'we' carries the poem's whole argument."
+      <span class="source">— sustaining the analysis, the close unpacking</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> <em>Explicate</em> is the verb of close reading — the HL essay's core activity. It is more rigorous than "explain": it implies working through the text's language rather than paraphrasing its idea. Links to Day 81's <em>construal</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> explicate a passage · explicate the text · a close explication · explicate the meaning · explicate line by line · careful explication</p>
+  </div>
+
+  <!-- Word 6 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">elaborate</span>
+      <span class="ipa">/ɪˈlæbərət/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To develop an idea or point with fuller detail and explanation — to add layers after the first statement.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "elaborate on X" · "elaborate a point" · "a fuller elaboration" · "elaborate the claim"
+    </div>
+    <p class="example">
+      "Having stated the thesis, the speaker elaborates with a single image, letting one detail carry the argument forward."
+      <span class="source">— sustaining the analysis, development after statement</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A point is not an argument until it is elaborated. In both modes, state a claim then develop it — the elaboration is where analysis lives. Distinguish from <em>explicate</em> (word 5): elaborate develops <em>your</em> point; explicate unpacks <em>the text</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> elaborate on · elaborate a point · a fuller elaboration · elaborate the claim · elaborate further · detailed elaboration</p>
+  </div>
+
+  <!-- Word 7 -->
+  <div class="word-card verb">
+    <div class="word-header">
+      <span class="word">delineate</span>
+      <span class="ipa">/dɪˈlɪnieɪt/</span>
+      <span class="pos">verb</span>
+    </div>
+    <p class="definition">To describe or set out something precisely and clearly — to mark out the contours of an idea, a pattern or a difference.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "delineate X" · "delineate the difference" · "a delineated pattern" · "clearly delineate"
+    </div>
+    <p class="example">
+      "The essay delineates the two speakers' positions precisely, so the reader can see exactly where their attitudes diverge."
+      <span class="source">— sustaining the analysis, mapping the structure</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Use <em>delineate</em> when mapping a structure — a pattern of imagery, a shift in voice, a line of reasoning. It is the precise cousin of Day 83's <em>differentiate</em>: delineate draws the outline, differentiate marks the difference.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> delineate the difference · delineate a pattern · clearly delineate · delineate the contours · a delineated account · sharply delineate</p>
+  </div>
+
+  <!-- Word 8 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">granularity</span>
+      <span class="ipa">/ɡrænjʊˈlærəti/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The degree of fineness or detail in an account — how small a unit of analysis you attend to, from a whole text down to a single word.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "granularity of X" · "a fine granularity" · "increase the granularity" · "at a level of granularity"
+    </div>
+    <p class="example">
+      "The analysis moves from the speech's overall structure to the granularity of one repeated word — and that shift in scale is its strength."
+      <span class="source">— sustaining the analysis, scale held under control</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Top-band responses control granularity: they zoom from macro to micro and back. Moving from a whole-text claim to a single word's connotation is the move examiners call "close reading". Links to Day 15's <em>diction</em> and Day 81's <em>construal</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> granularity of · a fine granularity · increase the granularity · at a level of · greater granularity · high granularity</p>
+  </div>
+
+  <!-- Word 9 -->
+  <div class="word-card adj">
+    <div class="word-header">
+      <span class="word">extemporaneous</span>
+      <span class="ipa">/ɪkˌstempəˈreɪniəs/</span>
+      <span class="pos">adjective</span>
+    </div>
+    <p class="definition">Spoken or performed without prior preparation — delivered on the spot; more broadly, seeming spontaneous and unscripted.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "an extemporaneous remark" · "speak extemporaneously" · "an extemporaneous delivery" · "extemporaneous argument"
+    </div>
+    <p class="example">
+      "The discussion section feels extemporaneous — the candidate answers a fresh question with a considered, structured response rather than a rehearsed script."
+      <span class="source">— delivering the argument, thinking live</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The Individual Oral's follow-up discussion is unscripted by design. <em>Extemporaneous</em> does not mean careless: it means the thinking is live but still disciplined. Prepare the thinking, not the words.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> an extemporaneous remark · speak extemporaneously · extemporaneous delivery · an extemporaneous response · extemporaneous speaking · apparently extemporaneous</p>
+  </div>
+
+  <!-- Word 10 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">elocution</span>
+      <span class="ipa">/ˌeləˈkjuːʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The art or manner of speaking clearly and expressively — the delivery of speech, its pace, emphasis and articulation.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "clear elocution" · "the art of elocution" · "careful elocution" · "elocution and delivery"
+    </div>
+    <p class="example">
+      "The speech's elocution — deliberate pauses, a falling cadence at each key line — tells the listener where the meaning lands before the words do."
+      <span class="source">— delivering the argument, voice as meaning</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> The IO is assessed partly on <em>how</em> you speak, not just what you say. Elocution is the vocabulary for discussing delivery as a meaning-making choice: pace, pause, emphasis. Links to Day 56's sound devices.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> clear elocution · the art of elocution · careful elocution · precise elocution · elocution and delivery · good elocution</p>
+  </div>
+
+  <!-- Word 11 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">peroration</span>
+      <span class="ipa">/ˌperəˈreɪʃn/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">The concluding section of a speech, in which the speaker gathers the argument to a memorable close — the formal summing-up.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "the peroration" · "a stirring peroration" · "end with a peroration" · "the peroration of the speech"
+    </div>
+    <p class="example">
+      "In the peroration, the speaker returns to the opening image, so the speech closes the circle it began — a structure that makes the argument feel inevitable."
+      <span class="source">— delivering the argument, the gathered close</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> A peroration is not a summary; it is the argument raised to its highest point. In the IO, ending by returning to your opening image is a structural choice worth naming. Links to Day 76's <em>ring composition</em>.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> the peroration · a stirring peroration · end with a peroration · the peroration of · a powerful peroration · deliver the peroration</p>
+  </div>
+
+  <!-- Word 12 -->
+  <div class="word-card noun">
+    <div class="word-header">
+      <span class="word">aplomb</span>
+      <span class="ipa">/əˈplɒm/</span>
+      <span class="pos">noun</span>
+    </div>
+    <p class="definition">Composed self-assurance and poise, especially in a demanding situation — the calm confidence of a controlled performance.</p>
+    <div class="usage-box">
+      <span class="label">Literary Usage Pattern</span>
+      "with aplomb" · "handle X with aplomb" · "great aplomb" · "deliver with aplomb"
+    </div>
+    <p class="example">
+      "She handles the follow-up question with aplomb, acknowledging its difficulty before answering — a composure that itself persuades the listener."
+      <span class="source">— delivering the argument, composure as persuasion</span>
+    </p>
+    <div class="ib-tip">
+      <span class="label">IB Tip</span> Confidence is assessable: the IO rewards a candidate who handles challenge calmly. <em>Aplomb</em> names that quality — but argue for it by describing the behaviour, not by claiming it. Show the poise; don't just assert it.
+    </div>
+    <p class="collocations"><strong>Common collocations:</strong> with aplomb · handle with aplomb · great aplomb · deliver with aplomb · remarkable aplomb · with considerable aplomb</p>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+
+  <div class="distinction-box">
+    <h4>1. provenance ↔ delimitation ↔ parameter ↔ scope — the source, the boundary, the frame, the range</h4>
+    <p><strong>Provenance</strong> is where a source comes from — the origin that makes evidence credible or suspect. <strong>Delimitation</strong> is the <em>act</em> of fixing boundaries: deciding what your inquiry will and will not cover. <strong>Parameter</strong> is the <em>frame</em> you set — the conditions within which the analysis runs. <strong>Scope</strong> is the resulting <em>range</em>: how wide the inquiry reaches. Sequence them: check the provenance of your evidence, delimit your ground, set the parameters, then state the scope — four moves that frame a controlled inquiry.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>2. explicate ↔ elaborate ↔ delineate ↔ granularity — unpack the text, develop your point, map the outline, control the scale</h4>
+    <p><strong>Explicate</strong> unpacks <em>the text's</em> language line by line. <strong>Elaborate</strong> develops <em>your own</em> point after stating it. <strong>Delineate</strong> maps the contours of a pattern or difference — it draws the outline. <strong>Granularity</strong> is the <em>scale</em> of attention, from whole text to single word. Keep the four apart: explicate the quotation, elaborate your claim, delineate the pattern, and adjust the granularity as you zoom from macro to micro. Add Day 83's <em>differentiate</em>: delineate draws the shape, differentiate marks where two things diverge.</p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>3. extemporaneous ↔ elocution ↔ peroration ↔ aplomb — the unscripted mode, the voice, the close, the composure</h4>
+    <p><strong>Extemporaneous</strong> describes delivery <em>without a script</em> — thinking live. <strong>Elocution</strong> is the <em>manner</em> of speaking: pace, pause, emphasis, articulation. <strong>Peroration</strong> is the <em>closing section</em> that gathers the argument to its high point. <strong>Aplomb</strong> is the <em>quality</em> of the performer — composed self-assurance under pressure. Together they name the oral performance: an extemporaneous answer, delivered with clear elocution, gathered into a peroration, and carried off with aplomb. Fold in Day 76's <em>ring composition</em>: a peroration that returns to the opening image closes the argument's circle.</p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice — From Knowledge to Performance</h2>
+  <div class="practice-box">
+    <p style="font-size:14px; color:var(--ink-soft);">Four drills. Write short answers; use the model patterns to check yourself.</p>
+
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Complete each sentence with a Day 86 term (each used once).</p>
+    <div class="word-bank">
+      <strong>Word Bank:</strong> provenance · delimitation · parameter · scope · explicate · elaborate · delineate · granularity · extemporaneous · elocution · peroration · aplomb
+    </div>
+    <ol>
+      <li>"Before trusting the statistic, the essay checks its ____________ — a campaign pamphlet, not a study."</li>
+      <li>"A clear ____________ keeps the essay to the two endings, not the authors' whole careers."</li>
+      <li>"Working within the ____________ of ten minutes, the speaker selects two moments."</li>
+      <li>"The ____________ of the comparison is narrow — one speech, one leaflet — so the analysis can go deep."</li>
+      <li>"The oral ____________ the final couplet word by word, showing how the shift in pronoun carries the argument."</li>
+      <li>"Having stated the thesis, the speaker ____________ with a single image."</li>
+      <li>"The essay ____________ the two positions so the reader sees exactly where they diverge."</li>
+      <li>"The analysis shifts scale from whole-text structure to the ____________ of one repeated word."</li>
+      <li>"The follow-up discussion feels ____________ — a considered answer to a fresh question, not a script."</li>
+      <li>"Deliberate pauses and a falling cadence show the speech's ____________ at work."</li>
+      <li>"In the ____________, the speaker returns to the opening image and closes the circle."</li>
+      <li>"She handles the challenge with ____________, acknowledging its difficulty before answering."</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 2: Mini performance paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE sentence for an IO or HL essay using <strong>at least three</strong> Day 86 terms.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "I have <em>[delimited]</em> the <em>[scope]</em> to two endings; I now <em>[explicate]</em> each word by word, and in the <em>[peroration]</em> return to the opening image to close the argument."</p>
+
+    <h3 style="margin-top:20px;">Exercise 3: Right term for the scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the description to the term and say why.</p>
+    <ol>
+      <li>"Where a quotation comes from — a pamphlet, not a study." → ____________ (provenance / scope — which, and why?)</li>
+      <li>"Unpacking the text's language line by line." → ____________ (explicate / elaborate — which, and why?)</li>
+      <li>"Answering a fresh question without a script." → ____________ (extemporaneous / extemporising on notes — which, and why?)</li>
+      <li>"The part of the speech that gathers the argument to its close." → ____________ (peroration / elaboration — which, and why?)</li>
+    </ol>
+
+    <h3 style="margin-top:20px;">Exercise 4: Distinguish-on-demand</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">For each set, write one sentence showing you control the difference:</p>
+    <ol>
+      <li><strong>delimitation</strong> / <strong>parameter</strong> / <strong>scope</strong> — show the act, the frame, the range.</li>
+      <li><strong>explicate</strong> / <strong>elaborate</strong> / <strong>delineate</strong> — show the text unpacked, the point developed, the pattern mapped.</li>
+      <li><strong>extemporaneous</strong> / <strong>elocution</strong> / <strong>aplomb</strong> — show the unscripted answer, the voice, the composure.</li>
+    </ol>
+  </div>
+
+  <!-- ============ STUDY TIPS ============ -->
+  <h2><span class="icon">🎯</span> Study Tips — From Knowing the Toolkit to Deploying It</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Frame before you speak or write.</strong> State the provenance of your evidence and the scope of your inquiry in the first minute. A reader who knows your ground can follow your argument; one who doesn't is lost from the start.
+    </li>
+    <li>
+      <strong>Delimit to go deep.</strong> A narrow scope is not a weakness — it is the condition of close reading. Two moments analysed well beat ten texts mentioned in passing.
+    </li>
+    <li>
+      <strong>Explicate the text, elaborate your point.</strong> Keep the two verbs apart: unpack what the words say, then develop what <em>you</em> make of them. Confusing them turns analysis into paraphrase or assertion.
+    </li>
+    <li>
+      <strong>Control the granularity.</strong> Move deliberately between macro and micro: a whole-text claim, then one word's connotation, then back to the argument. That zoom is what "close reading" looks like in practice.
+    </li>
+    <li>
+      <strong>Prepare the thinking, not the script.</strong> The IO discussion is extemporaneous by design. Rehearse your structure and evidence, then trust yourself to answer live — a memorised script collapses under a fresh question.
+    </li>
+    <li>
+      <strong>End by closing the circle.</strong> A peroration gathers the argument; returning to your opening image makes the ending feel earned. Show aplomb through behaviour — naming the difficulty, then answering it — rather than claiming confidence. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 87 (Next): Week 14, Day 2 — The Individual Oral: the global issue and text-linking (reasoned default)</strong><br>
+    Having learned to deploy the toolkit, you now turn to the first production mode in detail: the Individual Oral. A likely next topic is the vocabulary of the <em>global issue</em> — framing a concern that links a literary and a non-literary text, moving between the two, and keeping the connection analytical rather than decorative. This is a reasoned default; the exact Day 87 topic may be adjusted if a different ordering was intended.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 720 words learned (of ~1,300). Week 14 opens the performance phase of <strong>Phase 4 — Mastery &amp; Application</strong>: deploying the toolkit (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89), then consolidation and assessment. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 14, Day 86<br>
+  720 words learned so far (+12 today) · 580 to go · Phase 4 underway 🏆
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
