@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 87 / 112 — Mastery &amp; Application: The Individual Oral — Global Issues &amp; Text-Linking</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 87 / 112 — Week 14, Day 2 — Mastery &amp; Application: The Individual Oral — Global Issues &amp; Text-Linking</div>
+  <div class="date">Sunday, 20 December 2026</div>
+</header>
+<div class="container">
+  <h2><span class="icon">📅</span> This Week (Week 14)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker"><div class="dot done">86</div><div class="dot today">87</div><div class="dot">88</div><div class="dot">89</div><div class="dot">90</div><div class="dot">91</div></div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;"><strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> now turns from general performance to the Individual Oral. A strong IO needs more than two summaries: it needs a <strong>global issue</strong> that genuinely connects a literary and a non-literary text, and a line of linking that examines how each text constructs that issue. Today supplies the vocabulary for naming the issue, tracing power and showing interaction across texts. The arc: deploying the toolkit (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89) &rarr; consolidation (Day 90) &rarr; assessment (Day 91).</p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr><td style="padding:4px 0; width:14%; vertical-align:top;"><strong>Day 86:</strong></td><td>Deploying the Toolkit — The Individual Oral &amp; the HL Essay</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 87:</strong></td><td><strong>The Individual Oral: global issues and text-linking (today)</strong></td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 88:</strong></td><td>The HL essay: the line of inquiry</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 89:</strong></td><td>Exam-condition precision</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 90:</strong></td><td>Consolidation &amp; Review (0 new words)</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 91:</strong></td><td>Review &amp; Assessment (0 new words)</td></tr>
+    </table>
+  </div>
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review"><div class="sr-label">Review</div><div class="sr-count">12</div><div class="sr-note">Day 57 at the exact 30-day gap<br>Genre &amp; Mode terms</div></div>
+    <div class="sr-card new"><div class="sr-label">New Words</div><div class="sr-count">12</div><div class="sr-note">Global issues and text-linking</div></div>
+    <div class="sr-card total"><div class="sr-label">Today Total</div><div class="sr-count">24</div><div class="sr-note">est. 35–45 min</div></div>
+  </div>
+  <div class="recall-intro"><strong>From two texts to one analytical connection:</strong> the IO is not two mini-commentaries placed side by side. You must identify a global issue that matters beyond the texts, select a literary and a non-literary work, and show how both construct that issue differently. Today's clusters are <strong>naming the field</strong> (ubiquitous, contentious, polarisation), <strong>tracing power and circulation</strong> (disenfranchisement, hegemonic, legitimise, dissemination), and <strong>making the link analytical</strong> (interconnectedness, transcend, ramification, relay, interplay). The Day 57 genre review matters because genre is one of the cleanest ways to compare how different texts handle the same issue.</div>
+  <h2><span class="icon">🔁</span> Day 57 Spaced Review — 12 Genre &amp; Mode Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">This is the exact 30-day mastery re-lock from Day 57. Cover each definition and recall the term, then explain how genre or mode shapes the treatment of a global issue. Keep <em>dramatic monologue</em> and <em>lyric</em> in view: a single voice can be socially situated even when it sounds private.</p>
+  <div class="review-grid"><div class="review-card"><div class="rword">tragedy</div><div class="rdef"><em>A serious dramatic genre in which a protagonist suffers a catastrophic reversal, often through a fatal flaw, evoking pity and fear.</em></div></div><div class="review-card"><div class="rword">comedy</div><div class="rdef"><em>A dramatic genre that moves toward social harmony, often through mistaken identity, comic disorder and marriage.</em></div></div><div class="review-card"><div class="rword">pastoral</div><div class="rdef"><em>A genre idealising rural life, often using shepherds to contrast innocence and simplicity with courtly corruption.</em></div></div><div class="review-card"><div class="rword">gothic</div><div class="rdef"><em>A genre of mystery, suspense and the supernatural, frequently using isolated settings and transgressive desires.</em></div></div><div class="review-card"><div class="rword">bildungsroman</div><div class="rdef"><em>A novel of formation, tracing a protagonist’s development from childhood or youth toward maturity.</em></div></div><div class="review-card"><div class="rword">elegy</div><div class="rdef"><em>A poem or work expressing grief, usually for the dead; also a reflective, mournful meditative poem.</em></div></div><div class="review-card"><div class="rword">ode</div><div class="rdef"><em>A formal lyrical poem of elevated address, often praising a person, place or abstract quality.</em></div></div><div class="review-card"><div class="rword">ballad</div><div class="rdef"><em>A narrative song or poem, often telling a dramatic story in simple stanzas with repetition.</em></div></div><div class="review-card"><div class="rword">dramatic monologue</div><div class="rdef"><em>A poem in which a single speaker addresses an implied listener and inadvertently reveals character.</em></div></div><div class="review-card"><div class="rword">epic</div><div class="rdef"><em>A long narrative work celebrating a heroic quest, often involving a journey, battles and a culture’s values.</em></div></div><div class="review-card"><div class="rword">lyric</div><div class="rdef"><em>A short, expressive poem or mode presenting a speaker’s thoughts or feelings rather than a sustained narrative.</em></div></div><div class="review-card"><div class="rword">confessional</div><div class="rdef"><em>A mode of poetry drawing intensely on private experience, trauma or the speaker’s personal life.</em></div></div></div>
+  <div class="review-prompt"><strong>Recall check:</strong> Name a genre that can show power publicly through action (tragedy), one that can expose private ideology through speech (dramatic monologue), and one that places personal development inside a social journey (bildungsroman). Then ask: how would the same global issue change if it were presented as an ode, a confession or an epic?</div>
+  <h2><span class="icon">📖</span> Today's New Words — 12 Terms for Global Issues &amp; Text-Linking</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;"><span class="category-badge gold">NEW CATEGORY — "THE INDIVIDUAL ORAL: GLOBAL ISSUES &amp; TEXT-LINKING"</span><br><strong>Specific enough to matter, connected enough to compare.</strong> Use these words to move from a broad topic such as power or technology to a contestable global issue, then demonstrate the relationship between your two texts. The goal is never to decorate the oral with difficult vocabulary; it is to make each claim more exact.</p>
+  <div class="word-card adj">
+    <div class="word-header"><span class="word">ubiquitous</span><span class="ipa">/juːˈbɪkwɪtəs/</span><span class="pos">adj</span></div>
+    <p class="definition">Present or found everywhere; so widespread that it seems almost inescapable.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>a ubiquitous presence · ubiquitous in X · become increasingly ubiquitous · ubiquitous imagery</div>
+    <p class="example">"The ban on public phones is framed not as an unusual restriction but as a response to a ubiquitous habit, making the policy appear to answer a universal condition."<span class="source">— An editorial on school phone bans normalises its proposal by describing phones as ubiquitous.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> In the IO, ask whether the text makes a social practice seem universal. Ubiquitous means everywhere, not merely common; use it when the claim of all-pervasiveness is itself doing persuasive work.</div>
+    <p class="collocations"><strong>Common collocations:</strong> ubiquitous presence · ubiquitous in · increasingly ubiquitous · almost ubiquitous</p>
+  </div><div class="word-card adj">
+    <div class="word-header"><span class="word">contentious</span><span class="ipa">/kənˈtenʃəs/</span><span class="pos">adj</span></div>
+    <p class="definition">Likely to cause disagreement or controversy; involving prolonged and heated dispute.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>a contentious issue · highly contentious · contentious debate · contentious claim</div>
+    <p class="example">"The proposal to turn the common into luxury flats is contentious: the novel&#x27;s affluent characters celebrate improvement, while the unemployed men experience the same change as dispossession."<span class="source">— The Great Gatsby links urban redevelopment to conflicting class interests.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> A global issue must be contentious, not just important. Show where reasonable positions clash and how each text enters that dispute. Avoid labelling every difficult topic contentious without evidence of disagreement.</div>
+    <p class="collocations"><strong>Common collocations:</strong> contentious issue · highly contentious · contentious debate · contentious proposal · increasingly contentious</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">polarisation</span><span class="ipa">/ˌpəʊləraɪˈzeɪʃn/</span><span class="pos">noun</span></div>
+    <p class="definition">The division of opinions, groups or society into two opposing and increasingly separate camps.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>growing polarisation · political polarisation · deepen polarisation · a polarised society</div>
+    <p class="example">"The opposing households in Verona do not merely disagree; their mutual hostility produces a polarisation in which a middle position becomes almost impossible to imagine."<span class="source">— Romeo and Juliet presents a feud sustained by inherited group loyalty.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Use polarisation only when the division is structured and intensifying, not simply when two characters disagree. Name the camps, the dividing belief and the cost of losing common ground.</div>
+    <p class="collocations"><strong>Common collocations:</strong> growing polarisation · political polarisation · deepen polarisation · social polarisation · polarisation between</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">disenfranchisement</span><span class="ipa">/ˌdɪsɪnˈfræntʃaɪzmənt/</span><span class="pos">noun</span></div>
+    <p class="definition">The deprivation of a right, power or opportunity, especially the right to vote or the ability to participate fully in society.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>political disenfranchisement · systematic disenfranchisement · disenfranchisement of · widespread disenfranchisement</div>
+    <p class="example">"The factory owner&#x27;s control of work and housing leaves the men economically disenfranchised, but the play also shows that formal freedom alone does not give them political power."<span class="source">— A Doll&#x27;s House connects economic dependence with restricted social agency.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Move beyond legal rights: disenfranchisement can operate through money, language, race, gender or access. Identify both the excluded group and the mechanism that keeps it from participating.</div>
+    <p class="collocations"><strong>Common collocations:</strong> political disenfranchisement · widespread disenfranchisement · systematic disenfranchisement · disenfranchisement of</p>
+  </div><div class="word-card adj">
+    <div class="word-header"><span class="word">hegemonic</span><span class="ipa">/ˌhedʒɪˈmɒnɪk/</span><span class="pos">adj</span></div>
+    <p class="definition">Relating to hegemony: the dominance of one social group's ideas, values or interests, accepted partly as normal or common sense.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>hegemonic ideals · a hegemonic discourse · challenge hegemonic norms · hegemonic masculinity</div>
+    <p class="example">"The repeated description of marriage as a woman&#x27;s highest duty reveals the hegemonic ideal of domestic femininity, while Nora&#x27;s final exit exposes the cost of accepting it."<span class="source">— A Doll&#x27;s House examines the ideal of the angel in the house.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Hegemonic power is stronger than force: it works by appearing natural. In an IO, connect a dominant ideal to a character who resists or is damaged by it. Capitalise only when quoting a specific theory.</div>
+    <p class="collocations"><strong>Common collocations:</strong> hegemonic ideals · hegemonic norms · a hegemonic discourse · challenge hegemonic power</p>
+  </div><div class="word-card verb">
+    <div class="word-header"><span class="word">legitimise</span><span class="ipa">/lɪˈdʒɪtɪmaɪz/</span><span class="pos">verb</span></div>
+    <p class="definition">To make something seem lawful, reasonable or acceptable by giving it a justifying basis.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>legitimise power · legitimise a claim · legitimise inequality · seek to legitimise</div>
+    <p class="example">"By presenting the marriage as Nora&#x27;s natural destiny, the Helmers legitimise her dependence: a historically contingent arrangement is made to appear inevitable."<span class="source">— A Doll&#x27;s House exposes how domestic authority is justified as natural.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> In the IO, separate legitimacy from legality. A law may be legal but struggle for legitimacy. Show the legitimising strategy — tradition, statistics, religion, expertise or a compelling story — and ask who benefits.</div>
+    <p class="collocations"><strong>Common collocations:</strong> legitimise power · legitimise a claim · legitimise inequality · seek to legitimise · legitimise authority</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">dissemination</span><span class="ipa">/dɪˌsemɪˈneɪʃn/</span><span class="pos">noun</span></div>
+    <p class="definition">The act of spreading information, ideas or messages widely to many people.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>the dissemination of information · mass dissemination · rapid dissemination · control dissemination</div>
+    <p class="example">"The letter&#x27;s circulation disseminates Brabantio&#x27;s accusation through Venice, turning a private grievance into public knowledge that the Duke must manage."<span class="source">— Othello shows how quickly a reported scandal travels through a community.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Ask who controls the route, audience and framing of a message. Dissemination describes spread, not necessarily belief; a widely shared claim can still be challenged or resisted.</div>
+    <p class="collocations"><strong>Common collocations:</strong> dissemination of information · mass dissemination · rapid dissemination · control dissemination · digital dissemination</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">interconnectedness</span><span class="ipa">/ˌɪntəkəˈnektɪdnəs/</span><span class="pos">noun</span></div>
+    <p class="definition">The state or quality of being connected to and affecting one another; mutual dependence.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>the interconnectedness of X · global interconnectedness · social interconnectedness · highlight interconnectedness</div>
+    <p class="example">"The personal memories are placed beside public history to insist on the interconnectedness of private life and political upheaval."<span class="source">— Persepolis links the Satrapi family&#x27;s choices to the Iranian Revolution.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> This is a useful global-issue term, but do not use it as a vague slogan. Name the exact connections, directions of influence and the evidence in each text. Link the political and the personal without flattening their differences.</div>
+    <p class="collocations"><strong>Common collocations:</strong> global interconnectedness · the interconnectedness of · social interconnectedness · economic interconnectedness</p>
+  </div><div class="word-card verb">
+    <div class="word-header"><span class="word">transcend</span><span class="ipa">/trænˈsend/</span><span class="pos">verb</span></div>
+    <p class="definition">To go beyond the limits, boundaries or ordinary range of something; to surpass.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>transcend boundaries · transcend categories · transcend the personal · transcend time</div>
+    <p class="example">"By turning the lovers&#x27; deaths into a shared public memory, the ending appears to transcend the feud, although the reconciliation has been purchased with their lives."<span class="source">— Romeo and Juliet&#x27;s final reconciliation follows catastrophic loss.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Transcend is ambitious: identify the limit crossed and explain how. A character can transcend social expectations, but do not claim a text transcends politics without showing how form or perspective enables that movement.</div>
+    <p class="collocations"><strong>Common collocations:</strong> transcend boundaries · transcend categories · transcend the personal · transcend time · seem to transcend</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">ramification</span><span class="ipa">/ˌræmɪfɪˈkeɪʃn/</span><span class="pos">noun</span></div>
+    <p class="definition">A consequence or effect of an action or decision, especially one that spreads into further developments; usually plural.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>wide-ranging ramifications · serious ramifications · the ramifications of · unforeseen ramifications</div>
+    <p class="example">"Macbeth&#x27;s murder of Duncan has ramifications far beyond the removal of a king: it destabilises legitimacy, trust and his own sense of safety."<span class="source">— Macbeth traces the expanding political and psychological effects of regicide.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Use ramifications when you follow causes into multiple consequences. Name the initiating act, then distinguish the immediate result from its later, branching effects. Do not reduce it to a synonym for importance.</div>
+    <p class="collocations"><strong>Common collocations:</strong> serious ramifications · wide-ranging ramifications · unforeseen ramifications · the ramifications of · political ramifications</p>
+  </div><div class="word-card verb">
+    <div class="word-header"><span class="word">relay</span><span class="ipa">/ˈriːleɪ/</span><span class="pos">verb</span></div>
+    <p class="definition">To receive and pass on information, a message or an emotion to someone else; also, to broadcast a programme.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>relay a message · relay information · relay through · relayed by</div>
+    <p class="example">"The Nurse relays Romeo&#x27;s message to Juliet, but her comic delay shows that mediation can distort as well as deliver meaning."<span class="source">— Romeo and Juliet uses intermediaries to shape the lovers&#x27; information.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> In an IO, consider every intermediary: a narrator, letter, screen, translator or witness. To relay is to pass on, not to originate; ask what is added, lost or reframed in transmission.</div>
+    <p class="collocations"><strong>Common collocations:</strong> relay a message · relay information · relay through · relayed by · relay an account</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">interplay</span><span class="ipa">/ˈɪntəpleɪ/</span><span class="pos">noun</span></div>
+    <p class="definition">The way two or more things interact or affect each other, producing a combined effect.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>the interplay between X and Y · a complex interplay · the interplay of · interplay among</div>
+    <p class="example">"The novel&#x27;s glittering parties create an interplay between wealth and performance: money buys the setting, but the guests&#x27; behaviour reveals its moral emptiness."<span class="source">— The Great Gatsby connects material display with identity.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Interplay is relational, not additive. Explain how each element changes the other rather than listing two features side by side. It is especially useful for linking form, context and meaning in a global issue.</div>
+    <p class="collocations"><strong>Common collocations:</strong> the interplay between · the interplay of · a complex interplay · interplay among · dynamic interplay</p>
+  </div>
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+  <div class="distinction-box"><h4>1. ubiquitous ↔ contentious ↔ polarisation — prevalence, dispute, division</h4><p><strong>Ubiquitous</strong> means present everywhere: it concerns reach. <strong>Contentious</strong> means provoking disagreement: it concerns dispute. <strong>Polarisation</strong> means a division into opposing camps: it concerns the structure of that dispute. A practice may be ubiquitous without being contentious, or contentious without polarising society. For a strong IO, test all three separately: how widespread is it, who disagrees, and has disagreement hardened into opposing camps?</p></div>
+  <div class="distinction-box"><h4>2. disenfranchisement ↔ hegemonic — exclusion by mechanism, dominance by consent</h4><p><strong>Disenfranchisement</strong> is the loss or denial of rights, opportunities or participation; name who is excluded and how. <strong>Hegemonic</strong> describes dominance that is maintained partly because a group's values are accepted as normal. They can connect: a hegemonic ideal may support disenfranchisement. But they are not synonyms. Nora in <em>A Doll's House</em> is disenfranchised by legal and economic arrangements, while the ideal of self-sacrificing womanhood is hegemonic because Torvald treats it as natural.</p></div>
+  <div class="distinction-box"><h4>3. interconnectedness ↔ interplay ↔ ramification ↔ relay ↔ transcend — five different relations</h4><p><strong>Interconnectedness</strong> is the condition of being connected. <strong>Interplay</strong> is the active interaction between elements. <strong>Ramification</strong> is a branching consequence of an act. <strong>Relay</strong> is the transmission of a message through an intermediary. <strong>Transcend</strong> means going beyond a limit. A letter can <em>relay</em> information; its circulation can create <em>ramifications</em>; public and private life show <em>interconnectedness</em>; form and content exist in <em>interplay</em>; a reconciliation may appear to <em>transcend</em> division, but only if you prove it.</p></div>
+  <h2><span class="icon">✏️</span> Practice — Building the IO Connection</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <div class="word-bank"><strong>Word Bank:</strong> ubiquitous · contentious · polarisation · disenfranchisement · hegemonic · legitimise · dissemination · interconnectedness · transcend · ramification · relay · interplay</div>
+    <ol>
+      <li>The documentary treats smartphones as ____________, but the claim that everyone owns one needs evidence.</li>
+      <li>The reform is ____________ because parents and teachers disagree about both its purpose and its effects.</li>
+      <li>Party political ____________ leaves little shared ground for compromise.</li>
+      <li>Without the right to organise, the workers experience political ____________.</li>
+      <li>The advertisement presents one body ideal as ____________: normal, desirable and beyond question.</li>
+      <li>The speech uses tradition to ____________ unequal access to education.</li>
+      <li>The campaign depends on the rapid digital ____________ of a single image.</li>
+      <li>The memoir stresses the ____________ of family decisions and national events.</li>
+      <li>The ending seems to ____________ the feud, but only after irreversible loss.</li>
+      <li>The investigation has serious ____________ for both the company and its regulators.</li>
+      <li>The witness ____________ the victim's account, changing its framing in the process.</li>
+      <li>The ____________ between headline and photograph alters the article's apparent neutrality.</li>
+    </ol>
+    <h3>Exercise 2: Build a global-issue bridge</h3>
+    <p style="font-size:13px; color:var(--ink-soft);">Pair <em>A Doll's House</em> with an editorial on workplace equality. Write two sentences: one uses <strong>contentious</strong> and <strong>hegemonic</strong> to define the issue; the other uses <strong>interplay</strong> and a formal detail from each text to compare their methods. Do not say both texts are “about equality”.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Workplace equality remains contentious because hegemonic assumptions about women's competence structure apparently neutral hiring practices. The play's interplay between Torvald's diminutive pet names and Nora's growing formality exposes domestic hierarchy, whereas the editorial's use of statistics..."</p>
+    <h3>Exercise 3: Right term for the scenario</h3>
+    <ol>
+      <li>A slogan appears on every platform, in every country. → ____________ (ubiquitous / contentious)</li>
+      <li>A decision produces legal, financial and reputational consequences. → ____________ (ramifications / relay)</li>
+      <li>A poet addresses an absent beloved and reveals a corrupt public speaker. → which Day 57 term? ____________</li>
+      <li>A story joins a daughter's rebellion to a national revolution. → ____________ (interconnectedness / polarisation)</li>
+    </ol>
+    <h3>Exercise 4: Distinguish-on-demand</h3>
+    <ol><li>Write one sentence in which <strong>interplay</strong> cannot be replaced by <strong>interconnectedness</strong>.</li><li>Write one sentence distinguishing <strong>disenfranchisement</strong> from a <strong>hegemonic</strong> ideal.</li><li>Explain why <strong>transcend</strong> requires proof of a boundary crossed, whereas <strong>ubiquitous</strong> requires proof of reach.</li></ol>
+  </div>
+  <h2><span class="icon">🎯</span> Study Tips — A Global Issue Is a Connection, Not a Topic</h2>
+  <ol class="tips-list">
+    <li><strong>Test the issue before writing the line.</strong> “Technology” is a topic. “The normalisation of surveillance as a condition of safety” is an issue: it is specific, contestable and extends beyond your two texts.</li>
+    <li><strong>Make one text challenge the other.</strong> Do not simply say both texts agree. Ask what the literary text reveals that the non-literary text obscures, or where the non-literary text complicates the literary work's position.</li>
+    <li><strong>Link at the level of choices.</strong> Compare a narrative voice with a headline, a symbol with a statistic, or a stage direction with a photograph caption. Always connect form to the global issue.</li>
+    <li><strong>Use hegemonic precisely.</strong> Identify the dominant belief, who benefits from it and how a text makes it appear natural. Without those three steps, the term is only a label.</li>
+    <li><strong>Follow the chain.</strong> A useful sequence is: issue &rarr; message &rarr; relay &rarr; ramifications &rarr; resistance or transcendence. Use only the links your evidence supports.</li>
+    <li><strong>Keep the two texts in balance.</strong> A global issue that appears in one paragraph and disappears for five minutes is not a connection. Return to both works at every major turn, and finish by explaining what the comparison reveals. 🏆</li>
+  </ol>
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);"><strong style="color:var(--ink);">Day 88 (Next): Week 14, Day 3 — The HL Essay: The Line of Inquiry</strong><br>Having practised the IO's global issue and cross-text link, you will turn to the HL essay: framing a focused line of inquiry, selecting a field of debate, and building an argument that stays anchored in detailed textual evidence. This continues the Week 14 performance arc rather than starting a new phase.<br><br><strong style="color:var(--ink);">Milestone:</strong> 732 words learned (of ~1,300). Phase 4 Week 14: toolkit deployment (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89), then consolidation and assessment. 🏆</div>
+</div>
+<footer><strong>IB English Vocabulary Mastery Programme</strong> · Week 14, Day 87<br>732 words learned so far (+12 today) · 568 to go · Phase 4 underway 🏆</footer>
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
