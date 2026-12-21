@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 88 / 112 — Mastery &amp; Application: The HL Essay — The Line of Inquiry</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 88 / 112 — Week 14, Day 3 — Mastery &amp; Application: The HL Essay — The Line of Inquiry</div>
+  <div class="date">Monday, 21 December 2026</div>
+</header>
+<div class="container">
+  <h2><span class="icon">📅</span> This Week (Week 14)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker"><div class="dot done">86</div><div class="dot done">87</div><div class="dot today">88</div><div class="dot">89</div><div class="dot">90</div><div class="dot">91</div></div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;"><strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> now turns from the Individual Oral to the HL essay. Where the IO needs a global issue linking two texts, the HL essay needs a <strong>line of inquiry</strong>: a focused, investigable question that one text is examined through. Today supplies the vocabulary for framing that question, focusing the field, and sustaining a single argument across the whole essay. The arc: deploying the toolkit (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89) &rarr; consolidation (Day 90) &rarr; assessment (Day 91).</p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr><td style="padding:4px 0; width:14%; vertical-align:top;"><strong>Day 86:</strong></td><td>Deploying the Toolkit — The Individual Oral &amp; the HL Essay</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 87:</strong></td><td>The Individual Oral: global issues and text-linking</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 88:</strong></td><td><strong>The HL essay: the line of inquiry (today)</strong></td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 89:</strong></td><td>Exam-condition precision</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 90:</strong></td><td>Consolidation &amp; Review (0 new words)</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 91:</strong></td><td>Review &amp; Assessment (0 new words)</td></tr>
+    </table>
+  </div>
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review"><div class="sr-label">Review</div><div class="sr-count">12</div><div class="sr-note">Day 58 at the exact 30-day gap<br>Narrative &amp; Focalisation terms</div></div>
+    <div class="sr-card new"><div class="sr-label">New Words</div><div class="sr-count">12</div><div class="sr-note">The HL essay line of inquiry</div></div>
+    <div class="sr-card total"><div class="sr-label">Today Total</div><div class="sr-count">24</div><div class="sr-note">est. 35–45 min</div></div>
+  </div>
+  <div class="recall-intro"><strong>From a topic to an investigable question:</strong> the HL essay is not a general essay about a text; it is a sustained inquiry into one focused aspect. You frame a question, focus the field you will cover, and then carry a single line of reasoning from opening to close. Today's clusters are <strong>framing the question</strong> (inquiry, proposition, hypothesis, conjecture), <strong>focusing the field</strong> (circumscribe, refine, terrain, avenue), and <strong>sustaining the argument</strong> (sustain, trajectory, through-line, grounding). The Day 58 narrative-and-focalisation review matters because close reading of <em>who sees and who tells</em> is one of the richest sources of a focused line of inquiry.</div>
+  <h2><span class="icon">🔁</span> Day 58 Spaced Review — 12 Narrative &amp; Focalisation Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">This is the exact 30-day mastery re-lock from Day 58. Cover each definition and recall the term, then ask how the narrating voice and the ordering of events could become the focus of an essay question. Keep <em>homodiegetic</em> and <em>heterodiegetic</em> in view: whether the narrator is inside the story changes what the text can know and admit.</p>
+  <div class="review-grid"><div class="review-card"><div class="rword">diegesis</div><div class="rdef"><em>The total narrated world of a text — the characters, events, spaces and duration invoked by the telling.</em></div></div><div class="review-card"><div class="rword">mimesis</div><div class="rdef"><em>Imitative representation: the showing of action directly rather than its telling (the opposite of diegesis).</em></div></div><div class="review-card"><div class="rword">extradiegetic</div><div class="rdef"><em>Situated outside the narrated world — a narrative level above the story, such as an outer frame narrator.</em></div></div><div class="review-card"><div class="rword">intradiegetic</div><div class="rdef"><em>Situated inside the narrated world — narration told by a character or level within the story itself.</em></div></div><div class="review-card"><div class="rword">homodiegetic</div><div class="rdef"><em>A narrator who is also a character in the story they tell, speaking from within the events.</em></div></div><div class="review-card"><div class="rword">heterodiegetic</div><div class="rdef"><em>A narrator who is not a character in the story they tell, speaking from outside the events.</em></div></div><div class="review-card"><div class="rword">analepsis</div><div class="rdef"><em>A retrospective narrative move — a leap back to an earlier moment in story-time, such as a flashback.</em></div></div><div class="review-card"><div class="rword">prolepsis</div><div class="rdef"><em>An anticipatory narrative move — a leap forward to a later moment, such as a flash-forward or foretelling.</em></div></div><div class="review-card"><div class="rword">anachrony</div><div class="rdef"><em>The disturbance of chronological order in narration; the general term for any displacement of story-time against discourse-time.</em></div></div><div class="review-card"><div class="rword">verisimilitude</div><div class="rdef"><em>The quality of lifelikeness or plausibility in a represented world — the reader's willingness to accept the diegesis as true to life.</em></div></div><div class="review-card"><div class="rword">defamiliarisation</div><div class="rdef"><em>The Formalist device of making the familiar strange, so that ordinary perception is renewed rather than automated.</em></div></div><div class="review-card"><div class="rword">free indirect discourse</div><div class="rdef"><em>A mode blending third-person report with a character's idiom, tense and tone, hovering between narrator and character.</em></div></div></div>
+  <div class="review-prompt"><strong>Recall check:</strong> Name the term for a narrator who is also a character (homodiegetic), the move that leaps back to an earlier moment (analepsis), and the mode that blends narrator and character voice (free indirect discourse). Then ask: how would a line of inquiry into <em>A Doll's House</em> change if the play's final silence were narrated by an omniscient, heterodiegetic voice rather than left on the stage?</div>
+  <h2><span class="icon">📖</span> Today's New Words — 12 Terms for The HL Essay: The Line of Inquiry</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;"><span class="category-badge gold">NEW CATEGORY — "THE HL ESSAY: THE LINE OF INQUIRY"</span><br><strong>A question you can investigate, a field you can bound, an argument you can hold.</strong> Use these words to turn a broad topic into a focused line of inquiry, to keep your essay within a defensible scope, and to carry one thread of reasoning to the end. The goal is an essay that reads as a single investigation, not a list of observations.</p>
+  <div class="word-card noun">
+    <div class="word-header"><span class="word">inquiry</span><span class="ipa">/ɪnˈkwaɪəri/</span><span class="pos">noun</span></div>
+    <p class="definition">A focused investigation or a systematic search for understanding; the guiding question an essay sets out to explore rather than a topic it merely describes.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>a line of inquiry · an inquiry into X · pursue an inquiry · the inquiry centres on</div>
+    <p class="example">"Rather than ask whether the novel is 'about' wealth, the essay pursues a single inquiry: how the green light changes meaning each time Gatsby sees it."<span class="source">— A focused HL essay turns a broad theme into an investigable question.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> The HL essay is defined by its line of inquiry. State it early and keep it visible. A topic ("ambition in Macbeth") is not an inquiry; a question ("how the play makes ambition sound like self-justification") is. Every paragraph should answer some part of it.</div>
+    <p class="collocations"><strong>Common collocations:</strong> line of inquiry · inquiry into · pursue an inquiry · central inquiry · inquiry centres on</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">proposition</span><span class="ipa">/ˌprɒpəˈzɪʃn/</span><span class="pos">noun</span></div>
+    <p class="definition">A statement or claim put forward as true and offered for examination or proof; the substantive assertion an inquiry tests.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>advance a proposition · the proposition that X · a central proposition · test a proposition</div>
+    <p class="example">"The essay advances the proposition that Nora's departure is less an act of freedom than a refusal of the roles available to her, and then weighs the closing stage directions against it."<span class="source">— A Doll's House is read through a testable claim rather than a summary.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Distinguish a proposition from a premise (Day 22): a premise is a starting assumption an argument builds on, while a proposition is the claim being examined. Phrase your proposition as a sentence that could be disagreed with; if nobody could disagree, it is not a proposition.</div>
+    <p class="collocations"><strong>Common collocations:</strong> advance a proposition · the proposition that · central proposition · test a proposition · defend a proposition</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">hypothesis</span><span class="ipa">/haɪˈpɒθəsɪs/</span><span class="pos">noun</span></div>
+    <p class="definition">A tentative explanation or predicted answer adopted at the start of an inquiry and then tested against evidence.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>form a hypothesis · the hypothesis that X · test a hypothesis · a working hypothesis</div>
+    <p class="example">"The analysis begins with the working hypothesis that the repeated word 'nothing' drains the language of authority, and checks it against the play's opening exchanges."<span class="source">— A hypothesis about Macbeth is tested line by line.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> A hypothesis gives your inquiry direction without prejudging the answer: you must be willing for the evidence to defeat it. Say what would count against your hypothesis. This is what makes an essay investigative rather than a hunt for confirming quotes.</div>
+    <p class="collocations"><strong>Common collocations:</strong> form a hypothesis · test a hypothesis · working hypothesis · the hypothesis that · confirm or reject</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">conjecture</span><span class="ipa">/kənˈdʒektʃə/</span><span class="pos">noun</span></div>
+    <p class="definition">An inference or conclusion drawn from incomplete evidence; a reasoned guess that is plausible but not proved.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>pure conjecture · a plausible conjecture · conjecture about X · it is conjecture that</div>
+    <p class="example">"That the letter's anonymous author is the narrator remains conjecture: the text withholds the attribution, and the essay must mark the limit of what can be known."<span class="source">— Closing an argument by separating proof from plausible conjecture in Othello.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Strong essays signal the difference between what a text shows and what a reader infers. Use conjecture for the latter, and say what evidence would be needed to settle it. Do not present guesswork as fact: hedging a claim is a mark of precision, not weakness.</div>
+    <p class="collocations"><strong>Common collocations:</strong> pure conjecture · plausible conjecture · conjecture about · it is conjecture that · educated conjecture</p>
+  </div><div class="word-card verb">
+    <div class="word-header"><span class="word">circumscribe</span><span class="ipa">/ˈsɜːkəmskraɪb/</span><span class="pos">verb</span></div>
+    <p class="definition">To draw a boundary around something; to restrict an inquiry or argument to a defined, manageable scope.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>circumscribe the scope · circumscribe an inquiry · narrowly circumscribed · circumscribed by</div>
+    <p class="example">"The essay circumscribes its scope to the final two chapters, resisting the temptation to summarise the whole novel and gaining depth in exchange."<span class="source">— A focused reading bounds its material before analysis begins.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> A common HL essay failure is attempting the whole text. Circumscribe early: one text, one aspect, defensible length. Distinguish it from delimit (Day 86): to delimit is to fix the boundaries of a topic; to circumscribe is to enclose it within a drawn circle, emphasising what is kept out as much as what is in.</div>
+    <p class="collocations"><strong>Common collocations:</strong> circumscribe the scope · circumscribe an inquiry · narrowly circumscribed · circumscribed by · circumscribe the field</p>
+  </div><div class="word-card verb">
+    <div class="word-header"><span class="word">refine</span><span class="ipa">/rɪˈfaɪn/</span><span class="pos">verb</span></div>
+    <p class="definition">To make a question, claim or distinction more precise and exact through repeated adjustment.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>refine a question · refine a claim · refine the inquiry · refined further</div>
+    <p class="example">"Starting with 'gender', the student refines the question to 'how the diminished pet names make dependence sound like affection', giving the inquiry a testable edge."<span class="source">— A line of inquiry sharpens as the reading deepens.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Show refinement as a process: your introduction can move from a broad concern to your precise question. Examiners value a question that has clearly been worked on. Keep a record of how yours changed; that history is evidence of genuine inquiry.</div>
+    <p class="collocations"><strong>Common collocations:</strong> refine a question · refine a claim · refine the inquiry · refined further · increasingly refined</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">terrain</span><span class="ipa">/təˈreɪn/</span><span class="pos">noun</span></div>
+    <p class="definition">The area of subject matter or debate within which an inquiry moves; the conceptual ground a question occupies.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>the critical terrain · contested terrain · map the terrain · unfamiliar terrain</div>
+    <p class="example">"The introduction maps the critical terrain of the individual oral, distinguishing a global issue from a merely personal topic before entering the two texts."<span class="source">— Locating a question within a wider field of debate.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Use terrain to show that your question sits within a real conversation, not in isolation. Distinguish it from field (Day 12): a field is a subject area, while terrain is the specific, often contested ground you choose to cross. A good inquiry knows its terrain and says where it intervenes.</div>
+    <p class="collocations"><strong>Common collocations:</strong> critical terrain · contested terrain · map the terrain · unfamiliar terrain · the terrain of</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">avenue</span><span class="ipa">/ˈævənjuː/</span><span class="pos">noun</span></div>
+    <p class="definition">A possible line of approach or method; one route an inquiry may take toward an answer.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>an avenue of inquiry · pursue an avenue · open up an avenue · explore avenues</div>
+    <p class="example">"Reading the sea imagery as a motif opens a second avenue: the play treats ambition not as private weakness but as a force that spreads through the state."<span class="source">— A close detail opens a new avenue in a reading of Macbeth.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> An avenue is a route, not a conclusion. Use it when you are showing how one piece of evidence leads to the next. In a conclusion you can note avenues you did not take, which signals awareness that a focused essay must choose one path and set others aside.</div>
+    <p class="collocations"><strong>Common collocations:</strong> avenue of inquiry · pursue an avenue · open up an avenue · explore avenues · a fruitful avenue</p>
+  </div><div class="word-card verb">
+    <div class="word-header"><span class="word">sustain</span><span class="ipa">/səˈsteɪn/</span><span class="pos">verb</span></div>
+    <p class="definition">To maintain a line of reasoning or an argument across the whole of an essay without dropping or contradicting it.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>sustain an argument · sustain a line · sustain a reading · sustained attention to</div>
+    <p class="example">"The essay sustains one reading of the green light across three scenes, so the symbol accumulates meaning instead of being renamed at every turn."<span class="source">— Consistency turns a detail into the spine of an essay on Gatsby.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Sustaining is what separates an essay from a list of points. Each paragraph should visibly extend the same line. Check your topic sentences: if they could be reordered without loss, you are collecting observations rather than sustaining an argument.</div>
+    <p class="collocations"><strong>Common collocations:</strong> sustain an argument · sustain a line · sustain a reading · sustained attention · sustain a claim</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">trajectory</span><span class="ipa">/trəˈdʒektəri/</span><span class="pos">noun</span></div>
+    <p class="definition">The path or curve that an argument, a character or a narrative follows as it develops over time.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>the trajectory of X · a clear trajectory · trace the trajectory · an upward/downward trajectory</div>
+    <p class="example">"The essay traces the trajectory of Nora's language from pet names to plain declarations, using the change in register as evidence of her shifting position."<span class="source">— A Doll's House read through the arc of a character's speech.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Trajectory implies direction and change, so name both the starting point and where the movement leads. Distinguish it from arc (Day 85's structural sense): an arc is the overall shape, while a trajectory emphasises the directed path toward an outcome. Avoid using it for anything static.</div>
+    <p class="collocations"><strong>Common collocations:</strong> trajectory of · clear trajectory · trace the trajectory · downward trajectory · shifting trajectory</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">through-line</span><span class="ipa">/ˈθruː laɪn/</span><span class="pos">noun</span></div>
+    <p class="definition">The single continuous thread of idea, image or reasoning that connects every part of an essay or a text from beginning to end.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>the through-line of X · a clear through-line · maintain the through-line · a thematic through-line</div>
+    <p class="example">"The motif of locked doors is the through-line that joins the opening setting to the final exit, giving the analysis a shape the reader can follow."<span class="source">— One recurring image binds an essay on A Doll's House.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Distinguish a through-line from a line of reasoning (Day 82): the latter is the logical sequence of a single argument, while a through-line is the recurring element that holds the whole essay together. It may be a question, an image or a claim. If a reader cannot name yours, the essay needs one.</div>
+    <p class="collocations"><strong>Common collocations:</strong> through-line of · clear through-line · thematic through-line · maintain the through-line · narrative through-line</p>
+  </div><div class="word-card noun">
+    <div class="word-header"><span class="word">grounding</span><span class="ipa">/ˈɡraʊndɪŋ/</span><span class="pos">noun</span></div>
+    <p class="definition">The act of anchoring claims in specific textual evidence; the basis in the text on which an interpretation rests.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>grounding in the text · close grounding · grounding a claim · theoretically grounded</div>
+    <p class="example">"Every claim receives grounding in a quoted phrase, so the essay never generalises about society without returning to the page."<span class="source">— Evidence-based analysis keeps a focused inquiry honest.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Grounding is the difference between analysis and assertion. Distinguish it from substantiate and corroborate (Day 82): those are the verbs for supplying proof, while grounding is the overall condition of being tied to the text. Ask of each paragraph: where is the word on the page that licenses this?</div>
+    <p class="collocations"><strong>Common collocations:</strong> grounding in · close grounding · textual grounding · grounding a claim · grounded in the text</p>
+  </div>
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+  <div class="distinction-box"><h4>1. inquiry ↔ proposition ↔ hypothesis ↔ conjecture — the question, the claim, the test, the guess</h4><p>An <strong>inquiry</strong> is the guiding question you pursue. A <strong>proposition</strong> is the substantive claim you put forward and examine. A <strong>hypothesis</strong> is the tentative answer you adopt in order to test it. <strong>Conjecture</strong> is the inference you admit cannot be proved. A single essay can hold all four: ask the question, state the claim, test the predicted answer, and mark the limits of what the text lets you know.</p></div>
+  <div class="distinction-box"><h4>2. circumscribe ↔ refine ↔ terrain ↔ avenue — bounding, sharpening, locating, approaching</h4><p>To <strong>circumscribe</strong> is to draw a boundary around the scope. To <strong>refine</strong> is to make the question more precise. <strong>Terrain</strong> is the field of debate the question occupies. An <strong>avenue</strong> is one route you take through it. Distinguish circumscribe from delimit (Day 86): both set bounds, but circumscribe stresses enclosing a circle and keeping the outside out. A focused essay circumscribes the terrain, refines the question, then follows one avenue.</p></div>
+  <div class="distinction-box"><h4>3. sustain ↔ trajectory ↔ through-line ↔ grounding — holding, moving, connecting, anchoring</h4><p>To <strong>sustain</strong> is to maintain one argument throughout. A <strong>trajectory</strong> is the directed path that argument takes. A <strong>through-line</strong> is the recurring element that ties the parts together. <strong>Grounding</strong> is the textual evidence that keeps every claim answerable to the page. Distinguish through-line from line of reasoning (Day 82): the reasoning is the logic of one argument; the through-line is the thread across the whole. An essay can have a clear trajectory yet fail if it cannot sustain the argument or ground its claims.</p></div>
+  <h2><span class="icon">✏️</span> Practice — Framing a Line of Inquiry</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <div class="word-bank"><strong>Word Bank:</strong> inquiry · proposition · hypothesis · conjecture · circumscribe · refine · terrain · avenue · sustain · trajectory · through-line · grounding</div>
+    <ol>
+      <li>The essay turns a broad theme into a focused ____________ it can actually investigate.</li>
+      <li>State your ____________ as a sentence someone could reasonably disagree with.</li>
+      <li>A ____________ gives the reading direction, provided you are willing to reject it.</li>
+      <li>That the letter was written by the narrator is plausible, but remain ____________.</li>
+      <li>You cannot cover the whole novel; ____________ the scope to two chapters.</li>
+      <li>Rework the question until it names the exact feature you will examine: ____________ it.</li>
+      <li>Before you write, map the critical ____________ your question enters.</li>
+      <li>The close reading of one image opened a new ____________ of inquiry.</li>
+      <li>Every paragraph should extend the same argument, not merely list points that fail to ____________ it.</li>
+      <li>Trace the ____________ of the character's language from the first scene to the last.</li>
+      <li>A recurring motif can serve as the ____________ that binds the essay together.</li>
+      <li>Give each claim ____________ in a quoted phrase rather than leaving it as assertion.</li>
+    </ol>
+    <h3>Exercise 2: From topic to inquiry</h3>
+    <p style="font-size:13px; color:var(--ink-soft);">Take the topic "power in <em>Macbeth</em>" and write three versions: (a) a <strong>proposition</strong> someone could disagree with; (b) a <strong>hypothesis</strong> you could test against the text; (c) one sentence of <strong>grounding</strong> that would begin the test. Then name the <strong>through-line</strong> you would sustain across the essay.</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "Proposition: the play presents ambition as self-justifying language rather than as mere desire. Hypothesis: if so, the vocabulary of 'horror' should cluster around the speech that follows the murder. Grounding: in Act II the protagonist calls the deed 'a deed without a name'..."</p>
+    <h3>Exercise 3: Right term for the scenario</h3>
+    <ol>
+      <li>You cannot prove who wrote the note, but the diction makes one author likely. → ____________ (conjecture / proposition)</li>
+      <li>You limit your essay to the final act to gain depth. → ____________ (circumscribe / refine)</li>
+      <li>One image recurs and holds the whole essay together. → ____________ (through-line / trajectory)</li>
+      <li>You say where your question sits among competing readings. → ____________ (terrain / avenue)</li>
+    </ol>
+    <h3>Exercise 4: Distinguish-on-demand</h3>
+    <ol><li>Write one sentence in which <strong>sustain</strong> cannot be replaced by <strong>trajectory</strong>.</li><li>Write one sentence distinguishing <strong>proposition</strong> from <strong>hypothesis</strong>.</li><li>Explain why <strong>grounding</strong> is not the same as <strong>conjecture</strong>, and why a good essay needs both.</li></ol>
+  </div>
+  <h2><span class="icon">🎯</span> Study Tips — An Inquiry Is a Question You Keep Answering</h2>
+  <ol class="tips-list">
+    <li><strong>Write the question before the essay.</strong> If you cannot state your line of inquiry in one sentence, you are not ready to write. Put it where you can see it.</li>
+    <li><strong>Make it investigable, not decorative.</strong> A good question can be answered wrongly, needs evidence, and is small enough for the word limit. Test all three.</li>
+    <li><strong>Bound the field on purpose.</strong> Circumscribe your material and name what you are setting aside. Focus is a choice, not an accident.</li>
+    <li><strong>Keep one through-line.</strong> Read only your topic sentences: they should tell a single continuous story. If they can be shuffled, rebuild the argument.</li>
+    <li><strong>Mark what you cannot prove.</strong> Separate proposition, hypothesis and conjecture. Naming the limit of the evidence is a strength, not a gap.</li>
+    <li><strong>Return to the page.</strong> Every abstract claim needs grounding in a word, phrase or stage direction. The essay that stays closest to the text is usually the one that sustains its inquiry best. 🏆</li>
+  </ol>
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);"><strong style="color:var(--ink);">Day 89 (Next): Week 14, Day 4 — Exam-Condition Precision</strong><br>Having framed the HL essay's line of inquiry, you will turn to writing with precision under exam conditions: saying exactly what you mean, choosing the right term under time pressure, and keeping an argument tight when you cannot revise. This continues the Week 14 performance arc rather than starting a new phase.<br><br><strong style="color:var(--ink);">Milestone:</strong> 744 words learned (of ~1,300). Phase 4 Week 14: toolkit deployment (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89), then consolidation and assessment. 🏆</div>
+</div>
+<footer><strong>IB English Vocabulary Mastery Programme</strong> · Week 14, Day 88<br>744 words learned so far (+12 today) · 556 to go · Phase 4 underway 🏆</footer>
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
