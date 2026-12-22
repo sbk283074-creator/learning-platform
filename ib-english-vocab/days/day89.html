@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 89 / 112 — Mastery &amp; Application: Exam-Condition Precision</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Word Cards */
+  .word-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--teal);
+  }
+  .word-card.verb::before { background: var(--teal); }
+  .word-card.adj::before { background: var(--gold); }
+  .word-card.noun::before { background: var(--coral); }
+
+  .word-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .word {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .ipa {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .pos {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .word-card.verb .pos { background: #e6fffa; color: var(--teal); }
+  .word-card.adj .pos { background: #fef5e7; color: var(--gold); }
+  .word-card.noun .pos { background: #fff5f5; color: var(--coral); }
+
+  .definition {
+    font-size: 15px;
+    color: var(--ink);
+    margin: 10px 0 12px;
+  }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .example {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 8px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold-soft);
+  }
+  .example .source {
+    display: block;
+    font-size: 12px;
+    color: var(--gold);
+    font-style: normal;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .ib-tip {
+    background: #e6fffa;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .ib-tip .label {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .collocations {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .collocations strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Review Cards */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.gold {
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 89 / 112 — Week 14, Day 4 — Mastery &amp; Application: Exam-Condition Precision</div>
+  <div class="date">Tuesday, 22 December 2026</div>
+</header>
+<div class="container">
+  <h2><span class="icon">📅</span> This Week (Week 14)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker"><div class="dot done">86</div><div class="dot done">87</div><div class="dot done">88</div><div class="dot today">89</div><div class="dot">90</div><div class="dot">91</div></div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;"><strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> now moves from framing the HL essay's line of inquiry to writing under examination conditions. With no time to revise, the sentence has to be right the first time: the word exact, the wording compact, the argument tight. Today supplies the vocabulary for <strong>saying exactly what you mean</strong> (precision, exactitude, specificity, unambiguous), <strong>saying it in fewer words</strong> (concision, succinct, brevity, prolix), and <strong>keeping the argument tight</strong> (signpost, scaffolding, rigour, taut). The arc: deploying the toolkit (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89) &rarr; consolidation (Day 90) &rarr; assessment (Day 91).</p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr><td style="padding:4px 0; width:14%; vertical-align:top;"><strong>Day 86:</strong></td><td>Deploying the Toolkit — The Individual Oral &amp; the HL Essay</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 87:</strong></td><td>The Individual Oral: global issues and text-linking</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 88:</strong></td><td>The HL essay: the line of inquiry</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 89:</strong></td><td><strong>Exam-condition precision (today)</strong></td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 90:</strong></td><td>Consolidation &amp; Review (0 new words)</td></tr>
+      <tr><td style="padding:4px 0; vertical-align:top;"><strong>Day 91:</strong></td><td>Review &amp; Assessment (0 new words)</td></tr>
+    </table>
+  </div>
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review"><div class="sr-label">Review</div><div class="sr-count">12</div><div class="sr-note">Day 59 at the exact 30-day gap<br>Stylistic &amp; Linguistic Analysis terms</div></div>
+    <div class="sr-card new"><div class="sr-label">New Words</div><div class="sr-count">12</div><div class="sr-note">Exam-condition precision</div></div>
+    <div class="sr-card total"><div class="sr-label">Today Total</div><div class="sr-count">24</div><div class="sr-note">est. 35–45 min</div></div>
+  </div>
+  <div class="recall-intro"><strong>From an essay to a sentence that holds:</strong> the examination gives you no time to revise, so precision has to become a habit. Today's clusters are <strong>saying exactly what you mean</strong> (precision, exactitude, specificity, unambiguous), <strong>saying it in fewer words</strong> (concision, succinct, brevity, prolix), and <strong>keeping the argument tight</strong> (signpost, scaffolding, rigour, taut). The Day 59 review matters because synonymy, hyponymy and semantic prosody are the lexical controls behind exact word choice: you cannot pick the precise word unless you can see the difference between near-synonyms and the aura a word carries.</div>
+  <h2><span class="icon">🔁</span> Day 59 Spaced Review — 12 Stylistic &amp; Linguistic Analysis Terms</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">This is the exact 30-day mastery re-lock from Day 59. Cover each definition and recall the term, then ask how each resource could sharpen a sentence under exam pressure: which one would you check before letting a word into your essay? Keep <em>semantic prosody</em> and <em>synonymy</em> in view: near-synonyms differ in register, connotation and collocation, which is exactly where exact word choice lives.</p>
+  <div class="review-grid"><div class="review-card"><div class="rword">graphology</div><div class="rdef"><em>The visual shape of written language — handwriting, typeface, spacing and layout — as a carrier of meaning, mood or identity.</em></div></div><div class="review-card"><div class="rword">prosody</div><div class="rdef"><em>The rhythm, stress and intonation of speech (or their imitation on the page) — the "music" that shapes emphasis and feeling.</em></div></div><div class="review-card"><div class="rword">presupposition</div><div class="rdef"><em>What a statement takes for granted as already true — the hidden assumption a writer smuggles in without asserting it.</em></div></div><div class="review-card"><div class="rword">implicature</div><div class="rdef"><em>Meaning implied rather than stated — what a speaker means beyond the literal words, inferred from context.</em></div></div><div class="review-card"><div class="rword">syntactic parallelism</div><div class="rdef"><em>Repetition of grammatical structure across clauses, creating rhythm, equivalence and a sense of ordered force.</em></div></div><div class="review-card"><div class="rword">hyponymy</div><div class="rdef"><em>The "type-of" sense relation: a specific term (rose) sits under a general one (flower), letting a writer choose precision or breadth.</em></div></div><div class="review-card"><div class="rword">meronymy</div><div class="rdef"><em>The "part-of" sense relation: a component (wheel) stands in relation to a whole (car), enabling synecdoche and vivid detail.</em></div></div><div class="review-card"><div class="rword">isotopy</div><div class="rdef"><em>A recurring thread of meaning that runs through a text, making it cohere — the consistent semantic "channel" a reader follows.</em></div></div><div class="review-card"><div class="rword">semantic prosody</div><div class="rdef"><em>The aura a word gains from its habitual company — e.g. "cause" tends to collocate with negative events, colouring every use.</em></div></div><div class="review-card"><div class="rword">lexical cohesion</div><div class="rdef"><em>The texture created by vocabulary links across a text — repetition, synonyms, collocation and chains of related words.</em></div></div><div class="review-card"><div class="rword">synonymy</div><div class="rdef"><em>The relation of sameness of meaning between words — near-synonyms differ in register, connotation or collocation, which is where style lives.</em></div></div><div class="review-card"><div class="rword">code-switching</div><div class="rdef"><em>Alternating between two languages or varieties within a text or conversation — a resource for marking identity, audience or power.</em></div></div></div>
+  <div class="review-prompt"><strong>Recall check:</strong> Name the sense relation in which a specific term sits under a general one (hyponymy), the aura a word gains from its habitual company (semantic prosody), and what a statement takes for granted without asserting it (presupposition). Then ask: which two of these twelve tools would you use to justify replacing "the author uses imagery to show" with a precise analytical verb?</div>
+  <h2><span class="icon">📖</span> Today's New Words — 12 Terms for Exam-Condition Precision</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:20px;"><span class="category-badge gold">NEW CATEGORY — "EXAM-CONDITION PRECISION"</span><br><strong>An exact word, a compact sentence, an argument that holds.</strong> Use these words to name what you do to a sentence when the clock is running: choose the term that says exactly what you mean, cut what does not work, and make the structure carry the reader.</p>
+  <div class="word-card noun">
+    <div class="word-header"><span class="word">precision</span><span class="ipa">/prɪˈsɪʒn/</span><span class="pos">noun</span></div>
+    <p class="definition">The quality of being exact in expression — choosing the word that says just what is meant, without vagueness or excess.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>precision of expression · with precision · precision in wording · lend precision to</div>
+    <p class="example">"In <i>Macbeth</i>, the precision of 'a dagger of the mind' is what makes the hallucination feel real: the image names a weapon that exists nowhere else."<span class="source">— Exact wording turns a mental image into a tangible thing.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Precision is accuracy, not decoration. Ask of every phrase: could a reader disagree about what I mean? If so, narrow the word. Distinguish precision from specificity: precision is the exactness of the words; specificity is the concrete instance they name.</div>
+    <p class="collocations"><strong>Common collocations:</strong> precision of expression · with precision · precision in wording · lend precision to · surgical precision</p>
+  </div>  <div class="word-card noun">
+    <div class="word-header"><span class="word">exactitude</span><span class="ipa">/ɪɡˈzæktɪtjuːd/</span><span class="pos">noun</span></div>
+    <p class="definition">Meticulous correctness in the smallest details of wording or fact; the habit of getting every element exactly right.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>with exactitude · scholarly exactitude · record with exactitude · the exactitude of X</div>
+    <p class="example">"<i>A Doll's House</i> records its props with exactitude — the macaroons, the letter in the letterbox — so that no domestic detail is merely decorative."<span class="source">— Stage directions name the world of the play down to the object.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Use exactitude when you want to praise how a text names its smallest particulars. Distinguish it from specificity: specificity is the choice of a concrete instance; exactitude is the detail being right to the letter.</div>
+    <p class="collocations"><strong>Common collocations:</strong> with exactitude · scholarly exactitude · record with exactitude · meticulous exactitude · the exactitude of</p>
+  </div>  <div class="word-card noun">
+    <div class="word-header"><span class="word">specificity</span><span class="ipa">/ˌspesɪˈfɪsəti/</span><span class="pos">noun</span></div>
+    <p class="definition">The quality of naming something concretely and distinctly rather than in general terms; the degree to which a statement is definite.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>the specificity of X · gain specificity · historical specificity · call for specificity</div>
+    <p class="example">"The specificity of the green light — a particular dock, a particular hour — makes Gatsby's longing feel individual rather than abstract."<span class="source">— Concrete detail turns a theme into a moment.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Specificity beats abstraction in every paragraph: replace 'society' with the exact group and 'sadness' with the exact gesture. Distinguish it from precision: specificity names the concrete instance; precision states exactly what the words mean about it.</div>
+    <p class="collocations"><strong>Common collocations:</strong> the specificity of · gain specificity · historical specificity · concrete specificity · call for specificity</p>
+  </div>  <div class="word-card adj">
+    <div class="word-header"><span class="word">unambiguous</span><span class="ipa">/ˌʌnæmˈbɪɡjuəs/</span><span class="pos">adj</span></div>
+    <p class="definition">Having only one possible meaning; leaving the reader no room for doubt or for a second reading.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>an unambiguous answer · unambiguous evidence · make X unambiguous · unambiguous about</div>
+    <p class="example">"The ending of <i>Macbeth</i> leaves no unambiguous verdict on Scotland's future: the tyrant is dead, but Malcolm's last measure counts what the victory cost."<span class="source">— A text can withhold the single reading a question demands.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Claim unambiguous only when the text itself forbids another reading — a strong claim that needs strong evidence. Distinguish it from explicit: a statement can be explicit yet open to more than one implication.</div>
+    <p class="collocations"><strong>Common collocations:</strong> unambiguous answer · unambiguous evidence · make unambiguous · unambiguous about · leave unambiguous</p>
+  </div>  <div class="word-card noun">
+    <div class="word-header"><span class="word">concision</span><span class="ipa">/kənˈsɪʒn/</span><span class="pos">noun</span></div>
+    <p class="definition">The quality of expressing much in few words; compact wording in which nothing is wasted.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>for the sake of concision · concision and clarity · the concision of X · demand concision</div>
+    <p class="example">"The concision of the last line of <i>The Great Gatsby</i> — 'borne back ceaselessly into the past' — compresses the novel's argument about time into a handful of words."<span class="source">— Economy of wording carries an argument's full weight.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Concision is not shortness for its own sake; it is the removal of everything that does not work. Cut 'the fact that' and 'it is interesting how'. Distinguish it from brevity: brevity is about length, concision about density of meaning.</div>
+    <p class="collocations"><strong>Common collocations:</strong> for the sake of concision · clarity and concision · the concision of · demand concision · elegance and concision</p>
+  </div>  <div class="word-card adj">
+    <div class="word-header"><span class="word">succinct</span><span class="ipa">/səkˈsɪŋkt/</span><span class="pos">adj</span></div>
+    <p class="definition">Brief and clearly expressed; saying much in a few well-chosen words.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>a succinct answer · succinct and clear · keep it succinct · a succinct summary</div>
+    <p class="example">"A succinct topic sentence — 'the letterbox becomes a measure of Nora's lies' — gives the paragraph a direction the reader can hold."<span class="source">— One short sentence can carry a paragraph's whole claim.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Succinct is the positive word for compact expression. Use it to praise a wording, not to excuse a claim that lacks evidence: a succinct claim still needs proof. Distinguish it from terse, which can suggest cold abruptness.</div>
+    <p class="collocations"><strong>Common collocations:</strong> succinct answer · succinct and clear · keep it succinct · succinct summary · concise and succinct</p>
+  </div>  <div class="word-card noun">
+    <div class="word-header"><span class="word">brevity</span><span class="ipa">/ˈbrevəti/</span><span class="pos">noun</span></div>
+    <p class="definition">Shortness of speech or writing; economy of length.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>brevity of expression · for brevity's sake · the brevity of X · a model of brevity</div>
+    <p class="example">"The brevity of the last stage direction in <i>A Doll's House</i> — the door slam — carries more force than any speech in the play."<span class="source">— What is left out can strike harder than what is said.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Brevity is measured in length, not in insight: a brief paragraph can be thin. Use it when you want to describe expression that gains from being short. Distinguish it from concision, which stresses packed meaning rather than mere length.</div>
+    <p class="collocations"><strong>Common collocations:</strong> brevity of expression · for brevity's sake · the brevity of · a model of brevity · admirable brevity</p>
+  </div>  <div class="word-card adj">
+    <div class="word-header"><span class="word">prolix</span><span class="ipa">/ˈprəʊlɪks/</span><span class="pos">adj</span></div>
+    <p class="definition">Long-winded and wordy; using far more words than the meaning requires.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>a prolix sentence · prolix and repetitive · prolix prose · avoid the prolix</div>
+    <p class="example">"The prolix sentence 'It is important to note the fact that the narrator is, in many ways, unreliable' says only 'the narrator is unreliable'."<span class="source">— Wordiness hides a missing point.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Prolix is the examiner's diagnosis: length hiding an absence of thought. Watch for repeated 'this shows that' and summary where analysis belongs. Distinguish it from verbose: verbose means wordy; prolix adds tedium — the words do not repay the reader's patience.</div>
+    <p class="collocations"><strong>Common collocations:</strong> prolix sentence · prolix prose · prolix and repetitive · avoid the prolix · notoriously prolix</p>
+  </div>  <div class="word-card verb">
+    <div class="word-header"><span class="word">signpost</span><span class="ipa">/ˈsaɪnpəʊst/</span><span class="pos">verb</span></div>
+    <p class="definition">To mark the direction of an argument with clear organising words or sentences, so the reader can follow its turns.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>signpost the argument · signpost a shift · clearly signposted · signpost the structure</div>
+    <p class="example">"The essay signposts its turn from evidence to evaluation with 'Yet this detail also carries a second meaning', so the reader is never lost."<span class="source">— Explicit signals make the logic audible.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> In a timed essay, signposting is your substitute for revision. Use 'Although…', 'More tellingly…', 'This is not to say…' to mark real turns. Distinguish it from line of reasoning (Day 82): the line is the logical path; a signpost marks where it turns.</div>
+    <p class="collocations"><strong>Common collocations:</strong> signpost the argument · clearly signposted · signpost a shift · signpost the structure · explicitly signpost</p>
+  </div>  <div class="word-card noun">
+    <div class="word-header"><span class="word">scaffolding</span><span class="ipa">/ˈskæfəldɪŋ/</span><span class="pos">noun</span></div>
+    <p class="definition">The supporting framework of a sentence or argument — topic sentence, evidence, link — that helps a reader follow its steps.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>the scaffolding of an argument · provide scaffolding · structural scaffolding · remove the scaffolding</div>
+    <p class="example">"Topic sentences provide the scaffolding of the essay; remove them and the paragraphs still contain material but lose their order."<span class="source">— A visible frame keeps an argument from collapsing into notes.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Build a visible scaffold: topic sentence, evidence, analysis, link. In an exam you have no time to redesign, so rehearse the scaffold until it holds automatically. Distinguish it from structure: scaffolding is the means by which the structure is made visible.</div>
+    <p class="collocations"><strong>Common collocations:</strong> scaffolding of an argument · provide scaffolding · structural scaffolding · remove the scaffolding · analytical scaffolding</p>
+  </div>  <div class="word-card noun">
+    <div class="word-header"><span class="word">rigour</span><span class="ipa">/ˈrɪɡə/</span><span class="pos">noun</span></div>
+    <p class="definition">Thoroughness and logical discipline; the quality of reasoning that is exact, sustained and willing to test its own claims.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>intellectual rigour · with rigour · the rigour of X · lack rigour</div>
+    <p class="example">"The essay's rigour shows in its concessions: it states the reading that would defeat its claim, then answers it."<span class="source">— Discipline is visible where a claim meets its counter-case.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Rigour is what separates a top-band essay: every claim is tested against counter-evidence. Distinguish it from evidence: evidence is the material; rigour is the discipline of using it exactly.</div>
+    <p class="collocations"><strong>Common collocations:</strong> intellectual rigour · with rigour · the rigour of · lack rigour · analytical rigour</p>
+  </div>  <div class="word-card adj">
+    <div class="word-header"><span class="word">taut</span><span class="ipa">/tɔːt/</span><span class="pos">adj</span></div>
+    <p class="definition">Tightly controlled and economical in expression; having no slack and no wasted words.</p>
+    <div class="usage-box"><span class="label">Literary Usage Pattern</span>taut prose · a taut argument · taut and controlled · keep the sentence taut</div>
+    <p class="example">"The taut phrasing of 'a deed without a name' gives Macbeth's crime an edge the surrounding speeches do not have."<span class="source">— Every word pulls its weight.</span></p>
+    <div class="ib-tip"><span class="label">IB Tip</span> Taut is the feel of a sentence with no slack: every word pulls its weight. Use it to describe analysis that stays on the question, and cut any sentence that does not advance the argument. Distinguish it from terse: terse warns of shortness to a fault; taut praises control.</div>
+    <p class="collocations"><strong>Common collocations:</strong> taut prose · taut argument · taut and controlled · taut sentence · keep the sentence taut</p>
+  </div>
+  <h2><span class="icon">⚖️</span> Distinctions — Don't Confuse These</h2>
+  <div class="distinction-box"><h4>1. precision ↔ specificity ↔ exactitude ↔ unambiguous — the exact word, the concrete case, the right detail, the single reading</h4><p><strong>Precision</strong> is the exact fit of word to meaning; <strong>specificity</strong> is the choice of a concrete instance over a vague generality; <strong>exactitude</strong> is meticulous correctness in every detail; <strong>unambiguous</strong> means only one reading is possible. An essay can be specific yet imprecise ("the green light shows Gatsby's feelings" names the detail but says nothing exact about it); it can be precise yet vague ("the symbol signifies yearning"). Pair them: name the concrete detail, then say exactly what it does. Distinguish precision from granularity (Day 86): granularity is how fine a scale you zoom to; precision is how exact your words are once you are there.</p></div>
+  <div class="distinction-box"><h4>2. concision ↔ succinct ↔ brevity ↔ prolix — density, clarity, length, and the fault of too many words</h4><p><strong>Concision</strong> is packed meaning in few words; <strong>succinct</strong> is the adjective for brief, clear expression; <strong>brevity</strong> is short length, with no promise of depth; <strong>prolix</strong> is the fault of using far more words than the meaning needs. Brevity can be empty — a short paragraph that says little; concision cannot, because if the meaning is absent it is not concise. Distinguish prolix from verbose: verbose simply means wordy, while prolix adds tedium. Under the clock, aim for concision (density), not mere brevity (length).</p></div>
+  <div class="distinction-box"><h4>3. signpost ↔ scaffolding ↔ rigour ↔ taut — signal, frame, discipline, tension</h4><p>To <strong>signpost</strong> is to make an argument's turns visible; <strong>scaffolding</strong> is the visible frame (topic sentence, evidence, link) that carries the reader through; <strong>rigour</strong> is the exactness and discipline of the reasoning itself; <strong>taut</strong> is the quality of prose with no slack. Signposts are local signals at the joints; scaffolding is the whole frame; rigour is the mind that keeps the frame honest; taut is the surface where nothing is loose. Distinguish scaffolding from structure: structure is the shape an essay has; scaffolding is the visible means by which that shape is held up.</p></div>
+  <h2><span class="icon">✏️</span> Practice — Precision Under the Clock</h2>
+  <div class="practice-box">
+    <h3>Exercise 1: Word-bank insertion</h3>
+    <div class="word-bank"><strong>Word Bank:</strong> precision · exactitude · specificity · unambiguous · concision · succinct · brevity · prolix · signpost · scaffolding · rigour · taut</div>
+    <ol>
+      <li>Replace the vague "very important" with a phrase of ____________: say exactly what kind of importance it is.</li>
+      <li>The props are recorded with ____________ — every pipe, letter and macaroon is listed.</li>
+      <li>The ____________ of the reference to "the dock across the bay" turns longing into something a reader can see.</li>
+      <li>If a sentence can be read two ways, it is not ____________: rewrite it.</li>
+      <li>A good headline achieves ____________: a whole story implied in six words.</li>
+      <li>Keep the topic sentence ____________ — two lines here, not a paragraph.</li>
+      <li>The ____________ of the final stage direction — a single door slam — gives it its force.</li>
+      <li>A ____________ sentence buries one small point under clauses, "this shows that", and restatement.</li>
+      <li>____________ each turn of the argument so the reader hears the logic shift: "Yet…", "Even so…".</li>
+      <li>Topic sentences and linking phrases form the essay's ____________: the reader cannot climb without them.</li>
+      <li>The examiner rewarded the essay's ____________: it stated the counter-reading and answered it.</li>
+      <li>Cut every sentence that does not advance the argument; keep the prose ____________.</li>
+    </ol>
+    <h3>Exercise 2: Cut and tighten</h3>
+    <p style="font-size:13px; color:var(--ink-soft);">Rewrite the sentence below in twelve words or fewer so that it is <strong>succinct</strong>, <strong>taut</strong> and <strong>precise</strong>. Then name the <strong>prolix</strong> habits you removed (qualifiers, "in effect", nominalisations, restatement).</p>
+    <p style="font-size:13px; color:var(--ink-soft);">"It is important to note that, in many ways, when the speaker says 'a deed without a name' he is in effect indicating that what he has done is something that cannot really be described or named."</p>
+    <p style="font-size:13px; color:var(--ink-soft);"><strong>Starter:</strong> "A deed without a name" strips Macbeth's crime of the words that would make it thinkable.</p>
+    <h3>Exercise 3: Right term for the scenario</h3>
+    <ol>
+      <li>You are sure a line can be read only one way. → ____________ (unambiguous / specific)</li>
+      <li>You say a whole idea in fewer words without losing anything. → ____________ (concision / brevity)</li>
+      <li>A sentence sprawls across four lines to make one small point. → ____________ (prolix / succinct)</li>
+      <li>One line makes the turn in your argument unmistakable. → ____________ (signpost / scaffolding)</li>
+    </ol>
+    <h3>Exercise 4: Distinguish-on-demand</h3>
+    <ol><li>Write one sentence in which <strong>exactitude</strong> cannot be replaced by <strong>specificity</strong>.</li><li>Write one sentence distinguishing <strong>brevity</strong> from <strong>concision</strong>.</li><li>Explain why a <strong>taut</strong> paragraph is not merely a short one.</li></ol>
+  </div>
+  <h2><span class="icon">🎯</span> Study Tips — Precision Is a Discipline, Not Decoration</h2>
+  <ol class="tips-list">
+    <li><strong>Decide the verb before the sentence.</strong> In timed writing the verb carries the analysis: "the image compresses" does work that "the author uses imagery to show" cannot.</li>
+    <li><strong>Name the detail, then the meaning.</strong> Begin with the concrete word on the page (specificity), then state exactly what it does (precision). Never the reverse.</li>
+    <li><strong>Cut before you add.</strong> Lose the scaffolding of "it is important to note" and "this shows that" first; spend the saved seconds on evidence.</li>
+    <li><strong>Write to be followed, not decoded.</strong> Signpost the turns — "Yet…", "More tellingly…" — so the reader can follow the argument from the first line.</li>
+    <li><strong>Build one scaffold and trust it.</strong> Topic sentence → evidence → analysis → link. Rehearse it until it holds under pressure; there is no time to invent a structure in the examination.</li>
+    <li><strong>Hold the counter-reading.</strong> Rigour shows when your essay states the reading that would defeat it and answers it. A taut argument is not one without opposition, but one that has already met it. 🏆</li>
+  </ol>
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);"><strong style="color:var(--ink);">Day 90 (Next): Week 14, Day 5 — Consolidation &amp; Review</strong><br>Having sharpened the sentence under exam conditions, you will regroup all 48 Week 14 terms (Days 86–89) by function and distinction pair, turning the performance toolkit into a single reference sheet. No new words — pure consolidation.<br><br><strong style="color:var(--ink);">Milestone:</strong> 756 words learned (of ~1,300). Phase 4 Week 14: toolkit deployment (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89) &rarr; consolidation (Day 90) &rarr; assessment (Day 91). 🏆</div>
+</div>
+<footer><strong>IB English Vocabulary Mastery Programme</strong> · Week 14, Day 89<br>756 words learned so far (+12 today) · 544 to go · Phase 4 underway 🏆</footer>
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+</body>
+</html>
