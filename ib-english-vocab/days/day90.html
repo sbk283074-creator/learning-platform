@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 84 / 112 — Week 13, Day 5 — Mastery &amp; Application: Consolidation &amp; Review</title>
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5568;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e6;
+    --gold: #b8860b;
+    --gold-soft: #d4a933;
+    --teal: #2c7a7b;
+    --teal-soft: #4fd1c5;
+    --coral: #c53030;
+    --coral-soft: #fc8181;
+    --purple: #6b46c1;
+    --purple-soft: #b794f4;
+    --line: #e2dcd0;
+    --shadow: 0 2px 8px rgba(26,34,56,0.08);
+    --shadow-lg: 0 4px 16px rgba(26,34,56,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 0;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1a2238 0%, #2d3a5c 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--gold-soft);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header .day-badge {
+    display: inline-block;
+    background: rgba(212,169,51,0.2);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .date {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Section titles */
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 24px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 24px 0 12px;
+  }
+
+  /* Progress tracker */
+  .tracker {
+    display: flex;
+    gap: 4px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .tracker .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tracker .dot.done { background: var(--teal); color: #fff; }
+  .tracker .dot.today { background: var(--gold); color: #fff; box-shadow: 0 0 0 3px rgba(212,169,51,0.3); }
+
+  /* Spaced Repetition Status */
+  .sr-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sr-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .sr-card .sr-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .sr-card .sr-count {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .sr-card.review .sr-count { color: var(--teal); }
+  .sr-card.new .sr-count { color: var(--gold); }
+  .sr-card.total .sr-count { color: var(--purple); }
+  .sr-card .sr-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Recall intro */
+  .recall-intro {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .recall-intro strong { color: var(--ink); }
+  .note-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .note-box strong { color: var(--ink); }
+
+  /* Recall Cards (review grid) */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.15s;
+  }
+  .review-card .rword {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .review-card .rdef {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .review-card .rdef em { color: var(--teal); font-style: normal; font-weight: 600; }
+  .review-prompt {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .review-prompt strong { color: var(--ink); }
+
+  /* Distinction Box */
+  .distinction-box {
+    background: linear-gradient(135deg, #fef5e7 0%, #fff 100%);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .distinction-box h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .distinction-box p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .distinction-box p strong { color: var(--ink); }
+
+  /* Practice Section */
+  .practice-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .practice-box ol { padding-left: 20px; margin-top: 8px; }
+  .practice-box ol li { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.7; }
+  .practice-box ol li strong { color: var(--ink); }
+  .blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--gold-soft);
+    min-width: 90px;
+    text-align: center;
+    color: transparent;
+    user-select: none;
+  }
+  .word-bank {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .word-bank strong { color: var(--ink); }
+  .usage-box {
+    background: var(--paper-warm);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .usage-box .label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Tips Section */
+  .tips-list { list-style: none; counter-reset: tip; }
+  .tips-list li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    color: var(--ink-soft);
+    position: relative;
+    padding-left: 52px;
+  }
+  .tips-list li::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .tips-list li strong { color: var(--ink); }
+
+  /* Category Badge */
+  .category-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #b8860b 0%, #d4a933 100%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .category-badge.teal {
+    background: linear-gradient(135deg, #2c7a7b 0%, #4fd1c5 100%);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+  }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .sr-status { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .word { font-size: 20px; }
+  }
+</style>
+</head>
+</head>
+<body>
+
+
+<header>
+  <div class="subtitle">IB English Language &amp; Literature</div>
+  <h1>Vocabulary Mastery Programme</h1>
+  <div class="day-badge">Day 90 / 112 — Week 14, Day 5 — Mastery &amp; Application: Consolidation &amp; Review</div>
+  <div class="date">Friday, 25 December 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- Week tracker -->
+  <h2><span class="icon">📅</span> This Week (Week 14)</h2>
+  <div style="background:#fff; border-radius:12px; padding:20px; box-shadow:var(--shadow);">
+    <div class="tracker">
+      <div class="dot done">86</div>
+      <div class="dot done">87</div>
+      <div class="dot done">88</div>
+      <div class="dot done">89</div>
+      <div class="dot today">90</div>
+      <div class="dot">91</div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">
+      <strong style="color:var(--teal);">Phase 4 — Mastery &amp; Application</strong> has now moved from building a toolkit to <em>performing</em> it. Four days formed one production arc: framing and sustaining an inquiry (Day 86), naming and linking a global issue for the Individual Oral (Day 87), focusing the HL essay's line of inquiry (Day 88), and writing with precision under exam conditions (Day 89). Today you do <strong>not</strong> learn anything new — you regroup all forty-eight terms into one recall web, so that framing, linking, investigating and tightening become moves you can reach for inside a single oral or essay. Then Day 91 assesses the whole week.
+    </p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;">
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; width:14%; vertical-align:top;"><strong style="color:var(--ink);">Day 86:</strong></td><td>Week 14, Day 1 — Deploying the Toolkit: The Individual Oral &amp; the HL Essay (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 87:</strong></td><td>Week 14, Day 2 — The Individual Oral: Global Issues &amp; Text-Linking (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 88:</strong></td><td>Week 14, Day 3 — The HL Essay: The Line of Inquiry (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 89:</strong></td><td>Week 14, Day 4 — Exam-Condition Precision (done)</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--gold);">Day 90 →</strong></td><td><strong>Mastery Consolidation &amp; Review</strong> — all 48 Week 14 terms regrouped by function + 12 distinction pairs</td>
+      </tr>
+      <tr style="color:var(--ink-soft);">
+        <td style="padding:4px 0; vertical-align:top;"><strong style="color:var(--ink);">Day 91:</strong></td><td>Week 14, Day 6 — Review &amp; Assessment (0 new words, guided mini-analysis)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Spaced repetition -->
+  <h2><span class="icon">🧠</span> Spaced Repetition — Today's Schedule</h2>
+  <div class="sr-status">
+    <div class="sr-card review">
+      <div class="sr-label">Review</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">All Week 14 terms<br>(Days 86–89)</div>
+    </div>
+    <div class="sr-card new">
+      <div class="sr-label">New Words</div>
+      <div class="sr-count">0</div>
+      <div class="sr-note">Consolidation day</div>
+    </div>
+    <div class="sr-card total">
+      <div class="sr-label">Today Total</div>
+      <div class="sr-count">48</div>
+      <div class="sr-note">est. 40–55 min</div>
+    </div>
+  </div>
+  <div class="recall-intro">
+    <strong>Where you are in the curve:</strong> Week 14 is the <em>performance week of Phase 4</em> — the point where everything learned in Weeks 1–13 has to come out of your mouth and onto the page under time pressure. Four days, four linked operations: <em>deploying the toolkit</em> (Day 86) gives you the frame, the control and the delivery; the <em>global issue</em> (Day 87) gives you the subject that connects a literary and a non-literary text; the <em>line of inquiry</em> (Day 88) narrows that subject into a question worth an HL essay; and <em>precision under exam conditions</em> (Day 89) makes every sentence count. Forty-eight terms in four sittings is a lot to hold — so today we learn <strong>nothing new</strong>. We <strong>regroup</strong> all forty-eight by <em>job</em>, so they stop living as four separate lists and start living as one performance instrument.
+    <br><br>
+    <strong>Today's flow:</strong> (1) four functional recall grids (48 terms, by job not by day) &rarr; (2) twelve distinction pairs — your Week 14 exam armour &rarr; (3) mixed practice &rarr; (4) Day 91 preview. Notice the chain worth making now: you <em>delimit</em> your <em>scope</em> (①), name a <em>contentious</em> issue whose <em>ramifications</em> are <em>disseminated</em> across both texts (③), frame a focused <em>inquiry</em> and sustain its <em>through-line</em> with <em>grounding</em> (②), then <em>signpost</em> each turn in <em>taut</em>, <em>unambiguous</em> prose with the <em>aplomb</em> of a controlled performance (④). A top-band Individual Oral or HL essay runs that whole chain in a single stretch — and the four grids are the four questions it must answer: <em>what are my limits, what is my issue, what is my line, and how exactly do I say it</em>.
+  </div>
+
+  <!-- ============ FUNCTIONAL REGROUPING ============ -->
+  <h2><span class="icon">🔁</span> Week 14 Recall — 48 Terms by Function</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    Read each term and <strong>recall its precise shade before looking</strong>. They are ordered by <em>job</em> in the oral-and-essay chain, not by the day you met them — this interleaving is what turns four lists into one instrument.
+  </p>
+
+  <h3>① Framing the Inquiry — Source, Boundary &amp; Question (Days 86 &amp; 88 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for fixing where an investigation starts and stops: the source of your material, the limits you set, and the question you actually ask.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">provenance</div>
+      <div class="rdef"><em>The place, source or origin of something</em> — in literary study, the documented background of a text, quotation or claim.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">delimitation</div>
+      <div class="rdef"><em>The act of fixing boundaries or limits</em> — defining precisely what an inquiry will and will not cover.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">parameter</div>
+      <div class="rdef"><em>A limit or condition defining the framework within which something operates</em> — the constraints that keep an analysis controlled.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scope</div>
+      <div class="rdef"><em>The extent or range of subject matter covered</em> — how wide an inquiry reaches.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">circumscribe</div>
+      <div class="rdef"><em>To draw a boundary around something</em> — to restrict an inquiry or argument to a defined, manageable scope.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">refine</div>
+      <div class="rdef"><em>To make a question, claim or distinction more precise and exact</em> through repeated adjustment.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">terrain</div>
+      <div class="rdef"><em>The area of subject matter or debate within which an inquiry moves</em> — the conceptual ground a question occupies.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">avenue</div>
+      <div class="rdef"><em>A possible line of approach or method</em> — one route an inquiry may take toward an answer.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">inquiry</div>
+      <div class="rdef"><em>A focused investigation or systematic search for understanding</em> — the guiding question an essay explores rather than a topic it merely describes.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">proposition</div>
+      <div class="rdef"><em>A statement or claim put forward as true and offered for examination or proof</em> — the substantive assertion an inquiry tests.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hypothesis</div>
+      <div class="rdef"><em>A tentative explanation or predicted answer adopted at the start of an inquiry</em> and then tested against evidence.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">conjecture</div>
+      <div class="rdef"><em>An inference or conclusion drawn from incomplete evidence</em> — a reasoned guess that is plausible but not proved.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">② Unfolding &amp; Sustaining — From Close Reading to Performance (Days 86 &amp; 88 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for working a text line by line, holding one argument together from start to finish, and delivering it with composure.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">explicate</div>
+      <div class="rdef"><em>To explain and draw out the meaning of something in detail</em> — to unfold what a text says and how it says it, line by line.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">elaborate</div>
+      <div class="rdef"><em>To develop an idea or point with fuller detail and explanation</em> — to add layers after the first statement.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">delineate</div>
+      <div class="rdef"><em>To describe or set out something precisely and clearly</em> — to mark out the contours of an idea, a pattern or a difference.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">granularity</div>
+      <div class="rdef"><em>The degree of fineness or detail in an account</em> — how small a unit of analysis you attend to, from a whole text down to a single word.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">sustain</div>
+      <div class="rdef"><em>To maintain a line of reasoning or an argument across the whole of an essay</em> without dropping or contradicting it.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">trajectory</div>
+      <div class="rdef"><em>The path or curve that an argument, a character or a narrative follows</em> as it develops over time.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">through-line</div>
+      <div class="rdef"><em>The single continuous thread of idea, image or reasoning</em> that connects every part of an essay or a text from beginning to end.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">grounding</div>
+      <div class="rdef"><em>The act of anchoring claims in specific textual evidence</em> — the basis in the text on which an interpretation rests.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">extemporaneous</div>
+      <div class="rdef"><em>Spoken or performed without prior preparation</em> — delivered on the spot; more broadly, seeming spontaneous and unscripted.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">elocution</div>
+      <div class="rdef"><em>The art or manner of speaking clearly and expressively</em> — the delivery of speech, its pace, emphasis and articulation.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">peroration</div>
+      <div class="rdef"><em>The concluding section of a speech</em>, in which the speaker gathers the argument to a memorable close — the formal summing-up.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">aplomb</div>
+      <div class="rdef"><em>Composed self-assurance and poise, especially in a demanding situation</em> — the calm confidence of a controlled performance.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">③ Naming the Global Issue — Power, Circulation &amp; Connection (Day 87 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for stating an issue that matters, tracing who holds authority, and showing how two texts illuminate the same problem.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">ubiquitous</div>
+      <div class="rdef"><em>Present or found everywhere</em> — so widespread that it seems almost inescapable.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">contentious</div>
+      <div class="rdef"><em>Likely to cause disagreement or controversy</em> — involving prolonged and heated dispute.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">polarisation</div>
+      <div class="rdef"><em>The division of opinions, groups or society into two opposing and increasingly separate camps.</em></div>
+    </div>
+    <div class="review-card">
+      <div class="rword">disenfranchisement</div>
+      <div class="rdef"><em>The deprivation of a right, power or opportunity</em> — especially the right to vote or the ability to participate fully in society.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">hegemonic</div>
+      <div class="rdef"><em>Relating to hegemony: the dominance of one group's ideas or values</em>, accepted partly as normal or common sense.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">legitimise</div>
+      <div class="rdef"><em>To make something seem lawful, reasonable or acceptable</em> by giving it a justifying basis.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">dissemination</div>
+      <div class="rdef"><em>The act of spreading information, ideas or messages widely</em> to many people.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">interconnectedness</div>
+      <div class="rdef"><em>The state or quality of being connected to and affecting one another</em> — mutual dependence.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">transcend</div>
+      <div class="rdef"><em>To go beyond the limits, boundaries or ordinary range of something</em> — to surpass.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">ramification</div>
+      <div class="rdef"><em>A consequence or effect of an action or decision</em>, especially one that spreads into further developments; usually plural.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">relay</div>
+      <div class="rdef"><em>To receive and pass on information, a message or an emotion to someone else</em>; also, to broadcast a programme.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">interplay</div>
+      <div class="rdef"><em>The way two or more things interact or affect each other</em>, producing a combined effect.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;">④ Writing Under the Clock — Precision, Density &amp; Control (Day 89 · 12 terms)</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin-bottom:10px;">The words for saying exactly what you mean in the fewest words, and for keeping an argument visibly tight from first sentence to last.</p>
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="rword">precision</div>
+      <div class="rdef"><em>The quality of being exact in expression</em> — choosing the word that says just what is meant, without vagueness or excess.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">exactitude</div>
+      <div class="rdef"><em>Meticulous correctness in the smallest details of wording or fact</em> — the habit of getting every element exactly right.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">specificity</div>
+      <div class="rdef"><em>The quality of naming something concretely and distinctly</em> rather than in general terms; how definite a statement is.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">unambiguous</div>
+      <div class="rdef"><em>Having only one possible meaning</em> — leaving the reader no room for doubt or for a second reading.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">concision</div>
+      <div class="rdef"><em>The quality of expressing much in few words</em> — compact wording in which nothing is wasted.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">succinct</div>
+      <div class="rdef"><em>Brief and clearly expressed</em> — saying much in a few well-chosen words.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">brevity</div>
+      <div class="rdef"><em>Shortness of speech or writing</em> — economy of length, with no promise of depth.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">prolix</div>
+      <div class="rdef"><em>Long-winded and wordy</em> — using far more words than the meaning requires.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">signpost</div>
+      <div class="rdef"><em>To mark the direction of an argument with clear organising words or sentences</em>, so the reader can follow its turns.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">scaffolding</div>
+      <div class="rdef"><em>The supporting framework of a sentence or argument</em> — topic sentence, evidence, link — that helps a reader follow its steps.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">rigour</div>
+      <div class="rdef"><em>Thoroughness and logical discipline</em> — reasoning that is exact, sustained and willing to test its own claims.</div>
+    </div>
+    <div class="review-card">
+      <div class="rword">taut</div>
+      <div class="rdef"><em>Tightly controlled and economical in expression</em> — having no slack and no wasted words.</div>
+    </div>
+  </div>
+
+  <!-- ============ DISTINCTIONS ============ -->
+  <h2><span class="icon">⚖️</span> The 12 Distinction Pairs (Your Week 14 Exam Armour)</h2>
+  <p style="font-size:14px; color:var(--ink-soft); margin-bottom:16px;">
+    IB markers reward precise discrimination. These are the pairs most often confused across the four Week 14 grids — three per grid — with cross-links back to earlier days. Know the exact seam between each.
+  </p>
+
+  <div class="distinction-box">
+    <h4>① provenance vs. delimitation vs. parameter vs. scope</h4>
+    <p><strong>provenance</strong> — <em>the source</em>; where the text, quotation or claim comes from.<br>
+    <strong>delimitation</strong> — <em>the act of bounding</em>; the move by which you draw the line.<br>
+    <strong>parameter</strong> — <em>the condition</em>; a constraint that defines how the analysis may operate.<br>
+    <strong>scope</strong> — <em>the extent</em>; how wide the field you cover actually is.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> First grid (Days 86 &amp; 88): verify provenance, perform the delimitation, state the parameters, then declare the scope. Add <em>circumscribe</em> (the verb for drawing the boundary) and <em>terrain</em> (the ground that boundary encloses). The seam is source, act, constraint, range.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>② inquiry vs. proposition vs. hypothesis vs. conjecture</h4>
+    <p><strong>inquiry</strong> — <em>the guiding question</em>; the focused investigation itself.<br>
+    <strong>proposition</strong> — <em>the asserted claim</em>; put forward as true and offered for examination.<br>
+    <strong>hypothesis</strong> — <em>the tested prediction</em>; a tentative answer you then check against evidence.<br>
+    <strong>conjecture</strong> — <em>the reasoned guess</em>; an inference from incomplete evidence, still unproved.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> All four name stages of an HL essay's question (Day 88). You open an inquiry, advance a proposition, frame a hypothesis, and must never let a conjecture masquerade as a proved claim. Compare <em>thesis</em> (Day 22) and <em>claim</em> (Day 82): proposition is the broad assertion under examination; a hypothesis is explicitly provisional.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>③ circumscribe vs. refine vs. terrain vs. avenue</h4>
+    <p><strong>circumscribe</strong> — <em>narrow the boundary</em>; keep an inquiry manageable.<br>
+    <strong>refine</strong> — <em>sharpen the wording</em>; make the question more exact without shrinking its reach.<br>
+    <strong>terrain</strong> — <em>the field</em>; the conceptual ground the question occupies.<br>
+    <strong>avenue</strong> — <em>the route</em>; one approach you might take through that field.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> The working vocabulary of focusing (Day 88): you circumscribe the terrain, refine the question, then choose an avenue into it. Add <em>granularity</em> (Day 86): how fine a scale you zoom to once inside. The seam is boundary, precision, field, path.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>④ explicate vs. elaborate vs. delineate vs. granularity</h4>
+    <p><strong>explicate</strong> — <em>unfold a text's meaning</em>; line-by-line explanation of what it says and how.<br>
+    <strong>elaborate</strong> — <em>add layers</em>; develop a point already stated with fuller detail.<br>
+    <strong>delineate</strong> — <em>mark out contours</em>; describe a pattern, difference or idea precisely.<br>
+    <strong>granularity</strong> — <em>the scale of attention</em>; how small a unit you examine.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Four operations of close analysis (Day 86). Explicate is anchored to the text, elaborate extends a claim, delineate fixes the shape of a distinction, and granularity names the zoom level. Compare <em>explicate</em> with <em>paraphrase</em>: explication accounts for <em>how</em> meaning is made, not just what it says.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑤ sustain vs. trajectory vs. through-line vs. grounding</h4>
+    <p><strong>sustain</strong> — <em>the continuous act</em>; holding one argument across the whole piece.<br>
+    <strong>trajectory</strong> — <em>the curve of development</em>; the path an argument or character follows.<br>
+    <strong>through-line</strong> — <em>the connecting thread</em>; the single idea that links every part.<br>
+    <strong>grounding</strong> — <em>the anchor</em>; specific textual evidence on which the interpretation rests.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> The architecture of endurance (Day 88). A through-line is the thread, the trajectory is the shape it draws, sustaining is the discipline of not dropping it, and grounding is what keeps it from floating free of the text. Compare <em>line of reasoning</em> (Day 82): that is the logical steps; a through-line is the unifying thread across the whole essay.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑥ extemporaneous vs. elocution vs. peroration vs. aplomb</h4>
+    <p><strong>extemporaneous</strong> — <em>unscripted delivery</em>; spoken on the spot.<br>
+    <strong>elocution</strong> — <em>the manner of speaking</em>; pace, emphasis, articulation.<br>
+    <strong>peroration</strong> — <em>the closing movement</em>; the memorable summing-up of a speech.<br>
+    <strong>aplomb</strong> — <em>the composure</em>; calm self-assurance under pressure.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> The four dimensions of performance (Day 86): preparation (or its absence), voice, ending, and poise. Extemporaneous describes the conditions, elocution the instrument, peroration the destination, aplomb the bearing. Compare <em>ring composition</em> (Day 76): that is a structural return; a peroration is the rhetorical close that gathers the case.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑦ ubiquitous vs. contentious vs. polarisation</h4>
+    <p><strong>ubiquitous</strong> — <em>everywhere</em>; the scale of a phenomenon.<br>
+    <strong>contentious</strong> — <em>disputed</em>; the quality of provoking sustained disagreement.<br>
+    <strong>polarisation</strong> — <em>the split</em>; opinions or groups driven into two opposing camps.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Three ways to characterise a global issue (Day 87). A practice may be ubiquitous without being contentious; an issue becomes contentious when views clash, and polarised when the clash hardens into opposing camps. The seam is prevalence, contestation, division — and a polarised debate is not automatically a balanced one.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑧ disenfranchisement vs. hegemonic vs. legitimise</h4>
+    <p><strong>disenfranchisement</strong> — <em>the loss of a right or voice</em>; exclusion from participation.<br>
+    <strong>hegemonic</strong> — <em>the dominance of one group's values</em>, accepted as normal or common sense.<br>
+    <strong>legitimise</strong> — <em>the justification</em>; making a power or practice seem lawful and reasonable.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> The mechanics of power behind a global issue (Day 87), extending Week 13's <em>marginalisation</em> and <em>gatekeeping</em> (Day 80). A hegemonic order legitimises itself and produces disenfranchisement; name the mechanism, not just the injustice. The seam is the condition of the excluded, the dominance of the norm, and the act that makes it appear rightful.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑨ dissemination vs. relay vs. interconnectedness <span style="font-weight:normal;">(+ interplay, ramification, transcend)</span></h4>
+    <p><strong>dissemination</strong> — <em>wide distribution</em>; spreading an idea to many people.<br>
+    <strong>relay</strong> — <em>passing along</em>; receiving and forwarding a message or emotion.<br>
+    <strong>interconnectedness</strong> — <em>mutual dependence</em>; the state of affecting one another.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> The circulation vocabulary of text-linking (Day 87). Dissemination is scale, relay is a hand-off in a chain, interconnectedness is the web itself. Add <em>interplay</em> (two forces acting on each other), <em>ramification</em> (the spreading consequence) and <em>transcend</em> (rising above a limit). The seam is broadcast, transmission, structure, effect, boundary-crossing.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑩ precision vs. specificity vs. exactitude vs. unambiguous</h4>
+    <p><strong>precision</strong> — <em>the exact fit</em> of word to meaning.<br>
+    <strong>specificity</strong> — <em>the concrete case</em>; naming a definite detail instead of a generality.<br>
+    <strong>exactitude</strong> — <em>meticulous correctness</em> in every small detail.<br>
+    <strong>unambiguous</strong> — <em>a single possible reading</em>; no room for doubt.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Four grades of exactness (Day 89). An essay can be specific yet imprecise ("the green light shows Gatsby's feelings" names the detail but says nothing exact about it). Distinguish precision from <em>granularity</em> (Day 86): granularity is how fine a scale you zoom to; precision is how exact your words are once you are there.</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑪ concision vs. succinct vs. brevity vs. prolix</h4>
+    <p><strong>concision</strong> — <em>density</em>; packed meaning in few words.<br>
+    <strong>succinct</strong> — <em>the adjective</em> for brief, clear expression.<br>
+    <strong>brevity</strong> — <em>short length</em>, with no promise of depth.<br>
+    <strong>prolix</strong> — <em>the fault</em> of far more words than the meaning needs.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Brevity can be empty; concision cannot, because if the meaning is absent it is not concise. Distinguish prolix from <em>verbose</em>: verbose simply means wordy, while prolix adds tedium. Under the clock, aim for concision (density), not mere brevity (length).</span></p>
+  </div>
+
+  <div class="distinction-box">
+    <h4>⑫ signpost vs. scaffolding vs. rigour vs. taut</h4>
+    <p><strong>signpost</strong> — <em>the local signal</em>; marking a turn in the argument.<br>
+    <strong>scaffolding</strong> — <em>the visible frame</em>; topic sentence, evidence, link.<br>
+    <strong>rigour</strong> — <em>the discipline</em>; exactness that tests its own claims.<br>
+    <strong>taut</strong> — <em>the surface</em>; prose with no slack or wasted words.<br>
+    <span style="font-size:12px; color:var(--ink-soft);"> Signposts are the joints, scaffolding is the whole frame, rigour is the mind that keeps the frame honest, and taut is how the finished sentences feel. Compare <em>line of reasoning</em> (Day 82): the line is the logical path; a signpost marks where it turns. Distinguish taut from <em>terse</em>: terse warns of shortness to a fault, taut praises control.</span></p>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2><span class="icon">✏️</span> Practice Exercises</h2>
+  <div class="practice-box">
+
+    <h3>Exercise 1: Name the term</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Identify the single best Week 14 term for each extract. Use the four functional grids above.</p>
+    <div class="word-bank">
+      <strong>Pool:</strong> provenance · delimitation · parameter · scope · circumscribe · refine · terrain · avenue · inquiry · proposition · hypothesis · conjecture · explicate · elaborate · delineate · granularity · sustain · trajectory · through-line · grounding · extemporaneous · elocution · peroration · aplomb · ubiquitous · contentious · polarisation · disenfranchisement · hegemonic · legitimise · dissemination · interconnectedness · transcend · ramification · relay · interplay · precision · exactitude · specificity · unambiguous · concision · succinct · brevity · prolix · signpost · scaffolding · rigour · taut
+    </div>
+    <ol>
+      <li>"Before I begin, let me state which sections of the play and which advertisement I will not be discussing." &rarr; <span class="blank">________</span></li>
+      <li>"The photograph was taken in 1937 and first appeared in a government pamphlet." &rarr; <span class="blank">________</span></li>
+      <li>"A tentative answer I will test against three passages: that the speaker's silence is a form of resistance." &rarr; <span class="blank">________</span></li>
+      <li>"The same small image — a closed door — links the opening scene to the final line." &rarr; <span class="blank">________</span></li>
+      <li>"Every claim here is tied to a quoted word on the page." &rarr; <span class="blank">________</span></li>
+      <li>"The campaign's message is passed from one news outlet to another until it reaches the classroom." &rarr; <span class="blank">________</span></li>
+      <li>"What began as a local dispute has consequences reaching the whole education system." &rarr; <span class="blank">________</span></li>
+      <li>"One phrase carries a whole argument in six words, with nothing loose." &rarr; <span class="blank">________</span></li>
+      <li>"'Yet this detail complicates the first reading' tells the listener exactly where the argument turns." &rarr; <span class="blank">________</span></li>
+      <li>"She closes by returning to the opening image, so the oral lands with calm authority." &rarr; <span class="blank">________</span> + <span class="blank">________</span></li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 2: Mini Analytical Paragraph</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Write ONE paragraph (6–8 sentences) linking a literary text and a non-literary text on a global issue, using <strong>at least four</strong> terms drawn from <strong>at least three</strong> different grids, and name the <em>effect</em> on the audience.</p>
+    <div class="usage-box" style="margin-bottom:14px;">
+      <span class="label">Starter</span>
+      "By [delimiting: ①] my [inquiry] to [a contentious, ubiquitous issue: ③], I [signpost: ④] a [through-line: ②] across both texts: the [dissemination] of [hegemonic] attitudes... I [explicate] the [granularity] of one image, and sustain the claim that..."
+    </div>
+    <ol>
+      <li><strong>Your analysis:</strong> (deploy &ge;4 terms across &ge;3 grids — e.g. circumscribe + contentious + grounding + taut; or trajectory + legitimise + specificity + rigour)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 3: Right Term for the Scenario</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">Match the situation to the most precise term and say why.</p>
+    <ol>
+      <li>You shrink your topic from "power in literature" to "silence in two 21st-century texts". &rarr; ____________ (circumscribe / refine — which is the boundary, which the sharpening?)</li>
+      <li>Your opening answer might be true, but you have not yet proved it. &rarr; ____________ (hypothesis / proposition — which is explicitly provisional?)</li>
+      <li>A speaker passes a message along a chain of intermediaries. &rarr; ____________ (relay / dissemination — which is the hand-off, which the wide spread?)</li>
+      <li>You cut ten words and lose nothing except repetition. &rarr; ____________ (concision / brevity — which guarantees density?)</li>
+      <li>Your topic sentences and link phrases let an examiner follow every step. &rarr; ____________ (scaffolding / signpost — which is the whole frame, which the local turn?)</li>
+    </ol>
+
+    <h3 style="margin-top:24px;">Exercise 4: Distinguish &amp; Defend</h3>
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px;">In 1–2 sentences each, explain the seam between the sets and give an Individual Oral or HL essay example.</p>
+    <ol>
+      <li><strong>provenance</strong> / <strong>delimitation</strong> / <strong>scope</strong> — the source, the act, the range?</li>
+      <li><strong>sustain</strong> / <strong>through-line</strong> / <strong>grounding</strong> — the discipline, the thread, the anchor?</li>
+      <li><strong>disenfranchisement</strong> / <strong>hegemonic</strong> / <strong>legitimise</strong> — the exclusion, the norm, the justification?</li>
+      <li><strong>precision</strong> / <strong>specificity</strong> / <strong>exactitude</strong> (+ granularity, Day 86) — the fit, the concrete case, the detail, the zoom?</li>
+    </ol>
+  </div>
+
+  <!-- ============ BUILDING YOUR TOOLKIT ============ -->
+  <h2><span class="icon">🎯</span> Building Your Week 14 Toolkit</h2>
+  <ol class="tips-list">
+    <li>
+      <strong>Week 14 turns the toolkit into a performance.</strong> Week 13 asked you to build a reading-and-writing instrument; Week 14 asks you to <em>use</em> it in the three modes that actually carry marks: the Individual Oral, the HL essay, and timed Paper 1 / Paper 2 writing. Days 86–89 are not four more lists — they are four stages of one performance, and today is where you learn to run them in sequence.
+    </li>
+    <li>
+      <strong>Fix the frame before you speak or write (Day 86 &amp; 88).</strong> State your <em>provenance</em>, perform the <em>delimitation</em>, name the <em>parameters</em> and <em>scope</em>, then <em>circumscribe</em> and <em>refine</em> your <em>inquiry</em> until it is a question rather than a topic. Examiners reward a candidate who knows exactly what they are and are not arguing.
+    </li>
+    <li>
+      <strong>Choose an issue with a pulse (Day 87).</strong> A global issue should be <em>contentious</em> and its effects <em>ubiquitous</em>; show who is <em>disenfranchised</em>, which <em>hegemonic</em> values <em>legitimise</em> that state of affairs, and how <em>dissemination</em> and <em>relay</em> carry the problem across both texts. Name the <em>ramifications</em>, not just the topic.
+    </li>
+    <li>
+      <strong>Hold one line all the way through (Day 88).</strong> A focused <em>proposition</em> becomes a tested <em>hypothesis</em>; never let a <em>conjecture</em> pass as proof. Keep the <em>through-line</em> visible, follow its <em>trajectory</em>, <em>sustain</em> it from first sentence to last, and <em>ground</em> every step in quoted evidence. That is what an HL essay's line of inquiry actually looks like in practice.
+    </li>
+    <li>
+      <strong>Spend your final seconds on exactness (Day 89).</strong> Under the clock, <em>precision</em> and <em>specificity</em> beat generalities, and <em>concision</em> beats <em>prolix</em> padding. <em>Signpost</em> the turns, trust your <em>scaffolding</em>, test your claims with <em>rigour</em>, and leave the prose <em>taut</em>. Deliver the <em>peroration</em> with <em>aplomb</em>.
+    </li>
+    <li>
+      <strong>This is the "lock it in" day — then assess.</strong> Day 91 is the week's <em>assessment</em> (0 new terms): a flash-recall of all 48 Week 14 terms + a guided mini-analysis using the whole performance toolkit, with a self-marking rubric and a distinction quick-ref. Make all forty-eight retrievable today as one chain — frame &rarr; issue &rarr; line &rarr; exactness — and the assessment becomes a rehearsal, not a test. 🏆
+    </li>
+  </ol>
+
+  <!-- ============ COMING UP ============ -->
+  <h2><span class="icon">⏭️</span> Coming Up</h2>
+  <div style="background:var(--paper-warm); border-radius:12px; padding:20px; font-size:14px; color:var(--ink-soft);">
+    <strong style="color:var(--ink);">Day 91 (Next): Week 14, Day 6 — Review &amp; Assessment (0 new words)</strong><br>
+    With Day 90 you complete the Week 14 consolidation. Day 91 is the week's <em>assessment day</em> (0 new terms): a flash-recall of all 48 Week 14 terms (cover-and-recall crib tables, no peeking) + a guided mini-analysis linking a literary and a non-literary text on a global issue using the full Phase 4 performance toolkit, with a four-criterion self-marking rubric and a distinction quick-ref. Week 14 then closes, and Phase 4 continues into Week 15.<br><br>
+    <strong style="color:var(--ink);">Milestone:</strong> 756 words learned (of ~1,300). <strong>Phase 4 — Mastery &amp; Application — is underway.</strong> The vocabulary is now a performance instrument: deploying the toolkit (Day 86) &rarr; the Individual Oral (Day 87) &rarr; the HL essay (Day 88) &rarr; exam-condition precision (Day 89), consolidated today and assessed tomorrow. 🏆
+  </div>
+
+</div>
+
+<footer>
+  <strong>IB English Vocabulary Mastery Programme</strong> · Week 14, Day 90<br>
+  756 words learned so far (+0 today) · 544 to go · Phase 4 consolidation 🔀
+</footer>
+
+<script src="../../assets/ai-widget.js?v=17" defer></script>
+<script src="../assets/vocab-ask-ai.js" defer></script>
+
+</body>
+</html>
